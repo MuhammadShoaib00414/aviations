@@ -3006,6 +3006,8 @@ class StaffController extends Controller
     {
 
         $id = Crypt::decrypt($id);
+        // dd($id);
+
         // if (\Auth::user()->can('Edit Employee')) {
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');

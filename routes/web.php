@@ -879,9 +879,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Aircraft-Demo', 'pages.apps.aircraft-demo.index');
         Route::view('/CPM-Demo', 'pages.apps.aircraft-demo.CPM');
         Route::view('/all-notifications', 'pages.apps.notification.index');
+
+        Route::post('/notifications/{id}/mark-as-read', [NotificationController::class, 'markAsRead']);
         Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::get('/user/notifications', [NotificationController::class, 'getUserNotifications'])->name('user.notifications');
         Route::get('/user/notifications/unread-count', [NotificationController::class, 'getUnreadNotificationCount'])->name('user.notifications.unread');
+        Route::post('/notifications/mark-as-read', [NotificationController::class, 'markNotificationsAsRead'])->name('notifications.markAsRead');
 
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 

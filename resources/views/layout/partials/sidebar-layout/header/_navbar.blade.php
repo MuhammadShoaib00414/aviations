@@ -61,8 +61,9 @@
                 .then(response => response.json())
                 .then(data => {
                     let countSpan = document.getElementById("notification-count");
-
+                    let Countnew = document.getElementById("countNewNotification");
                     if (data.unread_count > 0) {
+                        Countnew.textContent = `${data.unread_count} New`;
                         countSpan.innerText = data.unread_count;
                         countSpan.style.display = "inline-block"; // Show badge
                     } else {
@@ -78,17 +79,17 @@
     });
 </script>
 <script>
-    document.getElementById("notification-bell").addEventListener("click", function () {
-        fetch("{{ route('admin.user.notifications.unread') }}", {
-            method: "POST",
-            headers: {
-                "X-CSRF-TOKEN": "{{ csrf_token() }}",
-                "Content-Type": "application/json"
-            }
-        }).then(() => {
-            document.getElementById("notification-count").style.display = "none"; // Hide count
-        });
-    });
+    // document.getElementById("notification-bell").addEventListener("click", function () {
+    //     fetch("{{ route('admin.notifications.markAsRead') }}", {
+    //         method: "POST",
+    //         headers: {
+    //             "X-CSRF-TOKEN": "{{ csrf_token() }}",
+    //             "Content-Type": "application/json"
+    //         }
+    //     }).then(() => {
+    //         document.getElementById("notification-count").style.display = "none"; // Hide count
+    //     });
+    // });
 </script>
 <script>
     var initAbsoluteDropdown = function(context) {

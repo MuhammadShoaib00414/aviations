@@ -103,6 +103,10 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
     ];
+
+    public function notifications(){
+        return $this->hasMany(Notification::class, 'user_id', 'id');
+    }
     public function role()
     {
         return $this->hasOne(Role::class, 'name', 'type');
