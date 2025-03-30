@@ -3309,7 +3309,9 @@ return $getStaffSequencesLines;
 
     public function send(Request $request)
     {
-        $device_token= 'ewQYh0DL7iWb9IZRbGMPcW:APA91bHtHzf0hmYYEqMpS3XOxsbOz6_MVljCzlhmAzSgkNcv2CMoKgQk5lQ7uMkc3saS2Y7TtuHIQN6bbIDFqc71XpI_vLeIiEGu0zUTVaXStgMlf9RQdoc';        
+        $user = User::find($request->user_id); // or auth()->user()
+        $device_token = $user->fcm_token;
+        // $device_token= 'eNvl_-NE_CxIpn7W6QGR6_:APA91bHiu5VOR2xESIHCJumQ-89P9kIJLKxZsg9EWrtEXad_yd5YQ-IA9TX4fm4uPdIe0_IfEUsZrDBqniBUeAtLFN4MLijunVVbRzCyJjMJU40fHVBPMCE';        
         $response = $this->firebaseService->sendNotification('Hello Users', 'This is a test notification for all users.',$device_token);
         return response()->json($response);
     }

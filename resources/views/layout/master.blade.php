@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" {!! printHtmlAttributes('html') !!}>
+
 <head>
-    <base href=""/>
+    <base href="" />
     <title>@yield('title') - {{ config('app.name', 'Laravel') }}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta charset="utf-8"/>
-    <meta name="description" content=""/>
-    <meta name="keywords" content=""/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <script> var baseUrl = "{{url('/')}}"; </script>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <script>
+        var baseUrl = "{{ url('/') }}";
+    </script>
     {!! includeFavicon() !!}
     {!! includeFonts() !!}
-    @foreach(getGlobalAssets('css') as $path)
+    @foreach (getGlobalAssets('css') as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
     @endforeach
-    @foreach(getVendors('css') as $path)
+    @foreach (getVendors('css') as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
     @endforeach
-    @foreach(getCustomCss() as $path)
+    @foreach (getCustomCss() as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
     @endforeach
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
@@ -25,28 +29,35 @@
     @stack('styles')
     @livewireStyles
 </head>
+
 <body {!! printHtmlClasses('body') !!} {!! printHtmlAttributes('body') !!}>
-@include('partials/theme-mode/_init')
-@yield('content')
-@foreach(getGlobalAssets() as $path)
-    {!! sprintf('<script src="%s"></script>', asset($path)) !!}
-@endforeach
-@foreach(getVendors('js') as $path)
-    {!! sprintf('<script src="%s"></script>', asset($path)) !!}
-@endforeach
-@foreach(getCustomJs() as $path)
-    {!! sprintf('<script src="%s"></script>', asset($path)) !!}
-@endforeach
-<script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    @include('partials/theme-mode/_init')
+    @yield('content')
+    @foreach (getGlobalAssets() as $path)
+        {!! sprintf('<script src="%s"></script>', asset($path)) !!}
+    @endforeach
+    @foreach (getVendors('js') as $path)
+        {!! sprintf('<script src="%s"></script>', asset($path)) !!}
+    @endforeach
+    @foreach (getCustomJs() as $path)
+        {!! sprintf('<script src="%s"></script>', asset($path)) !!}
+    @endforeach
+    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 
-@stack('scripts')
+    @stack('scripts')
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging.js";
+    <script type="module">
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import {
+            getMessaging,
+            getToken,
+            onMessage
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging.js";
 
-      // Firebase Configuration
+        // Firebase Configuration
         const firebaseConfig = {
             apiKey: "AIzaSyA6nyamlB7Nu6AdoVdfnpxRQjayuohOTpI",
             authDomain: "ams1-a8312.firebaseapp.com",
@@ -57,237 +68,255 @@
             measurementId: "G-8V7NZ7KZQY"
         };
 
-    const app = initializeApp(firebaseConfig);
-    const messaging = getMessaging(app);
+        const app = initializeApp(firebaseConfig);
+        const messaging = getMessaging(app);
 
-    // Request permission and get the token
-    async function requestPermission() {
-        try {
-            const token = await getToken(messaging, { vapidKey: "BOhZfnUqgl3aJKb_iHmtLhGP0i_aBP3A1T7TFf8M2lAQOqqMTbf-0RegTrV9QxLlpCTyVwy0DVBo8Nm8q-C-11E" });
-            console.log("FCM Token:", token);
-        } catch (err) {
-            console.error("Error getting FCM token:", err);
+        // Request permission and get the token
+        async function requestPermission() {
+            try {
+                const token = await getToken(messaging, {
+                    vapidKey: "BOhZfnUqgl3aJKb_iHmtLhGP0i_aBP3A1T7TFf8M2lAQOqqMTbf-0RegTrV9QxLlpCTyVwy0DVBo8Nm8q-C-11E"
+                });
+
+                fetch("/update-fcm-token", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content"), // CSRF Token
+                        },
+                        credentials: "include",
+                        body: JSON.stringify({
+                            fcm_token: token
+                        }),
+                    })
+                    .then(response => response.json())
+                    .then(data => console.log("FCM Token Updated:", data))
+                    .catch(error => console.error("Error:", error));
+                console.log("FCM Token:", token);
+            } catch (err) {
+                console.error("Error getting FCM token:", err);
+            }
         }
-    }
-    
-
-    requestPermission();
-
-    // Listen for messages
-    onMessage(messaging, (payload) => {
-        console.log("New message received:", payload.notification);
-        toastr.success(payload.notification.body, payload.notification.title);
-    });
-    
 
 
+        requestPermission();
 
-</script>
- <script>
-            $(document).ready(function(){
-        $(".modal .modal-content").draggable({
-            handle: ".modal-header"
+        // Listen for messages
+        onMessage(messaging, (payload) => {
+            console.log("New message received:", payload.notification);
+            toastr.success(payload.notification.body, payload.notification.title);
         });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $(".modal .modal-content").draggable({
+                handle: ".modal-header"
+            });
 
-        // Reset modal position when it is opened
-        $('.modal').on('show.bs.modal', function () {
-            $(this).find('.modal-content').css({
-                top: '',
-                left: ''
+            // Reset modal position when it is opened
+            $('.modal').on('show.bs.modal', function() {
+                $(this).find('.modal-content').css({
+                    top: '',
+                    left: ''
+                });
             });
         });
-    });
-    $('.datepicker').datetimepicker({
-        format:'Y-m-d',
-        timepicker:false
-    });
+        $('.datepicker').datetimepicker({
+            format: 'Y-m-d',
+            timepicker: false
+        });
 
-    $(".datetimepicker").datetimepicker({
-        format:'Y-m-d H:i',
-        step:5,
-    });
-    function initDateTimePicker() {
-        $(".datetimepicker-input").datetimepicker({
-            format:'Y-m-d H:i',
+        $(".datetimepicker").datetimepicker({
+            format: 'Y-m-d H:i',
             step: 5,
-            closeOnDateSelect: true,
-            onChangeDateTime: function(ct, $i) {
-                var formattedDate = moment(ct).format("DD H:mm");
-                if (formattedDate !== "Invalid date") {
-                    $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
-                }
-                $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
-                $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-                $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
-            }
         });
-    }
-    initDateTimePicker();
-    document.addEventListener('livewire:load', () => {
-        Livewire.on('success', (message) => {
-            toastr.success(message);
-        });
-        Livewire.on('error', (message) => {
-            toastr.error(message);
-        });
-        Livewire.on('swal', (message, icon, confirmButtonText) => {
-            if (typeof icon === 'undefined') {
-                icon = 'success';
-            }
-            if (typeof confirmButtonText === 'undefined') {
-                confirmButtonText = 'Ok, got it!';
-            }
-            Swal.fire({
-                text: message,
-                icon: icon,
-                buttonsStyling: false,
-                confirmButtonText: confirmButtonText,
-                customClass: {
-                    confirmButton: 'btn btn-primary'
+
+        function initDateTimePicker() {
+            $(".datetimepicker-input").datetimepicker({
+                format: 'Y-m-d H:i',
+                step: 5,
+                closeOnDateSelect: true,
+                onChangeDateTime: function(ct, $i) {
+                    var formattedDate = moment(ct).format("DD H:mm");
+                    if (formattedDate !== "Invalid date") {
+                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                    }
+                    $(this).parent().find('.datetimepicker-view.active').css({
+                        'display': 'flex',
+                        'align-items': 'center'
+                    });
+                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
                 }
             });
+        }
+        initDateTimePicker();
+        document.addEventListener('livewire:load', () => {
+            Livewire.on('success', (message) => {
+                toastr.success(message);
+            });
+            Livewire.on('error', (message) => {
+                toastr.error(message);
+            });
+            Livewire.on('swal', (message, icon, confirmButtonText) => {
+                if (typeof icon === 'undefined') {
+                    icon = 'success';
+                }
+                if (typeof confirmButtonText === 'undefined') {
+                    confirmButtonText = 'Ok, got it!';
+                }
+                Swal.fire({
+                    text: message,
+                    icon: icon,
+                    buttonsStyling: false,
+                    confirmButtonText: confirmButtonText,
+                    customClass: {
+                        confirmButton: 'btn btn-primary'
+                    }
+                });
+            });
         });
-    });
-    
 
 
-//     document.addEventListener('DOMContentLoaded', function() {
-//     let activityTimeout;
-//     const inactivityTime = 30 * 60 * 1000;
-//     let lastActivityTime = new Date().getTime();
-    
-//     // Create modal elements
-//     const modalDiv = document.createElement('div');
-//     modalDiv.style.cssText = `
-//         display: none;
-//         position: fixed;
-//         top: 0;
-//         left: 0;
-//         width: 100%;
-//         height: 100%;
-//         background-color: rgba(0, 0, 0, 0.5);
-//         z-index: 1000;
-//     `;
 
-//     const modalContent = document.createElement('div');
-//     modalContent.style.cssText = `
-//         position: fixed;
-//         top: 50%;
-//         left: 50%;
-//         transform: translate(-50%, -50%);
-//         background-color: white;
-//         padding: 20px;
-//         border-radius: 5px;
-//         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-//         width: 300px;
-//     `;
+        //     document.addEventListener('DOMContentLoaded', function() {
+        //     let activityTimeout;
+        //     const inactivityTime = 30 * 60 * 1000;
+        //     let lastActivityTime = new Date().getTime();
 
-//     const title = document.createElement('h3');
-//     title.textContent = 'Inactivity Alert';
-//     title.style.marginBottom = '15px';
+        //     // Create modal elements
+        //     const modalDiv = document.createElement('div');
+        //     modalDiv.style.cssText = `
+    //         display: none;
+    //         position: fixed;
+    //         top: 0;
+    //         left: 0;
+    //         width: 100%;
+    //         height: 100%;
+    //         background-color: rgba(0, 0, 0, 0.5);
+    //         z-index: 1000;
+    //     `;
 
-//     const message = document.createElement('p');
-//     message.textContent = 'You have been inactive for 30 minutes.';
-//     message.style.marginBottom = '20px';
+        //     const modalContent = document.createElement('div');
+        //     modalContent.style.cssText = `
+    //         position: fixed;
+    //         top: 50%;
+    //         left: 50%;
+    //         transform: translate(-50%, -50%);
+    //         background-color: white;
+    //         padding: 20px;
+    //         border-radius: 5px;
+    //         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    //         width: 300px;
+    //     `;
 
-//     const buttonContainer = document.createElement('div');
-//     buttonContainer.style.cssText = `
-//         display: flex;
-//         justify-content: flex-end;
-//         gap: 10px;
-//     `;
+        //     const title = document.createElement('h3');
+        //     title.textContent = 'Inactivity Alert';
+        //     title.style.marginBottom = '15px';
 
-//     const closeButton = document.createElement('button');
-//     closeButton.textContent = 'Close';
-//     closeButton.style.cssText = `
-//         padding: 8px 16px;
-//         border: 1px solid #ddd;
-//         background-color: #f8f9fa;
-//         border-radius: 4px;
-//         cursor: pointer;
-//     `;
+        //     const message = document.createElement('p');
+        //     message.textContent = 'You have been inactive for 30 minutes.';
+        //     message.style.marginBottom = '20px';
 
-//     const continueButton = document.createElement('button');
-//     continueButton.textContent = 'Continue Session';
-//     continueButton.style.cssText = `
-//         padding: 8px 16px;
-//         background-color: #007bff;
-//         color: white;
-//         border: none;
-//         border-radius: 4px;
-//         cursor: pointer;
-//     `;
+        //     const buttonContainer = document.createElement('div');
+        //     buttonContainer.style.cssText = `
+    //         display: flex;
+    //         justify-content: flex-end;
+    //         gap: 10px;
+    //     `;
 
-//     // Assemble modal
-//     buttonContainer.appendChild(closeButton);
-//     buttonContainer.appendChild(continueButton);
-//     modalContent.appendChild(title);
-//     modalContent.appendChild(message);
-//     modalContent.appendChild(buttonContainer);
-//     modalDiv.appendChild(modalContent);
-//     document.body.appendChild(modalDiv);
+        //     const closeButton = document.createElement('button');
+        //     closeButton.textContent = 'Close';
+        //     closeButton.style.cssText = `
+    //         padding: 8px 16px;
+    //         border: 1px solid #ddd;
+    //         background-color: #f8f9fa;
+    //         border-radius: 4px;
+    //         cursor: pointer;
+    //     `;
 
-//     // Modal functions
-//     function showModal() {
-//         modalDiv.style.display = 'block';
-//         localStorage.setItem('lastVisitedURL', window.location.href);
+        //     const continueButton = document.createElement('button');
+        //     continueButton.textContent = 'Continue Session';
+        //     continueButton.style.cssText = `
+    //         padding: 8px 16px;
+    //         background-color: #007bff;
+    //         color: white;
+    //         border: none;
+    //         border-radius: 4px;
+    //         cursor: pointer;
+    //     `;
 
-//     }
+        //     // Assemble modal
+        //     buttonContainer.appendChild(closeButton);
+        //     buttonContainer.appendChild(continueButton);
+        //     modalContent.appendChild(title);
+        //     modalContent.appendChild(message);
+        //     modalContent.appendChild(buttonContainer);
+        //     modalDiv.appendChild(modalContent);
+        //     document.body.appendChild(modalDiv);
 
-//     function hideModal() {
-//         // modalDiv.style.display = 'none';
-//          location.reload();
-//     }
+        //     // Modal functions
+        //     function showModal() {
+        //         modalDiv.style.display = 'block';
+        //         localStorage.setItem('lastVisitedURL', window.location.href);
 
-//     // Button event listeners
-//     closeButton.addEventListener('click', hideModal);
-//     continueButton.addEventListener('click', function() {
-//         hideModal();
-//         resetActivityTimer();
-//     });
+        //     }
 
-//     function resetActivityTimer() {
-//         clearTimeout(activityTimeout);
-//         lastActivityTime = new Date().getTime();
-        
-//         activityTimeout = setTimeout(function() {
-//             const currentTime = new Date().getTime();
-//             if (currentTime - lastActivityTime >= inactivityTime) {
-//                 showModal();
-                
-//                 // Optional: Still ping the server to update activity
-//                 fetch('/update-activity', {
-//                     method: 'POST',
-//                     headers: {
-//                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-//                         'Accept': 'application/json',
-//                     }
-//                 });
-//             }
-//         }, inactivityTime);
-//     }
+        //     function hideModal() {
+        //         // modalDiv.style.display = 'none';
+        //          location.reload();
+        //     }
 
-//     // Reset timer on specific user activities only
-//     ['click', 'keypress', 'scroll', 'touchstart'].forEach(event => {
-//         document.addEventListener(event, function() {
-//             // Only reset if enough time has passed since last reset (e.g., 1 minute)
-//             if (new Date().getTime() - lastActivityTime >= 60000) {
-//                 resetActivityTimer();
-//             }
-//         });
-//     });
+        //     // Button event listeners
+        //     closeButton.addEventListener('click', hideModal);
+        //     continueButton.addEventListener('click', function() {
+        //         hideModal();
+        //         resetActivityTimer();
+        //     });
 
-//     // Close modal when clicking outside
-//     modalDiv.addEventListener('click', function(event) {
-//         if (event.target === modalDiv) {
-//             hideModal();
-//         }
-//     });
+        //     function resetActivityTimer() {
+        //         clearTimeout(activityTimeout);
+        //         lastActivityTime = new Date().getTime();
 
-//     // Initial setup
-//     resetActivityTimer();
-// });
-</script>
-@livewireScripts
+        //         activityTimeout = setTimeout(function() {
+        //             const currentTime = new Date().getTime();
+        //             if (currentTime - lastActivityTime >= inactivityTime) {
+        //                 showModal();
+
+        //                 // Optional: Still ping the server to update activity
+        //                 fetch('/update-activity', {
+        //                     method: 'POST',
+        //                     headers: {
+        //                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+        //                         'Accept': 'application/json',
+        //                     }
+        //                 });
+        //             }
+        //         }, inactivityTime);
+        //     }
+
+        //     // Reset timer on specific user activities only
+        //     ['click', 'keypress', 'scroll', 'touchstart'].forEach(event => {
+        //         document.addEventListener(event, function() {
+        //             // Only reset if enough time has passed since last reset (e.g., 1 minute)
+        //             if (new Date().getTime() - lastActivityTime >= 60000) {
+        //                 resetActivityTimer();
+        //             }
+        //         });
+        //     });
+
+        //     // Close modal when clicking outside
+        //     modalDiv.addEventListener('click', function(event) {
+        //         if (event.target === modalDiv) {
+        //             hideModal();
+        //         }
+        //     });
+
+        //     // Initial setup
+        //     resetActivityTimer();
+        // });
+    </script>
+    @livewireScripts
 </body>
+
 </html>
