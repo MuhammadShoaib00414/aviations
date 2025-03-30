@@ -737,7 +737,7 @@ function extractFlightData (htmlString) {
  
 
         
-function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", callBack = () => { console.log("API Call") }) {
+function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => { console.log("API Call") }) {
         
         let isDragging = false;
         let activeElement = null;
@@ -789,23 +789,27 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
 
 
         document.querySelectorAll(".timeline-groups-text").forEach(element => {
-            
-            element.setAttribute("data-old_style", element.getAttribute("style") || "");
 
-            element.addEventListener("mousedown", (e) => {
-                isDragging = true;
-                activeElement = element;
-                offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
-                activeElement.style.cursor = "grabbing";
-                initialTop = activeElement.offsetTop;
+            if (element.querySelector(".item-line")) {
+                
+                element.setAttribute("data-old_style", element.getAttribute("style") || "");
 
-                MOVED_CAN_CALL_API = false; // Reset before dragging starts
-                element.setAttribute("data-original-style", element.style.cssText);
+                element.addEventListener("mousedown", (e) => {
+                    isDragging = true;
+                    activeElement = element;
+                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
+                    activeElement.style.cursor = "grabbing";
+                    initialTop = activeElement.offsetTop;
 
-            });
+                    MOVED_CAN_CALL_API = false; // Reset before dragging starts
+                    element.setAttribute("data-original-style", element.style.cssText);
+                });
 
-            originalStyle = element.style;
-            element.getAttribute("data-style", originalStyle);
+                originalStyle = element.style;
+                element.getAttribute("data-style", originalStyle);
+            } else {
+                console.log("drag not allow");
+            }
         });
 
         document.addEventListener("mousemove", (e) => {
