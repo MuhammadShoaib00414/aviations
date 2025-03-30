@@ -852,10 +852,15 @@ function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => 
 
                     let employee_id = null
                     let droppedOnElement = document.elementFromPoint(e.clientX, e.clientY);
-                    if (droppedOnElement) {
+                    let hasId = droppedOnElement.getAttribute("data-id");
+                    
+                    if(hasId) {
                         let droppedOnClass = droppedOnElement.className;
                         employee_id = droppedOnElement.getAttribute("data-id");
                         console.log("Dropped on", droppedOnClass);
+                    } else {
+                        let hasChild = droppedOnElement.querySelector(".item-employee");
+                            droppedOnElement = hasChild;
                     }
                 
                     
