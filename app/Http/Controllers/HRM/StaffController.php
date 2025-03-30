@@ -4163,10 +4163,7 @@ class StaffController extends Controller
         return view('pages.apps.hr-module.staff-list.upload-staff');
     }
 
-    public
-    function storeUploadStaff(
-        Request $request
-    ) {
+    public function storeUploadStaff(Request $request) {
 
         $staffData = Excel::toArray(new StaffImport, $request->file('file'));
 

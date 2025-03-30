@@ -44,10 +44,14 @@
         }
 
         tr:has(td .child-row) {
-    background-color: #64bcdf !important;
+    background-color: #ffffff !important;
+    border: 0px solid #ddd !important;
+    color: green !important;
+    font-style: italic
 }
-        tr:has(td .parent-row) {
-    background-color: #bdebff !important;
+tr:has(td .parent-row) {
+    background-color: #ece588 !important;
+    border: 0px solid #ddd !important;
 }
 
     </style>

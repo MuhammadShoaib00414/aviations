@@ -49,6 +49,7 @@ Route::get('/staff-sequence/change-row', [StaffWatchController::class, 'changeRo
 Route::post('/staff-sequence/change-row-update', [StaffWatchController::class, 'changeRowUpdate'])->name('changeRowUpdate');
 Route::post('/staff-sequence-draff', [StaffWatchController::class, 'staffSequenceDraff'])->name('staffSequenceDraff');
 Route::post('/staff-sequence-auto-assign', [StaffWatchController::class, 'staffSequenceAutoAssign'])->name('staffSequenceAutoAssign');
+Route::post('/assign-employeeLineDrag', [StaffWatchController::class, 'employeeLineDrag'])->name('employeeLineDrag');
 
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');

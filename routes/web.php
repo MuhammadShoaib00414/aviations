@@ -170,7 +170,7 @@ Route::get('email-test', function () {
                 'airline_id' => $flight->airline_id,
                 'airport_id' => $handling_airport_id
             ])->first();
-            
+
 
             if (!empty($EmailNotificationFhr)) {
                 $details = [
@@ -569,6 +569,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Upload Staff
         Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
         Route::post('hr/staff/upload', [StaffController::class, 'storeUploadStaff'])->name('staff.upload');
+
+        Route::get('upload-aircraft', [AircraftController::class, 'uploadAircraft']);
+        Route::post('aircraft-imports', [AircraftController::class, 'storeUploadAircraft']);
+
+
+
 
         Route::delete('/hr/lastlogin/{id}', [StaffController::class, 'logindestroy'])->name('employee.logindestroy');
 
