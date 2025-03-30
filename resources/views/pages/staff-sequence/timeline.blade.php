@@ -894,7 +894,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
                                     var airport     = jQuery('#airport').val();
                                     customMethod(inputDate, airlines, airport);
 
-                                    elementToUpdate.setAttribute("style", element.getAttribute("data-old_style") || "");
+                                    // elementToUpdate.setAttribute("style", elementToUpdate.getAttribute("data-old_style") || "");
 
                                     toastr.success("Success", "Roster created successfully.", 'Success');
 
