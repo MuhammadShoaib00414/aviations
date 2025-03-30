@@ -1,12 +1,24 @@
 <!--begin::Navbar-->
 <div class="app-navbar flex-shrink-0">
     <div class="app-navbar-item ms-1 ms-md-4">
-        <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-25px h-30px position-relative"
-            data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent"
-            data-kt-menu-placement="bottom-end"><i class="fa-solid fa-bell fs-2" style="color: gray !important"></i>  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-light">
-                9
-                <span class="visually-hidden">unread messages</span>
-              </span> <span class="pulse-ring"></span></div>
+        <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px"
+            id="notification-bell"
+            data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
+            data-kt-menu-attach="parent"
+            data-kt-menu-placement="bottom-end">
+            <i class="fa-solid fa-bell fs-2" style="color: gray !important">
+                <span id="notification-count"
+                class="badge rounded-pill bg-danger"
+                style="position: absolute; top: 20px; margin-left: 10px; font-size: 10px; padding: 4px 6px; min-width: 18px; color:aliceblue; display: none;">
+                0
+            </span>
+            </i>
+    
+            <!-- Notification Counter -->
+
+    
+            <span class="pulse-ring"></span>
+        </div>
         @include('partials/menus/_menu-2')
     </div>
     <div class="app-navbar-item ms-1 ms-md-4">
@@ -42,6 +54,42 @@
     </div>
 </div>
 <!--end::Navbar-->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        function updateNotificationCount() {
+            fetch("{{ route('admin.user.notifications.unread') }}")
+                .then(response => response.json())
+                .then(data => {
+                    let countSpan = document.getElementById("notification-count");
+
+                    if (data.unread_count > 0) {
+                        countSpan.innerText = data.unread_count;
+                        countSpan.style.display = "inline-block"; // Show badge
+                    } else {
+                        countSpan.style.display = "none"; // Hide badge if no new notifications
+                    }
+                })
+                .catch(error => console.error("Error fetching notification count:", error));
+        }
+
+        updateNotificationCount(); // Fetch on page load
+
+        setInterval(updateNotificationCount, 30000); // Refresh every 30 seconds
+    });
+</script>
+<script>
+    document.getElementById("notification-bell").addEventListener("click", function () {
+        fetch("{{ route('admin.user.notifications.unread') }}", {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                "Content-Type": "application/json"
+            }
+        }).then(() => {
+            document.getElementById("notification-count").style.display = "none"; // Hide count
+        });
+    });
+</script>
 <script>
     var initAbsoluteDropdown = function(context) {
         var dropdownMenu;

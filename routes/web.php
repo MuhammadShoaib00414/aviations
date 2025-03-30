@@ -3,6 +3,7 @@
 use Carbon\Carbon;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use App\Mail\DelayNotificationMail;
 use Flasher\Laravel\Facade\Flasher;
@@ -43,10 +44,12 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
+use App\Http\Controllers\Api\ScrapperController;
 use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
@@ -61,13 +64,12 @@ use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
+
 use App\Http\Controllers\Admin\AttendaceController;
-use App\Http\Controllers\Api\ScrapperController;
+
+
 use App\Http\Controllers\Admin\LeaveTypeController;
-
 use App\Http\Controllers\HRM\DesignationController;
-
-
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
@@ -75,33 +77,32 @@ use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
 use App\Http\Controllers\Admin\FlightWatchController;
+
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
-
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
+
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
-
 use App\Http\Controllers\Admin\PublicHolidayController;
+
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 
+
 use App\Http\Controllers\Admin\LeaveHierarchyController;
+
 use App\Http\Controllers\EmailNotificationFhrController;
-
-
 use App\Http\Controllers\StaffModulePermissionController;
-
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+
+
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-
-
-use Illuminate\Http\Request;
 
 
 
@@ -199,7 +200,8 @@ Route::get('email-test', function () {
 //    }
 //});
 
-
+Route::post('/update-fcm-token', [UserController::class, 'updateFcmToken'])
+    ->middleware('auth');
 
 Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
 Route::get('/user/{id}/logs', [UserManagementController::class, 'showUserLogs'])->name('usercheck.logs');
@@ -883,6 +885,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Aircraft-Demo', 'pages.apps.aircraft-demo.index');
         Route::view('/CPM-Demo', 'pages.apps.aircraft-demo.CPM');
         Route::view('/all-notifications', 'pages.apps.notification.index');
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::get('/user/notifications', [NotificationController::class, 'getUserNotifications'])->name('user.notifications');
+        Route::get('/user/notifications/unread-count', [NotificationController::class, 'getUnreadNotificationCount'])->name('user.notifications.unread');
 
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
 
