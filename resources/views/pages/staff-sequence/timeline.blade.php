@@ -733,180 +733,148 @@ function extractFlightData (htmlString) {
 //     return response
 // }
 
-
- 
-
-        
 function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => { console.log("API Call") }) {
-        
-        let isDragging = false;
-        let activeElement = null;
-        let offsetY = 0;
-        let lastTopValue = 0;
-        let scrollSpeed = 10;
-        let scrollInterval = null;
-        let MOVED_CAN_CALL_API = false;
-        
-        let initialTop = null; // Store initial Y position
-        let positionUpdateInterval = null;
-        let originalStyle = null
+    
+    let isDragging = false;
+    let activeElement = null;
+    let offsetY = 0;
+    let lastTopValue = 0;
+    let scrollSpeed = 10;
+    let scrollInterval = null;
+    let MOVED_CAN_CALL_API = false;
+    
+    let initialTop = null;
+    let positionUpdateInterval = null;
+    let originalStyle = null;
 
-        function updateElementPosition(clientY) {
-            if (activeElement) {
-                activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
-            }
+    function updateElementPosition(clientY) {
+        if (activeElement) {
+            activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
         }
+    }
 
+    function startScrolling(speed) {
+        if (scrollInterval) return;
+
+        scrollInterval = setInterval(() => {
+            window.scrollBy(0, speed);
+        }, 20);
+
+        if (!positionUpdateInterval) {
+            positionUpdateInterval = setInterval(() => {
+                if (activeElement) {
+                    updateElementPosition(activeElement.getBoundingClientRect().top);
+                }
+            }, 10);
+        }
+    }
+
+    function stopScrolling() {
+        if (scrollInterval) {
+            clearInterval(scrollInterval);
+            scrollInterval = null;
+        }
+        if (positionUpdateInterval) {
+            clearInterval(positionUpdateInterval);
+            positionUpdateInterval = null;
+        }
+    }
+
+    document.querySelectorAll(".timeline-groups-text").forEach(element => {
         
-        function startScrolling(speed) {
-            if (scrollInterval) return;
-
-            scrollInterval = setInterval(() => {
-                window.scrollBy(0, speed);
-            }, 20);
-
-            // Keep updating the element's position while scrolling
-            if (!positionUpdateInterval) {
-                positionUpdateInterval = setInterval(() => {
-                    if (activeElement) {
-                        updateElementPosition(activeElement.getBoundingClientRect().top);
-                    }
-                }, 10);
-            }
-        }
-
-
-        function stopScrolling() {
-            if (scrollInterval) {
-                clearInterval(scrollInterval);
-                scrollInterval = null;
-            }
-            if (positionUpdateInterval) {
-                clearInterval(positionUpdateInterval);
-                positionUpdateInterval = null;
-            }
-        }
-
-
-        document.querySelectorAll(".timeline-groups-text").forEach(element => {
-
-            if (element.querySelector(".item-line")) {
-                
-                element.setAttribute("data-old_style", element.getAttribute("style") || "");
-
-                element.addEventListener("mousedown", (e) => {
-                    isDragging = true;
-                    activeElement = element;
-                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
-                    activeElement.style.cursor = "grabbing";
-                    initialTop = activeElement.offsetTop;
-
-                    MOVED_CAN_CALL_API = false; // Reset before dragging starts
-                    element.setAttribute("data-original-style", element.style.cssText);
-                });
-
-                originalStyle = element.style;
-                element.getAttribute("data-style", originalStyle);
-            } else {
-                console.log("drag not allow");
-            }
-        });
-
-        document.addEventListener("mousemove", (e) => {
-            if (!isDragging || !activeElement) return;
+        if (element.querySelector(".item-line")) {
             
-            
-            activeElement.style.opacity = 0.5;
-            
-            updateElementPosition(e.clientY);
+            element.setAttribute("data-old_style", element.getAttribute("style") || "");
 
-            // MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
-            // if (MOVED_CAN_CALL_API) {
-            //     console.log("🚨 Called API!");
-            // }
+            function handleMouseDown(e) {
+                if (isDragging) return; // 🔥 Prevent multiple drags
 
-            
-             // Auto-scroll logic
-            let DistanceBeforeScrolling = 50;
-            let mouseY = e.clientY;
+                isDragging = true;
+                activeElement = element;
+                offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                activeElement.style.cursor = "grabbing";
+                initialTop = activeElement.offsetTop;
 
-            if (mouseY <= DistanceBeforeScrolling) {
-                startScrolling(-scrollSpeed);
-            } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
-                startScrolling(scrollSpeed);
-            } else {
-                stopScrolling();
+                MOVED_CAN_CALL_API = false;
+                element.setAttribute("data-original-style", element.style.cssText);
+
+                // ✅ Remove old event listener before adding a new one
+                document.removeEventListener("mouseup", handleMouseUp);
+                document.addEventListener("mouseup", handleMouseUp);
             }
 
-            
-        });
+            function handleMouseUp(e) {
+                if (!isDragging || !activeElement) return;
 
-        document.addEventListener("mouseup", (e) => {
-            
-            if (isDragging && activeElement) {
+                isDragging = false;
                 activeElement.style.cursor = "grab";
                 lastTopValue = activeElement.offsetTop;
-                let elementToUpdate = activeElement; 
+                let elementToUpdate = activeElement;
 
                 elementToUpdate.style.opacity = 0.2;
+                elementToUpdate.style.zIndex = "-1";
 
-                    let employee_id = null
-                    let droppedOnElement = document.elementFromPoint(e.clientX, e.clientY);
-                    if (droppedOnElement) {
-                        let droppedOnClass = droppedOnElement.className;
-                        employee_id = droppedOnElement.getAttribute("data-id");
-                        console.log("Dropped on", droppedOnClass);
+                let employee_id = null;
+                let hasChild = null;
+                let droppedOnElement = document.elementFromPoint(e.clientX, e.clientY);
+
+                if (droppedOnElement) {
+                    let hasId = droppedOnElement.getAttribute("data-id");
+
+
+                    if (hasId) {
+                        employee_id = hasId;
+                    } else {
+                        hasChild = droppedOnElement.querySelector(".item-employee");
+                        if (hasChild) {
+                            employee_id = hasChild.getAttribute("data-id");
+                        }
                     }
-                
+
                     
-                // if (!MOVED_CAN_CALL_API) {
-                //     console.log("Drag moved too little, skipping API call.");
-                //     return;
-                // }
-             
+                    console.log("droppedOnElement", droppedOnElement);
+                    console.log("hasChild", hasChild)
+                    console.log("employee_id", employee_id)
+                }
+
                 setTimeout(() => {
                     if (elementToUpdate) {
                         elementToUpdate.style.top = `${lastTopValue}px`;
                         elementToUpdate.style.opacity = 1;
-                        
-                        // Restore original style properly
+                        elementToUpdate.style.zIndex = "1";
                         elementToUpdate.style.cssText = elementToUpdate.getAttribute("data-original-style");
 
+                        if (!employee_id) {
+                            console.warn("No matching employee found, skipping API request.");
+                            return;
+                        }
 
-                    if (!employee_id) {
-                        console.warn("No matching employee found, skipping API request.");
-                        return;
-                    }
+                        if (MOVED_CAN_CALL_API) return; // 🔥 Ensures API is called only once
+                        MOVED_CAN_CALL_API = true;
 
-                    
                         let payload = {
                             airport_id: $("#select2-data-airport").val(),
                             department_id: $("#group_id").val(),
-                            //airline_id: $("#airline").val(),
                             date: $(".dateFilter").val(),
                             employee_id: employee_id,
                             ...extractFlightData(elementToUpdate)
                         };
 
-                        MOVED_CAN_CALL_API = true;
-                        MOVED_CAN_CALL_API && $.ajax({
+                        $.ajax({
                             type: "POST",
                             url: "{{url('api/assign-employeeLineDrag')}}",
                             data: payload,
                             success: function (response) {
                                 if (response.success) {
-                                    console.log("done")
-                                    var inputDate   = $(".dateFilter").val();
-                                    var airlines    = jQuery('#airline').val();
-                                    var airport     = jQuery('#airport').val();
+                                    console.log("done");
+                                    let inputDate = $(".dateFilter").val();
+                                    let airlines = $("#airline").val();
+                                    let airport = $("#airport").val();
                                     customMethod(inputDate, airlines, airport);
 
-                                    // elementToUpdate.setAttribute("style", elementToUpdate.getAttribute("data-old_style") || "");
-
                                     toastr.success("Success", "Roster created successfully.", 'Success');
-
-                                    MOVED_CAN_CALL_API = false;
                                     
+                                    // MOVED_CAN_CALL_API = false; // 🔥 Reset for next drag
                                 }
                             },
                             error: function (error) {
@@ -914,15 +882,44 @@ function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => 
                                 MOVED_CAN_CALL_API = false;
                             }
                         });
-                        
                     }
-                }, 500);
+                }, 1000);
 
                 activeElement = null;
+
+                // ✅ Remove `mouseup` event after execution
+                document.removeEventListener("mouseup", handleMouseUp);
             }
-            isDragging = false;
-        });     
-    }
+
+            element.addEventListener("mousedown", handleMouseDown);
+        } else {
+            console.log("drag not allowed");
+        }
+    });
+
+    document.addEventListener("mousemove", (e) => {
+        if (!isDragging || !activeElement) return;
+
+        activeElement.style.opacity = 0.5;
+        updateElementPosition(e.clientY);
+
+        let DistanceBeforeScrolling = 50;
+        let mouseY = e.clientY;
+
+        if (mouseY <= DistanceBeforeScrolling) {
+            startScrolling(-scrollSpeed);
+        } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+            startScrolling(scrollSpeed);
+        } else {
+            stopScrolling();
+        }
+    });
+}
+
+
+
+
+
 
 </script>
 
