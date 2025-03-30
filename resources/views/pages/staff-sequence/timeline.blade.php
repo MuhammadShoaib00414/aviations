@@ -7,6 +7,12 @@
         -ms-user-select: none;
             user-select: none;
         }
+ 
+ .timeline-groups-text {
+    display: inline-block;
+    width: 100%;
+    padding: 2px 8px;
+}
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mb-0">
@@ -740,6 +746,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
         
         let initialTop = null; // Store initial Y position
         let positionUpdateInterval = null;
+        let originalStyle = null
 
         function updateElementPosition(clientY) {
             if (activeElement) {
@@ -779,30 +786,37 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
 
 
         document.querySelectorAll(".timeline-groups-text").forEach(element => {
+            
+            element.setAttribute("data-old_style", element.getAttribute("style") || "");
+
             element.addEventListener("mousedown", (e) => {
                 isDragging = true;
                 activeElement = element;
-               
                 offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
-                // offsetY = e.clientY - activeElement.offsetTop;
                 activeElement.style.cursor = "grabbing";
-
                 initialTop = activeElement.offsetTop;
+
+                MOVED_CAN_CALL_API = false; // Reset before dragging starts
+                element.setAttribute("data-original-style", element.style.cssText);
+
             });
+
+            originalStyle = element.style;
+            element.getAttribute("data-style", originalStyle);
         });
 
         document.addEventListener("mousemove", (e) => {
             if (!isDragging || !activeElement) return;
+            
+            
             activeElement.style.opacity = 0.5;
-            // activeElement.style.top = (e.clientY - offsetY) + "px";
-            updateElementPosition(e.clientY); // Call separate function
+            
+            updateElementPosition(e.clientY);
 
-
-
-            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
-            if (MOVED_CAN_CALL_API) {
-                console.log("🚨 Called API!");
-            }
+            // MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+            // if (MOVED_CAN_CALL_API) {
+            //     console.log("🚨 Called API!");
+            // }
 
             
              // Auto-scroll logic
@@ -836,20 +850,20 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
                         employee_id = droppedOnElement.getAttribute("data-id");
                         console.log("Dropped on", droppedOnClass);
                     }
-
-                if (!MOVED_CAN_CALL_API) {
-                    console.log("Drag moved too little, skipping API call.");
-                    return;
-                }
+                
+                    
+                // if (!MOVED_CAN_CALL_API) {
+                //     console.log("Drag moved too little, skipping API call.");
+                //     return;
+                // }
              
                 setTimeout(() => {
                     if (elementToUpdate) {
                         elementToUpdate.style.top = `${lastTopValue}px`;
                         elementToUpdate.style.opacity = 1;
-                        elementToUpdate.style.color = `white`;
-                        console.log(elementToUpdate, "Style applied after 2 seconds!");
                         
-                    console.log("Checking intersection...");
+                        // Restore original style properly
+                        elementToUpdate.style.cssText = elementToUpdate.getAttribute("data-original-style");
 
 
                     if (!employee_id) {
@@ -857,6 +871,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
                         return;
                     }
 
+                    
                         let payload = {
                             airport_id: $("#select2-data-airport").val(),
                             department_id: $("#group_id").val(),
@@ -866,6 +881,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
                             ...extractFlightData(elementToUpdate)
                         };
 
+                        MOVED_CAN_CALL_API = true;
                         MOVED_CAN_CALL_API && $.ajax({
                             type: "POST",
                             url: "{{url('api/assign-employeeLineDrag')}}",
@@ -877,11 +893,18 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
                                     var airlines    = jQuery('#airline').val();
                                     var airport     = jQuery('#airport').val();
                                     customMethod(inputDate, airlines, airport);
+
+                                    elementToUpdate.setAttribute("style", element.getAttribute("data-old_style") || "");
+
                                     toastr.success("Success", "Roster created successfully.", 'Success');
+
+                                    MOVED_CAN_CALL_API = false;
+                                    
                                 }
                             },
                             error: function (error) {
                                 console.error("Error:", error);
+                                MOVED_CAN_CALL_API = false;
                             }
                         });
                         
@@ -894,5 +917,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text.timeline-groups", c
         });     
     }
 
-    </script>
+</script>
+
+
 @endpush
