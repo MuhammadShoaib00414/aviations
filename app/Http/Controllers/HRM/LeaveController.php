@@ -330,11 +330,13 @@ class LeaveController extends Controller
             }
             $user = auth()->user();
             $device_token = $user->fcm_token;
+            $employee_id = HRMEmployee::where('user_id', $user->id)->first();
             $response = $this->firebaseService->sendNotification('Leave Management', 'You Have Applied Leave From ' . $request->start_dates . ' to ' . $request->end_dates, $device_token);
             Notification::create([
                 'user_id' => auth()->id(),
                 'title' => 'Leave Management',
                 'notification' => 'You Have Applied Leave From ' . $request->start_dates . ' to ' . $request->end_dates,
+                'url' => url('/hr/profileview/'.encrypt($employee_id->id)),
                 'document' => null,
             ]);
             return redirect()->back()->with('success', 'Leave successfully created.');

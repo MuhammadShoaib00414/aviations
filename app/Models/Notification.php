@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Notification extends Model
 {
     use HasFactory;
-    
-    protected $fillable = ['user_id', 'title', 'notification', 'document'];
+
+    protected $fillable = ['user_id', 'title', 'notification', 'document','url','read_at'];
 
     public function user()
     {
