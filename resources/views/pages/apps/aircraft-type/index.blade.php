@@ -50,19 +50,21 @@
     left: 60px;
     z-index: 1;
 }
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), /* IATA */
-.dataTables_scrollBody td:nth-of-type(3) {
+.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), 
+/* IATA */
+ .dataTables_scrollBody td:nth-of-type(3) {
     position: sticky;
-    left: 260px; 
+    /* left: 260px;  */
     z-index: 1;
 }
 
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3), /* ICAO */
+.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),
+/* ICAO */
 .dataTables_scrollBody td:nth-of-type(4) {
     position: sticky;
-    left: 330px;
+    /* left: 330px; */
     z-index: 1;
-}
+} 
 
 /* Ensure alternating row colors remain in DataTable */
 .dataTables_scrollBody tr:nth-child(even) td {
@@ -420,6 +422,8 @@
 
     @push('scripts')
         <script>
+
+
             $(document).ready(function() {
                 $('#airline_id').select2({
                     dropdownParent: $('#addAircraftTypeModal'),
@@ -985,6 +989,32 @@
                 var container = $('.data-table .table-responsive');
                 container.scrollLeft(container.scrollLeft() + 100);
             });
+
+            $(document).ready(function () {
+    // Wait until DataTable initializes
+    setTimeout(function () {
+        function updateStickyColumns() {
+            let nameColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1)');
+            let iataColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2)');
+
+            if (nameColumn.length && iataColumn.length) {
+                let nameWidth = nameColumn.outerWidth();
+                let iataWidth = iataColumn.outerWidth();
+                console.log(nameWidth);
+                // $('.dataTables_scrollHead tr:first-child th:nth-of-type(2), .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),.dataTables_scrollBody td:nth-child(2), .dataTables_scrollBody th:nth-child(2) ').css('left', '60px');
+
+                $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), .dataTables_scrollBody td:nth-child(3)').css('left', (59+nameWidth) + 'px',);
+
+               $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),.dataTables_scrollBody td:nth-child(4)').css('left', (59 + nameWidth + iataWidth) + 'px');
+            }
+        }
+
+        // Run only after DataTable initializes
+        updateStickyColumns();
+        $(window).resize(updateStickyColumns);
+    }, 5000); // Delay to wait for DataTable
+});
+
         </script>
     @endpush
 </x-default-layout>
