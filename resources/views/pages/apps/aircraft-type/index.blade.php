@@ -22,8 +22,8 @@
             .dataTables_scrollHead {
     background-color: #fff;
     position: sticky !important;
-    top: 60px; /* Adjust this value to match your header height */
-    z-index: 999;
+    top: 5rem; /* Adjust this value to match your header height */
+    z-index: 89;
     left: 0;
 
 }
@@ -37,7 +37,7 @@
 {
     position: sticky !important;;
     left: 0;
-    z-index: 1 !important; 
+    z-index: 1; 
 } */
 
 /* Fix the second column if needed */
@@ -47,7 +47,7 @@
 .dataTables_scrollBody td:nth-child(2),
 .dataTables_scrollBody th:nth-child(2) {
     position: sticky;
-    left: 60px;
+    /* left: 60px; */
     z-index: 1;
 }
 .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), 
@@ -512,6 +512,7 @@
 
                 var canEdit = @json($canEdit);
                 var canDelete = @json($canDelete);
+                let rowCount = 1;
 
                 var ATtable = $('#aircraftTypeTable').DataTable({
                     "ajax": "{{ route('admin.aircraft-type.index') }}",
@@ -575,11 +576,13 @@
 
                     "columns": [
                         {
-                            "data": "DT_RowIndex",
-                            "orderable": false,
-
-                        },
-                        {
+                data: null,
+                name: 'serial',
+                orderable: false,
+                render: function(data, type, row, meta) {
+                    return meta.row + 1;
+                }
+            },                        {
                             "data": "name",
                             "class": "text-nowrap text-start",
                             "orderable": true,
@@ -675,6 +678,13 @@
                             }
                         }
                     ],
+                    drawCallback: function(settings) {
+            // Force renumbering after every draw (sorting, pagination, etc.)
+            var api = this.api();
+            api.column(0, {page:'current'}).nodes().each(function(cell, i) {
+                cell.innerHTML = i + 1;
+            });
+        },
                     initComplete: function() {
                         // Adjust header alignment after table is fully loaded
                         $(window).trigger('resize');
@@ -994,18 +1004,20 @@
     // Wait until DataTable initializes
     setTimeout(function () {
         function updateStickyColumns() {
+            let idColumnWidth = $('.dataTables_scrollHead tr:first-child th:first-of-type').outerWidth();
+// console.log("ID Column Width:", idColumnWidth);
             let nameColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1)');
             let iataColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2)');
 
             if (nameColumn.length && iataColumn.length) {
                 let nameWidth = nameColumn.outerWidth();
                 let iataWidth = iataColumn.outerWidth();
-                console.log(nameWidth);
+                // console.log(nameWidth);
                 // $('.dataTables_scrollHead tr:first-child th:nth-of-type(2), .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),.dataTables_scrollBody td:nth-child(2), .dataTables_scrollBody th:nth-child(2) ').css('left', '60px');
 
-                $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), .dataTables_scrollBody td:nth-child(3)').css('left', (59+nameWidth) + 'px',);
+                $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), .dataTables_scrollBody td:nth-child(3)').css('left', (idColumnWidth+nameWidth) + 'px',);
 
-               $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),.dataTables_scrollBody td:nth-child(4)').css('left', (59 + nameWidth + iataWidth) + 'px');
+               $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),.dataTables_scrollBody td:nth-child(4)').css('left', (idColumnWidth + nameWidth + iataWidth) + 'px');
             }
         }
 
@@ -1018,13 +1030,3 @@
         </script>
     @endpush
 </x-default-layout>
-{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.min.css">
- <link rel="stylesheet" href="https://cdn.datatables.net/rowreorder/1.5.0/css/rowReorder.dataTables.min.css">
-
-  <script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/fixedheader/3.3.1/js/dataTables.fixedHeader.min.js"></script>
-<script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.min.js"></script>
-<script src="https://cdn.datatables.net/rowreorder/1.5.0/js/dataTables.rowReorder.min.js"></script> --}}
