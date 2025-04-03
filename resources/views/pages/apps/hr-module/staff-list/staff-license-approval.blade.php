@@ -200,7 +200,7 @@
                                         <button class="editBtn rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
                                         <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
                                         <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
-                                        <button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>
+                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>
                                     </div>
                                 `;
                             }
