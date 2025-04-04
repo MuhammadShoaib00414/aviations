@@ -840,7 +840,7 @@ class LeaveController extends Controller
         $currentApproval = LeaveApproval::where('leave_id', $id)
             ->first();
 
- 
+
         //if (Auth::user()->can('Delete Leave')) {
 
         if ($leave->created_by == Auth::user()->id) {
@@ -868,7 +868,7 @@ class LeaveController extends Controller
                 $employee_id = HRMEmployee::where('user_id', $user->id)->first();
                 $message = 'You have canceled your leave.';
                 $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
-        
+
                 Notification::create([
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
@@ -876,14 +876,14 @@ class LeaveController extends Controller
                     'url' => url('/hr/profileview/' . encrypt($employee_id->id)),
                     'document' => null,
                 ]);
-        
+
                 // First Approval Notification
                 $first_app_message = "{$user->name} has canceled leave.";
-        
+
                 $first_approval = User::where('id',$currentApproval->leave_approved_by)->first();
                 $response = $this->firebaseService->sendNotification('Leave Management', $first_app_message, $first_approval->fcm_token);
                 $first_employee_id = HRMEmployee::where('user_id', $currentApproval->leave_approved_by)->first();
-        
+
                 Notification::create([
                     'user_id' => $currentApproval->leave_approved_by,
                     'title' => 'Leave Management',
@@ -895,7 +895,7 @@ class LeaveController extends Controller
                 $last_approval = User::where('id',$currentApproval->leave_override)->first();
                 $response = $this->firebaseService->sendNotification('Leave Management', $first_app_message, $last_approval->fcm_token);
                 $last_employee_id = HRMEmployee::where('user_id', $currentApproval->leave_override)->first();
-        
+
                 Notification::create([
                     'user_id' => $currentApproval->leave_override,
                     'title' => 'Leave Management',
@@ -1047,10 +1047,6 @@ class LeaveController extends Controller
                     'level' => 2,
                 ]);
 
-                // Sending Notification and Saving Notification
-                $user = auth()->user();
-                $device_token = $user->fcm_token;
-                $employee_detail = HRMEmployee::where('id', $emp_id)->first();
                 $end_employee_details = User::where('id', $employee_detail->user_id)->first();
                 $end_employee_fcm_token = $end_employee_details->fcm_token;
 
@@ -1083,7 +1079,6 @@ class LeaveController extends Controller
                 // $leave_override->employee_id = Auth::user()->id;
                 $leave_override->status = 'review-required';
                 $leave_override->save();
-                LeaveLog::create([
                     'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
                     'status_notes' => Auth::user()->name . ' requested review',
@@ -1125,7 +1120,14 @@ class LeaveController extends Controller
             $leave->status = 'review-required';
             $leave->remark = $request->remark;
             $leave->save();
-            return redirect()->back()->with('success', __('Leave successfully updated.'));
+
+            Flasher::addSuccess('Leave successfully updated!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+
+//            return redirect()->back()->with('success', __('Leave successfully updated.'));
         }
         if ($request->status) {
 
@@ -1540,7 +1542,13 @@ class LeaveController extends Controller
             $leave->status = $request->status;
             $leave->save();
 
-            return redirect()->back()->with('success', 'Leave successfully updated.');
+            Flasher::addSuccess('Leave successfully updated!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+
+//            return redirect()->back()->with('success', 'Leave successfully updated.');
         }
     }
 

@@ -118,7 +118,6 @@
                                         <td>${row.hex_code}</td>
                                         <td>${row.aircraft_model}</td>
                                         <td>${row.aircraft_technical}</td>
-                                        <td>${row.airline}</td>
                                         <td>${row.cabin_type}</td>
                                         <td>${row.cabin_configuration}</td>
                                         <td>${row.engine}</td>

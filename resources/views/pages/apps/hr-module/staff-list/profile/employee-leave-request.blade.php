@@ -499,8 +499,85 @@
 
 <script>
 
-    $(document).ready(function() {
+    $(document).ready(function () {
+        const loading = $('#loading');
+        const approveBtn = $('#approve-btn');
+        const rejectBtn = $('#reject-btn');
+        const changeBtn = $('#change-btn');
+        const saveChangeBtn = $('#save-change-btn');
 
+        function showLoading() {
+            loading.show(); // Show loading indicator
+            approveBtn.prop('disabled', true); // Disable buttons
+            rejectBtn.prop('disabled', true);
+            changeBtn.prop('disabled', true);
+            saveChangeBtn.prop('disabled', true);
+        }
+
+        function hideLoading() {
+            loading.hide(); // Hide loading indicator
+            approveBtn.prop('disabled', false); // Enable buttons
+            rejectBtn.prop('disabled', false);
+            changeBtn.prop('disabled', false);
+            saveChangeBtn.prop('disabled', false);
+        }
+
+        function submitForm(status, remark) {
+            showLoading(); // Show loading indicator and disable buttons
+
+            $.ajax({
+                url: '/leave/changeaction',
+                method: 'POST',
+                data: {
+                    leave_id: $('#leave-id').val(),
+                    status: status,
+                    remark: remark, // Include the remark in the AJAX request
+                    _token: $('input[name="_token"]').val() // Include CSRF token
+                },
+                success: function (response) {
+                    if (response.success) {
+                        $('#manageaction').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        location.reload();
+                    }else{
+                        $('#manageaction').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                    }
+                    // $('#manageaction').modal('hide'); // Hide the modal on success
+                    // setTimeout(function () {
+                    //     window.location.reload(); // Refresh the page after a delay
+                    // }, 2000);
+                },
+                error: function (error) {
+                    alert('An error occurred. Please try again.'); // Show error message
+                    hideLoading(); // Hide loading indicator and enable buttons
+                }
+            });
+        }
+
+        $('#approve-btn').on('click', function () {
+            submitForm('Approved');
+        });
+
+        $('#reject-btn').on('click', function () {
+            submitForm('Declined');
+        });
+
+        $('#change-btn').on('click', function () {
+            $('#leave-details').toggle();
+            $('#change-reason-container').toggle();
+        });
+
+        $('#save-change-btn').on('click', function () {
+            var newLeaveReason = $('#remark').val(); // Get the new leave reason
+
+            $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
+            $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
+            submitForm('review-required', newLeaveReason); // Submit form with "review-required" status and the new remark
+        });
+    });
+
+    $(document).ready(function() {
         // Click on Employee Request Tab
         var pendingLeaveTable;
         $(document).on('click', '#employeeLeaveRequestTab', function() {
