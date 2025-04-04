@@ -954,7 +954,8 @@ class LeaveController extends Controller
                     'remark' => $request->remark,
                     'level' => 1,
                 ]);
-            } elseif ($final_approver) {
+            }
+            elseif ($final_approver) {
                 $final_approver->level = 2;
                 $final_approver->status = 'review-required';
                 $final_approver->save();
@@ -966,7 +967,8 @@ class LeaveController extends Controller
                     'remark' => $request->remark,
                     'level' => 2,
                 ]);
-            } elseif ($leave_override) {
+            }
+            elseif ($leave_override) {
                 $leave_override->level = 3;
                 // $leave_override->employee_id = Auth::user()->id;
                 $leave_override->status = 'review-required';
@@ -984,7 +986,14 @@ class LeaveController extends Controller
             $leave->status = 'review-required';
             $leave->remark = $request->remark;
             $leave->save();
-            return redirect()->back()->with('success', __('Leave successfully updated.'));
+
+            Flasher::addSuccess('Leave successfully updated!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+
+//            return redirect()->back()->with('success', __('Leave successfully updated.'));
         }
         if ($request->status) {
 
@@ -1215,7 +1224,13 @@ class LeaveController extends Controller
             $leave->status = $request->status;
             $leave->save();
 
-            return redirect()->back()->with('success', 'Leave successfully updated.');
+            Flasher::addSuccess('Leave successfully updated!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+
+//            return redirect()->back()->with('success', 'Leave successfully updated.');
         }
     }
 

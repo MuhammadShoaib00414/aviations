@@ -9,8 +9,8 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
-
+{{--        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">--}}
+            <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.css" rel="stylesheet">
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -139,7 +139,7 @@
                             <input type="file" name="profile" id="secondFileInput" style="display: none;" />
                         </div>
                     </div>
-              
+
                 <div class="col-lg-6 col-sm-12">
                     <div class="row">
                         <div class="col">
@@ -434,7 +434,9 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-        <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
+{{--        <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>--}}
+
+            <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.js"></script>
 
 
         <script>
@@ -538,10 +540,12 @@
                 function openModalWithCropper(imageSrc) {
                     imageToEdit.src = imageSrc;
                     $('#imageEditorModal').modal('show');
+
                     $('#imageEditorModal').on('shown.bs.modal', function() {
                         if (cropper) {
                             cropper.destroy();
                         }
+
                         cropper = new Cropper(imageToEdit, {
                             aspectRatio: NaN,
                             viewMode: 1,
@@ -555,6 +559,8 @@
                                 updatePreview();
                             }
                         });
+
+
 
                         attachButtonListeners();
                     });
