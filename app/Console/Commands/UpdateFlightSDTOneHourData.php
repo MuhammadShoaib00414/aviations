@@ -52,7 +52,7 @@ class UpdateFlightSDTOneHourData extends Command
             $cutoffTime = Carbon::now()->addMinutes(20);
 
             $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata','tdn','abn')
-                        ->where('fr_status', '<>', 2)
+                        ->where('fr_sat_status', 0)
                         ->where('flight_datetime', '>=', $startDate)
                         ->where('flight_datetime', '<=', $endDate)
                         ->where('scheduled_arrival_time', '>', $cutoffTime)
@@ -70,7 +70,7 @@ class UpdateFlightSDTOneHourData extends Command
                         ->orderBy('scheduled_departure_time', 'asc')
                         ->first();
             if (!empty($flight)) {
-                flightAware15Min($flight->id,2);
+                flightAware15Min($flight->id,'fr_sat_status',1);
             }
             //New logic
         }
