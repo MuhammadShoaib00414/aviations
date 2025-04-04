@@ -2,24 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Airline;
-use App\Models\Admin\LibraryLocation;
-use App\Models\Admin\ReadAndSign;
-use App\Models\HRM\Employee;
 use App\Models\User;
+use App\Models\HRM\Employee;
+use App\Models\Notification;
 use Illuminate\Http\Request;
-use App\Models\Admin\Library;
-use App\Models\Admin\LibraryClosure;
-use Yajra\DataTables\Facades\DataTables;
-use App\Models\Admin\Document;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Library;
+use App\Models\Admin\Document;
+use App\Models\Admin\ReadAndSign;
+use Illuminate\Support\Facades\DB;
 use Flasher\Laravel\Facade\Flasher;
+use App\Models\Admin\LibraryClosure;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Admin\LibraryLocation;
+use Illuminate\Support\Facades\Storage;
+use Yajra\DataTables\Facades\DataTables;
+use App\Services\FirebaseService;
+use App\Models\HRM\Employee as HRMEmployee;
 
 class AirlineLibraryController extends Controller
 {
+    protected $firebaseService;
+    public function __construct(FirebaseService $firebaseService)
+    {
+        $this->firebaseService = $firebaseService;
+    }
+
 
     public function showAirlineLibrary($id)
     {
@@ -30,8 +39,8 @@ class AirlineLibraryController extends Controller
     public function airlineLibraryIndex(Request $request, $id)
     {
         $folders = LibraryClosure::where('airline_id', $id)->get();
-        $airline= Airline::where('id', $id)->first();
-        return view('pages.apps.airline-library.index', compact('folders','airline'));
+        $airline = Airline::where('id', $id)->first();
+        return view('pages.apps.airline-library.index', compact('folders', 'airline'));
     }
 
     public function airlineLibraryList(Request $request)
@@ -120,7 +129,6 @@ class AirlineLibraryController extends Controller
                 ->rawColumns(['actions'])
                 ->make(true);
         }
-
     }
 
     public function addAirlineLibrary($id)
@@ -135,13 +143,14 @@ class AirlineLibraryController extends Controller
 
         $airline = Airline::where('id', $id)->first();
 
-        return view('pages.apps.airline-library.add',
-            compact('locations', 'folders','airline'));
+        return view(
+            'pages.apps.airline-library.add',
+            compact('locations', 'folders', 'airline')
+        );
     }
 
     public function store(Request $request)
     {
-
 
         $time_limit = null;
         if ($request->input('time_limit') != null) {
@@ -151,7 +160,7 @@ class AirlineLibraryController extends Controller
 
         $name = Auth::user()->name;
 
-//            // Validate the incoming request data
+        //            // Validate the incoming request data
         $validatedData = $request->validate([
             'location' => 'required|array',
             'name' => 'required|string',
@@ -170,7 +179,7 @@ class AirlineLibraryController extends Controller
 
         // Prepare the library data
         $libraryData = [
-            'airline_id'=> $request->input('airline_id'),
+            'airline_id' => $request->input('airline_id'),
             'name' => $validatedData['name'],
             'abbr' => $validatedData['abbr'] ?? null,
             'type' => $validatedData['type'] ?? null,
@@ -191,7 +200,47 @@ class AirlineLibraryController extends Controller
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+
+            $user = auth()->user();
+            $device_token = $user->fcm_token;
+
+            $response = $this->firebaseService->sendNotification('Library', 'You Have Assigned a New Document to staff', $device_token);
+            Notification::create([
+                'user_id' => auth()->id(),
+                'title' => 'Library',
+                'notification' => 'You Have Assigned a New Document to staff',
+                'url' => url('/airline-library-index/' . $request->airline_id),
+                'document' => null,
+            ]);
+            $employees = HRMEmployee::whereIn('id', $request->employee_id)->get();
+
+            foreach ($employees as $employee) {
+                $Nuser = User::where('id', $employee->user_id)->first(); 
+                if ($Nuser) {
+                    $device_token = $Nuser->fcm_token ?? null; // Ensure device_token exists
+                    if ($device_token) {
+                        $message = "A new document, {$request->name}, has been created. Please read and sign it before {$request->timeLimit}.";
+
+                        $response = $this->firebaseService->sendNotification(
+                            'Library',
+                            $message,
+                            $device_token
+                        );
+                        Notification::create([
+                            'user_id' => $employee->user_id,
+                            'title' => 'Library',
+                            'notification' => $message,
+                            'url' => url('/airline-library-index/' . $request->airline_id),
+                            'document' => null,
+                        ]);
+                    }
+                }
+            }
+
+            
+
         }
+        $request->all();
 
         // Save the library locations
         $library->libraryLocations()->delete(); // Remove existing locations
@@ -247,16 +296,14 @@ class AirlineLibraryController extends Controller
 
         Flasher::addSuccess('Library added successfully!');
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
             'success' => true,
         ]);
-
-
     }
 
     public function edit($id)
     {
-       $airline = Library::where('id', $id)->select('airline_id')->first();
+        $airline = Library::where('id', $id)->select('airline_id')->first();
 
         $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
         // dd($library);
@@ -271,8 +318,10 @@ class AirlineLibraryController extends Controller
             ->where('handling_airport', 1)
             ->get();
 
-        return view('pages.apps.airline-library.edit',
-            compact('library', 'folders', 'locations', 'employees', 'departments', 'positions','airline'));
+        return view(
+            'pages.apps.airline-library.edit',
+            compact('library', 'folders', 'locations', 'employees', 'departments', 'positions', 'airline')
+        );
     }
 
     public function get_Airlinefolders($id)
@@ -281,11 +330,12 @@ class AirlineLibraryController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         $folders = LibraryClosure::where('airline_id', $id)->get();
-        $airline= Airline::where('id', $id)->first();
+        $airline = Airline::where('id', $id)->first();
 
-        return view('pages.apps.airline-library.folder', compact('folders',
-            'airline'));
-
+        return view('pages.apps.airline-library.folder', compact(
+            'folders',
+            'airline'
+        ));
     }
 
     public function airlineReadSign(Request $request, $id)
@@ -296,7 +346,7 @@ class AirlineLibraryController extends Controller
             $airline_id = $id;
             $libraryIds = ReadAndSign::with('library')
                 ->whereHas('library', function ($query) use ($airline_id) {
-                    $query->where('airline_id',$airline_id);
+                    $query->where('airline_id', $airline_id);
                 })
                 ->pluck('library_id')
                 ->unique();
@@ -352,13 +402,11 @@ class AirlineLibraryController extends Controller
                 ->addColumn('created_at', function ($row) {
                     return $row->created_at;  // Show the creation date/time
                 })
-                ->rawColumns(['staff']) 
+                ->rawColumns(['staff'])
                 ->make(true);
         }
 
         return view('pages.apps.airline-library.read-sign', compact('airline'));
-
-
     }
 
     public function viewAirlineStaff(Request $request, $id)
@@ -406,16 +454,16 @@ class AirlineLibraryController extends Controller
                     }
                 })
 
-//                ->addColumn('status_color', function ($row) {
-//
-//                    if ($row->viewed_at && !$row->signed_at) {
-//                        return 'background-color: green;'; // Viewed but not signed
-//                    } elseif (!$row->viewed_at && !$row->signed_at) {
-//                        return 'background-color: pink;'; // Not viewed and not signed
-//                    } else {
-//                        return 'background-color: white;'; // Viewed and signed
-//                    }
-//                })
+                //                ->addColumn('status_color', function ($row) {
+                //
+                //                    if ($row->viewed_at && !$row->signed_at) {
+                //                        return 'background-color: green;'; // Viewed but not signed
+                //                    } elseif (!$row->viewed_at && !$row->signed_at) {
+                //                        return 'background-color: pink;'; // Not viewed and not signed
+                //                    } else {
+                //                        return 'background-color: white;'; // Viewed and signed
+                //                    }
+                //                })
                 ->addColumn('status_color', function ($row) {
 
                     if (!$row->viewed_at && !$row->signed_at) {
@@ -430,8 +478,7 @@ class AirlineLibraryController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.airline-library.view-staff', compact('library' ));
-
+        return view('pages.apps.airline-library.view-staff', compact('library'));
     }
 
 
@@ -474,7 +521,6 @@ class AirlineLibraryController extends Controller
                 'message' => $message,
                 'folder' => $folder,
             ], 201);
-
         } catch (\Exception $e) {
             Flasher::addError('Error saving folder: ' . $e->getMessage());
 
@@ -514,33 +560,23 @@ class AirlineLibraryController extends Controller
 
         Flasher::addSuccess('Document Uploaded successfully!');
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
             'success' => true,
         ]);
-
-
-
-
-
-
-
     }
 
     public function delete_library($id)
     {
 
-            $library = Library::findOrFail($id);
-            Document::where('library_id', $id)->delete();
-            $library->delete();
+        $library = Library::findOrFail($id);
+        Document::where('library_id', $id)->delete();
+        $library->delete();
 
-            Flasher::addSuccess('Library deleted successfully!');
+        Flasher::addSuccess('Library deleted successfully!');
 
-            return response()->json([
-                'flasher' =>Flasher::render(),
-                'success' => true,
-            ]);
-
+        return response()->json([
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ]);
     }
-
-
 }

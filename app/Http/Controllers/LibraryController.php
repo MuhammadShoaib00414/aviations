@@ -2,26 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Airline;
-use App\Models\Admin\LibraryLocation;
-use App\Models\Admin\ReadAndSign;
-use Flasher\Laravel\Facade\Flasher;
-use Illuminate\Http\Request;
-use App\Models\Admin\Library;
-use App\Models\Admin\LibraryClosure;
-use Yajra\DataTables\Facades\DataTables;
-use App\Models\Admin\Document;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use App\Models\Admin\Airport;
 use App\Models\User;
 use App\Models\HRM\Employee;
+use App\Models\Notification;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Admin\Library;
+use App\Models\Admin\Document;
+use App\Models\Admin\ReadAndSign;
+use App\Services\FirebaseService;
+use Illuminate\Support\Facades\DB;
+use Flasher\Laravel\Facade\Flasher;
+use App\Models\Admin\LibraryClosure;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Admin\LibraryLocation;
+use Illuminate\Support\Facades\Storage;
+use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class LibraryController extends Controller
 {
+    protected $firebaseService;
 
+    public function __construct(FirebaseService $firebaseService)
+    {
+        $this->firebaseService = $firebaseService;
+    }
 
     public function index(Request $request)
     {
@@ -946,6 +953,30 @@ class LibraryController extends Controller
 
             $readAndSign->save();
             $library->save();
+            $user = auth()->user();
+            $device_token = $user->fcm_token;
+            $response = $this->firebaseService->sendNotification('Library', 'You Have Viewed Document '.$library->name, $device_token);
+            $message ='You Have Viewed Document '.$library->name;
+            Notification::create([
+                'user_id' => $user->id,
+                'title' => 'Library',
+                'notification' => $message,
+                'url' => url('/airline-library-index/' . $library->airline_id),
+                'document' => null,
+            ]);
+
+            $assigned_user = User::where('name', $library->created_by_user)->first();
+            $device_token = $assigned_user->fcm_token;
+            $response = $this->firebaseService->sendNotification('Library', $user->name.' Have Viewed Document '.$library->name, $device_token);
+            $message ='You Have Viewed Document '.$library->name;
+            Notification::create([
+                'user_id' => $assigned_user->id,
+                'title' => 'Library',
+                'notification' => $message,
+                'url' => url('/airline-library-index/' . $library->airline_id),
+                'document' => null,
+            ]);
+            
 
             Flasher::addSuccess('Document marked as viewed!');
 
