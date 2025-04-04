@@ -24,7 +24,13 @@
 
     @foreach ($employeeGroups as $employeeId => $employeeAttendances)
         @php
-            $employeeName = $employeeAttendances->first()->employee->name ?? '-';
+//            $employeeName = $employeeAttendances->first()->employee->name ?? '-';
+
+             $employee = $employeeAttendances->first()->employee ?? null;
+
+             $employeeName = $employee
+                ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . e($employee->name) . '</a>'
+                : '-';
             $employeeTotal = 0;
 
             // Regroup by date for this employee
@@ -56,7 +62,8 @@
                         <td style="display:none;"></td>
                         <td style="display:none;"></td>
                     @endif
-                    <td>{{ $employeeName }}</td>
+                        <td>{!! $employeeName !!}</td>
+{{--                    <td>{{ $employeeName }}</td>--}}
                     <td>{{ $attendance->station->iata_code ?? 'FRA' }}</td>
                     <td>{{ $attendance->time_in ?? '' }}</td>
                     <td>{{ $attendance->time_out ?? '' }}</td>
@@ -90,7 +97,7 @@
             <td></td>
             <td></td>
             <td class="totalTd text-light oceanBg"></td>
-            <td class="totalTd text-center text-light oceanBg">{{ $employeeName }} Total</td>
+            <td class="totalTd text-center text-light oceanBg">{{ $employee->name }} Total</td>
             <td class="totalTd text-light oceanBg">{{ number_format($employeeTotal, 2) }}</td>
             <td class="totalTd  text-light oceanBg"></td>
             <td></td>

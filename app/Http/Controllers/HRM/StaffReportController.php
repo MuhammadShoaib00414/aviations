@@ -430,15 +430,17 @@ class StaffReportController extends Controller
 
             // Prepare flight details
             $flightInfo = $flight->flight_info;
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flightInfo . '</a>';
+
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'- '. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
             // Prepare the data array for the flight
             $result = [
-                'flight_number' => $flightInfo . ' (' . $sector . ')',
+                'flight_number' => $flight_link . ' (' . $sector . ')',
                 'std' => $std,
                 'sta' => $sta,
             ];
@@ -610,15 +612,16 @@ class StaffReportController extends Controller
 
             // Prepare flight details
             $flightInfo = $flight->flight_info;
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flightInfo . '</a>';
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
             // Prepare the data array for the flight
             $result = [
-                'flight_number' => $flightInfo . ' (' . $sector . ')',
+                'flight_number' => $flight_link . ' (' . $sector . ')',
                 'std' => $std,
                 'sta' => $sta,
             ];
