@@ -20,65 +20,32 @@
             }
 
             .dataTables_scrollHead {
-    background-color: #fff;
-    position: sticky !important;
-    top: 5rem; /* Adjust this value to match your header height */
-    z-index: 89;
-    left: 0;
+                background-color: #fff;
+                position: sticky !important;
+                top: 5.2rem;
+                z-index: 89;
+                left: 0;
 
-}
+            }
+            .dataTables_scrollHead tr:first-child th:nth-of-type(2),
+            .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),
+            .dataTables_scrollBody td:nth-child(2),
+            .dataTables_scrollBody th:nth-child(2),
+            .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2),
+            .dataTables_scrollBody td:nth-of-type(3),
+            .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),
+            .dataTables_scrollBody td:nth-of-type(4) {
+                position: sticky;
+                z-index: 1;
+            }
 
-/* Fix the first column */
-/* .dt-scroll-head th:first-child, */
+            .dataTables_scrollBody tr:nth-child(even) td {
+                background-color: inherit !important;
+            }
 
-/* .dataTables_scrollHead tr:first-child th:first-of-type,
-.dataTables_scrollBody td:first-child,
-.dataTables_scrollBody th:first-child 
-{
-    position: sticky !important;;
-    left: 0;
-    z-index: 1; 
-} */
-
-/* Fix the second column if needed */
-
-.dataTables_scrollHead tr:first-child th:nth-of-type(2),
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),
-.dataTables_scrollBody td:nth-child(2),
-.dataTables_scrollBody th:nth-child(2) {
-    position: sticky;
-    /* left: 60px; */
-    z-index: 1;
-}
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), 
-/* IATA */
- .dataTables_scrollBody td:nth-of-type(3) {
-    position: sticky;
-    /* left: 260px;  */
-    z-index: 1;
-}
-
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),
-/* ICAO */
-.dataTables_scrollBody td:nth-of-type(4) {
-    position: sticky;
-    /* left: 330px; */
-    z-index: 1;
-} 
-
-/* Ensure alternating row colors remain in DataTable */
-.dataTables_scrollBody tr:nth-child(even) td {
-    background-color: inherit !important;
-}
-
-.dataTables_scrollBody tr:nth-child(odd) td {
-    background-color: inherit !important;
-}
-
-
-/* table.dataTable thead>tr>th.dt-orderable-asc span.dt-column-order, table.dataTable thead>tr>th.dt-orderable-desc span.dt-column-order{
-    width: 0px !important;
-} */
+            .dataTables_scrollBody tr:nth-child(odd) td {
+                background-color: inherit !important;
+            }
         </style>
     @endpush
     @section('title')
@@ -99,7 +66,8 @@
             <div class="add-button col-11 col-lg-4 text-md-start">
 
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
-                    <span class="rounded me-1 text-white pb-1 px-2 greenBtn" style="padding-top: 0.15rem !important;">+</span>
+                    <span class="rounded me-1 text-white pb-1 px-2 greenBtn"
+                        style="padding-top: 0.15rem !important;">+</span>
                     Add Aircraft Type
                 </button>
             </div>
@@ -136,15 +104,6 @@
 
 
     <div class="data-table   ">
-        {{-- <div class="scroll-buttons">
-            <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollRight">
-                <i class="fas fa-chevron-right"></i>
-            </button>
-        </div> --}}
-
         <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
             <thead class="text-center">
                 <tr>
@@ -422,8 +381,6 @@
 
     @push('scripts')
         <script>
-
-
             $(document).ready(function() {
                 $('#airline_id').select2({
                     dropdownParent: $('#addAircraftTypeModal'),
@@ -574,15 +531,14 @@
                     autoWidth: true,
                     scrollCollapse: true,
 
-                    "columns": [
-                        {
-                data: null,
-                name: 'serial',
-                orderable: false,
-                render: function(data, type, row, meta) {
-                    return meta.row + 1;
-                }
-            },                        {
+                    "columns": [{
+                            data: null,
+                            name: 'serial',
+                            orderable: false,
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        }, {
                             "data": "name",
                             "class": "text-nowrap text-start",
                             "orderable": true,
@@ -679,12 +635,14 @@
                         }
                     ],
                     drawCallback: function(settings) {
-            // Force renumbering after every draw (sorting, pagination, etc.)
-            var api = this.api();
-            api.column(0, {page:'current'}).nodes().each(function(cell, i) {
-                cell.innerHTML = i + 1;
-            });
-        },
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     initComplete: function() {
                         // Adjust header alignment after table is fully loaded
                         $(window).trigger('resize');
@@ -1000,33 +958,47 @@
                 container.scrollLeft(container.scrollLeft() + 100);
             });
 
-            $(document).ready(function () {
-    // Wait until DataTable initializes
-    setTimeout(function () {
-        function updateStickyColumns() {
-            let idColumnWidth = $('.dataTables_scrollHead tr:first-child th:first-of-type').outerWidth();
-// console.log("ID Column Width:", idColumnWidth);
-            let nameColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1)');
-            let iataColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2)');
+            $(document).ready(function() {
+                // Wait until DataTable initializes
+                setTimeout(function() {
+                    function updateStickyColumns() {
+                        let idColumn = $('.dataTables_scrollHead tr:first-child th:first-of-type');
+                        let nameColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1)');
+                        let iataColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2)');
+                        let icaoColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3)');
 
-            if (nameColumn.length && iataColumn.length) {
-                let nameWidth = nameColumn.outerWidth();
-                let iataWidth = iataColumn.outerWidth();
-                // console.log(nameWidth);
-                // $('.dataTables_scrollHead tr:first-child th:nth-of-type(2), .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),.dataTables_scrollBody td:nth-child(2), .dataTables_scrollBody th:nth-child(2) ').css('left', '60px');
+                        if (idColumn.length && nameColumn.length && iataColumn.length) {
+                            let idWidth = idColumn.outerWidth();
 
-                $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), .dataTables_scrollBody td:nth-child(3)').css('left', (idColumnWidth+nameWidth) + 'px',);
+                            let idLeft = idWidth + 'px';
 
-               $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),.dataTables_scrollBody td:nth-child(4)').css('left', (idColumnWidth + nameWidth + iataWidth) + 'px');
-            }
-        }
+                            // Set dynamic left for the 2nd column
+                            $('.dataTables_scrollHead tr:first-child th:nth-of-type(2), ' +
+                                    '.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1), ' +
+                                    '.dataTables_scrollBody td:nth-child(2), ' +
+                                    '.dataTables_scrollBody th:nth-child(2)')
+                                .css('left', idLeft);
 
-        // Run only after DataTable initializes
-        updateStickyColumns();
-        $(window).resize(updateStickyColumns);
-    }, 5000); // Delay to wait for DataTable
-});
+                            let nameWidth = nameColumn.outerWidth();
+                            let iataWidth = iataColumn.outerWidth();
 
+                            // Set dynamic left for the 3rd column
+                            $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), ' +
+                                    '.dataTables_scrollBody td:nth-of-type(3)')
+                                .css('left', (idWidth + nameWidth) + 'px');
+
+                            // Set dynamic left for the 4th column
+                            $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3), ' +
+                                    '.dataTables_scrollBody td:nth-of-type(4)')
+                                .css('left', (idWidth + nameWidth + iataWidth) + 'px');
+                        }
+                    }
+
+                    // Run the update after DataTable initializes
+                    updateStickyColumns();
+                    $(window).resize(updateStickyColumns);
+                }, 5000); // Adjust delay if necessary
+            });
         </script>
     @endpush
 </x-default-layout>

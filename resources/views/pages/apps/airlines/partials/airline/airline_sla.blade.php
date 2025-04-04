@@ -144,8 +144,8 @@ tr:has(td .parent-row) {
                 </th>
                 <th nowrap="nowrap" class="px-6">Start Time
                 </th>
-                <th nowrap="nowrap" class="px-6 w-125px">Release Time</th>
-                <th nowrap="nowrap" class="px-6"> &nbsp;Duration
+                <th nowrap="nowrap" class="pe-5 ps-3 w-125px">Release Time</th>
+                <th nowrap="nowrap" class="px-6">Duration
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Req
                 </th>
@@ -153,8 +153,8 @@ tr:has(td .parent-row) {
                 </th>
                 <th nowrap="nowrap" class="px-6">Start Time
                 </th>
-                <th nowrap="nowrap" class="px-6">Release Time</th>
-                <th nowrap="nowrap" class="px-6"> &nbsp;Duration
+                <th nowrap="nowrap" class="pe-5 ps-3">Release Time</th>
+                <th nowrap="nowrap" class="px-6">Duration
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Req
                 </th>
@@ -162,8 +162,8 @@ tr:has(td .parent-row) {
                 </th>
                 <th nowrap="nowrap" class="px-6">Start Time
                 </th>
-                <th nowrap="nowrap" class="px-6">Release Time</th>
-                <th nowrap="nowrap" class="px-6"> &nbsp;Duration
+                <th nowrap="nowrap" class="pe-5 ps-3">Release Time</th>
+                <th nowrap="nowrap" class="px-6">Duration
                 </th>
                 <th nowrap="nowrap" class="px-5">
                     From</th>

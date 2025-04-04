@@ -48,7 +48,7 @@
                 </th>
                 <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA</th>
                 <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">ICAO</th>
-                <th class="text-center text-nowrap align-middle py-3 px-2 w-65px">IATA Form No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA Form No</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Country</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 1</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 2</th>
