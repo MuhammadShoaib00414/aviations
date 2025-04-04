@@ -272,7 +272,7 @@
                 <tr>
                     <th class="text-nowrap px-5 align-middle text-dark">DL Code</th>
                     <th class="text-nowrap px-5 align-middle text-dark">Minutes</th>
-                    <th class="text-nowrap px-5 align-middle">Total Delay MINs</th>
+                    <th class="text-nowrap px-1 align-middle">Total Delay MINs</th>
                     <th class="text-nowrap px-5 align-middle">Ind.Min</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
                     <th class="text-nowrap px-5 align-middle">INF</th>

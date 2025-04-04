@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        License Approval
+        License/Approval
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
@@ -70,7 +70,7 @@
                         <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                Add New License Approval
+                                Add New License/Approval
                             </button>
                         </div>
                     @endcan
@@ -133,7 +133,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -194,7 +194,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -294,7 +294,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -355,7 +355,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -417,7 +417,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New License Approval
+                        Add New License/Approval
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -523,7 +523,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Edit License Approval
+                        Edit License/Approval
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -660,7 +660,7 @@ $
                         });
                     }
                 });
-                
+
                 $('#edit_type',).change(function() {
                     if ($(this).val() === 'airport') {
                         $('#Airport_container2').addClass('d-flex').fadeIn();
@@ -1765,7 +1765,7 @@ $
                     });
                 });
 
-                // Edit License Approval
+                // Edit License/Approval
                 $(document).on('click', '.editLicense', function() {
                     var id = $(this).data('id');
                     $.ajax({
@@ -1892,7 +1892,7 @@ $
 
                 $(document).on('click', '.deleteLicense', function() {
                     var id = $(this).data('id');
-                    var result = confirm("Are you sure you want to delete this license approval?");
+                    var result = confirm("Are you sure you want to delete this license/approval?");
                     if (result) {
                         $.ajax({
                             url: '/license-approval/delete/' + id,

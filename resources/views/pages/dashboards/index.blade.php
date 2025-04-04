@@ -322,7 +322,7 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush h-md-100 mb-5 mb-xl-10">
             <!--begin::Header-->
-            <div class="card-header px-6 pt-0">
+            <div class="card-header px-5 pt-0">
                 <h3 class="card-title align-items-start flex-column">
                     <span class="card-label fw-bold text-gray-900">Total Searched Flights</span>
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>

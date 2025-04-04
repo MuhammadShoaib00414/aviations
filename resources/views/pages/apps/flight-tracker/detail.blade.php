@@ -82,11 +82,11 @@
     <div class="card my-2">
         <form action="{{ route('occ.flight-tracker.index') }}" id="searchForm">
             <div class="card-body py-3 px-5">
-                <div class="row justify-content-center">
+                <div class="row">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col col-md-3 mx-4 mt-4 ">
-                        <label class="mb-0 w-60px" for="airline_id">Airline</label>
+                    <div class="col-lg-2 col-sm-6 me-4 mt-4 ">
+                        <label class="mb-0 ms-2 w-60px" for="airline_id">Airline</label>
                         <select name="airline_id" multiple id="airline_id" class="multiselect">
                             @if (isset($airlines) && count($airlines) > 0)
                                 @foreach ($airlines as $airline)
@@ -99,8 +99,8 @@
                         </select>
                     </div>
 
-                    <div class="col mx-4 mt-4  ">
-                        <label class="mb-0 w-60px" for="airport_id">Airport</label>
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4  ">
+                        <label class="mb-0 ms-2 w-60px" for="airport_id">Airport</label>
                         <select name="airport_id" multiple id="airport_id" class="multiselect">
                             @if (isset($airports) && count($airports) > 0)
                                 @foreach ($airports as $airport)
@@ -112,9 +112,9 @@
                         </select>
                     </div>
 
-                    <div class="col mx-4 mt-4">
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4">
                         <div>
-                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-7" for="flight_no">Flight Number</label>
+                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-9" for="flight_no">Flight Number</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 me-2" type="radio">
@@ -126,9 +126,9 @@
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4 ">
                         <div>
-                            <label class=" fs-7 my-0 ms-7" for="start_date">From</label>
+                            <label class=" fs-7 my-0 ms-9" for="start_date">From</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -137,8 +137,8 @@
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4   ">
-                        <label class="my-0" for="end_date">To </label>
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4   ">
+                        <label class="my-0 ms-2" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
                             value="{{ date('Y-m-d') }}">
                     </div>

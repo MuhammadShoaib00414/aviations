@@ -8,7 +8,7 @@
             </h3>
         </div>
 
-        <div class="card-body px-xxl-5 px-lg-0 max-height-scrool pb-3">
+        <div class="card-body px-xxl-54 px-lg-0 max-height-scrool pb-3">
 
             @foreach ($departureAirlineData as $airlineId => $data)
                 @php

@@ -94,8 +94,8 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Start Time
                         </th>
-                        <th nowrap="nowrap" class="px-5">Release Time</th>
-                        <th nowrap="nowrap"> &nbsp;Duration
+                        <th nowrap="nowrap" class="px-1">Release Time</th>
+                        <th nowrap="nowrap" class="px-5">Duration
                         </th>
                         <th nowrap="nowrap" class="px-5">Staff Req
                         </th>
@@ -103,8 +103,8 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Start Time
                         </th>
-                        <th nowrap="nowrap" class="px-5">Release Time</th>
-                        <th nowrap="nowrap"> &nbsp;Duration
+                        <th nowrap="nowrap" class="px-1">Release Time</th>
+                        <th nowrap="nowrap" class="px-5">Duration
                         </th>
                         <th nowrap="nowrap" class="px-5">Staff Req
                         </th>
@@ -112,8 +112,8 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Start Time
                         </th>
-                        <th nowrap="nowrap" class="px-5">Release Time</th>
-                        <th nowrap="nowrap"> &nbsp;Duration
+                        <th nowrap="nowrap" class="px-1">Release Time</th>
+                        <th nowrap="nowrap" class="px-5">Duration
                         </th>
                         <th nowrap="nowrap" class="px-5">
                             From</th>
