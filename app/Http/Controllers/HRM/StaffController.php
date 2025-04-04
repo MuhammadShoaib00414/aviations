@@ -187,8 +187,8 @@ class StaffController extends Controller
             return [
                 'no' => $key + 1,
                 'picture' => $picture,
-                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->first_name}</a>",
-                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->last_name}</a>",
+                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
+                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
                 'company' => $employee->staffcompany?->name ?? '',
@@ -591,8 +591,8 @@ class StaffController extends Controller
             return [
                 'no' => $key + 1,
                 'picture' => $picture,
-                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->first_name}</a>",
-                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->last_name}</a>",
+                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
+                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
                 'company' => $employee->staffcompany?->name ?? '',

@@ -783,9 +783,12 @@ class ScrapperController extends Controller
 
                 // Adjust departure time based on timezone offset
                     if ($params['departure'] != "LON") {
-                        $toTimezone = 'Europe/London';       // Destination timezone
+                        $toTimezone = 'UTC';       // Destination timezone
+                        // $convertedTime = $scheduled_departure_time->tz('Europe/London')->format('Y-m-d H:i:s');
                         $convertedTime = $this->convertTimezone($scheduled_departure_time, $departure_tz_database_time_zone, $toTimezone);
                         $scheduled_departure_time = Carbon::parse($convertedTime);
+
+
                         // if ($params['departure_timezone'] > 0) {
                         //     $time_1 = $params['departure_timezone'];
                         //     $hours_1 = (int) $time_1;
@@ -805,7 +808,7 @@ class ScrapperController extends Controller
 
                 // Adjust arrival time based on timezone offset
                     if ($params['arrival'] != "LON") {
-                        $toTimezone = 'Europe/London';       // Destination timezone
+                        $toTimezone = 'UTC';       // Destination timezone
                         $convertedTime = $this->convertTimezone($scheduled_arrival_time, $arrival_tz_database_time_zone, $toTimezone);
                         $scheduled_arrival_time = Carbon::parse($convertedTime);
 

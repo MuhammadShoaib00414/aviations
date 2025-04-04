@@ -107,7 +107,10 @@ class FlightController extends Controller
                 ->addColumn('eta', fn($row) => isset($row->eta) ? Carbon::parse($row->eta)->format('Y-m-d H:i') : '-')
                 ->addColumn('tdn', fn($row) => isset($row->tdn) ? Carbon::parse($row->tdn)->format('Y-m-d H:i') : '-')
                 ->addColumn('ata', fn($row) => isset($row->ata) ? Carbon::parse($row->ata)->format('Y-m-d H:i') : '-')
-                ->addColumn('flight', fn($row) => $row->flight_info)
+                ->addColumn('flight', function ($row) {
+                    $flight_number = $row->flight_info ?? '-';
+                    return '<a href="' . url('/flight-tracker-history/' . $row->id) . '" target="_blank">' . e($flight_number) . '</a>';
+                })               
                 ->addColumn('svc_type', fn($row) => '-')
                 ->addColumn('departure', fn($row) => optional($row->departureAirport)->iata_code ?? '-')
                 ->addColumn('arrival', fn($row) => optional($row->arrivalAirport)->iata_code ?? '-')
@@ -124,7 +127,7 @@ class FlightController extends Controller
                 ->addColumn('schedule', fn($row) => '-')
                 ->addColumn('created_by_user', fn($row) => optional($row->createdBy)->name ?? '-')
                 ->addColumn('created_at', fn($row) => $row->created_at ?? '-')
-                ->rawColumns(['sel', 'messages', 'actions'])
+                ->rawColumns(['sel', 'messages', 'flight' ,'actions'])
                 ->make(true);
         }
 

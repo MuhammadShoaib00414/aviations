@@ -57,13 +57,13 @@
         </div>--}}
 
 
-        @php
+        {{-- @php
         $module = \App\Models\Module::where('name','Admin')->with(['childModules.permission'])->first();
         $user = auth()->user();
         $hasPermission = $user->hasPermissionTo($module->name) ||
         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
         if($hasPermission){
-        @endphp
+        @endphp --}}
         <div data-kt-menu-trigger="click"
             class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*' , 'assets' , 'comments' ,'flights.index' ,'admin-list') ? 'here show' : '' }}">
             <span class="menu-link border border-light pe-2 rounded-0">
@@ -593,12 +593,12 @@
         }
         @endphp -->
     </div>
-</div> 
-@php
+</div>
+{{-- @php
 }
-@endphp
+@endphp --}}
 
-@php
+{{-- @php
 $module = \App\Models\Module::where('name', 'Finance')->with(['childModules.permission'])->first();
 $user = auth()->user();
 $hasPermission = $user->hasPermissionTo($module->name) ||
@@ -609,9 +609,9 @@ $isActiveFinanceParent = request()->is('Billing-Report') || request()->is('Billi
 
 // Check if Billing Reports submenu should be open
 $isActiveBillingReports = request()->is('Billing-Report') || request()->is('Billing-Report-2');
-@endphp
+@endphp --}}
 
-@if ($hasPermission)
+{{-- @if ($hasPermission) --}}
     <div data-kt-menu-trigger="click"
          class="menu-item pt-1 menu-accordion pe-1 {{ $isActiveFinanceParent ? 'here show' : '' }}">
         <span class="menu-link border border-light pe-2 rounded-0">
@@ -663,7 +663,7 @@ $isActiveBillingReports = request()->is('Billing-Report') || request()->is('Bill
 
         </div>
     </div>
-@endif
+{{-- @endif --}}
 
 
 @php

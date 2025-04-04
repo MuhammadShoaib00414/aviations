@@ -12,339 +12,25 @@
 </style>
 <div class="menu menu-sub menu-sub-dropdown menu-column w-100 w-sm-350px" data-kt-menu="true">
     <form>
-        <!--begin::Header-->
-        <div class="d-flex flex-column pt-6 pb-4 bgi-size-cover bgi-no-repeat rounded-top"
+        <div class="d-flex flex-column pt-4 pb-2 bgi-size-cover bgi-no-repeat rounded-top"
         style="background-image: url('{{ asset('storage/uploads/sample/bg-1.jpg') }}');">
-   
-            <!--begin::Title-->
-            <h4 class="d-flex flex-center rounded-top">
-                <span class="text-white">User Notifications</span>
+
+            <h4 class="d-flex align-items-center justify-content-between px-6 rounded-top">
+                <span class="text-white">Notifications</span>
                 <span id="countNewNotification" class="btn btn-text btn-success btn-sm font-weight-bold btn-font-md ml-2 ms-3">23 new</span>
             </h4>
         </div>
-        <!--end::Title-->
-        {{-- <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="true" href="#topbar_notifications_notifications" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                        tabindex="-1">Alerts
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#topbar_notifications_events" data-bs-toggle="tab" id="airline_info"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        tabindex="-1">Events
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#topbar_notifications_logs" data-bs-toggle="tab"
-                        id="airline_service"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        tabindex="-1">Logs
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul> --}}
-
-        <!--end::Header-->
-
-        <!--begin::Content-->
-        <!--begin::Tabpane-->
-
         <div id="user-notifications">
-            <div class="scroll pr-7 mr-n7 ps" data-scroll="true" data-height="300" data-mobile-height="200"
+            <div class="scroll-y pr-7 mr-n7 ps" data-scroll="true" data-height="300" data-mobile-height="200"
                 style="height: 300px; overflow-y: auto;">
                 <!-- Notifications will be loaded here -->
             </div>
-            <div class="d-flex flex-center pt-7">
-                <a href="{{ url('/notifications') }}" class="submitButton text-center pt-3">
+            <div class="d-flex flex-center pt-7 pb-3">
+                <a href="{{ url('/notifications') }}" class="submitButton submitButton-info text-center pt-3">
                     See All
                 </a>
             </div>
         </div>
-        <!--end::Tabpane-->
-
-        <!--begin::Tabpane-->
-        {{-- <div class="tab-pane p-8" id="topbar_notifications_events" role="tabpanel">
-                <!--begin::Nav-->
-                <div class="nav nav-hover scroll my-4 ps" data-scroll="true" data-height="300"
-                    data-mobile-height="200" style="height: 300px; overflow: hidden;">
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-line-chart text-success"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New report has been received
-                                </div>
-                                <div class="text-muted">
-                                    23 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-paper-plane text-danger"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    Finance report has been generated
-                                </div>
-                                <div class="text-muted">
-                                    25 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-user flaticon-line- text-success"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New order has been received
-                                </div>
-                                <div class="text-muted">
-                                    2 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-pin text-primary"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New customer is registered
-                                </div>
-                                <div class="text-muted">
-                                    3 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-sms text-danger"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    Application has been approved
-                                </div>
-                                <div class="text-muted">
-                                    3 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-pie-chart-3 text-warning"></i>
-                            </div>
-                            <div class="navnavnav-text">
-                                <div class="font-weight-bold">
-                                    New file has been uploaded
-                                </div>
-                                <div class="text-muted">
-                                    5 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-pie-chart-1 text-info"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New user feedback received
-                                </div>
-                                <div class="text-muted">
-                                    8 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-settings text-success"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    System reboot has been successfully completed
-                                </div>
-                                <div class="text-muted">
-                                    12 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-safe-shield-protection text-primary"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New order has been placed
-                                </div>
-                                <div class="text-muted">
-                                    15 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-notification text-primary"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    Company meeting canceled
-                                </div>
-                                <div class="text-muted">
-                                    19 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-fax text-success"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New report has been received
-                                </div>
-                                <div class="text-muted">
-                                    23 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-download-1 text-danger"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    Finance report has been generated
-                                </div>
-                                <div class="text-muted">
-                                    25 hrs ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-security text-warning"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New customer comment recieved
-                                </div>
-                                <div class="text-muted">
-                                    2 days ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-
-                    <!--begin::Item-->
-                    <a href="#" class="nav-item">
-                        <div class="nav-link">
-                            <div class="nav-icon mr-2">
-                                <i class="flaticon-analytics-1 text-success"></i>
-                            </div>
-                            <div class="nav-text">
-                                <div class="font-weight-bold">
-                                    New customer is registered
-                                </div>
-                                <div class="text-muted">
-                                    3 days ago
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!--end::Item-->
-                    <div class="ps__rail-x" style="left: 0px; bottom: 0px;">
-                        <div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div>
-                    </div>
-                    <div class="ps__rail-y" style="top: 0px; right: 0px;">
-                        <div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div>
-                    </div>
-                </div>
-                <!--end::Nav-->
-            </div>
-            <!--end::Tabpane-->
-
-            <!--begin::Tabpane-->
-            <div class="tab-pane p-8" id="topbar_notifications_logs" role="tabpanel">
-                <!--begin::Nav-->
-                <div class="d-flex flex-center text-center text-muted min-h-200px">
-                    All caught up!
-                    <br>
-                    No new notifications.
-                </div>
-                <!--end::Nav-->
-            </div> --}}
-        <!--end::Tabpane-->
-        <!--end::Content-->
     </form>
 </div>
 <!--end::Dropdown-->
@@ -428,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
     // Separate rendering function
     function renderNotifications(notifications) {
-        const container = document.querySelector("#user-notifications .scroll");
+        const container = document.querySelector("#user-notifications .scroll-y");
         container.innerHTML = "";
         
         if (notifications.length === 0) {
@@ -444,7 +130,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // Create notification HTML template
     function createNotificationHTML(notification) {
         return `
-        <div class="d-flex align-items-center pb-1 pt-1 mb-4 notification-item" 
+        <div class="d-flex align-items-center pb-1 pt-1 mb-4 notification-item px-5" 
              style="${notification.read_at ? '' : 'background-color: #E3F2FD;'}"
              data-notification-id="${notification.id}"
              onclick="handleNotificationClick(${notification.id}, '${notification.url || '#'}')">
@@ -460,7 +146,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     </svg>
                 </span>
             </div>
-            <div class="d-flex flex-column font-weight-bold">
+            <div class="d-flex flex-column font-weight-bold ms-3">
                 <div class="d-flex align-items-center justify-content-between mb-1">
                     <a href="#" class="${notification.read_at ? 'text-dark' : 'text-dark font-weight-bolder'} text-dark text-hover-primary font-size-lg">
                         ${notification.title}
