@@ -75,7 +75,7 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
-                        <label class="fhrLabelmy-0 ms-2">To </label>
+                        <label class="fhrLabel my-0 ms-2">To </label>
                         <input id="toDate" class="datepicker input  rounded h-25px" name="toDate">
                     </div>
 
@@ -787,7 +787,7 @@ ${week}
                     console.log("Processing Month:", month.name); // Debugging
 
                     const button = $(`
-<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" 
+<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button"
 data-month="${month.month_number}" data-year="${month.year}">
 ${month.name}
 </button>
@@ -803,7 +803,7 @@ ${month.name}
 
                 availablePeriods.quarters.forEach(quarter => {
                     const button = $(`
-<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 quarter-button" 
+<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 quarter-button"
 data-quarter="${quarter.quarter}" data-year="${quarter.year}">
 ${quarter.name}
 </button>
@@ -1175,7 +1175,7 @@ ${year}
                 selectedYear = $(this).data('year'); // Set selectedYear
                 $('.year-button').removeClass('active'); // Highlight the selected button
                 $(this).addClass('active');
-                console.log('Selected Year:', selectedYear); // Debugging 
+                console.log('Selected Year:', selectedYear); // Debugging
                 initializeFHRDataTable();
                 table.ajax.reload(); // Automatically reload the table
 
@@ -1337,7 +1337,7 @@ ${year}
                 //                     $('#month1').prop('disabled', false);
                 //                     console.log("radio1");
 
-                //                 }   
+                //                 }
 
                 //             } else {
                 //                 $('#selectContainer3').show();

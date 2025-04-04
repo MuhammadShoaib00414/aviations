@@ -77,10 +77,10 @@
                     <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
-                    <th>User</th>
-                    <th>Date</th>
-                    <th>User</th>
-                    <th>Date</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Date</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Date</th>
                 </tr>
                 </tr>
             </thead>
@@ -242,6 +242,11 @@
                 var table = $('#fhr-table').DataTable({
                     processing: true,
                     serverSide: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3,
+                    },
                     ajax: "{{ route('admin.FHR.index') }}",
 
                     columns: [{
