@@ -610,7 +610,7 @@ $isActiveFinanceParent = request()->is('Billing-Report') || request()->is('Billi
 // Check if Billing Reports submenu should be open
 $isActiveBillingReports = request()->is('Billing-Report') || request()->is('Billing-Report-2');
 @endphp --}}
-
+@php($isActiveFinanceParent='';)
 {{-- @if ($hasPermission) --}}
     <div data-kt-menu-trigger="click"
          class="menu-item pt-1 menu-accordion pe-1 {{ $isActiveFinanceParent ? 'here show' : '' }}">
