@@ -50,7 +50,7 @@ class UpdateFlightSTD15MinData extends Command
             $cutoffTime = Carbon::now()->subMinutes(15);
 
             $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata','tdn','abn')
-                        ->where('fr_status', '<>', 1)
+                        ->where('fr_status', 0)
                         ->where('flight_datetime', '>=', $startDate)
                         ->where('flight_datetime', '<=', $endDate)
                         ->where('scheduled_departure_time', '<', $cutoffTime)
@@ -68,7 +68,7 @@ class UpdateFlightSTD15MinData extends Command
                         ->orderBy('scheduled_departure_time', 'asc')
                         ->first();
             if (!empty($flight)) {
-                flightAware15Min($flight->id,1);
+                flightAware15Min($flight->id,'fr_status',1);
             }
             //New logic
         }

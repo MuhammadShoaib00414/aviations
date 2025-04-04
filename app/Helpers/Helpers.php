@@ -5867,7 +5867,7 @@ if (!function_exists('updateFlightData12AM')) {
 }
 
 if (!function_exists('flightAware15Min')) {
-    function flightAware15Min($flight_id,$fr_status)
+    function flightAware15Min($flight_id,$flag,$fr_status)
     {
         $flight_q = Flight::with('airline:id,name,iata,icao')->where('id', $flight_id)->first();
         $update_data = [];
@@ -6005,7 +6005,7 @@ if (!function_exists('flightAware15Min')) {
                 }
 
                 Log::info('Flight Update function flightAware15Min '.$fr_status.' '. $flight_q->flight_info . ' ' . $flight_q->id . ' ATD: ' . $atd_val . ' ATA: ' . $ata_val);
-                $update_data['fr_status'] = $fr_status;
+                $update_data[$flag] = $fr_status;
                 $flight_q->update($update_data);
 
                 // $flight_q->update(['is_processed' => 4]);
@@ -6018,11 +6018,11 @@ if (!function_exists('flightAware15Min')) {
                 }
             } else {
                 Log::error('Failed Update function flightAware15Min: '.$fr_status.' '. $flight_q->flight_info);
-                $flight_q->update(['fr_status' => $fr_status]);
+                $flight_q->update([$flag => $fr_status]);
             }
         } catch (Exception $e) {
             Log::error('Error occurred in function flightAware15Min: '.$fr_status.' '. $flight_q->flight_info . $e->getMessage());
-            $flight_q->update(['fr_status' => $fr_status]);
+            $flight_q->update([$flag => $fr_status]);
         }
     }
 }
