@@ -38,7 +38,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(8)->toDateString())->everyThirtyMinutes();
 
         $schedule->command('app:fetch-imap-manual '.date('d.m.Y').' true')->everyFifteenMinutes();
-        $schedule->command('app:update-missing-data-flightaware')->everyTwoMinutes();
+        // $schedule->command('app:update-missing-data-flightaware')->everyTwoMinutes();
 
         $schedule->command('app:flight-data-by-aircraft-reg')->everyTwoMinutes();
 
@@ -70,7 +70,7 @@ class Kernel extends ConsoleKernel
 
         // $schedule->command('send:delay-notifications')->everyMinute();
 
-        // $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
+        $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
 
     }
 

@@ -46,8 +46,9 @@ class UpdateMissingData12AM extends Command
         //         ->whereDoesntHave('sector_ldm')
         //         ->first();
         // if($flight && function_exists('getFlightData')) {
-            
-            updateFlightData12AM();
+            if (config('app.url') == "https://dh.avsysdev.com") {
+                updateFlightData12AM();
+            }
         // }
 
         return Command::SUCCESS;
