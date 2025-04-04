@@ -132,10 +132,10 @@
 <table class="table dataTable no-footer mt-4 tableStandard" id="commentsTable">
     <thead>
         <tr>
-            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+            <th class="text-center align-middle text-nowrap px-5 ">No</th>
             <th class="text-center align-middle text-nowrap px-5">Module</th>
             <th class="text-center align-middle text-nowrap px-5">Date</th>
-            <th class="text-center align-middle text-nowrap px-5 w-25">Comment</th>
+            <th class="text-center align-middle text-nowrap px-5">Comment</th>
             <th class="text-center align-middle text-nowrap px-5">Resource</th>
             <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
             <th class="text-center align-middle text-nowrap px-5">Document</th>
