@@ -101,8 +101,8 @@ class LeaveController extends Controller
                     'picture' => $employee->user && $employee->user->avatar
                         ? "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />"
                         : "<img src=\"{$profileImage}\" style=\"width:35px; height:35px;\" />",
-                    'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
-                    'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                    'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $first_name . '</a>',
+                    'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $last_name . '</a>',
                     'station' => $airport->iata_code ?? '',
                     'department' => $employee->department->name ?? '',
                     'position' => $employee->designation->name ?? '',
