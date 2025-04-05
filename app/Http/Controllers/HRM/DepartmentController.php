@@ -182,18 +182,28 @@ class DepartmentController extends Controller
             'status' => 'active',
             'user_name' => auth()->user()->name,
         ]);
+            // Add success message to the flasher
+            Flasher::addSuccess('Shift created successfully!');
 
+            return response()->json([
+                'success' => true,
+                'flasher' => Flasher::render(), // Render the flasher script
+            ]);
         // Return success response
-        return redirect()->route('hr.shift.index')->with('success', 'Shift created successfully!');
+        // return redirect()->route('hr.shift.index')->with('success', 'Shift created successfully!');
     }
 
     public function shift_update(Request $request, $id)
     {
+        // dd($request->all());
+
         $validator = Validator::make($request->all(), [
             'shift_name' => 'required|string|max:255',
             'shift_type' => 'required|string|max:255',
-            'start_time' => 'required|date_format:Y-m-d H:i',
-            'end_time' => 'required|date_format:Y-m-d H:i|after:start_time',
+            // 'start_time' => 'required|date_format:Y-m-d H:i',
+            // 'end_time' => 'required|date_format:Y-m-d H:i|after:start_time',
+            'start_time' => 'required',
+            'end_time' => 'required',
         ]);
 
         if ($validator->fails()) {

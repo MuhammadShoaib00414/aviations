@@ -1074,7 +1074,6 @@ class LeaveController extends Controller
             } elseif ($leave_override) {
 
 
-
                 $leave_override->level = 3;
                 // $leave_override->employee_id = Auth::user()->id;
                 $leave_override->status = 'review-required';
@@ -1107,6 +1106,7 @@ class LeaveController extends Controller
                 'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
                 'document' => null,
             ]);
+            
             // For Aprroved Request user
             $message_enduser = "You have requested to change your leave.";
             $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
