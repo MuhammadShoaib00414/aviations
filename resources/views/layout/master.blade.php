@@ -48,6 +48,85 @@
     @stack('scripts')
 
     <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging.js";
+    
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA6nyamlB7Nu6AdoVdfnpxRQjayuohOTpI",
+            authDomain: "ams1-a8312.firebaseapp.com",
+            projectId: "ams1-a8312",
+            storageBucket: "ams1-a8312.firebasestorage.app",
+            messagingSenderId: "677566375356",
+            appId: "1:677566375356:web:f68410a01a0ae08059b7b9",
+            measurementId: "G-8V7NZ7KZQY"
+        };
+        const app = initializeApp(firebaseConfig);
+        const messaging = getMessaging(app);
+    
+        // Check if user is logged in (auth check)
+        const isLoggedIn = {{ auth()->check() ? 'true' : 'false' }};
+    
+        async function requestPermission() {
+            try {
+                // Skip if not logged in or token already exists
+                if (!isLoggedIn || localStorage.getItem('fcmTokenSent')) {
+                    return;
+                }
+    
+                const token = await getToken(messaging, { 
+                    vapidKey: "BOhZfnUqgl3aJKb_iHmtLhGP0i_aBP3A1T7TFf8M2lAQOqqMTbf-0RegTrV9QxLlpCTyVwy0DVBo8Nm8q-C-11E" 
+                });
+    
+                if (token) {
+                    // Check if token is already saved (prevent duplicate API calls)
+                    const lastSavedToken = localStorage.getItem('fcmToken');
+                    if (lastSavedToken === token) {
+                        return;
+                    }
+    
+                    // Send to backend
+                    const response = await fetch("/update-fcm-token", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                        },
+                        body: JSON.stringify({ fcm_token: token }),
+                    });
+    
+                    if (response.ok) {
+                        localStorage.setItem('fcmToken', token); // Store token locally
+                        localStorage.setItem('fcmTokenSent', 'true'); // Mark as sent
+                        console.log("FCM Token saved successfully.");
+                    }
+                }
+            } catch (err) {
+                console.error("FCM Error:", err);
+            }
+        }
+    
+        // Run only if logged in
+        if (isLoggedIn) {
+            requestPermission();
+        }
+    
+        // Handle incoming messages (works on all pages)
+        onMessage(messaging, (payload) => {
+            console.log("Message received:", payload);
+            toastr.success(payload.notification.body, payload.notification.title);
+            test();
+            updateNotificationCount();
+            fetchNotifications();
+        });
+    </script>
+
+    <script>
+        function test(){
+            toastr.success('hello', 'tester');
+        }
+    </script>
+    {{-- <script type="module">
         import {
             initializeApp
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -106,7 +185,7 @@
             console.log("New message received:", payload.notification);
             toastr.success(payload.notification.body, payload.notification.title);
         });
-    </script>
+    </script> --}}
     <script>
         $(document).ready(function() {
             $(".modal .modal-content").draggable({

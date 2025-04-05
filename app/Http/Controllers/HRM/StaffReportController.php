@@ -481,7 +481,10 @@ class StaffReportController extends Controller
                 foreach ($employees as $index => $employeeRecord) {
                     $employee = Employee::find($employeeRecord->employee_id);
                     if ($employee) {
+
                         $employeeList[] = ($index + 1) . '. ' . $employee->first_name . ' ' . $employee->last_name;
+                        $employee_ids[] = $employee->id;
+
                         $timeInList[] = $employeeRecord->time_in ? date('H:i', strtotime($employeeRecord->time_in)) : '-';
                         $timeOutList[] = $employeeRecord->time_out ? date('H:i', strtotime($employeeRecord->time_out)) : '-';
                     }
@@ -499,8 +502,9 @@ class StaffReportController extends Controller
                         $timeOutList[] = '<span class="text-danger">-</span>';
                     }
                 } elseif ($assignedCount > $requiredStaff) {
+                    
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
-                        $employeeList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span>';
+                        $employeeList[$requiredStaff + $i] = '<a class="d-inline-block w-45px" href="/hr/profileview/' . $employee_ids[$requiredStaff + $i] . '" target="_blank"><span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span></a>';
                         $timeInList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeInList[$requiredStaff + $i] . '</span>';
                         $timeOutList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeOutList[$requiredStaff + $i] . '</span>';
                     }
