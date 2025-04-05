@@ -69,10 +69,12 @@
     
         async function requestPermission() {
             try {
+                if (!isLoggedIn) return;
+
                 // Skip if not logged in or token already exists
-                if (!isLoggedIn || localStorage.getItem('fcmTokenSent')) {
-                    return;
-                }
+                // if (!isLoggedIn || localStorage.getItem('fcmTokenSent')) {
+                //     return;
+                // }
     
                 const token = await getToken(messaging, { 
                     vapidKey: "BOhZfnUqgl3aJKb_iHmtLhGP0i_aBP3A1T7TFf8M2lAQOqqMTbf-0RegTrV9QxLlpCTyVwy0DVBo8Nm8q-C-11E" 
@@ -115,17 +117,12 @@
         onMessage(messaging, (payload) => {
             console.log("Message received:", payload);
             toastr.success(payload.notification.body, payload.notification.title);
-            test();
             updateNotificationCount();
             fetchNotifications();
         });
     </script>
 
-    <script>
-        function test(){
-            toastr.success('hello', 'tester');
-        }
-    </script>
+
     {{-- <script type="module">
         import {
             initializeApp
