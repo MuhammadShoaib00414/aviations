@@ -5885,6 +5885,7 @@ if (!function_exists('flightAware15Min')) {
                 'max_pages' => 1,
             ];
             $response = $flightaware->getFlightById($flight_icao, $params);
+       
             if ($response['flights']) {
                 $flight_data = $response['flights'][0];
                 $atd_val = $flight_q->atd;
@@ -6004,11 +6005,10 @@ if (!function_exists('flightAware15Min')) {
                     $history_data['old_gate_dep'] = $flight_q->gate_dep;
                 }
 
-                Log::info('Flight Update function flightAware15Min '.$fr_status.' '. $flight_q->flight_info . ' ' . $flight_q->id . ' ATD: ' . $atd_val . ' ATA: ' . $ata_val);
+                Log::info('Flight Update function flightAware15Min '.$fr_status.' '. $flight_q->flight_info . ' ' . $flight_q->id .' datetime '.$flight_q->flight_datetime. ' record: '.json_encode($flight_data));
                 $update_data[$flag] = $fr_status;
                 $flight_q->update($update_data);
 
-                // $flight_q->update(['is_processed' => 4]);
                 if ($history_data) {
                     $history_data['flight_id'] = $flight_q->id;
                     $history_data['created_at'] = now();

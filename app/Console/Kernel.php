@@ -40,12 +40,17 @@ class Kernel extends ConsoleKernel
         $schedule->command('app:fetch-imap-manual '.date('d.m.Y').' true')->everyFifteenMinutes();
         // $schedule->command('app:update-missing-data-flightaware')->everyTwoMinutes();
 
+        if (config('app.url') == "https://dh.avsysdev.com") {
+            $schedule->command('app:flight-aware-s-d-t15-min')->everyMinute();
+            $schedule->command('app:flight-aware-s-a-t15-min')->everyTwoMinutes();
+        }
+        
         $schedule->command('app:flight-data-by-aircraft-reg')->everyTwoMinutes();
 
         $schedule->command('app:update-missing-data')->everyMinute();
         $schedule->command('app:update-flight-s-t-d15-min-data')->everyMinute();
         $schedule->command('app:update-std-one-hour-data')->everyThreeMinutes();
-        // $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
+        $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
 
 
         // $schedule->command('app:send-atd-email')->everyTwoMinutes();

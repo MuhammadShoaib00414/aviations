@@ -118,11 +118,14 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
     });
 
 Route::get('flight-aware', function () {
-
-    updateFlightStackDataApi(50606);
-    getFlightData(307);
+    $n = Carbon::now();
+    $cutoffTime = Carbon::now()->addMinutes(15);
+    dd($cutoffTime);
+    flightAware15Min(1093,'fr_status',1);
+    // updateFlightStackDataApi(50606);
+    // getFlightData(307);
     die();
-    updateFlightByFlightAwareJob(307);
+    // updateFlightByFlightAwareJob(307);
 });
 
 Route::post('flight-aware-job', function (Illuminate\Http\Request $request) {
