@@ -284,14 +284,14 @@ tr:has(td .parent-row) {
                                         autocomplete="off" value="" required="">
                                     <input type="text" autocomplete="off" name="abbr" id="abbr"
                                         class="input rounded" value="" required="">
-                                    <label class="user-label">Abbrivation*</label>
+                                    <label class="user-label h-1px">Abbrivation*</label>
                                 </div>
                             </div>
                             <div class="col-4 no-left-padding ">
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" id="name" name="name"
                                         class="input rounded" value="" required="">
-                                    <label class="user-label">Name*</label>
+                                    <label class="user-label h-1px">Name*</label>
                                 </div>
                             </div>
                             <div class="col ">
@@ -354,7 +354,7 @@ tr:has(td .parent-row) {
                                         <div class="input-group">
                                             <input type="number" name="arr_staff_req" autocomplete="off"
                                                 class="input rounded w-225px" value="">
-                                            <label class="user-label">Staff Required</label>
+                                            <label class="user-label h-1px">Staff Required</label>
                                         </div>
                                         <br>
                                         <div class=" d-flex">
@@ -377,14 +377,14 @@ tr:has(td .parent-row) {
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                     type="radio" name="arr_report_type"
                                                     id="arr_report_time_check_b" value="Before Arrival">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="arr_report_time_check_b">Before Arrival</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                     type="radio" name="arr_report_type"
                                                     id="arr_report_time_check_a" value="After Arrival">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="arr_report_time_check_a">After Arrival</label>
                                             </div>
                                         </div>
@@ -393,7 +393,7 @@ tr:has(td .parent-row) {
                                         <div class="input-group">
                                             <input type="number" name="arr_staff_min" autocomplete="off"
                                                 class="input rounded w-225px" value="">
-                                            <label class="user-label">Staff Minimum</label>
+                                            <label class="user-label h-1px">Staff Minimum</label>
                                         </div>
                                         <br>
                                         <div class=" d-flex">
@@ -415,14 +415,14 @@ tr:has(td .parent-row) {
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                     type="radio" name="arr_release_type"
                                                     id="arr_release_time_check_b" value="Before Arrival">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="arr_release_time_check_b">Before Arrival</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                     type="radio" name="arr_release_type"
                                                     id="arr_release_time_check_a" value="After Arrival">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="arr_release_time_check_a">After Arrival</label>
                                             </div>
                                         </div>
@@ -489,7 +489,7 @@ tr:has(td .parent-row) {
                                         <div class="input-group">
                                             <input type="number" name="dep_staff_req" autocomplete="off"
                                                 class="input rounded w-225px" value="">
-                                            <label class="user-label">Staff Required</label>
+                                            <label class="user-label h-1px">Staff Required</label>
                                         </div>
                                         <br>
                                         <div class=" d-flex">
@@ -513,7 +513,7 @@ tr:has(td .parent-row) {
                                                     type="radio" name="dep_report_type"
                                                     id="dep_report_time_check_b" value="Before Departure">
                                                 <label
-                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                                     for="dep_report_time_check_b">Before Departure</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -521,7 +521,7 @@ tr:has(td .parent-row) {
                                                     type="radio" name="dep_report_type"
                                                     id="dep_report_time_check_a" value="After Departure">
                                                 <label
-                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                                     for="dep_report_time_check_a">After Departure</label>
                                             </div>
                                         </div>
@@ -531,7 +531,7 @@ tr:has(td .parent-row) {
                                         <div class="input-group">
                                             <input type="number" name="dep_staff_min" autocomplete="off"
                                                 class="input rounded w-225px" value="">
-                                            <label class="user-label">Staff Minimum</label>
+                                            <label class="user-label h-1px">Staff Minimum</label>
                                         </div>
                                         <br>
                                         <div class=" d-flex">
@@ -555,14 +555,14 @@ tr:has(td .parent-row) {
                                                     type="radio" name="dep_release_type"
                                                     id="dep_release_time_check_b" value="Before Departure">
                                                 <label
-                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                                     for="dep_release_time_check_b">Before Departure</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                     type="radio" name="dep_release_type"
                                                     id="dep_release_time_check_a" value="After Departure">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="dep_release_time_check_a">After Departure</label>
                                             </div>
                                         </div>
@@ -630,7 +630,7 @@ tr:has(td .parent-row) {
                                         <div class="input-group">
                                             <input type="number" name="turn_staff_req" autocomplete="off"
                                                 class="input rounded w-225px" value="">
-                                            <label class="user-label">Staff Required</label>
+                                            <label class="user-label h-1px">Staff Required</label>
                                         </div>
                                         <br>
                                         <div class=" d-flex">
@@ -653,14 +653,14 @@ tr:has(td .parent-row) {
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-0"
                                                     type="radio" name="turn_report_type"
                                                     id="turn_report_time_check_b" value="Before Arrival">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="turn_report_time_check_b">Before Arrival</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                     type="radio" name="turn_report_type"
                                                     id="turn_report_time_check_a" value="After Arrival">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="turn_report_time_check_a">After Arrival</label>
                                             </div>
                                         </div>
@@ -670,7 +670,7 @@ tr:has(td .parent-row) {
                                         <div class="input-group">
                                             <input type="number" name="turn_staff_min" id="turn_staff_min"
                                                 autocomplete="off" class="input rounded w-225px" value="">
-                                            <label class="user-label">Staff Minimum</label>
+                                            <label class="user-label h-1px">Staff Minimum</label>
                                         </div>
                                         <br>
 
@@ -695,14 +695,14 @@ tr:has(td .parent-row) {
                                                     type="radio" name="turn_release_type"
                                                     id="turn_release_time_check_b" value="Before Departure">
                                                 <label
-                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                    class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                                     for="turn_release_time_check_b">Before Departure</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                                 <input class="h-15px w-15px form-check-input serviceCheck ms-1"
                                                     type="radio" name="turn_release_type"
                                                     id="turn_release_time_check_a" value="After Departure">
-                                                <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                                <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                     for="turn_release_time_check_a">After Departure</label>
                                             </div>
                                         </div>
@@ -750,7 +750,7 @@ tr:has(td .parent-row) {
                                     <div class="input-group">
                                         <input type="text" name="text" id="effective_from" autocomplete="off"
                                             class="input rounded datepicker" value="">
-                                        <label class="user-label"></label>
+                                        <label class="user-label h-1px"></label>
                                     </div>
                                     <br>
                                 </div>
@@ -758,7 +758,7 @@ tr:has(td .parent-row) {
                                     <div class="">
                                         <input type="text" name="text" id="effective_to" autocomplete="off"
                                             class="input rounded datepicker" value="">
-                                        <label class="user-label"></label>
+                                        <label class="user-label h-1px"></label>
                                     </div>
 
                                     <br>
@@ -837,14 +837,14 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="aircraft_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="aircraft_staff_minimum[]"
                                     autocomplete="off" class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Minimum</label>
+                                <label class="user-label h-1px">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
@@ -890,14 +890,14 @@ tr:has(td .parent-row) {
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="aircraft_report_type">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="aircraft_report_type">After Departure</label>
                                 </div>
                             </div>
@@ -910,14 +910,14 @@ tr:has(td .parent-row) {
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="Before Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="aircraft_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1 aircraft_report_type_radio" type="radio"
                                         name="aircraft_report_type[]" id="aircraft_report_type"
                                         value="After Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="aircraft_report_type">After Arrival</label>
                                 </div>
                             </div>
@@ -1062,14 +1062,14 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="wb_staff_require" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="wb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Minimum</label>
+                                <label class="user-label h-1px">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
@@ -1109,13 +1109,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wb_dep_report_type" id="wb_dep_report_type" value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="wb_dep_report_type">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="wb_dep_report_type" id="wb_dep_report_type_a" value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="wb_dep_report_type_a">After Departure</label>
                                 </div>
                             </div>
@@ -1126,13 +1126,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wb_turn_report_type" id="wb_turn_report_type" value="Before Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="wb_turn_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="wb_turn_report_type" id="wb_turn_report_type_a" value="After Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="wb_turn_report_type_a">After Arrival</label>
                                 </div>
                             </div>
@@ -1176,13 +1176,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wb_dep_release_type" id="wb_dep_release_time" value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="wb_dep_release_time">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="wb_dep_release_type" id="wb_dep_release_time_a" value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="wb_dep_release_time_a">After Departure</label>
                                 </div>
                             </div>
@@ -1192,13 +1192,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="wb_turn_release_type" id="wb_turn_release_time" value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="wb_turn_release_time">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="wb_turn_release_type" id="wb_turn_release_time_a" value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="wb_turn_release_time_a">After Departure</label>
                                 </div>
                             </div>
@@ -1233,14 +1233,14 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="nb_staff_require" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="nb_staff_minimum" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Minimum</label>
+                                <label class="user-label h-1px">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
@@ -1280,13 +1280,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_report_type" id="nb_report_type" value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="nb_report_type">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="nb_report_type" id="nd_report_type_a" value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="nd_report_type_a">After Departure</label>
                                 </div>
                             </div>
@@ -1297,13 +1297,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_report_type" id="nb_report_type" value="Before Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="nb_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="nb_report_type" id="nd_report_type_a" value="After Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="nd_report_type_a">After Arrival</label>
                                 </div>
                             </div>
@@ -1350,13 +1350,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_release_type" id="nb_release_time_b" value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="nb_release_time_b">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="nb_release_type" id="nb_release_time_a" value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="nb_release_time_a">After Departure</label>
                                 </div>
                             </div>
@@ -1366,13 +1366,13 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="nb_release_type" id="nb_release_time_b" value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="nb_release_time_b">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
                                         name="nb_release_type" id="nb_release_time_a" value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="nb_release_time_a">After Departure</label>
                                 </div>
                             </div>
@@ -1412,21 +1412,21 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off"
                                     class="input rounded" value="" min="0">
-                                <label class="user-label">No of Booked Passengers</label>
+                                <label class="user-label h-1px">No of Booked Passengers</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_minimum[]"
                                     autocomplete="off" class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Minimum</label>
+                                <label class="user-label h-1px">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
@@ -1472,7 +1472,7 @@ tr:has(td .parent-row) {
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio"
                                         type="radio" name="book_report_type[]" id="book_report_type"
                                         value="Before Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                         for="book_report_type">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -1480,7 +1480,7 @@ tr:has(td .parent-row) {
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_report_type_radio"
                                         type="radio" name="book_report_type[]" id="book_report_type_a"
                                         value="After Departure">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="book_report_type_a">After Departure</label>
                                 </div>
                             </div>
@@ -1491,7 +1491,7 @@ tr:has(td .parent-row) {
                                 <div class="form-check form-check-inline h-20px ms-0 mt-2 ps-0">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                         name="book_report_type[]" id="book_report_type" value="Before Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="book_report_type">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -1499,7 +1499,7 @@ tr:has(td .parent-row) {
                                         class="h-15px w-15px form-check-input serviceCheck ms-1 book_report_type_radio"
                                         type="radio" name="book_report_type[]" id="book_report_type_a"
                                         value="After Arrival">
-                                    <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                    <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="book_report_type_a">After Arrival</label>
                                 </div>
                             </div>
@@ -1670,7 +1670,7 @@ tr:has(td .parent-row) {
                                 <div class="input-group">
                                     <input type="number" name="arr_child_staff_req[]" autocomplete="off" id="arr_child_staff_req"
                                         class="input rounded w-225px" value="">
-                                    <label class="user-label">Staff Required</label>
+                                    <label class="user-label h-1px">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class=" d-flex">
@@ -1696,7 +1696,7 @@ tr:has(td .parent-row) {
                                         type="radio" name="arr_child_report_type_${rowIndex}[]"
                                         id="arr_child_report_time_check_b_${rowIndex}" value="Before Arrival">
                                          <label
-                                        class="form-check-label serviceLabel bg-transparent w-100px"
+                                        class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="arr_child_report_time_check_b_${rowIndex}">Before Arrival</label>
                                     </div>
 
@@ -1705,7 +1705,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="arr_child_report_type_${rowIndex}[]"
                                             id="arr_child_report_time_check_a_${rowIndex}" value="After Arrival">
                                         <label
-                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_report_time_check_a_${rowIndex}">After Arrival</label>
                                     </div>
                                 </div>
@@ -1736,7 +1736,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="arr_child_release_type_${rowIndex}[]"
                                             id="arr_child_release_time_check_b_${rowIndex}" value="Before Arrival">
                                         <label
-                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_release_time_check_b_${rowIndex}">Before Arrival</label>
                                     </div>
 
@@ -1746,7 +1746,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="arr_child_release_type_${rowIndex}[]"
                                             id="arr_child_release_time_check_a_${rowIndex}" value="After Arrival">
                                         <label
-                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_release_time_check_a_${rowIndex}">After Arrival</label>
                                     </div>
                                 </div>
@@ -1802,7 +1802,7 @@ tr:has(td .parent-row) {
                                                 <div class="input-group">
                                                     <input type="number" name="dep_child_staff_req[]" autocomplete="off"
                                                         class="input rounded w-225px" value="">
-                                                    <label class="user-label">Staff Required</label>
+                                                    <label class="user-label h-1px">Staff Required</label>
                                                 </div>
                                                 <br>
                                                 <div class=" d-flex">
@@ -1829,7 +1829,7 @@ tr:has(td .parent-row) {
                                                             type="radio" name="dep_child_report_type_${rowIndex}[]"
                                                             id="dep_child_report_type_${rowIndex}" value="Before Departure">
                                                         <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                                             for="dep_child_report_type_${rowIndex}">Before Departure</label>
                                                     </div>
 
@@ -1839,7 +1839,7 @@ tr:has(td .parent-row) {
                                                             type="radio" name="dep_child_report_type_${rowIndex}[]"
                                                             id="dep_child_report_time_a_${rowIndex}" value="After Departure">
                                                         <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                             for="dep_child_report_time_a_${rowIndex}">After Departure</label>
                                                     </div>
                                                 </div>
@@ -1871,7 +1871,7 @@ tr:has(td .parent-row) {
                                                             type="radio" name="dep_child_release_type_${rowIndex}[]"
                                                             id="dep_child_release_time_check_b_${rowIndex}" value="Before Departure">
                                                         <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                                             for="dep_child_release_time_check_b_${rowIndex}">Before Departure</label>
                                                     </div>
 
@@ -1880,7 +1880,7 @@ tr:has(td .parent-row) {
                                                             type="radio" name="dep_child_release_type_${rowIndex}[]"
                                                             id="dep_child_release_time_check_a_${rowIndex}" value="After Departure">
                                                         <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                             for="dep_child_release_time_check_a_${rowIndex}">After Departure</label>
                                                     </div>
                                                 </div>
@@ -1933,7 +1933,7 @@ tr:has(td .parent-row) {
                                                 <div class="input-group">
                                                     <input type="number" name="turn_child_staff_req[]" autocomplete="off"
                                                         class="input rounded w-225px" value="">
-                                                    <label class="user-label">Staff Required</label>
+                                                    <label class="user-label h-1px">Staff Required</label>
                                                 </div>
                                                 <br>
                                                 <div class=" d-flex">
@@ -1961,7 +1961,7 @@ tr:has(td .parent-row) {
                                                             type="radio" name="turn_child_report_type_${rowIndex}[]"
                                                             id="turn_child_report_time_check_b_${rowIndex}" value="Before Arrival">
                                                         <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                             for="turn_child_report_time_check_b_${rowIndex}">Before Arrival</label>
                                                     </div>
 
@@ -1971,7 +1971,7 @@ tr:has(td .parent-row) {
                                                             type="radio" name="turn_child_report_type_${rowIndex}[]"
                                                             id="turn_child_report_time_check_a_${rowIndex}" value="After Arrival">
                                                         <label
-                                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                             for="turn_child_report_time_check_a_${rowIndex}">After Arrival</label>
                                                     </div>
                                                 </div>
@@ -2004,7 +2004,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="turn_child_release_type_${rowIndex}[]"
                                             id="turn_child_release_time_check_b_${rowIndex}" value="Before Departure">
                                         <label
-                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
+                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap text-nowrap"
                                             for="turn_child_release_time_check_b_${rowIndex}">Before Departure</label>
                                     </div>
 
@@ -2015,7 +2015,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="turn_child_release_type_${rowIndex}[]"
                                             id="turn_child_release_time_check_a_${rowIndex}" value="After Departure">
                                         <label
-                                            class="form-check-label serviceLabel bg-transparent w-100px"
+                                            class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="turn_child_release_time_check_a_${rowIndex}">After Departure</label>
                                     </div>
                                 </div>
@@ -2071,14 +2071,14 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="aircraft_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="aircraft_staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Minimum</label>
+                                <label class="user-label h-1px">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
@@ -2308,7 +2308,7 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="aircraft_child_staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ps-8">
@@ -2501,7 +2501,7 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="wd_child_staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
@@ -2693,7 +2693,7 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="nb_child_staff_require[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ps-10">
@@ -2876,21 +2876,21 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" name="passengers[]" autocomplete="off"
                                     class="input rounded" value="" min="0">
-                                <label class="user-label">No of Booked Passengers</label>
+                                <label class="user-label h-1px">No of Booked Passengers</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_req[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-1 mt-3 w-115px">
                             <div class="input-group">
                                 <input type="number" min="0" name="book_staff_minimum[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Minimum</label>
+                                <label class="user-label h-1px">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3">
@@ -3071,7 +3071,7 @@ tr:has(td .parent-row) {
                             <div class="input-group">
                                 <input type="number" min="0" name="book_child_staff_required[]" autocomplete="off"
                                     class="input rounded h-25px" value="">
-                                <label class="user-label">Staff Required</label>
+                                <label class="user-label h-1px">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 mt-3 ps-8">
@@ -3790,7 +3790,7 @@ tr:has(td .parent-row) {
                                 <div class="input-group">
                                     <input type="number" name="arr_child_staff_req[]" autocomplete="off"
                                         class="input rounded w-225px" value="${entry.staff_req || ''}">
-                                    <label class="user-label">Staff Required</label>
+                                    <label class="user-label h-1px">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
@@ -3814,7 +3814,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="arr_child_report_type_${index}[]"
                                             ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
                                             id="arr_child_report_time_check_b_${index}" value="Before Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_report_time_check_b_${index}">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -3822,12 +3822,13 @@ tr:has(td .parent-row) {
                                             type="radio" name="arr_child_report_type_${index}[]"
                                             ${entry.report_type === 'After Arrival' ? 'checked' : ''}
                                             id="arr_child_report_time_check_a_${index}" value="After Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_report_time_check_a_${index}">After Arrival</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-5 no-left-padding">
+                                <div class="h-20px"></div>
                                 <div class="d-flex mt-7">
                                     <label class="w-125px">Release Time</label>
                                     <input type="number" id="arr_release_time"
@@ -3849,7 +3850,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="arr_child_release_type_${index}[]"
                                             ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
                                             id="arr_child_release_time_check_b_${index}" value="Before Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_release_time_check_b_${index}">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -3857,7 +3858,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="arr_child_release_type_${index}[]"
                                             ${entry.release_type === 'After Arrival' ? 'checked' : ''}
                                             id="arr_child_release_time_check_a_${index}" value="After Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_release_time_check_a_${index}">After Arrival</label>
                                     </div>
                                 </div>
@@ -3897,7 +3898,7 @@ tr:has(td .parent-row) {
                                 <div class="input-group">
                                     <input type="number" name="dep_child_staff_req[]" autocomplete="off"
                                         class="input rounded w-225px" value="${entry.staff_req || ''}">
-                                    <label class="user-label">Staff Required</label>
+                                    <label class="user-label h-1px">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
@@ -3921,7 +3922,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="dep_child_report_type_${index}[]"
                                             ${entry.report_type === 'Before Departure' ? 'checked' : ''}
                                             id="dep_child_report_type_${index}" value="Before Departure">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="dep_child_report_type_${index}">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -3929,12 +3930,13 @@ tr:has(td .parent-row) {
                                             type="radio" name="dep_child_report_type_${index}[]"
                                             ${entry.report_type === 'After Departure' ? 'checked' : ''}
                                             id="dep_child_report_time_check_a_${index}" value="After Departure">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="dep_child_report_time_check_a_${index}">After Departure</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-5 no-left-padding">
+                                <div class="h-20px"></div>
                                 <div class="d-flex mt-7">
                                     <label class="w-125px">Release Time</label>
                                     <input type="number" id="dep_child_release_time"
@@ -3956,7 +3958,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="dep_child_release_type_${index}[]"
                                             ${entry.release_type === 'Before Departure' ? 'checked' : ''}
                                             id="arr_child_release_time_check_b_${index}" value="Before Departure">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="arr_child_release_time_check_b_${index}">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -3964,7 +3966,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="dep_child_release_type_${index}[]"
                                             ${entry.release_type === 'After Departure' ? 'checked' : ''}
                                             id="dep_child_report_time_check_a_${index}" value="After Departure">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="dep_child_report_time_check_a_${index}">After Departure</label>
                                     </div>
                                 </div>
@@ -4003,7 +4005,7 @@ tr:has(td .parent-row) {
                                 <div class="input-group">
                                     <input type="number" name="turn_child_staff_req[]" autocomplete="off"
                                         class="input rounded w-225px" value="${entry.staff_req || ''}">
-                                    <label class="user-label">Staff Required</label>
+                                    <label class="user-label h-1px">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
@@ -4027,7 +4029,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="turn_child_report_type_${index}[]"
                                             ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
                                             id="turn_child_report_time_check_b_${index}" value="Before Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="turn_child_report_time_check_b_${index}">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -4035,12 +4037,13 @@ tr:has(td .parent-row) {
                                             type="radio" name="turn_child_report_type_${index}[]"
                                             ${entry.report_type === 'After Arrival' ? 'checked' : ''}
                                             id="turn_child_report_time_check_a_${index}" value="After Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="turn_child_report_time_check_a_${index}">After Arrival</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-5 no-left-padding">
+                                <div class="h-20px"></div>
                                 <div class="d-flex mt-7">
                                     <label class="w-125px">Release Time</label>
                                     <input type="number" id="arr_release_time"
@@ -4062,7 +4065,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="turn_child_release_type_${index}[]"
                                             ${entry.release_type === 'Before Departure' ? 'checked' : ''}
                                             id="turn_child_release_time_check_b_${index}" value="Before Departure">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="turn_child_release_time_check_b_${index}">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
@@ -4070,7 +4073,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="turn_child_release_type_${index}[]"
                                             ${entry.release_type === 'After Departure' ? 'checked' : ''}
                                             id="turn_child_release_time_check_a_${index}" value="After Departure">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="turn_child_release_time_check_a_${index}">After Departure</label>
                                     </div>
                                 </div>
@@ -4715,7 +4718,7 @@ tr:has(td .parent-row) {
                                     <div class="input-group">
                                         <input type="number" min="0" name="aircraft_child_staff_required[]" autocomplete="off"
                                             class="input rounded h-25px" value="${entry.staff_req || ''}">
-                                        <label class="user-label">Staff Required</label>
+                                        <label class="user-label h-1px">Staff Required</label>
                                     </div>
                                 </div>
                                 <div class="col-lg-3 col-sm-6 mt-3 ps-10">
@@ -4737,7 +4740,7 @@ tr:has(td .parent-row) {
                                                 type="radio" name="aircraft_child_report_type_${index}[]"
                                                 ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
                                                 id="aircraft_child_report_typeaad_${index}" value="Before Arrival">
-                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                 for="aircraft_child_report_typeaad_${index}">Before Arrival</label>
                                         </div>
                                         <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
@@ -4745,7 +4748,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="aircraft_child_report_type_${index}[]"
                                             ${entry.report_type === 'After Arrival' ? 'checked' : ''}
                                             id="aircraft_child_report_typeaawf_${index}" value="After Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="aircraft_child_report_typeaawf_${index}">After Arrival</label>
                                         </div>
                                     </div>
@@ -4756,7 +4759,7 @@ tr:has(td .parent-row) {
                                                 type="radio" name="aircraft_child_report_type_${index}[]"
                                                 ${entry.report_type === 'Before Departure' ? 'checked' : ''}
                                                 id="aircraft_child_report_typeaad_${index}" value="Before Departure">
-                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                 for="aircraft_child_report_typeaad_${index}">Before Departure</label>
                                         </div>
                                         <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
@@ -4764,7 +4767,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="aircraft_child_report_type_${index}[]"
                                             ${entry.report_type === 'After Departure' ? 'checked' : ''}
                                             id="aircraft_child_report_typeaawf_${index}" value="After Departure">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="aircraft_child_report_typeaawf_${index}">After Departure</label>
                                         </div>
                                     </div>
@@ -4775,7 +4778,7 @@ tr:has(td .parent-row) {
                                                 type="radio" name="aircraft_child_report_type_${index}[]"
                                                 ${entry.report_type === 'Before Arrival' ? 'checked' : ''}
                                                 id="aircraft_child_report_typeaad_${index}" value="Before Arrival">
-                                            <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                            <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                                 for="aircraft_child_report_typeaad_${index}">Before Arrival</label>
                                         </div>
                                         <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
@@ -4783,7 +4786,7 @@ tr:has(td .parent-row) {
                                             type="radio" name="aircraft_child_report_type_${index}[]"
                                             ${entry.report_type === 'After Arrival' ? 'checked' : ''}
                                             id="aircraft_child_report_typeaawf_${index}" value="After Arrival">
-                                        <label class="form-check-label serviceLabel bg-transparent w-100px"
+                                        <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                             for="aircraft_child_report_typeaawf_${index}">After Arrival</label>
                                         </div>
                                     </div>
@@ -4912,8 +4915,8 @@ tr:has(td .parent-row) {
                                 <div class="col-lg-1 mt-3 w-115px pe-0">
                                     <div class="input-group">
                                        <input type="number" name="wd_child_staff_required[]" autocomplete="off"
-                                        class="input rounded w-225px" value="${entry.staff_req || ''}">
-                                        <label class="user-label">Staff Required</label>
+                                        class="input rounded" value="${entry.staff_req || ''}">
+                                        <label class="user-label h-1px">Staff Required</label>
                                     </div>
                                 </div>
                                 <div class="col-lg-3 col-sm-6 mt-3 ps-10">
@@ -4921,7 +4924,7 @@ tr:has(td .parent-row) {
                                         <label class="w-130px">Report Time</label>
                                          <input type="number" id="wd_child_report_time" name="wd_child_report_time[]"
                                             autocomplete="off" value="${entry.report_time || ''}"
-                                            class="rounded-start rounded-0 h-25px w-lg-65px">
+                                            class="rounded-start rounded-0 h-25px w-lg-55px">
                                         <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                                 stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -4990,7 +4993,7 @@ tr:has(td .parent-row) {
                                         <label class="w-130px">Release Time</label>
                                          <input type="number" id="wd_child_release_time"
                                             name="wd_child_release_time[]" autocomplete="off"
-                                            class="rounded-start rounded-0 h-25px w-lg-65px" value="${entry.release_time || ''}">
+                                            class="rounded-start rounded-0 h-25px w-lg-55px" value="${entry.release_time || ''}">
                                         <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                                 stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -5117,7 +5120,7 @@ tr:has(td .parent-row) {
                                 <div class="input-group">
                                     <input type="number" min="0" name="nb_child_staff_require[]" autocomplete="off"
                                         class="input rounded h-25px" value="${entry.staff_req || ''}">
-                                    <label class="user-label">Staff Required</label>
+                                    <label class="user-label h-1px">Staff Required</label>
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 mt-3 ps-10">
@@ -5125,7 +5128,7 @@ tr:has(td .parent-row) {
                                     <label class="w-130px">Report Time</label>
                                      <input type="number" id="nb_child_report_time" name="nb_child_report_time[]"
                                         autocomplete="off" value="${entry.report_time || ''}"
-                                        class="rounded-start rounded-0 h-25px w-lg-65px">
+                                        class="rounded-start rounded-0 h-25px w-lg-55px">
                                     <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -5153,7 +5156,7 @@ tr:has(td .parent-row) {
                                 </div>
 
                                 <div class="optionss mt-2 align-items-center departure-settings service-settings text-nowrap">
-                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-7 mt-2 ps-0">
                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                             name="nb_child_report_type_${index}[]" ${entry.report_type === 'Before Departure' ? 'checked' : ''}
                                             id="nb_child_report_typeaa_${index}" value="Before Departure">
@@ -5193,7 +5196,7 @@ tr:has(td .parent-row) {
                                     <label class="w-130px">Release Time</label>
                                     <input type="number" id="nb_child_release_time"
                                         name="nb_child_release_time[]" autocomplete="off"
-                                        class="rounded-start rounded-0 h-25px w-lg-65px" value="${entry.release_time || ''}">
+                                        class="rounded-start rounded-0 h-25px w-lg-55px" value="${entry.release_time || ''}">
                                     <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -5222,7 +5225,7 @@ tr:has(td .parent-row) {
                                 </div>
 
                                 <div class="optionss mt-2 align-items-center departure-settings service-settings text-nowrap">
-                                    <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
+                                    <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                         <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
                                             name="nb_child_release_type_${index}[]"
                                             ${entry.release_type === 'Before Departure' ? 'checked' : ''}
@@ -5327,7 +5330,7 @@ tr:has(td .parent-row) {
                                         <div class="input-group">
                                             <input type="number" min="0" name="book_child_staff_required[]" autocomplete="off"
                                                 class="input rounded h-25px" value="${entry.staff_req || ''}">
-                                            <label class="user-label">Staff Required</label>
+                                            <label class="user-label h-1px">Staff Required</label>
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 mt-3 ps-10">

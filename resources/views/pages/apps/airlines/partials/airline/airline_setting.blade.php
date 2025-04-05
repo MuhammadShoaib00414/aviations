@@ -7,51 +7,51 @@
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
     </div>
-
-    <div class="d-flex align-items-center justify-content-between">
-        <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                @php
-                    $id = request('id');
-                    $GLOBALS['airline'] = $airline->where('id', $id)->first();
-                @endphp
-                <li><a href="#">Admin</a></li>
-                <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline Details</a></li>
-                <li><a href="#">Settings</a></li>
-            </ul>            
-        </div>
-
-    </div>
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-    <div class="row">
-        <div class="col-lg-2 col-sm-6">
-            @php
-                $id = request('id');
-                $GLOBALS['airline'] = $airline->where('id', $id)->first();
-                $imagePath = $GLOBALS['airline'] ? asset('storage/airline_img/' . $GLOBALS['airline']->picture) : null;
-            @endphp
-
-            <div class="my-3 d-flex justify-content-end align-items-center">
-                <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
-                    @if ($imagePath)
-                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
-                            onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
-                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                            data-bs-title="Click here to upload image" src="{{ $imagePath }}" alt="Uploaded Image">
-                    @else
-                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
-                            onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
-                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                            data-bs-title="Click here to upload image" src="/path/to/default-image.png"
-                            alt="Default Image">
-                    @endif
-
-                    <input type="file" name="profile" id="secondFileInput" style="display: none;" />
-                </div>
+<div class="row align-items-center">
+    <div class="col-lg-10 col-sm-6">
+        <div class="d-flex align-items-center justify-content-between">
+            <div aria-label="Breadcrumb" class="steps rounded">
+                <ul class="d-flex mb-0 list-style-none ps-0">
+                    @php
+                        $id = request('id');
+                        $GLOBALS['airline'] = $airline->where('id', $id)->first();
+                    @endphp
+                    <li><a href="#">Admin</a></li>
+                    <li><a href="{{ url('/admin/airlines/list/' . $id . '?mode=edit') }}" aria-current="page">Airline Details</a></li>
+                    <li><a href="#">Settings</a></li>
+                </ul>
             </div>
         </div>
     </div>
+    <div class="col-lg-2 col-sm-6">
+        @php
+            $id = request('id');
+            $GLOBALS['airline'] = $airline->where('id', $id)->first();
+            $imagePath = $GLOBALS['airline'] ? asset('storage/airline_img/' . $GLOBALS['airline']->picture) : null;
+        @endphp
+
+        <div class="my-3 d-flex justify-content-end align-items-center">
+            <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                @if ($imagePath)
+                    <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                        onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
+                        data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+                        data-bs-title="Click here to upload image" src="{{ $imagePath }}" alt="Uploaded Image">
+                @else
+                    <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                        onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
+                        data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+                        data-bs-title="Click here to upload image" src="/path/to/default-image.png"
+                        alt="Default Image">
+                @endif
+
+                <input type="file" name="profile" id="secondFileInput" style="display: none;" />
+            </div>
+        </div>
+    </div>
+</div>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
     <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist"
         style="border-bottom: none;">

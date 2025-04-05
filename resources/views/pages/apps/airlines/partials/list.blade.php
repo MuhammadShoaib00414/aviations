@@ -184,7 +184,7 @@
                 <div class="col-lg-2 col-sm-6">
                     @can('Airline Setting')
                         @if ($mode === 'edit')
-                            <a href="{{ url('/airline_setting/' . $airline->id) }}"
+                            <a href="{{ url('/airline_setting/' . $airline->id) }}" target="_blank"
                                 class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
                                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-25px w-25px">
@@ -200,8 +200,7 @@
             </div>
 
             <div class="navigation mt-5 border-bottom-0">
-                <ul class="nav nav-tabs nav-line-tabs hidden-md-u justify-content-between" role="tablist">
-                    <div class="mx-0 d-flex">
+                <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                         @can('Airline Detail General')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
@@ -276,7 +275,7 @@
                         @can('Airline Detail Library')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 libraryTab"
-                                    href="{{ url('/airline-library/' . $airlineId) }}" aria-selected="false"
+                                    href="{{ url('/airline-library/' . $airlineId) }}" aria-selected="false" target="_blank"
                                     tabindex="-1">Library</a>
                             </li>
                         @endCan
@@ -288,8 +287,6 @@
                                     role="tab">Contact</a>
                             </li>
                         @endCan
-
-                    </div>
                 </ul>
 
             </div>
