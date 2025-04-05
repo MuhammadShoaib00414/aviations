@@ -330,7 +330,6 @@ class UserController extends Controller
                     'first_name' => 'required',
                     'last_name' => 'required',
                     'name' => 'required',
-                    'dob' => 'required',
                     'gender' => 'required',
                     'company_doj' => 'required',
                     // 'email' => 'required|unique:users',
@@ -999,11 +998,11 @@ class UserController extends Controller
         ]);
 
         $user = Auth::user();
-        
+
         if ($user->fcm_token !== $request->fcm_token) {
             $user->update(['fcm_token' => $request->fcm_token]);
         }
-    
+
         return response()->json(['message' => 'FCM token updated successfully']);
     }
 }
