@@ -214,7 +214,7 @@ class LeaveTypeController extends Controller
                 return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
                 data-bs-target="#pendingLeavesDetails" data-leave-id="'.$row->id.'">'.$row->status.'</div>';
             })
-
+            
             ->addColumn('leave_type', function ($row) {
                 return $row->leaveType->title ?? '-';
             })

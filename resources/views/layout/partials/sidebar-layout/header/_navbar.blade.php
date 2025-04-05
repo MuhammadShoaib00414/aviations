@@ -55,22 +55,19 @@
 </div>
 <!--end::Navbar-->
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+    // document.addEventListener("DOMContentLoaded", function () {
         function updateNotificationCount() {
             fetch("{{ route('admin.user.notifications.unread') }}")
                 .then(response => response.json())
                 .then(data => {
                     let countSpan = document.getElementById("notification-count");
                     let Countnew = document.getElementById("countNewNotification");
-                    let pulseRing = document.querySelector(".pulse-ring");
                     if (data.unread_count > 0) {
                         Countnew.textContent = `${data.unread_count} New`;
                         countSpan.innerText = data.unread_count;
                         countSpan.style.display = "inline-block"; // Show badge
-                        pulseRing.style.display = "inline-block"; // Show badge
                     } else {
                         countSpan.style.display = "none"; // Hide badge if no new notifications
-                        pulseRing.style.display = "none"; // Hide badge if no new notifications
                     }
                 })
                 .catch(error => console.error("Error fetching notification count:", error));
@@ -78,8 +75,8 @@
 
         updateNotificationCount(); // Fetch on page load
 
-        setInterval(updateNotificationCount, 30000); // Refresh every 30 seconds
-    });
+        // setInterval(updateNotificationCount, 30000); // Refresh every 30 seconds
+    // });
 </script>
 <script>
     // document.getElementById("notification-bell").addEventListener("click", function () {
