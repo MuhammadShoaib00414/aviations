@@ -31,7 +31,7 @@ class UpdateFlightSDTOneHourData extends Command
     {
         $currentDateTime = Carbon::now();
 
-        $thirtyMinutesNow = $currentDateTime->copy()->addMinutes(100);
+        $thirtyMinutesNow = $currentDateTime->copy()->addMinutes(60);
 
         $flight = Flight::select('id')->whereBetween('scheduled_departure_time', [$currentDateTime, $thirtyMinutesNow])
             ->where('sdt_one_hour',0)
@@ -41,38 +41,6 @@ class UpdateFlightSDTOneHourData extends Command
             updateFlight($flight->id,$callFrom);
             // updateFlightStackDataApi($flight->id,$callFrom);
             // getFlightSDTOneHourData($flight->id);
-        }
-
-        if (config('app.url') == "https://dh.avsysdev.com") {
-            //New logic
-            $h_airports =   Airport::where('handling_airport', 1)->pluck('id')->toArray();
-            $startDate = Carbon::yesterday()->startOfDay();
-            $endDate = Carbon::today()->endOfDay();
-
-            $cutoffTime = Carbon::now()->addMinutes(20);
-
-            $flight = Flight::select('id','airline_id','flight_info','scheduled_departure_time','atd','ata','tdn','abn')
-                        ->where('fr_sat_status', 0)
-                        ->where('flight_datetime', '>=', $startDate)
-                        ->where('flight_datetime', '<=', $endDate)
-                        ->where('scheduled_arrival_time', '>', $cutoffTime)
-                        ->where(function ($query) {
-                            $query->whereNull('ata')
-                                  ->orWhereNull('atd')
-                                  ->orWhereNull('tdn')
-                                  ->orWhereNull('abn');
-                        })
-                        ->where(function ($query) use ($h_airports) {
-                            $query->whereIn('departure_airport_id', $h_airports)
-                                  ->orWhereIn('arrival_airport_id', $h_airports);
-                        })
-                        ->whereHas('airline')
-                        ->orderBy('scheduled_departure_time', 'asc')
-                        ->first();
-            if (!empty($flight)) {
-                flightAware15Min($flight->id,'fr_sat_status',1);
-            }
-            //New logic
         }
 
         return Command::SUCCESS;
