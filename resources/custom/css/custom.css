@@ -400,7 +400,7 @@ table.dataTable thead tr > .dtfc-fixed-left {
     background: #7dd7ff !important;
     text-align: center !important;
     font-weight: 400 !important;
-    border: 1px solid #ddd !important;
+    border: 0px solid #ddd !important;
 }
 .tableStandard tr,
 .airlineDetailsTable tr {
@@ -1031,7 +1031,7 @@ table.table-responsive {
 }
 table.dataTable thead > tr > th.sorting {
     font-weight: 400;
-    border: 1px solid #ddd !important;
+    border: 0px solid #ddd !important;
     background: #7dd7ff !important;
 }
 .ms-options-wrap > button:focus,

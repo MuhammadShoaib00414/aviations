@@ -1079,6 +1079,7 @@ class LeaveController extends Controller
                 // $leave_override->employee_id = Auth::user()->id;
                 $leave_override->status = 'review-required';
                 $leave_override->save();
+                LeaveLog::craete([
                     'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
                     'status_notes' => Auth::user()->name . ' requested review',

@@ -1,8 +1,15 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
         Library Settings
     @endsection
+    <style>
+        #kt_table_airline_library thead{
+            position: sticky !important;
+                top: 5.3rem;
+                z-index: 89;
+                left: 0;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
@@ -233,8 +240,8 @@
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive align-middle mt-1">
-                <table class="table align-middle tableStandard" id="kt_table_airline_library">
+            <div class="data-table">
+                <table class="table tableStandard" id="kt_table_airline_library" style="width: 100% !important">
                     <thead class="text-center">
                         <tr class="align-middle">
                             <th rowspan="1" class="px-5">No</th>
@@ -869,14 +876,14 @@
 
             LibraryAirlineTable = $('#kt_table_airline_library').DataTable({
                 processing: true,
-                    searching: true,
-                    pageLength: 500,
-                    fixedHeader: true,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Airline-Library",

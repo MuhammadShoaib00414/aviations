@@ -266,7 +266,7 @@
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive align-middle">
+            <div class="data-table">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airportTable">
                     <thead>
                         <tr>
@@ -1170,6 +1170,7 @@ $
                         processing: true,
                         serverSide: false,
                         searching: true,
+                        scrollX: true,
                         enableExport: true,
                         paging: true,
                         buttons: [{
