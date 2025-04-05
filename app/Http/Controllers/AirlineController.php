@@ -208,8 +208,8 @@ class AirlineController extends Controller
                                             'id' => $airport->id,
                                             'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                             'airport_name' => $airport->name,
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                             'Total'  =>  '',
                                             'Total Flights' => 0,
@@ -306,11 +306,11 @@ class AirlineController extends Controller
                                 $iata = $airline->iata;
                                 $data = [
                                     'id' => $airline->id,
-                                    'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                                    'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                                 <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" style="padding: 5px;" width="97px" />
                                              </a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                     'flights_count' => 0,
                                 ];
 
@@ -530,8 +530,8 @@ class AirlineController extends Controller
                                             'id' => $airport->id,
                                             'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                             'airport_name' => $airport->name,
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                             'Total'  =>  '',
                                             'Total Flights' => 0,
@@ -624,11 +624,11 @@ class AirlineController extends Controller
                                 $iata = $airline->iata;
                                 $data = [
                                     'id' => $airline->id,
-                                    'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                                    'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                                 <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" />
                                              </a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                     'flights_count' => 0,
                                 ];
 
@@ -916,8 +916,8 @@ class AirlineController extends Controller
                                             'id' => $airport->id,
                                             'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                             'airport_name' => $airport->name,
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                             'Total' => '',
                                             'Total Flights' => 0,
@@ -1004,11 +1004,11 @@ class AirlineController extends Controller
                                 $iata = $airline->iata;
                                 $data = [
                                     'id' => $airline->id,
-                                    'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                                    'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                                 <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                                              </a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                     'flights_count' => 0,
                                 ];
 
@@ -1197,8 +1197,8 @@ class AirlineController extends Controller
                                             'id' => $airport->id,
                                             'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                             'airport_name' => $airport->name,
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                             'Total'  =>  '',
                                             'Total Flights' => 0,
@@ -1289,11 +1289,11 @@ class AirlineController extends Controller
                                 $iata = $airline->iata;
                                 $data = [
                                     'id' => $airline->id,
-                                    'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                                    'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                                 <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                                              </a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                     'flights_count' => 0,
                                 ];
 
@@ -1496,8 +1496,8 @@ class AirlineController extends Controller
                                             'id' => $airport->id,
                                             'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                             'airport_name' => $airport->name,
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                             'Total'  =>  '',
                                             'Total Flights' => 0,
@@ -1584,11 +1584,11 @@ class AirlineController extends Controller
                                 $iata = $airline->iata;
                                 $data = [
                                     'id' => $airline->id,
-                                    'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                                    'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                                 <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                                              </a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                     'flights_count' => 0,
                                 ];
 
@@ -1806,8 +1806,8 @@ class AirlineController extends Controller
                                             'id' => $airport->id,
                                             'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                             'airport_name' => $airport->name,
-                                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                             'Airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                             'Total'  =>  '',
                                             'Total Flights' => 0,
@@ -1896,11 +1896,11 @@ class AirlineController extends Controller
                                 $iata = $airline->iata;
                                 $data = [
                                     'id' => $airline->id,
-                                    'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                                    'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                                 <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                                              </a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                     'flights_count' => 0,
                                 ];
                                 foreach ($date_ranges as $date_range) {
@@ -1990,7 +1990,7 @@ class AirlineController extends Controller
                     $dailyData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths, $h_airports, $request) {
                         $airlineData = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline->name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline->name . '">
                                         <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                                      </a>',
                             'icao' => e($airline->icao),
@@ -2098,8 +2098,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -2170,8 +2170,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -2297,11 +2297,11 @@ class AirlineController extends Controller
 
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                             <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" />
                           </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0, // Initialize total flight count
                         ];
 
@@ -2375,9 +2375,9 @@ class AirlineController extends Controller
                         // Initialize the data array with the airline details
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '"><img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" /></a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '"><img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" /></a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,  // This will store the total count
                         ];
 
@@ -2484,8 +2484,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -2550,8 +2550,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -2663,8 +2663,8 @@ class AirlineController extends Controller
                             $airportRow = array_fill_keys($weekdays, 0); // Initialize totals for weekdays
                             $airportRow['flights_count'] = 0; // Initialize total flights count
                             $airportRow['airline'] = $airline->name;
-                            $airportRow['iata'] = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>';
-                            $airportRow['icao'] = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>';
+                            $airportRow['iata'] = '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>';
+                            $airportRow['icao'] = '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>';
                             $airportRow['airports'] = '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>';
                             $airportRow['name'] = $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '';
                             $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -2719,8 +2719,8 @@ class AirlineController extends Controller
                                 [
                                     'airline' => '<strong>Total for ' . $airline->name . '</strong>',
                                     'name' => '',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                     'airports' => '<strong>Total</strong>',
 
                                 ],
@@ -2784,8 +2784,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -2860,8 +2860,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -2933,11 +2933,11 @@ class AirlineController extends Controller
                     $quarterlyData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths, $request, &$grandTotals) {
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline->name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline->name . '">
                         <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                      </a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
                             'flights_count' => 0,
                         ];
 
@@ -3041,8 +3041,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $firstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -3096,8 +3096,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum(array_map('array_sum', $totalFlightCount)) . '</strong>',
                             ];
 
@@ -3213,11 +3213,11 @@ class AirlineController extends Controller
 
                         $data = array_merge([
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                             <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                          </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => $flights_count,
                         ], $yearlyCounts);
 
@@ -3264,11 +3264,11 @@ class AirlineController extends Controller
                         $iata = $airline->iata;
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                         <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" />
                                      </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,
                         ];
                         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -3349,11 +3349,11 @@ class AirlineController extends Controller
                         // Initialize the data array for the airline
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                             <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" />
                           </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,
                         ];
 
@@ -3441,8 +3441,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -3512,8 +3512,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum($totalFlightCount) . '</strong>',
                             ];
 
@@ -3634,11 +3634,11 @@ class AirlineController extends Controller
 
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                             <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                             </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,
                         ];
 
@@ -3739,8 +3739,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $firstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -3799,8 +3799,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum(array_map('array_sum', $totalFlightCount)) . '</strong>',
                             ];
 
@@ -3857,11 +3857,11 @@ class AirlineController extends Controller
 
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                         <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                                      </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,
                         ];
 
@@ -3943,8 +3943,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -3995,8 +3995,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . array_sum(array_map('array_sum', $totalFlightCount)) . '</strong>',
                             ];
 
@@ -4056,11 +4056,11 @@ class AirlineController extends Controller
 
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                               <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" />
                             </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,
                         ];
 
@@ -4217,8 +4217,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $isFirstAirport ? $airport->name : '',
-                                'iata' => $isFirstAirport ? '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>' : '',
-                                'icao' => $isFirstAirport ? '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>' : '',
+                                'iata' => $isFirstAirport ? '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>' : '',
+                                'icao' => $isFirstAirport ? '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>' : '',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -4393,11 +4393,11 @@ class AirlineController extends Controller
 
                         $data = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline_name . '">
                                         <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;" width="97px" />
                                      </a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,
                             'date_range' => $dateRange,
                         ];
@@ -4484,8 +4484,8 @@ class AirlineController extends Controller
                             $airportRow = array_fill_keys($weekdays, 0); // Initialize totals for weekdays
                             $airportRow['flights_count'] = 0; // Initialize total flights count
                             $airportRow['airline'] = $airline->name;
-                            $airportRow['iata'] = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>';
-                            $airportRow['icao'] = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>';
+                            $airportRow['iata'] = '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>';
+                            $airportRow['icao'] = '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>';
                             $airportRow['airports'] = '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>';
                             $airportRow['name'] = $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '';
                             $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -4555,8 +4555,8 @@ class AirlineController extends Controller
                                 [
                                     'airline' => '<strong>Total for ' . $airline->name . '</strong>',
                                     'name' => '',
-                                    'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                    'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                    'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                    'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                     'airports' => '<strong>Total</strong>',
                                 ],
                                 $airlineTotalRow
@@ -4594,7 +4594,7 @@ class AirlineController extends Controller
                     $dailyData = $airlines->map(function ($airline) use ($dateFrom, $dateTo, $h_airports, $request) {
                         $airlineData = [
                             'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline->name . '">
+                            'name' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '" title="' . $airline->name . '">
                                         <img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-97px" style="padding: 5px;"width="97px" />
                                      </a>',
                             'icao' => e($airline->icao),
@@ -4686,8 +4686,8 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => $isFirstAirport ? '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />' : '',
                                 'airport_name' => $airport->name,
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline->icao . '</a>',
                                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
@@ -4743,8 +4743,8 @@ class AirlineController extends Controller
                                 'name' => '',
                                 'airport_name' => '<strong>Total</strong>',
                                 'airports' => '<strong>Total</strong>',
-                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'icao' => '<a target="_blank" href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                                 'flights_count' => '<strong>' . $airlineTotalRow['flights_count'] . '</strong>',
                             ], $airlineTotalRow);
                             $weeklyData[] = $airlineTotalRow;
