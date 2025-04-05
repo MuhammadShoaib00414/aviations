@@ -3,17 +3,21 @@
         Shifts
     @endsection
     @include('pages.apps.inner-navbar')
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
 
     <div class="row mt-2">
         @can('Shifts Create')
-        <div class="add-button col-lg-3 col-sm-6 mt-1 text-md-start">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal" data-bs-target="#addNewShift">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New Shift
-            </button>
+            <div class="add-button col-lg-3 col-sm-6 mt-1 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                    data-bs-target="#addNewShift">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Shift
+                </button>
 
-        </div>
-    @endcan
+            </div>
+        @endcan
         <div class="col-lg-9 col-sm-6 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -227,6 +231,11 @@
                 $('#submitShift').on('click', function(e) {
                     e.preventDefault();
 
+                    $('#submitShift')
+                        .prop('disabled', true)
+                        .html(
+                            '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Saving...'
+                        );
                     let formData = {
                         shift_id: $('#shift_id').val(), // Shift ID for updating
                         shift_name: $('#shift_name').val(),
@@ -249,12 +258,16 @@
                             // Clear the form and hide the modal
                             $('#shiftForm')[0].reset();
                             $('#addNewShift').modal('hide');
-
+                            $('#flash-message-container').html(response.flasher);
+      
                             // Show success message
-                            toastr.success(formData.shift_id ? 'Shift updated successfully!' :
-                                'Shift added successfully!');
+                            // toastr.success(formData.shift_id ? 'Shift updated successfully!' :
+                            //     'Shift added successfully!');
                             // shiftTable.ajax.reload();
                             location.reload();
+                            $('#submitShift')
+                                .prop('disabled', false)
+                                .html('Save Shift');
 
                         },
                         error: function(xhr) {
