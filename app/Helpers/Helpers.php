@@ -1235,6 +1235,44 @@ if (!function_exists('MVTHandler')) {
             return true;
         }
 
+        if ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI") {
+            $aFlight = explode("/", $parsedMessage['flight_info']);
+            $flightInfo = $aFlight[0];
+            $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
+            $flightDate = $parsedMessage['flight_date'];
+            $airline_iata = substr($flightInfo, 0, 2);
+            $airline_icao = substr($flightInfo, 0, 3) ?? null;
+            $airline = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+            $airline_id = $airline ? $airline->id : null;
+            $airline_iata = $airline ? $airline->iata : null;
+            $db_airline_icao = $airline ? $airline->icao : null;
+            $charCount = 2;
+            if ($airline_icao === $db_airline_icao) {
+                $charCount = 3;
+            }
+
+            $flight_info_new = trim($airline_iata . ' ' . ltrim(substr($flightInfo, $charCount), 0));
+            $flight = Flight::select('id')->where('flight_info',$flight_info_new)->whereDate('flight_datetime',$flightDate)->first();
+            if (!empty($flight)) {
+                $attribute_message = [
+                    'flight_id' => $flight->id,
+                    'message_type' => $message->message_type,
+                    'message_id' => $message->id,
+                    'message' => $raw_msg,
+                    'subject' => $message->subject ?? '',
+                    'source' => $message->source ?? '',
+                    'received_datetime' => $message->received_datetime,
+                    'created_at' => Carbon::now()->toDateTimeString(),
+                    'updated_at' => Carbon::now()->toDateTimeString()
+                ];
+                Messages::updateOrCreate(
+                    ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                    $attribute_message
+                );
+            }
+            return true;   
+        }
+
         $aFlight = explode("/", $parsedMessage['flight_info']);
         $flightInfo = $aFlight[0];
         $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
@@ -1630,7 +1668,7 @@ if (!function_exists('MVTHandler')) {
                     $flight_exist->aircraft_type_id = $aircraft->aircraft_type_id ?? null;
                 }
 
-                if ($aircraft->id && empty($flight_exist->aircraft_id)) {
+                if ($aircraft->id) {
                     $flight_exist->aircraft_id = $aircraft->id ?? 0;
                 }
 
@@ -6505,7 +6543,7 @@ if (!function_exists('updateFlight')) {
                             $update_data['aircraft_id'] = $aircraft->id;
 
                             $history_data['aircraft_id'] = $aircraft->id;
-                            $history_data['old_aircraft_id'] = $flight->airline_id;
+                            $history_data['old_aircraft_id'] = $flight->aircraft_id;
                             $history_data['is_processed'] = 0;
                         }
                     }

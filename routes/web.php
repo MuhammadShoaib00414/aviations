@@ -105,7 +105,78 @@ use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
 
+    use Webklex\IMAP\Facades\Client;
+    use App\Models\Admin\IMAPMsgs;
+    use App\libraries\MVTMessageParser;
+    Route::get('imap',function(){
+        $message = IMAPMsgs::where('id',633958)->first();
 
+        $parsedMessage = (new MVTMessageParser($message->message))->parse();
+        $raw_msg = $message->message;
+        MVTHandler($parsedMessage, $message, $raw_msg);
+        dd(date('d.m.Y'));
+        dd($parsedMessage);
+        $dateArgument = date('d.m.Y');
+        $client     = Client::account('default');
+        $client->connect();
+        $folder     = $client->getFolderByName('INBOX');
+        $query      = $folder->query();
+        $query      = $query->whereSubject('AI2029 / 05APR / DELFRA - ACARS Final Loadsheet (Extended) Edno 1');
+        $messages   = $query->on($dateArgument)->get();
+        foreach ($messages as $message) {
+
+            $message_body       = $message->getTextBody() ?: $message->getHTMLBody();
+            $attachments        = $message->getAttachments();
+            if ($attachments->count() > 0) {
+                if($attachments[0]->getContentType() === "text/plain") {
+                    $attachment_body =  $attachments[0]->getContent(). "\n\n" . $message_body;
+                    $message_body    = trim($attachment_body);
+                }
+            }
+            $message_datetime   = trim($message->getDate());
+            if($message?->getHeader()?->delivery_date) {
+                $message_datetime = trim($message->getHeader()->delivery_date);
+            }
+            $message_id         = trim($message->getUid());
+            $message_subject    = trim($message->getSubject());
+            $message_source     = trim($message->getFrom()[0]->mail ?? "");
+            $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
+            $message_body       = str_replace(["<br />","<br>","<br/>"], ["\n","\n","\n"], $message_body);
+            $message_body       = strip_tags($message_body);
+
+            if($message_body) {
+                $message_type       = IMAPMsgs::getMsgType($message_body);
+                if(empty($message_type)) {
+                    $message_type       = Str::before($message_body, "\n");
+                }
+                if (IMAPMsgs::where(['message' => $message_body])->count() === 0) {
+                    $new_message = IMAPMsgs::create([
+                        'message_type'      => trim($message_type),
+                        'message_no'        => $message_id,
+                        'message'           => utf8_encode($message_body),
+                        'source'            => $message_source,
+                        'subject'           => $message_subject,
+                        'attachment'        => "",
+                        'received_datetime' => $message_received,
+                        'created_at'        => Carbon::now()->toDateTimeString(),
+                        'updated_at'        => Carbon::now()->toDateTimeString(),
+                        'is_manual'         => 1
+                    ]);
+                    Log::info(json_encode($new_message));
+                    // $this->info("Message# {$message_id} saved with type {$message_type}");
+                    /*
+                     * ==========================================
+                     * Creating Flight Schedule for new Message
+                     * ==========================================
+                     * */
+                    createFlightSchedule($new_message);
+                }else{
+                    dd("Else");
+                    $this->info("Message# {$message_id} skipped with type {$message_type} since it's a duplicate record.");
+                }
+            }
+        }
+    });
 
 
 
