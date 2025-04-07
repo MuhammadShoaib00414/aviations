@@ -7,6 +7,7 @@ use App\Models\Branch;
 use App\Models\Employee;
 use App\Models\HRM\Shift;
 use App\Models\Department;
+use App\Models\SubDepartment;
 use App\Models\Designation;
 use Illuminate\Http\Request;
 use App\Models\HRM\Condition;
@@ -32,7 +33,7 @@ class DepartmentController extends Controller
 
     public function create()
     {
-        if (\Auth::user()->can('Create Department')) {
+        if (\Auth::user()->can('Department Create')) {
             $branch = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
 
             return view('department.create', compact('branch'));
@@ -43,32 +44,30 @@ class DepartmentController extends Controller
 
     public function store(Request $request)
     {
-        if (\Auth::user()->can('Create Department')) {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'library' => 'nullable|boolean',
+            'sub_department' => 'nullable|boolean',
+            'sub_department_name' => 'nullable|string|max:255',
+        ]);
 
-            $validator = \Validator::make(
-                $request->all(),
-                [
-                    // 'branch_id' => 'required',
-                    'name' => 'required|max:20',
-                ]
-            );
-            if ($validator->fails()) {
-                $messages = $validator->getMessageBag();
+        $department = new Department();
+        $department->name = $request->name;
+        $department->abbr = $request->abbr;
+        $department->library = $request->has('library');
+        $department->sub_department = $request->has('sub_department');
 
-                return redirect()->back()->with('error', $messages->first());
-            }
+        $department->save();
 
-            $department             = new Department();
-            $department->branch_id  = $request->branch_id;
-            $department->name       = $request->name;
-            $department->created_by = \Auth::user()->id;
-            $department->save();
-
-            session()->flash('success', 'Department  successfully created.');
-            return redirect()->route('hr.department.index')->with('success', __('Department  successfully created.'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+        // Check if sub_department is true and sub_department_name is provided
+        if ($department->sub_department && $request->filled('sub_department_name')) {
+            $subDepartment = new SubDepartment();
+            $subDepartment->department_id = $department->id;
+            $subDepartment->name = $request->sub_department_name;
+            $subDepartment->save();
         }
+
+        return redirect()->back()->with('success', 'Department added successfully!');
     }
 
     public function show(Department $department)
@@ -76,78 +75,71 @@ class DepartmentController extends Controller
         return redirect()->route('department.index');
     }
 
-    public function edit(Department $department)
+    public function edit($id)
     {
-
-        if (\Auth::user()->can('Department Edit')) {
-//            if ($department->created_by == \Auth::user()->creatorId()) {
-                $branch = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-
-                return view('department.edit', compact('department', 'branch'));
-//            } else {
-//                return response()->json(['error' => __('Permission denied.')], 401);
-//            }
-        } else {
-            return response()->json(['error' => __('Permission denied.')], 401);
+        $department = Department::with('subDepartments')->find($id);
+        if (!$department) {
+            return response()->json(null, 404);
         }
+
+        return response()->json([
+            'id' => $department->id,
+            'name' => $department->name,
+            'abbr' => $department->abbr,
+            'library' => (bool) $department->library,
+            'sub_department' => $department->subDepartments->isNotEmpty(), // True if there are sub-departments
+            'sub_departments' => $department->subDepartments->pluck('name'), // Returns an array of sub-department names
+        ]);
     }
 
-    public function update(Request $request, Department $department)
+    public function update(Request $request, $id)
     {
-        if (\Auth::user()->can('Edit Department')) {
-            // if ($department->created_by == \Auth::user()->creatorId()) {
-            $validator = \Validator::make(
-                $request->all(),
-                [
-                    // 'branch_id' => 'required',
-                    'name' => 'required|max:20',
-                ]
-            );
-            if ($validator->fails()) {
-                $messages = $validator->getMessageBag();
+//         dd($request->all());
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
 
-                return redirect()->back()->with('error', $messages->first());
+        $department = Department::findOrFail($id);
+        $department->name = $request->name;
+        $department->abbr = $request->abbr;
+        $department->library = $request->has('library');
+        $department->sub_department = $request->has('sub_department');
+        $department->save();
+
+        if ($department->sub_department == "1" && $request->filled('sub_department_name')) {
+            if ($department->sub_department == "1") {
+                $subDepartment = $department->subDepartments()->first();
+
+                if ($subDepartment) {
+                    $subDepartment->name = $request->sub_department_name;
+                    $subDepartment->save();
+                } else {
+                    $subDepartment = new SubDepartment();
+                    $subDepartment->department_id = $department->id;
+                    $subDepartment->name = $request->sub_department_name;
+                    $subDepartment->save();
+                }
+            }
+        }elseif ($request->sub_department == "0") {
+            $subDepartment = $department->subDepartments()->first();
+            if ($subDepartment) {
+                $subDepartment->delete();
             }
 
-            // $department->branch_id = $request->branch_id;
-            $department->name      = $request->name;
-            $department->save();
-
-            return response()->json(['message' => 'Department successfully updated.']);
-            // return redirect()->route('department.index')->with('success', __('Department successfully updated.'));
-
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            Department::where('id', $id)->update(['sub_department' => 0]);
         }
+
+        return redirect()->back()->with('success', 'Department updated successfully!');
     }
 
     public function destroy($id)
     {
-        // if (\Auth::user()->can('Delete Department')) {
-        //     if ($department->created_by == \Auth::user()->creatorId()) {
-        //         $employee     = Employee::where('department_id', $department->id)->get();
-        //         if (count($employee) == 0) {
-        //             Designation::where('department_id', $department->id)->delete();
-        //             $department->delete();
-        //         } else {
-        //             return redirect()->route('department.index')->with('error', __('This department has employees. Please remove the employee from this department.'));
-        //         }
-
-        //         return redirect()->route('department.index')->with('success', __('Department successfully deleted.'));
-        //     } else {
-        //         return redirect()->back()->with('error', __('Permission denied.'));
-        //     }
-        // } else {
-        //     return redirect()->back()->with('error', __('Permission denied.'));
-        // }
         $department = Department::findOrFail($id);
-
         $department->delete();
 
-        // return redirect()->route('hr.department.index')->with('success', __('Department successfully deleted'));
-
-        return response()->json(['success' => __('Department successfully deleted')]);
+        return redirect()->back()->with('success', 'Department deleted successfully!');
     }
+
 
     public function shift_index()
     {
