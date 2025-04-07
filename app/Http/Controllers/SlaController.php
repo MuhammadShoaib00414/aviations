@@ -19,376 +19,463 @@ use Illuminate\Support\Facades\Auth;
 class SlaController extends Controller
 {
 
-    public function show(Request $request)
-    {
-        // addJavascriptFile('assets/js/custom/lodash.min.js');
-        // addJavascriptFile('assets/js/custom/crud.js');
+        public function show(Request $request)
+        {
+            // addJavascriptFile('assets/js/custom/lodash.min.js');
+            // addJavascriptFile('assets/js/custom/crud.js');
 
-        $airlineId = $request->input('airline_id');
-        $airportId = $request->input('airport_id');
+            $airlineId = $request->input('airline_id');
+            $airportId = $request->input('airport_id');
 
-        if ($request->ajax()) {
-            $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn','ADMN-T', 'SPVR','SPVR-T', 'TRC','TRC-T' ,'LOFO','LOFO-T'];
+            if ($request->ajax()) {
+                $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn','ADMN-T', 'SPVR','SPVR-T', 'TRC','TRC-T' ,'LOFO','LOFO-T'];
 
-            $query = AirlineSlaService::query();
-            $query->with('airlineSlaServiceConfigs');
-            $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
-                $subquery->where('airline_id', $airlineId);
-                if ($airportId && $airportId != 'all_airports') {
-                    $subquery->where('airport_id', $airportId);
-                }
-            });
+                $query = AirlineSlaService::query();
+                $query->with('airlineSlaServiceConfigs');
+                $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
+                    $subquery->where('airline_id', $airlineId);
+                    if ($airportId && $airportId != 'all_airports') {
+                        $subquery->where('airport_id', $airportId);
+                    }
+                });
 
-            // Create a CASE statement for ordering
-            $orderByCase = [];
-            foreach ($customOrder as $index => $abbr) {
-                $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
-            }
-
-            $orderByQuery = implode(' ', $orderByCase);
-
-            $data = $query->where('status', 'Active')
-                ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
-                ->get();
-
-
-
-
-            // Process child services data
-            $processedData = [];
-
-            foreach ($data as $row) {
-
-
-                $row->is_parent = true;
-
-                $service ='';
-                if($row->departure_service == 1){
-                    $service = 'D';
-                }elseif ($row->arrival_service == 1) {
-                    $service = 'A';
-                }elseif ($row->turnaround_service == 1) {
-                    $service = 'T';
+                // Create a CASE statement for ordering
+                $orderByCase = [];
+                foreach ($customOrder as $index => $abbr) {
+                    $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
                 }
 
+                $orderByQuery = implode(' ', $orderByCase);
 
-                $processedData[] = $row;
-
-                if ($row->has_child == 1 && !empty($row->child_service_data)) {
-                    $childData = json_decode($row->child_service_data, true);
-
-                    if (isset($childData['arrival']) && is_array($childData['arrival'])) {
-                        foreach ($childData['arrival'] as $index => $childService) {
-                            // Create a clone of parent with child data
-                            $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
-                            $childRow->type = $row->type;
-                            $childRow->has_child = 0; // Prevent infinite recursion
-
-                            // Set arrival service attributes from child data
-                            $childRow->arr_staff_req = $childService['staff_req'];
-                            $childRow->arr_report_time = $childService['report_time'];
-                            $childRow->arr_report_type = $childService['report_type'];
-                            $childRow->arr_release_time = $childService['release_time'];
-                            $childRow->arr_release_type = $childService['release_type'];
-                            $childRow->css_class = "child-row";
-                            $childRow->is_parent = false;
+                $data = $query->where('status', 'Active')
+                    ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
+                    ->get();
 
 
-                            $processedData[] = $childRow;
-                        }
+
+
+                // Process child services data
+                $processedData = [];
+
+                foreach ($data as $row) {
+
+
+                    $row->is_parent = true;
+
+                    $service ='';
+                    if($row->departure_service == 1){
+                        $service = 'D';
+                    }elseif ($row->arrival_service == 1) {
+                        $service = 'A';
+                    }elseif ($row->turnaround_service == 1) {
+                        $service = 'T';
                     }
 
-                    if (isset($childData['departure']) && is_array($childData['departure'])) {
-                        foreach ($childData['departure'] as $index => $childService) {
-                            // Create a clone of parent with child data
-                            $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_dep_' . $index; // Create a unique identifier
-                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
-                            $childRow->type = $row->type;
-                            $childRow->has_child = 0; // Prevent infinite recursion
 
-                            // Set departure service attributes from child data
-                            $childRow->dep_staff_req = $childService['staff_req'] ?? null;
-                            $childRow->dep_report_time = $childService['report_time'] ?? null;
-                            $childRow->dep_report_type = $childService['report_type'] ?? null;
-                            $childRow->dep_release_time = $childService['release_time'] ?? null;
-                            $childRow->dep_release_type = $childService['release_type'] ?? null;
+                    $processedData[] = $row;
 
-                            $childRow->css_class = "child-row";
-                            $childRow->is_parent = false;
+                    if ($row->has_child == 1 && !empty($row->child_service_data)) {
+                        $childData = json_decode($row->child_service_data, true);
 
+                        if (isset($childData['arrival']) && is_array($childData['arrival'])) {
+                            foreach ($childData['arrival'] as $index => $childService) {
+                                // Create a clone of parent with child data
+                                $childRow = clone $row;
+                                $childRow->id = $row->id . '_child_' . $index;
+                                $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
+                                $childRow->type = $row->type;
+                                $childRow->has_child = 0; // Prevent infinite recursion
 
-                            $processedData[] = $childRow;
-                        }
-                    }
-//
-                    if (isset($childData['turnaround']) && is_array($childData['turnaround'])) {
-                        foreach ($childData['turnaround'] as $index => $childService) {
-                            // Create a clone of parent with child data
-                            $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_turn_' . $index; // Create a unique identifier
-                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
-                            $childRow->type = $row->type;
-                            $childRow->has_child = 0; // Prevent infinite recursion
-
-                            // Set turnaround service attributes from child data
-                            $childRow->turn_staff_req = $childService['staff_req'] ?? null;
-                            $childRow->turn_report_time = $childService['report_time'] ?? null;
-                            $childRow->turn_report_type = $childService['report_type'] ?? null;
-                            $childRow->turn_release_time = $childService['release_time'] ?? null;
-                            $childRow->turn_release_type = $childService['release_type'] ?? null;
-
-                            $childRow->css_class = "child-row";
-                            $childRow->is_parent = false;
+                                // Set arrival service attributes from child data
+                                $childRow->arr_staff_req = $childService['staff_req'];
+                                $childRow->arr_report_time = $childService['report_time'];
+                                $childRow->arr_report_type = $childService['report_type'];
+                                $childRow->arr_release_time = $childService['release_time'];
+                                $childRow->arr_release_type = $childService['release_type'];
+                                $childRow->css_class = "child-row";
+                                $childRow->is_parent = false;
 
 
-                            $processedData[] = $childRow;
-                        }
-                    }
-
-//                    // Add this block in the child service processing section
-                    if (isset($childData['wide_body']) && is_array($childData['wide_body'])) {
-                        foreach ($childData['wide_body'] as $index => $childService) {
-                            // Create a clone of parent with child data
-                            $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_wide_body_' . $index; // Create a unique identifier
-                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
-                            $childRow->type = $row->type;
-                            $childRow->has_child = 0; // Prevent infinite recursion
-
-                            // Set wide body service attributes from child data
-                            $childRow->wide_body_staff_req = $childService['staff_req'] ?? null;
-                            $childRow->wide_body_report_time = $childService['report_time'] ?? null;
-                            $childRow->wide_body_report_type = $childService['report_type'] ?? null;
-                            $childRow->wide_body_release_time = $childService['release_time'] ?? null;
-                            $childRow->wide_body_release_type = $childService['release_type'] ?? null;
-
-                            $childRow->css_class = "child-row";
-                            $childRow->is_parent = false;
-
-                            $processedData[] = $childRow;
-                        }
-                    }
-//
-                    if (isset($childData['narrow_body']) && is_array($childData['narrow_body'])) {
-                        foreach ($childData['narrow_body'] as $index => $childService) {
-                            $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_narrow_body_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
-                            $childRow->type = $row->type;
-                            $childRow->has_child = 0;
-
-                            $childRow->narrow_body_staff_req = $childService['staff_req'] ?? null;
-                            $childRow->narrow_body_report_time = $childService['report_time'] ?? null;
-                            $childRow->narrow_body_report_type = $childService['report_type'] ?? null;
-                            $childRow->narrow_body_release_time = $childService['release_time'] ?? null;
-                            $childRow->narrow_body_release_type = $childService['release_type'] ?? null;
-
-                            $childRow->css_class = "child-row";
-                            $childRow->is_parent = false;
-
-                            $processedData[] = $childRow;
-                        }
-                    }
-//
-                    if (isset($childData['Aircraft']) && is_array($childData['Aircraft'])) {
-                        foreach ($childData['Aircraft'] as $index => $childService) {
-                            $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_Aircraft_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
-                            $childRow->type = $row->type;
-                            $childRow->has_child = 0;
-
-                            $childRow->Aircraft_staff_req = $childService['staff_req'] ?? null;
-                            $childRow->Aircraft_body_report_time = $childService['report_time'] ?? null;
-                            $childRow->Aircraft_body_report_type = $childService['report_type'] ?? null;
-                            $childRow->Aircraft_body_release_time = $childService['release_time'] ?? null;
-                            $childRow->Aircraft_body_release_type = $childService['release_type'] ?? null;
-
-                            $childRow->css_class = "child-row";
-                            $childRow->is_parent = false;
-
-                            $processedData[] = $childRow;
-                        }
-                    }
-//
-                    if (isset($childData['booked_load']) && is_array($childData['booked_load'])) {
-                        foreach ($childData['booked_load'] as $index => $childService) {
-                            $childRow = clone $row;
-                            $childRow->id = $row->id . '_child_booked_load_' . $index;
-                            $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
-                            $childRow->type = $row->type;
-                            $childRow->has_child = 0;
-
-                            $childRow->booked_load_staff_req = $childService['staff_req'] ?? null;
-                            $childRow->booked_load_report_time = $childService['report_time'] ?? null;
-                            $childRow->booked_load_report_type = $childService['report_type'] ?? null;
-                            $childRow->booked_load_release_time = $childService['release_time'] ?? null;
-                            $childRow->booked_load_release_type = $childService['release_type'] ?? null;
-
-                            $childRow->css_class = "child-row";
-                            $childRow->is_parent = false;
-
-
-                            $processedData[] = $childRow;
-                        }
-                    }
-                }
-            }
-
-            return DataTables::of($processedData)
-                ->addIndexColumn()
-                ->editColumn('abbr', function ($row) {
-                    $service = '';
-                    $staffReq = '';
-
-
-                    // Check if it's a parent row
-                        if ($row->departure_service == 1) {
-                            $service = 'D';
-                            $staffReq = $row->dep_staff_req ?? '';
-                        } elseif ($row->arrival_service == 1) {
-                            $service = 'A';
-                            $staffReq = $row->arr_staff_req ?? '';
-                        } elseif ($row->turnaround_service == 1) {
-                            $service = 'T';
-                            $staffReq = $row->turn_staff_req ?? '';
-                        }
-
-                    if ($row->is_parent) {
-                        return $row->abbr . ' ' . $service  .'-'. $staffReq;
-                    }
-
-                    // Child rows sirf abbr show karain
-                    return $row->abbr;
-//
-
-
-
-
-                })
-                ->editColumn('configuration_type', function ($row) {
-
-                    $configuration_type = $row->type;
-                    $configs = $row->airlineSlaServiceConfigs;
-                    if (isset($configs) && count($configs) > 0) {
-                        $configuration = "";
-                        foreach ($configs as $key => $config) {
-                            if ($config->type == "A/C Type") {
-                                $configuration  .=  $config->aircraftType->icao." | ";
-                            } elseif ($config->type == "Body Type") {
-                                $configuration .= $config->body_type." | ";
-                            } elseif ($config->type == "Booked Load") {
-                                $configuration .=  $config->passengers." | ";
-//                                $configuration .= '<span class="release-time">' . $config->passengers . ' | </span>';
+                                $processedData[] = $childRow;
                             }
                         }
-                        $configuration = rtrim($configuration, ' | ');
-                        $configuration_type .= " | ".$configuration;
+
+                        if (isset($childData['departure']) && is_array($childData['departure'])) {
+                            foreach ($childData['departure'] as $index => $childService) {
+                                // Create a clone of parent with child data
+                                $childRow = clone $row;
+                                $childRow->id = $row->id . '_child_dep_' . $index; // Create a unique identifier
+                                $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
+                                $childRow->type = $row->type;
+                                $childRow->has_child = 0; // Prevent infinite recursion
+
+                                // Set departure service attributes from child data
+                                $childRow->dep_staff_req = $childService['staff_req'] ?? null;
+                                $childRow->dep_report_time = $childService['report_time'] ?? null;
+                                $childRow->dep_report_type = $childService['report_type'] ?? null;
+                                $childRow->dep_release_time = $childService['release_time'] ?? null;
+                                $childRow->dep_release_type = $childService['release_type'] ?? null;
+
+                                $childRow->css_class = "child-row";
+                                $childRow->is_parent = false;
+
+
+                                $processedData[] = $childRow;
+                            }
+                        }
+    //
+                        if (isset($childData['turnaround']) && is_array($childData['turnaround'])) {
+                            foreach ($childData['turnaround'] as $index => $childService) {
+                                // Create a clone of parent with child data
+                                $childRow = clone $row;
+                                $childRow->id = $row->id . '_child_turn_' . $index; // Create a unique identifier
+                                $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
+                                $childRow->type = $row->type;
+                                $childRow->has_child = 0; // Prevent infinite recursion
+
+                                // Set turnaround service attributes from child data
+                                $childRow->turn_staff_req = $childService['staff_req'] ?? null;
+                                $childRow->turn_report_time = $childService['report_time'] ?? null;
+                                $childRow->turn_report_type = $childService['report_type'] ?? null;
+                                $childRow->turn_release_time = $childService['release_time'] ?? null;
+                                $childRow->turn_release_type = $childService['release_type'] ?? null;
+
+                                $childRow->css_class = "child-row";
+                                $childRow->is_parent = false;
+
+
+                                $processedData[] = $childRow;
+                            }
+                        }
+
+    //                    // Add this block in the child service processing section
+                        if (isset($childData['wide_body']) && is_array($childData['wide_body'])) {
+                            foreach ($childData['wide_body'] as $index => $childService) {
+                                // Create a clone of parent with child data
+                                $childRow = clone $row;
+                                $childRow->id = $row->id . '_child_wide_body_' . $index; // Create a unique identifier
+                                $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
+                                $childRow->type = $row->type;
+                                $childRow->has_child = 0; // Prevent infinite recursion
+
+                                // Set wide body service attributes from child data
+
+                               if($service == 'D') {
+
+                                   $childRow->dep_staff_req = $childService['staff_req'] ?? null;
+                                   $childRow->dep_report_time =  $childService['report_time'] ?? null;
+                                   $childRow->dep_report_type =  $childService['report_type'] ?? null;
+                                   $childRow->dep_release_time = $childService['release_time'] ?? null;
+                                   $childRow->dep_release_type = $childService['release_type'] ?? null;
+                               }elseif ($service == 'A') {
+                                      $childRow->arr_staff_req = $childService['staff_req'] ?? null;
+                                      $childRow->arr_report_time =  $childService['report_time'] ?? null;
+                                      $childRow->arr_report_type =  $childService['report_type'] ?? null;
+                                      $childRow->arr_release_time = $childService['release_time'] ?? null;
+                                      $childRow->arr_release_type = $childService['release_type'] ?? null;
+                               }elseif ($service == 'T'){
+                                   $childRow->turn_staff_req = $childService['staff_req'] ?? null;
+                                   $childRow->turn_report_time = $childService['report_time'] ?? null;
+                                   $childRow->turn_report_type = $childService['report_type'] ?? null;
+                                   $childRow->turn_release_time = $childService['release_time'] ?? null;
+                                   $childRow->turn_release_type = $childService['release_type'] ?? null;
+                               }
+
+//                                $childRow->wide_body_staff_req = $childService['staff_req'] ?? null;
+//                                $childRow->wide_body_report_time = $childService['report_time'] ?? null;
+//                                $childRow->wide_body_report_type = $childService['report_type'] ?? null;
+//                                $childRow->wide_body_release_time = $childService['release_time'] ?? null;
+//                                $childRow->wide_body_release_type = $childService['release_type'] ?? null;
+
+                                $childRow->css_class = "child-row";
+                                $childRow->is_parent = false;
+
+                                $processedData[] = $childRow;
+                            }
+                        }
+    //
+                        if (isset($childData['narrow_body']) && is_array($childData['narrow_body'])) {
+                            foreach ($childData['narrow_body'] as $index => $childService) {
+                                $childRow = clone $row;
+                                $childRow->id = $row->id . '_child_narrow_body_' . $index;
+                                $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
+                                $childRow->type = $row->type;
+                                $childRow->has_child = 0;
+
+                                if($service == 'D') {
+
+                                    $childRow->dep_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->dep_report_time =  $childService['report_time'] ?? null;
+                                    $childRow->dep_report_type =  $childService['report_type'] ?? null;
+                                    $childRow->dep_release_time = $childService['release_time'] ?? null;
+                                    $childRow->dep_release_type = $childService['release_type'] ?? null;
+                                }elseif ($service == 'A') {
+                                    $childRow->arr_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->arr_report_time =  $childService['report_time'] ?? null;
+                                    $childRow->arr_report_type =  $childService['report_type'] ?? null;
+                                    $childRow->arr_release_time = $childService['release_time'] ?? null;
+                                    $childRow->arr_release_type = $childService['release_type'] ?? null;
+                                }elseif ($service == 'T'){
+                                    $childRow->turn_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->turn_report_time = $childService['report_time'] ?? null;
+                                    $childRow->turn_report_type = $childService['report_type'] ?? null;
+                                    $childRow->turn_release_time = $childService['release_time'] ?? null;
+                                    $childRow->turn_release_type = $childService['release_type'] ?? null;
+                                }
+
+//                                $childRow->narrow_body_staff_req = $childService['staff_req'] ?? null;
+//                                $childRow->narrow_body_report_time = $childService['report_time'] ?? null;
+//                                $childRow->narrow_body_report_type = $childService['report_type'] ?? null;
+//                                $childRow->narrow_body_release_time = $childService['release_time'] ?? null;
+//                                $childRow->narrow_body_release_type = $childService['release_type'] ?? null;
+
+                                $childRow->css_class = "child-row";
+                                $childRow->is_parent = false;
+
+                                $processedData[] = $childRow;
+                            }
+                        }
+    //
+                        if (isset($childData['Aircraft']) && is_array($childData['Aircraft'])) {
+                            foreach ($childData['Aircraft'] as $index => $childService) {
+                                $childRow = clone $row;
+                                $childRow->id = $row->id . '_child_Aircraft_' . $index;
+                                $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
+                                $childRow->type = $row->type;
+                                $childRow->has_child = 0;
+
+                                if($service == 'D') {
+
+                                    $childRow->dep_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->dep_report_time =  $childService['report_time'] ?? null;
+                                    $childRow->dep_report_type =  $childService['report_type'] ?? null;
+                                    $childRow->dep_release_time = $childService['release_time'] ?? null;
+                                    $childRow->dep_release_type = $childService['release_type'] ?? null;
+                                }elseif ($service == 'A') {
+                                    $childRow->arr_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->arr_report_time =  $childService['report_time'] ?? null;
+                                    $childRow->arr_report_type =  $childService['report_type'] ?? null;
+                                    $childRow->arr_release_time = $childService['release_time'] ?? null;
+                                    $childRow->arr_release_type = $childService['release_type'] ?? null;
+                                }elseif ($service == 'T'){
+                                    $childRow->turn_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->turn_report_time = $childService['report_time'] ?? null;
+                                    $childRow->turn_report_type = $childService['report_type'] ?? null;
+                                    $childRow->turn_release_time = $childService['release_time'] ?? null;
+                                    $childRow->turn_release_type = $childService['release_type'] ?? null;
+                                }
+
+//                                $childRow->Aircraft_staff_req = $childService['staff_req'] ?? null;
+//                                $childRow->Aircraft_body_report_time = $childService['report_time'] ?? null;
+//                                $childRow->Aircraft_body_report_type = $childService['report_type'] ?? null;
+//                                $childRow->Aircraft_body_release_time = $childService['release_time'] ?? null;
+//                                $childRow->Aircraft_body_release_type = $childService['release_type'] ?? null;
+
+                                $childRow->css_class = "child-row";
+                                $childRow->is_parent = false;
+
+                                $processedData[] = $childRow;
+                            }
+                        }
+    //
+                        if (isset($childData['booked_load']) && is_array($childData['booked_load'])) {
+                            foreach ($childData['booked_load'] as $index => $childService) {
+                                $childRow = clone $row;
+                                $childRow->id = $row->id . '_child_booked_load_' . $index;
+                                $childRow->abbr = $row->abbr . ' '. $service.'-'.$childService['staff_req'];
+                                $childRow->type = $row->type;
+                                $childRow->has_child = 0;
+
+                                if($service == 'D') {
+
+                                    $childRow->dep_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->dep_report_time =  $childService['report_time'] ?? null;
+                                    $childRow->dep_report_type =  $childService['report_type'] ?? null;
+                                    $childRow->dep_release_time = $childService['release_time'] ?? null;
+                                    $childRow->dep_release_type = $childService['release_type'] ?? null;
+                                }elseif ($service == 'A') {
+                                    $childRow->arr_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->arr_report_time =  $childService['report_time'] ?? null;
+                                    $childRow->arr_report_type =  $childService['report_type'] ?? null;
+                                    $childRow->arr_release_time = $childService['release_time'] ?? null;
+                                    $childRow->arr_release_type = $childService['release_type'] ?? null;
+                                }elseif ($service == 'T'){
+                                    $childRow->turn_staff_req = $childService['staff_req'] ?? null;
+                                    $childRow->turn_report_time = $childService['report_time'] ?? null;
+                                    $childRow->turn_report_type = $childService['report_type'] ?? null;
+                                    $childRow->turn_release_time = $childService['release_time'] ?? null;
+                                    $childRow->turn_release_type = $childService['release_type'] ?? null;
+                                }
+
+//                                $childRow->booked_load_staff_req = $childService['staff_req'] ?? null;
+//                                $childRow->booked_load_report_time = $childService['report_time'] ?? null;
+//                                $childRow->booked_load_report_type = $childService['report_type'] ?? null;
+//                                $childRow->booked_load_release_time = $childService['release_time'] ?? null;
+//                                $childRow->booked_load_release_type = $childService['release_type'] ?? null;
+
+                                $childRow->css_class = "child-row";
+                                $childRow->is_parent = false;
+
+
+                                $processedData[] = $childRow;
+                            }
+                        }
                     }
-                    return  $configuration_type;
-                })
+                }
 
-                ->addColumn('type', function ($row) {
-                    return $row->type;
-                })
-                ->addColumn('turn_report_time', function ($row) {
-                    return $row->turn_report_time?formatMinutes($row->turn_report_time):null;
-                })
-                ->addColumn('turn_release_time', function ($row) {
-                    return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
-                })
-                ->addColumn('tur_duration', function ($row) {
-                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
-                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
+//                dd($processedData);
 
-                    if (is_null($turn_report_time) && is_null($turn_release_time)) {
-                        return null; // Show null instead of 0
-                    }
+                return DataTables::of($processedData)
+                    ->addIndexColumn()
+                    ->editColumn('abbr', function ($row) {
+                        $service = '';
+                        $staffReq = '';
 
-                    if($row->turn_report_type == "Before Arrival" && $row->turn_release_type == "Before Departure") {
-                        $tur_duration =  abs($turn_report_time - $turn_release_time);
-                        return formatMinutes($tur_duration);
-                    }elseif($row->turn_report_type == "After Arrival" && $row->turn_release_type == "After Departure") {
-                        $tur_duration = abs($turn_report_time - $turn_release_time);
-                        return formatMinutes($tur_duration);
-                    }
-                    else{
-                        $tur_duration = ($turn_report_time + $turn_release_time);
-                        return formatMinutes($tur_duration);
-                    }
-                })
 
-                ->addColumn('arr_report_time', function ($row) {
-                    return $row->arr_report_time?formatMinutes($row->arr_report_time):null;
-                })
-                ->addColumn('arr_release_time', function ($row) {
-                    return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
-                })
-                ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
+                        // Check if it's a parent row
+                            if ($row->departure_service == 1) {
+                                $service = 'D';
+                                $staffReq = $row->dep_staff_req ?? '';
+                            } elseif ($row->arrival_service == 1) {
+                                $service = 'A';
+                                $staffReq = $row->arr_staff_req ?? '';
+                            } elseif ($row->turnaround_service == 1) {
+                                $service = 'T';
+                                $staffReq = $row->turn_staff_req ?? '';
+                            }
 
-                    if (is_null($arr_report_time) && is_null($arr_release_time)) {
-                        return null; // Show null instead of 0
-                    }
+                        if ($row->is_parent) {
+                            return $row->abbr . ' ' . $service  .'-'. $staffReq;
+                        }
 
-                    if ($row->arr_report_type == "After Arrival" && $row->arr_release_type == "After Arrival") {
+                        // Child rows sirf abbr show karain
+                        return $row->abbr;
+    //
 
-                        $arr_duration = abs($arr_report_time - $arr_release_time);
-                        return formatMinutes($arr_duration);
-                    } elseif ($row->arr_report_type == "Before Arrival" && $row->arr_release_type == "Before Arrival") {
 
-                        $arr_duration = abs($arr_report_time - $arr_release_time);
-                        return formatMinutes($arr_duration);
-                    }else{
-                        $arr_duration = ($arr_report_time + $arr_release_time);
-                        return formatMinutes($arr_duration);
-                    }
 
-                })
-                ->addColumn('dep_report_time', function ($row) {
-                    return $row->dep_report_time?formatMinutes($row->dep_report_time):$row->dep_report_time;
-                })
-                ->addColumn('dep_release_time', function ($row) {
-                    return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
-                })
-                ->editColumn('dep_duration', function ($row) {
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
 
-                    if (is_null($dep_report_time) && is_null($dep_release_time)) {
-                        return null; // Show null instead of 0
-                    }
+                    })
+                    ->editColumn('configuration_type', function ($row) {
 
-                    if($row->dep_report_type == "Before Departure" && $row->dep_release_type == "Before Departure" ) {
+                        $configuration_type = $row->type;
+                        $configs = $row->airlineSlaServiceConfigs;
+                        if (isset($configs) && count($configs) > 0) {
+                            $configuration = "";
+                            foreach ($configs as $key => $config) {
+                                if ($config->type == "A/C Type") {
+                                    $configuration  .=  $config->aircraftType->icao." | ";
+                                } elseif ($config->type == "Body Type") {
+                                    $configuration .= $config->body_type." | ";
+                                } elseif ($config->type == "Booked Load") {
+                                    $configuration .=  $config->passengers." | ";
+    //                                $configuration .= '<span class="release-time">' . $config->passengers . ' | </span>';
+                                }
+                            }
+                            $configuration = rtrim($configuration, ' | ');
+                            $configuration_type .= " | ".$configuration;
+                        }
+                        return  $configuration_type;
+                    })
 
-                        $dep_duration =  abs($dep_report_time - $dep_release_time);
-                        return formatMinutes($dep_duration);
-                    }elseif ($row->dep_release_type == "After Departure" &&  $row->dep_report_type == "After Departure") {
-                        $dep_duration = abs($dep_report_time - $dep_release_time);
-                        return formatMinutes($dep_duration);
+                    ->addColumn('type', function ($row) {
+                        return $row->type;
+                    })
+                    ->addColumn('turn_report_time', function ($row) {
+                        return $row->turn_report_time?formatMinutes($row->turn_report_time):null;
+                    })
+                    ->addColumn('turn_release_time', function ($row) {
+                        return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
+                    })
+                    ->addColumn('tur_duration', function ($row) {
+                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
+                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
 
-                    }else{
-                        $dep_duration =  ($dep_report_time + $dep_release_time);
-                        return formatMinutes($dep_duration);
-                    }
+                        if (is_null($turn_report_time) && is_null($turn_release_time)) {
+                            return null; // Show null instead of 0
+                        }
 
-                })
-                ->addColumn('actions', function ($row) {
-                    return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit00</button>' .
-                        '<button class="deleteBtn2" data-id="' . $row->id . '">Delete00</button>';
-                })
-                ->rawColumns(['abbr','configuration_type','type','turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
-                ->make(true);
+                        if($row->turn_report_type == "Before Arrival" && $row->turn_release_type == "Before Departure") {
+                            $tur_duration =  abs($turn_report_time - $turn_release_time);
+                            return formatMinutes($tur_duration);
+                        }elseif($row->turn_report_type == "After Arrival" && $row->turn_release_type == "After Departure") {
+                            $tur_duration = abs($turn_report_time - $turn_release_time);
+                            return formatMinutes($tur_duration);
+                        }
+                        else{
+                            $tur_duration = ($turn_report_time + $turn_release_time);
+                            return formatMinutes($tur_duration);
+                        }
+                    })
+
+                    ->addColumn('arr_report_time', function ($row) {
+                        return $row->arr_report_time?formatMinutes($row->arr_report_time):null;
+                    })
+                    ->addColumn('arr_release_time', function ($row) {
+                        return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
+                    })
+                    ->addColumn('arr_duration', function ($row) {
+                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
+                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
+
+                        if (is_null($arr_report_time) && is_null($arr_release_time)) {
+                            return null; // Show null instead of 0
+                        }
+
+                        if ($row->arr_report_type == "After Arrival" && $row->arr_release_type == "After Arrival") {
+
+                            $arr_duration = abs($arr_report_time - $arr_release_time);
+                            return formatMinutes($arr_duration);
+                        } elseif ($row->arr_report_type == "Before Arrival" && $row->arr_release_type == "Before Arrival") {
+
+                            $arr_duration = abs($arr_report_time - $arr_release_time);
+                            return formatMinutes($arr_duration);
+                        }else{
+                            $arr_duration = ($arr_report_time + $arr_release_time);
+                            return formatMinutes($arr_duration);
+                        }
+
+                    })
+                    ->addColumn('dep_report_time', function ($row) {
+                        return $row->dep_report_time?formatMinutes($row->dep_report_time):$row->dep_report_time;
+                    })
+                    ->addColumn('dep_release_time', function ($row) {
+                        return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
+                    })
+                    ->editColumn('dep_duration', function ($row) {
+                        $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
+                        $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
+
+                        if (is_null($dep_report_time) && is_null($dep_release_time)) {
+                            return null; // Show null instead of 0
+                        }
+
+                        if($row->dep_report_type == "Before Departure" && $row->dep_release_type == "Before Departure" ) {
+
+                            $dep_duration =  abs($dep_report_time - $dep_release_time);
+                            return formatMinutes($dep_duration);
+                        }elseif ($row->dep_release_type == "After Departure" &&  $row->dep_report_type == "After Departure") {
+                            $dep_duration = abs($dep_report_time - $dep_release_time);
+                            return formatMinutes($dep_duration);
+
+                        }else{
+                            $dep_duration =  ($dep_report_time + $dep_release_time);
+                            return formatMinutes($dep_duration);
+                        }
+
+                    })
+                    ->addColumn('actions', function ($row) {
+                        return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit00</button>' .
+                            '<button class="deleteBtn2" data-id="' . $row->id . '">Delete00</button>';
+                    })
+                    ->rawColumns(['abbr','configuration_type','type','turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
+                    ->make(true);
+            }
+
+            return view('pages.apps.airlines.partials.airline.list', [
+                'airlineId' => $airlineId,
+            ]);
         }
-
-        return view('pages.apps.airlines.partials.airline.list', [
-            'airlineId' => $airlineId,
-        ]);
-    }
 
 
 
@@ -756,7 +843,7 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-        dd($request->all());
+//        dd($request->all());
 
         $validator = Validator::make($request->all(),[
             'type'        =>  ['required'],
@@ -775,10 +862,16 @@ class SlaController extends Controller
         DB::beginTransaction();
         try {
             $ass = AirlineSlaService::where('id',$request->airline_sla_service_id)->first();
+//            dd($ass);
             if (!empty($ass)) {
                 $sla = Sla::where('id',$ass->airline_sla_id)->first();
 
                 $type   =   $request->type;
+
+
+                AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
+                    ->where('type', '!=', 'Default')
+                    ->update(['status' => 'Inactive']);
 
 
 
@@ -791,9 +884,9 @@ class SlaController extends Controller
 //                            $ass->where('type' ,'!=' ,'Default' )->update([  'status'=>'Inactive']);
 //                        }
 
-                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
-                            $ass->update(['status' => 'Inactive']);
-                        }
+//                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
+//                            $ass->update(['status' => 'Inactive']);
+//                        }
 
 
                         for ($i=0; $i < count($request->aircraft_type_id); $i++) {
@@ -910,9 +1003,9 @@ class SlaController extends Controller
 //                        $ass->where('type', '!=', 'Default')->update(['status' => 'Inactive']);
 //                    }
 
-                    if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
-                        $ass->update(['status' => 'Inactive']);
-                    }
+//                    if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
+//                        $ass->update(['status' => 'Inactive']);
+//                    }
 //                    $ass->update(['status'=>'Inactive']);
 
                     $staff_required     =   0;
@@ -1052,8 +1145,6 @@ class SlaController extends Controller
 
                     }
 
-
-
                     $ass_new = AirlineSlaService::create($ass_new_data);
 
 
@@ -1070,13 +1161,11 @@ class SlaController extends Controller
 
                 } elseif ($type == "Booked Load") {
 
-
-
                     if (isset($request->passengers) && count($request->passengers) > 0) {
 
-                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
-                            $ass->update(['status' => 'Inactive']);
-                        }
+//                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
+//                            $ass->update(['status' => 'Inactive']);
+//                        }
 
                         for ($i = 0; $i < count($request->passengers); $i++) {
 

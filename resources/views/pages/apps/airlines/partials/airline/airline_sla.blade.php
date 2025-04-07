@@ -1549,7 +1549,7 @@
                                 <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio"
-                                        type="radio" name="book_release_type[]" id="book_release_type"
+                                        type="radio" name="book_arr_release_type[]" id="book_release_type"
                                         value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                            for="book_release_type">Before Arrival</label>
@@ -1557,7 +1557,7 @@
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio"
-                                        type="radio" name="book_release_type[]" id="book_release_type_a"
+                                        type="radio" name="book_arr_release_type[]" id="book_release_type_a"
                                         value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
                                            for="book_release_type_a">After Arrival</label>
@@ -1570,18 +1570,18 @@
                                 <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio"
-                                        type="radio" name="book_release_type[]" id="book_release_type"
+                                        type="radio" name="book_dep_release_type[]" id="book_dep_release_type"
                                         value="Before Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                           for="book_release_type">Before Departure</label>
+                                           for="book_dep_release_type">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio"
-                                        type="radio" name="book_release_type[]" id="book_release_type_a"
+                                        type="radio" name="book_dep_release_type[]" id="book_dep_release_type_a"
                                         value="After Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                           for="book_release_type_a">After Departure</label>
+                                           for="book_dep_release_type_a">After Departure</label>
                                 </div>
                             </div>
 
@@ -1591,18 +1591,18 @@
                                 <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio"
-                                        type="radio" name="book_release_type[]" id="book_release_type"
+                                        type="radio" name="book_turn_release_type[]" id="book_turn_release_type"
                                         value="Before Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
-                                           for="book_release_type">Before Departure</label>
+                                           for="book_turn_release_type">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
                                     <input
                                         class="h-15px w-15px form-check-input serviceCheck ms-0 book_release_type_radio"
-                                        type="radio" name="book_release_type[]" id="book_release_type_a"
+                                        type="radio" name="book_turn_release_type[]" id="book_turn_release_type_a"
                                         value="After Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
-                                           for="book_release_type_a">After Departure</label>
+                                           for="book_turn_release_type_a">After Departure</label>
                                 </div>
                             </div>
                         </div>
@@ -3098,7 +3098,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3 ps-8">
                             <div class=" d-flex">
                                 <label class="w-130px">Report Time</label>
-                                <input type="number" min="0" name="book_child_report_time[]" id=""
+                                <input type="number" min="0" name="book_child_report_time[]" id="book_child_report_tim"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -3156,7 +3156,7 @@
                         <div class="col-lg-3 col-sm-6 mt-3 ms-n6">
                             <div class=" d-flex">
                                 <label class="w-130px">Release Time</label>
-                                <input type="number" min="0" name="book_child_release_time[]" id=""
+                                <input type="number" min="0" name="book_child_release_time[]" id="book_child_release_tim"
                                     autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-55px">
                                 <a class=" pt-1 darkBlueBtn h-25px w-30px rounded-end fs-7 ps-1 getTimeButton ">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -3166,45 +3166,45 @@
                                     </svg>
                                 </a>
                             </div>
-                            <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
+                            <div class="optionss mt-2 align-items-center book-child-report-container arrival-settings service-settings text-nowrap">
                                 <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
                                         name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_check_b_${parentId}_${childCount}" value="Before Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                         for="book_child_release_time_check_b_${parentId}_${childCount}">Before Arrival</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
                                         name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_checka_${parentId}_${childCount}" value="After Arrival">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
                                         for="book_child_release_time_checka_${parentId}_${childCount}">After Arrival</label>
                                 </div>
                             </div>
 
-                            <div class="optionss mt-2 align-items-center departure-settings service-settings text-nowrap">
+                            <div class="optionss mt-2 align-items-center book-child-report-container departure-settings service-settings text-nowrap">
                                 <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
                                         name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_check_b_${parentId}_${childCount}" value="Before Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                         for="book_child_release_time_check_b_${parentId}_${childCount}">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
                                         name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_checka_${parentId}_${childCount}" value="After Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
                                         for="book_child_release_time_checka_${parentId}_${childCount}">After Departure</label>
                                 </div>
                             </div>
 
-                             <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
+                             <div class="optionss mt-2 align-items-center book-child-report-container turnaround-settings service-settings text-nowrap">
                                 <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
                                         name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_check_b_${parentId}_${childCount}" value="Before Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                         for="book_child_release_time_check_b_${parentId}_${childCount}">Before Departure</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
+                                    <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
                                         name="book_child_release_type_${parentId}_${childCount}[]" id="book_child_release_time_checka_${parentId}_${childCount}" value="After Departure">
                                     <label class="form-check-label bg-transparent serviceLabel w-75px"
                                         for="book_child_release_time_checka_${parentId}_${childCount}">After Departure</label>
@@ -4351,6 +4351,9 @@
                         },
                         success: function (response) {
                             $("#editservicesSla").modal("hide");
+                            $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
+                                .html('');
+
                             resetFields();
 
 
@@ -4366,9 +4369,6 @@
                                 populateWideBodyChild(response.slaService, serviceType);
                                 populateNarrowBodyChild(response.slaService, serviceType);
                                 populateBookedLoadChild(response.slaService, serviceType);
-                            } else {
-                                $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
-                                    .html('');
                             }
                             if (response.airlineSlaServiceConfigs && response
                                 .airlineSlaServiceConfigs.length > 0) {
@@ -4484,7 +4484,7 @@
                                         .airlineSlaServiceConfigs[0].passengers);
 
                                     // Define a helper function to update fields
-                                    function updateBookedLoadFields(service) {
+                                    function updateBookedLoadFields(service, type) {
                                         $('input[name="book_staff_req[]"]').val(service
                                             .staff_req);
                                         $('input[name="book_staff_minimum[]"]').val(service
@@ -4495,61 +4495,99 @@
                                             .report_type + '"]').prop('checked', true);
                                         $('input[name="book_release_time[]"]').val(service
                                             .release_time);
-                                        $('input[name="book_release_type[]"][value="' + service
-                                            .release_type + '"]').prop('checked', true);
+                                        $('input[name="book_' + type + '_release_type[]"][value="' + service.release_type + '"]').prop("checked", true);
+                                        // $('input[name="book_release_type[]"][value="' + service
+                                        //     .release_type + '"]').prop('checked', true);
                                     }
 
                                     // Check for each service type and apply values
-                                    if (response.slaService.arrival_service === 1) {
+
+                                    // Check for each service type and apply values
+                                    const slaService = response.slaService;
+
+                                    if (slaService.arrival_service == 1) {
                                         updateBookedLoadFields({
-                                            staff_req: response.slaService
-                                                .arr_staff_req,
-                                            staff_min: response.slaService
-                                                .arr_staff_min,
-                                            report_time: response.slaService
-                                                .arr_report_time,
-                                            report_type: response.slaService
-                                                .arr_report_type,
-                                            release_time: response.slaService
-                                                .arr_release_time,
-                                            release_type: response.slaService
-                                                .arr_release_type
-                                        });
+                                            staff_req: slaService.arr_staff_req,
+                                            staff_min: slaService.arr_staff_min,
+                                            report_time: slaService.arr_report_time,
+                                            report_type: slaService.arr_report_type,
+                                            release_time: slaService.arr_release_time,
+                                            release_type: slaService.arr_release_type
+                                        },"arr");
                                     }
 
-                                    if (response.slaService.departure_service === 1) {
+                                    if (slaService.departure_service == 1) {
                                         updateBookedLoadFields({
-                                            staff_req: response.slaService
-                                                .dep_staff_req,
-                                            staff_min: response.slaService
-                                                .dep_staff_min,
-                                            report_time: response.slaService
-                                                .dep_report_time,
-                                            report_type: response.slaService
-                                                .dep_report_type,
-                                            release_time: response.slaService
-                                                .dep_release_time,
-                                            release_type: response.slaService
-                                                .dep_release_type
-                                        });
+                                            staff_req: slaService.dep_staff_req,
+                                            staff_min: slaService.dep_staff_min,
+                                            report_time: slaService.dep_report_time,
+                                            report_type: slaService.dep_report_type,
+                                            release_time: slaService.dep_release_time,
+                                            release_type: slaService.dep_release_type
+                                        }, "dep");
                                     }
 
-                                    if (response.slaService.turnaround_service === 1) {
+                                    if (slaService.turnaround_service == 1) {
                                         updateBookedLoadFields({
-                                            staff_req: response.slaService
-                                                .turn_staff_req,
-                                            staff_min: response.slaService
-                                                .turn_staff_min,
-                                            report_time: response.slaService
-                                                .turn_report_time,
-                                            report_type: response.slaService
-                                                .turn_report_type,
-                                            release_time: response.slaService
-                                                .turn_release_time,
-                                            release_type: response.slaService
-                                                .turn_release_type
-                                        });
+                                            staff_req: slaService.turn_staff_req,
+                                            staff_min: slaService.turn_staff_min,
+                                            report_time: slaService.turn_report_time,
+                                            report_type: slaService.turn_report_type,
+                                            release_time: slaService.turn_release_time,
+                                            release_type: slaService.turn_release_type
+                                        }, "turn");
                                     }
+
+                                    // if (response.slaService.arrival_service === 1) {
+                                    //     updateBookedLoadFields({
+                                    //         staff_req: response.slaService
+                                    //             .arr_staff_req,
+                                    //         staff_min: response.slaService
+                                    //             .arr_staff_min,
+                                    //         report_time: response.slaService
+                                    //             .arr_report_time,
+                                    //         report_type: response.slaService
+                                    //             .arr_report_type,
+                                    //         release_time: response.slaService
+                                    //             .arr_release_time,
+                                    //         release_type: response.slaService
+                                    //             .arr_release_type
+                                    //     });
+                                    // }
+                                    //
+                                    // if (response.slaService.departure_service === 1) {
+                                    //     updateBookedLoadFields({
+                                    //         staff_req: response.slaService
+                                    //             .dep_staff_req,
+                                    //         staff_min: response.slaService
+                                    //             .dep_staff_min,
+                                    //         report_time: response.slaService
+                                    //             .dep_report_time,
+                                    //         report_type: response.slaService
+                                    //             .dep_report_type,
+                                    //         release_time: response.slaService
+                                    //             .dep_release_time,
+                                    //         release_type: response.slaService
+                                    //             .dep_release_type
+                                    //     });
+                                    // }
+                                    //
+                                    // if (response.slaService.turnaround_service === 1) {
+                                    //     updateBookedLoadFields({
+                                    //         staff_req: response.slaService
+                                    //             .turn_staff_req,
+                                    //         staff_min: response.slaService
+                                    //             .turn_staff_min,
+                                    //         report_time: response.slaService
+                                    //             .turn_report_time,
+                                    //         report_type: response.slaService
+                                    //             .turn_report_type,
+                                    //         release_time: response.slaService
+                                    //             .turn_release_time,
+                                    //         release_type: response.slaService
+                                    //             .turn_release_type
+                                    //     });
+                                    // }
                                 }
 
                                 if (configType === "A/C Type") {
@@ -4615,6 +4653,10 @@
                     });
                 } else {
                     // $('#serviceSettingForm')[0].reset();
+
+                    $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
+                        .html('');
+
                     resetFields();
                     $("#editservicesSla").modal("hide");
                     $("#airline_sla_service_id").val(airline_sla_service_id);
@@ -5359,18 +5401,18 @@
                                                 </svg>
                                             </a>
                                         </div>
-                                        <div class="optionss mt-2 align-items-center arrival-settings service-settings text-nowrap">
+                                        <div class="optionss mt-2 align-items-center book-child-report-container arrival-settings service-settings text-nowrap">
                                             <div class="form-check form-check-inline h-20px ms-0 me-12 mt-2 ps-0">
-                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                                    name="book_child_release_type_${index}[]"
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
+                                                    name="book_arr_child_release_type_${index}[]"
                                                     ${entry.release_type === 'Before Arrival' ? 'checked' : ''}
                                                     id="book_child_release_time_check_bc_${parentId}_${childCount}" value="Before Arrival">
                                                 <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                                     for="book_child_release_time_check_bc_${parentId}_${childCount}">Before Arrival</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                                    name="book_child_release_type_${index}[]"
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
+                                                    name="book_arr_child_release_type_${index}[]"
                                                          ${entry.release_type === 'After Arrival' ? 'checked' : ''}
                                                         id="book_child_release_time_checkac_${parentId}_${childCount}" value="After Arrival">
                                                 <label class="form-check-label bg-transparent serviceLabel w-75px"
@@ -5378,18 +5420,18 @@
                                             </div>
                                         </div>
 
-                                        <div class="optionss mt-2 align-items-center departure-settings service-settings text-nowrap">
+                                        <div class="optionss mt-2 align-items-center book-child-report-container  departure-settings service-settings text-nowrap">
                                             <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                                    name="book_child_release_type_${index}[]"
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
+                                                    name="book_dep_child_release_type_${index}[]"
                                                     ${entry.release_type === 'Before Departure' ? 'checked' : ''}
                                                     id="book_child_release_time_check_bc_${parentId}_${childCount}" value="Before Departure">
                                                 <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                                     for="book_child_release_time_check_bc_${parentId}_${childCount}">Before Departure</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                                    name="book_child_release_type_${index}[]"
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
+                                                    name="book_dep_child_release_type_${index}[]"
                                                          ${entry.release_type === 'After Departure' ? 'checked' : ''}
                                                         id="book_child_release_time_checkac_${parentId}_${childCount}" value="After Departure">
                                                 <label class="form-check-label bg-transparent serviceLabel w-75px"
@@ -5397,18 +5439,18 @@
                                             </div>
                                         </div>
 
-                                        <div class="optionss mt-2 align-items-center turnaround-settings service-settings text-nowrap">
+                                        <div class="optionss mt-2 align-items-center book-child-report-container turnaround-settings service-settings text-nowrap">
                                             <div class="form-check form-check-inline h-20px ms-0 me-5 mt-2 ps-0">
-                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                                    name="book_child_release_type_${index}[]"
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
+                                                    name="book_turn_child_release_type_${index}[]"
                                                     ${entry.release_type === 'Before Departure' ? 'checked' : ''}
                                                     id="book_child_release_time_check_bc_${parentId}_${childCount}" value="Before Departure">
                                                 <label class="form-check-label bg-transparent serviceLabel w-75px text-nowrap"
                                                     for="book_child_release_time_check_bc_${parentId}_${childCount}">Before Arrival</label>
                                             </div>
                                             <div class="form-check form-check-inline h-20px ms-0 mt-1 ps-0">
-                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0" type="radio"
-                                                    name="book_child_release_type_${index}[]"
+                                                <input class="h-15px w-15px form-check-input serviceCheck ms-0 book-release-radio" type="radio"
+                                                    name="book_turn_child_release_type_${index}[]"
                                                          ${entry.release_type === 'After Departure' ? 'checked' : ''}
                                                         id="book_child_release_time_checkac_${parentId}_${childCount}" value="After Departure">
                                                 <label class="form-check-label bg-transparent serviceLabel w-75px"
@@ -5613,8 +5655,10 @@
                         '';
 
                     let releaseType = $(this).find(
-                            'input[type="radio"][name^="book_child_release_type"]:checked').val() ||
-                        '';
+                        'input[type="radio"][class*="book-release-radio"]:checked'
+                    ).val() || '';
+
+
 
                     bookedLoadChildData.push({
                         parentId,
