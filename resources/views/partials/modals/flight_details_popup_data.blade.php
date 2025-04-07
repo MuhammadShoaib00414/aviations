@@ -1,5 +1,5 @@
 <div class="modal-title">
-  
+
     <div class="modal-header pt-3" style="padding: 1px;border:none;display:block !important" id="modal_title">
         <div class="row">
             <div class="col-md-12">
@@ -133,13 +133,13 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-3 cityInfo">
+                <div class="col-md-4 cityInfo">
                     <div class="city" style="font-weight: 900;color:black" id="dept-city-country">
                         {{ $flight_details['departure_airport']['city'] }},
                         {{ $flight_details['departure_airport']['country']['name'] }}</div>
                     <div class="airport" id="dept-airport">{{ $flight_details['departure_airport']['name'] }}</div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     @if(!empty($flight_details['flight']['note_1']))
                         <p class="text-danger mb-0">{{$flight_details['flight']['note_1']}}</p>
                     @endif
@@ -147,7 +147,7 @@
                         <p class="text-danger mb-0">{{$flight_details['flight']['note_2']}}</p>
                     @endif
                 </div>
-                <div class="col-md-3 pe-2 cityInfo" style="text-align:end">
+                <div class="col-md-4 pe-2 cityInfo" style="text-align:end">
                     <div class="city" style="font-weight: 900;color:black" id="arrv-city-country">
                         {{ $flight_details['arrival_airport']['city'] }},
                         {{ $flight_details['arrival_airport']['country']['name'] }}</div>
@@ -172,7 +172,7 @@
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="false"
                         role="tab" tabindex="-1" id="prl_tab">PRL</a>
                 </li>
-                
+
                 <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'PNL') !!}>
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false"
                         role="tab" tabindex="-1" id="pnl_tab">PNL</a>
@@ -374,7 +374,7 @@
                                             </div>
                                         </td>
                                         <td class="g-row">
-                                            
+
                                             <span style="color:{{$flight_details['flight']['update_ata']?'blue':''}}">{{ $flight_details['flight']['ata']['day_time'] ?? '--' }}</span>
                                         </td>
                                     </tr>
@@ -1790,7 +1790,7 @@
                             </div>
                         @empty
 
-                           
+
                             @include('partials/modals/sod-modals')
                         @endforelse
                     </div>
