@@ -724,7 +724,7 @@
                 {{-- <td style="text-align: center;">PCS</td> --}}
                 <td style="text-align: center;">WT </td>
             @endif
-            <td style="text-align: center;"> Weight</td>
+            <td style="text-align: center;"> WT</td>
 
         </tr>
 
