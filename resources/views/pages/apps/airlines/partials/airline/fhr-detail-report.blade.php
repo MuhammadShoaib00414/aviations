@@ -109,7 +109,7 @@
                     {{-- <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px"> --}}
                 </div>
                 <div class="redTime fs-2 fw-semibold">
-                    GSRM
+                    {{-- GSRM --}}
                 </div>
 
             </div>
@@ -1002,7 +1002,7 @@
                                         </td>
                                     @endif
                                     <td class="text-center fs-7 pt-2 ps-4" colspan="2">
-                                        Weight
+                                        WT
                                     </td>
                                 </tr>
                                 <tr>
@@ -2234,7 +2234,7 @@ function base64ToBlob(base64, mimeType) {
 
             var options = {
                 series: [{
-                    name: 'Time (H:i)',
+                    name: 'Time (H:M)',
                     data: chartDataMinutes // Still use minutes for internal calculation if required
                 }],
                 chart: {

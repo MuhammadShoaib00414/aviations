@@ -123,7 +123,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
         //         $drawing->setWorksheet($sheet);
         //     }
         // }       
-         $blueRectanglePath = public_path('images/Rectangle1.png'); // Path to the blue rectangle image
+         $blueRectanglePath = public_path('images/Rectangle.png'); // Path to the blue rectangle image
         if (file_exists($blueRectanglePath)) {
             $drawing = new Drawing();
             $drawing->setName('Blue Rectangle');
@@ -132,53 +132,53 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
             $drawing->setCoordinates('B6'); // Position the shape at cell A2
             $drawing->setOffsetX(-14); // Move 10 pixels left
             $drawing->setResizeProportional(false); 
-            $drawing->setWidth(420); // Width of the rectangle (in pixels)
+            $drawing->setWidth(350); // Width of the rectangle (in pixels)
             $drawing->setHeight(240); // Height of the rectangle (in pixels)
 
             $drawing->setWorksheet($sheet);
         }
         
-        $blueRectanglePath1 = public_path('images/Rectangle2.png'); // Path to the blue rectangle image
-        if (file_exists($blueRectanglePath)) {
-            $drawing = new Drawing();
-            $drawing->setName('Blue Rectangle');
-            $drawing->setDescription('A blue rectangle shape');
-            $drawing->setPath($blueRectanglePath1);
-            $drawing->setCoordinates('B18'); // Position the shape at cell A2
-            $drawing->setOffsetX(-14); // Move 10 pixels left
-            $drawing->setResizeProportional(false); 
-            $drawing->setWidth(420); // Width of the rectangle (in pixels)
-            $drawing->setHeight(140); // Height of the rectangle (in pixels)
-            $drawing->setWorksheet($sheet);
-        }
+        // $blueRectanglePath1 = public_path('images/Rectangle2.png'); // Path to the blue rectangle image
+        // if (file_exists($blueRectanglePath)) {
+        //     $drawing = new Drawing();
+        //     $drawing->setName('Blue Rectangle');
+        //     $drawing->setDescription('A blue rectangle shape');
+        //     $drawing->setPath($blueRectanglePath1);
+        //     $drawing->setCoordinates('B18'); // Position the shape at cell A2
+        //     $drawing->setOffsetX(-14); // Move 10 pixels left
+        //     $drawing->setResizeProportional(false); 
+        //     $drawing->setWidth(420); // Width of the rectangle (in pixels)
+        //     $drawing->setHeight(140); // Height of the rectangle (in pixels)
+        //     $drawing->setWorksheet($sheet);
+        // }
 
-        $blueRectanglePath2 = public_path('images/Rectangle3.png'); // Path to the blue rectangle image
-        if (file_exists($blueRectanglePath2)) {
-            $drawing = new Drawing();
-            $drawing->setName('Blue Rectangle');
-            $drawing->setDescription('A blue rectangle shape');
-            $drawing->setPath($blueRectanglePath2);
-            $drawing->setCoordinates('B26'); // Position the shape at cell A2
-            $drawing->setOffsetX(-14); // Move 10 pixels left
-            $drawing->setResizeProportional(false); 
-            $drawing->setWidth(420); // Width of the rectangle (in pixels)
-            $drawing->setHeight(200); // Height of the rectangle (in pixels)
-            $drawing->setWorksheet($sheet);
-        }
+        // $blueRectanglePath2 = public_path('images/Rectangle3.png'); // Path to the blue rectangle image
+        // if (file_exists($blueRectanglePath2)) {
+        //     $drawing = new Drawing();
+        //     $drawing->setName('Blue Rectangle');
+        //     $drawing->setDescription('A blue rectangle shape');
+        //     $drawing->setPath($blueRectanglePath2);
+        //     $drawing->setCoordinates('B26'); // Position the shape at cell A2
+        //     $drawing->setOffsetX(-14); // Move 10 pixels left
+        //     $drawing->setResizeProportional(false); 
+        //     $drawing->setWidth(420); // Width of the rectangle (in pixels)
+        //     $drawing->setHeight(200); // Height of the rectangle (in pixels)
+        //     $drawing->setWorksheet($sheet);
+        // }
 
-        $blueRectanglePath3 = public_path('images/Rectangle4.png'); // Path to the blue rectangle image
-        if (file_exists($blueRectanglePath3)) {
-            $drawing = new Drawing();
-            $drawing->setName('Blue Rectangle');
-            $drawing->setDescription('A blue rectangle shape');
-            $drawing->setPath($blueRectanglePath3);
-            $drawing->setCoordinates('B37'); // Position the shape at cell A2
-            $drawing->setOffsetX(-14); // Move 10 pixels left
-            $drawing->setResizeProportional(false); 
-            $drawing->setWidth(420); // Width of the rectangle (in pixels)
-            $drawing->setHeight(290); // Height of the rectangle (in pixels)
-            $drawing->setWorksheet($sheet);
-        }
+        // $blueRectanglePath3 = public_path('images/Rectangle4.png'); // Path to the blue rectangle image
+        // if (file_exists($blueRectanglePath3)) {
+        //     $drawing = new Drawing();
+        //     $drawing->setName('Blue Rectangle');
+        //     $drawing->setDescription('A blue rectangle shape');
+        //     $drawing->setPath($blueRectanglePath3);
+        //     $drawing->setCoordinates('B37'); // Position the shape at cell A2
+        //     $drawing->setOffsetX(-14); // Move 10 pixels left
+        //     $drawing->setResizeProportional(false); 
+        //     $drawing->setWidth(420); // Width of the rectangle (in pixels)
+        //     $drawing->setHeight(290); // Height of the rectangle (in pixels)
+        //     $drawing->setWorksheet($sheet);
+        // }
         if(isset($this->data['eic']) ||isset($this->data['transit']) ){
             $secondblueRectanglePath1 = public_path('images/blue_rectangle_full.png');
         }else{
@@ -196,59 +196,59 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
             $drawing->setCoordinates('G6'); // Position the shape at cell A2
             $drawing->setOffsetX(-14); // Move 10 pixels left
             $drawing->setResizeProportional(false); 
-            $drawing->setWidth(580); 
+            $drawing->setWidth(380); 
             $drawing->setHeight(240); 
             $drawing->setWorksheet($sheet);
         }
-        if (file_exists($secondblueRectanglePath2)) {
-            $drawing = new Drawing();
-            $drawing->setName('Blue Rectangle');
-            $drawing->setDescription('A blue rectangle shape');
-            $drawing->setPath($secondblueRectanglePath2);
-            $drawing->setCoordinates('G18'); // Position the shape at cell A2
-            $drawing->setOffsetX(-14); // Move 10 pixels left
-            $drawing->setResizeProportional(false); 
-            $drawing->setWidth(580); 
-            $drawing->setHeight(140); 
-            $drawing->setWorksheet($sheet);
-        }
-        if (file_exists($secondblueRectanglePath3)) {
-            $drawing = new Drawing();
-            $drawing->setName('Blue Rectangle');
-            $drawing->setDescription('A blue rectangle shape');
-            $drawing->setPath($secondblueRectanglePath3);
-            $drawing->setCoordinates('G26'); // Position the shape at cell A2
-            $drawing->setOffsetX(-14); // Move 10 pixels left
-            $drawing->setResizeProportional(false); 
-            $drawing->setWidth(580); 
-            $drawing->setHeight(200); 
-            $drawing->setWorksheet($sheet);
-        }
-        if (file_exists($secondblueRectanglePath4)) {
-            $drawing = new Drawing();
-            $drawing->setName('Blue Rectangle');
-            $drawing->setDescription('A blue rectangle shape');
-            $drawing->setPath($secondblueRectanglePath4);
-            $drawing->setCoordinates('G37'); // Position the shape at cell A2
-            $drawing->setOffsetX(-14); // Move 10 pixels left
-            $drawing->setResizeProportional(false); 
-            $drawing->setWidth(580); 
-            $drawing->setHeight(290); 
-            $drawing->setWorksheet($sheet);
-        }
+        // if (file_exists($secondblueRectanglePath2)) {
+        //     $drawing = new Drawing();
+        //     $drawing->setName('Blue Rectangle');
+        //     $drawing->setDescription('A blue rectangle shape');
+        //     $drawing->setPath($secondblueRectanglePath2);
+        //     $drawing->setCoordinates('G18'); // Position the shape at cell A2
+        //     $drawing->setOffsetX(-14); // Move 10 pixels left
+        //     $drawing->setResizeProportional(false); 
+        //     $drawing->setWidth(580); 
+        //     $drawing->setHeight(140); 
+        //     $drawing->setWorksheet($sheet);
+        // }
+        // if (file_exists($secondblueRectanglePath3)) {
+        //     $drawing = new Drawing();
+        //     $drawing->setName('Blue Rectangle');
+        //     $drawing->setDescription('A blue rectangle shape');
+        //     $drawing->setPath($secondblueRectanglePath3);
+        //     $drawing->setCoordinates('G26'); // Position the shape at cell A2
+        //     $drawing->setOffsetX(-14); // Move 10 pixels left
+        //     $drawing->setResizeProportional(false); 
+        //     $drawing->setWidth(580); 
+        //     $drawing->setHeight(200); 
+        //     $drawing->setWorksheet($sheet);
+        // }
+        // if (file_exists($secondblueRectanglePath4)) {
+        //     $drawing = new Drawing();
+        //     $drawing->setName('Blue Rectangle');
+        //     $drawing->setDescription('A blue rectangle shape');
+        //     $drawing->setPath($secondblueRectanglePath4);
+        //     $drawing->setCoordinates('G37'); // Position the shape at cell A2
+        //     $drawing->setOffsetX(-14); // Move 10 pixels left
+        //     $drawing->setResizeProportional(false); 
+        //     $drawing->setWidth(580); 
+        //     $drawing->setHeight(290); 
+        //     $drawing->setWorksheet($sheet);
+        // }
 
-        if (file_exists($secondblueRectanglePath5)) {
-            $drawing = new Drawing();
-            $drawing->setName('Blue Rectangle');
-            $drawing->setDescription('A blue rectangle shape');
-            $drawing->setPath($secondblueRectanglePath5);
-            $drawing->setCoordinates('B52'); // Position the shape at cell A2
-            $drawing->setOffsetX(-14); // Move 10 pixels left
-            $drawing->setResizeProportional(false); 
-            $drawing->setWidth(1030); 
-            $drawing->setHeight(660); 
-            $drawing->setWorksheet($sheet);
-        }
+        // if (file_exists($secondblueRectanglePath5)) {
+        //     $drawing = new Drawing();
+        //     $drawing->setName('Blue Rectangle');
+        //     $drawing->setDescription('A blue rectangle shape');
+        //     $drawing->setPath($secondblueRectanglePath5);
+        //     $drawing->setCoordinates('B52'); // Position the shape at cell A2
+        //     $drawing->setOffsetX(-14); // Move 10 pixels left
+        //     $drawing->setResizeProportional(false); 
+        //     $drawing->setWidth(1030); 
+        //     $drawing->setHeight(660); 
+        //     $drawing->setWorksheet($sheet);
+        // }
     }
     public function view(): View
     {
@@ -263,14 +263,18 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
                 // $event->sheet->getColumnDimension('C')->setWidth(15); // Column C
                 // $event->sheet->getColumnDimension('I')->setWidth(12); // Column I
                 $columns = [
-                    'A' => 5,
-                    'B' => 15,
-                    'C' => 15,
-                    'D' => 15,
-                    'G' => 13,
-                    'H' => 12,
-                    'M' => 10,
-                    'J' => 15,
+                    'A' => 3,
+                    'B' => 12,
+                    'C' => 12,
+                    'D' => 13,
+                    'F' => 4,
+                    'G' => 11.1,
+                    'H' => 6,
+                    'I' => 6,
+                    'J' => 6,
+                    'K' => 6,
+                    'L' => 6,
+                    'M' => 6,
                 ];
                 
                 foreach ($columns as $col => $width) {

@@ -53,9 +53,14 @@ class NotificationController extends Controller
 
     public function getUnreadNotificationCount()
     {
+        // session()->forget('notifications_read');
+
         $unreadCount = Notification::where('user_id', auth()->id())
             ->whereNull('read_at') // Only count unread notifications
             ->count();
+
+        // session(['notifications_read' => $unreadCount]);
+        session()->put('notifications_read', $unreadCount);
 
         return response()->json(['unread_count' => $unreadCount]);
     }
