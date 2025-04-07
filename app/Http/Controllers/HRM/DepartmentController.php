@@ -78,14 +78,15 @@ class DepartmentController extends Controller
 
     public function edit(Department $department)
     {
-        if (\Auth::user()->can('Edit Department')) {
-            if ($department->created_by == \Auth::user()->creatorId()) {
+
+        if (\Auth::user()->can('Department Edit')) {
+//            if ($department->created_by == \Auth::user()->creatorId()) {
                 $branch = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
 
                 return view('department.edit', compact('department', 'branch'));
-            } else {
-                return response()->json(['error' => __('Permission denied.')], 401);
-            }
+//            } else {
+//                return response()->json(['error' => __('Permission denied.')], 401);
+//            }
         } else {
             return response()->json(['error' => __('Permission denied.')], 401);
         }

@@ -3055,8 +3055,11 @@ class StaffController extends Controller
             $query->where('handling_airport', 1);
         })->with('airports')->get();
 
-        $allAirports = Airport::where('handling_airport', 1)
-            ->orwhere('handling_airport', 2)->get();
+//        $allAirports = Airport::where('handling_airport', 1)
+//            ->orwhere('handling_airport', 2)->get();
+
+        $airportData = Airport::select('id','iata_code')
+            ->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
 
 
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
@@ -3097,7 +3100,8 @@ class StaffController extends Controller
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
-                'allAirports',
+//                'allAirports',
+                'airportData',
                 'employees_airport',
                 'companies',
                 'reportto',
@@ -3121,7 +3125,8 @@ class StaffController extends Controller
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
-                'allAirports',
+//                'allAirports',
+                'airportData',
                 'employees_airport',
                 'companies',
                 'reportto',
@@ -3146,7 +3151,8 @@ class StaffController extends Controller
                     'employeesReportingTo',
                     'employeeassets',
                     'users',
-                    'allAirports',
+//                    'allAirports',
+                    'airportData',
                     'employees_airport',
                     'companies',
                     'reportto',
@@ -3243,15 +3249,22 @@ class StaffController extends Controller
 
         $data = [];
         foreach ($employeeAirlineAirport as $index => $group) {
+
+            $airline = $group->first()->airline;
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . ($airline->name) . '</a>';
+
+
             $data[] = [
                 'id' => $group->first()->id,
                 'no' => $index + 1,
-                'airline_name' => $group->first()->airline->name,
+//                'airline_name' => $group->first()->airline->name,
+                'airline_name' => $airlineNameWithUrl,
                 'airports' => implode(', ', array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray())),
             ];
         }
 
         return DataTables::of($data)
+            ->rawColumns(['airline_name'])
 //            ->addColumn('action', function ($row) {
 //                return '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row['id'] . '">Delete</button>';
 //            })

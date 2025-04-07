@@ -234,10 +234,11 @@
                                     class="text-danger pl-1"> *</span>
                             </div>
 
+{{--                            {{dd($airportData,)}}--}}
                             <div class="col-7 px-0">
                                 <div class="form-icon-user">
                                     <select name="airports_id" id="airports_id" class="input h-30px rounded">
-                                        @forelse ($allAirports as $row)
+                                        @forelse ($airportData as $row)
                                             <option value="{{ $row->id }}"
                                                 {{ $userDetail->airport_id == $row->id ? 'selected' : '' }}>
                                                 {{ $row->iata_code }}</option>
