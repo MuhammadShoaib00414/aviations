@@ -204,7 +204,7 @@
                                 <select class="input rounded h-25px" id="airportIds" name="airportIds"
                                         data-close-on-select="false" data-placeholder="Select Airport"
                                         data-allow-clear="true" multiple="multiple">
-                                    <option value="select-all">Select All</option>
+                                    <option value="">Select All</option>
                                     @foreach ($airlineAirports as $codes)
                                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
                                                 data-iata="{{ $codes->iata_code }}">
