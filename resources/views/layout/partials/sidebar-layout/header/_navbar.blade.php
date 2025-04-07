@@ -13,10 +13,10 @@
                 0
             </span>
             </i>
-    
+
             <!-- Notification Counter -->
 
-    
+
             <span class="pulse-ring"></span>
         </div>
         @include('partials/menus/_menu-2')
@@ -67,12 +67,16 @@
                 .then(data => {
                     let countSpan = document.getElementById("notification-count");
                     let Countnew = document.getElementById("countNewNotification");
+                    let pulseRing = document.querySelector(".pulse-ring");
                     if (data.unread_count > 0) {
                         Countnew.textContent = `${data.unread_count} New`;
                         countSpan.innerText = data.unread_count;
-                        countSpan.style.display = "inline-block"; // Show badge
+                        countSpan.style.display = "inline-block";
+                        pulseRing.style.display = "inline-block"; // Show badge
                     } else {
                         countSpan.style.display = "none"; // Hide badge if no new notifications
+                        Countnew.style.display = "none";
+                        pulseRing.style.display = "none"; // Hide badge if no new notifications
                     }
                 })
                 .catch(error => console.error("Error fetching notification count:", error));
