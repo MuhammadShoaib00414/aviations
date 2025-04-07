@@ -79,15 +79,11 @@
 //             .catch(error => console.error("Error fetching notifications:", error));
 //     });
 
-document.addEventListener("DOMContentLoaded", function() {
-    let lastNotificationId = 0;
-    let isFetching = false;
-    
+
     // Extract the notification fetching logic
     async function fetchNotifications() {
-        if (isFetching) return;
-        isFetching = true;
-        
+        let lastNotificationId = 0;
+
         try {
             const response = await fetch("{{ route('admin.user.notifications') }}");
             const data = await response.json();
@@ -163,50 +159,8 @@ document.addEventListener("DOMContentLoaded", function() {
     // Initial load
     fetchNotifications();
     
-    // Polling with exponential backoff
-    let retryCount = 0;
-    const maxRetryCount = 5;
-    const baseInterval = 30000; // 30 seconds
-    
-    function scheduleNextFetch() {
-        let nextInterval = baseInterval;
-        
-        if (retryCount > 0) {
-            nextInterval = Math.min(baseInterval * Math.pow(2, retryCount), 300000); // Max 5 minutes
-        }
-        
-        setTimeout(() => {
-            fetchNotifications()
-                .then(() => retryCount = 0)
-                .catch(() => retryCount = Math.min(retryCount + 1, maxRetryCount))
-                .finally(scheduleNextFetch);
-        }, nextInterval);
-    }
-    
-    scheduleNextFetch();
-    
-    // Alternatively, use WebSockets for real-time updates
-    initializeWebSocketConnection();
-});
+  
 
-// WebSocket implementation (optional)
-function initializeWebSocketConnection() {
-    if (typeof Echo !== 'undefined') {
-        Echo.private(`user.{{ auth()->id() }}`)
-            .listen('NewNotification', (data) => {
-                fetchNotifications(); // Refresh when new notification arrives
-            })
-            .listen('NotificationRead', (data) => {
-                // Update specific notification if needed
-                const element = document.querySelector(`[data-notification-id="${data.id}"]`);
-                if (element) {
-                    element.style.backgroundColor = '';
-                    element.querySelector('a').classList.remove('font-weight-bolder');
-                    element.querySelector('span').classList.add('text-muted');
-                }
-            });
-    }
-}
 
 
     function handleNotificationClick(notificationId, url) {

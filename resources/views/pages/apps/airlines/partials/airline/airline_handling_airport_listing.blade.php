@@ -78,6 +78,11 @@
 
 @push('scripts')
     <script>
+        $(document).on('click', '.open-link', function() {
+            const url = $(this).data('href');
+            window.open(url, '_blank');
+        });
+
         function airline_handling_airports() {
 
             if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_listing')) {

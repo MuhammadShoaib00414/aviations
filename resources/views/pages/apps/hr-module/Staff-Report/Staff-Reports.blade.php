@@ -74,13 +74,13 @@
         .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
             margin-top: 3px;
         }
-        @media (min-width: 992px) {
-    .col-lg-2_5 {
-        flex: 0 0 auto;
-        width: 20%;
-    }
-}
 
+        @media (min-width: 992px) {
+            .col-lg-2_5 {
+                flex: 0 0 auto;
+                width: 20%;
+            }
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -192,9 +192,9 @@
                                 <div class="d-flex">
                                     <input class="form-check-input w-17px h-15px mt-1-3 me-2" id="flightcheckbox"
                                         type="radio">
-                                    <select class="input rounded h-25px flight_multiselect"
-                                        data-close-on-select="false" data-placeholder="Select Options"
-                                        data-allow-clear="true" id="flight_id" name="flight_id[]" multiple>
+                                    <select class="input rounded h-25px flight_multiselect" data-close-on-select="false"
+                                        data-placeholder="Select Options" data-allow-clear="true" id="flight_id"
+                                        name="flight_id[]" multiple>
                                         <option value="select-all" class="airline-option">Select all</option>
 
                                     </select>
@@ -811,7 +811,7 @@
                                     <th class="px-5 align-middle" nowrap="nowrap">Logo</th>
                                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-{{--                                    <th nowrap="nowrap" class="px-5 align-middle">Airline</th>--}}
+                                    {{--                                    <th nowrap="nowrap" class="px-5 align-middle">Airline</th> --}}
                                     <th nowrap="nowrap" class="px-5 align-middle">Planned Hours</th>
                                     <th nowrap="nowrap" class="px-5 align-middle">Actual Hours</th>
                                 </tr>
@@ -1472,8 +1472,8 @@
                         data: 'airline_logo', // Specify the data source
                         name: 'airline_logo', // Name it accordingly
                         render: function(data, type, row) {
-                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                .airline_id + '">' +
+                            return '<a target="_blank" href="' +
+                                '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
                                 '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
                                 '</a>';
 
@@ -2288,7 +2288,7 @@
                     {
                         title: "No",
                         data: null,
-                        render: function (data, type, row, meta) {
+                        render: function(data, type, row, meta) {
                             return meta.row + 1; // Auto-incremented index
                         }
                     },
@@ -2297,15 +2297,11 @@
                         class: 'text-start',
                         title: 'Logo',
                         render: function(data, type, row) {
-                            {{--return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row--}}
-                            {{--    .airline_id + '">' +--}}
-                            {{--    '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +--}}
-                            {{--    '</a>';--}}
 
-                            return '<a href="' + '/admin/airlines/list/' + row.airline_id + '">' +
-                            '<img src="' + data + '" class="w-80px" alt="Airline Logo" ' +
-                            'data-bs-toggle="tooltip" title="' + row.airline + '">' +
-                            '</a>';
+                            return '<a target="_blank" href="' +
+                                '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
+                                '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
+                                '</a>';
                         }
                     },
                     // {
@@ -2358,7 +2354,8 @@
         }
 
         $('#airlineDataTable').on('draw.dt', function() {
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                '[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.map(function(tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl);
             });
