@@ -612,7 +612,7 @@
 
                 }
                 $('#loader').hide();
-                handleDragAndDrop();
+                // handleDragAndDrop();
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -887,7 +887,7 @@ function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => 
 
     document.querySelectorAll(".timeline-groups-text").forEach(element => {
         
-        if (element.querySelector(".item-line")) {
+        if (element.querySelector(".color-green")) {
             
             element.setAttribute("data-old_style", element.getAttribute("style") || "");
 
@@ -1023,7 +1023,37 @@ function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => 
 
 
 
+$(document).ready(function() {
 
+    let selectedIds = []
+
+            $.contextMenu({
+                selector: '.color-green',
+                callback: function(key, options) {
+                    
+                    var dataId = options.$trigger.attr('data-id');
+                    console.log("Right-clicked element ID:", dataId);
+
+                    if (key === "copy") {
+                        console.log("Copy id:", selectedIds.push(dataId));
+                        console.log("selectedIds", selectedIds)
+                    }
+
+                    if (key === "paste") {
+                        console.log("Paste action ids", selectedIds);
+                    }
+                },
+                items: {
+                    "copy": { name: "Copy", icon: "copy" },
+                    "paste": { name: "Paste", icon: "paste" }
+                }
+            });
+
+            // Optionally, prevent the default context menu from appearing
+            $('.color-green').on('contextmenu', function(e) {
+                e.preventDefault(); // Disable the default browser context menu
+            });
+        });
 
 
 </script>
