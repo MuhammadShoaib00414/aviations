@@ -380,7 +380,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     //Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
     Route::get('/Auto-Deploy', function () {
-        $output = shell_exec('bash /var/www/html/staging/deploy.sh 2>&1');
+        $output = shell_exec('bash /var/www/staging/deploy.sh 2>&1');
         return "<pre>$output</pre>";
     });
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
