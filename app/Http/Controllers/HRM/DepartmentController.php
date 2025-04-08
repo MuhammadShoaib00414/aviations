@@ -181,13 +181,13 @@ class DepartmentController extends Controller
             'status' => 'active',
             'user_name' => auth()->user()->name,
         ]);
-            // Add success message to the flasher
-            Flasher::addSuccess('Shift created successfully!');
+        // Add success message to the flasher
+        Flasher::addSuccess('Shift created successfully!');
 
-            return response()->json([
-                'success' => true,
-                'flasher' => Flasher::render(), // Render the flasher script
-            ]);
+        return response()->json([
+            'success' => true,
+            'flasher' => Flasher::render(), // Render the flasher script
+        ]);
         // Return success response
         // return redirect()->route('hr.shift.index')->with('success', 'Shift created successfully!');
     }
@@ -218,6 +218,13 @@ class DepartmentController extends Controller
         ]);
 
         return response()->json(['success' => 'Shift updated successfully!']);
+    }
+
+    public function shift_destroy($id)
+    {
+        $shift = Shift::findOrFail($id);
+        $shift->delete(); // Soft delete
+        return redirect()->back()->with('success', 'Shift deleted successfully.');
     }
 
     public function condition_store(Request $request)
@@ -260,13 +267,13 @@ class DepartmentController extends Controller
             'name' => $request->input('condition_name'),
         ]);
 
-    // return response()->json(['message' => 'Condition updated successfully!']);
-    session()->flash('success', 'Condition successfully updated!');
+        // return response()->json(['message' => 'Condition updated successfully!']);
+        session()->flash('success', 'Condition successfully updated!');
 
-    return response()->json([
-        'id' => $condition->id,
-        'name' => $condition->name,
-        'message' => 'Condition Successfully updated!'
-    ]);
+        return response()->json([
+            'id' => $condition->id,
+            'name' => $condition->name,
+            'message' => 'Condition Successfully updated!'
+        ]);
     }
 }
