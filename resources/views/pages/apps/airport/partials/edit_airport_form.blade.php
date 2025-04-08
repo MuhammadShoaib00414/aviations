@@ -96,7 +96,7 @@
     $airportTerminals = \App\Models\AirportTerminal::where('airport_id',$airport->id)->get();
     $w = "w-200px";
     if (isset($airportTerminals) &&  count($airportTerminals) > 0) {
-        $w = "w-183px";
+        $w = "w-200px";
         foreach ($airportTerminals as $key => $airportTerminal) {
             $terminal_name = ltrim($airportTerminal->terminal_name,'T-');
     ?>
@@ -129,7 +129,7 @@
     <?php }
     } ?>
 
-    <div class="row newAirports2" style="margin:0px;padding: 0px;">
+    {{-- <div class="row newAirports2" style="margin:0px;padding: 0px;">
         <div class="col-sm-12 d-flex mt-5">
 
             <label class="t-lable w-200px">Terminal:</label>
@@ -154,7 +154,7 @@
                 </button>
             </div>
         </div>
-    </div>
+    </div> --}}
     <div class="col-sm-12 d-flex mt-5">
         <label class="w-175px" for="handling_airport">Handling Airport</label>
         <div class="input-group ps-5">
