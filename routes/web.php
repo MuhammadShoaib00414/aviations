@@ -378,11 +378,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // });
 
 
-    //Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
-    Route::get('/Auto-Deploy', function () { 
-        $output = shell_exec('bash /var/www/staging/deploy.sh 2>&1');
-        return "<pre>$output</pre>";
-    });
+    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
+    Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
     Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
     Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
