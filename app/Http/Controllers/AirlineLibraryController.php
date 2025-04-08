@@ -215,7 +215,7 @@ class AirlineLibraryController extends Controller
             $employees = HRMEmployee::whereIn('id', $request->employee_id)->get();
 
             foreach ($employees as $employee) {
-                $Nuser = User::where('id', $employee->user_id)->first(); 
+                $Nuser = User::where('id', $employee->user_id)->first();
                 if ($Nuser) {
                     $device_token = $Nuser->fcm_token ?? null; // Ensure device_token exists
                     if ($device_token) {
@@ -237,7 +237,7 @@ class AirlineLibraryController extends Controller
                 }
             }
 
-            
+
 
         }
         $request->all();
@@ -389,12 +389,9 @@ class AirlineLibraryController extends Controller
                     return $position->name ?? '-';
                 })
                 ->addColumn('staff', function ($row) {
-                    $user = $row->readAndSign->first()?->user; // Using Eloquent relationship
-                    if ($user) {
-                        $encryptedId = \Illuminate\Support\Facades\Crypt::encrypt($user->id);
-                        return '<a href="' . route('hr.profile.user', ['id' => $encryptedId]) . '" target="_blank">' . e($user->name) . '</a>';
-                    }
-                    return '-';
+                    $user_id = $row->readAndSign->first()->user_id;
+                    $user = User::where('id', $user_id)->first();
+                    return $user->name ?? '-';
                 })
                 ->addColumn('user_name', function ($row) {  // Show the name of the user who assigned the task
                     return $row->created_by_user ?? '-';

@@ -185,7 +185,6 @@
             if($('.terminals3').length > 1){
                 $('.t-lable').closest('col-sm-12').addClass('d-flex');
                 $('.t-lable').removeClass('w-175px');
-                $('.t-lable').addClass('w-183px');
                 $('.removeTerminal3').css('display','block');
             }
         });
@@ -195,7 +194,6 @@
             $(this).closest('.row').remove();
             if($('.terminals3').length < 2){
                 $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');
-                $('.t-lable').removeClass('w-183px');
                 $('.t-lable').addClass('w-175px');
                 $('.removeTerminal3').css('display','none');
             }
