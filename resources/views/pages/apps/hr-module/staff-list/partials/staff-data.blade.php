@@ -260,7 +260,9 @@
             scrollX: true,
             fixedColumns: {
                 leftColumns: 6,
-            }
+            },
+            order: []
+
         });
     });
 
