@@ -21,11 +21,11 @@
         </div>
         @include('partials/menus/_menu-2')
     </div>
-    @if (session('notifications_read'))
+    {{-- @if (session('notifications_read'))
     <div class="alert alert-success">
         {{ session('notifications_read') }}
     </div>
-@endif
+@endif --}}
     <div class="app-navbar-item ms-1 ms-md-4">
         <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px"
             data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent"
