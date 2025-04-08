@@ -667,6 +667,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/Shifts', [DepartmentController::class, 'shift_index'])->name('shift.index')->middleware('can:Departments Shifts');
         Route::post('/Shifts/store', [DepartmentController::class, 'shift_store'])->name('shift.store');
         Route::put('/Shifts/{id}/update', [DepartmentController::class, 'shift_update'])->name('shift.update');
+        Route::delete('/Shifts/{id}/delete', [DepartmentController::class, 'shift_destroy'])->name('shift.destroy');
 
         // Attendance TimeIn & TimeOut
         Route::post('/time-in', [AttendaceController::class, 'timeIn'])->name('time.in');

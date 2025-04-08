@@ -84,9 +84,12 @@
                                     </button>
                                 @endcan
                                 @can('Departments Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px" data-bs-toggle="modal"
-                                        data-bs-target="#">Delete</button>
-                                @endcan
+                                <form action="{{ route('hr.shift.destroy', $shift->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this {{$shift->shift_name}}?');" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="deleteBtn rounded-end w-45px">Delete</button>
+                                </form>
+                            @endcan
                             </div>
                         </td>
                     </tr>
