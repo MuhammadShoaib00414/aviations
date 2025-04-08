@@ -54,6 +54,7 @@ use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
+use App\Http\Controllers\autoDeploymentController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
@@ -377,6 +378,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // });
 
 
+    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
     Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
     Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
