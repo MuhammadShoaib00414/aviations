@@ -14,6 +14,7 @@ class Kernel extends ConsoleKernel
      * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
      * @return void
      */
+
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
@@ -26,6 +27,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('send:license-reminders')->daily();
         // $schedule->command('send:license-reminders')->everyFiveMinutes();
         // $schedule->command('auto-timeout:employees')->hourly();
+        $schedule->command('email:check')->everyMinute();
 
         $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
