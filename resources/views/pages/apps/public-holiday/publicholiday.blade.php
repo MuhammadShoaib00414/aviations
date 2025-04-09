@@ -218,7 +218,7 @@
                     </div> --}}
 
                     <!-- Edit leave type modal -->
-                    <div class="modal fade" id="editpublicholiday{{ $data->id }}" tabindex="-1" role="dialog"
+                    <div class="modal fade" id="editpublicholiday{{ $data->id }}" onclick="openEditHolidayModal" tabindex="-1" role="dialog"
                         aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content bg-light">
@@ -402,7 +402,25 @@
         {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            
+            $(document).ready(function () {
 
+    // Handle change
+    $('.sselect2-holidayelect2-airports').on('change', function () {
+        const selectedOptions = $(this).val(); // Get selected airport IDs
+        console.log('Selected Airports:', selectedOptions);
+
+        // Optional: loop through selected and fetch extra data
+        $(this).find('option:selected').each(function () {
+            let iata = $(this).data('iata');
+            let icao = $(this).data('icao');
+            console.log(`Selected: IATA = ${iata}, ICAO = ${icao}`);
+        });
+
+        // Optional: Call a function when selection changes
+        onAirportSelectionChanged(selectedOptions);
+    });
+});
             $(document).ready(function() {
                 $('.select2-holiday').select2({
                     dropdownParent: $(this).closest('.modal')
