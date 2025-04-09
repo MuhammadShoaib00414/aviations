@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Department;
 use App\Models\Position;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role as ModelsRole;
 
 class PositionController extends Controller
@@ -20,26 +21,28 @@ class PositionController extends Controller
 
         $positions = Position::with('department' , 'role')->orderBy('name')->get();
         $departments = Department::all(); // Assuming you need to pass departments for the dropdown
-        $roles = ModelsRole::all();
+//        $roles = ModelsRole::all();
+         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
 
-        $filteredRoles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
-        });
-        return view('pages.apps.Department.inner-position', compact('positions', 'departments' , 'filteredRoles'));
+
+//        $filteredRoles = $roles->filter(function ($role) {
+//            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+//        });
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments' , 'roles'));
     }
 
     public function SepratePositions(Request $request, $id)
     {
-
         // Retrieve positions that belong to the specified department
         $positions = Position::with('department')->where('department_id', $id)->get();
 
         // Retrieve all departments, assuming you need this for the dropdown
         $departments = Department::all();
 
+        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
         // Pass the filtered positions and departments to the view
-        return view('pages.apps.Department.inner-position', compact('positions', 'departments'));
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments','roles'));
     }
 
 
@@ -80,8 +83,9 @@ class PositionController extends Controller
      */
     public function show(Request $request,Position $position ,$id)
     {
-        // dd( $id);
+
         $position =  Position::find($id);
+//        dd($position);
 
         return response()->json($position);
     }

@@ -434,8 +434,10 @@ class UserController extends Controller
                     'staff_id' => 'required|integer',
                     'user_profile' => 'required|string',
                     'days.*' => ['array'], // Ensure each day's entry is an array
-                    'from_date_time.*' => 'nullable|required|date',
-                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
+                    'from_date_time.*' => 'nullable|date',
+                    'to_date_time.*' => 'nullable|date|after_or_equal:To Date.*',
+//                    'from_date_time.*' => 'nullable|required|date',
+//                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
                     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
 
                 ]

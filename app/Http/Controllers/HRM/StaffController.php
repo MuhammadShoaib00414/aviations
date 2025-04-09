@@ -3006,7 +3006,7 @@ class StaffController extends Controller
     {
 
         $id = Crypt::decrypt($id);
-        // dd($id);
+        $edit_user_id = $id;
 
         // if (\Auth::user()->can('Edit Employee')) {
         $documents = Document::where('created_by', \Auth::user()->id)->get();
@@ -3117,7 +3117,8 @@ class StaffController extends Controller
                 'documents',
                 'leavetypes',
                 'day_off',
-                'licenseApprovals'
+                'licenseApprovals',
+                'edit_user_id'
             ));
         } elseif ($user->type === 'roaster') {
             return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
@@ -3142,7 +3143,8 @@ class StaffController extends Controller
                 'documents',
                 'leavetypes',
                 'day_off',
-                'licenseApprovals'
+                'licenseApprovals',
+                'edit_user_id'
             ));
         } else {
             return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
@@ -3170,7 +3172,8 @@ class StaffController extends Controller
                     'day_off',
                     'handlingairports',
                     'airlines',
-                    'licenseApprovals'
+                    'licenseApprovals',
+                    'edit_user_id'
                 ),
                 $staffserviceData,
 

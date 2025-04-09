@@ -176,7 +176,7 @@ class LeaveController extends Controller
     }
     public function store(Request $request)
     {
-        // dd($request->all());
+//         dd($request->all());
         // if (\Auth::user()->can('Create Leave')) {
         $validator = \Validator::make(
             $request->all(),
@@ -1106,7 +1106,7 @@ class LeaveController extends Controller
                 'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
                 'document' => null,
             ]);
-            
+
             // For Aprroved Request user
             $message_enduser = "You have requested to change your leave.";
             $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
