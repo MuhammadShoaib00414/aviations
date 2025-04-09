@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('airline_contacts', function (Blueprint $table) {
-            $table->string('name_department')->nullable()->after('name'); // Add after 'name' column if you want
+        $table->string('department')->nullable()->after('name_department'); // Add after 'name' column if you want
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('airline_contacts', function (Blueprint $table) {
-            $table->dropColumn('name_department');
+            $table->dropColumn('department');
         });
     }
 };
