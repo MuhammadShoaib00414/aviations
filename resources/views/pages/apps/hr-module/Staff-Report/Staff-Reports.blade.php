@@ -2298,9 +2298,13 @@
                         title: 'Logo',
                         render: function(data, type, row) {
 
-                            return '<a target="_blank" href="' +
-                                '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
-                                '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
+                            {{--return '<a target="_blank" href="' +--}}
+                            {{--    '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +--}}
+                            {{--    '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +--}}
+                            {{--    '</a>';--}}
+                                return '<a target="_blank" href="/admin/airlines/list/' + row.airline_id + '">' +
+                                '<img src="' + data + '" class="w-80px" alt="Airline Logo" ' +
+                                'data-bs-toggle="tooltip" title="' + row.airline + '">' +
                                 '</a>';
                         }
                     },
@@ -2353,9 +2357,16 @@
 
         }
 
+        // $('#airlineDataTable').on('draw.dt', function() {
+        //     var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+        //         '[data-bs-toggle="tooltip"]'));
+        //     tooltipTriggerList.map(function(tooltipTriggerEl) {
+        //         return new bootstrap.Tooltip(tooltipTriggerEl);
+        //     });
+        // });
+
         $('#airlineDataTable').on('draw.dt', function() {
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll(
-                '[data-bs-toggle="tooltip"]'));
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.map(function(tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl);
             });
