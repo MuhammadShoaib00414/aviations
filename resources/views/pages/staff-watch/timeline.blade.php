@@ -334,6 +334,24 @@
             })
 
             $('#btn_next_date').on('click', function() {
+            
+                var payload = {
+                    "title": "Hello Users",
+                    "body": "This is a test notification for all users.",
+                    "user_id": "{{ auth()->id() }}" 
+                };
+                $.ajax({
+                    type: "GET",
+                    url: baseUrl + "/api/send-notification",
+                    data: payload,
+                    success: function (response) {
+                        console.log(response);
+                        
+                    },
+                    error: function (error) {
+                        toastr.error("Error", "Service Doesnot Match ", 'Error');
+                    }
+                });
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
                 formatedDate = formatDate(currentDate)
@@ -428,6 +446,7 @@
 
                 }
                 $('#loader').hide();
+                handleDragAndDrop(".timeline-event");
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -596,5 +615,229 @@
                 $(this).html('Submit');
             });
         });
+
+        
+function extractFlightData (htmlString) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
+    const flightItem = doc.querySelector('.fw-flight-item');
+    if (!flightItem) {
+        console.warn("No element with class '.fw-flight-item' found.");
+        return null;
+    }
+/*
+airport id - upar
+date from
+date to
+airline id - div
+id = flight id
+service id (depart, arrival)
+data-type (1 and 2)
+start time sla  <-
+*/
+    return {
+        "service_id": flightItem.getAttribute("data-service_id") || null,
+        "sla_id": flightItem.getAttribute("data-sla_id") || null,
+        "airline_id": flightItem.getAttribute("data-airline_id") || null,
+        // "data-leave": flightItem.getAttribute("data-leave") || null,
+        // "data-from": flightItem.getAttribute("data-from") || null,
+        // "data-to": flightItem.getAttribute("data-to") || null,
+        "data-department_id": flightItem.getAttribute("data-department_id") || null,
+        "departuretime": flightItem.getAttribute("data-departuretime") || null,
+        "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
+        // "data-location": flightItem.getAttribute("data-location") || null,
+        // "data-rmks": flightItem.getAttribute("data-rmks") || null,
+        "flight_id": flightItem.getAttribute("id") || null,
+        "type": flightItem.getAttribute("data-type") || null,
+        "airport_id": jQuery('#airport').val(),
+        // "data-sla-abbr": flightItem.getAttribute("data-sla-abbr") || null,
+    };
+};
+function checkYAxisMatch(draggedElement) {
+    let timelineTexts = document.querySelectorAll(".timeline-groups-text.siebarList a");
+    let draggedRect = draggedElement.getBoundingClientRect();
+    let matched = false;
+    let response = null;
+    timelineTexts.forEach(textElement => {
+        let textRect = textElement.getBoundingClientRect();
+        if (
+            (draggedRect.top) < textRect.bottom &&
+            (draggedRect.bottom) > textRect.top
+        ) {
+            matched = true;
+            // textElement.style.backgroundColor = "green"; // Testing ke liye
+            console.log("Y-axis match found with:", textElement);
+            let dataId = textElement.getAttribute("data-id"); 
+            response = dataId
+        } else {
+            console.log("not matched")
+        }
+    });
+    if (matched) {
+        console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
+    } else {
+        console.log("No Y-axis match detected.");
+    }
+    return response
+}
+        
+function handleDragAndDrop(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
+    
+        let isDragging = false;
+        let activeElement = null;
+        let offsetY = 0;
+        let lastTopValue = 0;
+        let scrollSpeed = 10;
+        let scrollInterval = null;
+        let MOVED_CAN_CALL_API = false;
+        
+        let initialTop = null; // Store initial Y position
+
+        function updateElementPosition(clientY) {
+            if (activeElement) {
+                activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+            }
+        }
+
+        
+        function startScrolling(speed) {
+            if (scrollInterval) return;
+
+            scrollInterval = setInterval(() => {
+                window.scrollBy(0, speed);
+            }, 20);
+
+            // Keep updating the element's position while scrolling
+            if (!positionUpdateInterval) {
+                positionUpdateInterval = setInterval(() => {
+                    if (activeElement) {
+                        updateElementPosition(activeElement.getBoundingClientRect().top);
+                    }
+                }, 10);
+            }
+        }
+
+
+        function stopScrolling() {
+            if (scrollInterval) {
+                clearInterval(scrollInterval);
+                scrollInterval = null;
+            }
+            if (positionUpdateInterval) {
+                clearInterval(positionUpdateInterval);
+                positionUpdateInterval = null;
+            }
+        }
+
+
+        document.querySelectorAll(".timeline-event").forEach(element => {
+            element.addEventListener("mousedown", (e) => {
+                isDragging = true;
+                activeElement = element;
+               
+                offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
+                // offsetY = e.clientY - activeElement.offsetTop;
+                activeElement.style.cursor = "grabbing";
+
+                initialTop = activeElement.offsetTop;
+            });
+        });
+
+        document.addEventListener("mousemove", (e) => {
+            if (!isDragging || !activeElement) return;
+            activeElement.style.opacity = 0.5;
+            // activeElement.style.top = (e.clientY - offsetY) + "px";
+            updateElementPosition(e.clientY); // Call separate function
+
+
+
+            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+            if (MOVED_CAN_CALL_API) {
+                console.log("🚨 Called API!");
+            }
+
+            
+             // Auto-scroll logic
+            let DistanceBeforeScrolling = 50;
+            let mouseY = e.clientY;
+
+            if (mouseY <= DistanceBeforeScrolling) {
+                startScrolling(-scrollSpeed);
+            } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+                startScrolling(scrollSpeed);
+            } else {
+                stopScrolling();
+            }
+
+            
+        });
+
+        document.addEventListener("mouseup", () => {
+            
+            if (isDragging && activeElement) {
+                activeElement.style.cursor = "grab";
+                lastTopValue = activeElement.offsetTop;
+                let elementToUpdate = activeElement; 
+
+                // console.log(`Last top value: ${lastTopValue}px`);
+
+                elementToUpdate.style.opacity = 0.2;
+                // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
+                setTimeout(() => {
+                    if (elementToUpdate) {
+                        elementToUpdate.style.top = `${lastTopValue}px`;
+                        elementToUpdate.style.opacity = 1;
+                        elementToUpdate.style.color = `white`;
+                        console.log(elementToUpdate, "Style applied after 2 seconds!");
+                        
+
+                        
+                    console.log("Checking intersection...");
+
+                    let employee_id = checkYAxisMatch(elementToUpdate);
+                    if (!employee_id) {
+                        console.warn("No matching employee found, skipping API request.");
+                        return;
+                    }
+
+                        let payload = {
+                            airport_id: $("#select2-data-airport").val(),
+                            department_id: $("#group_id").val(),
+                            //airline_id: $("#airline").val(),
+                            date: $(".dateFilter").val(),
+                            employee_id: employee_id,
+                            ...extractFlightData(elementToUpdate)
+                        };
+
+                        MOVED_CAN_CALL_API && $.ajax({
+                            type: "POST",
+                            url: '{{ route('admin.assignEmployeeDrag') }}',
+                            data: payload,
+                            success: function (response) {
+                                if (response.success) {
+                                    console.log("done")
+                                    var inputDate   = $(".dateFilter").val();
+                                    var airlines    = jQuery('#airline').val();
+                                    var airport     = jQuery('#airport').val();
+                                    customMethod(inputDate, airlines, airport);
+                                    toastr.success("Success", "Roster created successfully.", 'Success');
+                                }
+                            },
+                            error: function (error) {
+                                  toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                //console.error("Error:", error);
+                            }
+                        });
+                        
+                    }
+                }, 1000);
+
+                activeElement = null;
+            }
+            isDragging = false;
+        });
+         
+}
+
     </script>
 @endpush

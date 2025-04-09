@@ -259,8 +259,10 @@
             fixedHeader: true,
             scrollX: true,
             fixedColumns: {
-                leftColumns: 4,
-            }
+                leftColumns: 6,
+            },
+            order: []
+
         });
     });
 

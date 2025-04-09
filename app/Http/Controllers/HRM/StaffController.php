@@ -126,6 +126,15 @@ class StaffController extends Controller
 
         $canEdit = auth()->user()->can('Staff List');
 
+        $usedLeaves = LocalLeave::where('status', 'Approved')
+            ->groupBy('employee_id')
+            ->selectRaw('employee_id, SUM(total_leave_days) as used_leave_days')
+            ->pluck('used_leave_days', 'employee_id');
+
+
+
+
+
         // Precompute URLs outside loop
         $editRoutes = [];
         $impersonateRoutes = [];
@@ -137,7 +146,14 @@ class StaffController extends Controller
             $deleteRoutes[$employee->id] = route('hr.staff.destroy', $employee->id);
         }
 
-        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel) {
+        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel, $usedLeaves) {
+
+            $used_leave_days = $usedLeaves[$employee->id] ?? 0;
+            $annual_leave = $employee->annual_leave ?? 0;
+            $remaining_leave = $annual_leave - $used_leave_days;
+            $leave_data = "{$used_leave_days}/{$annual_leave}";
+
+
             $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
@@ -171,8 +187,8 @@ class StaffController extends Controller
             return [
                 'no' => $key + 1,
                 'picture' => $picture,
-                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->first_name}</a>",
-                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->last_name}</a>",
+                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
+                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
                 'company' => $employee->staffcompany?->name ?? '',
@@ -185,7 +201,7 @@ class StaffController extends Controller
                 'company_doj' => $employee->company_doj ?? 'N/A',
                 'min_hours' => $employee->min_hours ?? 0,
                 'max_hours' => $employee->max_hours ?? 0,
-                'annual_leave' => $employee->annual_leave ?? 0,
+                'annual_leave' => $leave_data,
                 'actions' => $actionButtons
             ];
         });
@@ -575,8 +591,8 @@ class StaffController extends Controller
             return [
                 'no' => $key + 1,
                 'picture' => $picture,
-                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->first_name}</a>",
-                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='text-black ps-2 pe-1'>{$employee->last_name}</a>",
+                'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
+                'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
                 'company' => $employee->staffcompany?->name ?? '',
@@ -2990,6 +3006,8 @@ class StaffController extends Controller
     {
 
         $id = Crypt::decrypt($id);
+        $edit_user_id = $id;
+
         // if (\Auth::user()->can('Edit Employee')) {
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
@@ -3037,8 +3055,11 @@ class StaffController extends Controller
             $query->where('handling_airport', 1);
         })->with('airports')->get();
 
-        $allAirports = Airport::where('handling_airport', 1)
-            ->orwhere('handling_airport', 2)->get();
+//        $allAirports = Airport::where('handling_airport', 1)
+//            ->orwhere('handling_airport', 2)->get();
+
+        $airportData = Airport::select('id','iata_code')
+            ->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
 
 
         $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
@@ -3079,7 +3100,8 @@ class StaffController extends Controller
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
-                'allAirports',
+//                'allAirports',
+                'airportData',
                 'employees_airport',
                 'companies',
                 'reportto',
@@ -3095,7 +3117,8 @@ class StaffController extends Controller
                 'documents',
                 'leavetypes',
                 'day_off',
-                'licenseApprovals'
+                'licenseApprovals',
+                'edit_user_id'
             ));
         } elseif ($user->type === 'roaster') {
             return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
@@ -3103,7 +3126,8 @@ class StaffController extends Controller
                 'employeesReportingTo',
                 'employeeassets',
                 'users',
-                'allAirports',
+//                'allAirports',
+                'airportData',
                 'employees_airport',
                 'companies',
                 'reportto',
@@ -3119,7 +3143,8 @@ class StaffController extends Controller
                 'documents',
                 'leavetypes',
                 'day_off',
-                'licenseApprovals'
+                'licenseApprovals',
+                'edit_user_id'
             ));
         } else {
             return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
@@ -3128,7 +3153,8 @@ class StaffController extends Controller
                     'employeesReportingTo',
                     'employeeassets',
                     'users',
-                    'allAirports',
+//                    'allAirports',
+                    'airportData',
                     'employees_airport',
                     'companies',
                     'reportto',
@@ -3146,7 +3172,8 @@ class StaffController extends Controller
                     'day_off',
                     'handlingairports',
                     'airlines',
-                    'licenseApprovals'
+                    'licenseApprovals',
+                    'edit_user_id'
                 ),
                 $staffserviceData,
 
@@ -3225,15 +3252,22 @@ class StaffController extends Controller
 
         $data = [];
         foreach ($employeeAirlineAirport as $index => $group) {
+
+            $airline = $group->first()->airline;
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . ($airline->name) . '</a>';
+
+
             $data[] = [
                 'id' => $group->first()->id,
                 'no' => $index + 1,
-                'airline_name' => $group->first()->airline->name,
+//                'airline_name' => $group->first()->airline->name,
+                'airline_name' => $airlineNameWithUrl,
                 'airports' => implode(', ', array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray())),
             ];
         }
 
         return DataTables::of($data)
+            ->rawColumns(['airline_name'])
 //            ->addColumn('action', function ($row) {
 //                return '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row['id'] . '">Delete</button>';
 //            })
@@ -4145,10 +4179,7 @@ class StaffController extends Controller
         return view('pages.apps.hr-module.staff-list.upload-staff');
     }
 
-    public
-    function storeUploadStaff(
-        Request $request
-    ) {
+    public function storeUploadStaff(Request $request) {
 
         $staffData = Excel::toArray(new StaffImport, $request->file('file'));
 

@@ -15,7 +15,7 @@
     <form method="GET" action="{{ url('/hr/my-duties') }}">
         <div class="row ps-lg-7 mt-3">
             <div class="col-lg-2 col-sm-6 d-flex">
-                <div class="w-60px mt-2">From</div>
+                <div class="w-80px mt-2">From</div>
                 <div class="input-group mt-2">
                     <input type="text" name="from_date" autocomplete="off" class="input rounded h-25px datepicker"
                         value=" {{ $fromDate ? $fromDate : '' }}">
@@ -153,12 +153,18 @@
 
                         //office Duty Airline
                         $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
-                        $offAirline_icao_codes_str =
-                            ($offAirline->iata ?? '-') .
-                            ' | ' .
-                            ($offAirline->icao ?? '-') .
-                            ' | ' .
-                            ($offAirline->name ?? '-');
+
+
+                        $offAirline_icao_codes = array_filter([
+                            $offAirline->iata ?? null,
+                            $offAirline->icao ?? null,
+                            $offAirline->name ?? null
+                        ]);
+
+                        $offAirline_icao_codes_str = !empty($offAirline_icao_codes)
+                            ? implode(' | ', $offAirline_icao_codes)
+                            : '-';
+
 
                         // Show Break Time
                         $breaks = \App\Models\HRM\StaffBreak::where(
@@ -206,9 +212,36 @@
                         @endif
 
                         @if ($roster->type == 1)
-                            <td>{{ $airline_icao_codes_str }}</td>
+
+                    <td>
+                        @php
+                        $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                    @endphp
+                        @if ($airline)
+                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}">
+                                {{ $airline_icao_codes_str }}
+                            </a>
                         @else
-                            <td>{{ $offAirline_icao_codes_str }}</td>
+                            {{ $airline_icao_codes_str }} {{-- Display text without a link if airline not found --}}
+                        @endif
+                    </td>
+
+
+                        @else
+
+                    <td>
+                        @php
+                        $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
+                    @endphp
+                        @if ($offAirline)
+                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $offAirline->id, 'mode' => 'edit']) }}">
+                                {{ $offAirline_icao_codes_str }}  {{-- Assuming 'icao_code' is the correct column in the database --}}
+                            </a>
+                        @else
+                            {{ $offAirline_icao_codes_str }} {{-- Display existing string if no airline found --}}
+                        @endif
+                    </td>
+
                         @endif
                         @if ($roster->type == 1)
                             <td>{{$slaService && $slaService->abbr }}</td>

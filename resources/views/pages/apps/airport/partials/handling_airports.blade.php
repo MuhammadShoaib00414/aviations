@@ -121,14 +121,14 @@
         </form>
     </div>
 </div>
-<div class="modal fade" id="editAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="editAirportsModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <div class="d-flex align-items-center">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="editAirportTitle">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="editAirportsTitle">
                         Add Airport Number
                     </h5>
                 </div>
@@ -137,8 +137,8 @@
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <form id="updateAirportForm" action="{{ route('admin.airport.updateAirport') }}">
-                <div class="modal-body py-2" id="editAirportFormBody">
+            <form id="updateAirportsForm" action="{{ route('admin.airport.updateAirport') }}">
+                <div class="modal-body py-2" id="editAirportsFormBody">
 
                 </div>
                 <div class="modal-footer pt-0">
@@ -440,20 +440,20 @@
                         window.open(redirectUrl, "_blank"); // Opens in a new tab
                     }
             });
-        
+
             $(document).on('click', '.editAirportBtn', function() {
                 var id = $(this).attr('data-id');
                 var title = $(this).attr('data-title');
                 var url = $(this).attr('href');
-                $('#editAirportTitle').text('Edit ' + title);
+                $('#editAirportsTitle').text('Edit ' + title);
                 $.ajax({
                     url: url,
                     success: function(response) {
-                        $("#editAirportFormBody").html(response);
+                        $("#editAirportsFormBody").html(response);
                         $('[data-control="select2"]').select2({
-                            dropdownParent: "#updateAirportForm"
+                            dropdownParent: "#updateAirportsForm"
                         })
-                        $('#editAirportModal').modal('show');
+                        $('#editAirportsModal').modal('show');
                         if ($('.terminals2').length > 1) {
                             $('.removeTerminal2').css('display', 'block');
                         }

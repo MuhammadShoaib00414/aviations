@@ -134,7 +134,8 @@ class BillingReportController extends Controller
                 }
                 return 0; // Default to 0 if delay time is invalid
             };
-
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -153,7 +154,7 @@ class BillingReportController extends Controller
             return [
                 'flight_datetime' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
                 'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
-                'flight_info' =>  $flight->flight_info,
+                'flight_info' =>  $flight_link,
                 'ACR' => $flight->aircraft ? $flight->aircraft->icao_code : '',
                 'aircraft_type' => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
                 'fo' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Only include flight_info of pairedFlight
@@ -363,7 +364,8 @@ class BillingReportController extends Controller
                 return 0;
             };
 
-
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
             });
@@ -427,7 +429,7 @@ class BillingReportController extends Controller
             return [
                 'flight_datetime'        => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
                 'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
-                'flight_info'            =>  $flight->flight_info,
+                'flight_info'            => $flight_link,
                 'ACR'                    => $flight->aircraft ? $flight->aircraft->icao_code : '',
                 'aircraft_type'          => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
                 'fo'                     => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Only include flight_info of pairedFlight
@@ -619,7 +621,8 @@ class BillingReportController extends Controller
                 }
                 return 0; // Default to 0 if delay time is invalid
             };
-
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -685,7 +688,7 @@ class BillingReportController extends Controller
             return [
                 'flight_datetime' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
                 'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
-                'flight_info' =>  $flight->flight_info,
+                'flight_info' =>  $flight_link,
                 'ACR' => $flight->aircraft ? $flight->aircraft->icao_code : '',
                 'aircraft_type' => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
                 'fo' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Only include flight_info of pairedFlight
@@ -883,7 +886,8 @@ class BillingReportController extends Controller
                 }
                 return 0; // Default to 0 if delay time is invalid
             };
-
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -949,7 +953,7 @@ class BillingReportController extends Controller
             return [
                 'flight_datetime' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
                 'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
-                'flight_info' =>  $flight->flight_info,
+                'flight_info' =>  $flight_link,
                 'ACR' => $flight->aircraft ? $flight->aircraft->icao_code : '',
                 'aircraft_type' => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
                 'fo' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Only include flight_info of pairedFlight
@@ -1150,7 +1154,8 @@ class BillingReportController extends Controller
                 }
                 return 0; // Default to 0 if delay time is invalid
             };
-
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1215,7 +1220,7 @@ class BillingReportController extends Controller
             return [
                 'flight_datetime' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
                 'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
-                'flight_info' =>  $flight->flight_info,
+                'flight_info' =>  $flight_link,
                 'ACR' => $flight->aircraft ? $flight->aircraft->icao_code : '',
                 'aircraft_type' => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
                 'fo' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Only include flight_info of pairedFlight
@@ -1412,7 +1417,8 @@ class BillingReportController extends Controller
                 }
                 return 0; // Default to 0 if delay time is invalid
             };
-
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1478,7 +1484,7 @@ class BillingReportController extends Controller
             return [
                 'flight_datetime' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
                 'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
-                'flight_info' =>  $flight->flight_info,
+                'flight_info' =>  $flight_link,
                 'ACR' => $flight->aircraft ? $flight->aircraft->icao_code : '',
                 'aircraft_type' => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
                 'fo' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Only include flight_info of pairedFlight

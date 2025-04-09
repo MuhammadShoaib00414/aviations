@@ -7,6 +7,10 @@
     background-color: red !important;
     color: red !important;
 }
+.green-row {
+    background-color: green !important;
+    color: green !important;
+}
 </style>
 
     <div class=" d-flex align-items-start">
@@ -128,10 +132,10 @@
 <table class="table dataTable no-footer mt-4 tableStandard" id="commentsTable">
     <thead>
         <tr>
-            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+            <th class="text-center align-middle text-nowrap px-5 ">No</th>
             <th class="text-center align-middle text-nowrap px-5">Module</th>
             <th class="text-center align-middle text-nowrap px-5">Date</th>
-            <th class="text-center align-middle text-nowrap px-5 w-25">Comment</th>
+            <th class="text-center align-middle text-nowrap px-5">Comment</th>
             <th class="text-center align-middle text-nowrap px-5">Resource</th>
             <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
             <th class="text-center align-middle text-nowrap px-5">Document</th>
@@ -201,11 +205,9 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Assigned By</label>
                                 <div class="input-group">
-                                    {{-- <input required="" type="text" autocomplete="off"
-                                    class="input rounded" value="" name="assigned_by">      --}}
-                                    <select name="assigned_by" id="">
-                                        <option value="Ammar Ahmed">Ammar Ahmed</option>
-                                        <option value="Waqar Ahmed">Waqar Ahmed</option>
+                                    <select class="input rounded" name="assigned_by" id="">
+                                        <option value="Ammar">Ammar</option>
+                                        <option value="Waqar">Waqar</option>
                                     </select>
                                 </div>
                             </div>
@@ -414,9 +416,10 @@
         });
 
 
-        $('#commentsTable').on('change', '.statusDropdown', function() {
-            const id = $(this).data('id'); // Get the ID of the row
-            const status = $(this).val(); // Get the selected value
+        $('#commentsTable').on('change', '.statusDropdown, .resourceDropdown, .assignedDropdown', function() {
+    const id = $(this).data('id');  // Get row ID
+    const fieldName = $(this).attr('name'); // Determine which field is being updated
+    const value = $(this).val();  // Get selected value
 
             // Send AJAX request to update the status
             $.ajax({
@@ -424,7 +427,7 @@
                 type: 'POST',
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content'), // Include CSRF token
-                    status: status
+                    [fieldName]: value // Dynamically update the correct field
                 },
                 success: function(response) {
                     Swal.fire({
@@ -432,6 +435,7 @@
                         title: 'Status Updated',
                         text: response.message,
                     });
+                    $('#commentsTable').DataTable().ajax.reload(null, false);
                 },
                 error: function(xhr) {
                     Swal.fire({
@@ -570,7 +574,7 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                // scrollX: true,
+                scrollX: true,
                 ajax: function(data, callback) {
                     // Get filter values
                     var resource = $('#resourceFilter')
@@ -614,16 +618,47 @@
                     {
                         data: 'comment',
                         name: 'comment',
-                        class: 'text-wrap',
+                        render: function(data, type, row) {
+        return `<p class="text-wrap m-0"  style="white-space: normal; width:350px;">${data}</p>`;
+    },
+                        // class: 'text-wrap',
                        
                     },
                     {
                         data: 'resource_name',
-                        name: 'resource_name'
+                        name: 'resource_name',
+                        render: function(data, type, row) {
+                            return `
+                   <select class="input rounded w-100px resourceDropdown" data-id="${row.id}" name="resource_name">
+            <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
+            <option value="Aleem" ${data === 'Aleem' ? 'selected' : ''}>Aleem</option>
+            <option value="Ammar" ${data === 'Ammar' ? 'selected' : ''}>Ammar</option>
+            <option value="Areeba" ${data === 'Areeba' ? 'selected' : ''}>Areeba</option>
+            <option value="Babar" ${data === 'Babar' ? 'selected' : ''}>Babar</option>
+            <option value="Fahad" ${data === 'Fahad' ? 'selected' : ''}>Fahad</option>
+            <option value="Farjad" ${data === 'Farjad' ? 'selected' : ''}>Farjad</option>
+            <option value="Jannat" ${data === 'Jannat' ? 'selected' : ''}>Jannat</option>
+            <option value="Junaid" ${data === 'Junaid' ? 'selected' : ''}>Junaid</option>
+            <option value="Osama" ${data === 'Osama' ? 'selected' : ''}>Osama</option>
+            <option value="Shoaib" ${data === 'Shoaib' ? 'selected' : ''}>Shoaib</option>
+            <option value="Waqar" ${data === 'Waqar' ? 'selected' : ''}>Waqar</option>
+        </select>
+        `;
+                        },
+                        defaultContent: ''
                     },             
                     {
                         data: 'assigned_by',
-                        name: 'assigned_by'
+                        name: 'assigned_by',
+                        render: function (data, type, row) {
+                            return `
+                            <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
+                            <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
+                            <option value="Ammar" ${data === 'Ammar' ? 'selected' : ''}>Ammar</option>
+                            <option value="Waqar" ${data === 'Waqar' ? 'selected' : ''}>Waqar</option>
+                            </select>
+                            `;
+                        }
                     },    
 
                     {
@@ -658,7 +693,7 @@
                         name: 'status',
                         render: function(data, type, row) {
                             return `
-            <select class="input rounded w-100px statusDropdown" data-id="${row.id}">
+            <select class="input rounded w-100px statusDropdown" data-id="${row.id}"  name="status">
                 <option value="Done" ${data === 'Done' ? 'selected' : ''}>Done</option>
                 <option value="Pending" ${data === 'Pending' ? 'selected' : ''}>Pending</option>
                 <option value="In process" ${data === 'In process' ? 'selected' : ''}>In process</option>
@@ -707,8 +742,12 @@
             // Check if the deadline is older than the current date and status is either "Pending" or "In process"
             if (deadlineDate < currentDate && (data.status === 'Pending' || data.status === 'In process')) {
                 $(row).addClass('red-row');
-                console.log('Row colored red:', row); // Debugging
+                // console.log('Row colored red:', row); 
             }
+            if (data.status === 'Done') {
+             $(row).addClass('green-row');
+            }
+
         }
             });
       // Export to CSV

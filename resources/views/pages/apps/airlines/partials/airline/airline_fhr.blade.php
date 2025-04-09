@@ -1,10 +1,6 @@
 <style>
-    label {
-        display: inline-block;
-        max-width: 100%;
-        margin-bottom: 5px;
+    .fhrLabel {
         margin-top: 0.15rem;
-        font-weight: 500;
     }
 
     .input:focus~label,
@@ -52,7 +48,7 @@
                     <hr class="m-0">
                     <div class="col-lg-2 col-sm-6 mt-4 ">
                         <div>
-                            <label class=" fs-7 my-0 ms-2">Airport</label>
+                            <label class="fhrLabel fs-7 my-0 ms-2">Airport</label>
                         </div>
                         <div class="d-flex">
                             <select class="input rounded h-25px" id="airport_field" name="airport_id[]"
@@ -70,7 +66,7 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4 pe-lg-0 ">
                         <div>
-                            <label class=" fs-7 my-0 ms-lg-9 ms-2">From</label>
+                            <label class="fhrLabel fs-7 my-0 ms-lg-9 ms-2">From</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 radio-filter" type="radio"
@@ -79,13 +75,13 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
-                        <label class="my-0 ms-2">To </label>
+                        <label class="fhrLabel my-0 ms-2">To </label>
                         <input id="toDate" class="datepicker input  rounded h-25px" name="toDate">
                     </div>
 
                     <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
                         <div>
-                            <label class="fs-7 my-0 ms-2">Period</label>
+                            <label class="fhrLabelfs-7 my-0 ms-2">Period</label>
                         </div>
                         <div class="d-flex">
                             <select id="periodSelect" class="input rounded h-25px">
@@ -101,7 +97,7 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
                         <div>
-                            <label class="fs-7 my-0 ms-2">Month</label>
+                            <label class="fhrLabelfs-7 my-0 ms-2">Month</label>
                         </div>
 
 
@@ -139,7 +135,7 @@
                     @endphp
                     <div class="col-lg-2 col-sm-6 mt-4 ps-lg-6">
                         <div>
-                            <label class="fs-7 my-0 ms-lg-9 ms-2">Year</label>
+                            <label class="fhrLabelfs-7 my-0 ms-lg-9 ms-2">Year</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
@@ -343,7 +339,7 @@
             <div class="modal-body py-2">
                 <div class="row">
                     <div class="col-lg-3 col-sm-6 mt-4  ">
-                        <label class="mb-0 w-60px ms-2">Airport</label>
+                        <label class="fhrLabelmb-0 w-60px ms-2">Airport</label>
                         {{-- <select class="input  rounded h-25px multiselect" id="airportexport"
                             name="airport_iata_code[]" multiple>
                             @foreach ($airport1 as $codes)
@@ -366,7 +362,7 @@
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4 ">
                         <div>
-                            <label class=" fs-7 my-0 ms-lg-9">From</label>
+                            <label class="fhrLabel fs-7 my-0 ms-lg-9">From</label>
                         </div>
                         <div class="d-flex align-items-center">
                             <input type="radio" name="exportfilterOption"
@@ -375,12 +371,12 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4   ">
-                        <label class="my-0 ms-2">To </label>
+                        <label class="fhrLabelmy-0 ms-2">To </label>
                         <input type="text" class="datepicker input rounded h-25px" id="toDateexport">
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4  ">
                         <div>
-                            <label class=" fs-7 my-0 ms-2">Year</label>
+                            <label class="fhrLabel fs-7 my-0 ms-2">Year</label>
                         </div>
                         <?php
                         $currentYear = date('Y');
@@ -402,7 +398,7 @@
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4  ">
                         <div>
-                            <label class=" fs-7 my-0 ms-2">Month</label>
+                            <label class="fhrLabel fs-7 my-0 ms-2">Month</label>
                         </div>
                         <div class="d-flex">
                             <div id="selectContainer6" class="input-container content"
@@ -433,7 +429,7 @@
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4   ">
                         <div>
-                            <label class=" fs-7 my-0 ms-2 ms-lg-9">Period</label>
+                            <label class="fhrLabel fs-7 my-0 ms-2 ms-lg-9">Period</label>
                         </div>
                         <div class="d-flex">
                             <div class="w-25px">
@@ -791,7 +787,7 @@ ${week}
                     console.log("Processing Month:", month.name); // Debugging
 
                     const button = $(`
-<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" 
+<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button"
 data-month="${month.month_number}" data-year="${month.year}">
 ${month.name}
 </button>
@@ -807,7 +803,7 @@ ${month.name}
 
                 availablePeriods.quarters.forEach(quarter => {
                     const button = $(`
-<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 quarter-button" 
+<button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 quarter-button"
 data-quarter="${quarter.quarter}" data-year="${quarter.year}">
 ${quarter.name}
 </button>
@@ -1179,7 +1175,7 @@ ${year}
                 selectedYear = $(this).data('year'); // Set selectedYear
                 $('.year-button').removeClass('active'); // Highlight the selected button
                 $(this).addClass('active');
-                console.log('Selected Year:', selectedYear); // Debugging 
+                console.log('Selected Year:', selectedYear); // Debugging
                 initializeFHRDataTable();
                 table.ajax.reload(); // Automatically reload the table
 
@@ -1341,7 +1337,7 @@ ${year}
                 //                     $('#month1').prop('disabled', false);
                 //                     console.log("radio1");
 
-                //                 }   
+                //                 }
 
                 //             } else {
                 //                 $('#selectContainer3').show();

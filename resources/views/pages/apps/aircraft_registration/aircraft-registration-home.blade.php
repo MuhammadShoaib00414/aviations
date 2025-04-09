@@ -1200,24 +1200,21 @@
                             "data": "airline_name",
                             "class": "text-nowrap px-5 align-middle",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .airline_id + '">' + data + '</a>';
+                                return '<a target="_blank" href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_iata",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .airline_id + '">' + data + '</a>';
+                                return '<a target="_blank" href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_icao",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .airline_id + '">' + data + '</a>';
+                                return '<a target="_blank" href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
 
@@ -2156,24 +2153,22 @@
                             "data": "owner_operator_name",
                             "class": "text-nowrap px-5 align-middle",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .owner_operator_id + '">' + data + '</a>';
+                                return '<a target="_blank" href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
+
                         },
                         {
                             "data": "owner_operator_iata",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .owner_operator_id + '">' + data + '</a>';
+                                return '<a target="_blank" href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "owner_operator_icao",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
-                                    .owner_operator_id + '">' + data + '</a>';
+                                return '<a target="_blank" href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
 

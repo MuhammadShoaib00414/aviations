@@ -48,11 +48,6 @@
             display: flex;
             gap: 15px;
         }
-
-        .staffListTable a {
-            color: black
-        }
-
         .tableStandard td {
             padding: 3px 8px !important;
         }

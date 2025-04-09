@@ -197,10 +197,10 @@
                                     <div class="input-group w-75">
                                         <select class="input rounded h-25px" name="role_id">
                                             <option value="">Select a role</option>
-                                            @foreach ($filteredRoles as $val)
-                                                <option value="{{ $val->id }}"
-                                                    {{ $position->role_id == $val->id ? 'selected' : '' }}>
-                                                    {{ $val->name }}
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->id }}"
+                                                    {{ $role->id == $position->role_id ? 'selected' : '' }}>
+                                                    {{ $role->name }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -279,8 +279,8 @@
                                     <div class="input-group w-75">
                                         <select class="input rounded h-25px" name="role_id">
                                             <option value="" selected>Select a role</option>
-                                            @foreach ($filteredRoles as $val)
-                                                <option value="{{ $val->id }}">{{ $val->name }}</option>
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->id }}">{{ $role->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>

@@ -1,29 +1,29 @@
     <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist" style="border-bottom: none;">
         @can('Airline Detail A/c Type')
         <li class="nav-item-inner cursor-pointer" role="presentation">
-            <a role="tab" aria-selected="true" ref="#subTabActype" data-bs-toggle="tab"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                tabindex="-1">  A/C Type
-                <span class="underline"></span>
-            </a>
+            <a role="tab" aria-selected="true" id="subTabActype" href="#tabactype" data-bs-toggle="tab"
+                    class="nav-link top-button py-0 px-2 fs-6 mt-2 active"
+                    style="background:#eeeeef;border-radius: 0;margin: 4px;color: black;">
+                    A/C Type
+                </a>
         </li>
         @endCan
         @can('Airline Detail Sub Fleet')
         <li class="nav-item-inner cursor-pointer" role="presentation">
-            <a role="tab" aria-selected="true" ref="#subTabSubfleet" data-bs-toggle="tab"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center ms-2
-                tabindex="-1"> Sub Fleet
-                <span class="underline"></span>
-            </a>
+            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" id="subTabSubfleet" role="tab" aria-selected="false"
+                    href="#tabsubfleet" data-bs-toggle="tab"
+                    style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;" tabindex="-1">
+                    Sub Fleet
+                </a>
         </li>
         @endCan
         @can('Airline Detail A/c Registration')
         <li class="nav-item-inner cursor-pointer" role="presentation">
-            <a role="tab" aria-selected="true" ref="#subTabRegistration" data-bs-toggle="tab"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center ms-2
-                tabindex="-1"> A/C Registration
-                <span class="underline"></span>
-            </a>
+            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" id="subTabRegistration" role="tab"
+                    aria-selected="false" href="#tabreg" data-bs-toggle="tab"
+                    style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;" tabindex="-1">
+                    A/C Registration
+                </a>
         </li>
         @endCan
 
@@ -417,7 +417,8 @@
                             class: 'fw-bold'
                         },
                         {
-                            data: 'name'
+                            data: 'name',
+                            class: 'text-nowrap px-5 text-start'
                         },
                         {
                             data: 'iata'
@@ -525,7 +526,8 @@
                             class: 'fw-bold'
                         },
                         {
-                            data: 'name'
+                            data: 'name',
+                            class: 'text-nowrap px-5 text-start'
                         },
                         {
                             data: 'iata'
@@ -636,18 +638,18 @@
 
                         {
                             data: 'name',
-                            "class": "text-nowrap px-5"
+                            class: 'text-nowrap px-5 text-start'
                         },
                         {
                             data: "mvt_name",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "hex_code",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
@@ -660,7 +662,7 @@
                         },
                         {
                             data: "type_subfleet",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
@@ -668,7 +670,7 @@
 
                         {
                             data: "airline_name",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
@@ -682,28 +684,28 @@
                         },
                         {
                             data: "config_a",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "config_c",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "config_w",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "config_y",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
@@ -728,35 +730,35 @@
                         },
                         {
                             data: "delivery_date",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "msn",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "line_number",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "first_flight",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "airframe_status",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Active</span>';
@@ -826,18 +828,18 @@
 
                         {
                             data: 'name',
-                            "class": "text-nowrap px-5"
+                            class: 'text-nowrap px-5 text-start'
                         },
                         {
                             data: "mvt_name",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "hex_code",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
@@ -850,7 +852,7 @@
                         },
                         {
                             data: "type_subfleet",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
@@ -865,7 +867,7 @@
                         },
                         {
                             "data": "owner_operator_iata",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
                                     .owner_operator_id + '">' + data + '</a>';
@@ -873,7 +875,7 @@
                         },
                         {
                             "data": "owner_operator_icao",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row
                                     .owner_operator_id + '">' + data + '</a>';
@@ -882,28 +884,28 @@
 
                         {
                             data: "config_a",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "config_c",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "config_w",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "config_y",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
@@ -928,35 +930,35 @@
                         },
                         {
                             data: "delivery_date",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "msn",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "line_number",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "first_flight",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
                         },
                         {
                             data: "airframe_status",
-                            "class": "text-nowrap px-5",
+                            class: 'text-nowrap px-5',
                             "render": function(data, type, row) {
                                 if (data === 1) {
                                     return '<span class="badge badge-light-success">Active</span>';

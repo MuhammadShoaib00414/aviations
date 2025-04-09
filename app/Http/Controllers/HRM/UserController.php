@@ -37,6 +37,7 @@ use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Carbon\CarbonPeriod;
+
 class UserController extends Controller
 {
 
@@ -329,7 +330,6 @@ class UserController extends Controller
                     'first_name' => 'required',
                     'last_name' => 'required',
                     'name' => 'required',
-                    'dob' => 'required',
                     'gender' => 'required',
                     'company_doj' => 'required',
                     // 'email' => 'required|unique:users',
@@ -422,7 +422,6 @@ class UserController extends Controller
 
             ]);
             return redirect($previousUrl)->with('success', 'Profile details successfully updated.');
-
         } else if ($employee && $request->user_profile == 'not_work_availability') {
 
 
@@ -435,8 +434,10 @@ class UserController extends Controller
                     'staff_id' => 'required|integer',
                     'user_profile' => 'required|string',
                     'days.*' => ['array'], // Ensure each day's entry is an array
-                    'from_date_time.*' => 'nullable|required|date',
-                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
+                    'from_date_time.*' => 'nullable|date',
+                    'to_date_time.*' => 'nullable|date|after_or_equal:To Date.*',
+//                    'from_date_time.*' => 'nullable|required|date',
+//                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
                     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
 
                 ]
@@ -476,7 +477,7 @@ class UserController extends Controller
             $staffId = $request->staff_id;
             $userProfile = $request->user_profile;
 
-            EmployeeServiceTransections::where('employee_id', '=' , $staffId)->where('is_not_available' , '=',true)->delete();
+            EmployeeServiceTransections::where('employee_id', '=', $staffId)->where('is_not_available', '=', true)->delete();
 
             // Delete all time ranges with time_index not equal to 0
             EmployeeNotAvailability::where('employee_id', $staffId)
@@ -540,14 +541,14 @@ class UserController extends Controller
                     }
                     $day = $days[$timeIndex] ?? null; // Match 'days' array to the current index, if applicable
                     // Parse the dates into Carbon objects
-                   $fromDate = Carbon::parse($fromdatetime);
-                   $toDate = Carbon::parse($todatetime);
-                   // Generate all dates between the two
+                    $fromDate = Carbon::parse($fromdatetime);
+                    $toDate = Carbon::parse($todatetime);
+                    // Generate all dates between the two
                     $dateRange = CarbonPeriod::create($fromDate, $toDate);
                     EmployeeNotAvailability::updateOrCreate(
                         [
                             'employee_id' => $staffId,
-                            'days' => null,//$day,
+                            'days' => null, //$day,
                             'time_index' => $timeIndex, // Use the loop index as the time index
                         ],
                         [
@@ -569,8 +570,6 @@ class UserController extends Controller
                             partially_not_available: null
                         );
                     }
-
-
                 }
             } else {
                 // Handle invalid or mismatched input
@@ -588,7 +587,7 @@ class UserController extends Controller
             $data = [
                 'off_days' => $request->days, // No need to use json_encode here
             ];
-            EmployeeServiceTransections::where('employee_id', '=' ,  $request->employee_id)->where('is_off' , '=',true)->delete();
+            EmployeeServiceTransections::where('employee_id', '=',  $request->employee_id)->where('is_off', '=', true)->delete();
 
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
@@ -596,7 +595,6 @@ class UserController extends Controller
             );
             if (empty($requestDays)) {
                 return redirect($previousUrl)->with('error', 'No days provided for processing.');
-
             }
             $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
 
@@ -799,8 +797,7 @@ class UserController extends Controller
             if (Hash::check($request_data['current_password'], $current_password)) {
                 $user_id = Auth::User()->id;
                 $obj_user = User::find($user_id);
-                $obj_user->password = Hash::make($request_data['new_password']);
-                ;
+                $obj_user->password = Hash::make($request_data['new_password']);;
                 $obj_user->save();
 
                 return redirect()->route('profile', $objUser->id)->with('success', __('Password successfully updated.'));
@@ -994,5 +991,20 @@ class UserController extends Controller
 
         return response()->json(['success' => true]);
         // return response()->json(['success' => 'User or image not found']);
+    }
+
+    public function updateFcmToken(Request $request)
+    {
+        $request->validate([
+            'fcm_token' => 'required|string',
+        ]);
+
+        $user = Auth::user();
+
+        if ($user->fcm_token !== $request->fcm_token) {
+            $user->update(['fcm_token' => $request->fcm_token]);
+        }
+
+        return response()->json(['message' => 'FCM token updated successfully']);
     }
 }

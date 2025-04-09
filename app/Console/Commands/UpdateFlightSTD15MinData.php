@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Admin\Flight;
+use App\Models\Admin\Airport;
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -37,8 +38,7 @@ class UpdateFlightSTD15MinData extends Command
             ->first();
         if($flight && function_exists('updateFlightStackDataApi')) {
             $callFrom   =   'UpdateFlightSTD15MinData';
-            \Log::info($callFrom);
-            updateFlightStackDataApi($flight->id,$callFrom);
+            updateFlight($flight->id,$callFrom);
         }
 
         return Command::SUCCESS;

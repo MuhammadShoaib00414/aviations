@@ -19,16 +19,6 @@
                 <label class="mb-0 ps-2">Airline</label>
                 <div class="d-flex">
                     <div class="input-group">
-                        {{-- <select class="multiselect" name="airline[]" multiple>
-                            @foreach ($airlines as $airline)
-                                <option value="{{ $airline->id }}" {{ in_array($airline->id, (array) request('airline')) ? 'selected' : '' }}>
-                                    <span class=" mb-0 ml-0 w-35px"> {{ $airline->iata }} | {{ $airline->icao }} |
-                                        {{ $airline->name }} </span>
-                                </option>
-                            @endforeach
-                        </select> --}}
-
-
                         <select autocomplete="off" class="input rounded" name="airline[]" data-close-on-select="false"
                             data-placeholder="Select Options" data-allow-clear="true" id="airline"
                             multiple="multiple">

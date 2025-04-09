@@ -39,6 +39,7 @@ class FilghtSlaService
                 'flights.sta',
                 'flights.id as flight_id',
                 'airline_sla_services.id as service_id',
+                'airline_sla.service_id as sla_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
                 'airline_sla_services.turn_report_type',
@@ -70,6 +71,7 @@ class FilghtSlaService
         $departure_flights = DB::table('airline_sla_services')
             ->select(
                 'airline_sla_services.id as service_id',
+                'airline_sla.service_id as sla_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
                 'airline_sla_services.arr_report_type',
@@ -141,6 +143,7 @@ class FilghtSlaService
         $arrival_flights = DB::table('airline_sla_services')
             ->select(
                 'airline_sla_services.id as service_id',
+                'airline_sla.service_id as sla_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
                 'airline_sla_services.arr_report_type',
@@ -213,6 +216,7 @@ class FilghtSlaService
         $turnaround_flights = DB::table('airline_sla_services')
             ->select(
                 'airline_sla_services.id as service_id',
+                'airline_sla.service_id as sla_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
                 'airline_sla_services.arr_report_type',

@@ -469,6 +469,7 @@
                         searching: true,
                         paging: true,
                         pageLength: 500,
+                        fixedHeader: true,
                         scrollX: true,
                         lengthMenu: [
                             [10, 25, 50, 100, 500, -1],

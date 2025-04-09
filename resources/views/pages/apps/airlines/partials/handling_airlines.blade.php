@@ -128,10 +128,18 @@
                 $("#edit_airline_handling_airports").click();
                 $("#viewAHA").css('display', 'none');
                 $('#editAHA').css('display', 'block');
+
+                setTimeout(function () {
+            $('#kt_table_edit_airline_handling_airports').DataTable().columns.adjust().responsive.recalc();
+        }, 500); // Small delay ensures visibility
             } else {
                 airline_handling_airports();
                 $("#editAHA").css('display', 'none');
                 $('#viewAHA').css('display', 'block');
+
+                setTimeout(function () {
+            $('#kt_table_handling_airline_listing').DataTable().columns.adjust().responsive.recalc();
+        }, 500);
             }
         });
 

@@ -839,13 +839,13 @@ class EquipmentsController extends Controller
             ->make(true);
     }
 
-    public function getAccountableEquipment()
+    public function getAccountableEquipment(Request $request)
     {
 
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $equipments = EquipmentAssignment::where('acc_staff', $employee_id)
+        $user_id =  $request->staff_id;
+
+        $equipments = EquipmentAssignment::where('acc_staff', $user_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->where('accountability', 'yes')
             ->get();

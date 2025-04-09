@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Admin\Flight;
+use App\Models\Admin\Airport;
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -37,7 +38,8 @@ class UpdateFlightSDTOneHourData extends Command
             ->first();
         if($flight && function_exists('updateFlightStackDataApi')) {
             $callFrom   =   'UpdateFlightSDTOneHourData';
-            updateFlightStackDataApi($flight->id,$callFrom);
+            updateFlight($flight->id,$callFrom);
+            // updateFlightStackDataApi($flight->id,$callFrom);
             // getFlightSDTOneHourData($flight->id);
         }
 

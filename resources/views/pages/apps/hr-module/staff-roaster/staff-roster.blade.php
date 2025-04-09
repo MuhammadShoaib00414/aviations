@@ -1,4 +1,5 @@
 <x-fullscreen-layout>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @push('styles')
         <style>
             .input:focus~label,
@@ -9,10 +10,10 @@
             }
 
             /* .tableStandard td,
-            #tabgeneral td,
-            .airlineDetailsTable td {
-                text-align: center;
-            } */
+                #tabgeneral td,
+                .airlineDetailsTable td {
+                    text-align: center;
+                } */
 
             .select2-results__option {
                 font-size: 12px
@@ -40,6 +41,10 @@
                 position: absolute;
                 transform: translateY(-90%) !important;
             }
+
+            .dtfh-floatingparent.dtfh-floatingparenthead {
+                top: 0px !important;
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -52,7 +57,6 @@
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
     </div>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class="container-fluid">
         <div class="row justify-content-between align-items-center mt-3 ps-2">
             <div class="col-lg-2 col-sm-6"> @php
@@ -187,33 +191,34 @@
                                                 fill="#ffff">
                                                 <path
                                                     d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                                                            40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                                                            -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                                                            20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                                                            45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                                                            -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                                                            293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
+                                                                                40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                                                                -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                                                                20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                                                                45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                                                                -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                                                                293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
                                                 </path>
-                                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                                                            49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                                                            -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                                                            96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                                                            -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                                                            24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                                                            -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                                                            115 -145 321 -181 364 -47 55 -115 77 -176 55z">
+                                                <path
+                                                    d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                                                                49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                                                                -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                                                                96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                                                                -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                                                                24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                                                                -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                                                                115 -145 321 -181 364 -47 55 -115 77 -176 55z">
                                                 </path>
                                                 <path
                                                     d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                                                            -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                                                            -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                                                            -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                                                            202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                                                            105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                                                            154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                                                            -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                                                            -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                                                            23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
+                                                                                -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                                                                -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                                                                -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                                                                202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                                                                105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                                                                154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                                                                -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                                                                -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                                                                23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
                                                 </path>
                                             </g>
                                         </svg>
@@ -442,7 +447,8 @@
                     <div class="tab-content">
                         <div class="tab-pane fade show active" id="List" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
-                            <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 ms-6 px-lg-4 fw-medium ">
+                            <button type="button"
+                                class="addOfficeDuties rounded border-0 py-2 px-5 ms-6 px-lg-4 fw-medium ">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                                 Add New Duty
                             </button>
@@ -814,99 +820,117 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
-                $('#rosterTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    scrollX: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    fixedColumns: {
-                        leftColumns: 3
-                    },
-                    ajax: "{{ route('searchListReport') }}",
-                    columns: [{
-                            data: 'DT_RowIndex',
-                            name: 'DT_RowIndex',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'staff_no',
-                            name: 'staff_no'
-                        },
-                        {
-                            data: 'first_name',
-                            name: 'first_name'
-                        },
-                        {
-                            data: 'last_name',
-                            name: 'last_name'
-                        },
-                        {
-                            data: 'position_name',
-                            name: 'position_name'
-                        },
-                        {
-                            data: 'costcenter',
-                            name: 'costcenter'
-                        },
-                        {
-                            data: 'company',
-                            name: 'company'
-                        },
-                        {
-                            data: 'airlinebase',
-                            name: 'base'
-                        },
-                        {
-                            data: 'condition_name',
-                            name: 'condition_name'
-                        },
-                        {
-                            data: 'airline',
-                            name: 'airline'
-                        },
-
-                        {
-                            data: 'shift',
-                            name: 'shift'
-                        },
-                        {
-                            data: 'time_in',
-                            name: 'time_in'
-                        },
-                        {
-                            data: 'time_out',
-                            name: 'time_out'
-                        },
-                        {
-                            data: 'actual_time_in',
-                            name: 'actual_time_in'
-                        },
-                        {
-                            data: 'actual_time_out',
-                            name: 'actual_time_out'
-                        },
-                        {
-                            data: 'remark',
-                            name: 'remark'
-                        },
-                        {
-                            data: 'created_at',
-                            name: 'created_at'
-                        },
-                        {
-                            data: 'updated_at',
-                            name: 'updated_at'
+                let isTableInitailized = false;
+                $('a[href="#TrainingsandOfficeDuties"]').on('shown.bs.tab', function() {
+                    if (!isTableInitailized) {
+                        isTableInitailized = true;
+                        // console.log("clicked")
+                        if ($.fn.DataTable.isDataTable('#rosterTable')) {
+                            $('#rosterTable').DataTable().destroy();
                         }
-                    ]
+                        getEquipmentDetails();
+                    }
                 });
+
+                function getEquipmentDetails() {
+                    if ($.fn.DataTable.isDataTable('#rosterTable')) {
+                        $('#rosterTable').DataTable().destroy();
+                    }
+                    $('#rosterTable').DataTable({
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        scrollX: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 3
+                        },
+                        ajax: "{{ route('searchListReport') }}",
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                name: 'DT_RowIndex',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'staff_no',
+                                name: 'staff_no'
+                            },
+                            {
+                                data: 'first_name',
+                                name: 'first_name'
+                            },
+                            {
+                                data: 'last_name',
+                                name: 'last_name'
+                            },
+                            {
+                                data: 'position_name',
+                                name: 'position_name'
+                            },
+                            {
+                                data: 'costcenter',
+                                name: 'costcenter'
+                            },
+                            {
+                                data: 'company',
+                                name: 'company'
+                            },
+                            {
+                                data: 'airlinebase',
+                                name: 'base'
+                            },
+                            {
+                                data: 'condition_name',
+                                name: 'condition_name'
+                            },
+                            {
+                                data: 'airline',
+                                name: 'airline'
+                            },
+
+                            {
+                                data: 'shift',
+                                name: 'shift'
+                            },
+                            {
+                                data: 'time_in',
+                                name: 'time_in'
+                            },
+                            {
+                                data: 'time_out',
+                                name: 'time_out'
+                            },
+                            {
+                                data: 'actual_time_in',
+                                name: 'actual_time_in'
+                            },
+                            {
+                                data: 'actual_time_out',
+                                name: 'actual_time_out'
+                            },
+                            {
+                                data: 'remark',
+                                name: 'remark'
+                            },
+                            {
+                                data: 'created_at',
+                                name: 'created_at'
+                            },
+                            {
+                                data: 'updated_at',
+                                name: 'updated_at'
+                            }
+                        ]
+                    });
+                };
+
             });
         </script>
         <script>

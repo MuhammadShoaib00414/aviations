@@ -1,4 +1,5 @@
 <div class="table-responsive">
+
     <table class="table dataTable no-footer mt-4 tableStandard" id="accountableEquipmentTable">
         <thead>
         <tr>
@@ -24,31 +25,6 @@
         </tr>
         </thead>
         <tbody>
-{{--        <tr>--}}
-{{--            <td class="">1</td>--}}
-{{--            <td class="">ASSET001</td>--}}
-{{--            <td class="">Ground Support Equipment</td>--}}
-{{--            <td class="">Pushback Tug</td>--}}
-{{--            <td class="">TLD TMX-150</td>--}}
-{{--            <td class="">TMX15020231234</td>--}}
-{{--            <td class="">REG12345TG</td>--}}
-{{--            <td class="">2023-01-15</td>--}}
-{{--            <td class="">Abdul Rehman Lodhi</td>--}}
-{{--            <td class="text-center"><button class="greenBtn rounded">View</button></td>--}}
-{{--            <td class="">2024-11-01</td>--}}
-{{--            <td class="">Quarterly</td>--}}
-{{--            <td class="">Good</td>--}}
-{{--            <td class="">GPS enabled</td>--}}
-{{--            <td class="">In use</td>--}}
-{{--            <td class="">--}}
-{{--                <div class="btn-group btn-group-sm" role="group">--}}
-{{--                    <button class="editBtn rounded w-80px"--}}
-{{--                            data-bs-target="#markMaintainance"--}}
-{{--                            data-bs-toggle="modal">Edit</button>--}}
-{{--                </div>--}}
-{{--            </td>--}}
-{{--        </tr>--}}
-
 
         </tbody>
     </table>
@@ -152,6 +128,9 @@
                 ajax: {
                     url: "{{ url('accountable-equipment.data') }}",
                     type: "GET",
+                    data: function (d) {
+                        d.staff_id = "{{ $edit_user_id }}";
+                    },
                 },
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex' },
