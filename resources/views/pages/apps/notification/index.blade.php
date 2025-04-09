@@ -56,18 +56,20 @@
     </div>
     <!-- Device Data Table -->
     <div class="data-table table-responsive">
-        <table class="table dataTable no-footer mt-4 tableStandard">
+        <table class="table dataTable no-footer mt-4 tableStandard" id="notifications-table">
             <thead>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">Ttile</th>
                     <th class="text-center align-middle text-nowrap px-5">Notification</th>
                     <th class="text-center align-middle text-nowrap px-5">Date time</th>
-                    <th class="text-center align-middle text-nowrap px-5">From</th>
-                    <th class="text-center align-middle text-nowrap px-5">Action</th>
+
+                    {{-- <th class="text-center align-middle text-nowrap px-5">Status</th> --}}
+                    {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                {{-- <tr>
                     <td class="">1</td>
                     <td class="">New Read and Sign Added</td>
                     <td class="">2025-03-26 10:26</td>
@@ -89,7 +91,7 @@
                             <button class="greenBtn rounded h-20px">View</button>
                         </div>
                     </td>
-                </tr>
+                </tr> --}}
             </tbody>
         </table>
     </div>
@@ -141,4 +143,26 @@
             </div>
         </div>
     </div> --}}
+    
+@push('scripts')
+<script>
+$(document).ready(function() {
+    $('#notifications-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('admin.notifications.index') }}",
+        columns: [
+            { data: 'id', name: 'id' },
+            { data: 'title', name: 'title' },
+            { data: 'notification', name: 'notification' },
+            { data: 'created_at', name: 'datetime' },
+
+            // { data: 'document', name: 'document', orderable: false, searchable: false },
+            // { data: 'actions', name: 'actions', orderable: false, searchable: false }
+        ]
+    });
+});
+</script>
+@endpush
+
 </x-default-layout>

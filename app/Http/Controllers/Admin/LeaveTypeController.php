@@ -100,13 +100,11 @@ class LeaveTypeController extends Controller
 //        }
     }
 
-    public function destroy(LeaveType $leaveType,$id)
-    {
+    public function destroy($id)
+    { 
 
         $leaveType = LeaveType::find($id);
-
         if (\Auth::user()->can('Delete Leave Type')) {
-            if ($leaveType->created_by == \Auth::user()->id) {
 
                 $leave     = Leave::where('leave_type_id', $id)->get();
                 // dd($leave);
@@ -116,9 +114,7 @@ class LeaveTypeController extends Controller
                     return redirect()->back()->with('error', 'This leave Type has leave. Please remove the leave from this leave Type.');
                 }
                 return redirect()->back()->with('success', 'Leave Type successfully deleted.');
-            } else {
-                return redirect()->back()->with('error', __('Permission denied.'));
-            }
+
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -218,7 +214,7 @@ class LeaveTypeController extends Controller
                 return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
                 data-bs-target="#pendingLeavesDetails" data-leave-id="'.$row->id.'">'.$row->status.'</div>';
             })
-
+            
             ->addColumn('leave_type', function ($row) {
                 return $row->leaveType->title ?? '-';
             })

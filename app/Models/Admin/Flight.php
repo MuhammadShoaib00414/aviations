@@ -148,6 +148,7 @@ class Flight extends Model
         'sdt_one_hour',
         'sdt_15_min',
         'fr_status',
+        'fr_sat_status',
         'note_1',
         'note_2',
         'status',

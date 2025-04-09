@@ -8,7 +8,7 @@
     </li>
 
     @foreach ($airports as $id => $iata_code)
-        <li class="nav-item-inner cursor-pointer ms-1" role="presentation">
+        <li class="nav-item-inner cursor-pointer ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative filter-airport"
                role="tab" aria-selected="false" data-id="{{ $id }}">
                 {{ $iata_code }}

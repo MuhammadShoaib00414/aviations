@@ -205,7 +205,7 @@
                 $(document).on('click', '.filter-airport', function() {
                     $('.filter-airport').removeClass('active');
                     $(this).addClass('active');
-                    entitlementTable.ajax.reload();
+                    entitlementsTable.ajax.reload();
                 });
 
 

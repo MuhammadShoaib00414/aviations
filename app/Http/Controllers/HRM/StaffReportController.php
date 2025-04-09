@@ -321,7 +321,6 @@ class StaffReportController extends Controller
                 'atd_date_time' => $atd,
                 'staff_number' => $staff_number,
                 'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $first_name . '</a>',
-
                 'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $last_name . '</a>',
                 'position' => $position_name,
                 'base' => $base,
@@ -414,29 +413,7 @@ class StaffReportController extends Controller
                 }
             }
         }
-        // $query->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
-        //     $fromDate = Carbon::parse($request->from_date)->startOfDay();
-        //     $toDate = Carbon::parse($request->to_date)->endOfDay();
-        //     $query->whereBetween('date', [$fromDate, $toDate]);
-        // }, function ($query) {
-        //     // Default condition: Show data from current date to next 15 days
-        //     $fromDate = Carbon::now()->startOfDay();
-        //     $toDate = Carbon::now()->addDays(15)->endOfDay();
-        //     $query->whereBetween('date', [$fromDate, $toDate]);
-        // });
 
-        // $query->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
-        //     $query->whereMonth('date', $request->month)
-        //         ->whereYear('date', $request->year);
-        // });
-
-        // $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($query) use ($request) {
-        //     if ($request->period === '1-15') {
-        //         $query->whereDay('date', '<=', 15);
-        //     } elseif ($request->period === '16-30') {
-        //         $query->whereDay('date', '>=', 16);
-        //     }
-        // });
 
         $rosterServiceClients = $query->get();
 
@@ -453,15 +430,17 @@ class StaffReportController extends Controller
 
             // Prepare flight details
             $flightInfo = $flight->flight_info;
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flightInfo . '</a>';
+
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
             // Prepare the data array for the flight
             $result = [
-                'flight_number' => $flightInfo . ' (' . $sector . ')',
+                'flight_number' => $flight_link . ' (' . $sector . ')',
                 'std' => $std,
                 'sta' => $sta,
             ];
@@ -502,7 +481,10 @@ class StaffReportController extends Controller
                 foreach ($employees as $index => $employeeRecord) {
                     $employee = Employee::find($employeeRecord->employee_id);
                     if ($employee) {
+
                         $employeeList[] = ($index + 1) . '. ' . $employee->first_name . ' ' . $employee->last_name;
+                        $employee_ids[] = $employee->id;
+
                         $timeInList[] = $employeeRecord->time_in ? date('H:i', strtotime($employeeRecord->time_in)) : '-';
                         $timeOutList[] = $employeeRecord->time_out ? date('H:i', strtotime($employeeRecord->time_out)) : '-';
                     }
@@ -520,8 +502,9 @@ class StaffReportController extends Controller
                         $timeOutList[] = '<span class="text-danger">-</span>';
                     }
                 } elseif ($assignedCount > $requiredStaff) {
+                    
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
-                        $employeeList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span>';
+                        $employeeList[$requiredStaff + $i] = '<a class="d-inline-block w-45px" href="/hr/profileview/' . $employee_ids[$requiredStaff + $i] . '" target="_blank"><span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span></a>';
                         $timeInList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeInList[$requiredStaff + $i] . '</span>';
                         $timeOutList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeOutList[$requiredStaff + $i] . '</span>';
                     }
@@ -633,15 +616,16 @@ class StaffReportController extends Controller
 
             // Prepare flight details
             $flightInfo = $flight->flight_info;
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flightInfo . '</a>';
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
             // Prepare the data array for the flight
             $result = [
-                'flight_number' => $flightInfo . ' (' . $sector . ')',
+                'flight_number' => $flight_link . ' (' . $sector . ')',
                 'std' => $std,
                 'sta' => $sta,
             ];
@@ -744,25 +728,7 @@ class StaffReportController extends Controller
             $query->where('department_id', $department_id);
         }
 
-        // $query->when($request->filled(['from_date', 'to_date']), function ($query) use ($request) {
-        //     $query->whereBetween('date', [
-        //         Carbon::parse($request->from_date)->startOfDay(),
-        //         Carbon::parse($request->to_date)->endOfDay(),
-        //     ]);
-        // });
 
-        // $query->when($request->filled(['month', 'year']), function ($query) use ($request) {
-        //     $query->whereMonth('date', $request->month)
-        //         ->whereYear('date', $request->year);
-        // });
-
-        // $query->when($request->filled('period') && $request->filled(['month', 'year']), function ($query) use ($request) {
-        //     if ($request->period === '1-15') {
-        //         $query->whereDay('date', '<=', 15);
-        //     } elseif ($request->period === '16-30') {
-        //         $query->whereDay('date', '>=', 16);
-        //     }
-        // });
         $currentYear = Carbon::now()->year;
 
         if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
@@ -962,8 +928,8 @@ class StaffReportController extends Controller
             return [
                 'no' => $index + 1,
                 'staff_no' => $employee->employee_id ?? '-',
-                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
-                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $last_name . '</a>',
                 'position' => $departmentName,
                 'cost_center' => $employee->cost_center ?? '-',
                 'company' => $companyName,
@@ -1150,8 +1116,8 @@ class StaffReportController extends Controller
             return [
                 'no' => $index + 1,
                 'staff_no' => $employee->employee_id ?? '-',
-                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
-                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $last_name . '</a>',
                 'position' => $departmentName,
                 'cost_center' => $employee->cost_center ?? '-',
                 'company' => $companyName,
@@ -1246,12 +1212,14 @@ class StaffReportController extends Controller
 
 
         $data = $uniqueAirlineIds->map(function ($airlineId, $index) use ($airlines, $request) {
-            $airline = Airline::where('id', $airlineId)->select('id','name', 'picture')->first();
+            $airline = Airline::where('id', $airlineId)->select('id','name', 'picture','iata','icao')->first();
 
             if (!$airline) {
                 return [
                     'logo' => '-',
                     'airline' => '-',
+                    'iata' => '-',
+                    'icao' => '-',
                     'planned_hours' => '-',
                     'actual_hours' => '-',
                 ];
@@ -1289,6 +1257,8 @@ class StaffReportController extends Controller
                 'logo' => $logo,
 //                'airline' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
                 'airline' =>  $airline_name,
+                'iata' => $airline->iata,
+                'icao' => $airline->icao,
                 'planned_hours' => $plannedHours,
                 'actual_hours' => $actualHours,
                 'airline_id' => $airline->id,
@@ -1394,7 +1364,7 @@ class StaffReportController extends Controller
             $departureAirport = Airport::find($flight->departure_airport_id);
             $flight_number = $flight->flight_info ?? '-';
             $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
             // Initialize planned and actual hours
             $plannedHours = 0;
@@ -1529,7 +1499,8 @@ class StaffReportController extends Controller
             $departureAirport = Airport::find($flight->departure_airport_id);
 
             $flight_info = $flight->flight_info;
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_info . '</a>';
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
             // Fetech Service Type
             $rosterServiceClient = RosterServiceClient::where('flight_id', $flightId)->select('id','sla_id')->first();
@@ -1580,7 +1551,7 @@ class StaffReportController extends Controller
 
             return [
                 'no' => $index++,
-                'flight_number' => $flight_info . ' (' . $sector . ')',
+                'flight_number' => $flight_link . '(' . $sector . ')',
                 'svc_type' => $service_type,
                 'sta' => $sta,
                 'std' => $std,

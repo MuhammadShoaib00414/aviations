@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Admin\Flight;
+use App\Models\Admin\Airport;
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;

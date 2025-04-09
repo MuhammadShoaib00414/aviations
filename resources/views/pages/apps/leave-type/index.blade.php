@@ -75,48 +75,17 @@
                                             <button type="button" class="editBtn rounded-start w-45px"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
-                                            <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                                data-bs-target="#confirmDelete{{ $leavetype->id }}">Delete</button>
+                                                <form action="{{ route('hr.leave-type.destroy', $leavetype->id) }}" method="POST" class="d-inline"
+                                                    onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="deleteBtn rounded-end">Delete</button>
+                                                </form>
                                         </div>
                                     </span>
                                 </td>
                             </tr>
-                            <!-- Delete confirmation modal -->
-                            <div class="modal fade" id="confirmDelete{{ $leavetype->id }}" tabindex="-1" role="dialog"
-                                aria-labelledby="confirmDeleteLabel{{ $leavetype->id }}" aria-hidden="true">
-                                <div class="modal-dialog" role="document">
-                                    <div class="modal-content bg-light">
-                                        <div class="modal-header darkbluebg text-white px-2 py-0">
-                                            <h5 class="modal-title fs-6 text-white fw-light"
-                                                id="confirmDeleteLabel{{ $leavetype->id }}">
-                                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                                    height="35px">
-                                                Confirm Delete
-                                            </h5>
-                                            <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                                data-bs-dismiss="modal" aria-label="Close">
-                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                            </button>
-                                        </div>
-                                        <div class="modal-body py-2 p-10"
-                                            style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
-                                            Are you sure you want to delete Leave Type "{{ $leavetype->title }}"?
-                                        </div>
-                                        <div class="modal-footer pt-0">
-                                            <!-- Delete button -->
-                                            <form action="{{ route('hr.leave-type.destroy', $leavetype->id) }}"
-                                                method="POST">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                                            </form>
-                                            <!-- Cancel button -->
-                                            <button type="button" class="btn btn-secondary btn-sm"
-                                                data-bs-dismiss="modal" aria-label="Close">Cancel</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+
 
                             <!-- Edit leave type modal -->
                             <div class="modal fade" id="editLeaveType{{ $leavetype->id }}" tabindex="-1"
@@ -174,6 +143,7 @@
                 </table>
             </div>
         </div>
+
         {{-- add leave --}}
         <form action="{{ route('hr.leave-type.store') }}" method="POST">
             @csrf

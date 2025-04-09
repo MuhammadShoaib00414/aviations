@@ -50,7 +50,7 @@
             @can('Organization View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                        href="{{ url('department-organisation') }}">
+                        href="{{ url('organisation-hierarchy') }}">
                         Organization
                     </a>
                 </li>
@@ -171,7 +171,8 @@
                                         <td>{{ $department->employees->count() }}</td>
                                         <td>
 
-                                            @if ($department->sub_department)
+
+                                            @if ($department->sub_department == '1')
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                                     class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
                                                     <path
@@ -212,9 +213,6 @@
                                                 @endcan
                                                 @can('Department Edit')
                                                         <button type="button" class="editBtn depEditBtn h-25px w-65px" data-id="{{$department->id }}">Edit</button>
-{{--                                                    <button type="button" class="editBtn h-25px w-65px"--}}
-{{--                                                        data-bs-toggle="modal"--}}
-{{--                                                        data-bs-target="#editDepartment{{ $department->id }}">Edit</button>--}}
                                                 @endcan
                                                 @if ($department->sub_department)
                                                     <button type="button" class="bg-primary-active text-white border-0"
@@ -1407,18 +1405,21 @@
                                                type="checkbox" id="library" name="library">
                                     </div>
                                 </div>
+
+
+
                                 <div class="col-sm-12 d-flex mt-4">
 
                                     <label class="w-150px" for="sub_department">Sub
                                         Department</label>
                                     <div class="input-group w-25px ps-2">
 
-                                        <input class="input rounded h-20px w-20px"
+                                        <input class="input rounded h-20px w-20px subDep_checkbox"
                                                type="checkbox" id="toggleInputButton"
                                                name="sub_department">
                                     </div>
                                 </div>
-                                <div id="toggleInput">
+                                <div id="toggleInput" class="subDep_field" style="display: none;">
                                     <div class="row">
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-175px"
@@ -1582,11 +1583,11 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Sub department</label>
                                 <div class="input-group w-25px ps-2">
-                                    <input type="checkbox" id="toggleInputButton" name="sub_department"
-                                        autocomplete="off" class="input rounded h-20px w-20px" value="1">
+                                    <input type="checkbox"  id="toggleInputButton" name="sub_department"
+                                        autocomplete="off" class="input rounded h-20px w-20px subDep_checkbox"  value="1">
                                 </div>
                             </div>
-                            <div id="toggleInput">
+                            <div id="toggleInput" class="subDep_field" style="display: none;">
                                 <div class="row">
                                     <div class="col-sm-12 d-flex mt-4">
                                         <label class="w-175px">Name</label>
@@ -1700,17 +1701,23 @@
                 });
             });
 
-            document.addEventListener('DOMContentLoaded', function() {
-                const subDepartmentCheckbox = document.getElementById('sub_department');
-                const subDepartmentNameGroup = document.getElementById('sub_department_name_group');
-                subDepartmentCheckbox.addEventListener('change', function() {
-                    if (this.checked) {
-                        subDepartmentNameGroup.style.display = 'block';
-                    } else {
-                        subDepartmentNameGroup.style.display = 'none';
-                    }
-                });
-            });
+
+
+            // document.addEventListener('DOMContentLoaded', function() {
+            //     const subDepartmentCheckbox = document.getElementById('toggleInputButton');
+            //     const subDepartmentNameGroup = document.getElementById('toggleInput');
+            //     subDepartmentCheckbox.addEventListener('change', function() {
+            //         if (this.checked) {
+            //             subDepartmentNameGroup.style.display = 'block';
+            //         } else {
+            //             subDepartmentNameGroup.style.display = 'none';
+            //         }
+            //     });
+            // });
+
+
+
+
             document.addEventListener('DOMContentLoaded', function() {
                 $('#subDepartment').on('show.bs.modal', function(event) {
                     var button = $(event.relatedTarget);
@@ -1875,8 +1882,19 @@
                     console.log('Delete operation canceled.');
                 }
             });
+
+
+            $('.subDep_checkbox').on('change', function () {
+
+                if ($(this).is(':checked')) {
+                    $('.subDep_field').show();
+                } else {
+                    $('.subDep_field').hide();
+                }
+            });
         </script>
 
 
     @endpush
 </x-default-layout>
+

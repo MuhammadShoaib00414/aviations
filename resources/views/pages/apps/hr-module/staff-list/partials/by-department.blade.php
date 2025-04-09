@@ -8,7 +8,7 @@
     </li>
 
     @foreach ($departments as $id => $abbr)
-        <li class="nav-item-inner cursor-pointer ms-1" role="presentation">
+        <li class="nav-item-inner cursor-pointer ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative filter-department"
                 role="tab" aria-selected="false" data-id="{{ $id }}">
                 {{ $abbr }}

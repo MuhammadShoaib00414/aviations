@@ -12,28 +12,15 @@
             </ul>
         </div>
     </div>
-    <div class="add-search row align-items-center mt-md-1">
-        <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
+    <div class="row mt-2 align-items-center">
+        <div class="add-button col-lg-3  text-md-start mt-1">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
                 data-bs-target="#createFhr" fdprocessedid="3g0xk">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Add New FHR
             </button>
         </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch"
-                    name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search "
-                    fdprocessedid="li852g">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 ">
+        <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
@@ -77,10 +64,10 @@
                     <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
-                    <th>User</th>
-                    <th>Date</th>
-                    <th>User</th>
-                    <th>Date</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Date</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Date</th>
                 </tr>
                 </tr>
             </thead>
@@ -241,7 +228,19 @@
                 // Initialize DataTable
                 var table = $('#fhr-table').DataTable({
                     processing: true,
-                    serverSide: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3,
+                    },
                     ajax: "{{ route('admin.FHR.index') }}",
 
                     columns: [{

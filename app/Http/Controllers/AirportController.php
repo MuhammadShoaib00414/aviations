@@ -144,8 +144,8 @@ class AirportController extends Controller
                     }
 
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="greenBtn text-nowrap licenseApprovalBtn" 
-                                     data-id="' . $row->id . '" 
+                        $actions .= '<button type="button" class="greenBtn text-nowrap licenseApprovalBtn"
+                                     data-id="' . $row->id . '"
                                      data-iata="' . $row->iata_code . '">Licenses Approvals</button>';
                     }
 
@@ -195,7 +195,7 @@ class AirportController extends Controller
                       $name =$iata. $icao. $name;
 //                    $name =  $icao. $iata . $name;
 
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;" target="_blank">' . $name. '</a>';
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];

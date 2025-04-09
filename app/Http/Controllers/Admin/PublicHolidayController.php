@@ -30,6 +30,7 @@ class PublicHolidayController extends Controller
 
     public function store(Request $request)
     {
+    //    dd($request->all());
 
 
         // Validate the request data
@@ -70,6 +71,7 @@ class PublicHolidayController extends Controller
 
     public function update(Request $request, $id)
     {
+        // dd($request->all());
         try {
             // Validate the incoming request data
             $request->validate([

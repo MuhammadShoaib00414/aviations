@@ -337,7 +337,8 @@
             
                 var payload = {
                     "title": "Hello Users",
-                    "body": "This is a test notification for all users."
+                    "body": "This is a test notification for all users.",
+                    "user_id": "{{ auth()->id() }}" 
                 };
                 $.ajax({
                     type: "GET",

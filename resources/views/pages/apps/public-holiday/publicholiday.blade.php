@@ -166,13 +166,22 @@
                                         data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
                                 @endcan
                                 @can('Departments Public Holiday Delete')
-                                    <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                        data-bs-target="#confirmDelete{{ $data->id }}">Delete</button>
+                                    {{-- <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
+                                        data-bs-target="#confirmDelete{{ $data->id }}">Delete</button> --}}
+                                        <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" method="POST" 
+                                            onsubmit="return confirm('Are you sure you want to delete public holiday \'{{ $data->name }}\'?')">
+                                          @csrf
+                                          @method('DELETE')
+                                          <button type="submit" class="deleteBtn rounded-end">Delete</button>
+                                      </form>
                                 @endcan
                             </div>
                         </td>
+                        
                     </tr>
-                    <!-- Delete confirmation modal -->
+
+                  
+                    {{-- <!-- Delete confirmation modal -->
                     <div class="modal fade" id="confirmDelete{{ $data->id }}" tabindex="-1" role="dialog"
                         aria-labelledby="confirmDeleteLabel{{ $data->id }}" aria-hidden="true">
                         <div class="modal-dialog" role="document">
@@ -206,10 +215,10 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
                     <!-- Edit leave type modal -->
-                    <div class="modal fade" id="editpublicholiday{{ $data->id }}" tabindex="-1" role="dialog"
+                    <div class="modal fade" id="editpublicholiday{{ $data->id }}" onclick="openEditHolidayModal" tabindex="-1" role="dialog"
                         aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content bg-light">
@@ -246,8 +255,9 @@
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-175px">Station</label>
                                                 <div class="input-group">
-                                                    <select class="multiselect" name="airline_ids[]"
-                                                        multiple="multiple">
+                                                        <select class="input rounded h-25px select2-holiday"  name="airline_ids[]"
+                                                        data-close-on-select="false" data-placeholder="Select Airport"
+                                                        data-allow-clear="true" multiple="multiple">
                                                         @php
                                                             // Decode station_id into an array, or default to an empty array if null
                                                             $stationIds = $data->station_id
@@ -261,7 +271,7 @@
                                                             )->get();
                                                         @endphp
                                                         @foreach ($allAirports as $airport)
-                                                            <option value="{{ $airport->id }}"
+                                                            <option value="{{ $airport->id }}"  data-icao="{{ $airport->icao_code }}" data-iata="{{ $airport->iata_code }}"
                                                                 @if (in_array($airport->id, old('airline_ids', $stationIds))) selected @endif>
                                                                 {{ $airport->iata_code }} |
                                                                 {{ $airport->icao_code }}
@@ -350,7 +360,7 @@
                                         data-allow-clear="true" multiple="multiple">
                                         <option value="select-all">Select All</option>
                                         @foreach ($airports as $codes)
-                                            <option value="{{ $codes->iata_code }}"
+                                            <option value="{{ $codes->id }}"
                                                 data-icao="{{ $codes->icao_code }}"
                                                 data-iata="{{ $codes->iata_code }}">
                                                 {{ $codes->iata_code }} | {{ $codes->icao_code }}
@@ -391,7 +401,96 @@
     @push('scripts')
         {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+        <script>
+            
+            $(document).ready(function () {
 
+    // Handle change
+    $('.sselect2-holidayelect2-airports').on('change', function () {
+        const selectedOptions = $(this).val(); // Get selected airport IDs
+        console.log('Selected Airports:', selectedOptions);
+
+        // Optional: loop through selected and fetch extra data
+        $(this).find('option:selected').each(function () {
+            let iata = $(this).data('iata');
+            let icao = $(this).data('icao');
+            console.log(`Selected: IATA = ${iata}, ICAO = ${icao}`);
+        });
+
+        // Optional: Call a function when selection changes
+        onAirportSelectionChanged(selectedOptions);
+    });
+});
+            $(document).ready(function() {
+                $('.select2-holiday').select2({
+                    dropdownParent: $(this).closest('.modal')
+                });
+
+                $('.select2-holiday').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportSelection,
+                    closeOnSelect: false
+                });
+
+                function formatAirportOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return $('<div class="airport-option">Select All</div>');
+                    } else {
+                        return $(
+                            '<div class="airport-option">' +
+                            '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                            '</div>'
+                        );
+                    }
+                }
+
+
+                function formatAirportSelection(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return "Select All";
+                    } else {
+                        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                    }
+                }
+
+                $('.select2-holiday').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('.select2-holiday').on('change', function() {
+                    const $select = $(this);
+                    const numSelected = $select.select2('data').length;
+                    const allSelected = $select.find('option').not('[value="select-all"]').length ===
+                        numSelected - 1;
+
+                    $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+                    if (numSelected > 1) {
+                        $select.next('span.select2').find('ul').html(function() {
+                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                        });
+                    }
+                });
+            });
+            
+            </script>
         <script>
             $(document).ready(function() {
 

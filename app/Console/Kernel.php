@@ -14,6 +14,7 @@ class Kernel extends ConsoleKernel
      * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
      * @return void
      */
+
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
@@ -26,6 +27,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('send:license-reminders')->daily();
         // $schedule->command('send:license-reminders')->everyFiveMinutes();
         // $schedule->command('auto-timeout:employees')->hourly();
+        $schedule->command('email:check')->everyMinute();
 
         $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
@@ -38,14 +40,19 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(8)->toDateString())->everyThirtyMinutes();
 
         $schedule->command('app:fetch-imap-manual '.date('d.m.Y').' true')->everyFifteenMinutes();
-        $schedule->command('app:update-missing-data-flightaware')->everyTwoMinutes();
+        // $schedule->command('app:update-missing-data-flightaware')->everyTwoMinutes();
 
+        if (config('app.url') == "https://dh.avsysdev.com") {
+            $schedule->command('app:flight-aware-s-d-t15-min')->everyMinute();
+            $schedule->command('app:flight-aware-s-a-t15-min')->everyTwoMinutes();
+        }
+        
         $schedule->command('app:flight-data-by-aircraft-reg')->everyTwoMinutes();
 
         $schedule->command('app:update-missing-data')->everyMinute();
         $schedule->command('app:update-flight-s-t-d15-min-data')->everyMinute();
         $schedule->command('app:update-std-one-hour-data')->everyThreeMinutes();
-        // $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
+        $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
 
 
         // $schedule->command('app:send-atd-email')->everyTwoMinutes();
@@ -70,7 +77,7 @@ class Kernel extends ConsoleKernel
 
         // $schedule->command('send:delay-notifications')->everyMinute();
 
-        // $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
+        $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
 
     }
 

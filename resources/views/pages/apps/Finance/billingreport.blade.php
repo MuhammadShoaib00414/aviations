@@ -272,7 +272,7 @@
                 <tr>
                     <th class="text-nowrap px-5 align-middle text-dark">DL Code</th>
                     <th class="text-nowrap px-5 align-middle text-dark">Minutes</th>
-                    <th class="text-nowrap px-5 align-middle">Total Delay MINs</th>
+                    <th class="text-nowrap px-0 align-middle">Total DL mins</th>
                     <th class="text-nowrap px-5 align-middle">Ind.Min</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
                     <th class="text-nowrap px-5 align-middle">INF</th>
@@ -284,7 +284,7 @@
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">By</th>
                     <th class="text-nowrap px-5 align-middle">Date Time</th>
-                    <th class="text-nowrap px-5 align-middle">Received at</th>
+                    <th class="text-nowrap px-2 align-middle">Received at</th>
                     <th class="text-nowrap px-5 align-middle">Reason</th>
                 </tr>
                 </tr>
@@ -921,7 +921,7 @@
                                 'No data available. Please adjust your filters.').show();
                             return []; // Return empty data
                         }
-                        $('#errorMessage').hide(); 
+                        $('#errorMessage').hide();
                         $('#tableContainer').show();
                         return json.data;
                     }

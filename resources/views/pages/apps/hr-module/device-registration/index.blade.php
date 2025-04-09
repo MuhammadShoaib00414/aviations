@@ -18,7 +18,7 @@
                 <span class="underline"></span>
             </a>
         </li>
-        <li class="nav-item-inner ms-3" role="presentation">
+        <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="airline_info"
                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 tabindex="-1">

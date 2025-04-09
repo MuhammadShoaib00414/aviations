@@ -322,7 +322,7 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush h-md-100 mb-5 mb-xl-10">
             <!--begin::Header-->
-            <div class="card-header px-6 pt-0">
+            <div class="card-header px-5 pt-0">
                 <h3 class="card-title align-items-start flex-column">
                     <span class="card-label fw-bold text-gray-900">Total Searched Flights</span>
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
@@ -1481,35 +1481,110 @@
         <div class="modal fade" id="applyLeave" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
              aria-hidden="true">
             <div class="modal-dialog" role="document">
+{{--                {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}--}}
+{{--                <div class="modal-content bg-light">--}}
+{{--                    <div class="modal-header darkbluebg text-white px-2 py-0">--}}
+{{--                        <h5 class="modal-title fs-6 text-white fw-ligh">--}}
+{{--                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"--}}
+{{--                                 height="35px">--}}
+{{--                            Apply for Leave--}}
+{{--                        </h5>--}}
+{{--                        <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn"--}}
+{{--                                data-bs-dismiss="modal"><span class="fs-3 pt-0" aria-hidden="true">×</span>--}}
+{{--                        </button>--}}
+{{--                    </div>--}}
+{{--                    <div class="modal-body py-2">--}}
+{{--                        <div class="row">--}}
+{{--                            <div class="col-lg-6 col-sm-6">--}}
+{{--                                <input type="hidden" name="employee_id" value="{{ $employee->id }}">--}}
+{{--                                <input type="hidden" name="designation_id"--}}
+{{--                                       value="{{ $userDetail->designation_id }}">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }}--}}
+{{--                                    <select name="leave_type_id" id="leave_type_id"--}}
+{{--                                            class="input rounded h-25px select">--}}
+{{--                                        <option value="">{{ __('Select Leave Type') }}</option>--}}
+{{--                                        @foreach ($leavetypes as $leave)--}}
+{{--                                            <option value="{{ $leave->id }}">{{ $leave->title }} (<p--}}
+{{--                                                    class="float-right pr-5">--}}
+{{--                                                    {{ $leave->days }}--}}
+{{--                                                </p>)--}}
+{{--                                            </option>--}}
+{{--                                        @endforeach--}}
+{{--                                    </select>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-lg-6 col-sm-6">--}}
+{{--                                <div class="form-group mb-0">--}}
+{{--                                    {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }}--}}
+{{--                                    <input type="file" class="input rounded h-25px" id="profile"--}}
+{{--                                           name="profile"/>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        <div class="row" id="modal-body-1">--}}
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {{ Form::label('start_dates', __('Start Date'), ['class' => 'col-form-label pb-0']) }}--}}
+{{--                                    {{ Form::text('start_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'start_dates']) }}--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-md-6">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {{ Form::label('end_dates', __('End Date'), ['class' => 'col-form-label pb-0']) }}--}}
+{{--                                    {{ Form::text('end_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'end_dates']) }}--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        <div class="row" id="modal-body-2">--}}
+{{--                            <div class="col-md-12">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}--}}
+{{--                                    <input type="text" id="total_days_show" class="input rounded h-25px"--}}
+{{--                                           readonly>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-md-12">--}}
+{{--                                <div class="form-group">--}}
+{{--                                    {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label pb-0']) }}--}}
+{{--                                    <textarea name="leave_reason" class="input rounded" cols="30" rows="3"></textarea>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div class="modal-footer">--}}
+{{--                        <button type="button" class="submitButton submitButton-red"--}}
+{{--                                data-bs-dismiss="modal">{{ __('Close') }}</button>--}}
+{{--                        <input type="submit" value="{{ __('Create') }}"--}}
+{{--                               class="submitButton submitButton-green">--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--                {{ Form::close() }}--}}
+
                 {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-ligh">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                 height="35px">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Apply for Leave
                         </h5>
                         <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn"
-                                data-bs-dismiss="modal"><span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
                     <div class="modal-body py-2">
                         <div class="row">
                             <div class="col-lg-6 col-sm-6">
                                 <input type="hidden" name="employee_id" value="{{ $employee->id }}">
-                                <input type="hidden" name="designation_id"
-                                       value="{{ $userDetail->designation_id }}">
+                                <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
                                 <div class="form-group">
                                     {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }}
-                                    <select name="leave_type_id" id="leave_type_id"
-                                            class="input rounded h-25px select">
+                                    <select name="leave_type_id" id="leave_type_id" class="input rounded h-25px select">
                                         <option value="">{{ __('Select Leave Type') }}</option>
                                         @foreach ($leavetypes as $leave)
                                             <option value="{{ $leave->id }}">{{ $leave->title }} (<p
                                                     class="float-right pr-5">
-                                                    {{ $leave->days }}
-                                                </p>)
-                                            </option>
+                                                    {{ $leave->days }}</p>)</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1517,8 +1592,7 @@
                             <div class="col-lg-6 col-sm-6">
                                 <div class="form-group mb-0">
                                     {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }}
-                                    <input type="file" class="input rounded h-25px" id="profile"
-                                           name="profile"/>
+                                    <input type="file" class="input rounded h-25px" id="profile" name="profile" />
                                 </div>
                             </div>
                         </div>
@@ -1540,8 +1614,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
-                                    <input type="text" id="total_days_show" class="input rounded h-25px"
-                                           readonly>
+                                    <input type="text" id="total_days_show" class="input rounded h-25px" readonly>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -1553,10 +1626,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal">{{ __('Close') }}</button>
-                        <input type="submit" value="{{ __('Create') }}"
-                               class="submitButton submitButton-green">
+                        <input type="submit" value="{{ __('Apply') }}" class="submitButton submitButton-green">
                     </div>
                 </div>
                 {{ Form::close() }}
@@ -2027,10 +2097,6 @@
         }
 
 
-
-
-
-
         function fetchOTPByAirline(startDate, endDate) {
             $.ajax({
                 url: '/otp-by-airline',
@@ -2214,6 +2280,69 @@
                 alert("Please enter Time In.");
             }
         });
+    });
+</script>
+
+<script>
+    $(document).ready(function() {
+
+
+        // Trigger change for employee_id
+        setTimeout(() => {
+            var employee_id = $('#employee_id').val();
+            if (employee_id) {
+                $('#employee_id').trigger('change');
+            }
+        }, 100);
+
+        // Set current date for datepickers
+        var now = new Date();
+        var month = (now.getMonth() + 1);
+        var day = now.getDate();
+        if (month < 10) month = "0" + month;
+        if (day < 10) day = "0" + day;
+        var today = now.getFullYear() + '-' + month + '-' + day;
+        $('.current_date').val(today);
+
+        // Initialize datetimepicker
+        $('.datetimepicker-input').datetimepicker({
+            format: 'Y-m-d', // Format adjusted for the datetimepicker library
+            timepicker:false,
+            onSelectDate: function(current_date) {
+                if ($(this).attr('id') === "start_dates") {
+                    $("#end_dates").datetimepicker("option", "minDate", current_date);
+                    calculateTotalDays();
+                } else if ($(this).attr('id') === "end_dates") {
+                    calculateTotalDays();
+                }
+            }
+        });
+
+        $('#start_dates').val(today); // Set start date to today's date
+
+        // Calculate total days function
+        function calculateTotalDays() {
+            var startDate = $('#start_dates').val();
+            var endDate = $('#end_dates').val();
+
+            if (startDate && endDate) {
+                var start = new Date(startDate);
+                var end = new Date(endDate);
+
+                if (!isNaN(start) && !isNaN(end) && end >= start) {
+                    var timeDiff = end - start;
+                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
+                    $('#total_days_show').val(daysDiff);
+                } else {
+                    $('#total_days_show').val(''); // Reset if invalid dates
+                }
+            } else {
+                $('#total_days_show').val(''); // Reset if dates are not filled
+            }
+        }
+
+        // Trigger total days calculation when dates change
+        $('#start_dates, #end_dates').on('change', calculateTotalDays);
     });
 </script>
 <style>
