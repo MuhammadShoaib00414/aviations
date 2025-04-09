@@ -54,6 +54,7 @@ use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
+use App\Http\Controllers\autoDeploymentController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
@@ -99,181 +100,197 @@ use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\HtpasswdController;
 
 
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
 
-    use Webklex\IMAP\Facades\Client;
-    use App\Models\Admin\IMAPMsgs;
-    use App\libraries\MVTMessageParser;
-    Route::get('imap',function(){
-        $message = IMAPMsgs::where('id',633958)->first();
+//     use Webklex\IMAP\Facades\Client;
+//     use App\Models\Admin\IMAPMsgs;
+//     use App\libraries\MVTMessageParser;
+//     Route::get('imap',function(){
+//         $message = IMAPMsgs::where('id',633958)->first();
 
-        $parsedMessage = (new MVTMessageParser($message->message))->parse();
-        $raw_msg = $message->message;
-        MVTHandler($parsedMessage, $message, $raw_msg);
-        dd(date('d.m.Y'));
-        dd($parsedMessage);
-        $dateArgument = date('d.m.Y');
-        $client     = Client::account('default');
-        $client->connect();
-        $folder     = $client->getFolderByName('INBOX');
-        $query      = $folder->query();
-        $query      = $query->whereSubject('AI2029 / 05APR / DELFRA - ACARS Final Loadsheet (Extended) Edno 1');
-        $messages   = $query->on($dateArgument)->get();
-        foreach ($messages as $message) {
+//         $parsedMessage = (new MVTMessageParser($message->message))->parse();
+//         $raw_msg = $message->message;
+//         MVTHandler($parsedMessage, $message, $raw_msg);
+//         dd(date('d.m.Y'));
+//         dd($parsedMessage);
+//         $dateArgument = date('d.m.Y');
+//         $client     = Client::account('default');
+//         $client->connect();
+//         $folder     = $client->getFolderByName('INBOX');
+//         $query      = $folder->query();
+//         $query      = $query->whereSubject('AI2029 / 05APR / DELFRA - ACARS Final Loadsheet (Extended) Edno 1');
+//         $messages   = $query->on($dateArgument)->get();
+//         foreach ($messages as $message) {
 
-            $message_body       = $message->getTextBody() ?: $message->getHTMLBody();
-            $attachments        = $message->getAttachments();
-            if ($attachments->count() > 0) {
-                if($attachments[0]->getContentType() === "text/plain") {
-                    $attachment_body =  $attachments[0]->getContent(). "\n\n" . $message_body;
-                    $message_body    = trim($attachment_body);
-                }
-            }
-            $message_datetime   = trim($message->getDate());
-            if($message?->getHeader()?->delivery_date) {
-                $message_datetime = trim($message->getHeader()->delivery_date);
-            }
-            $message_id         = trim($message->getUid());
-            $message_subject    = trim($message->getSubject());
-            $message_source     = trim($message->getFrom()[0]->mail ?? "");
-            $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
-            $message_body       = str_replace(["<br />","<br>","<br/>"], ["\n","\n","\n"], $message_body);
-            $message_body       = strip_tags($message_body);
+//             $message_body       = $message->getTextBody() ?: $message->getHTMLBody();
+//             $attachments        = $message->getAttachments();
+//             if ($attachments->count() > 0) {
+//                 if($attachments[0]->getContentType() === "text/plain") {
+//                     $attachment_body =  $attachments[0]->getContent(). "\n\n" . $message_body;
+//                     $message_body    = trim($attachment_body);
+//                 }
+//             }
+//             $message_datetime   = trim($message->getDate());
+//             if($message?->getHeader()?->delivery_date) {
+//                 $message_datetime = trim($message->getHeader()->delivery_date);
+//             }
+//             $message_id         = trim($message->getUid());
+//             $message_subject    = trim($message->getSubject());
+//             $message_source     = trim($message->getFrom()[0]->mail ?? "");
+//             $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
+//             $message_body       = str_replace(["<br />","<br>","<br/>"], ["\n","\n","\n"], $message_body);
+//             $message_body       = strip_tags($message_body);
 
-            if($message_body) {
-                $message_type       = IMAPMsgs::getMsgType($message_body);
-                if(empty($message_type)) {
-                    $message_type       = Str::before($message_body, "\n");
-                }
-                if (IMAPMsgs::where(['message' => $message_body])->count() === 0) {
-                    $new_message = IMAPMsgs::create([
-                        'message_type'      => trim($message_type),
-                        'message_no'        => $message_id,
-                        'message'           => utf8_encode($message_body),
-                        'source'            => $message_source,
-                        'subject'           => $message_subject,
-                        'attachment'        => "",
-                        'received_datetime' => $message_received,
-                        'created_at'        => Carbon::now()->toDateTimeString(),
-                        'updated_at'        => Carbon::now()->toDateTimeString(),
-                        'is_manual'         => 1
-                    ]);
-                    Log::info(json_encode($new_message));
-                    // $this->info("Message# {$message_id} saved with type {$message_type}");
-                    /*
-                     * ==========================================
-                     * Creating Flight Schedule for new Message
-                     * ==========================================
-                     * */
-                    createFlightSchedule($new_message);
-                }else{
-                    dd("Else");
-                    $this->info("Message# {$message_id} skipped with type {$message_type} since it's a duplicate record.");
-                }
-            }
-        }
+//             if($message_body) {
+//                 $message_type       = IMAPMsgs::getMsgType($message_body);
+//                 if(empty($message_type)) {
+//                     $message_type       = Str::before($message_body, "\n");
+//                 }
+//                 if (IMAPMsgs::where(['message' => $message_body])->count() === 0) {
+//                     $new_message = IMAPMsgs::create([
+//                         'message_type'      => trim($message_type),
+//                         'message_no'        => $message_id,
+//                         'message'           => utf8_encode($message_body),
+//                         'source'            => $message_source,
+//                         'subject'           => $message_subject,
+//                         'attachment'        => "",
+//                         'received_datetime' => $message_received,
+//                         'created_at'        => Carbon::now()->toDateTimeString(),
+//                         'updated_at'        => Carbon::now()->toDateTimeString(),
+//                         'is_manual'         => 1
+//                     ]);
+//                     Log::info(json_encode($new_message));
+//                     // $this->info("Message# {$message_id} saved with type {$message_type}");
+//                     /*
+//                      * ==========================================
+//                      * Creating Flight Schedule for new Message
+//                      * ==========================================
+//                      * */
+//                     createFlightSchedule($new_message);
+//                 }else{
+//                     dd("Else");
+//                     $this->info("Message# {$message_id} skipped with type {$message_type} since it's a duplicate record.");
+//                 }
+//             }
+//         }
+//     });
+
+
+
+//     Route::get('scrapper', function () {
+//         $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
+
+//         echo "<pre>";
+//         print_r($flights);
+//         echo "</pre>";
+//     });
+
+// Route::get('flight-aware', function () {
+//     $n = Carbon::now();
+//     $cutoffTime = Carbon::now()->addMinutes(15);
+//     dd($cutoffTime);
+//     flightAware15Min(1093,'fr_status',1);
+//     // updateFlightStackDataApi(50606);
+//     // getFlightData(307);
+//     die();
+//     // updateFlightByFlightAwareJob(307);
+// });
+
+// Route::post('flight-aware-job', function (Illuminate\Http\Request $request) {
+
+//     dispatch(new App\Jobs\ProcessFlightAwareJob($request->id));
+//     // ->delay(now()->addMinutes(2));
+// });
+
+// Route::get('email-test', function () {
+//     // $sass = App\Models\HRM\StaffAirlineSla::all();
+//     // foreach ($sass as $key => $sas) {
+//     //     $e = App\Models\Employee::where('user_id',$sas->staff_id)->first();
+//     //     $sas->update(['staff_id'=>$e->id]);
+//     // }
+//     // die();
+//     // App\Models\HRM\StaffAirlineSla::update(['staff_id'])
+//     $startDate = Carbon::yesterday()->startOfDay();
+//     $endDate = Carbon::today()->endOfDay();
+
+//     $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+
+//     $flights = \App\Models\Admin\Flight::whereNotNull('atd')
+//         ->where('flight_datetime', '>=', $startDate)
+//         ->where('flight_datetime', '<=', $endDate)
+//         ->where(function ($query) use ($h_airports) {
+//             $query->whereIn('departure_airport_id', $h_airports)
+//                 ->orWhereIn('arrival_airport_id', $h_airports);
+//         })
+//         ->whereHas('airline')
+//         ->where('atd_email_send', 0)
+//         ->orderBy('id', 'DESC')
+//         ->limit(10)
+//         ->get();
+
+//     foreach ($flights as $key => $flight) {
+//         $handling_airport_id = "";
+//         if (in_array($flight->arrival_airport_id, $h_airports)) {
+//             $handling_airport_id = $flight->arrival_airport_id;
+//         } elseif (in_array($flight->departure_airport_id, $h_airports)) {
+//             $handling_airport_id = $flight->departure_airport_id;
+//         }
+
+//         if (!empty($handling_airport_id)) {
+//             $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
+//                 'airline_id' => $flight->airline_id,
+//                 'airport_id' => $handling_airport_id
+//             ])->first();
+
+
+//             if (!empty($EmailNotificationFhr)) {
+//                 $details = [
+//                     'email' => json_decode($EmailNotificationFhr->emails),
+//                     // 'delay' => $EmailNotificationFhr->atd_mintues,
+//                     'flight_id' => $flight->id,
+//                 ];
+//                 $flight->update(['atd_email_send' => 2]);
+//                 // Dispatch Email Job
+//                 dispatch(new App\Jobs\SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
+//             } else {
+//                 $flight->update(['atd_email_send' => 1]); //Skip
+//             }
+//         }
+//     }
+// });
+
+// //Route::get('test-email', function () {
+// //    $delayCode = App\Models\Admin\DelayCode::find(51);
+// //
+// //    // Make sure there is a DelayCode in the database
+// //    if ($delayCode) {
+// //        Mail::to('fahadcse8820@gmail.com')->send(new DelayNotificationMail($delayCode));
+// //        return 'Email sent!';
+// //    } else {
+// //        return 'No DelayCode found!';
+// //    }
+// //});
+
+
+
+// routes/web.php
+
+Route::get('/htpasswd-login', [HtpasswdController::class, 'showHtpasswdLogin'])->name('htpasswd-login');
+Route::post('/htpasswd-login', [HtpasswdController::class, 'htpasswdLogin']);
+
+
+
+Route::middleware(['authenticate.both'])->group(function () {
+    Route::get('/home', function () {
+        return view('home');  // Protected page after both authentications
     });
 
-
-
-    Route::get('scrapper', function () {
-        $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
-
-        echo "<pre>";
-        print_r($flights);
-        echo "</pre>";
-    });
-
-Route::get('flight-aware', function () {
-    $n = Carbon::now();
-    $cutoffTime = Carbon::now()->addMinutes(15);
-    dd($cutoffTime);
-    flightAware15Min(1093,'fr_status',1);
-    // updateFlightStackDataApi(50606);
-    // getFlightData(307);
-    die();
-    // updateFlightByFlightAwareJob(307);
-});
-
-Route::post('flight-aware-job', function (Illuminate\Http\Request $request) {
-
-    dispatch(new App\Jobs\ProcessFlightAwareJob($request->id));
-    // ->delay(now()->addMinutes(2));
-});
-
-Route::get('email-test', function () {
-    // $sass = App\Models\HRM\StaffAirlineSla::all();
-    // foreach ($sass as $key => $sas) {
-    //     $e = App\Models\Employee::where('user_id',$sas->staff_id)->first();
-    //     $sas->update(['staff_id'=>$e->id]);
-    // }
-    // die();
-    // App\Models\HRM\StaffAirlineSla::update(['staff_id'])
-    $startDate = Carbon::yesterday()->startOfDay();
-    $endDate = Carbon::today()->endOfDay();
-
-    $h_airports = \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-
-    $flights = \App\Models\Admin\Flight::whereNotNull('atd')
-        ->where('flight_datetime', '>=', $startDate)
-        ->where('flight_datetime', '<=', $endDate)
-        ->where(function ($query) use ($h_airports) {
-            $query->whereIn('departure_airport_id', $h_airports)
-                ->orWhereIn('arrival_airport_id', $h_airports);
-        })
-        ->whereHas('airline')
-        ->where('atd_email_send', 0)
-        ->orderBy('id', 'DESC')
-        ->limit(10)
-        ->get();
-
-    foreach ($flights as $key => $flight) {
-        $handling_airport_id = "";
-        if (in_array($flight->arrival_airport_id, $h_airports)) {
-            $handling_airport_id = $flight->arrival_airport_id;
-        } elseif (in_array($flight->departure_airport_id, $h_airports)) {
-            $handling_airport_id = $flight->departure_airport_id;
-        }
-
-        if (!empty($handling_airport_id)) {
-            $EmailNotificationFhr = \App\Models\EmailNotificationFhr::where([
-                'airline_id' => $flight->airline_id,
-                'airport_id' => $handling_airport_id
-            ])->first();
-
-
-            if (!empty($EmailNotificationFhr)) {
-                $details = [
-                    'email' => json_decode($EmailNotificationFhr->emails),
-                    // 'delay' => $EmailNotificationFhr->atd_mintues,
-                    'flight_id' => $flight->id,
-                ];
-                $flight->update(['atd_email_send' => 2]);
-                // Dispatch Email Job
-                dispatch(new App\Jobs\SendEmailJob($details))->delay(now()->addMinutes($EmailNotificationFhr->atd_mintues));
-            } else {
-                $flight->update(['atd_email_send' => 1]); //Skip
-            }
-        }
-    }
-});
-
-//Route::get('test-email', function () {
-//    $delayCode = App\Models\Admin\DelayCode::find(51);
-//
-//    // Make sure there is a DelayCode in the database
-//    if ($delayCode) {
-//        Mail::to('fahadcse8820@gmail.com')->send(new DelayNotificationMail($delayCode));
-//        return 'Email sent!';
-//    } else {
-//        return 'No DelayCode found!';
-//    }
-//});
-
+   
 Route::post('/update-fcm-token', [UserController::class, 'updateFcmToken'])
     ->middleware('auth');
 
@@ -377,11 +394,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // });
 
 
+    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']); 
+    Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
     Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
     Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
 
     Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
+    Route::view('/announcement', 'pages.apps.announcement.index');
+    Route::view('/Safety', 'pages.apps.safety.index');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
     Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
     Route::view('/Upload-Schedule', 'pages.apps.flight-schedule.Upload-Schedule');
@@ -662,6 +683,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/Shifts', [DepartmentController::class, 'shift_index'])->name('shift.index')->middleware('can:Departments Shifts');
         Route::post('/Shifts/store', [DepartmentController::class, 'shift_store'])->name('shift.store');
         Route::put('/Shifts/{id}/update', [DepartmentController::class, 'shift_update'])->name('shift.update');
+        Route::delete('/Shifts/{id}/delete', [DepartmentController::class, 'shift_destroy'])->name('shift.destroy');
 
         // Attendance TimeIn & TimeOut
         Route::post('/time-in', [AttendaceController::class, 'timeIn'])->name('time.in');
@@ -2189,19 +2211,21 @@ Route::get('test', function () {
     }
 });
 
-// Route::get('test/{date}', function ($date) {
+    // Route::get('test/{date}', function ($date) {
 
-//     $flight_sequences = App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
-//     foreach ($flight_sequences as $key => $flight_sequence) {
-//         $flight = App\Models\Admin\Flight::where('id', $flight_sequence->flight_id)->first();
-//         if (empty($flight)) {
-//             $flight_sequence->delete();
-//             echo $flight_sequence->flight_info . "<br>";
-//         }
-//     }
-//     die();
-//     $module = \App\Models\Module::where('name', 'Airline')->with(['childModules.permission'])->first();
-//     $user = auth()->user();
-//     $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-//     dd($hasPermission);
-// });
+    //     $flight_sequences = App\Models\Admin\FlightSequences::whereDate('flight_date', $date)->get();
+    //     foreach ($flight_sequences as $key => $flight_sequence) {
+    //         $flight = App\Models\Admin\Flight::where('id', $flight_sequence->flight_id)->first();
+    //         if (empty($flight)) {
+    //             $flight_sequence->delete();
+    //             echo $flight_sequence->flight_info . "<br>";
+    //         }
+    //     }
+    //     die();
+    //     $module = \App\Models\Module::where('name', 'Airline')->with(['childModules.permission'])->first();
+    //     $user = auth()->user();
+    //     $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+    //     dd($hasPermission);
+    // });
+    // More protected routes
+});

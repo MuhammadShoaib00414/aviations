@@ -13,14 +13,19 @@
                 0
             </span>
             </i>
-    
+
             <!-- Notification Counter -->
 
-    
+
             <span class="pulse-ring"></span>
         </div>
         @include('partials/menus/_menu-2')
     </div>
+    {{-- @if (session('notifications_read'))
+    <div class="alert alert-success">
+        {{ session('notifications_read') }}
+    </div>
+@endif --}}
     <div class="app-navbar-item ms-1 ms-md-4">
         <div class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-35px h-35px"
             data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent"
@@ -62,12 +67,16 @@
                 .then(data => {
                     let countSpan = document.getElementById("notification-count");
                     let Countnew = document.getElementById("countNewNotification");
+                    let pulseRing = document.querySelector(".pulse-ring");
                     if (data.unread_count > 0) {
                         Countnew.textContent = `${data.unread_count} New`;
                         countSpan.innerText = data.unread_count;
-                        countSpan.style.display = "inline-block"; // Show badge
+                        countSpan.style.display = "inline-block";
+                        pulseRing.style.display = "inline-block"; // Show badge
                     } else {
                         countSpan.style.display = "none"; // Hide badge if no new notifications
+                        Countnew.style.display = "none";
+                        pulseRing.style.display = "none"; // Hide badge if no new notifications
                     }
                 })
                 .catch(error => console.error("Error fetching notification count:", error));

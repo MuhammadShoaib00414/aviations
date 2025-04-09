@@ -15,7 +15,7 @@
     <form method="GET" action="{{ url('/hr/my-duties') }}">
         <div class="row ps-lg-7 mt-3">
             <div class="col-lg-2 col-sm-6 d-flex">
-                <div class="w-60px mt-2">From</div>
+                <div class="w-80px mt-2">From</div>
                 <div class="input-group mt-2">
                     <input type="text" name="from_date" autocomplete="off" class="input rounded h-25px datepicker"
                         value=" {{ $fromDate ? $fromDate : '' }}">
@@ -212,7 +212,7 @@
                         @endif
 
                         @if ($roster->type == 1)
-                    
+
                     <td>
                         @php
                         $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
@@ -225,10 +225,10 @@
                             {{ $airline_icao_codes_str }} {{-- Display text without a link if airline not found --}}
                         @endif
                     </td>
-                    
-                        
+
+
                         @else
-                    
+
                     <td>
                         @php
                         $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
@@ -241,7 +241,7 @@
                             {{ $offAirline_icao_codes_str }} {{-- Display existing string if no airline found --}}
                         @endif
                     </td>
-                    
+
                         @endif
                         @if ($roster->type == 1)
                             <td>{{$slaService && $slaService->abbr }}</td>

@@ -328,6 +328,7 @@
                         @php
                 }
                 @endphp
+
                 @php
                         $module = \App\Models\Module::where('name','License Approval')->with(['childModules.permission'])->first();
                         $user = auth()->user();
@@ -418,6 +419,16 @@
             @php
                 }
                 @endphp
+                <div class="menu-item pt-1">
+                     <a class="menu-link border border-light pe-2 rounded-0"
+                     href="{{ url('announcement') }}" target="_blank">
+                     <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                     </span>
+                     <span class="menu-title">General Announcement</span>
+                     </a>
+                     </div>
+
             <div class="menu-item pt-1">
              @php
                  $module = \App\Models\Module::where('name','Library')->with(['childModules.permission'])->first();
@@ -520,6 +531,15 @@
         @php
         }
         @endphp
+        <div class="menu-item pt-1">
+                     <a class="menu-link border border-light pe-2 rounded-0"
+                     href="{{ url('Safety') }}" target="_blank">
+                     <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                     </span>
+                     <span class="menu-title">Safety & Security</span>
+                     </a>
+                     </div>
         <div class="menu-item pt-1">
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('settings*') ? 'active' : '' }}"
                 href="{{url('settings')}}" target="_blank">

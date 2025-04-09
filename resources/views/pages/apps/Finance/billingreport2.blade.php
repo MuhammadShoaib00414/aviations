@@ -297,7 +297,7 @@
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">By</th>
                     <th class="text-nowrap px-5 align-middle">Date Time</th>
-                    <th class="text-nowrap px-5 align-middle">Received at</th>
+                    <th class="text-nowrap px-2 align-middle">Received at</th>
                     <th class="text-nowrap px-5 align-middle">Reason</th>
                 </tr>
             </thead>
@@ -625,7 +625,7 @@
             }
         });
     });
-    
+
     $(document).ready(function() {
         $('#airline_id').select2({
             dropdownAutoWidth: true,

@@ -32,7 +32,7 @@ Route::get('/staff-watch/get-airline-details', [StaffWatchController::class, 'ge
 Route::get('/staff-watch/get-employee-shift', [StaffWatchController::class, 'getEmployeeShift'])->name('getEmployeeShift');
 Route::get('/staff-watch/view-flight-details', [StaffWatchController::class, 'viewFlightDetails'])->name('viewFlightDetails');
 Route::get('/staff-watch/view-flight-staff-details', [StaffWatchController::class, 'viewFlightStaffDetails'])->name('viewFlightStaffDetails');
-// Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
+Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup']);//->name('addNewFormPopup');
 Route::get('/staff-watch/ajax-get-range', [StaffWatchController::class, 'getTimelineData']);
 Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 

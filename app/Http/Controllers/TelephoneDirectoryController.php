@@ -38,7 +38,7 @@ class TelephoneDirectoryController extends Controller
     }
     public function store(Request $request)
     {
-// dd($request->all());
+        // dd($request->all());
         try {
             $request->validate([
                 'airline_id' => 'required|string',
@@ -92,7 +92,7 @@ class TelephoneDirectoryController extends Controller
                         return $row->name_department ?? '--';
                     })
                     ->addColumn('department_name', function ($row) {
-                        return $row->department?? '--';
+                        return $row->department ?? '--';
                     })
                     ->addColumn('phone_number', function ($row) {
                         return $row->phone_no ?? '--';

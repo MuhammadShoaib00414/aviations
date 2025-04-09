@@ -50,7 +50,7 @@
             @can('Organization View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                        href="{{ url('department-organisation') }}">
+                        href="{{ url('organisation-hierarchy') }}">
                         Organization
                     </a>
                 </li>
@@ -1438,7 +1438,7 @@
                         </div>
                         <div class="modal-footer pt-0">
                             <button type="button"
-                                    class="submitButton updateDepBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Update
+                                    class="submitButton updateDepBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                                 Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                         </form>
