@@ -3,9 +3,11 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use App\Models\HRM\Employee;
 use Smalot\PdfParser\Parser;
 use Illuminate\Console\Command;
 use Webklex\IMAP\Facades\Client;
+use App\Models\HRM\AttachLicense;
 use App\Models\Admin\LicenseApproval;
 
 class CheckEmails extends Command
@@ -46,7 +48,7 @@ class CheckEmails extends Command
             // $this->info("Extracted Name: " . $name);
 
             foreach ($message->getAttachments() as $attachment) {
-                $filename = $attachment->getName();
+                $filename = uniqid() . '_' . $attachment->getName();
                 $this->info("Found attachment: $filename");
 
                 if (str_ends_with($filename, '.pdf')) {
@@ -122,20 +124,31 @@ class CheckEmails extends Command
                         $this->info("License ID: {$license->id}");
 
                         // 2. Find matching user
-                        $user = User::where('name', $name)
-                            ->where('dob', $dob) // Make sure $dob is in correct format
+                        $user = Employee::where('name', $name)
+                            ->where('dob', $dob)
                             ->first();
 
                         if ($user) {
                             $this->info("User found: {$user->name} (ID: {$user->id})");
 
-                            // 3. Attach license to user (if not already attached)
-                            if (!$user->licenses()->where('license_approval_id', $license->id)->exists()) {
-                                $user->licenses()->attach($license->id);
-                                $this->info("License attached to user.");
-                            } else {
-                                $this->info("License already attached to user.");
-                            }
+                            $alreadyAttached = AttachLicense::where('employee_id', $user->id)
+                            ->where('license_id', $license->id)
+                            ->exists();
+                        
+                        if (!$alreadyAttached) {
+                            AttachLicense::create([
+                                'employee_id' => $user->id,
+                                'license_approval_id' => $license->id,
+                                'dex' => $completionDate,
+                                'doi' => $expiryDate,
+                                'document' => $filename,
+                                // add more fields if needed like issue_date, expiry_date, etc.
+                            ]);
+                        
+                            $this->info("License attached to user.");
+                        } else {
+                            $this->info("License already attached to user.");
+                        }
                         } else {
                             $this->warn("User not found with name: $name and DOB: $dob");
                         }
