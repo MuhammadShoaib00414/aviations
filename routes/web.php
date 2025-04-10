@@ -108,6 +108,7 @@ use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
+use App\Http\Controllers\ApiTestingController;
 
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
@@ -192,6 +193,9 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 //         echo "</pre>";
 //     });
 
+Route::get('/flight-aware/{id}', [ApiTestingController::class, 'flightAware'])->name('flightAware');
+Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
+Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -1622,11 +1626,11 @@ Route::get('pairing_flight_numbers', function () {
     die("Done");
 });
 
-Route::get('/fn_sequences/{date}', function ($date) {
-    futureFlightSequenceByFlightNumber();
-    // flightSequenceByFlightNumber($date);
-    die("Done");
-});
+// Route::get('/fn_sequences/{date}', function ($date) {
+//     futureFlightSequenceByFlightNumber();
+//     // flightSequenceByFlightNumber($date);
+//     die("Done");
+// });
 
 Route::get('pairing_flight_verify', function () {
     flightNumberVerify();
