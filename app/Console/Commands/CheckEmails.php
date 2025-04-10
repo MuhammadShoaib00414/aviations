@@ -53,7 +53,9 @@ class CheckEmails extends Command
 
                 if (str_ends_with($filename, '.pdf')) {
                     $filePath = storage_path('app/' . $filename);
-                    $attachment->save(storage_path('app'));
+                    $attachment->save(storage_path('app'), $filename);
+
+                    // $attachment->save(storage_path('app'));
                     $this->info("PDF saved to: " . $filePath);
 
                     try {
@@ -67,37 +69,77 @@ class CheckEmails extends Command
                         // Skip the first line ("CERTIFICATE")
                         $name = trim($lines[1] ?? 'Not found');
 
-                        // Extract DOB
-                        preg_match('/Born\s+(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
-                        $dob = $match[1] ?? 'Not found';
+                        // // Extract DOB
+                        // preg_match('/Born\s+(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
+                        // $dob = $match[1] ?? 'Not found';
 
+                        // Extract DOB from PDF (e.g. "29 JUL 1979")
+                        preg_match('/Born\s+(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
+                        $dobRaw = $match[1] ?? null;
+                        $dob = null;
+
+                        if ($dobRaw) {
+                            try {
+                                $dob = \Carbon\Carbon::createFromFormat('d M Y', $dobRaw)->format('Y-m-d');
+                            } catch (\Exception $e) {
+                                $this->error("Failed to parse DOB: $dobRaw");
+                            }
+                        }
                         // Extract Course Name
                         preg_match('/course\s+(.*?)\n/i', $text, $match);
                         $course = trim($match[1] ?? 'Not found');
 
                         // Extract Completion Date
+                        // preg_match('/on\s+(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
+                        // $completionDate = $match[1] ?? 'Not found';
+
+                        // Extract Completion Date
                         preg_match('/on\s+(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
-                        $completionDate = $match[1] ?? 'Not found';
+                        if (isset($match[1])) {
+                            $date = \DateTime::createFromFormat('d M Y', $match[1]);
+                            $completionDate = $date ? $date->format('Y-m-d') : 'Not found'; // ✅ formatted as 2024-12-07
+                        } else {
+                            $completionDate = 'Not found';
+                        }
+
+                        // // Attempt 1: Check if text mentions "valid for X months"
+                        // preg_match('/valid for (\d+)\s*months/i', $text, $match);
+                        // if (isset($match[1]) && $completionDate !== 'Not found') {
+                        //     $months = (int)$match[1];
+                        //     $date = \DateTime::createFromFormat('d M Y', $completionDate);
+                        //     if ($date) {
+                        //         $date->modify("+$months months");
+                        //         $expiryDate = $date->format('d M Y');
+                        //     }
+                        // } else {
+                        //     // Attempt 2: Check if it says "valid until <date>"
+                        //     preg_match('/valid (?:until|until:)?\s*(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
+                        //     if (isset($match[1])) {
+                        //         $expiryDate = $match[1];
+                        //     } else {
+                        //         $expiryDate = 'Not found';
+                        //     }
+                        // }
+
+                        $expiryDate = 'Not found'; // ✅ Set default to prevent "undefined" error
 
                         // Attempt 1: Check if text mentions "valid for X months"
                         preg_match('/valid for (\d+)\s*months/i', $text, $match);
                         if (isset($match[1]) && $completionDate !== 'Not found') {
                             $months = (int)$match[1];
-                            $date = \DateTime::createFromFormat('d M Y', $completionDate);
+                            $date = \DateTime::createFromFormat('Y-m-d', $completionDate); // notice: use correct format
                             if ($date) {
                                 $date->modify("+$months months");
-                                $expiryDate = $date->format('d M Y');
+                                $expiryDate = $date->format('Y-m-d');
                             }
                         } else {
                             // Attempt 2: Check if it says "valid until <date>"
                             preg_match('/valid (?:until|until:)?\s*(\d{2}\s+[A-Z]{3}\s+\d{4})/i', $text, $match);
                             if (isset($match[1])) {
-                                $expiryDate = $match[1];
-                            } else {
-                                $expiryDate = 'Not found';
+                                $date = \DateTime::createFromFormat('d M Y', $match[1]);
+                                $expiryDate = $date ? $date->format('Y-m-d') : 'Not found';
                             }
                         }
-
                         // Extract Final Points
                         preg_match('/final points\s+(\d+)/i', $text, $match);
                         $points = $match[1] ?? 'Not found';
@@ -114,11 +156,11 @@ class CheckEmails extends Command
                         $license = LicenseApproval::firstOrCreate(
                             ['name' => $course],
                             [
-                                        'type' => '0',
-                                        'require_position' => '0',
-                                        'require_service' => '0',
-                                        'notification' =>'0'
-                                    ]
+                                'type' => '0',
+                                'require_position' => '0',
+                                'require_service' => '0',
+                                'notification' => '0'
+                            ]
                         );
 
                         $this->info("License ID: {$license->id}");
@@ -132,23 +174,23 @@ class CheckEmails extends Command
                             $this->info("User found: {$user->name} (ID: {$user->id})");
 
                             $alreadyAttached = AttachLicense::where('employee_id', $user->id)
-                            ->where('license_id', $license->id)
-                            ->exists();
-                        
-                        if (!$alreadyAttached) {
-                            AttachLicense::create([
-                                'employee_id' => $user->id,
-                                'license_approval_id' => $license->id,
-                                'dex' => $completionDate,
-                                'doi' => $expiryDate,
-                                'document' => $filename,
-                                // add more fields if needed like issue_date, expiry_date, etc.
-                            ]);
-                        
-                            $this->info("License attached to user.");
-                        } else {
-                            $this->info("License already attached to user.");
-                        }
+                                ->where('license_id', $license->id)
+                                ->exists();
+
+                            if (!$alreadyAttached) {
+                                AttachLicense::create([
+                                    'employee_id' => $user->id,
+                                    'license_id' => $license->id,
+                                    'dex' => $completionDate,
+                                    'doi' => $expiryDate,
+                                    'document' => $filename,
+                                    // add more fields if needed like issue_date, expiry_date, etc.
+                                ]);
+
+                                $this->info("License attached to user.");
+                            } else {
+                                $this->info("License already attached to user.");
+                            }
                         } else {
                             $this->warn("User not found with name: $name and DOB: $dob");
                         }

@@ -476,7 +476,6 @@
                     }
                 }
 
-
             // Attach listener
             $(document).on('change', '.select2-holiday', function() {
                 updateSelect2Summary($(this));
