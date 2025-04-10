@@ -21,8 +21,8 @@
                         value=" {{ $fromDate ? $fromDate : '' }}">
                 </div>
             </div>
-            <div class="col-lg-2 col-sm-6 d-flex">
-                <div class="w-60px mt-2">To</div>
+            <div class="col-lg-2 col-sm-6 d-flex ps-9">
+                <div class="w-40px mt-2">To</div>
                 <div class="input-group mt-2">
                     <input type="text" name="to_date" autocomplete="off" class="input rounded h-25px datepicker"
                         value="{{ $toDate ? $toDate : '' }}">
