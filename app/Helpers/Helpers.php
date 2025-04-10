@@ -5907,7 +5907,7 @@ if (!function_exists('updateFlightData12AM')) {
 if (!function_exists('flightAware15Min')) {
     function flightAware15Min($flight_id,$flag,$fr_status)
     {
-        $flight_q = Flight::with('airline:id,name,iata,icao')->where('id', $flight_id)->first();
+        $flight_q = Flight::with('airline:id,name,iata,icao','departureAirport','arrivalAirport')->where('id', $flight_id)->first();
         $update_data = [];
         $history_data = [];
 
@@ -5923,9 +5923,23 @@ if (!function_exists('flightAware15Min')) {
                 'max_pages' => 1,
             ];
             $response = $flightaware->getFlightById($flight_icao, $params);
-       
             if ($response['flights']) {
-                $flight_data = $response['flights'][0];
+                $flight_data = [];
+                if (count($response['flights']) > 0) {
+                    $depAriportIata = ($flight_q->departureAirport)?$flight_q->departureAirport->iata_code:"";
+                    $arrAriportIata = ($flight_q->arrivalAirport)?$flight_q->arrivalAirport->iata_code:"";
+                    foreach ($response['flights'] as $key => $f) {
+                        if ($f['origin']['code_iata'] == $depAriportIata && $f['destination']['code_iata'] == $arrAriportIata) {
+                            $flight_data = $f;
+                        }
+                    }
+                } else {
+                    $flight_data = $response['flights'][0];
+                }
+                if (count($flight_data) < 1) {
+                    $flight_q->update([$flag => $fr_status]);
+                    return true;
+                }
                 $atd_val = $flight_q->atd;
                 $ata_val = $flight_q->ata;
 
