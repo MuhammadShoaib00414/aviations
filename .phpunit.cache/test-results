@@ -1,0 +1,1 @@
+{"version":1,"defects":{"Tests\\Browser\\ExampleTest::testBasicExample":7,"Tests\\Browser\\AircraftTableTest::it_scrapes_planes_table":8},"times":{"Tests\\Browser\\ExampleTest::testBasicExample":50.192,"Tests\\Browser\\AircraftTableTest::it_scrapes_planes_table":11.53}}
