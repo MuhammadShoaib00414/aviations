@@ -1082,6 +1082,9 @@ class AirportController extends Controller
                     $airline_icao = OtherOperator::where('id', $row->owner_operator_id)->value('icao');
                     return $airline_icao ? $airline_icao : '';
                 })
+                ->addColumn('engine_name', function ($row) {
+                    return $row->engine ? $row->engine->name : '';
+                })
 
 
                 ->rawColumns(['id','actions'])
