@@ -6412,12 +6412,12 @@ class FlightWatchController extends Controller
 
     public function flightAwareJob(Request $request)
     {
-        dispatch(new \App\Jobs\ProcessFlightAwareJob($request->id));
+        dispatch(new \App\Jobs\ProcessFlightAwareJob($request->id))->onQueue('call-flight-aware-api');
     }
 
     public function flightDataApiResponses(Request $request)
     {
-        $records = \App\Models\Admin\FlightDataApiResponse::where('flight_id',$request->flightId)->get();
+        $records = \App\Models\Admin\FlightDataApiResponse::where('flight_id',$request->flightId)->orderBy('id','DESC')->get();
         return view('partials.modals.flight_api_data_responses',['records' => $records]);
     }
 }
