@@ -73,15 +73,12 @@
     },
 
     "require-dev": {
-
-        "roave/security-advisories": "dev-latest",
-
         "barryvdh/laravel-debugbar": "^3.9",
 
         "fakerphp/faker": "^1.9.1",
 
         "laravel/breeze": "^1.14",
-
+        "laravel/dusk": "^8.3",
         "laravel/pint": "^1.0",
 
         "laravel/sail": "^1.0.1",
@@ -91,7 +88,7 @@
         "nunomaduro/collision": "^7.0",
 
         "phpunit/phpunit": "^10.0",
-
+        "roave/security-advisories": "dev-latest",
         "spatie/laravel-ignition": "^2.0"
 
     },
@@ -109,9 +106,7 @@
         },
 
         "files": [
-
             "app/Helpers/ProxyHelper.php"
-
         ]
 
     },

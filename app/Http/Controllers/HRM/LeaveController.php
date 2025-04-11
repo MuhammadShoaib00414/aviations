@@ -325,7 +325,7 @@ class LeaveController extends Controller
                             'user_id' => $employee->user_id,
                             'title' => 'Leave Management',
                             'notification' => $message,
-                            'url' => url('/hr/profileview/' . encrypt($employee->id)),
+                            'url' => url('/hr/leave-management').'#tabLeaveRequest-pendingLeaves',
                             'document' => null,
                         ]);
                     }
@@ -341,7 +341,7 @@ class LeaveController extends Controller
                 'user_id' => auth()->id(),
                 'title' => 'Leave Management',
                 'notification' => 'You Have Applied Leave From ' . $request->start_dates . ' to ' . $request->end_dates,
-                'url' => url('/hr/profileview/' . encrypt($employee_id->id)),
+                'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#my_leave_information',
                 'document' => null,
             ]);
             return redirect()->back()->with('success', 'Leave successfully created.');
@@ -874,7 +874,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($employee_id->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_id->id)) .'#my_leave_information',
                     'document' => null,
                 ]);
 
@@ -889,7 +889,7 @@ class LeaveController extends Controller
                     'user_id' => $currentApproval->leave_approved_by,
                     'title' => 'Leave Management',
                     'notification' => $first_app_message,
-                    'url' => url('/hr/profileview/' . encrypt($first_employee_id->id)),
+                    'url' => url('/hr/leave-management').'#tabLeaveRequest-VoidLeaves',
                     'document' => null,
                 ]);
                 // Overrider Approval Notification
@@ -901,7 +901,7 @@ class LeaveController extends Controller
                     'user_id' => $currentApproval->leave_override,
                     'title' => 'Leave Management',
                     'notification' => $first_app_message,
-                    'url' => url('/hr/profileview/' . encrypt($last_employee_id->id)),
+                    'url' => url('/hr/leave-management').'#tabLeaveRequest-VoidLeaves',
                     'document' => null,
                 ]);
 
@@ -1019,7 +1019,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                    'url' => url('/hr/leave-management').'#tabLeaveRequest-OverrideLeaves',
                     'document' => null,
                 ]);
                 // For Aprroved Request user
@@ -1029,7 +1029,7 @@ class LeaveController extends Controller
                     'user_id' => $end_employee_details->id,
                     'title' => 'Leave Management',
                     'notification' => $message_enduser,
-                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                     'document' => null,
                 ]);
             } elseif ($final_approver) {
@@ -1047,7 +1047,10 @@ class LeaveController extends Controller
                     'remark' => $request->remark,
                     'level' => 2,
                 ]);
-
+                // Sending Notification and Saving Notification
+                $user = auth()->user();
+                $device_token = $user->fcm_token;
+                $employee_detail = HRMEmployee::where('id', $emp_id)->first();
                 $end_employee_details = User::where('id', $employee_detail->user_id)->first();
                 $end_employee_fcm_token = $end_employee_details->fcm_token;
 
@@ -1059,7 +1062,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                    'url' => url('/hr/leave-management').'#tabLeaveRequest-OverrideLeaves',
                     'document' => null,
                 ]);
                 // For Aprroved Request user
@@ -1069,7 +1072,7 @@ class LeaveController extends Controller
                     'user_id' => $end_employee_details->id,
                     'title' => 'Leave Management',
                     'notification' => $message_enduser,
-                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                     'document' => null,
                 ]);
             } elseif ($leave_override) {
@@ -1104,7 +1107,7 @@ class LeaveController extends Controller
                 'user_id' => auth()->id(),
                 'title' => 'Leave Management',
                 'notification' => $message,
-                'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                'url' => url('/hr/leave-management').'#tabLeaveRequest-OverrideLeaves',
                 'document' => null,
             ]);
 
@@ -1115,7 +1118,7 @@ class LeaveController extends Controller
                 'user_id' => $end_employee_details->id,
                 'title' => 'Leave Management',
                 'notification' => $message_enduser,
-                'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                 'document' => null,
             ]);
 
@@ -1170,7 +1173,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1185,7 +1188,7 @@ class LeaveController extends Controller
                         'user_id' => $Final_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($employee_final_detail->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-pendingLeaves',
                         'document' => null,
                     ]);
 
@@ -1252,7 +1255,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1267,7 +1270,7 @@ class LeaveController extends Controller
                         'user_id' => $Requested_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
 
@@ -1335,7 +1338,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1350,7 +1353,7 @@ class LeaveController extends Controller
                         'user_id' => $Requested_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
 
@@ -1419,7 +1422,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1429,7 +1432,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 } elseif ($final_approver) {
@@ -1474,7 +1477,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1485,7 +1488,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 } elseif ($leave_override) {
@@ -1525,7 +1528,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1535,7 +1538,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 }

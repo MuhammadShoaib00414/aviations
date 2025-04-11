@@ -1226,6 +1226,41 @@
 
             });
         </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Give the page time to fully load tabs
+                setTimeout(function () {
+                    let hash = window.location.hash;
+                    console.log("Hash from URL:", hash);
+        
+                    if (hash && hash.includes('-')) {
+                        let [mainTabHash, subTabHash] = hash.split('-');
+                        console.log("Main tab:", mainTabHash, "Sub tab:", subTabHash);
+        
+                        // Click the main tab (Leave Requests)
+                        let mainTab = document.querySelector(`[href="${mainTabHash}"], [data-bs-target="${mainTabHash}"]`);
+                        if (mainTab) {
+                            mainTab.click();
+                            console.log("Clicked main tab:", mainTab);
+                        } else {
+                            console.log("Main tab not found:", mainTabHash);
+                        }
+        
+                        // Wait a bit for main tab content to appear
+                        setTimeout(() => {
+                            let subTab = document.querySelector(`[href="#${subTabHash}"]`);
+                            if (subTab) {
+                                subTab.click();
+                                console.log("Clicked sub-tab:", subTab);
+                            } else {
+                                console.log("Sub-tab not found:", subTabHash);
+                            }
+                        }, 500); // Wait 500ms before trying sub-tab
+                    }
+                }, 1500); // Adjust as needed depending on load speed
+            });
+        </script>
+        
     @endpush
 
 

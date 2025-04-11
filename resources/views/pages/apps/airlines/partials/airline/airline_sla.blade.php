@@ -52,7 +52,7 @@
         }
 
         tr:has(td .parent-row) {
-            background-color: #ece588 !important;
+            background-color: #fdff91 !important;
             border: 0px solid #ddd !important;
         }
 

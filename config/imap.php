@@ -46,7 +46,7 @@ return [
     */
     'accounts' => [
 
-        'default' => [// account identifier
+        'default' => [ // account identifier
             'host'  => env('IMAP_HOST', 'localhost'),
             'port'  => env('IMAP_PORT', 993),
             'protocol'  => env('IMAP_PROTOCOL', 'imap'), //might also use imap, [pop3 or nntp (untested)]
@@ -65,6 +65,15 @@ return [
             "extensions" => []
         ],
 
+        'ionos' => [
+            'host'          => env('IONOS_IMAP_HOST', 'imap.ionos.de'),
+            'port'          => 993,
+            'encryption'    => 'ssl',
+            'validate_cert' => true,
+            'username'      => env('IONOS_EMAIL'),
+            'password'      => env('IONOS_PASSWORD'),
+            'protocol'      => 'imap'
+        ],
         /*
         'gmail' => [ // account identifier
             'host' => 'imap.gmail.com',
