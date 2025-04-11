@@ -7,21 +7,16 @@
     <div class="tab-content">
         <div class="tab-pane fade show active tableStandard" id="Department" role="tabpanel"
             aria-labelledby="flightsTab-tab">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+            <div class="row mt-2">
+
+            <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewLeaveType">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Create Leave Type
                 </button>
             </div>
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -35,16 +30,17 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                             </div>
                         </div>
                     </div>
@@ -75,12 +71,13 @@
                                             <button type="button" class="editBtn rounded-start w-45px"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
-                                                <form action="{{ route('hr.leave-type.destroy', $leavetype->id) }}" method="POST" class="d-inline"
-                                                    onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="deleteBtn rounded-end">Delete</button>
-                                                </form>
+                                            <form action="{{ route('hr.leave-type.destroy', $leavetype->id) }}"
+                                                method="POST" class="d-inline"
+                                                onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="deleteBtn rounded-end">Delete</button>
+                                            </form>
                                         </div>
                                     </span>
                                 </td>
@@ -88,14 +85,14 @@
 
 
                             <!-- Edit leave type modal -->
-                            <div class="modal fade" id="editLeaveType{{ $leavetype->id }}" tabindex="-1"
-                                role="dialog" aria-hidden="true">
+                            <div class="modal fade" id="editLeaveType{{ $leavetype->id }}" tabindex="-1" role="dialog"
+                                aria-hidden="true">
                                 <div class="modal-dialog" role="document">
                                     <div class="modal-content bg-light">
                                         <div class="modal-header darkbluebg text-white px-2 py-0">
                                             <h5 class="modal-title fs-6 text-white fw-light">
-                                                <img class="py-2 px-1"
-                                                    src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                                    height="35px">
                                                 Edit Leave Type
                                             </h5>
                                             <button type="button" class="close w-30px rounded-circle deleteBtn"
@@ -112,18 +109,17 @@
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Name</label>
                                                         <div class="input-group w-75">
-                                                            <input type="text" name="title"
-                                                                class="input rounded" value="{{ $leavetype->title }}"
+                                                            <input type="text" name="title" class="input rounded"
+                                                                value="{{ $leavetype->title }}"
                                                                 placeholder="Enter Leave Type Name" required>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Days Per Year</label>
                                                         <div class="input-group w-75">
-                                                            <input type="number" name="days"
-                                                                class="input rounded" value="{{ $leavetype->days }}"
-                                                                placeholder="Enter Days / Year" min="0"
-                                                                required>
+                                                            <input type="number" name="days" class="input rounded"
+                                                                value="{{ $leavetype->days }}"
+                                                                placeholder="Enter Days / Year" min="0" required>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -197,7 +193,75 @@
     @push('scripts')
         <script type="text/javascript">
             $(document).ready(function() {
+                leaveType = $('#example').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Leave-Type",
+                            filename: 'Leave-Type_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Leave-Type"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Leave-Type",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    fixedHeader: true,
+                    scrollX: true, // Enable horizontal scrolling
+                });
 
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    leaveType.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    leaveType.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    leaveType.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    leaveType.button('.buttons-copy').trigger();
+                });
                 $('#search-input').on('keyup', function() {
                     var value = $(this).val().toLowerCase();
                     $('#example tbody tr').filter(function() {

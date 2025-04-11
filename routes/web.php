@@ -108,6 +108,7 @@ use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
+use App\Http\Controllers\ApiTestingController;
 
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
@@ -192,6 +193,9 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 //         echo "</pre>";
 //     });
 
+Route::get('/flight-aware/{id}', [ApiTestingController::class, 'flightAware'])->name('flightAware');
+Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
+Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -278,8 +282,82 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 // //    }
 // //});
 
+    // arrivals
+    //departures
+//     $flights = getFrankfortAirportData("2025-03-26T22:00:00.000Z", "EI657", "departures");
+
+//     // echo "<pre>";
+//     return($flights);
+//     // echo "</pre>";
+// });
 
 
+
+
+Route::get('get-frankfort-airport-data', function () {
+    
+    //BA903
+    //EI657
+
+    // arrivals
+    //departures
+    $flights = getFrankfortAirportData("2025-03-26T22:00:00.000Z", "EI657", "departures");
+
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
+
+Route::get('get-hamburg-airport-data', function () {
+    
+    //BA903
+    //EI657
+
+    // arrivals
+    //departures
+    $flights = getHamburgAirportData("2025-03-27", "BA975");
+
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
+
+Route::get('get-duesseldorf-airport-data', function () {
+    
+    //EI693
+    //EI698
+
+    // arrivals
+    //departures
+    $flights = getDuesseldorfAirportData("2025-03-25", "EI698", "arrival");
+
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
+
+Route::get('get-stuttgart-airport-data', function () {
+    
+    //sk1655
+    //sk1656
+
+    // arrivals
+    //departures
+    $flights = getstuttgartAirportData("2025-03-26", "SK1656", "departure");
+
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
+
+
+Route::get('scrapper', function () {
+    $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
+
+    echo "<pre>";
+    print_r($flights);
+    echo "</pre>";
+});
 // routes/web.php
 
 Route::get('/htpasswd-login', [HtpasswdController::class, 'showHtpasswdLogin'])->name('htpasswd-login');
@@ -292,7 +370,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         return view('home');  // Protected page after both authentications
     });
 
-   
+
 Route::post('/update-fcm-token', [UserController::class, 'updateFcmToken'])
     ->middleware('auth');
 
@@ -333,7 +411,7 @@ Route::post('/Safety',[SafetyController::class,'store'])->name('safety.store');
 Route::put('/Safety-Update/{id}',[SafetyController::class,'update'])->name('safety.update');
 Route::delete('/Safety-Delete',[SafetyController::class,'destroy'])->name('safety.delete');
 // Announcement Routes
-    
+
 Route::get('/announcement',[AnnouncementController::class,'index'])->name('announcement.index');
 Route::get('/Get-Position',[AnnouncementController::class,'getPosition'])->name('announcement.getPosition');
 Route::get('/Get-Announcement',[AnnouncementController::class,'getAnnouncementData'])->name('announcement.getAnnouncementData');
@@ -373,8 +451,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule')->middleware('can:Single Flight Detail Create');
         Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
         Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
-            // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
-        Route::get('/pts-report',[PtsReportController::class, 'index'])->name('occ.PTS-report');
+        // Route::view('/PTS-report', 'pages.apps.occ.pts-report')->name('occ.PTS-report');
+        Route::get('/pts-report', [PtsReportController::class, 'index'])->name('occ.PTS-report');
         Route::get('/pts-report-data', [PtsReportController::class, 'getPtsData'])->name('pts.report.data');
     });
 
@@ -410,7 +488,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // });
 
 
-    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']); 
+    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
     Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
     Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
@@ -847,9 +925,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return app(ScrapperController::class)->prScrapperWeekly($request);
         })->name('prScrapperWeekly');
 
-        Route::get('pr/scrapper',[ScrapperController::class,'prScrapper'])->name('getPrScrapper');
-        Route::post('pr/scrapper',[ScrapperController::class,'prScrapperSubmit'])->name('prScrapperSubmit');
-        Route::post('pr/scrapper-save',[ScrapperController::class,'prScrapperSave'])->name('prScrapperSave');
+        Route::get('pr/scrapper', [ScrapperController::class, 'prScrapper'])->name('getPrScrapper');
+        Route::post('pr/scrapper', [ScrapperController::class, 'prScrapperSubmit'])->name('prScrapperSubmit');
+        Route::post('pr/scrapper-save', [ScrapperController::class, 'prScrapperSave'])->name('prScrapperSave');
 
         Route::resource('FHR', EmailNotificationFhrController::class);
 
@@ -1204,6 +1282,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
          Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change-delete')->middleware('can:Bulk Change View');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
+        Route::delete('/airline-aircraft/delete/{id}', [AirlineController::class, 'airlineAircraftDelete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
+
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');
         Route::delete('/delete-aircraft_id/{id}', [AircraftController::class, 'deleteAircraftIdFromFlight'])->middleware('can:Show Flight Delete');
@@ -1240,6 +1320,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
+        Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
         // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
@@ -1622,11 +1703,11 @@ Route::get('pairing_flight_numbers', function () {
     die("Done");
 });
 
-Route::get('/fn_sequences/{date}', function ($date) {
-    futureFlightSequenceByFlightNumber();
-    // flightSequenceByFlightNumber($date);
-    die("Done");
-});
+// Route::get('/fn_sequences/{date}', function ($date) {
+//     futureFlightSequenceByFlightNumber();
+//     // flightSequenceByFlightNumber($date);
+//     die("Done");
+// });
 
 Route::get('pairing_flight_verify', function () {
     flightNumberVerify();

@@ -216,12 +216,10 @@ class AttendaceController extends Controller
 
     public function getAttendanceProfileData(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $employee = Employee::where('user_id', $user_id)->select('id')->first();
-
+        $user_id =  $request->staff_id;
 
         $data = StaffAttendance::with('employee')
-            ->where('employee_id', $employee->id)
+            ->where('employee_id', $user_id)
             ->when(request()->has('from_date') && request()->has('to_date'), function ($query) {
                 $query->whereBetween('date', [request('from_date'), request('to_date')]);
             })

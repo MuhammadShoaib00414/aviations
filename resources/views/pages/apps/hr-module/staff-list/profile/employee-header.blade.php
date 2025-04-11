@@ -487,6 +487,70 @@
 <script src='https://cdnjs.cloudflare.com/ajax/libs/cropperjs/0.8.1/cropper.min.js'></script>
 <script src="./script.js"></script>
 @push('scripts')
+{{-- <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log("DOM loaded. Starting to check for tab using click...");
+
+        let maxAttempts = 20;
+        let attempt = 0;
+
+        let checkInterval = setInterval(function () {
+            let hash = window.location.hash;
+            console.log(`Attempt ${attempt + 1}: Hash is`, hash);
+
+            if (hash) {
+                let tabLink = document.querySelector(`a[href="${hash}"]`);
+                if (tabLink) {
+                    console.log("Tab link found:", tabLink);
+                    tabLink.click(); // 👈 click the tab like a user would
+                    console.log("Tab clicked.");
+
+                    const tabPane = document.querySelector(hash);
+                    if (tabPane) {
+                        tabPane.scrollIntoView({ behavior: 'smooth' });
+                        console.log("Scrolled to tab pane.");
+                    }
+
+                    clearInterval(checkInterval);
+                } else {
+                    console.log("Tab link not found yet...");
+                }
+            } else {
+                console.log("No hash in URL");
+                clearInterval(checkInterval);
+            }
+
+            attempt++;
+            if (attempt >= maxAttempts) {
+                console.log("Max attempts reached. Stopping check.");
+                clearInterval(checkInterval);
+            }
+        }, 1000);
+    });
+</script> --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Wait a bit to make sure everything is fully rendered
+        setTimeout(function () {
+            let hash = window.location.hash;
+            console.log("Hash detected:", hash);
+
+            if (hash) {
+                let tabLink = document.querySelector(`a[href="${hash}"]`);
+                if (tabLink) {
+                    console.log("Tab link found:", tabLink);
+                    tabLink.click(); // 👈 trigger tab with a click
+                    console.log("Tab clicked.");
+                } else {
+                    console.log("Tab link not found for:", hash);
+                }
+            }
+        }, 10000); // 13 seconds delay to ensure everything is loaded
+    });
+</script>
+
+
+
     <script>
 
         $(document).ready(function() {

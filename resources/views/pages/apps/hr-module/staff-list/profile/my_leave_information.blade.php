@@ -263,6 +263,9 @@
                 ajax: {
                     url: "{{ url('my-leave-information') }}",
                     type: "GET",
+                    data: function (d) {
+                        d.staff_id = "{{ $edit_user_id }}";
+                    },
                 },
                 columns: [
                     @if (\Auth::user()->type != 'employee')

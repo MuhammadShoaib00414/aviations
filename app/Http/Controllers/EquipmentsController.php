@@ -765,12 +765,12 @@ class EquipmentsController extends Controller
         ]);
     }
 
-    public function getStaffEquipment()
+    public function getStaffEquipment(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+        $user_id =  $request->staff_id;
+
+        $equipments = EquipmentAssignment::where('employee_id', $user_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->get();
 
@@ -841,15 +841,11 @@ class EquipmentsController extends Controller
 
     public function getAccountableEquipment(Request $request)
     {
-
-
         $user_id =  $request->staff_id;
-
         $equipments = EquipmentAssignment::where('acc_staff', $user_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->where('accountability', 'yes')
             ->get();
-
 
 
         return datatables()->of($equipments)

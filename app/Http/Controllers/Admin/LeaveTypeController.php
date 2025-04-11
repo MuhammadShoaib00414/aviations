@@ -101,7 +101,7 @@ class LeaveTypeController extends Controller
     }
 
     public function destroy($id)
-    { 
+    {
 
         $leaveType = LeaveType::find($id);
         if (\Auth::user()->can('Delete Leave Type')) {
@@ -123,10 +123,9 @@ class LeaveTypeController extends Controller
     // Profile Leave Request
     public function getLeaveRequest(Request $request)
     {
-        $user_id = Auth::id();
-        $employee = Employee::where('user_id', $user_id)->first();
+        $user_id =  $request->staff_id;
 
-        $leaves = LocalLeave::where('employee_id', $employee->id)
+        $leaves = LocalLeave::where('employee_id', $user_id)
             ->with(['leaveType'])
             ->get();
 
@@ -161,14 +160,14 @@ class LeaveTypeController extends Controller
     }
 
     // Profile Leave Information
-    public function getMyInformationData()
+    public function getMyInformationData(Request $request)
     {
-        $user_id = Auth::id();
-        $employee = Employee::where('user_id', $user_id)->first();
+
+        $user_id =  $request->staff_id;
 
         $allLeaveQuery = LocalLeave::query()
             ->leftJoin('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->where('hrm_leaves.employee_id', $employee->id)
+            ->where('hrm_leaves.employee_id',$user_id)
             ->select('hrm_leaves.*')
             ->selectSub(
                 function ($query) {
@@ -214,7 +213,7 @@ class LeaveTypeController extends Controller
                 return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
                 data-bs-target="#pendingLeavesDetails" data-leave-id="'.$row->id.'">'.$row->status.'</div>';
             })
-            
+
             ->addColumn('leave_type', function ($row) {
                 return $row->leaveType->title ?? '-';
             })
