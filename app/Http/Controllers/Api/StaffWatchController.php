@@ -2411,7 +2411,7 @@ class StaffWatchController extends Controller
                                 ->where('id', $employee_id)
                                 ->first();
 
-                if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()){
+                if (isset($employee) && $employee->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()){
                     $getStaffSequences = StaffSequence::where('id', $getStaffSequence->id)
                                                         ->update(['employee_id' =>$employee_id, 'row' => 0]);
 
@@ -2439,7 +2439,7 @@ class StaffWatchController extends Controller
                     ->where('id', $rowData[1])
                     ->first();
 
-                if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $staffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+                if (isset($employee) && $employee->staffAirlineServices()->where('service_id', $staffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
                     StaffSequence::where('id', $id)->update(['employee_id' => $rowData[1], 'row' => 0]);
                 }else{
                     return response()->json(['success' => false, 'message' => 'Not Allowed. ']);
@@ -2658,7 +2658,7 @@ class StaffWatchController extends Controller
         //     if ($employee) {
         //         foreach ($getStaffSequencesLines as $sequence) {
         //             // Ensure the employee's service matches
-        //             if ($employee->user->staffAirlineServices()
+        //             if ($employee->staffAirlineServices()
         //                 ->where('service_id', $sequence->slaService->airlineSla->service_id)
         //                 ->where('airline_id', $airline_id)->exists()
         //             ) {
@@ -2743,7 +2743,7 @@ class StaffWatchController extends Controller
             //     $canHandleAllServices = true;
 
             //     foreach ($getStaffSequencesLines as $sequence) {
-            //         if (!$employee->user->staffAirlineServices()
+            //         if (!$employee->staffAirlineServices()
             //             ->where('airline_id', $airline_id)
             //             ->where('service_id', $sequence->slaService->airlineSla->service_id)
             //             ->exists()) {
@@ -2770,7 +2770,7 @@ class StaffWatchController extends Controller
                 $canHandleAtLeastOneService = false;
 
                 foreach ($getStaffSequencesLines as $sequence) {
-                    $serviceMatch = $employee->user->staffAirlineServices()
+                    $serviceMatch = $employee->staffAirlineServices()
                         ->where('airline_id', $airline_id)
                         ->where('service_id', $sequence->slaService->airlineSla->service_id)
                         ->exists();
@@ -2795,7 +2795,7 @@ class StaffWatchController extends Controller
                     }
 
                     foreach ($getStaffSequencesLines as $sequence) {
-                        if ($employee->user->staffAirlineServices()
+                        if ($employee->staffAirlineServices()
                             ->where('airline_id', $airline_id)
                             ->where('service_id', $sequence->slaService->airlineSla->service_id)
                             ->exists()
@@ -2856,7 +2856,7 @@ class StaffWatchController extends Controller
                 }
 
                 // Check if employee belongs to the required service
-                $serviceMatch = $employee->user->staffAirlineServices()
+                $serviceMatch = $employee->staffAirlineServices()
                     ->where('airline_id', $airline_id)
                     ->where('service_id', $service_id)
                     ->exists();
@@ -3087,7 +3087,7 @@ class StaffWatchController extends Controller
         //         $canHandleAllServices = true;
 
         //         foreach ($getStaffSequencesLines as $sequence) {
-        //             if (!$employee->user->staffAirlineServices()
+        //             if (!$employee->staffAirlineServices()
         //                 ->where('airline_id', $airline_id)
         //                 ->where('service_id', $sequence->slaService->airlineSla->service_id)
         //                 ->exists()) {
@@ -3173,7 +3173,7 @@ class StaffWatchController extends Controller
         //                                 ->first();
 
 
-        //             if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequencesLine->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+        //             if (isset($employee) && $employee->staffAirlineServices()->where('service_id', $getStaffSequencesLine->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
         //                 $getStaffSequences = StaffSequence::where('id', $getStaffSequencesLine->id)
         //                                                         ->update(['employee_id' => $employee->id,'row'=>0]);
         //                 $last_emp_id= $employee->id;
@@ -3237,7 +3237,7 @@ class StaffWatchController extends Controller
                     //->where('id', $employee_id)
                     ->first();
 
-                if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+                if (isset($employee) && $employee->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
                     $checkEmp = StaffSequence::where('employee_id','!=',null)->where('row', $getStaffSequencesLine->row)->where('airport_id', $airport_id)->where('date', $date)->where('sla_id', '!=', null)->first();
                     //$checkEmp = StaffSequence::where('id', $getStaffSequence->id)->first();
                     if(isset($checkEmp) && $checkEmp->row == $getStaffSequence->row){
@@ -3270,7 +3270,7 @@ class StaffWatchController extends Controller
         //         ->where('id', $employee_id)
         //         ->first();
 
-        //     if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+        //     if (isset($employee) && $employee->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
         //         $getStaffSequences = StaffSequence::where('id', $getStaffSequence->id)
         //             ->update(['employee_id' => $employee_id, 'row' => 0]);
         //     } else {
@@ -3301,7 +3301,7 @@ class StaffWatchController extends Controller
                 ->where('id', $employee_id)
                 ->first();
 
-            if (isset($employee) && $employee->user->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
+            if (isset($employee) && $employee->staffAirlineServices()->where('service_id', $getStaffSequence->slaService->airlineSla->service_id)->where('airline_id', $airline_id)->exists()) {
                 $getStaffSequences = StaffSequence::where('id', $getStaffSequence->id)
                     ->update(['employee_id' => $employee_id, 'row' => 0]);
             } else {

@@ -6409,4 +6409,15 @@ class FlightWatchController extends Controller
         }
         return ajax_form_response('Unable to create the DIV flight', false, 'Unable to create the DIV flight');
     }
+
+    public function flightAwareJob(Request $request)
+    {
+        dispatch(new \App\Jobs\ProcessFlightAwareJob($request->id));
+    }
+
+    public function flightDataApiResponses(Request $request)
+    {
+        $records = \App\Models\Admin\FlightDataApiResponse::where('flight_id',$request->flightId)->get();
+        return view('partials.modals.flight_api_data_responses',['records' => $records]);
+    }
 }

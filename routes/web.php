@@ -19,6 +19,7 @@ use App\Http\Controllers\AssetsController;
 use App\Http\Controllers\FlightController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\RosterController;
+use App\Http\Controllers\SafetyController;
 use App\Http\Controllers\AirlineController;
 use App\Http\Controllers\AirportController;
 use App\Http\Controllers\CommentController;
@@ -28,6 +29,7 @@ use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\AircraftController;
 use App\Http\Controllers\HRM\UserController;
+use App\Http\Controllers\HtpasswdController;
 use App\Http\Controllers\AssetsInvController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DelayCodeController;
@@ -44,6 +46,7 @@ use App\Http\Controllers\OTPNetworkController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Api\ScrapperController;
 use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\HRM\DocumentController;
@@ -54,7 +57,6 @@ use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
-use App\Http\Controllers\autoDeploymentController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
@@ -62,50 +64,51 @@ use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\autoDeploymentController;
+
 use App\Http\Controllers\HRM\DepartmentController;
+
+
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
-
 use App\Http\Controllers\Admin\AttendaceController;
-
-
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
+
 use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
 use App\Http\Controllers\Admin\FlightWatchController;
-
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
+
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
 
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
+
+
 use App\Http\Controllers\Admin\PublicHolidayController;
 
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
-
-
 use App\Http\Controllers\Admin\LeaveHierarchyController;
-
 use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
+
+
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
-use App\Http\Controllers\HtpasswdController;
-
-
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-use App\Models\Admin\Airline;
+
+use App\Http\Controllers\ApiTestingController;
 
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
@@ -190,6 +193,9 @@ use App\Models\Admin\Airline;
 //         echo "</pre>";
 //     });
 
+Route::get('/flight-aware/{id}', [ApiTestingController::class, 'flightAware'])->name('flightAware');
+Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
+Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -398,6 +404,20 @@ Route::get('/get-flash-message', function () {
 // Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
 Route::get('/search-list-report', [RosterController::class, 'searchListReport'])->name('searchListReport');
 
+// Safety Routes
+Route::get('/Safety',[SafetyController::class,'index'])->name('safety.index');
+Route::get('/GetSafetyData',[SafetyController::class,'GetSafetyData'])->name('safety.getData');
+Route::post('/Safety',[SafetyController::class,'store'])->name('safety.store');
+Route::put('/Safety-Update/{id}',[SafetyController::class,'update'])->name('safety.update');
+Route::delete('/Safety-Delete',[SafetyController::class,'destroy'])->name('safety.delete');
+// Announcement Routes
+    
+Route::get('/announcement',[AnnouncementController::class,'index'])->name('announcement.index');
+Route::get('/Get-Position',[AnnouncementController::class,'getPosition'])->name('announcement.getPosition');
+Route::get('/Get-Announcement',[AnnouncementController::class,'getAnnouncementData'])->name('announcement.getAnnouncementData');
+Route::post('/announcement',[AnnouncementController::class,'store'])->name('announcement.store');
+Route::put('/announcement-update/{id}',[AnnouncementController::class,'update'])->name('announcement.update');
+Route::delete('/announcement-delete',[AnnouncementController::class,'destroy'])->name('announcement.delete');
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
 
@@ -470,12 +490,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']); 
     Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
+    Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
     Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
     Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
 
     Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
-    Route::view('/announcement', 'pages.apps.announcement.index');
+    // Route::view('/announcement', 'pages.apps.announcement.index');
     Route::view('/Safety', 'pages.apps.safety.index');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
     Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
@@ -1679,11 +1700,11 @@ Route::get('pairing_flight_numbers', function () {
     die("Done");
 });
 
-Route::get('/fn_sequences/{date}', function ($date) {
-    futureFlightSequenceByFlightNumber();
-    // flightSequenceByFlightNumber($date);
-    die("Done");
-});
+// Route::get('/fn_sequences/{date}', function ($date) {
+//     futureFlightSequenceByFlightNumber();
+//     // flightSequenceByFlightNumber($date);
+//     die("Done");
+// });
 
 Route::get('pairing_flight_verify', function () {
     flightNumberVerify();

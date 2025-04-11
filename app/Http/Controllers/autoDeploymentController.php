@@ -14,4 +14,9 @@ class autoDeploymentController extends Controller
     $output = shell_exec('bash /var/www/staging/deploy.sh 2>&1');
     return "<pre>$output</pre>";
   }
+  
+  public function npmdeploy(){
+    $output = shell_exec('bash /var/www/staging/npmdeploy.sh 2>&1');
+    return "<pre>$output</pre>";
+  }
 }

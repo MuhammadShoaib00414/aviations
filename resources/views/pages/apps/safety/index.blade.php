@@ -1,7 +1,10 @@
 <x-default-layout>
     @section('title')
-    Safety & Security
+        Safety & Security
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -19,9 +22,9 @@
     </div>
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
+            {{-- <div class="d-flex align-items-center position-relative my-1">
                 <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
+            </div> --}}
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -54,7 +57,7 @@
         </div>
     </div>
     <div class="data-table table-responsive">
-        <table class="table dataTable no-footer mt-4 tableStandard">
+        <table class="table dataTable no-footer mt-4 tableStandard" id="SafetyTable">
             <thead>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -65,7 +68,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                {{-- <tr>
                     <td>1</td>
                     <td>Runway Safety Protocol</td>
                     <td>Employees must wear reflective vests and
@@ -77,59 +80,8 @@
                             <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
                         </div>
                     </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Baggage Screening Update</td>
-                    <td>New X-ray machine calibration procedures are
-                        now in effect.</td>
-                    <td>2025-03-27</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Security Badge Policy</td>
-                    <td>All personnel must visibly display ID badges
-                        within restricted areas.</td>
-                    <td>2025-03-22</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Emergency Evacuation Drill</td>
-                    <td>Mandatory evacuation drill scheduled for all
-                        staff next week.</td>
-                    <td>2025-03-18</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>Tarmac Access Rules</td>
-                    <td>Only authorized vehicles allowed beyond the
-                        yellow line on tarmac.</td>
-                    <td>2025-03-10</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
+                </tr> --}}
+
             </tbody>
         </table>
     </div>
@@ -139,7 +91,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="ModelTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Safety
                     </h5>
@@ -148,36 +100,190 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Headline</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                <form action="" method="post" id="SafetyForm">
+                    @csrf
+                    <input type="hidden" id="SafetyId" name="SafetyId" value="">
+                    <input type="hidden" id="SafetyType" name="SafetyType" value="add">
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Headline</label>
+                                <div class="input-group">
+                                    <input required="" name="headline" id="headline" type="text"
+                                        autocomplete="off" class="input rounded" value="">
+                                    <span></span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Description</label>
-                            <div class="input-group">
-                                <textarea required="" type="text" autocomplete="off" class="input rounded" rows="2" value=""></textarea>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Description</label>
+                                <div class="input-group">
+                                    <textarea required="" name="description" id="description" type="text" autocomplete="off" class="input rounded"
+                                        rows="2" value=""></textarea>
+                                    <span></span>
+
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Published On</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Published On</label>
+                                <div class="input-group">
+                                    <input required="" name="published_date" id="published_date" type="text"
+                                        autocomplete="off" class="input rounded datepicker" value="">
+                                    <span></span>
+
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="button"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
-                </div>
+                    <div class="modal-footer pt-0">
+                        <button type="submit" id="BtnSubmit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+
             </div>
         </div>
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // Safety Data Fetch Here
+        $(document).ready(function() {
+            $('#SafetyTable').DataTable({
+                processing: true,
+                serverSide: true,
+                dom: 'lfrtip',
+                ajax: "{{ route('safety.getData') }}",
+                columns: [{
+                        data: null,
+                        name: 'id',
+                        render: function(data, type, row, meta) {
+                            return meta.row + 1;
+                        }
+                    },
+                    {
+                        data: 'headline',
+                        name: 'headline'
+                    },
+                    {
+                        data: 'description',
+                        name: 'description'
+                    },
+                    {
+                        data: 'published_date',
+                        name: 'published_date'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+        });
+
+
+        $(document).ready(function() {
+            $('#addNewSafety').on('hidden.bs.modal', function() {
+                $('#SafetyForm')[0].reset();
+                $('.text-danger').text('');
+                $('#SafetyType').val('add');
+                $('#SafetyId').val('');
+                $('#ModelTitle').html(function(_, html) {
+                    return html.replace(/[^<>]*$/, 'Add New Safety');
+                });
+
+                $("#BtnSubmit").prop("disabled", false);
+            });
+        })
+
+
+
+        // Safety Store & Update Here Request here
+
+        $("#SafetyForm").submit(function(event) {
+            event.preventDefault();
+            let element = $(this);
+            let SafetyType = $('#SafetyType').val();
+            let SafetyId = $('#SafetyId').val();
+            let ActionMethod = SafetyType === 'add' ? 'POST' : 'PUT';
+            let ActionUrl = SafetyType === 'add' ? '{{ route('safety.store') }}' :
+                '{{ route('safety.update', '') }}/' + SafetyId;
+            $("#BtnSubmit").prop("disabled", true);
+
+            $.ajax({
+                url: ActionUrl,
+                type: ActionMethod,
+                data: element.serializeArray(),
+                dataType: 'json',
+                success: function(response) {
+                    $('#flash-message-container').html(response.flasher);
+                    $("#BtnSubmit").prop("disabled", false);
+
+
+                    if (response['status'] === true) {
+
+                        $('#addNewSafety').modal('hide');
+                        $('#SafetyTable').DataTable().ajax.reload(null, false);
+
+                    } else {
+                        let errors = response['errors'];
+                        $.each(errors, function(key, value) {
+                            let inputField = $(`[id=${key}]`);
+                            inputField.addClass('is-invalid');
+                            inputField.siblings('span').addClass('text-danger').text(value[0]);
+                        });
+                    }
+
+                }
+            })
+
+        })
+
+        // Safety Edit Here
+
+        $("#SafetyTable").on('click', '.editBtn', function() {
+            let id = $(this).data('id');
+            const rowData = $('#SafetyTable').DataTable().row($(this).closest('tr')).data();
+            $('#headline').val(rowData.headline);
+            $('#description').val(rowData.description);
+            $('#published_date').val(rowData.published_date);
+            $('#SafetyId').val(rowData.id);
+            $('#SafetyType').val("edit");
+            $('#ModelTitle').html(function(_, html) {
+                return html.replace(/[^<>]*$/, 'Edit Safety');
+            });
+            $('#addNewSafety').modal('show');
+            
+        });
+
+        // Safety Delete Here
+
+        $("#SafetyTable").on('click', '.deleteBtn', function() {
+            let id = $(this).data('id');
+
+            if (confirm("Are you sure you want to delete this?")) {
+                $.ajax({
+                    url: '{{ route('safety.delete') }}',
+                    type: 'DELETE',
+
+                    data: {
+                        id: id,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+                        $('#SafetyTable').DataTable().ajax.reload(null, false);
+                    },
+                    error: function(xhr) {
+                        alert("Error Deleting Safety")
+                    }
+                });
+            }
+        });
+    </script>
+
 </x-default-layout>
