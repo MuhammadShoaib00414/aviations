@@ -45,6 +45,7 @@ use App\Traits\FlightCalculations;
 use App\Models\StaffAirport;
 use GuzzleHttp\Promise;
 use Carbon\CarbonPeriod;
+use GuzzleHttp\Exception\RequestException;
 use Illuminate\Auth\Access\Gate;
 
 function renderModuleRow($module)
@@ -10821,6 +10822,62 @@ if (!function_exists('getDuesseldorfAirportData')) {
     }
 }
 
+
+
+if (!function_exists('getStuttgartAirportData')) {
+    function getStuttgartAirportData($date, $flightNumber, $flightType)
+    {
+       
+        // Determine the correct API endpoint based on flight type
+        $url = ($flightType === 'arrival')
+            ? "https://www.stuttgart-airport.com/umbraco/api/ArrivalFlights/GetAll"
+            : "https://www.stuttgart-airport.com/umbraco/api/DepartureFlights/GetAll";
+
+        try {
+            $client = new Client();
+            $response = $client->get($url, [
+                'query' => [
+                    'culture' => 'en',
+                    'limit' => 0,
+                    'currentonly' => 'false'
+                ]
+            ]);
+// dd($response);
+            $flights = json_decode($response->getBody()->getContents(), true);
+
+            // Loop through the flights to find a match
+            foreach ($flights as $flight) {
+                // dd( trim($flight['airlineCode']) . trim($flight['flightNumber']) );
+                $planDate = \DateTime::createFromFormat('l, j. F Y', $flight['planDate']);
+                $flight['planDate'] = $planDate->format('Y-m-d');
+             
+                if (
+                    isset($flight['planDate'], $flight['flightNumber'], $flight['airlineCode']) &&
+                    trim($flight['planDate']) == $date &&
+                    trim($flight['airlineCode']) . trim($flight['flightNumber']) == $flightNumber
+                ) {
+                    return [
+                        'terminal' => $flight['terminal'] ?? '',
+                        'gate' => $flight['gate'] ?? '', // Gate is not in response, set as empty
+                        'type' => ($flightType === 'arrival') ? 'arrivals' : 'departures'
+                    ];
+                }
+            }
+
+            // If no matching flight is found
+            return [
+                'terminal' => '',
+                'gate' => '',
+                'type' => ($flightType === 'arrival') ? 'arrivals' : 'departures'
+            ];
+        } catch (RequestException $e) {
+            return [
+                'error' => 'Failed to fetch flight data',
+                'message' => $e->getMessage()
+            ];
+        }
+    }
+}
 // Example usage:
 
 

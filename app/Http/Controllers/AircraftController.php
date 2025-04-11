@@ -411,7 +411,7 @@ class AircraftController extends Controller
             // Delete existing class records for the aircraft
             AircraftClass::where('aircraft_id', $aircraft->id)->delete();
 
-            // Save or update class-specific details
+            // Save or update class-specific detailsstoreUploadAircraft
             foreach ($classes as $classType => $classData) {
                 if (!empty($classData['capacity'])) { // Save only if class has data
                     $aircraftClass = new AircraftClass();
@@ -581,12 +581,8 @@ class AircraftController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
-
         if ($request->ajax()) {
-
             $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])->where('type', 'operator')->get();
-
-
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('airline_name', function ($row) {
@@ -807,10 +803,6 @@ class AircraftController extends Controller
                     'cabin_configuration' => $cabin_configuration,
                 ]
             );
-
-
-
-
             $aircraft[] = [
                 'name' => $name ?? '',
                 'iata' => $iata ?? '',

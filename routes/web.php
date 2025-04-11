@@ -105,7 +105,7 @@ use App\Http\Controllers\HtpasswdController;
 
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-
+use App\Models\Admin\Airline;
 
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
@@ -287,6 +287,7 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
 
 
+
 Route::get('get-frankfort-airport-data', function () {
     
     //BA903
@@ -328,6 +329,21 @@ Route::get('get-duesseldorf-airport-data', function () {
     return($flights);
     // echo "</pre>";
 });
+
+Route::get('get-stuttgart-airport-data', function () {
+    
+    //sk1655
+    //sk1656
+
+    // arrivals
+    //departures
+    $flights = getstuttgartAirportData("2025-03-26", "SK1656", "departure");
+
+    // echo "<pre>";
+    return($flights);
+    // echo "</pre>";
+});
+
 
 Route::get('scrapper', function () {
     $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
