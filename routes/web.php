@@ -370,7 +370,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         return view('home');  // Protected page after both authentications
     });
 
-   
+
 Route::post('/update-fcm-token', [UserController::class, 'updateFcmToken'])
     ->middleware('auth');
 
@@ -488,7 +488,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // });
 
 
-    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']); 
+    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
     Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
     Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
@@ -1282,6 +1282,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
          Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change-delete')->middleware('can:Bulk Change View');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
+        Route::delete('/airline-aircraft/delete/{id}', [AirlineController::class, 'airlineAircraftDelete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
+
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');
         Route::delete('/delete-aircraft_id/{id}', [AircraftController::class, 'deleteAircraftIdFromFlight'])->middleware('can:Show Flight Delete');

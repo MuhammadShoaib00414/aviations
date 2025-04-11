@@ -71,7 +71,7 @@
                             </select>
                         </div>
                     </div>
-                 
+
                     <div class="col">
                         <div>
                             <label class=" fs-7 my-0 ms-lg-9">From</label>
@@ -89,7 +89,7 @@
                         <input class="datetimepicker-input input  rounded h-25px" id="to_date">
                     </div>
                     <div class="col mt-3">
-                        <button type="submit" class="submitButton float-end mb-0">Submit</button>
+                        <button type="submit" class="rosterBtn submitButton float-end mb-0">Submit</button>
                     </div>
                 </div>
             </form>
@@ -433,6 +433,7 @@
     });
 
     $(document).ready(function() {
+
         $('#dateRangeForm').submit(function(e) {
             e.preventDefault();
 
@@ -442,13 +443,15 @@
             var formDate = $('#from_date').val();
             var toDate = $('#to_date').val();
 
+
             // Get form data
             var formData = {
                 from_date: formDate,
                 to_date: toDate,
                 year: year,
                 month: month,
-                period: period
+                period: period,
+                staff_id: {{ $edit_user_id }}
             };
 
 

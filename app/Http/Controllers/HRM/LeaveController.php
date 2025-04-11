@@ -176,6 +176,7 @@ class LeaveController extends Controller
     }
     public function store(Request $request)
     {
+
 //         dd($request->all());
         // if (\Auth::user()->can('Create Leave')) {
         $validator = \Validator::make(
@@ -1750,12 +1751,20 @@ class LeaveController extends Controller
     // Pending Leaves
     public function pendingLeaves(Request $request)
     {
+//        dd($request->all());
 
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
 
         // Role checks
         $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
@@ -1880,8 +1889,16 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
         $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
 
 
@@ -1965,7 +1982,14 @@ class LeaveController extends Controller
     // InLine Leaves
     public function inLineLeaves(Request $request)
     {
-        $user = auth()->user();
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+        }
 
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
@@ -2045,8 +2069,17 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
 
         // Role checks
         $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
@@ -2164,8 +2197,16 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
 
         // Role checks
         $final_approver = LeaveApproval::where('final_approver', $userId)->exists();
@@ -2283,7 +2324,17 @@ class LeaveController extends Controller
     {
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
-        $user = auth()->user();
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+
+        }
+
 
         $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
             $query->where('leave_approved_by', $user->id)
@@ -2347,8 +2398,17 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
+
 
         // Check if user is involved in approvals
         $currentApproval = LeaveApproval::where('leave_approved_by', $userId)->exists();
