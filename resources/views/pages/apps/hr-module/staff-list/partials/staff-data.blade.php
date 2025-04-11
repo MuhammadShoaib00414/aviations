@@ -221,29 +221,7 @@
         //         ],
 
         //     });
-        //     // Export to CSV
-        //     $('.exportCsv').on('click', function() {
-        //         staffList.button('.buttons-csv').trigger(); // Trigger CSV export
-        //     });
-
-        //     // Export to Excel
-        //     $('.exportExcel').on('click', function() {
-        //         staffList.button('.buttons-excel').trigger(); // Trigger Excel export
-        //     });
-
-        //     // Export to PDF
-        //     $('.exportPdf').on('click', function() {
-        //         staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
-        //     });
-
-        //     // Trigger Copy to Clipboard
-        //     $('.copyToClipboard').on('click', function() {
-        //         staffList.button('.buttons-copy').trigger();
-        //     });
-
         // });
-
-
     $(document).ready(function() {
         var staffList = $('#employeeTable').DataTable({
             processing: true,
@@ -264,15 +242,25 @@
             order: []
 
         });
+                    // Export to CSV
+            $('.exportCsv').on('click', function() {
+                staffList.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                staffList.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                staffList.button('.buttons-copy').trigger();
+            });
     });
-
-
-
-
-
-
-
-
-
     </script>
 @endpush
