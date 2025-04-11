@@ -122,6 +122,9 @@
                 ajax: {
                     url: "{{ url('staff-equipment.data') }}",
                     type: "GET",
+                    data: function (d) {
+                        d.staff_id = "{{ $edit_user_id }}";
+                    },
                 },
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},

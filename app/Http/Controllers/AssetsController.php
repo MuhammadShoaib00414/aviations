@@ -882,10 +882,9 @@ if(!$request->input('allocate_now')){
 
     public function getUserProfileAssets(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+        $user_id =  $request->staff_id;
 
-        $assets = AssetAssignment::where('employee_id', $employee_id)
+        $assets = AssetAssignment::where('employee_id', $user_id)
             ->with(['asset', 'asset.assetType'])
             ->get();
 

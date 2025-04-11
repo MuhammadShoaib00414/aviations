@@ -610,6 +610,8 @@
                     data: function(d) {
                         d.from_date = $('input[name="from_date"]').val();
                         d.to_date = $('input[name="to_date"]').val();
+                        d.staff_id = "{{ $edit_user_id }}";
+
                     }
 
                 },
@@ -709,6 +711,7 @@
                     data: function (d) {
                         d.from_date = $('input[name="from_date"]').val();
                         d.to_date = $('input[name="to_date"]').val();
+                        d.staff_id = "{{ $edit_user_id }}";
                     }
                 },
                 columns: [{
@@ -806,6 +809,7 @@
                     data: function (d) {
                         d.from_date = $('input[name="from_date"]').val();
                         d.to_date = $('input[name="to_date"]').val();
+                        d.staff_id = "{{ $edit_user_id }}";
                     }
                 },
                 columns: [{
@@ -903,6 +907,7 @@
                     data: function (d) {
                         d.from_date = $('input[name="from_date"]').val();
                         d.to_date = $('input[name="to_date"]').val();
+                        d.staff_id = "{{ $edit_user_id }}";
                     }
                 },
                 columns: [{
@@ -1001,6 +1006,7 @@
                     data: function (d) {
                         d.from_date = $('input[name="from_date"]').val();
                         d.to_date = $('input[name="to_date"]').val();
+                        d.staff_id = "{{ $edit_user_id }}";
                     }
                 },
                 columns: [{
@@ -1098,6 +1104,7 @@
                     data: function (d) {
                         d.from_date = $('input[name="from_date"]').val();
                         d.to_date = $('input[name="to_date"]').val();
+                        d.staff_id = "{{ $edit_user_id }}";
                     }
                 },
                 columns: [{
@@ -1189,6 +1196,7 @@
                     data: function (d) {
                         d.from_date = $('input[name="from_date"]').val();
                         d.to_date = $('input[name="to_date"]').val();
+                        d.staff_id = "{{ $edit_user_id }}";
                     }
                 },
                 columns: [{
