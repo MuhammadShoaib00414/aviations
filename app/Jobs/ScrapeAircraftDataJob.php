@@ -107,6 +107,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
                         'mvt_name' => $mvt_name,
                         'airline_id' => $airline_id,
                         'aircraft_type_id' => $aircraftType->id,
+                        'hex_code' => $row['hexaId'],
                     ]
                 );
             }
