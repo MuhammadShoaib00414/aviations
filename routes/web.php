@@ -1320,6 +1320,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
+        Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
         // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
