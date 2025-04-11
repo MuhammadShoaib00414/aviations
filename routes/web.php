@@ -296,7 +296,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         return view('home');  // Protected page after both authentications
     });
 
-   
+
 Route::post('/update-fcm-token', [UserController::class, 'updateFcmToken'])
     ->middleware('auth');
 
@@ -337,7 +337,7 @@ Route::post('/Safety',[SafetyController::class,'store'])->name('safety.store');
 Route::put('/Safety-Update/{id}',[SafetyController::class,'update'])->name('safety.update');
 Route::delete('/Safety-Delete',[SafetyController::class,'destroy'])->name('safety.delete');
 // Announcement Routes
-    
+
 Route::get('/announcement',[AnnouncementController::class,'index'])->name('announcement.index');
 Route::get('/Get-Position',[AnnouncementController::class,'getPosition'])->name('announcement.getPosition');
 Route::get('/Get-Announcement',[AnnouncementController::class,'getAnnouncementData'])->name('announcement.getAnnouncementData');
@@ -414,7 +414,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // });
 
 
-    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']); 
+    Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
     Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
     Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
     Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
@@ -1244,6 +1244,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
+        Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
         // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
