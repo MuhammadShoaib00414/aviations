@@ -295,7 +295,7 @@ Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFligh
 
 
 Route::get('get-frankfort-airport-data', function () {
-    
+
     //BA903
     //EI657
 
@@ -309,7 +309,7 @@ Route::get('get-frankfort-airport-data', function () {
 });
 
 Route::get('get-hamburg-airport-data', function () {
-    
+
     //BA903
     //EI657
 
@@ -323,7 +323,7 @@ Route::get('get-hamburg-airport-data', function () {
 });
 
 Route::get('get-duesseldorf-airport-data', function () {
-    
+
     //EI693
     //EI698
 
@@ -337,7 +337,7 @@ Route::get('get-duesseldorf-airport-data', function () {
 });
 
 Route::get('get-stuttgart-airport-data', function () {
-    
+
     //sk1655
     //sk1656
 
@@ -411,7 +411,7 @@ Route::post('/Safety',[SafetyController::class,'store'])->name('safety.store');
 Route::put('/Safety-Update/{id}',[SafetyController::class,'update'])->name('safety.update');
 Route::delete('/Safety-Delete',[SafetyController::class,'destroy'])->name('safety.delete');
 // Announcement Routes
-    
+
 Route::get('/announcement',[AnnouncementController::class,'index'])->name('announcement.index');
 Route::get('/Get-Position',[AnnouncementController::class,'getPosition'])->name('announcement.getPosition');
 Route::get('/Get-Announcement',[AnnouncementController::class,'getAnnouncementData'])->name('announcement.getAnnouncementData');
@@ -1282,7 +1282,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
          Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change-delete')->middleware('can:Bulk Change View');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
-        Route::delete('/airline-aircraft/delete/{id}', [AirlineController::class, 'airlineAircraftDelete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
+        Route::delete('/airline-aircraft/delete/{id}', [AirlineController::class, 'airlineAircraftDelete'])->middleware('can:Aircraft Registration Delete');
 
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');
