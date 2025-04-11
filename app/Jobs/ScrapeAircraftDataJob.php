@@ -104,6 +104,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
                     [
                         'name' => $row['registration'],
                         'iata_code' => $mvt_name,
+                        'mvt_name' => $mvt_name,
                         'airline_id' => $airline_id,
                         'aircraft_type_id' => $aircraftType->id,
                     ]
