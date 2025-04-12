@@ -13,18 +13,14 @@
             </ul>
         </div>
     </div>
-    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewSafety">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Safety & Security
-        </button>
-    </div>
+ 
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            {{-- <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div> --}}
+        <div class="add-button col mt-2 text-md-start">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                data-bs-target="#addNewSafety">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Safety & Security
+            </button>
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -68,20 +64,6 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- <tr>
-                    <td>1</td>
-                    <td>Runway Safety Protocol</td>
-                    <td>Employees must wear reflective vests and
-                        follow marshaling signals strictly.</td>
-                    <td>2025-04-01</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr> --}}
-
             </tbody>
         </table>
     </div>
@@ -177,6 +159,7 @@
                     {
                         data: 'action',
                         name: 'action',
+                        class: 'text-center',
                         orderable: false,
                         searchable: false
                     }
