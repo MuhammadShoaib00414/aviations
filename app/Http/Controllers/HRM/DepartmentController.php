@@ -14,6 +14,8 @@ use App\Models\HRM\Condition;
 use Flasher\Laravel\Facade\Flasher;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
+use Yajra\DataTables\Facades\DataTables;
+use Spatie\Permission\Models\Role as ModelsRole;
 
 class DepartmentController extends Controller
 {
@@ -44,6 +46,7 @@ class DepartmentController extends Controller
 
     public function store(Request $request)
     {
+
         $request->validate([
             'name' => 'required|string|max:255',
             'library' => 'nullable|boolean',
@@ -268,5 +271,103 @@ class DepartmentController extends Controller
             'name' => $condition->name,
             'message' => 'Condition Successfully updated!'
         ]);
+    }
+
+
+    public function HRSetting(Request $request){
+        $departments = Department::get();
+        $roles = ModelsRole::all();
+
+        return view('pages.apps.hr-module.setting.index', compact('departments','roles'));
+    }
+
+    public function departmentData(Request $request)
+    {
+        $departments = Department::get();
+//        dd($departments);
+
+
+        return DataTables::of($departments)
+            ->addIndexColumn()
+            ->addColumn('name', function ($row) {
+                return $row->name ?? '-';
+            })
+            ->addColumn('abbr', function ($row) {
+                return $row->abbr ?? '-';
+            })
+
+            ->addColumn('staff_count', function ($row) {
+                return $row->employees->count() ?? 0;
+            })
+
+            ->addColumn('sub_department', function ($row) {
+                if ($row->sub_department == '1') {
+                    return '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                     class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                    <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+                </svg>';
+                } else {
+                    return '<i style="color: #ff0000;"><span class="">x</span></i>';
+                }
+            })
+
+            ->addColumn('library', function ($row) {
+                if ($row->library) {
+                    return '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                     class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                    <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+                </svg>';
+                } else {
+                    return '<i style="color: #ff0000;"><span class="">x</span></i>';
+                }
+            })
+
+            ->addColumn('last_updated', function ($row) {
+                return $row->updated_at
+                    ? date('d-M-y H:i', strtotime($row->updated_at))
+                    : '-';
+            })
+            ->addColumn('action', function ($row) {
+                $buttons = '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">';
+
+                if (auth()->user()->can('Department Organization View')) {
+                    $buttons .= '<a href="' . url('organisation-department/' . $row->id) . '">
+                        <button type="button" class="blueBtn h-25px rounded-start">Organisation</button>
+                     </a>';
+                }
+
+                if (auth()->user()->can('Department Edit')) {
+                    $buttons .= '<button type="button" class="editBtn depEditBtn h-25px w-65px" data-id="' . $row->id . '">Edit</button>';
+                }
+
+                if ($row->sub_department) {
+                    $buttons .= '<button type="button" class="bg-primary-active text-white border-0"
+                          data-bs-toggle="modal" data-bs-target="#subDepartment"
+                          data-department-id="' . $row->id . '">Sub-Department</button>';
+                }
+
+                if (auth()->user()->can('Department Position View')) {
+                    $buttons .= '<a href="' . url('positions-department/' . $row->id) . '">
+                        <button type="button" class="greenBtn h-25px w-65px">Positions</button>
+                     </a>';
+                }
+
+                if (auth()->user()->can('Department Delete')) {
+
+                    $buttons .= '<button type="button" class="deleteBtn depDelete h-25px rounded-end w-65px"
+                                    data-id="' . $row->id . '"
+                                    data-name="' . e($row->name) . '">Delete
+                                 </button>';
+                }
+
+                $buttons .= '</div>';
+
+                return $buttons;
+            })
+
+            ->rawColumns(['library', 'sub_department', 'action']) // or whatever columns contain HTML
+
+
+            ->make(true);
     }
 }
