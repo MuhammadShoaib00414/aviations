@@ -4130,8 +4130,8 @@ class StaffWatchController extends Controller
     public function send(Request $request)
     {
         $user = User::find($request->user_id); // or auth()->user()
-        $device_token = $user->fcm_token;
-        // $device_token= 'eNvl_-NE_CxIpn7W6QGR6_:APA91bHiu5VOR2xESIHCJumQ-89P9kIJLKxZsg9EWrtEXad_yd5YQ-IA9TX4fm4uPdIe0_IfEUsZrDBqniBUeAtLFN4MLijunVVbRzCyJjMJU40fHVBPMCE';        
+        //$device_token = $user->fcm_token;
+         $device_token= 'e0oBJJSgH_DycZCTYYtNtN:APA91bHh09sCjEf75sK5-OGh-PrRC4DzgOqOOyybY5u62VNISdVKFOhFt9BfqwH3pjNpwPgu7kj0Jly8CY3bzW4vbVDIbadQ9IjOpnlWfyvioygwKhdtJsU';        
         $response = $this->firebaseService->sendNotification('Hello Users', 'This is a test notification for all users.',$device_token);
         return response()->json($response);
     }
