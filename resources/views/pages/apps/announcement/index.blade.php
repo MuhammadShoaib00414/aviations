@@ -2,6 +2,20 @@
     @section('title')
         Announcement
     @endsection
+    <style>
+        /* Wrap text for Departments column (adjust nth-child index based on your column order) */
+        #AnnouncementTable td:nth-child(5),
+        #AnnouncementTable td:nth-child(6) {
+            white-space: normal !important;
+            word-break: break-word;
+        }
+
+        /* Optional: wrap headers too, if needed */
+        #AnnouncementTable th:nth-child(5),
+        #AnnouncementTable th:nth-child(6) {
+            white-space: normal !important;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
     </div>
@@ -131,22 +145,27 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Station</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" name="station_id" id="station_id"
-                                        class="input rounded h-25px">
-                                        <option> </option>
+                                    <select autocomplete="off" name="station_id[]" id="station_id"
+                                        class="input rounded h-25px" data-close-on-select="false"
+                                        data-placeholder="Select Airport" data-allow-clear="true"
+                                        multiple="multiple">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($airports as $airport)
                                             <option value={{ $airport->id }}>{{ $airport->iata_code }}</option>
                                         @endforeach
                                     </select>
-                                    <span></span>
                                 </div>
+                                <span></span>
+
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" multiple="multiple" name="department_id[]"
-                                        id="department_id" class="input rounded h-25px">
-                                        {{-- <option> </option> --}}
+                                        id="department_id" class="input rounded h-25px"
+                                        data-placeholder="Select Department" data-close-on-select="false"
+                                        data-allow-clear="true">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}">{{ $department->name }}</option>
                                         @endforeach
@@ -158,7 +177,11 @@
                                 <label class="w-175px">Position</label>
                                 <div class="input-group">
                                     <select autocomplete="off" disabled multiple="multiple" name="position_id[]"
-                                        id="position_id" class="input rounded h-25px" style="display:none;">
+                                        id="position_id" class="input rounded h-25px" style="display:none;"
+                                        data-placeholder="Select Position" data-close-on-select="false"
+                                        data-allow-clear="true">
+                                        <option value="select-all" data-department="select-all">Select All</option>
+
                                         @foreach ($positions as $position)
                                             <option value="{{ $position->id }}"
                                                 data-department="{{ $position->department_id }}">
@@ -202,6 +225,19 @@
                 closeOnSelect: false,
             })
 
+            $('#department_id').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                        'selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
             $('#department_id').on('change', function() {
                 const $select = $(this);
                 const allOptions = $select.find('option:not([value="select-all"])');
@@ -230,15 +266,73 @@
             });
 
 
-            $('#station_id').select2({
-                dropdownParent: $('#addNewAnnouncement'),
-            })
+            // $('#station_id').select2({
+            //     dropdownParent: $('#addNewAnnouncement'),
+            // })
+
+
+            $(document).ready(function() {
+
+                $('#station_id').select2({
+                    dropdownParent: $('#addNewAnnouncement'),
+
+                    dropdownAutoWidth: true,
+                    closeOnSelect: false
+                });
+
+                $('#station_id').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                            'selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#station_id').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text(
+                            "Unselect All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    }
+                });
+            });
+
+
 
             $('#position_id').select2({
                 dropdownParent: $('#addNewAnnouncement'),
             })
 
+            $('#position_id').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
 
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                        'selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
 
             $('#position_id').on('change', function() {
                 const $select = $(this);
@@ -379,6 +473,8 @@
 
                     } else {
                         let errors = response['errors'];
+                        $("#BtnSubmit").prop("disabled", false);
+
                         $.each(errors, function(key, value) {
                             let inputField = $(`[id=${key}]`);
                             inputField.addClass('is-invalid');
@@ -387,6 +483,7 @@
                     }
 
                 }
+                
             })
 
         })
@@ -399,6 +496,8 @@
                 serverSide: true,
                 dom: "lfrtip",
                 scrollX: true,
+                autoWidth: true, // 🔥 helps with sizing
+
                 ajax: '{{ route('announcement.getAnnouncementData') }}',
                 columns: [{
                         data: null,

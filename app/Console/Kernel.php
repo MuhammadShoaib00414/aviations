@@ -27,7 +27,8 @@ class Kernel extends ConsoleKernel
         // $schedule->command('send:license-reminders')->daily();
         // $schedule->command('send:license-reminders')->everyFiveMinutes();
         // $schedule->command('auto-timeout:employees')->hourly();
-        $schedule->command('email:check')->everyMinute();
+        $schedule->command('email:check')->everyTwoMinutes();
+        $schedule->command('update:expired-announcements')->daily();
 
         $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
@@ -45,23 +46,27 @@ class Kernel extends ConsoleKernel
         if (config('app.url') == "https://dh.avsysdev.com") {
             $schedule->command('app:flight-aware-s-d-t15-min')->everyMinute();
             $schedule->command('app:flight-aware-s-a-t15-min')->everyTwoMinutes();
+        } else {
+
+            $schedule->command('app:update-missing-data')->everyMinute();
+            $schedule->command('app:update-flight-s-t-d15-min-data')->everyMinute();
+            $schedule->command('app:update-std-one-hour-data')->everyThreeMinutes();
+            $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
+            
+            $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
+            $schedule->command('app:update-missing-data-easyjet')->everyFiveMinutes();
         }
         
         $schedule->command('app:flight-data-by-aircraft-reg')->everyTwoMinutes();
 
-        $schedule->command('app:update-missing-data')->everyMinute();
-        $schedule->command('app:update-flight-s-t-d15-min-data')->everyMinute();
-        $schedule->command('app:update-std-one-hour-data')->everyThreeMinutes();
-        $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
 
 
         // $schedule->command('app:send-atd-email')->everyTwoMinutes();
-        $schedule->command('app:flight-data-by-aircraft-reg-7-days')->everyMinute(); //7-03-2025 Done
+        $schedule->command('app:flight-data-by-aircraft-reg-7-days')->everyThreeMinutes(); //7-03-2025 Done
 
         // $schedule->command('app:update-schedule-missing-data')->everyMinute(); //7-03-2025
         // $schedule->command('app:update-missing-two-sector-data '.date('Y-m-d'))->everyMinute();
         $schedule->command('app:adjust-flight-timings')->everyMinute();
-        $schedule->command('app:update-missing-data-easyjet')->everyFiveMinutes();
         // $schedule->command('app:etd-adjust-flight-timings')->everyMinute();
 
         $schedule->command('app:update-flight-numbers')->everyThirtyMinutes();
@@ -77,7 +82,6 @@ class Kernel extends ConsoleKernel
 
         // $schedule->command('send:delay-notifications')->everyMinute();
 
-        $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
 
     }
 

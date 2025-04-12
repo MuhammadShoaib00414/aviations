@@ -196,6 +196,7 @@ use App\Http\Controllers\ApiTestingController;
 Route::get('/flight-aware/{id}', [ApiTestingController::class, 'flightAware'])->name('flightAware');
 Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
 Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
+Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -1320,6 +1321,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
+        Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
         Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');

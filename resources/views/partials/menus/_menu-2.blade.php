@@ -173,9 +173,10 @@
     }
         
     });
-    
+    window.open(url, '_blank');
+
     // Navigate to URL
-    window.location.href = url;
+    // window.location.href = url;
 }
 
     function formatNotificationDate(createdAt) {

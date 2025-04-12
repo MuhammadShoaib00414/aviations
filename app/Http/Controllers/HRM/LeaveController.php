@@ -275,7 +275,6 @@ class LeaveController extends Controller
                 $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->first();
                 // Fetch employees in those positions
 
-
                 //  dd($employees);
                 // Check if any employee is null
                 if (!$employee1) {
@@ -305,18 +304,21 @@ class LeaveController extends Controller
                 $leaveApproval->save();
 
                 $employees = collect([
-                    HRMEmployee::where('designation_id', $leave_override->id)->first(),
 
                     HRMEmployee::where('designation_id', $leave_approved_by->id)->first(),
-                ])->filter()->unique('user_id');
+                    HRMEmployee::where('designation_id', $leave_override->id)->first()
+
+                ])->filter()->unique('id');
+                // dd($employees);
 
                 foreach ($employees as $employee) {
                     $Nuser = User::where('id', $employee->user_id)->first();
                     $username = auth()->user()->name;
 
                     if ($Nuser && $Nuser->fcm_token) {
-                        $message = "{$username} has applied for leave from {$request->start_dates} to {$request->end_dates}";
+                        // dd($employee->user_id,$Nuser);
 
+                        $message = "{$username} has applied for leave from {$request->start_dates} to {$request->end_dates}";
                         // Send Firebase notification
                         $this->firebaseService->sendNotification('Leave Management', $message, $Nuser->fcm_token);
 
@@ -765,6 +767,48 @@ class LeaveController extends Controller
                 $leaveApproval = LeaveApproval::where('leave_id', $leave->id)->first();
 
                 $currentEmployee = HRMEmployee::where('user_id', Auth::user()->id)->first();
+                $user = auth()->user();
+                $device_token = $user->fcm_token;
+                $message = 'You have updated your leave.';
+                $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+
+                Notification::create([
+                    'user_id' => auth()->id(),
+                    'title' => 'Leave Management',
+                    'notification' => $message,
+                    'url' => url('/hr/profileview/' . encrypt($currentEmployee->id)) .'#my_leave_information',
+                    'document' => null,
+                ]);
+
+                
+
+                $targets = [
+                    $leaveApproval->leave_approved_by,
+                    $leaveApproval->leave_override,
+                ];
+                
+                foreach ($targets as $userId) {
+                    $hrmEmployee = HRMEmployee::where('user_id', $userId)->first();
+                
+                    if ($hrmEmployee) {
+                        $user = User::find($hrmEmployee->user_id);
+                        if ($user && $user->fcm_token) {
+                            $device_token = $user->fcm_token;
+                            $message = "{$currentEmployee->name} has updated leave.";
+                
+                            $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+                
+                            Notification::create([
+                                'user_id' => $hrmEmployee->user_id,
+                                'title' => 'Leave Management',
+                                'notification' => $message,
+                                'url' => url('/hr/leave-management') . '#tabLeaveRequest-pendingLeaves',
+                                'document' => null,
+                            ]);
+                        }
+                    }
+                }
+
 
                 if ($existingRecordLeave) {
                     // Update the status to 'Pending' if the leave record exists
@@ -1015,6 +1059,7 @@ class LeaveController extends Controller
                 // For First Approval user
                 $message = "You requested {$employee_detail->name} to change leave.";
                 $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+                
                 Notification::create([
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
@@ -1023,7 +1068,7 @@ class LeaveController extends Controller
                     'document' => null,
                 ]);
                 // For Aprroved Request user
-                $message_enduser = "You have requested to change your leave.";
+                $message_enduser = "{$user->name} has asked you to update your leave.";
                 $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
                 Notification::create([
                     'user_id' => $end_employee_details->id,
@@ -1066,7 +1111,7 @@ class LeaveController extends Controller
                     'document' => null,
                 ]);
                 // For Aprroved Request user
-                $message_enduser = "You have requested to change your leave.";
+                $message_enduser = "{$user->name} has asked you to update your leave.";
                 $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
                 Notification::create([
                     'user_id' => $end_employee_details->id,
@@ -1112,7 +1157,7 @@ class LeaveController extends Controller
             ]);
 
             // For Aprroved Request user
-            $message_enduser = "You have requested to change your leave.";
+            $message_enduser = "{$user->name} has asked you to update your leave.";
             $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
             Notification::create([
                 'user_id' => $end_employee_details->id,

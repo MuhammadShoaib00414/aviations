@@ -83,6 +83,7 @@
                 if (token) {
                     // Check if token is already saved (prevent duplicate API calls)
                     const lastSavedToken = localStorage.getItem('fcmToken');
+                    console.log(token);
                     if (lastSavedToken === token) {
                         return;
                     }
