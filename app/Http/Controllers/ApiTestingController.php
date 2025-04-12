@@ -10,10 +10,10 @@ class ApiTestingController extends Controller
 
     public function flightAware($flightId)
     {
-        $callFrom   =   'UpdateMissingData';
-            updateFlight($flightId,$callFrom);
+        // $callFrom   =   'UpdateMissingData';
+        //     updateFlight($flightId,$callFrom);
             
-        // flightAware15Min($flightId,'fr_status',1);
+        flightAware15Min($flightId,'fr_status',1);
     }
 
     public function flightSequences($date)
@@ -26,10 +26,24 @@ class ApiTestingController extends Controller
         futureFlightSequenceByFlightNumber();
     }
 
-    
-//     Route::get('/fn_sequences/{date}', function ($date) {
-//     futureFlightSequenceByFlightNumber();
-//     die("Done");
-// });
+    public function syncAircraftTypes()
+    {
+        $aircraftTypes =  \App\Models\Admin\AircraftType::all();
+        foreach ($aircraftTypes as $key => $aircraftType) {
+            $mat = \App\Models\Admin\MasterAircraftType::where(['icao'=>$aircraftType->icao,'iata' =>$aircraftType->iata_name])->first();
+            if (!empty($mat)) {
+                $aircraftType->update(['aircraft_type_master_id' => $mat->id]);
+            } else {
+                $mat = \App\Models\Admin\MasterAircraftType::create([
+                    'name'=>$aircraftType->name,
+                    'icao'=>$aircraftType->icao,
+                    'iata' =>$aircraftType->iata_name
+                ]);
+                if (!empty($mat)) {
+                    $aircraftType->update(['aircraft_type_master_id' => $mat->id]);
+                }
+            }
+        }
+    }
 
 }
