@@ -1059,6 +1059,7 @@ class LeaveController extends Controller
                 // For First Approval user
                 $message = "You requested {$employee_detail->name} to change leave.";
                 $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+                
                 Notification::create([
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
@@ -1067,7 +1068,7 @@ class LeaveController extends Controller
                     'document' => null,
                 ]);
                 // For Aprroved Request user
-                $message_enduser = "You have requested to change your leave.";
+                $message_enduser = "{$user->name} has asked you to update your leave.";
                 $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
                 Notification::create([
                     'user_id' => $end_employee_details->id,
@@ -1110,7 +1111,7 @@ class LeaveController extends Controller
                     'document' => null,
                 ]);
                 // For Aprroved Request user
-                $message_enduser = "You have requested to change your leave.";
+                $message_enduser = "{$user->name} has asked you to update your leave.";
                 $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
                 Notification::create([
                     'user_id' => $end_employee_details->id,
@@ -1156,7 +1157,7 @@ class LeaveController extends Controller
             ]);
 
             // For Aprroved Request user
-            $message_enduser = "You have requested to change your leave.";
+            $message_enduser = "{$user->name} has asked you to update your leave.";
             $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
             Notification::create([
                 'user_id' => $end_employee_details->id,
