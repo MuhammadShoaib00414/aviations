@@ -1385,6 +1385,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // department-Organization
 
+        Route::get('hr-setting', [DepartmentController::class, 'HRSetting']);
+        Route::get('department-data', [DepartmentController::class, 'departmentData']);
+
+        Route::get('position-data', [PositionController::class, 'positionData']);
+
+
 
 
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
