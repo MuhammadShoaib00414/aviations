@@ -712,6 +712,11 @@
                 $.contextMenu({
                     selector: '.context-menu-two',
                     callback: function (key, opt, e) {
+
+                        if (key === "paste") {
+                            console.log("API called with IDs:", selectedIds)
+                        }
+
                         if (key === "delete") {
                             let row = $(this).attr('data-id');
                             let date = $('.dateFilter').val();
@@ -746,7 +751,8 @@
                         }
                     },
                     items: {
-                        "delete": {name: "Delete Row", icon: "add"}
+                        "delete": {name: "Delete Row", icon: "add"},
+                        "paste": {name: "Paste", icon: "paste"}
                     }
                 });
 
@@ -758,6 +764,13 @@
                 $.contextMenu({
                     selector: '.context-menu-three',
                     callback: function (key, opt, e) {
+
+                        let dataId = opt.$trigger.attr('data-staff_sequences');
+                        if (key === "copy") {
+                            console.log("options", opt.$trigger, selectedIds)
+                            selectedIds.push(dataId);
+                        }
+
                         if (key === "assign-line") {
                             $("#viewModal").modal('show');
                             $('#loader').show()
@@ -846,7 +859,8 @@
                     },
                     items: {
                         "assign-line": {name: "Assign Line", icon: "add"},
-                        "sla-detail": {name: "Details", icon: "add"}
+                        "sla-detail": {name: "Details", icon: "add"},
+                        "copy": { name: "Copy", icon: "copy" },
                     }
                 });
 

@@ -183,7 +183,9 @@
                 </div> 
             </div> --}}
             <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
-                <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
+            <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-copy fa-solid"></i></button>
+       
+            <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
                 <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i class="fa-save fa-solid"></i></button>
                 <button id="publishData" type="submit" class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i class="fa-save fa-solid"></i></button>
                 <button id="autoAssign" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Assign<i class="fa-save fa-solid"></i></button>
@@ -439,7 +441,11 @@
                     });
                 }
             });
-            
+
+            jQuery('#resetCopy').on('click', function() {
+                selectedIds = [];
+                console.log("selectedIds", selectedIds)
+            })    
             
             jQuery('#resetDraff').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -1021,11 +1027,14 @@ function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => 
     });
 }
 
+history.pushState(null, "", `/`); // <-- URL
+
+
+var selectedIds = []
 
 
 $(document).ready(function() {
 
-    let selectedIds = []
 
             $.contextMenu({
                 selector: '.color-green',
