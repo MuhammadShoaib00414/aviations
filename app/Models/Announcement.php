@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class Announcement extends Model
 {
     use HasFactory;
+    protected $table='announcements';
+    protected $fillable=[
+        'title',
+        'announcement',
+        'station_id',
+        'position_id',
+        'departments_id',
+        'end_date',
+        'status'
+    ];
 }

@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Announcement extends Model
 {
     protected $table =  "hrm_announcements";
+    protected $casts = [
+        'position_id' => 'array',
+        'departments_id' => 'array',
+    ];
     protected $fillable = [
         'title',
         'start_date',

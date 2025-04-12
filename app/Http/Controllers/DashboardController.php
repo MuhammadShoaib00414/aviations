@@ -2,22 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Airport;
-use App\Models\Admin\ReadAndSign;
-use App\Models\Admin\Flight;
-use App\Models\Admin\StaffAttendance;
-use App\Models\HRM\AttachLicense;
-use App\Models\HRM\Attendance;
-use App\Models\HRM\Employee;
+use Carbon\Carbon;
+use App\Models\User;
+use App\Models\Safety;
 use App\Models\HRM\Leave;
+use App\Models\Admin\Flight;
+use App\Models\Announcement;
+use App\Models\HRM\Employee;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airport;
 use App\Models\HRM\LeaveType;
 use App\Models\PublicHoliday;
+use App\Models\HRM\Attendance;
 use App\Models\SettingsTemplate;
-use App\Models\User;
-use Illuminate\Http\Request;
-use Carbon\Carbon;
+use App\Models\Admin\ReadAndSign;
+use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Admin\StaffAttendance;
 use Spatie\Permission\Models\Role as ModelsRole;
+
 class DashboardController extends Controller
 {
     public function index(Request $request)
@@ -140,13 +143,18 @@ class DashboardController extends Controller
             }
         }
 
+        $announcements = Announcement::where('status', 'active')
+        ->where(function ($query) use ($employee) {
+            $query->whereJsonContains('departments_id', (string) $employee->department_id)
+                  ->orWhereJsonContains('position_id', (string) $employee->designation_id);
+        })->get();
 
-
+        $safetyAndSecurity = Safety::latest()->limit(25)->get();
 
         return view('pages.dashboards.index', compact(
                 'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
                 'employees', 'employee', 'userDetail', 'attendances', 'read_and_sign',
-                'read_and_sign_count', 'airportLabels' , 'sections'
+                'read_and_sign_count', 'airportLabels' , 'sections','announcements','safetyAndSecurity'
             ));
 
     }

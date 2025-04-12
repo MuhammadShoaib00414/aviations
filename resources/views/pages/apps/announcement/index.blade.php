@@ -2,6 +2,20 @@
     @section('title')
         Announcement
     @endsection
+    <style>
+        /* Wrap text for Departments column (adjust nth-child index based on your column order) */
+        #AnnouncementTable td:nth-child(5),
+        #AnnouncementTable td:nth-child(6) {
+            white-space: normal !important;
+            word-break: break-word;
+        }
+        
+        /* Optional: wrap headers too, if needed */
+        #AnnouncementTable th:nth-child(5),
+        #AnnouncementTable th:nth-child(6) {
+            white-space: normal !important;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
     </div>
@@ -399,6 +413,8 @@
                 serverSide: true,
                 dom: "lfrtip",
                 scrollX: true,
+                autoWidth: true, // 🔥 helps with sizing
+
                 ajax: '{{ route('announcement.getAnnouncementData') }}',
                 columns: [{
                         data: null,
