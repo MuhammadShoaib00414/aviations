@@ -193,7 +193,7 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLongTitle">Api Responses</h5>
+                <h5 class="modal-title" id="exampleModalLongTitle"></h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -1015,11 +1015,11 @@
                     var jsonData = data.jsonData,
                         flights = prepareDataForTimeline(jsonData, true);
 
-                    if (flights.length) {
+                    //if (flights.length) {
                         timeline.setData(flights);
                         timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                         timeline.redraw();
-                    }
+                    //}
                 } else {
                     toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
                 }
