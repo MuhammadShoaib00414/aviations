@@ -230,7 +230,8 @@ class AirlineLibraryController extends Controller
                             'user_id' => $employee->user_id,
                             'title' => 'Library',
                             'notification' => $message,
-                            'url' => url('/airline-library-index/' . $request->airline_id),
+                            // 'url' => url('/airline-library-index/' . $request->airline_id),
+                            'url' => url('/hr/profileview/' . encrypt($employee->id)) .'#read-sign',
                             'document' => null,
                         ]);
                     }
