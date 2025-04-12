@@ -76,14 +76,14 @@
                     <div class="row">
                         <div class="col-12 mt-6">
                             <div class="input-container position-relative">
-                                <input class="input-auth" type="text" name="username" required>
+                                <input class="input-auth" type="text" name="username" required autocomplete="off">
                                 <label for="input" class="label">Username</label>
                                 <div class="underline position-absolute bottom-0 start-0 h-2px w-100"></div>
                             </div>
                         </div>
                         <div class="col-12 mt-6">
                             <div class="input-container position-relative">
-                                <input class="input-auth" type="password" name="password" required>
+                                <input class="input-auth" type="password" name="password" required autocomplete="off">
                                 <label for="input" class="label">Password</label>
                                 <div class="underline position-absolute bottom-0 start-0 h-2px w-100"></div>
                             </div>
@@ -100,9 +100,9 @@
                             <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
                             <label class="form-check-label blueColor" for="flexSwitchCheckDefault">Remember Me</label>
                         </div>
-                        <div class="forgotPassword mt-3 ms-2">
+                        {{-- <div class="forgotPassword mt-3 ms-2">
                             <a class="blueColor">Forgot your password?</a>
-                        </div>
+                        </div> --}}
                     </div>
                     <button type="submit" class="submitButton">Login</button>
                 </div>
