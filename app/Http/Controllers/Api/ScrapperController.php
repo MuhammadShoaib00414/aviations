@@ -1216,7 +1216,8 @@ class ScrapperController extends Controller
             $flights = json_decode($flights, true);
         }
 
-        $bulkInsertData = [];
+        // $bulkInsertData = [];
+        $insertCount = 0;
         foreach ($flights as $flight) {
             $flight_exist = Flight::where([
                 'flight_info'           =>  $flight['flight_info'],
@@ -1228,7 +1229,7 @@ class ScrapperController extends Controller
             ->exists();
 
             if (!$flight_exist) {
-                $bulkInsertData[] = [
+                $flight_record = [
                     'master_id'             =>  $flight['master_id'],
                     'flight_info'           =>  $flight['flight_info'],
                     'departure_airport_id'  =>  $flight['departure_airport_id'],
@@ -1242,11 +1243,24 @@ class ScrapperController extends Controller
                     'std'   =>  $flight['scheduled_departure_time'],
                     'sta'   =>  $flight['scheduled_arrival_time'],
                 ];
+                $id = Flight::insertGetId($flight_record);
+                if ($id) {
+                    $flight_record['id']    =   $id;
+                    \App\Models\Admin\FlightDataApiResponse::create([
+                        'flight_id' =>  $id,
+                        'flight_info' => $flight_record['flight_info'],
+                        'api_response'  =>  json_encode($flight_record),
+                        'call_function' =>  'prScrapperSave',
+                        'type' => 'PR',
+                    ]);
+                    $insertCount++;
+                }
+                // $bulkInsertData[] = $flight_record;
             }
         }
-        $result = Flight::insertOrIgnore($bulkInsertData);
-        Flasher::addSuccess('Total Flights '.$result);
-        return response()->json($bulkInsertData);
+        // $result = Flight::insertOrIgnore($bulkInsertData);
+        Flasher::addSuccess('Total Flights '.$insertCount);
+        return response()->json('Total Flights '.$insertCount);
     }
 
 	public function getFlight(Request $request)

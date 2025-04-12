@@ -6514,6 +6514,13 @@ if (!function_exists('updateFlight')) {
                 });
                 $result     = $data->where('date', $date)->first();
                 if (isset($result) && count($result) > 0) {
+                    if(!empty($result['aircraft_reg']) and $result['aircraft_reg'] == $result['aircraft']) {
+                        $result['aircraft_reg'] = "";
+                    }
+
+                    if ($result['abn'] == "—") {
+                        $result['abn']  =   "";
+                    }
                     \App\Models\Admin\FlightDataApiResponse::create([
                         'flight_id' =>  $flight->id,
                         'flight_info' => $flight->flight_info,
@@ -6569,9 +6576,7 @@ if (!function_exists('updateFlight')) {
                         return;
                     }
 
-                    if(!empty($result['aircraft_reg']) and $result['aircraft_reg'] == $result['aircraft']) {
-                        $result['aircraft_reg'] = "";
-                    }
+                    
 
                     if (!empty($departure_airport_id) && empty($flight->departure_airport_id)) {
                         $update_data['departure_airport_id'] = $departure_airport_id;
@@ -9506,10 +9511,13 @@ if (!function_exists('flightSequenceByFlightNumber')) {
 if (!function_exists('futureFlightSequenceByFlightNumber')) {
     function futureFlightSequenceByFlightNumber()
     {
+        // dd($last_date_flight);
         set_time_limit(500);
+        $last_date_flight = Flight::select("flight_datetime")->orderBy('flight_datetime','DESC')->first();
         \App\Models\Admin\SequenceFlag::where('id', 1)->update(['sequence_flag' => 0]);
         $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
-        $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
+        $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
+        // $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
         /**********************************
             Delete Duplicate Flights Begin
         ***********************************/
