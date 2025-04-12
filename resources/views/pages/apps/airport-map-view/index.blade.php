@@ -25,12 +25,17 @@
         .scrollingDiv {
             max-height: 90vh
         }
+
+        .darkbluebgs {
+            background: #0077b6 !important
+        }
     </style>
     <div class="row">
         <div class="col-lg-3 col-sm-6">
             <div class="topHead p-2">
                 <div class="d-flex align-items-center fs-3">
-                    <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-3"> ARRIVALS
+                    <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-3"> FRA | HAM | MUC |
+                    DUS | STR
                 </div>
             </div>
             <div class="midHead text-light BlueBg p-2 ps-18">
@@ -38,8 +43,8 @@
             </div>
             <div class="scrollingDiv scroll-y me-n3 h-lg-auto">
                 <div class="acheduleDiv">
-                    <div class="grayHead darkbluebg text-light p-2 ps-18">
-                        SCHEDULED
+                    <div class="grayHead darkbluebgs text-light p-2 ps-18">
+                        ARRIVALS
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
                         <div class="d-flex align-items-center p-1 ps-16">
@@ -50,7 +55,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     14:40
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -79,7 +83,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     09:20
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -109,7 +112,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     11:35
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -139,7 +141,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     15:10
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -169,7 +170,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     18:25
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -199,7 +199,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     07:45
-                                    <div class="deleteBtn rounded h-10px w-10px"></div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -228,8 +227,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     07:45
-                                    <div class="deleteBtn rounded h-10px w-10px"></div>
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -249,12 +246,6 @@
                             </div>
                         </div>
                     </div>
-
-                </div>
-                <div class="arrivalgDiv">
-                    <div class="grayHead darkbluebg text-light p-2 ps-18">
-                        ARRIVED
-                    </div>
                     <div class="flightContainer border border-dark border-opacity-25">
                         <div class="d-flex align-items-center p-1 ps-16">
                             <div class="fltInfo ps-2 fw-bold w-60px">
@@ -264,7 +255,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     10:15
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -284,7 +274,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="flightContainer border border-dark border-opacity-25">
                         <div class="d-flex align-items-center p-1 ps-16">
                             <div class="fltInfo ps-2 fw-bold w-60px">
@@ -294,7 +283,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     13:30
-                                    <div class="greenBtn rounded h-10px w-10px"></div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -314,7 +302,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="flightContainer border border-dark border-opacity-25">
                         <div class="d-flex align-items-center p-1 ps-16">
                             <div class="fltInfo ps-2 fw-bold w-60px">
@@ -324,8 +311,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     17:50
-                                    <div class="greenBtn rounded h-10px w-10px"></div>
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -345,7 +330,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="flightContainer border border-dark border-opacity-25">
                         <div class="d-flex align-items-center p-1 ps-16">
                             <div class="fltInfo ps-2 fw-bold w-60px">
@@ -355,7 +339,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     21:10
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -375,8 +358,6 @@
                             </div>
                         </div>
                     </div>
-
-
                     <div class="flightContainer border border-dark border-opacity-25">
                         <div class="d-flex align-items-center p-1 ps-16">
                             <div class="fltInfo ps-2 fw-bold w-60px">
@@ -386,7 +367,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     07:45
-                                    <div class="greenBtn rounded h-10px w-10px"></div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -415,7 +395,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     07:45
-                                    <div class="greenBtn rounded h-10px w-10px"></div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -444,7 +423,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     07:45
-                                    <div class="greenBtn rounded h-10px w-10px"></div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -473,8 +451,6 @@
                                 <div
                                     class="d-flex justify-content-between text-dark fs-7 fs-xxl-6 fw-semibold align-items-center">
                                     07:45
-                                    <div class="greenBtn rounded h-10px w-10px"></div>
-                                    <div class="badge greenBtn h-15px">LIVE</div>
                                 </div>
                                 <div class="m-0 d-flex justify-content-between align-items-center">
                                     <div class="text-dark w-28px align-items">
@@ -494,24 +470,24 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
         <div class="col-lg-6 col-sm-6 px-lg-0">
-            <div class="mainHead darkbluebg text-center p-4 text-light">
+            <div class="mainHead darkbluebgs text-center p-4 text-light">
                 <h2 class="text-light">
                     Germany - Frankfurt am Main International Airport - FRA | EDDF
                 </h2>
                 <p>weather updated 22m ago - more info</p>
                 <div class="row align-items-center">
-                    <div class="col-lg-3 px-0"><i class="bi bi-droplet"></i> 4.4℃
+                    <div class="col-lg-4 px-0 mt-n3"><i class="bi bi-droplet"></i> 4.4℃
                         <div class="speed">
                             <i class="bi bi-speedometer2"></i> QNH 1009
                         </div>
                     </div>
-                    <div class="col-lg-2 px-0">15 kts <i class="bi bi-compass"></i> 330°</div>
-                    <div class="col-lg-3 px-0"><i class="bi bi-clouds"></i> 20.6℃<p>Cloud Base: 25000 ft</p></div>
+                    {{-- <div class="col-lg-2 px-0">15 kts <i class="bi bi-compass"></i> 330°</div> --}}
+                    <div class="col-lg-4 px-0"><i class="bi bi-clouds"></i> 20.6℃<p>Cloud Base: 25000 ft</p>
+                    </div>
                     <div class="col-lg-4 px-0">Visibility: 10 mi
                         <p>Allowed Flight Category: VFR</p>
                     </div>
@@ -522,9 +498,7 @@
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d7236.292220024666!2d67.09531519999997!3d24.927092000000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m3!3m2!1d24.9420714!2d67.1715925!4m0!5e0!3m2!1sen!2s!4v1744364605865!5m2!1sen!2s"
                         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-                        allowfullscreen=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade">
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                 </div>
             </div>
@@ -533,7 +507,8 @@
         <div class="col-lg-3 col-sm-6">
             <div class="topHead p-2">
                 <div class="d-flex align-items-center fs-3">
-                    <img src="{{ asset('storage/turnIcon/depPic.png') }}" height="30px" class="pe-3"> DEPARTURES
+                    <img src="{{ asset('storage/turnIcon/depPic.png') }}" height="30px" class="pe-3"> FRA | HAM | MUC |
+                    DUS | STR
                 </div>
             </div>
             <div class="midHead text-light BlueBg p-2 ps-18">
@@ -541,8 +516,8 @@
             </div>
             <div class="scrollingDiv scroll-y me-n3 h-lg-auto">
                 <div class="scheduleDiv">
-                    <div class="grayHead darkbluebg text-light p-2 ps-18">
-                        SCHEDULED
+                    <div class="grayHead darkbluebgs text-light p-2 ps-18">
+                        DEPARTURES
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
                         <div class="d-flex align-items-center p-1 ps-16">
