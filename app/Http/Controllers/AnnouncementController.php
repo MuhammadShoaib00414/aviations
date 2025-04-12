@@ -32,11 +32,22 @@ class AnnouncementController extends Controller
             $announcements = Announcement::query();
 
             return DataTables::of($announcements)
+                // ->addColumn('station', function ($row) {
+                //     return optional(Airport::find($row->station_id))->iata_code ?? '-';
+                // })
+                // ->addColumn('station_id', function ($row) {
+                //     return optional(Airport::find($row->station_id))->id ?? '-';
+                // })
                 ->addColumn('station', function ($row) {
-                    return optional(Airport::find($row->station_id))->iata_code ?? '-';
+                    $ids = json_decode($row->station_id, true);
+                    $ids = is_array($ids) ? $ids : explode(',', $row->station_id);
+                    $ids = array_filter((array) $ids);
+                    $names = Airport::whereIn('id', $ids)->pluck('iata_code')->toArray();
+                    return implode(', ', $names);
                 })
+
                 ->addColumn('station_id', function ($row) {
-                    return optional(Airport::find($row->station_id))->id ?? '-';
+                    return html_entity_decode($row->station_id);
                 })
 
                 ->addColumn('departments', function ($row) {
@@ -104,7 +115,7 @@ class AnnouncementController extends Controller
             'end_date' => 'required|date',
         ]);
 
-
+    
         if ($Validation->fails()) {
 
             Flasher::addError("Validation Error");
@@ -124,7 +135,7 @@ class AnnouncementController extends Controller
         $announcement->announcement = $request->announcement;
         $announcement->departments_id = json_encode($request->department_id);
         $announcement->position_id = json_encode($request->position_id);
-        $announcement->station_id = $request->station_id;
+        $announcement->station_id = json_encode($request->station_id);
         $announcement->end_date = $request->end_date;
         $announcement->save();
 
