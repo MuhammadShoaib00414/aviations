@@ -76,14 +76,26 @@
                     <div class="row">
                         <div class="col-12 mt-6">
                             <div class="input-container position-relative">
-                                <input class="input-auth" type="text" name="username" required autocomplete="off">
+                                <input class="input-auth" 
+                                       type="text" 
+                                       name="username" 
+                                       required 
+                                       autocomplete="new-username" 
+                                       readonly 
+                                       onfocus="this.removeAttribute('readonly')">
                                 <label for="input" class="label">Username</label>
                                 <div class="underline position-absolute bottom-0 start-0 h-2px w-100"></div>
                             </div>
                         </div>
                         <div class="col-12 mt-6">
                             <div class="input-container position-relative">
-                                <input class="input-auth" type="password" name="password" required autocomplete="off">
+                                <input class="input-auth" 
+                                       type="password" 
+                                       name="password" 
+                                       required 
+                                       autocomplete="new-password"
+                                       readonly 
+                                       onfocus="this.removeAttribute('readonly')">
                                 <label for="input" class="label">Password</label>
                                 <div class="underline position-absolute bottom-0 start-0 h-2px w-100"></div>
                             </div>
