@@ -10,10 +10,13 @@ class ApiTestingController extends Controller
 
     public function flightAware($flightId)
     {
-        // $callFrom   =   'UpdateMissingData';
-        //     updateFlight($flightId,$callFrom);
-            
         flightAware15Min($flightId,'fr_status',1);
+    }
+
+    public function flightRadar($flightId)
+    {
+        $callFrom   =   'UpdateMissingData';
+        updateFlight($flightId,$callFrom);            
     }
 
     public function flightSequences($date)
