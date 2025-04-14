@@ -895,6 +895,12 @@ Route::middleware(['authenticate.both'])->group(function () {
             // Get Flight by Airline
             Route::get('get-flights-by-airline', [StaffReportController::class, 'getFlightsByAirline']);
 
+        Route::get('hr-setting', [DepartmentController::class, 'HRSetting']);
+        Route::get('department-data', [DepartmentController::class, 'departmentData']);
+
+        Route::get('position-data', [PositionController::class, 'positionData']);
+
+
 
 
 

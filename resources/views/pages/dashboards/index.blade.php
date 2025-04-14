@@ -67,11 +67,11 @@
 
                             <!--begin::Action-->
                             <a href="{{ url('/Safety') }}" target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                             <i class="ki-duotone ki-exit-right-corner fs-2">
-                                 <span class="path1"></span><span class="path2"></span>
-                             </i>
-                         </a>
+                                class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                                <i class="ki-duotone ki-exit-right-corner fs-2">
+                                    <span class="path1"></span><span class="path2"></span>
+                                </i>
+                            </a>
                             <!--end::Action-->
                         </div>
                         <!--end::Item-->
@@ -81,7 +81,7 @@
                         <!--end::Separator-->
                     @endforeach
                 </div>
-           
+
                 <!--end::Item-->
             </div>
             <!--end: Card Body-->
@@ -177,9 +177,6 @@
         </div>
         <!--end::Chart widget 24-->
     </div>
-    <!--end::Col-->
-    </div>
-    <!--end::Row-->
     <!--begin::Row-->
     <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
@@ -480,18 +477,18 @@
                 <div class="card-body pt-0 max-height-scrool px-5">
                     @foreach ($announcements as $key => $announcement)
                         <!--begin::Item-->
-                        <div class="d-flex flex-stack">
+                        <div class="d-flex align-items-center">
                             <a class="text-dark fw-bold fs-6 w-30px">{{ $key + 1 }}.</a>
 
-                            <div class="d-flex flex-column">
+                            <div class="d-flex flex-column w-100">
                                 <div class="d-flex">
-                                    <a class="text-dark fw-bold fs-5 me-2 ">{{ $announcement->title }}</a>
+                                    <a class="text-dark fw-bold fs-5 me-2 w-100">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">
                                         {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
                                     </span>
                                 </div>
 
-                                <a class="text-dark fw-semibold fs-6 me-2 w-250px">
+                                <a class="text-dark fw-semibold fs-6 me-2 w-100">
                                     {{ $announcement->announcement }}
                                 </a>
                             </div>
@@ -584,10 +581,6 @@
         </div>
         <!--end::Chart Widget 35-->
     </div>
-    <!--end::Col-->
-
-    </div>
-    <!--end::Row-->
     <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_tasks">

@@ -27,18 +27,14 @@
             </ul>
         </div>
     </div>
-    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewAnnouncement">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Announcement
-        </button>
-    </div>
+
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            {{-- <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div> --}}
+        <div class="add-button col mt-2 text-md-start">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                data-bs-target="#addNewAnnouncement">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Announcement
+            </button>
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -85,23 +81,6 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- <tr>
-                    <td>1</td>
-                    <td>Holiday Notice</td>
-                    <td>Office will be closed for Eid holidays</td>
-                    <td>FRA</td>
-                    <td>HR</td>
-                    <td>HR Manager</td>
-                    <td>2025-04-10</td>
-                    <td>2025-04-14</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr> --}}
-
             </tbody>
         </table>
     </div>
@@ -533,6 +512,7 @@
                     {
                         data: 'action',
                         name: 'action',
+                        class: 'text-center',
                         orderable: false,
                         searchable: false
                     }
@@ -664,3 +644,35 @@
         @endforeach
     </select> --}}
 </x-default-layout>
+1. Add SLA Service – Functional Tests
+Airline-SLA-01
+Airline-SLA-02
+Airline-SLA-03
+Airline-SLA-04
+Airline-SLA-05
+2. View SLA List by Airline/Airport
+Airline-SLA-06
+Airline-SLA-07
+Airline-SLA-08
+3. Edit SLA Service
+Airline-SLA-10
+Airline-SLA-11
+Airline-SLA-12
+4. SLA Modal (Nested)
+Airline-SLA-13
+Airline-SLA-14
+Airline-SLA-15
+Airline-SLA-16
+Airline-SLA-17
+5. Delete SLA Service
+Airline-SLA-18
+Airline-SLA-19
+6. UI Behavior and Settings
+Airline-SLA-20
+Airline-SLA-21
+Airline-SLA-22
+Airline-SLA-23
+7. Other Scenarios
+Airline-SLA-24
+Airline-SLA-25
+Airline-SLA-26
