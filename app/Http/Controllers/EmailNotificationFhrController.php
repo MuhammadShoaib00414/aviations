@@ -33,10 +33,10 @@ class EmailNotificationFhrController extends Controller
             return DataTables::of($fhrs)
                 ->addIndexColumn()
                 ->addColumn('airline_logo', function ($row) {
-                    if ($row->airline && file_exists(public_path('storage/airline_img/' . $row->airline->icao . '.png'))) {
-                        return $row->airline && isset($row->airline->icao)
+                    if ($row->airline && file_exists(public_path('storage/airline_img/' . $row->airline->picture))) {
+                        return $row->airline && isset($row->airline->picture)
                         ? '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->airline_id]) . '">
-                            <img src="' . asset('storage/airline_img/' . $row->airline->icao . '.png') . '" width="100px">
+                            <img src="' . asset('storage/airline_img/' . $row->airline->picture) . '" width="100px">
                           </a>'
                         : 'N/A';
                                         }

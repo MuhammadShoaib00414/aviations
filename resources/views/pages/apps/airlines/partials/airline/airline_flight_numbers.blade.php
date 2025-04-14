@@ -77,7 +77,7 @@
             <tr class="align-middle">
                 <th class="px-0" scope="col">Sel</th>
                 <th class="px-5" class="align-middle text-center" scope="col">No.</th>
-                <th class="px-5" scope="col">Airline</th>
+                {{-- <th class="px-5" scope="col">Airline</th> --}}
                 <th class="px-5" scope="col">Flight Number</th>
                 <th class="px-5" scope="col">Flight Type</th>
                 <th class="px-5" scope="col">ATC CIS</th>
@@ -151,7 +151,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="departure_airport">Departure Airport</label>
                             <div class="input-group">
-                                <select class="fs-8 h-25px input rounded" data-control="select2"
+                                <select class="fs-8 h-25px input rounded"
                                     data-close-on-select="true" data-placeholder="Select" id="departure_airport"
                                     name="departure_airport"></select>
                             </div>
@@ -161,7 +161,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="arrival_airport">Arrival Airport</label>
                             <div class="input-group">
-                                <select class="fs-8 h-25px input rounded" data-control="select2"
+                                <select class="fs-8 h-25px input rounded" 
                                     data-close-on-select="true" data-placeholder="Select" id="arrival_airport"
                                     name="arrival_airport"></select>
                             </div>
@@ -331,10 +331,10 @@
                             // sortable: false,
                             class: 'fw-bold w-1'
                         },
-                        {
-                            data: 'airline_name',
-                            class: 'text-nowrap'
-                        },
+                        // {
+                        //     data: 'airline_name',
+                        //     class: 'text-nowrap'
+                        // },
                         {
                             data: 'flight_info',
                             class: 'text-nowrap'
@@ -504,36 +504,140 @@
 
                 $("#departure_airport").append('<option value="">Select</option>');
                 $("#arrival_airport").append('<option value="">Select</option>');
+                // if (direction == "In Bound") {
+                //     // $.each(airports, function(index, airport) {
+                //     //     var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                //     //         airport.name;
+                //     //     $("#departure_airport").append('<option value="' + airport.id + '" ' +
+                //     //         'data-iata="' + airport.iata_code + '" ' +
+                //     //         'data-icao="' + airport.icao_code + '" ' +
+                //     //         'data-name="' + airport.name +  '">' +
+                //     //         airport_opt + '</option>');
+                //     // });
+                //     $.each(handling_airports, function(index, airport) {
+                //         var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
+                //             airport.name;
+                //         $("#arrival_airport").append(
+                //             '<option value="' + airport.id + '" ' +
+                //             'data-iata="' + airport.iata_code + '" ' +
+                //             'data-icao="' + airport.icao_code + '" ' +
+                //             'data-name="' + airport.name + '">' +
+                //             airport_opt + '</option>'
+                //         );
+                //     });
+
+                //     // $.each(handling_airports, function(index, airport) {
+                //     //     var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                //     //         airport.name;
+                //     //     $("#arrival_airport").append('<option value="' + airport.id + '">' +
+                //     //         airport_opt + '</option>');
+                //     // });
+                //     // For Arrival Airport
+                //     $.each(airports, function(index, airport) {
+                //         var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
+                //             airport.name;
+                //         $("#departure_airport").append(
+                //             '<option value="' + airport.id + '" ' +
+                //             'data-iata="' + airport.iata_code + '" ' +
+                //             'data-icao="' + airport.icao_code + '" ' +
+                //             'data-name="' + airport.name + '">' +
+                //             airport_opt + '</option>'
+                //         );
+                //     });
+                // } else {
+                //     $.each(airports, function(index, airport) {
+                //         var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
+                //             airport.name;
+                //         $("#arrival_airport").append(
+                //             '<option value="' + airport.id + '" ' +
+                //             'data-iata="' + airport.iata_code + '" ' +
+                //             'data-icao="' + airport.icao_code + '" ' +
+                //             'data-name="' + airport.name + '">' +
+                //             airport_opt + '</option>'
+                //         );
+                //     });
+                //     $.each(handling_airports, function(index, airport) {
+                //         var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
+                //             airport.name;
+                //         $("#departure_airport").append(
+                //             '<option value="' + airport.id + '" ' +
+                //             'data-iata="' + airport.iata_code + '" ' +
+                //             'data-icao="' + airport.icao_code + '" ' +
+                //             'data-name="' + airport.name + '">' +
+                //             airport_opt + '</option>'
+                //         );
+                //     });
+                //     // $.each(handling_airports, function(index, airport) {
+                //     //     var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                //     //         airport.name;
+                //     //     $("#departure_airport").append('<option value="' + airport.id + '">' +
+                //     //         airport_opt + '</option>');
+                //     // });
+
+                //     // $.each(airports, function(index, airport) {
+                //     //     var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                //     //         airport.name;
+                //     //     $("#arrival_airport").append('<option value="' + airport.id + '">' +
+                //     //         airport_opt + '</option>');
+                //     // });
+                // }
                 if (direction == "In Bound") {
-                    $.each(airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                    $.each(handling_airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
                             airport.name;
-                        $("#departure_airport").append('<option value="' + airport.id + '">' +
-                            airport_opt + '</option>');
+                        $("#arrival_airport").append(
+                            $('<option>', {
+                                value: airport.id,
+                                'data-iata': airport.iata_code,
+                                'data-icao': airport.icao_code,
+                                'data-name': airport.name,
+                                text: airport_opt
+                            })
+                        );
                     });
 
-                    $.each(handling_airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                    $.each(airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
                             airport.name;
-                        $("#arrival_airport").append('<option value="' + airport.id + '">' +
-                            airport_opt + '</option>');
+                        $("#departure_airport").append(
+                            $('<option>', {
+                                value: airport.id,
+                                'data-iata': airport.iata_code,
+                                'data-icao': airport.icao_code,
+                                'data-name': airport.name,
+                                text: airport_opt
+                            })
+                        );
                     });
                 } else {
-                    $.each(handling_airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                    $.each(airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
                             airport.name;
-                        $("#departure_airport").append('<option value="' + airport.id + '">' +
-                            airport_opt + '</option>');
+                        $("#arrival_airport").append(
+                            $('<option>', {
+                                value: airport.id,
+                                'data-iata': airport.iata_code,
+                                'data-icao': airport.icao_code,
+                                'data-name': airport.name,
+                                text: airport_opt
+                            })
+                        );
                     });
 
-                    $.each(airports, function(index, airport) {
-                        var airport_opt = airport.iata_code + ' | ' + airport.icao_code + ' | ' +
+                    $.each(handling_airports, function(index, airport) {
+                        var airport_opt = airport.iata_code + '|' + airport.icao_code + '|' +
                             airport.name;
-                        $("#arrival_airport").append('<option value="' + airport.id + '">' +
-                            airport_opt + '</option>');
+                        $("#departure_airport").append(
+                            $('<option>', {
+                                value: airport.id,
+                                'data-iata': airport.iata_code,
+                                'data-icao': airport.icao_code,
+                                'data-name': airport.name,
+                                text: airport_opt
+                            })
+                        );
                     });
                 }
-
                 $('#addFlightNumberForm [data-control="select2"]').select2({
                     dropdownParent: "#addFlightNumberModal"
                 });
@@ -546,7 +650,7 @@
                 // Filter airports for matching departure airport ID
                 var dep_air = airports.filter(function(airport) {
                     return airport.id ==
-                    departure_airport; // Match departure_airport with airport id
+                        departure_airport; // Match departure_airport with airport id
                 });
 
                 // Filter airports for matching arrival airport ID
@@ -743,7 +847,7 @@
                 // Filter airports for matching departure airport ID
                 var dep_air = airports.filter(function(airport) {
                     return airport.id ==
-                    departure_airport; // Match departure_airport with airport id
+                        departure_airport; // Match departure_airport with airport id
                 });
 
                 // Filter airports for matching arrival airport ID
@@ -836,7 +940,56 @@
             });
             //Edit Code End
         });
+        // First, create a shared format function that can be used by both Select2 instances
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const $option = $(option.element);
+            const iata = $option.data('iata');
+            const icao = $option.data('icao');
+            const name = $option.data('name');
 
+            // Create a jQuery object for the formatted option
+            const $container = $('<div>').css({
+                display: 'grid',
+                gridTemplateColumns: '28px 5px 34px 5px 2fr',
+                gap: '3px'
+            });
+
+            $container.append(
+                $('<span>').text(iata),
+                $('<span>').text('|'),
+                $('<span>').text(icao),
+                $('<span>').text('|'),
+                $('<span>').text(name)
+            );
+
+            return $container;
+        }
+
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const $option = $(option.element);
+            const iata = $option.data('iata');
+            const icao = $option.data('icao');
+            const name = $option.data('name');
+
+            return iata + ' | ' + icao + ' | ' + name;
+        }
+
+        $(document).ready(function() {
+            // Initialize both Select2 instances with the shared format functions
+            $('#arrival_airport').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatOption,
+                templateSelection: formatSelection
+            });
+
+            $('#departure_airport').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatOption,
+                templateSelection: formatSelection
+            });
+        });
 
         $(document).ready(function() {
 
