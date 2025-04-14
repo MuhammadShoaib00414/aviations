@@ -3282,10 +3282,19 @@ class StaffController extends Controller
 
     public function updateSignReadSign(Request $request)
     {
+//        dd($request->all());
         $readAndSign = ReadAndSign::find($request->read_id);
         $readAndSign->signed_at = now();
         $readAndSign->save();
-        return redirect()->back()->with('success', 'Signed document successfully');
+
+        Flasher::addSuccess('Signed document successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
+//        return redirect()->back()->with('success', 'Signed document successfully');
     }
 
     public function getAttachLicensesData($id)
@@ -3359,20 +3368,7 @@ class StaffController extends Controller
                 'attachLicenses'
             );
 
-        // return view(
-        //     'pages.apps.hr-module.staff-list.staff-license-approval',
-        //     compact(
-        //         'userDetail',
-        //         'employeesReportingTo',
-        //         'employee',
-        //         'employeesId',
-        //         'licenseApprovals',
-        //         'attachLicenses'
-        //     )
-        // );
-        // } else {
-        //     return redirect()->back()->with('error', __('Permission denied.'));
-        // }
+
 
     }
 
@@ -3381,7 +3377,6 @@ class StaffController extends Controller
 
     public function hrAttachLicense(Request $request)
     {
-
         $employeeId = Auth::user()->id;
         $employee = Employee::where('user_id', $employeeId)->first();
 
@@ -3410,7 +3405,12 @@ class StaffController extends Controller
         $attachLicenseHistory->date = now();
         $attachLicenseHistory->save();
 
-        return redirect()->back()->with('success', 'License attached successfully');
+        Flasher::addSuccess('License successfully attached!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
     }
 
     // Upload Document For License
@@ -3439,7 +3439,13 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            return response()->json(['success' => 'Document uploaded successfully.']);
+            Flasher::addSuccess('Document successfully uploaded!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
         }
 
         return redirect()->back()->with('error', 'No file selected or invalid file');
@@ -3471,7 +3477,13 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            return response()->json(['message' => 'Document removed successfully.']);
+            Flasher::addSuccess('Document successfully removed!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
         }
 
         return redirect()->back()->with('error', 'Document not found');
@@ -3495,7 +3507,12 @@ class StaffController extends Controller
         //        $history->date = now();
         //        $history->save();
 
-        return redirect()->back()->with('success', 'License deleted successfully');
+        Flasher::addSuccess('License successfully deleted!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
     }
 
     // Show History
