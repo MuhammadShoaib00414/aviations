@@ -33,21 +33,25 @@
     <div class="row">
         <div class="col-lg-3 col-sm-6">
             <div class="topHead p-2">
-                <div class="d-flex align-items-center fs-3">
-                    <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-3"> FRA | HAM | MUC |
+                <div class="d-flex align-items-center fs-5">
+                    <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-8"> FRA | HAM | MUC |
                     DUS | STR
                 </div>
             </div>
-            <div class="midHead text-light BlueBg p-2 ps-18">
-                SATURDAY, APRIL 12 2025
+            <div class="ps-4 midHead text-light BlueBg">
+                <div class=" p-2 ps-20">
+                    SATURDAY, APRIL 12 2025
+                </div>
             </div>
             <div class="scrollingDiv scroll-y me-n3 h-lg-auto">
                 <div class="acheduleDiv">
-                    <div class="grayHead darkbluebgs text-light p-2 ps-18">
-                        ARRIVALS
+                    <div class="ps-4 grayHead darkbluebgs text-light ">
+                        <div class="p-2 ps-20">
+                            ARRIVALS
+                        </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 901
                             </div>
@@ -75,7 +79,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 A3 101
                             </div>
@@ -104,7 +108,7 @@
                     </div>
 
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 AC 847
                             </div>
@@ -133,7 +137,7 @@
                     </div>
 
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 MS 786
                             </div>
@@ -162,7 +166,7 @@
                     </div>
 
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 EY 207
                             </div>
@@ -191,7 +195,7 @@
                     </div>
 
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 903
                             </div>
@@ -219,7 +223,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 903
                             </div>
@@ -247,7 +251,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 A3 215
                             </div>
@@ -275,7 +279,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 MS 721
                             </div>
@@ -303,7 +307,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 AC 872
                             </div>
@@ -331,7 +335,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 AI 143
                             </div>
@@ -359,7 +363,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 903
                             </div>
@@ -387,7 +391,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 903
                             </div>
@@ -415,7 +419,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 903
                             </div>
@@ -443,7 +447,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 903
                             </div>
@@ -506,21 +510,25 @@
         </div>
         <div class="col-lg-3 col-sm-6">
             <div class="topHead p-2">
-                <div class="d-flex align-items-center fs-3">
-                    <img src="{{ asset('storage/turnIcon/depPic.png') }}" height="30px" class="pe-3"> FRA | HAM | MUC |
+                <div class="d-flex align-items-center fs-5">
+                    <img src="{{ asset('storage/turnIcon/depPic.png') }}" height="30px" class="pe-8"> FRA | HAM | MUC |
                     DUS | STR
                 </div>
             </div>
-            <div class="midHead text-light BlueBg p-2 ps-18">
-                SATURDAY, APRIL 12 2025
+            <div class="ps-4 midHead text-light BlueBg">
+                <div class=" p-2 ps-20">
+                    SATURDAY, APRIL 12 2025
+                </div>
             </div>
             <div class="scrollingDiv scroll-y me-n3 h-lg-auto">
                 <div class="scheduleDiv">
-                    <div class="grayHead darkbluebgs text-light p-2 ps-18">
-                        DEPARTURES
+                    <div class="ps-4 grayHead darkbluebgs text-light ">
+                        <div class="p-2 ps-20">
+                            DEPARTURES
+                        </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 BA 901
                             </div>
@@ -548,7 +556,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 A3 101
                             </div>
@@ -576,7 +584,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 AC 847
                             </div>
@@ -604,7 +612,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 MS 786
                             </div>
@@ -632,7 +640,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 EY 207
                             </div>
@@ -660,7 +668,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 TK 1583
                             </div>
@@ -689,7 +697,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 LH 430
                             </div>
@@ -718,7 +726,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 QR 023
                             </div>
@@ -747,7 +755,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 AF 151
                             </div>
@@ -776,7 +784,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 A3 101
                             </div>
@@ -804,7 +812,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 AC 847
                             </div>
@@ -832,7 +840,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 MS 786
                             </div>
@@ -860,7 +868,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 EY 207
                             </div>
@@ -888,7 +896,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 TK 1583
                             </div>
@@ -917,7 +925,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 LH 430
                             </div>
@@ -946,7 +954,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 QR 023
                             </div>
@@ -975,7 +983,7 @@
                         </div>
                     </div>
                     <div class="flightContainer border border-dark border-opacity-25">
-                        <div class="d-flex align-items-center p-1 ps-16">
+                        <div class="d-flex align-items-center p-1">
                             <div class="fltInfo ps-2 fw-bold w-60px">
                                 AF 151
                             </div>
