@@ -81,7 +81,7 @@
                         <!--end::Separator-->
                     @endforeach
                 </div>
-           
+
                 <!--end::Item-->
             </div>
             <!--end: Card Body-->
@@ -192,88 +192,7 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="attendence">
             <!--begin::List widget 26-->
-            <div class="card card-flush h-lg-100 h-100">
-                <!--begin::Header-->
-                <div class="card-header px-5 align-items-center">
-                    <!--begin::Title-->
-                    <h3 class="card-title text-gray-800 fw-bold">Attendence</h3>
 
-                </div>
-                <!--end::Header-->
-                <!--begin::Body-->
-                <div class="card-body pt-0 px-3 max-height-scrool">
-                    <table class="table p-2 border-0">
-                        <thead>
-                            <th class="fw-bold text-center px-2 pt-0">
-                                Date
-                            </th>
-                            <th class="fw-bold text-center px-2 pt-0">
-                                IN
-                            </th>
-                            <th class="fw-bold text-center px-2 pt-0">
-                                OUT
-                            </th>
-                            <th class="fw-bold text-center px-2 pt-0">
-                                Total
-                            </th>
-                        </thead>
-                        <tbody>
-                            @if ($attendances && $attendances->isNotEmpty())
-                                <!-- Loop through attendance records -->
-                                @foreach ($attendances as $attendance)
-                                    @php
-                                        // Extract time from datetime (HH:MM format)
-                                        $timeIn = \Carbon\Carbon::parse($attendance->time_in)->format('H:i');
-                                        $timeOut = $attendance->time_out
-                                            ? \Carbon\Carbon::parse($attendance->time_out)->format('H:i')
-                                            : '--';
-
-                                        // Calculate the total time worked
-                                        if ($attendance->time_out) {
-                                            $timeInCarbon = \Carbon\Carbon::parse($attendance->time_in);
-                                            $timeOutCarbon = \Carbon\Carbon::parse($attendance->time_out);
-                                            $diffInMinutes = $timeOutCarbon->diffInMinutes($timeInCarbon);
-
-                                            $hours = floor($diffInMinutes / 60);
-                                            $minutes = $diffInMinutes % 60;
-                                            $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
-                                        } else {
-                                            $totalTime = '--'; // Display "--" if no checkout
-                                        }
-                                    @endphp
-                                    <tr>
-                                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                            {{ $attendance->date }}
-                                        </td>
-                                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                            {{ $timeIn }}
-                                        </td>
-                                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                            {{ $timeOut }}
-                                        </td>
-                                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                            {{ $totalTime }}
-                                        </td>
-                                    </tr>
-                                    {{-- <tr>
-                                    <td>
-
-                                        <div class="separator separator-dashed my-3"></div>
-                                    </td>
-                                </tr> --}}
-                                @endforeach
-                            @else
-                                <!-- Display message if no records are available -->
-                                <div class="d-flex justify-content-center">
-                                    <span class="text-dark fw-bold fs-6">No records available</span>
-                                </div>
-                            @endif
-                        </tbody>
-                    </table>
-                </div>
-
-                <!--end::Body-->
-            </div>
             <!--end::LIst widget 26-->
         </div>
         <!--end::Col-->
@@ -1421,85 +1340,6 @@
         <div class="modal fade" id="applyLeave" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
             aria-hidden="true">
             <div class="modal-dialog" role="document">
-                {{--                {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }} --}}
-                {{--                <div class="modal-content bg-light"> --}}
-                {{--                    <div class="modal-header darkbluebg text-white px-2 py-0"> --}}
-                {{--                        <h5 class="modal-title fs-6 text-white fw-ligh"> --}}
-                {{--                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" --}}
-                {{--                                 height="35px"> --}}
-                {{--                            Apply for Leave --}}
-                {{--                        </h5> --}}
-                {{--                        <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn" --}}
-                {{--                                data-bs-dismiss="modal"><span class="fs-3 pt-0" aria-hidden="true">×</span> --}}
-                {{--                        </button> --}}
-                {{--                    </div> --}}
-                {{--                    <div class="modal-body py-2"> --}}
-                {{--                        <div class="row"> --}}
-                {{--                            <div class="col-lg-6 col-sm-6"> --}}
-                {{--                                <input type="hidden" name="employee_id" value="{{ $employee->id }}"> --}}
-                {{--                                <input type="hidden" name="designation_id" --}}
-                {{--                                       value="{{ $userDetail->designation_id }}"> --}}
-                {{--                                <div class="form-group"> --}}
-                {{--                                    {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }} --}}
-                {{--                                    <select name="leave_type_id" id="leave_type_id" --}}
-                {{--                                            class="input rounded h-25px select"> --}}
-                {{--                                        <option value="">{{ __('Select Leave Type') }}</option> --}}
-                {{--                                        @foreach ($leavetypes as $leave) --}}
-                {{--                                            <option value="{{ $leave->id }}">{{ $leave->title }} (<p --}}
-                {{--                                                    class="float-right pr-5"> --}}
-                {{--                                                    {{ $leave->days }} --}}
-                {{--                                                </p>) --}}
-                {{--                                            </option> --}}
-                {{--                                        @endforeach --}}
-                {{--                                    </select> --}}
-                {{--                                </div> --}}
-                {{--                            </div> --}}
-                {{--                            <div class="col-lg-6 col-sm-6"> --}}
-                {{--                                <div class="form-group mb-0"> --}}
-                {{--                                    {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }} --}}
-                {{--                                    <input type="file" class="input rounded h-25px" id="profile" --}}
-                {{--                                           name="profile"/> --}}
-                {{--                                </div> --}}
-                {{--                            </div> --}}
-                {{--                        </div> --}}
-                {{--                        <div class="row" id="modal-body-1"> --}}
-                {{--                            <div class="col-md-6"> --}}
-                {{--                                <div class="form-group"> --}}
-                {{--                                    {{ Form::label('start_dates', __('Start Date'), ['class' => 'col-form-label pb-0']) }} --}}
-                {{--                                    {{ Form::text('start_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'start_dates']) }} --}}
-                {{--                                </div> --}}
-                {{--                            </div> --}}
-                {{--                            <div class="col-md-6"> --}}
-                {{--                                <div class="form-group"> --}}
-                {{--                                    {{ Form::label('end_dates', __('End Date'), ['class' => 'col-form-label pb-0']) }} --}}
-                {{--                                    {{ Form::text('end_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'end_dates']) }} --}}
-                {{--                                </div> --}}
-                {{--                            </div> --}}
-                {{--                        </div> --}}
-                {{--                        <div class="row" id="modal-body-2"> --}}
-                {{--                            <div class="col-md-12"> --}}
-                {{--                                <div class="form-group"> --}}
-                {{--                                    {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }} --}}
-                {{--                                    <input type="text" id="total_days_show" class="input rounded h-25px" --}}
-                {{--                                           readonly> --}}
-                {{--                                </div> --}}
-                {{--                            </div> --}}
-                {{--                            <div class="col-md-12"> --}}
-                {{--                                <div class="form-group"> --}}
-                {{--                                    {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label pb-0']) }} --}}
-                {{--                                    <textarea name="leave_reason" class="input rounded" cols="30" rows="3"></textarea> --}}
-                {{--                                </div> --}}
-                {{--                            </div> --}}
-                {{--                        </div> --}}
-                {{--                    </div> --}}
-                {{--                    <div class="modal-footer"> --}}
-                {{--                        <button type="button" class="submitButton submitButton-red" --}}
-                {{--                                data-bs-dismiss="modal">{{ __('Close') }}</button> --}}
-                {{--                        <input type="submit" value="{{ __('Create') }}" --}}
-                {{--                               class="submitButton submitButton-green"> --}}
-                {{--                    </div> --}}
-                {{--                </div> --}}
-                {{--                {{ Form::close() }} --}}
 
                 {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
                 <div class="modal-content bg-light">
@@ -1698,6 +1538,7 @@
             fetchOTPByStation(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchOTPByAirline(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchOTP(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
+            fetchAttendance(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
         }
 
         let start = moment().subtract(6, "days");
@@ -1719,7 +1560,7 @@
 
         cb(start, end);
 
-        // AJAX function to fetch filtered records
+        // Read and Sign
         function fetchReadAndSignRecords(startDate, endDate) {
             $.ajax({
                 url: '/fetch-read-and-sign-records',
@@ -1737,6 +1578,7 @@
             });
         }
 
+        // OTP by Station
         function fetchOTPByStation(startDate, endDate) {
             $.ajax({
                 url: '/otp-by-station',
@@ -2043,6 +1885,7 @@
         }
 
 
+        // Otp By Airline
         function fetchOTPByAirline(startDate, endDate) {
             $.ajax({
                 url: '/otp-by-airline',
@@ -2054,6 +1897,25 @@
                 success: function(response) {
 
                     jQuery('#otpByAirline').html(response);
+                },
+                error: function() {
+                    alert("Failed to fetch records. Please try again.");
+                }
+            });
+        }
+
+        // Fetch Attendance
+        function fetchAttendance(startDate, endDate) {
+            $.ajax({
+                url: 'fetch-attendance',
+                method: 'GET',
+                data: {
+                    start_date: startDate,
+                    end_date: endDate
+                },
+                success: function(response) {
+
+                    jQuery('#attendence').html(response);
                 },
                 error: function() {
                     alert("Failed to fetch records. Please try again.");

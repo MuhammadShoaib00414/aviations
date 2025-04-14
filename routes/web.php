@@ -590,6 +590,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/fetch-read-and-sign-records', [DashboardController::class, 'fetchRecords']);
     Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
     Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
+    Route::get('fetch-attendance', [DashboardController::class, 'fetchAttendance']);
 
     Route::get('otp-graph', [DashboardController::class, 'onTimePerfermance']);
 
