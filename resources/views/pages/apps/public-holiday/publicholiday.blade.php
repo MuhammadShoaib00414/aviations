@@ -523,7 +523,7 @@
                     if (option.text === "Select All") {
                         return "Select All";
                     } else {
-                        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                        return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
                     }
                 }
 

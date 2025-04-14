@@ -176,6 +176,10 @@ class AirlineLibraryController extends Controller
             'employee_id' => 'nullable|array',
             'id' => 'nullable|integer',
         ]);
+        // Filter out 'select-all' from location array
+        $validatedData['location'] = array_filter($validatedData['location'], function ($loc) {
+            return $loc !== 'select-all';
+        });
 
         // Prepare the library data
         $libraryData = [
@@ -231,15 +235,12 @@ class AirlineLibraryController extends Controller
                             'title' => 'Library',
                             'notification' => $message,
                             // 'url' => url('/airline-library-index/' . $request->airline_id),
-                            'url' => url('/hr/profileview/' . encrypt($employee->id)) .'#read-sign',
+                            'url' => url('/hr/profileview/' . encrypt($employee->id)) . '#read-sign',
                             'document' => null,
                         ]);
                     }
                 }
             }
-
-
-
         }
         $request->all();
 
