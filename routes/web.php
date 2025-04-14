@@ -193,7 +193,8 @@ use App\Http\Controllers\ApiTestingController;
 //         echo "</pre>";
 //     });
 
-Route::get('/flight-aware/{id}', [ApiTestingController::class, 'flightAware'])->name('flightAware');
+Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('flightAware');
+Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('flightAware');
 Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
 Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
 Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
