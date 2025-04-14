@@ -566,6 +566,7 @@
                     dataType: 'json',
                     success: function(response) {
                         $('#flash-message-container').html(response.flasher);
+                        console.log(response.flasher);
                         $('#AnnouncementTable').DataTable().ajax.reload(null, false);
                     },
                     error: function(xhr) {
