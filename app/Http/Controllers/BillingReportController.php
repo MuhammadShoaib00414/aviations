@@ -273,12 +273,12 @@ class BillingReportController extends Controller
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                'aircraft',
+                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'chat_ssr',
                 'flight_comm_ckin',
-                'hrm_emp',
+                // 'hrm_emp',
                 'flightSequence:id,paired_id,flight_id',
                 'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
             ]);
@@ -1063,87 +1063,8 @@ class BillingReportController extends Controller
         $request->merge($requestData);
 
 
-        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+        $flights = $this->buildFlightQuery($request->all());
 
-
-        $flights = Flight::query()
-            ->with([
-                'flightNumber:id,flight_number',
-                'departureAirport:id,iata_code',
-                'arrivalAirport:id,iata_code',
-                'aircraft.aircraftType:id,icao',
-                'aircraft',
-                'flightDelays',
-                'airline:id,name',
-                'chat_ssr',
-                'flight_comm_ckin',
-                'hrm_emp',
-                'flightSequence:id,paired_id,flight_id',
-                'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-            ]);
-
-        $flights->whereIn('departure_airport_id', $handlingAirportIds);
-        // Apply filters conditionally
-        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
-            return redirect()->back()->with('alert', 'Airline selection is mandatory. Please select an airline.');
-        }
-
-        // if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
-        // $flights->where('airline_id', $request->airlines_ids);
-        // }
-        if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
-            $airlinesIds = is_array($request->airlines_ids) ? $request->airlines_ids : [$request->airlines_ids];
-            $flights->whereIn('airline_id', $airlinesIds);
-        }
-
-        if ($request->has('airport_iata_code') && !empty($request->airport_iata_code && $request->airport_iata_code[0] !== null)) {
-            $flights->whereHas('departureAirport', function ($query) use ($request) {
-                $query->whereIn('iata_code', $request->airport_iata_code);
-            });
-        }
-
-        if ($request->has('fromDate') && !empty($request->fromDate)) {
-            $flights->where('flight_datetime', '>=', $request->fromDate);
-        }
-
-        if ($request->has('toDate') && !empty($request->toDate)) {
-            $flights->where('flight_datetime', '<=', $request->toDate);
-        }
-
-        if ($request->has('year') && !empty($request->year)) {
-            $flights->whereYear('flight_datetime', $request->year);
-        }
-
-        if ($request->has('month') && !empty($request->month)) {
-            $flights->whereMonth('flight_datetime', $request->month);
-        }
-
-        if ($request->has('period') && !empty($request->period)) {
-            $period = $request->period;
-
-            // Handle Monthly
-            if (str_contains($period, 'monthly')) {
-                $flights->whereYear('flight_datetime', $request->year)
-                    ->whereMonth('flight_datetime', $request->month);
-            }
-
-            // Handle Bi-Monthly 1-15
-            if (str_contains($period, 'bi-monthly-1-15')) {
-                $flights->whereBetween('flight_datetime', [
-                    "{$request->year}-{$request->month}-01",
-                    "{$request->year}-{$request->month}-15"
-                ]);
-            }
-
-            // Handle Bi-Monthly 16-End of Month
-            if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
-                $endOfMonth = $matches[1];
-                $flights->whereBetween('flight_datetime', [
-                    "{$request->year}-{$request->month}-16",
-                    "{$request->year}-{$request->month}-{$endOfMonth}"
-                ]);
-            }
-        }
         // Now map over the results
         $data = $flights->get()->map(function ($flight) {
             $convertToMinutes = function ($delay_time) {
@@ -1155,7 +1076,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link =  $flight_number ;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1295,8 +1216,6 @@ class BillingReportController extends Controller
             ];
         })->sortBy('airline_name');
 
-
-
         if ($data->isEmpty()) {
             return redirect()->back()->with('alert', 'No data available for export.');
         }
@@ -1418,7 +1337,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link =   $flight_number ;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1564,6 +1483,82 @@ class BillingReportController extends Controller
         if ($data->isEmpty()) {
             return redirect()->back()->with('alert', 'No data available for export.');
         }
-        return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx');
+        // return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx');
+        return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx', \Maatwebsite\Excel\Excel::XLSX, [
+            'Content-Type' => 'text/csv',
+        ]);
+    }
+
+    private function buildFlightQuery($filters)
+    {
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+
+        $flights = Flight::query()
+            ->with([
+                'flightNumber:id,flight_number',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraft.aircraftType:id,icao',
+                'flightDelays',
+                'airline:id,name',
+                'chat_ssr',
+                'flight_comm_ckin',
+                'flightSequence:id,paired_id,flight_id',
+                'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
+            ])
+            ->whereIn('departure_airport_id', $handlingAirportIds);
+
+        if (!empty($filters['airlines_ids'])) {
+            $airlinesIds = is_array($filters['airlines_ids']) ? $filters['airlines_ids'] : [$filters['airlines_ids']];
+            $flights->whereIn('airline_id', $airlinesIds);
+        }
+
+        if (!empty($filters['airport_iata_code']) && $filters['airport_iata_code'][0] !== null) {
+            $flights->whereHas('departureAirport', function ($query) use ($filters) {
+                $query->whereIn('iata_code', $filters['airport_iata_code']);
+            });
+        }
+
+        if (!empty($filters['fromDate'])) {
+            $flights->where('flight_datetime', '>=', $filters['fromDate']);
+        }
+
+        if (!empty($filters['toDate'])) {
+            $flights->where('flight_datetime', '<=', $filters['toDate']);
+        }
+
+        if (!empty($filters['year'])) {
+            $flights->whereYear('flight_datetime', $filters['year']);
+        }
+
+        if (!empty($filters['month'])) {
+            $flights->whereMonth('flight_datetime', $filters['month']);
+        }
+
+        if (!empty($filters['period'])) {
+            $period = $filters['period'];
+
+            if (str_contains($period, 'monthly')) {
+                $flights->whereYear('flight_datetime', $filters['year'])
+                    ->whereMonth('flight_datetime', $filters['month']);
+            }
+
+            if (str_contains($period, 'bi-monthly-1-15')) {
+                $flights->whereBetween('flight_datetime', [
+                    "{$filters['year']}-{$filters['month']}-01",
+                    "{$filters['year']}-{$filters['month']}-15"
+                ]);
+            }
+
+            if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                $endOfMonth = $matches[1];
+                $flights->whereBetween('flight_datetime', [
+                    "{$filters['year']}-{$filters['month']}-16",
+                    "{$filters['year']}-{$filters['month']}-{$endOfMonth}"
+                ]);
+            }
+        }
+
+        return $flights;
     }
 }

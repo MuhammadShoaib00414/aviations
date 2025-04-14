@@ -1323,6 +1323,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+        Route::view('/Leave-Log', 'pages.apps.hr-module.leave-management.leave-report');
         Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');

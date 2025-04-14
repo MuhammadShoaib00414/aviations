@@ -1185,13 +1185,13 @@
                     ATtable.search(searchText).draw();
                 });
 
-                // Handle Delete button click
-                $('#masterModulesTable').on('click', '[id^="deleteBtn_"]', function () {
-                    if (confirm('Are you sure you want to delete this Module?')) {
-                        var id = $(this).data('id');
-                        deleteModule(id);
-                    }
-                });
+                // // Handle Delete button click
+                // $('#masterModulesTable').on('click', '[id^="deleteBtn_"]', function () {
+                //     if (confirm('Are you sure you want to delete this Module?')) {
+                //         var id = $(this).data('id');
+                //         deleteModule(id);
+                //     }
+                // });
 
                 // Add button for opening the modal
                 $(document).on('click', '#addMasterModule', function () {
@@ -1205,6 +1205,8 @@
 
             // Function to delete the module
             function deleteModule(id) {
+                if (!confirm('Are you sure you want to delete this Module?')) return;
+
                 $.ajax({
                     url: '/modules/delete/' + id,
                     type: 'POST',
