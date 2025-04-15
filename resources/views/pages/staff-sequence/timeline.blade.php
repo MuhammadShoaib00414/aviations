@@ -156,6 +156,7 @@
                                 value="submit">Submit</button>
                         </div>
                     </form>
+
                 </div>
             </div>
             <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
@@ -183,8 +184,7 @@
                 </div> 
             </div> --}}
             <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
-            <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-copy fa-solid"></i></button>
-       
+           
             <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
                 <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i class="fa-save fa-solid"></i></button>
                 <button id="publishData" type="submit" class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i class="fa-save fa-solid"></i></button>
@@ -220,17 +220,26 @@
 
     </div>
     <div class="row align-items-center align-self-center">
-        <div class="col d-flex justify-content-center align-items-center">
-            <select id="timeline_range" name="timeline_range"
+    
+    <div class="d-flex justify-content-between align-items-center w-100">
+
+        <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
+    Reset <i class="fa-solid fa-copy ms-2"></i>
+  </button>   
+            
+        <select id="timeline_range" name="timeline_range"
                 class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
                 <option value="16">16 Hours View</option>
                 <option value="24" selected>24 Hours View</option>
             </select>
+
+            <div></div>
         </div>
     </div>
     {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
     <div id="timeline-container">
+        
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
@@ -618,7 +627,7 @@
 
                 }
                 $('#loader').hide();
-                // handleDragAndDrop();
+                handleDragAndDrop();
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -845,7 +854,7 @@ function extractFlightData (htmlString) {
 // }
 
 function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => { console.log("API Call") }) {
-    
+
     let isDragging = false;
     let activeElement = null;
     let offsetY = 0;
@@ -898,6 +907,8 @@ function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => 
             element.setAttribute("data-old_style", element.getAttribute("style") || "");
 
             function handleMouseDown(e) {
+
+                if (e.button !== 0) return; // ⛔ Skip if not left click
                 if (isDragging) return; // 🔥 Prevent multiple drags
 
                 isDragging = true;
@@ -1027,14 +1038,12 @@ function handleDragAndDrop(selector = ".timeline-groups-text", callBack = () => 
     });
 }
 
-history.pushState(null, "", `/`); // <-- URL
-
 
 var selectedIds = []
 
 
-$(document).ready(function() {
 
+$(document).ready(function() {
 
             $.contextMenu({
                 selector: '.color-green',
