@@ -41,15 +41,15 @@ class ScrapeAircraftDataJob implements ShouldQueue
             'Mozilla/5.0 ...',
         ];
         $userAgent = $userAgents[array_rand($userAgents)];
-        $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
+        $tempUserDataDir = storage_path('app/chrome-profile-' . uniqid());
         mkdir($tempUserDataDir, 0777, true);
 
         $options = (new ChromeOptions)->addArguments([
             '--headless',
             '--disable-gpu',
             '--window-size=1920,1080',
-            "--user-agent={$userAgent}",
-            "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
+            '--user-agent={$userAgent}'
+            //"--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
         
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
