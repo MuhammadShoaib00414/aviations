@@ -469,7 +469,7 @@ class LeaveController extends Controller
                     $leaveType = LocalLeave::find($leaveId);
                     $leaveDetails[] = [
                         'role' => $role,
-                        'pending_with' => $employee->name,
+                        'pending_with' =>'<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $employee->name. '</a>',
                         'station' => $station,
                         'position' => Position::find($employee->designation_id)->name ?? '-',
                         'message' => $leaveType->leave_reason ?? '',
@@ -557,7 +557,7 @@ class LeaveController extends Controller
 
 
                     $leaveDetails[] = [
-                        'pending_with' => $employee->name,
+                        'pending_with' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $employee->name. '</a>',
                         'station' => $station,
                         'position' => Position::find($employee->designation_id)->name ?? '-',
                         'message' => $leaveType->leave_reason ?? '',
@@ -596,7 +596,7 @@ class LeaveController extends Controller
                 // If the record does not exist, add it to leaveDetails
                 if (!$exists) {
                     $leaveDetails[] = [
-                        'pending_with' => $employee->name,
+                        'pending_with' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $employee->name. '</a>',
                         'station' => $station,
                         'position' => Position::find($employee->designation_id)->name ?? '-',
                         'message' => $leaveType->leave_reason ?? '',
@@ -780,24 +780,24 @@ class LeaveController extends Controller
                     'document' => null,
                 ]);
 
-                
+
 
                 $targets = [
                     $leaveApproval->leave_approved_by,
                     $leaveApproval->leave_override,
                 ];
-                
+
                 foreach ($targets as $userId) {
                     $hrmEmployee = HRMEmployee::where('user_id', $userId)->first();
-                
+
                     if ($hrmEmployee) {
                         $user = User::find($hrmEmployee->user_id);
                         if ($user && $user->fcm_token) {
                             $device_token = $user->fcm_token;
                             $message = "{$currentEmployee->name} has updated leave.";
-                
+
                             $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
-                
+
                             Notification::create([
                                 'user_id' => $hrmEmployee->user_id,
                                 'title' => 'Leave Management',
@@ -1059,7 +1059,7 @@ class LeaveController extends Controller
                 // For First Approval user
                 $message = "You requested {$employee_detail->name} to change leave.";
                 $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
-                
+
                 Notification::create([
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',

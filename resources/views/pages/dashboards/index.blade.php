@@ -2015,6 +2015,44 @@
         });
     </script>
 
+<script>
+    $(document).ready(function() {
+        function switchTabPane(tabName) {
+            $('.tab-pane').removeClass('show active');
+            $(`#${tabName}-pane`).addClass('show active');
+        }
+
+        // Show dropdown on click
+        $(document).on('click', '.ToggleCell', function() {
+            var $cell = $(this);
+            $cell.find('.ToggleText').addClass('d-none');
+            $cell.find('.ToggleDropdown').removeClass('d-none').focus();
+        });
+
+        // On dropdown change
+        $(document).on('change', '.ToggleDropdown', function() {
+            const selected = $(this).val();
+            $(this).addClass('d-none');
+            $(this).siblings('.ToggleText').text(selected).removeClass('d-none');
+
+            // Show the relevant tab content
+            switchTabPane(selected.toLowerCase());
+        });
+
+        // Click outside to hide dropdown
+        $(document).on('click', function(event) {
+            if (!$(event.target).closest('.ToggleCell').length) {
+                $('.ToggleDropdown').each(function() {
+                    var $dropdown = $(this);
+                    if (!$dropdown.hasClass('d-none')) {
+                        $dropdown.addClass('d-none');
+                        $dropdown.siblings('.ToggleText').removeClass('d-none');
+                    }
+                });
+            }
+        });
+    });
+</script>
 
 
 </x-default-layout>
