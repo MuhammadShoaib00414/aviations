@@ -47,17 +47,18 @@ class ScrapeAircraftDataJob implements ShouldQueue
         Log::info('step2');
         $userAgent = $userAgents[array_rand($userAgents)];
         // $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
-        // mkdir($tempUserDataDir, 0777, true);
-
         $tempUserDataDir = storage_path('app/chrome-user-data-213213');
-        Log::info('Trying to create: ' . $tempUserDataDir);
+        mkdir($tempUserDataDir, 0777, true);
 
-        if (!is_dir($tempUserDataDir)) {
-            if (!mkdir($tempUserDataDir, 0777, true) && !is_dir($tempUserDataDir)) {
-                Log::error('mkdir() failed: Directory could not be created: ' . $tempUserDataDir);
-                return;
-            }
-        }
+        // $tempUserDataDir = storage_path('app/chrome-user-data-213213');
+        // Log::info('Trying to create: ' . $tempUserDataDir);
+
+        // if (!is_dir($tempUserDataDir)) {
+        //     if (!mkdir($tempUserDataDir, 0777, true) && !is_dir($tempUserDataDir)) {
+        //         Log::error('mkdir() failed: Directory could not be created: ' . $tempUserDataDir);
+        //         return;
+        //     }
+        // }
 
         $options = (new ChromeOptions)->addArguments([
             '--headless',
