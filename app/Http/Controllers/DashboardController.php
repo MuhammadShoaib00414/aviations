@@ -30,13 +30,16 @@ class DashboardController extends Controller
 
             $employee = Employee::where('user_id', \Auth::user()->id)->first();
 
+            $today = Carbon::now();
+            $cutoffDate = Carbon::now()->addDays(30);
 
-            $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
-//            $licenceAproval = AttachLicense::with('license')->where('employee_id', $employee->id)->get();
 
+//            $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
+        $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)
+            ->whereDate('date', '>=', $today)
+            ->orderBy('date', 'asc') // Optional: upcoming holidays first
+            ->get();
 
-                $today = Carbon::now();
-                $cutoffDate = Carbon::now()->addDays(30);
 
                 $licenceAproval = AttachLicense::with('license')
                     ->where('employee_id', $employee->id)
@@ -59,20 +62,6 @@ class DashboardController extends Controller
             $userDetail = Employee::with('user', 'airports')->find($employee->id);
 
 
-//            $attendances = Attendance::where('employee_id', $employee->id)->get();
-//             $attendances = StaffAttendance::where('employee_id', $employee->id)->get();
-
-            $read_and_sign = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
-            $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
-
-            // OTP Section
-
-            $startDate = Carbon::today()->subDays(6)->startOfDay();
-            $endDate = Carbon::today()->endOfDay();
-
-
-
-//            dd($startDate, $endDate);
 
             $handlingAirports = Airport::where('handling_airport', 1)
                 ->get(['id', 'iata_code'])
@@ -89,53 +78,8 @@ class DashboardController extends Controller
                     'total_flights' => 0,
                 ]
             ])->toArray();
-//
-//            // Fetch active flights within the date range
-//            $flightData = Flight::where('status', 'Active')
-//                ->whereNotNull('airline_id')
-//                ->whereNull('deleted_at')
-//                ->whereBetween('flight_datetime', [$startDate, $endDate])
-//                ->where(fn($query) => $query
-//                    ->whereIn('departure_airport_id', $handlingAirportIds)
-//                    ->orWhereIn('arrival_airport_id', $handlingAirportIds)
-//                )
-//                ->get(['departure_airport_id', 'arrival_airport_id','airline_id', 'atd', 'std','ata','sta']);
-//
-//
-//
-//            // For each flight, OTP By Station
-//            foreach ($flightData as $flight) {
-//
-//                $departureAirportId = $flight->departure_airport_id;
-//                $arrivalAirportId = $flight->arrival_airport_id;
-//
-//                if (in_array($departureAirportId, $handlingAirportIds)) {
-//
-//                        $this->calculateTimeCategories(
-//                            $actualTime = Carbon::parse($flight->atd),
-//                            $scheduledTime = Carbon::parse($flight->std),
-//                            $airportData[$departureAirportId]['on_time'],
-//                            $airportData[$departureAirportId]['within_15_mins'],
-//                            $airportData[$departureAirportId]['within_30_mins'],
-//                            $airportData[$departureAirportId]['above_60_mins']
-//                        );
-//                        $airportData[$departureAirportId]['total_flights']++;
-//                }
-//
-//                if (in_array($arrivalAirportId, $handlingAirportIds)) {
-//                    $this->calculateTimeCategories(
-//                        $actualTime = Carbon::parse($flight->ata),
-//                        $scheduledTime = Carbon::parse($flight->sta),
-//                        $airportData[$arrivalAirportId]['on_time'],
-//                        $airportData[$arrivalAirportId]['within_15_mins'],
-//                        $airportData[$arrivalAirportId]['within_30_mins'],
-//                        $airportData[$arrivalAirportId]['above_60_mins']
-//                    );
-//                    $airportData[$arrivalAirportId]['total_flights']++;
-//                }
-//            }
 
-            $airportLabels = array_column($airportData, 'airport_iata');
+        $airportLabels = array_column($airportData, 'airport_iata');
 
 
 
@@ -169,8 +113,8 @@ class DashboardController extends Controller
 
         return view('pages.dashboards.index', compact(
                 'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
-                'employees', 'employee', 'userDetail',  'read_and_sign',
-                'read_and_sign_count', 'airportLabels' , 'sections','announcements','safetyAndSecurity'
+                'employees', 'employee', 'userDetail',
+                 'airportLabels' , 'sections','announcements','safetyAndSecurity'
             ));
 
     }
@@ -247,6 +191,8 @@ class DashboardController extends Controller
 
 
         $data   =   [
+            'fromDate'         => $startDate->format('d-M-Y'),
+            'toDate'           => $endDate->format('d-M-Y'),
             'flight_count'      =>  $totalFlightsSum,
             'airportLabels'     =>  $airportLabels,
             'onTimeData'        =>  $onTimeData,
@@ -331,12 +277,16 @@ class DashboardController extends Controller
 
 
         $data   =   [
+            'fromDate'         => $startDate->format('d-M-Y'),
+            'toDate'           => $endDate->format('d-M-Y'),
             'flight_count'      =>  $totalFlightsSum,
             'onTimeSum'         =>  $onTimeSum,
             'within15MinSum'    =>  $within15MinSum,
             'within30MinSum'    =>  $within30MinSum,
             'above60MinSum'     =>  $above60MinSum,
         ];
+
+
 
         return response()->json($data);
 
@@ -467,7 +417,7 @@ class DashboardController extends Controller
 
 
         return view('pages.dashboards.partials.otp_by_airline', compact(
-            'arrivalAirlineData', 'departureAirlineData'
+            'arrivalAirlineData', 'departureAirlineData','startDate','endDate'
         ));
 
 
@@ -487,9 +437,6 @@ class DashboardController extends Controller
         $attendances = StaffAttendance::where('employee_id', $employee->id)
         ->whereBetween('date', [$startDate, $endDate])->get();
 
-//        dd($attendances);
-
-
         return view('pages.dashboards.partials.attendance', compact('attendances','startDate','endDate'));
     }
 
@@ -498,41 +445,21 @@ class DashboardController extends Controller
         $startDate = $request->start_date;
         $endDate = $request->end_date;
 
-         $employee = Employee::where('user_id', \Auth::user()->id)->first();
+         $employee = Employee::where('user_id', \Auth::user()->id)->select('id')->first();
 
+        $read_and_sign = ReadAndSign::with('library')
+            ->where('employee_id', $employee->id)
+            ->whereNull('signed_at')
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->get();
 
+        $read_and_sign_count = $read_and_sign->count();
 
-        $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
-        $licenceAproval = AttachLicense::with('license')->where('employee_id', $employee->id)->get();
-
-        $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
-
-        $leavetypes = LeaveType::get();
-        $employees = Employee::where('user_id', '=', \Auth::user()->id)->first();
-        $employee = Employee::find($employee->id);
-        $userDetail = Employee::with('user', 'airports')->find($employee->id);
-
-
-        $attendances = Attendance::where('employee_id', $employee->id)->get();
-
-        $read_and_sign = ReadAndSign::with('library')->whereBetween('created_at', [$startDate, $endDate])->where('employee_id', $employee->id)->get();
-
-        $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
-
-
-        return view('pages.dashboards.fetch-read-and-sign-records', compact(
-            'publicHolidays',
-            'licenceAproval',
-            'leaves',
-            'leavetypes',
-            'employees',
-            'employee'
-            ,
-            'userDetail',
-            'attendances',
-            'read_and_sign',
-            'read_and_sign_count'
-        ))->render();
+        $html = view('pages.dashboards.fetch-read-and-sign-records', compact('read_and_sign'))->render();
+        return response()->json([
+            'html' => $html,
+            'read_and_sign_count' => $read_and_sign_count
+        ]);
     }
 
 

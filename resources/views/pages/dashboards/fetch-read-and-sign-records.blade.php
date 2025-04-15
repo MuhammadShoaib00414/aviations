@@ -1,4 +1,6 @@
 
+
+
 @if(count($read_and_sign) == 0)
     <p class="text-center">Data Not Available</p>
 @else
@@ -38,3 +40,4 @@
         @endif
     @endforeach
 @endif
+

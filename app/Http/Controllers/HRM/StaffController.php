@@ -2236,7 +2236,7 @@ class StaffController extends Controller
             $request->all(),
             [
                 'name' => 'required',
-                'dob' => 'required',
+//                'dob' => 'required',
                 // 'gender' => 'required',
                 // 'phone' => 'required|numeric',
                 'address' => 'required',
