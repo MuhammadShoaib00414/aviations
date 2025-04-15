@@ -197,7 +197,8 @@ use Illuminate\Support\Facades\DB;
 //         echo "</pre>";
 //     });
 
-Route::get('/flight-aware/{id}', [ApiTestingController::class, 'flightAware'])->name('flightAware');
+Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
+Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
 Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
 Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
 Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
@@ -440,8 +441,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
 
-        Route::get('/parse-crf-data', [PDFController::class, 'parseCRFData']);
-        Route::view('/choose-panel', 'pages.dashboards.choose_panel');
+    Route::get('/fetch-read-and-sign-records', [DashboardController::class, 'fetchRecords']);
+    Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
+    Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
+    Route::get('fetch-attendance', [DashboardController::class, 'fetchAttendance']);
 
         Route::prefix('occ')->group(function () {
             Route::get('/flight-schedule', [FlightScheduleController::class, 'flightSchedule'])->name('occ.flightSchedule')->middleware('can:Active View');
@@ -744,7 +747,26 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
             Route::get('accountable-equipment.data', [EquipmentsController::class, 'getAccountableEquipment']);
 
-            Route::post('store-equipment-maintenance', [EquipmentsController::class, 'equipmentMarkMaintenance'])->name('store-equipment-maintenance');
+        //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
+        Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
+        Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
+        Route::view('/Report', 'pages.apps.occ.uld-inner');
+        Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+        Route::view('/Leave-Log', 'pages.apps.hr-module.leave-management.leave-report');
+        Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
+        // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
+        Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
+        // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
+        Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
+        // Route::view('/Modules', 'pages.apps.modules.index');
+        Route::view('/Organisation', 'pages.apps.organisation.organisation');
+        Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
+
+        // Route::view('/Department','pages.apps.Department.index');
+        // Route::view('/Department-position','pages.apps.Department.inner-position');
+        // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
+        Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
+        Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');
 
 
             Route::get('leave-request-data', [LeaveTypeController::class, 'getLeaveRequest'])->name('leave-request-data');

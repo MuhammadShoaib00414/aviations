@@ -1218,6 +1218,7 @@ class ScrapperController extends Controller
 
         // $bulkInsertData = [];
         $insertCount = 0;
+        $updateCount = 0;
         foreach ($flights as $flight) {
             $flight_exist = Flight::where([
                 'flight_info'           =>  $flight['flight_info'],
@@ -1226,9 +1227,9 @@ class ScrapperController extends Controller
                 'airline_id'            =>  $flight['airline_id'],
             ])
             ->whereDate('flight_datetime', $flight['flight_datetime'])
-            ->exists();
+            ->first();
 
-            if (!$flight_exist) {
+            if (empty($flight_exist)) {
                 $flight_record = [
                     'master_id'             =>  $flight['master_id'],
                     'flight_info'           =>  $flight['flight_info'],
@@ -1256,11 +1257,37 @@ class ScrapperController extends Controller
                     $insertCount++;
                 }
                 // $bulkInsertData[] = $flight_record;
+            } else {
+                $flight_record = [
+                    'master_id'                 =>  $flight['master_id'],
+                    'flight_info'               =>  $flight['flight_info'],
+                    'departure_airport_id'      =>  $flight['departure_airport_id'],
+                    'arrival_airport_id'        =>  $flight['arrival_airport_id'],
+                    'airline_id'                =>  $flight['airline_id'],
+                    'aircraft_type_id'          =>  $flight['aircraft_type_id'],
+                    'scheduled_departure_time'  =>  $flight['scheduled_departure_time'],
+                    'scheduled_arrival_time'    =>  $flight['scheduled_arrival_time'],
+                    'flight_day'                =>  $flight['flight_day'],
+                    'flight_datetime'           =>  $flight['flight_datetime'],
+                    'std'                       =>  $flight['scheduled_departure_time'],
+                    'sta'                       =>  $flight['scheduled_arrival_time'],
+                ];
+                $result = $flight_exist->update($flight_record);
+                if ($result) {
+                    \App\Models\Admin\FlightDataApiResponse::create([
+                        'flight_id' =>  $flight_exist->id,
+                        'flight_info' => $flight_record['flight_info'],
+                        'api_response'  =>  json_encode($flight_record),
+                        'call_function' =>  'prScrapperSave',
+                        'type' => 'PR',
+                    ]);
+                    $updateCount++;
+                }
             }
         }
         // $result = Flight::insertOrIgnore($bulkInsertData);
-        Flasher::addSuccess('Total Flights '.$insertCount);
-        return response()->json('Total Flights '.$insertCount);
+        Flasher::addSuccess('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);
+        return response()->json('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);
     }
 
 	public function getFlight(Request $request)

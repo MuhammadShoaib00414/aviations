@@ -200,7 +200,7 @@
                                         <button class="editBtn rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
                                         <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
                                         <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
-                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>
+<!--                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>-->
                                     </div>
                                 `;
                             }
@@ -229,6 +229,81 @@
                 ]
             });
         }
+
+
+        $(document).on('click', '#attachLicenseBtn', function() {
+                // Show the modal
+                $("#attachLicenseApproval").modal("show");
+
+                // Initialize Select2 with search enabled (default behavior)
+                $('#license').select2({
+                    dropdownParent: $(
+                        '#attachLicenseApproval') // Make sure this matches the modal's ID
+                });
+
+                // Attach license
+                $('#attachBtn').on('click', function(event) {
+
+                    event.preventDefault();
+                    var formData = {
+                        license_id: $('#license').val(),
+                        doi: $('#doi').val(),
+                        dex: $('#dex').val(),
+                        _token: '{{ csrf_token() }}'
+                    };
+
+
+                    $.ajax({
+                        url: '/hr/attach-license',
+                        type: 'POST',
+                        data: formData,
+                        success: function(response) {
+
+                            if (response.success) {
+                                $("#attachLicenseApproval").modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                                attachLicensesTable.ajax.reload();
+                            }else{
+                                // Handle error response
+                                alert('Something went wrong. Please try again.');
+                            }
+
+
+                            // location.reload();
+                        },
+
+                    });
+                });
+            });
+
+        $(document).on('click', '.delAttachLicense', function() {
+            let attachlicenseId = $(this).data('id');
+
+            var result = confirm("Are you sure you want to delete?");
+
+            if (result) {
+                // Make the AJAX request if the user confirms
+                $.ajax({
+                    url: '/hr/attach-licenses/delete/' + attachlicenseId,
+                    method: 'Get',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            attachLicensesTable.ajax.reload();
+                        }else{
+                            // Handle error response
+                            alert('Something went wrong. Please try again.');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        alert('Error deleting the attachment: ' + error);
+                    }
+                });
+            }
+        });
 
 
     });
@@ -290,65 +365,7 @@
         });
 
 
-        $(document).on('click', '#attachLicenseBtn', function() {
-            // Show the modal
-            $("#attachLicenseApproval").modal("show");
 
-            // Initialize Select2 with search enabled (default behavior)
-            $('#license').select2({
-                dropdownParent: $(
-                    '#attachLicenseApproval') // Make sure this matches the modal's ID
-            });
-
-            // Attach license
-            $('#attachBtn').on('click', function(event) {
-
-                event.preventDefault();
-                var formData = {
-                    license_id: $('#license').val(),
-                    doi: $('#doi').val(),
-                    dex: $('#dex').val(),
-                    _token: '{{ csrf_token() }}'
-                };
-
-
-                $.ajax({
-                    url: '/hr/attach-license',
-                    type: 'POST',
-                    data: formData,
-                    success: function(response) {
-
-                        $("#attachLicenseApproval").modal('hide');
-                        location.reload();
-                    },
-
-                });
-            });
-        });
-
-        $(document).on('click', '.delAttachLicense', function() {
-            let attachlicenseId = $(this).data('id');
-
-            var result = confirm("Are you sure you want to delete?");
-
-            if (result) {
-                // Make the AJAX request if the user confirms
-                $.ajax({
-                    url: '/hr/attach-licenses/delete/' + attachlicenseId,
-                    method: 'Get',
-                    data: {
-                        _token: $('meta[name="csrf-token"]').attr('content'),
-                    },
-                    success: function(response) {
-                        $('#attachLicensesTable').DataTable().ajax.reload(null,
-                        false); // Reload DataTable
-                    },
-                    error: function(xhr, status, error) {
-                        alert('Error deleting the attachment: ' + error);
-                    }
-                });
-            }
-        });
 
 
 
@@ -411,47 +428,6 @@
 
     });
 
-    // // Upload document for license
-    // function triggerFileUpload(attachLicenseId) {
-    //     // console.log('triger',attachLicenseId);
-    //     document.getElementById('attachLicenseId').value = attachLicenseId;
-    //     document.getElementById('filedocumentInput').click();
-    // }
-
-    // document.getElementById('filedocumentInput').addEventListener('change', function(event) {
-    //     let file = event.target.files[0];
-    //     let attachLicenseId = document.getElementById('attachLicenseId').value;
-    //     if (file && attachLicenseId) {
-    //         let formData = new FormData();
-    //         formData.append('document', file);
-    //         formData.append('attach_license_id', attachLicenseId);
-    //         formData.append('_token', '{{ csrf_token() }}'); // Add CSRF token
-
-    //         fetch('{{ url('/hr/licenses/upload') }}', {
-    //             method: 'POST',
-    //             body: formData
-    //         });
-    //         $('#attachLicensesTable').DataTable().ajax.reload(null, false);
-
-    //     }
-    // });
-
-    // //Remove attach license Document
-    // function removeDocument(attachLicenseId) {
-    //     if (confirm('Are you sure you want to remove this document?')) {
-    //         fetch('{{ url('/hr/licenses/remove') }}', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //                 'X-CSRF-TOKEN': '{{ csrf_token() }}' // Add CSRF token
-    //             },
-    //             body: JSON.stringify({
-    //                 attach_license_id: attachLicenseId
-    //             })
-    //         });
-    //         $('#attachLicensesTable').DataTable().ajax.reload(null, false);
-    //     }
-    // }
 
     // Upload document for license
     function triggerFileUpload(attachLicenseId) {
@@ -483,8 +459,13 @@
                 })
                 .then(response => response.json()) // Convert response to JSON
                 .then(data => {
-                    console.log("Upload Success:", data);
-                    $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
+
+                    if (data.success) {
+                        $('#flash-message-container').html(data.flasher);
+                        $('#attachLicensesTable').DataTable().ajax.reload(null, false);
+                    } else {
+                        alert('Upload failed. Please try again.');
+                    }
                 })
                 .catch(error => console.error("Upload Error:", error));
         }
@@ -505,8 +486,14 @@
                 })
                 .then(response => response.json()) // Convert response to JSON
                 .then(data => {
-                    console.log("Remove Success:", data);
-                    $('#attachLicensesTable').DataTable().ajax.reload(null, false); // Reload DataTable
+
+                    if (data.success) {
+                        $('#flash-message-container').html(data.flasher);
+                        $('#attachLicensesTable').DataTable().ajax.reload(null, false);
+                    } else {
+                        alert('Remove failed. Please try again.');
+                    }
+
                 })
                 .catch(error => console.error("Remove Error:", error));
         }

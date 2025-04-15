@@ -1,0 +1,85 @@
+<div class="card card-flush h-lg-100 h-100">
+    <!--begin::Header-->
+    <div class="card-header px-5 align-items-center">
+        <!--begin::Title-->
+        <h3 class="card-title text-gray-800 fw-bold">Attendence</h3>
+        <p class="text-muted fw-semibold mt-1">
+            {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
+        </p>
+
+    </div>
+    <!--end::Header-->
+    <!--begin::Body-->
+    <div class="card-body pt-0 px-3 max-height-scrool">
+        <table class="table p-2 border-0">
+            <thead>
+            <th class="fw-bold text-center px-2 pt-0">
+                Date
+            </th>
+            <th class="fw-bold text-center px-2 pt-0">
+                IN
+            </th>
+            <th class="fw-bold text-center px-2 pt-0">
+                OUT
+            </th>
+            <th class="fw-bold text-center px-2 pt-0">
+                Total
+            </th>
+            </thead>
+            <tbody>
+            @if ($attendances && $attendances->isNotEmpty())
+                <!-- Loop through attendance records -->
+                @foreach ($attendances as $attendance)
+                    @php
+                        // Extract time from datetime (HH:MM format)
+                        $timeIn = \Carbon\Carbon::parse($attendance->time_in)->format('H:i');
+                        $timeOut = $attendance->time_out
+                            ? \Carbon\Carbon::parse($attendance->time_out)->format('H:i')
+                            : '--';
+
+                        // Calculate the total time worked
+                        if ($attendance->time_out) {
+                            $timeInCarbon = \Carbon\Carbon::parse($attendance->time_in);
+                            $timeOutCarbon = \Carbon\Carbon::parse($attendance->time_out);
+                            $diffInMinutes = $timeOutCarbon->diffInMinutes($timeInCarbon);
+
+                            $hours = floor($diffInMinutes / 60);
+                            $minutes = $diffInMinutes % 60;
+                            $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
+                        } else {
+                            $totalTime = '--'; // Display "--" if no checkout
+                        }
+                    @endphp
+                    <tr>
+                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
+                            {{ $attendance->date }}
+                        </td>
+                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
+                            {{ $timeIn }}
+                        </td>
+                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
+                            {{ $timeOut }}
+                        </td>
+                        <td class="px-2 border-top border-dark border-opacity-25 text-center">
+                            {{ $totalTime }}
+                        </td>
+                    </tr>
+                    {{-- <tr>
+                    <td>
+
+                        <div class="separator separator-dashed my-3"></div>
+                    </td>
+                </tr> --}}
+                @endforeach
+            @else
+                <!-- Display message if no records are available -->
+                <div class="d-flex justify-content-center">
+                    <span class="text-dark fw-bold fs-6">No records available</span>
+                </div>
+            @endif
+            </tbody>
+        </table>
+    </div>
+
+    <!--end::Body-->
+</div>

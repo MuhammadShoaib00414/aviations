@@ -26,16 +26,32 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
 
-
             addVendors(['amcharts', 'amcharts-maps', 'amcharts-stock']);
 
             $employee = Employee::where('user_id', \Auth::user()->id)->first();
 
 
             $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
-            $licenceAproval = AttachLicense::with('license')->where('employee_id', $employee->id)->get();
+//            $licenceAproval = AttachLicense::with('license')->where('employee_id', $employee->id)->get();
 
-            $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
+
+                $today = Carbon::now();
+                $cutoffDate = Carbon::now()->addDays(30);
+
+                $licenceAproval = AttachLicense::with('license')
+                    ->where('employee_id', $employee->id)
+                    ->get()
+                    ->filter(function ($license) use ($today, $cutoffDate) {
+                        try {
+                            $dex = Carbon::createFromFormat('d-M-Y', $license->dex);
+                            return $dex->between($today, $cutoffDate);
+                        } catch (\Exception $e) {
+                            return false; // skip if date is invalid
+                        }
+                    });
+
+
+        $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
 
             $leavetypes = LeaveType::get();
             $employees = Employee::where('user_id', '=', \Auth::user()->id)->first();
@@ -44,7 +60,7 @@ class DashboardController extends Controller
 
 
 //            $attendances = Attendance::where('employee_id', $employee->id)->get();
-             $attendances = StaffAttendance::where('employee_id', $employee->id)->get();
+//             $attendances = StaffAttendance::where('employee_id', $employee->id)->get();
 
             $read_and_sign = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
             $read_and_sign_count = ReadAndSign::with('library')->where('employee_id', $employee->id)->where('signed_at', '=', null)->count();
@@ -73,51 +89,51 @@ class DashboardController extends Controller
                     'total_flights' => 0,
                 ]
             ])->toArray();
-
-            // Fetch active flights within the date range
-            $flightData = Flight::where('status', 'Active')
-                ->whereNotNull('airline_id')
-                ->whereNull('deleted_at')
-                ->whereBetween('flight_datetime', [$startDate, $endDate])
-                ->where(fn($query) => $query
-                    ->whereIn('departure_airport_id', $handlingAirportIds)
-                    ->orWhereIn('arrival_airport_id', $handlingAirportIds)
-                )
-                ->get(['departure_airport_id', 'arrival_airport_id','airline_id', 'atd', 'std','ata','sta']);
-
-
-
-            // For each flight, OTP By Station
-            foreach ($flightData as $flight) {
-
-                $departureAirportId = $flight->departure_airport_id;
-                $arrivalAirportId = $flight->arrival_airport_id;
-
-                if (in_array($departureAirportId, $handlingAirportIds)) {
-
-                        $this->calculateTimeCategories(
-                            $actualTime = Carbon::parse($flight->atd),
-                            $scheduledTime = Carbon::parse($flight->std),
-                            $airportData[$departureAirportId]['on_time'],
-                            $airportData[$departureAirportId]['within_15_mins'],
-                            $airportData[$departureAirportId]['within_30_mins'],
-                            $airportData[$departureAirportId]['above_60_mins']
-                        );
-                        $airportData[$departureAirportId]['total_flights']++;
-                }
-
-                if (in_array($arrivalAirportId, $handlingAirportIds)) {
-                    $this->calculateTimeCategories(
-                        $actualTime = Carbon::parse($flight->ata),
-                        $scheduledTime = Carbon::parse($flight->sta),
-                        $airportData[$arrivalAirportId]['on_time'],
-                        $airportData[$arrivalAirportId]['within_15_mins'],
-                        $airportData[$arrivalAirportId]['within_30_mins'],
-                        $airportData[$arrivalAirportId]['above_60_mins']
-                    );
-                    $airportData[$arrivalAirportId]['total_flights']++;
-                }
-            }
+//
+//            // Fetch active flights within the date range
+//            $flightData = Flight::where('status', 'Active')
+//                ->whereNotNull('airline_id')
+//                ->whereNull('deleted_at')
+//                ->whereBetween('flight_datetime', [$startDate, $endDate])
+//                ->where(fn($query) => $query
+//                    ->whereIn('departure_airport_id', $handlingAirportIds)
+//                    ->orWhereIn('arrival_airport_id', $handlingAirportIds)
+//                )
+//                ->get(['departure_airport_id', 'arrival_airport_id','airline_id', 'atd', 'std','ata','sta']);
+//
+//
+//
+//            // For each flight, OTP By Station
+//            foreach ($flightData as $flight) {
+//
+//                $departureAirportId = $flight->departure_airport_id;
+//                $arrivalAirportId = $flight->arrival_airport_id;
+//
+//                if (in_array($departureAirportId, $handlingAirportIds)) {
+//
+//                        $this->calculateTimeCategories(
+//                            $actualTime = Carbon::parse($flight->atd),
+//                            $scheduledTime = Carbon::parse($flight->std),
+//                            $airportData[$departureAirportId]['on_time'],
+//                            $airportData[$departureAirportId]['within_15_mins'],
+//                            $airportData[$departureAirportId]['within_30_mins'],
+//                            $airportData[$departureAirportId]['above_60_mins']
+//                        );
+//                        $airportData[$departureAirportId]['total_flights']++;
+//                }
+//
+//                if (in_array($arrivalAirportId, $handlingAirportIds)) {
+//                    $this->calculateTimeCategories(
+//                        $actualTime = Carbon::parse($flight->ata),
+//                        $scheduledTime = Carbon::parse($flight->sta),
+//                        $airportData[$arrivalAirportId]['on_time'],
+//                        $airportData[$arrivalAirportId]['within_15_mins'],
+//                        $airportData[$arrivalAirportId]['within_30_mins'],
+//                        $airportData[$arrivalAirportId]['above_60_mins']
+//                    );
+//                    $airportData[$arrivalAirportId]['total_flights']++;
+//                }
+//            }
 
             $airportLabels = array_column($airportData, 'airport_iata');
 
@@ -153,7 +169,7 @@ class DashboardController extends Controller
 
         return view('pages.dashboards.index', compact(
                 'publicHolidays', 'licenceAproval', 'leaves', 'leavetypes',
-                'employees', 'employee', 'userDetail', 'attendances', 'read_and_sign',
+                'employees', 'employee', 'userDetail',  'read_and_sign',
                 'read_and_sign_count', 'airportLabels' , 'sections','announcements','safetyAndSecurity'
             ));
 
@@ -429,11 +445,24 @@ class DashboardController extends Controller
             }
         }
 
-        $departureAirlineData = collect($departureAirlineData)->map(function ($data, $airlineId) {
-            $airline = \App\Models\Admin\Airline::find($airlineId);
-            $data['airline_name'] = $airline ? $airline->name : '-';
-            return $data;
-        })->sortByDesc('total_flights')->toArray();
+//        $departureAirlineData = collect($departureAirlineData)->map(function ($data, $airlineId) {
+//            $airline = \App\Models\Admin\Airline::find($airlineId);
+//            $data['airline_name'] = $airline ? $airline->name : '-';
+//            return $data;
+//        })->sortByDesc('total_flights')->toArray();
+
+        $departureAirlineData = collect($departureAirlineData)
+            ->filter(function ($data) {
+                return $data['total_flights'] > 0; // 🚫 Skip airlines with zero flights
+            })
+            ->map(function ($data, $airlineId) {
+                $airline = \App\Models\Admin\Airline::find($airlineId);
+                $data['airline_name'] = $airline ? $airline->name : '-';
+                return $data;
+            })
+            ->sortByDesc('total_flights')
+            ->toArray();
+
 
 
 
@@ -442,6 +471,26 @@ class DashboardController extends Controller
         ));
 
 
+    }
+
+    // Fetch Attendance
+    public function fetchAttendance(Request $request){
+
+        $start_date = $request->start_date;
+        $end_date  = $request->end_date;
+
+
+        $employee = Employee::where('user_id', \Auth::user()->id)->select('id')->first();
+        $startDate = Carbon::parse($start_date)->startOfDay();
+        $endDate = Carbon::parse($end_date)->endOfDay();
+
+        $attendances = StaffAttendance::where('employee_id', $employee->id)
+        ->whereBetween('date', [$startDate, $endDate])->get();
+
+//        dd($attendances);
+
+
+        return view('pages.dashboards.partials.attendance', compact('attendances','startDate','endDate'));
     }
 
     public function fetchRecords(Request $request)

@@ -88,7 +88,7 @@ width: 91% !important;
                 <th class="px-3 align-middle text-center" scope="col">No.</th>
                 <th class="px-3" scope="col">Group</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Group (Local)</th>
-                <th class="px-3" scope="col">Airline</th>
+                {{-- <th class="px-3" scope="col">Airline</th> --}}
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Email Notification Group</th>
@@ -520,12 +520,12 @@ width: 91% !important;
                                         name: 'group_local',
                                         class: 'text-nowrap'
                                     },
-                                    {
-                                        data: 'airline',
-                                        name: 'airline',
-                                        class: 'text-nowrap',
-                                        defaultContent: '-'
-                                    },
+                                    // {
+                                    //     data: 'airline',
+                                    //     name: 'airline',
+                                    //     class: 'text-nowrap',
+                                    //     defaultContent: '-'
+                                    // },
                                     {
                                         data: 'numeric_code',
                                         name: 'numeric_code',
