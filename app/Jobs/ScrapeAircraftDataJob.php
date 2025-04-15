@@ -65,10 +65,10 @@ class ScrapeAircraftDataJob implements ShouldQueue
         $options = (new ChromeOptions)->addArguments([
             // '--headless',
             // '--disable-gpu',
-            // '--window-size=1920,1080',
-            // "--user-agent={$userAgent}",
+             '--window-size=1920,1080',
+             "--user-agent={$userAgent}",
             '--disable-gpu',
-            '--headless',
+            // '--headless',
             '--no-sandbox',
             '--disable-dev-shm-usage',
             '--verbose'
