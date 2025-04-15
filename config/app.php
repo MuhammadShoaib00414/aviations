@@ -218,4 +218,6 @@ return [
 
     ])->toArray(),
 
+    'CLIENT_ID' =>  env('CLIENT_ID',''),
+
 ];
