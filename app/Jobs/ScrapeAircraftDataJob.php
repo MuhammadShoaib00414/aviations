@@ -49,7 +49,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
         // $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
         // mkdir($tempUserDataDir, 0777, true);
 
-        $tempUserDataDir = storage_path('app/chrome-user-data-' . Str::uuid());
+        $tempUserDataDir = storage_path('app/chrome-user-data-213213');
         Log::info('Trying to create: ' . $tempUserDataDir);
 
         if (!is_dir($tempUserDataDir)) {
