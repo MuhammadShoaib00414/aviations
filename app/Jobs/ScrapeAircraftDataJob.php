@@ -17,6 +17,7 @@ use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
 
+
 class ScrapeAircraftDataJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -33,26 +34,77 @@ class ScrapeAircraftDataJob implements ShouldQueue
         set_time_limit(0);
 
         Log::info('Starting aircraft scrape for: ' . $this->icao);
+        Log::info('step1' );
 
-        $userAgents = [
-            'Mozilla/5.0 ...',
-            'Mozilla/5.0 ...',
-            'Mozilla/5.0 ...',
-        ];
-        $userAgent = $userAgents[array_rand($userAgents)];
-
+        // $userAgents = [
+        //     'Mozilla/5.0 ...',
+        //     'Mozilla/5.0 ...',
+        //     'Mozilla/5.0 ...',
+        // ];
+        // $userAgent = $userAgents[array_rand($userAgents)];
+        $tempUserDataDir = storage_path('app/chrome-profile-' . uniqid());
+        Log::info('step2');
+        mkdir($tempUserDataDir, 0777, true);
+        Log::info('step3');
         $options = (new ChromeOptions)->addArguments([
-            '--headless',
+            //'--headless',
             '--disable-gpu',
             '--window-size=1920,1080',
-            "--user-agent={$userAgent}",
+            '--no-sandbox',
+            '--disable-dev-shm-usage',
+            // '--user-agent={$userAgent}'
+            //"--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
-
+        Log::info('step4');
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
+        Log::info('step5');
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        Log::info('step6');
         $browser = new Browser($driver);
 
-        try {
+
+        Log::info('step7');
+
+
+
+
+
+
+        // $uniqueProfilePath = storage_path('app/chrome-profile-' . uniqid());
+
+        // $options = new ChromeOptions();
+        // $options->addArguments([
+        //     '--headless=new', // or remove this if debugging
+        //     '--disable-gpu',
+        //     '--no-sandbox',
+        //     '--disable-dev-shm-usage',
+        //     "--user-data-dir=$uniqueProfilePath"
+        // ]);
+
+        // $capabilities = DesiredCapabilities::chrome();
+        // $capabilities->setCapability(ChromeOptions::CAPABILITY, $options);
+
+        // // Make sure chromedriver is running on localhost
+        // $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+
+        // // Your scraping logic here...
+
+        // $driver->quit();
+
+        // // Clean up the profile folder after use
+        // exec("rm -rf " . escapeshellarg($uniqueProfilePath));
+
+
+
+
+
+
+
+
+
+
+
+      //  try {
             $browser->visit('https://globe.adsbexchange.com');
 
             for ($i = 0; $i < 8; $i++) {
@@ -111,10 +163,15 @@ class ScrapeAircraftDataJob implements ShouldQueue
                     ]
                 );
             }
-        } catch (\Exception $e) {
-            Log::error("Error scraping aircraft: " . $e->getMessage());
-        } finally {
-            $browser->quit();
-        }
+        Log::info('step8');
+        // } catch (\Exception $e) {
+        //     Log::error("Error scraping aircraft: " . $e->getMessage());
+        // }
+        //  finally {
+        //     $browser->quit();
+        //     if (is_dir($tempUserDataDir)) {
+        //         exec("rm -rf " . escapeshellarg($tempUserDataDir));
+        //     }
+        // }
     }
 }
