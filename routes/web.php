@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FlightPositionController;
 use Carbon\Carbon;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Str;
@@ -111,41 +112,6 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\ApiTestingController;
 use Illuminate\Support\Facades\DB;
 
-Route::get('/map', function () {
-    $lat = 33.6844;
-    $lng = 73.0479;
-    $thirtyMinutesAgo = now()->subMinutes(30);
-
-    $loginLocations = DB::table('user_logs as l1')
-        ->join('users', 'l1.user_id', '=', 'users.id')
-        ->select(
-            'l1.latitude',
-            'l1.longitude',
-            'l1.created_at',
-            'l1.event',
-            'users.name as user_name',
-            DB::raw('(
-                SELECT event 
-                FROM user_logs as l2 
-                WHERE l2.user_id = l1.user_id 
-                ORDER BY l2.created_at DESC 
-                LIMIT 1
-            ) as last_event')
-        )
-        ->whereNotNull('l1.latitude')
-        ->whereNotNull('l1.longitude')
-        ->where(function ($query) use ($thirtyMinutesAgo) {
-            $query->where('l1.event', '=', 'login')
-                ->orWhere(function ($q) use ($thirtyMinutesAgo) {
-                    $q->where('l1.event', '=', 'logout')
-                        ->where('l1.created_at', '>=', $thirtyMinutesAgo);
-                });
-        })
-        ->get();
-
-
-    return view('flight-map', compact('loginLocations'));
-});
 
 
 //     use Webklex\IMAP\Facades\Client;
@@ -895,10 +861,10 @@ Route::middleware(['authenticate.both'])->group(function () {
             // Get Flight by Airline
             Route::get('get-flights-by-airline', [StaffReportController::class, 'getFlightsByAirline']);
 
-        Route::get('hr-setting', [DepartmentController::class, 'HRSetting']);
-        Route::get('department-data', [DepartmentController::class, 'departmentData']);
+            Route::get('hr-setting', [DepartmentController::class, 'HRSetting']);
+            Route::get('department-data', [DepartmentController::class, 'departmentData']);
 
-        Route::get('position-data', [PositionController::class, 'positionData']);
+            Route::get('position-data', [PositionController::class, 'positionData']);
 
 
 
@@ -1366,7 +1332,15 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+
+
+            Route::get('flight-position', [FlightPositionController::class, 'index']);
+
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
+
+          
+
+
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
             Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
             // Route::view('/OPS-report', 'pages.apps.occ.ops-report');

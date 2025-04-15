@@ -15,5 +15,23 @@ class FlightPosition extends Model
         'lat',
         'long',
         'last_updated_date',
+        'hex_id',
+        'callsign',
+        'registration',
+        'type',
+        'squawk',
+        'altitude',
+        'speed',
+        'vertical_rate',
+        'distance',
+        'track',
+        'messages',
+        'seen',
+        'rssi',
+        'source',
+        'mil',
+        'wind_direction',
+        'wind_speed',
     ];
+
 }
