@@ -733,6 +733,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('hr/attach-licenses/history/{id}', [StaffController::class, 'showHistory']);
             Route::get('hr/attach-licenses/delete/{id}', [StaffController::class, 'deleteAttachLicense'])->name('attach-license.delete');
 
+            Route::post('/hr/attach-licenses/update-dex', [StaffController::class, 'updateDex'])->name('attach-licenses.update-dex');
+
             // Staff-Roster-Hour
             Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
@@ -1360,7 +1362,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
 
-          
+
 
 
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
