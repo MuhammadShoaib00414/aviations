@@ -53,7 +53,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
         Log::info('Trying to create: ' . $tempUserDataDir);
 
         if (!is_dir($tempUserDataDir)) {
-            if (!mkdir($tempUserDataDir, 0700, true) && !is_dir($tempUserDataDir)) {
+            if (!mkdir($tempUserDataDir, 0777, true) && !is_dir($tempUserDataDir)) {
                 Log::error('mkdir() failed: Directory could not be created: ' . $tempUserDataDir);
                 return;
             }
