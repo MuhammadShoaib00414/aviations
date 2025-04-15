@@ -46,8 +46,8 @@ class ScrapeAircraftDataJob implements ShouldQueue
         ];
         Log::info('step2');
         $userAgent = $userAgents[array_rand($userAgents)];
-        // $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
-        $tempUserDataDir = storage_path('app/chrome-user-data-213213');
+         $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
+        //$tempUserDataDir = storage_path('app/chrome-user-data-213213');
         mkdir($tempUserDataDir, 0777, true);
 
         // $tempUserDataDir = storage_path('app/chrome-user-data-213213');
