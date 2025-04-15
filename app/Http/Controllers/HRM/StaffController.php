@@ -3319,6 +3319,7 @@ class StaffController extends Controller
 
             return [
                 'no' => $index + 1,
+                'id' => $attachLicense->id,
                 'license_name' => $license ? $license->name : '-',
                 'abbr' => $license ? $license->abbr : '-',
                 'doi' => $doi->format('d-M-Y'),
@@ -3339,6 +3340,24 @@ class StaffController extends Controller
             "recordsFiltered" => count($mappedData),
         ]);
     }
+
+    // Update Dex
+
+    public function updateDex(Request $request)
+    {
+        
+        $attachLicense = AttachLicense::where('id', $request->license_id)->first();
+        $attachLicense->dex = $request->dex_date;
+        $attachLicense->save();
+
+        Flasher::addSuccess('DEX successfully updated!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+    }
+
     // Staff License Approval
     public function hrLicenseApprovals($id)
     {

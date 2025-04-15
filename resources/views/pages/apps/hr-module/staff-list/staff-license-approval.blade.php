@@ -165,7 +165,11 @@
                     },
                     {
                         data: 'dex',
-                        name: 'dex'
+                        name: 'dex',
+                        render: function(data, type, row) {
+                            return `<span class="dex-date" data-id="${row.id}" data-date="${data}">${data}</span>`;
+
+                        }
                     },
                         @if (\Auth::user()->type === 'admin')
                     {
@@ -230,6 +234,67 @@
             });
         }
 
+
+        // Update DEX date
+        $(document).on('click', '.dex-date', function(e) {
+            e.preventDefault();
+
+            const licenseId = $(this).data('id');
+            const currentDate = $(this).data('date');
+            const clickedElement = $(this);
+
+            // Create a temporary input element for the date picker
+            const dateInput = $('<input>', {
+                type: 'text',
+                id: 'tempDatePicker',
+                class: 'tempDateFilter',
+                value: currentDate !== '--' ? currentDate : ''
+            });
+
+
+            clickedElement.replaceWith(dateInput);
+
+
+            $('.tempDateFilter').datetimepicker({
+                format: 'd-M-Y',
+                timepicker: false,
+                onSelectDate: function(dp, $input) {
+                    const newDate = $input.val();
+
+                    // Send AJAX request to update the date
+                    $.ajax({
+                        url: '/hr/attach-licenses/update-dex',
+                        method: 'POST',
+                        data: {
+                            _token: $('meta[name="csrf-token"]').attr('content'),
+                            license_id: licenseId,
+                            dex_date: newDate
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                attachLicensesTable.ajax.reload(null, false);
+                            }
+                        },
+                        error: function(xhr) {
+                            alert('Failed to update DEX date');
+                            attachLicensesTable.ajax.reload(null, false);
+                        }
+                    });
+                }
+            });
+
+            // Open the datetimepicker immediately
+            $('.tempDateFilter').datetimepicker('show');
+
+            // Handle click away - destroy the picker if clicked elsewhere
+            $(document).one('click', function(e) {
+                if (!$(e.target).closest('.xdsoft_datetimepicker, #tempDatePicker').length) {
+                    $('.tempDateFilter').datetimepicker('destroy');
+                    attachLicensesTable.ajax.reload(null, false);
+                }
+            });
+        });
 
         $(document).on('click', '#attachLicenseBtn', function() {
                 // Show the modal

@@ -99,7 +99,8 @@
                 <h3 class="card-title align-items-start flex-column">
                     <span class="card-label fw-bold text-gray-900">Read & Sign</span>
                     <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignCount"> </span>
-{{--                    <span class="text-gray-500 mt-1 fw-semibold fs-6">{{ $read_and_sign_count }} Docs Pending</span>--}}
+                    <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignDateRange"> </span>
+
                 </h3>
 
             </div>
@@ -1558,6 +1559,7 @@
                 success: function(response) {
                     $("#readAndSignCount").text(response.read_and_sign_count + ' Docs Pending');
                     $("#readAndSignContainer").html(response.html);
+                    $("#readAndSignDateRange").text( response.start_date +  ' - ' +  response.end_date);
                 },
                 error: function() {
                     alert("Failed to fetch records. Please try again.");
