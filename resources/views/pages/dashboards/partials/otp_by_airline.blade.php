@@ -6,6 +6,9 @@
                 <span class="card-label fw-bold text-dark me-0">OTP By Airline - Departure</span>
                 <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights</span>
             </h3>
+            <p class="text-muted fw-semibold mt-1">
+                {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
+            </p>
         </div>
 
         <div class="card-body px-xxl-54 px-lg-0 max-height-scrool pb-3">

@@ -22,14 +22,14 @@ class PositionController extends Controller
 
         $positions = Position::with('department' , 'role')->orderBy('name')->get();
         $departments = Department::all(); // Assuming you need to pass departments for the dropdown
-//        $roles = ModelsRole::all();
-         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $roles = ModelsRole::all();
+//         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
 
 
-//        $filteredRoles = $roles->filter(function ($role) {
-//            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
-//        });
+        $roles = $roles->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+        });
         return view('pages.apps.Department.inner-position', compact('positions', 'departments' , 'roles'));
     }
 
@@ -41,7 +41,8 @@ class PositionController extends Controller
         // Retrieve all departments, assuming you need this for the dropdown
         $departments = Department::all();
 
-        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+//        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $roles = ModelsRole::all();
         // Pass the filtered positions and departments to the view
         return view('pages.apps.Department.inner-position', compact('positions', 'departments','roles'));
     }
