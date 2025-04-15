@@ -729,7 +729,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         }
 
 
-        document.querySelectorAll(".timeline-event").forEach(element => {
+        document.querySelectorAll(selector).forEach(element => {
             element.addEventListener("mousedown", (e) => {
                 isDragging = true;
                 activeElement = element;
