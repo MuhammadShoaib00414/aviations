@@ -53,6 +53,11 @@ class ScrapeAircraftDataJob implements ShouldQueue
            // "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
         Log::info('step3');
+
+
+        Log::info('Trying to create: ' . $tempUserDataDir);
+        $result = mkdir($tempUserDataDir, 0700, true);
+        Log::info('mkdir() result: ' . ($result ? 'success' : 'failed'));
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
         $browser = new Browser($driver);
