@@ -1062,11 +1062,19 @@ class BillingReportController extends Controller
         // Use the normalized data
         $request->merge($requestData);
 
-
         $flights = $this->buildFlightQuery($request->all());
+    
+        if ($flights->count() === 0) {
+            return redirect()->back()->with('alert', 'No data available for export.');
+        }
+        // $flights = $this->buildFlightQuery($request->all());
 
         // Now map over the results
-        $data = $flights->get()->map(function ($flight) {
+  // Use chunkById for more efficient chunking
+    $data = collect();
+    $flights->chunkById(200, function ($chunk) use (&$data) {
+        $processedChunk = $chunk->map(function ($flight) {
+            
             $convertToMinutes = function ($delay_time) {
                 if (preg_match('/^\d{4}$/', $delay_time)) {
                     $hours = (int)substr($delay_time, 0, 2);
@@ -1214,12 +1222,22 @@ class BillingReportController extends Controller
                 'cancellation_reason' =>  $flight->cancellation_reason,
                 'airline_name' => $flight->airline->name,
             ];
-        })->sortBy('airline_name');
-
+        });
+        
+        $data = $data->concat($processedChunk);
+    });
+        // })->sortBy('airline_name');
+        
         if ($data->isEmpty()) {
             return redirect()->back()->with('alert', 'No data available for export.');
         }
-        return Excel::download(new AirlineDataExport($data), 'Billing_V2_data.xlsx');
+        // return Excel::download(new AirlineDataExport($data), 'Billing_V2_data.xlsx');
+        return Excel::download(
+            new AirlineDataExport($data->sortBy('airline_name')), 
+            'Billing_V2_data.xlsx',
+            \Maatwebsite\Excel\Excel::XLSX,
+            ['use-stream' => true] 
+        );
     }
 
 
@@ -1337,7 +1355,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link =   $flight_number ;
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1483,10 +1501,7 @@ class BillingReportController extends Controller
         if ($data->isEmpty()) {
             return redirect()->back()->with('alert', 'No data available for export.');
         }
-        // return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx');
-        return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx', \Maatwebsite\Excel\Excel::XLSX, [
-            'Content-Type' => 'text/csv',
-        ]);
+        return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx');
     }
 
     private function buildFlightQuery($filters)
