@@ -163,15 +163,15 @@ class ScrapeAircraftDataJob implements ShouldQueue
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
             $browser->quit();
-            $chromeProcess->stop();
             Log::info('Browser automation completed.');
+            $chromeProcess->stop();
             // if (is_dir($tempUserDataDir)) {
             //     exec("rm -rf " . escapeshellarg($tempUserDataDir));
             // }
             // Do your scraping logic here...
 
             // Optional cleanup
-            File::deleteDirectory($tempUserDataDir);
+         //   File::deleteDirectory($tempUserDataDir);
         }
     }
 }
