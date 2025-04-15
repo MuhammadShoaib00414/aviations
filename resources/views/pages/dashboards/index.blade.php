@@ -98,17 +98,10 @@
                 <!--begin::Title-->
                 <h3 class="card-title align-items-start flex-column">
                     <span class="card-label fw-bold text-gray-900">Read & Sign</span>
-                    <span class="text-gray-500 mt-1 fw-semibold fs-6">{{ $read_and_sign_count }} Docs Pending</span>
+                    <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignCount"> </span>
+{{--                    <span class="text-gray-500 mt-1 fw-semibold fs-6">{{ $read_and_sign_count }} Docs Pending</span>--}}
                 </h3>
-                {{--                    <div class="card-toolbar bg-light d-flex px-1"> --}}
-                {{--                        <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4" /> --}}
 
-                {{--                        <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span --}}
-                {{--                                class="path2"></span><span class="path3"></span><span class="path4"></span><span --}}
-                {{--                                class="path5"></span><span class="path6"></span></i> --}}
-
-                {{--                    </div> --}}
-                <!--end::Toolbar-->
             </div>
             <!--end::Header-->
             <!--begin::Body-->
@@ -1563,7 +1556,8 @@
                     end_date: endDate
                 },
                 success: function(response) {
-                    $("#readAndSignContainer").html(response); // Replace the card body with new records
+                    $("#readAndSignCount").text(response.read_and_sign_count + ' Docs Pending');
+                    $("#readAndSignContainer").html(response.html);
                 },
                 error: function() {
                     alert("Failed to fetch records. Please try again.");
@@ -1582,6 +1576,7 @@
                 },
                 success: function(response) {
                     $("#totalFlightsByStation").text('Total : ' + response.flight_count + ' Flights')
+                    $("#flightDateRange").text( response.fromDate +  ' - ' +  response.toDate);
 
                     loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData);
                     loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response
@@ -2015,6 +2010,44 @@
         });
     </script>
 
+<script>
+    $(document).ready(function() {
+        function switchTabPane(tabName) {
+            $('.tab-pane').removeClass('show active');
+            $(`#${tabName}-pane`).addClass('show active');
+        }
+
+        // Show dropdown on click
+        $(document).on('click', '.ToggleCell', function() {
+            var $cell = $(this);
+            $cell.find('.ToggleText').addClass('d-none');
+            $cell.find('.ToggleDropdown').removeClass('d-none').focus();
+        });
+
+        // On dropdown change
+        $(document).on('change', '.ToggleDropdown', function() {
+            const selected = $(this).val();
+            $(this).addClass('d-none');
+            $(this).siblings('.ToggleText').text(selected).removeClass('d-none');
+
+            // Show the relevant tab content
+            switchTabPane(selected.toLowerCase());
+        });
+
+        // Click outside to hide dropdown
+        $(document).on('click', function(event) {
+            if (!$(event.target).closest('.ToggleCell').length) {
+                $('.ToggleDropdown').each(function() {
+                    var $dropdown = $(this);
+                    if (!$dropdown.hasClass('d-none')) {
+                        $dropdown.addClass('d-none');
+                        $dropdown.siblings('.ToggleText').removeClass('d-none');
+                    }
+                });
+            }
+        });
+    });
+</script>
 
 
 </x-default-layout>
