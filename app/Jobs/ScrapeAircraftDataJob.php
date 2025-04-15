@@ -40,7 +40,8 @@ class ScrapeAircraftDataJob implements ShouldQueue
             'Mozilla/5.0 ...',
         ];
         $userAgent = $userAgents[array_rand($userAgents)];
-        $tempUserDataDir = '/tmp/chrome-user-data-' . uniqid();
+        $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
+        mkdir($tempUserDataDir, 0700, true);
 
         $options = (new ChromeOptions)->addArguments([
             '--headless',
@@ -50,7 +51,6 @@ class ScrapeAircraftDataJob implements ShouldQueue
             "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
         
-
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
         $browser = new Browser($driver);
@@ -118,6 +118,9 @@ class ScrapeAircraftDataJob implements ShouldQueue
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
             $browser->quit();
+            if (is_dir($tempUserDataDir)) {
+                exec("rm -rf " . escapeshellarg($tempUserDataDir));
+            }
         }
     }
 }
