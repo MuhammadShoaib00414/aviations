@@ -17,6 +17,7 @@ use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
 
+
 class ScrapeAircraftDataJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -41,7 +42,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
         ];
         $userAgent = $userAgents[array_rand($userAgents)];
         $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
-        mkdir($tempUserDataDir, 0700, true);
+        mkdir($tempUserDataDir, 0777, true);
 
         $options = (new ChromeOptions)->addArguments([
             '--headless',
@@ -54,6 +55,48 @@ class ScrapeAircraftDataJob implements ShouldQueue
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
         $browser = new Browser($driver);
+
+
+
+
+
+
+
+
+
+        // $uniqueProfilePath = storage_path('app/chrome-profile-' . uniqid());
+
+        // $options = new ChromeOptions();
+        // $options->addArguments([
+        //     '--headless=new', // or remove this if debugging
+        //     '--disable-gpu',
+        //     '--no-sandbox',
+        //     '--disable-dev-shm-usage',
+        //     "--user-data-dir=$uniqueProfilePath"
+        // ]);
+
+        // $capabilities = DesiredCapabilities::chrome();
+        // $capabilities->setCapability(ChromeOptions::CAPABILITY, $options);
+
+        // // Make sure chromedriver is running on localhost
+        // $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+
+        // // Your scraping logic here...
+
+        // $driver->quit();
+
+        // // Clean up the profile folder after use
+        // exec("rm -rf " . escapeshellarg($uniqueProfilePath));
+
+
+
+
+
+
+
+
+
+
 
         try {
             $browser->visit('https://globe.adsbexchange.com');
