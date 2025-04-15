@@ -17,6 +17,10 @@ use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
 
+
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+
 class ScrapeAircraftDataJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -42,8 +46,18 @@ class ScrapeAircraftDataJob implements ShouldQueue
         ];
         Log::info('step2');
         $userAgent = $userAgents[array_rand($userAgents)];
-        $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
-        mkdir($tempUserDataDir, 0777, true);
+        // $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
+        // mkdir($tempUserDataDir, 0777, true);
+
+        $tempUserDataDir = storage_path('app/chrome-user-data-' . Str::uuid());
+        Log::info('Trying to create: ' . $tempUserDataDir);
+
+        if (!is_dir($tempUserDataDir)) {
+            if (!mkdir($tempUserDataDir, 0700, true) && !is_dir($tempUserDataDir)) {
+                Log::error('mkdir() failed: Directory could not be created: ' . $tempUserDataDir);
+                return;
+            }
+        }
 
         $options = (new ChromeOptions)->addArguments([
             '--headless',
@@ -55,13 +69,19 @@ class ScrapeAircraftDataJob implements ShouldQueue
         Log::info('step3');
 
 
-        Log::info('Trying to create: ' . $tempUserDataDir);
-        $result = mkdir($tempUserDataDir, 0700, true);
-        Log::info('mkdir() result: ' . ($result ? 'success' : 'failed'));
+
+
+
+
+        // Log::info('Trying to create: ' . $tempUserDataDir);
+        // $result = mkdir($tempUserDataDir, 0700, true);
+        // Log::info('mkdir() result: ' . ($result ? 'success' : 'failed'));
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
-        $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
-        $browser = new Browser($driver);
         Log::info('step4');
+        $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        Log::info('step5');
+        $browser = new Browser($driver);
+        Log::info('step6');
         try {
             $browser->visit('https://globe.adsbexchange.com');
 
@@ -125,9 +145,13 @@ class ScrapeAircraftDataJob implements ShouldQueue
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
             $browser->quit();
-            if (is_dir($tempUserDataDir)) {
-                exec("rm -rf " . escapeshellarg($tempUserDataDir));
-            }
+            // if (is_dir($tempUserDataDir)) {
+            //     exec("rm -rf " . escapeshellarg($tempUserDataDir));
+            // }
+            // Do your scraping logic here...
+
+            // Optional cleanup
+            File::deleteDirectory($tempUserDataDir);
         }
     }
 }
