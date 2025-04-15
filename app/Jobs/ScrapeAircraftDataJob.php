@@ -33,7 +33,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
     {
         set_time_limit(0);
 
-        //Log::info('Starting aircraft scrape for: ' . $this->icao);
+        Log::info('Starting aircraft scrape for12333333333333333333333: ' . $this->icao);
         Log::info('step1');
 
         // $userAgents = [
