@@ -33,12 +33,14 @@ class ScrapeAircraftDataJob implements ShouldQueue
         set_time_limit(0);
 
         Log::info('Starting aircraft scrape for: ' . $this->icao);
+        Log::info('step1');
 
         $userAgents = [
             'Mozilla/5.0 ...',
             'Mozilla/5.0 ...',
             'Mozilla/5.0 ...',
         ];
+        Log::info('step2');
         $userAgent = $userAgents[array_rand($userAgents)];
         $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
         mkdir($tempUserDataDir, 0777, true);
@@ -48,13 +50,13 @@ class ScrapeAircraftDataJob implements ShouldQueue
             '--disable-gpu',
             '--window-size=1920,1080',
             "--user-agent={$userAgent}",
-            "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
+           // "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
-        
+        Log::info('step3');
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
         $browser = new Browser($driver);
-
+        Log::info('step4');
         try {
             $browser->visit('https://globe.adsbexchange.com');
 
