@@ -39,26 +39,6 @@ class RosterController extends Controller
         return view('pages.apps.hr-module.staff-profile.roaster-profile', compact('airports'));
     }
 
-    // public function index()
-    // {
-    //     $airports = DB::table('airports')->where('handling_airport', 1)->get();
-    //     $airlines = DB::table('airline')->get();
-    //     $draftPublishedAirline = Roster::get();
-    //     // staff roster
-    //     $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
-    //     // dd( $rosters);
-    //     $groupedRosters = $rosters->groupBy('employee_id');
-    //     // dd($draftPublishedAirline);
-
-    //     // flight roster
-    //     $groupedFlightRosters = RosterService::with(['roster','service','rosterServiceEmployees'])->get();
-    //     // $groupedFlightRosters = $flightRosters->groupBy('flight_id');
-
-
-    //     return view('pages.apps.hr-module.staff-roaster.staff-roster', compact('airports', 'airlines','rosters', 'groupedRosters','groupedFlightRosters','draftPublishedAirline'));
-
-
-    // }
     public function updateStatus(Request $request)
     {
         // dd($request->input('key'));
@@ -114,7 +94,7 @@ class RosterController extends Controller
                 'roster_service_employee.airline_id'
             )
             ->where('roster_service_employee.roster_type_id', 2);
-    
+
         return DataTables::of($listData)
             ->addIndexColumn()
             ->addColumn('airlinebase', function ($row) {
@@ -142,32 +122,220 @@ class RosterController extends Controller
             ->make(true);
     }
 
+    // public function index(Request $request)
+    // {
+    //     if (!\Auth::user()->can('Staff Roster')) {
+    //         return redirect()->back()->with('error', __('Permission denied.'));
+    //     }  
+    //     $conditions = Condition::all();
+    //     $flights = Flight::all();
+    //     $employees = Employee::with(['user.airport'])->get();
+
+    //     $shifts = Shift::all();
+    //     $airlines = Airline::all();
+    //     $sla = DB::table('services')->select('abbr', 'id')->get();
+
+
+    //     $handling_airlines = Airport::where('handling_airport', 1)->get();
+
+    //     $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
+    //         ->whereHas('roster', function ($query) {
+    //             $query->where('status', 1);
+    //         })
+    //         ->get();
+
+    //     $listData = RosterServiceClient::with(['shift', 'airline'])->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+    //         ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+    //         ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+    //         ->select(
+    //             'hrm_employees.first_name',
+    //             'hrm_employees.last_name',
+    //             'hrm_employees.company as company',
+    //             'hrm_employees.staff_no as staff_no',
+    //             'conditions.name as condition_name',
+    //             'roster_service_employee.time_in as time_in',
+    //             'roster_service_employee.time_out as time_out',
+    //             'roster_service_employee.actual_time_in as actual_time_in',
+    //             'roster_service_employee.actual_time_out as actual_time_out',
+    //             'roster_service_employee.remark as remark',
+    //             'roster_service_employee.created_at as created_at',
+    //             'roster_service_employee.updated_at as updated_at',
+    //             'positions.name as position_name',
+    //             'roster_service_employee.shift_id',
+    //             'roster_service_employee.airline_id'
+
+    //         )->where('roster_service_employee.roster_type_id', 2)->get();
+
+    //     // Check if the encrypted key is present in the request
+    //     $decryptedId = null;
+    //     if ($request->has('key')) {
+
+    //         try {
+    //             // dd('sa');
+    //             // Decrypt the key to get the original ID
+    //             $decryptedId = decrypt($request->query('key'));
+    //             // dd($decryptedId);
+    //             // Now you can use the decrypted ID, for example:
+    //             $selectedRoster = Roster::find($decryptedId);
+    //             // dd($decryptedId);
+    //             $airports = DB::table('airports')->where('handling_airport', 1)->get();
+    //             // $airlines = DB::table('airline')->get();
+    //             $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+    //             // Staff roster
+    //             $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+    //             $groupedRosters = $rosters->where('roster_id', $decryptedId)->groupBy('employee_id');
+    //             // dd($groupedRosters);
+    //             // Flight roster
+    //             $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->where('roster_id', $decryptedId)->get();
+    //             // dd($groupedFlightRosters);
+    //             // Pass all necessary data to the view, including the decrypted ID if available
+    //             return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
+    //                 'airports',
+    //                 'airlines',
+    //                 'rosters',
+    //                 'groupedRosters',
+    //                 'groupedFlightRosters',
+    //                 'draftPublishedAirline',
+    //                 'employees',
+    //                 'conditions',
+    //                 'shifts',
+    //                 'selectedRoster',
+    //                 'listData',
+    //                 'sla',
+    //                 'QueryTabData',
+    //                 'handling_airlines',
+    //                 'flights',
+
+    //             ));
+
+    //             // If needed, pass the selected roster or other details to the view
+    //         } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+    //             // Handle the error if the decryption fails
+    //             abort(404, 'Invalid key.');
+    //         }
+    //     }
+
+    //     if ($request->has('staff-list')) {
+    //         try {
+    //             // dd('sa');
+    //             // Decrypt the key to get the original ID
+    //             // $decryptedId = decrypt($request->query('key'));
+    //             // Now you can use the decrypted ID, for example:
+    //             $selectedRoster = Roster::where('status', 1)->pluck('id');
+    //             // dd($selectedRoster);
+    //             $airports = DB::table('airports')->where('handling_airport', 1)->get();
+    //             $airlines = DB::table('airline')->get();
+    //             $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+
+    //             // Staff roster
+    //             $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+    //             // $rosterID = DB::table('roster')->where('status', 1)->pluck('id');
+    //             // dd($rosterID);
+    //             $groupedRosters = $rosters->whereIn('roster_id', $selectedRoster)->groupBy('employee_id');
+    //             // dd($groupedRosters);
+    //             // Flight roster
+    //             $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+    //             // Pass all necessary data to the view, including the decrypted ID if available
+    //             return view('pages.apps.hr-module.staff-roaster.staff-list', compact(
+    //                 'airports',
+    //                 'airlines',
+    //                 'rosters',
+    //                 'groupedRosters',
+    //                 'groupedFlightRosters',
+    //                 'draftPublishedAirline',
+    //                 'selectedRoster',
+    //                 'listData',
+    //                 'sla',
+    //                 'QueryTabData',
+    //                 'flights',
+    //                 'handling_airlines' // This is the roster fetched using the decrypted ID
+    //             ));
+
+    //             // If needed, pass the selected roster or other details to the view
+    //         } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+    //             // Handle the error if the decryption fails
+    //             abort(404, 'Invalid key.');
+    //         }
+    //     }
+
+    //     $selectedRosters = Roster::where('status', 1)->pluck('id');
+
+    //     $selectedRoster = Roster::first();
+
+    //     // Existing code to fetch data
+    //     $airports = DB::table('airports')->where('handling_airport', 1)->get();
+    //     // $airlines = DB::table('airline')->get();
+    //     $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+
+    //     // Staff roster
+    //     $rosters = RosterServiceClient::where('roster_type_id', operator: 1)->with(['roster', 'employee'])->get();
+    //     // $groupedRosters = $rosters->groupBy('employee_id');
+
+    //     // Flight roster
+    //     $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+
+    //     $groupedRosters = $rosters->whereIn('roster_id', $selectedRosters)->groupBy('employee_id');
+    //     // Pass all necessary data to the view, including the decrypted ID if available
+    //     return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
+    //         'airports',
+    //         'rosters',
+    //         'groupedRosters',
+    //         'groupedFlightRosters',
+    //         'draftPublishedAirline',
+    //         'selectedRoster', // This is the roster fetched using the decrypted ID
+    //         'employees',
+    //         'shifts',
+    //         'conditions',
+    //         'flights',
+    //         'airlines',
+    //         'sla',
+    //         'QueryTabData',
+    //         'listData',
+    //         'handling_airlines'
+    //     ));
+    // }
+
     public function index(Request $request)
     {
+        set_time_limit(0);
 
-       set_time_limit(0);
         if (!\Auth::user()->can('Staff Roster')) {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
-       
-        $conditions = Condition::all();
-        $flights = Flight::all();
-        $employees = Employee::with(['user.airport'])->get();
 
-        $shifts = Shift::all();
-        $airlines = Airline::all();
-        $sla = DB::table('services')->select('abbr', 'id')->get();
+        $sharedData = $this->getSharedData();
 
+        if ($request->has('key')) {
+            return $this->handleEncryptedKeyRequest($request, $sharedData);
+        }
 
-        $handling_airlines = Airport::where('handling_airport', 1)->get();
+        if ($request->has('staff-list')) {
+            return $this->handleStaffListRequest($sharedData);
+        }
 
-        $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
-            ->whereHas('roster', function ($query) {
-                $query->where('status', 1);
-            })
-            ->get();
+        return $this->handleDefaultRequest($sharedData);
+    }
 
-        $listData = RosterServiceClient::with(['shift', 'airline'])->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+    private function getSharedData()
+    {
+        return [
+            'conditions' => Condition::all(),
+            'flights' => Flight::all(),
+            'employees' => Employee::with(['user.airport'])->get(),
+            'shifts' => Shift::all(),
+            'airlines' => Airline::all(),
+            'sla' => DB::table('services')->select('abbr', 'id')->get(),
+            'handling_airlines' => Airport::where('handling_airport', 1)->get(),
+            'QueryTabData' => RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
+                ->whereHas('roster', fn($q) => $q->where('status', 1))->get(),
+            'listData' => $this->getListData(),
+        ];
+    }
+
+    private function getListData()
+    {
+        return RosterServiceClient::with(['shift', 'airline'])
+            ->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
             ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
             ->select(
@@ -186,136 +354,76 @@ class RosterController extends Controller
                 'positions.name as position_name',
                 'roster_service_employee.shift_id',
                 'roster_service_employee.airline_id'
+            )
+            ->where('roster_service_employee.roster_type_id', 2)
+            ->get();
+    }
 
-            )->where('roster_service_employee.roster_type_id', 2)->get();
-          
-        // Check if the encrypted key is present in the request
-        $decryptedId = null;
-        if ($request->has('key')) {
+    private function handleEncryptedKeyRequest(Request $request, $sharedData)
+    {
+        try {
+            $decryptedId = decrypt($request->query('key'));
+            $selectedRoster = Roster::find($decryptedId);
+            $airports = DB::table('airports')->where('handling_airport', 1)->get();
+            $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+            $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+            $groupedRosters = $rosters->where('roster_id', $decryptedId)->groupBy('employee_id');
+            $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->where('roster_id', $decryptedId)->get();
 
-            try {
-                // dd('sa');
-                // Decrypt the key to get the original ID
-                $decryptedId = decrypt($request->query('key'));
-                // dd($decryptedId);
-                // Now you can use the decrypted ID, for example:
-                $selectedRoster = Roster::find($decryptedId);
-                // dd($decryptedId);
-                $airports = DB::table('airports')->where('handling_airport', 1)->get();
-                // $airlines = DB::table('airline')->get();
-                $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
-                // Staff roster
-                $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
-                $groupedRosters = $rosters->where('roster_id', $decryptedId)->groupBy('employee_id');
-                // dd($groupedRosters);
-                // Flight roster
-                $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->where('roster_id', $decryptedId)->get();
-                // dd($groupedFlightRosters);
-                // Pass all necessary data to the view, including the decrypted ID if available
-                return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
-                    'airports',
-                    'airlines',
-                    'rosters',
-                    'groupedRosters',
-                    'groupedFlightRosters',
-                    'draftPublishedAirline',
-                    'employees',
-                    'conditions',
-                    'shifts',
-                    'selectedRoster',
-                    'listData',
-                    'sla',
-                    'QueryTabData',
-                    'handling_airlines',
-                    'flights',
-
-                ));
-
-                // If needed, pass the selected roster or other details to the view
-            } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
-                // Handle the error if the decryption fails
-                abort(404, 'Invalid key.');
-            }
+            return view('pages.apps.hr-module.staff-roaster.staff-roster', array_merge($sharedData, compact(
+                'airports',
+                'selectedRoster',
+                'airlines',
+                'rosters',
+                'groupedRosters',
+                'groupedFlightRosters',
+                'draftPublishedAirline'
+            )));
+        } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+            abort(404, 'Invalid key.');
         }
-      
-        if ($request->has('staff-list')) {
-            try {
-                // dd('sa');
-                // Decrypt the key to get the original ID
-                // $decryptedId = decrypt($request->query('key'));
-                // Now you can use the decrypted ID, for example:
-                $selectedRoster = Roster::where('status', 1)->pluck('id');
-                // dd($selectedRoster);
-                $airports = DB::table('airports')->where('handling_airport', 1)->get();
-                $airlines = DB::table('airline')->get();
-                $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+    }
 
-                // Staff roster
-                $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
-                // $rosterID = DB::table('roster')->where('status', 1)->pluck('id');
-                // dd($rosterID);
-                $groupedRosters = $rosters->whereIn('roster_id', $selectedRoster)->groupBy('employee_id');
-                // dd($groupedRosters);
-                // Flight roster
-                $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
-                // Pass all necessary data to the view, including the decrypted ID if available
-                return view('pages.apps.hr-module.staff-roaster.staff-list', compact(
-                    'airports',
-                    'airlines',
-                    'rosters',
-                    'groupedRosters',
-                    'groupedFlightRosters',
-                    'draftPublishedAirline',
-                    'selectedRoster',
-                    'listData',
-                    'sla',
-                    'QueryTabData',
-                    'flights',
-                    'handling_airlines' // This is the roster fetched using the decrypted ID
-                ));
-
-                // If needed, pass the selected roster or other details to the view
-            } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
-                // Handle the error if the decryption fails
-                abort(404, 'Invalid key.');
-            }
-        }
-
-        $selectedRosters = Roster::where('status', 1)->pluck('id');
-
-        $selectedRoster = Roster::first();
-
-        // Existing code to fetch data
+    private function handleStaffListRequest($sharedData)
+    {
+        $selectedRoster = Roster::where('status', 1)->pluck('id');
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
-        // $airlines = DB::table('airline')->get();
+        $airlines = DB::table('airline')->get();
         $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
-
-        // Staff roster
-        $rosters = RosterServiceClient::where('roster_type_id', operator: 1)->with(['roster', 'employee'])->get();
-        // $groupedRosters = $rosters->groupBy('employee_id');
-
-        // Flight roster
+        $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+        $groupedRosters = $rosters->whereIn('roster_id', $selectedRoster)->groupBy('employee_id');
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
 
+        return view('pages.apps.hr-module.staff-roaster.staff-list', array_merge($sharedData, compact(
+            'airports',
+            'airlines',
+            'rosters',
+            'groupedRosters',
+            'groupedFlightRosters',
+            'draftPublishedAirline',
+            'selectedRoster'
+        )));
+    }
+
+    private function handleDefaultRequest($sharedData)
+    {
+        $selectedRosters = Roster::where('status', 1)->pluck('id');
+        $selectedRoster = Roster::first();
+        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+        $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+
+        $rosters = RosterServiceClient::where('roster_type_id', 1)->with(['roster', 'employee'])->get();
         $groupedRosters = $rosters->whereIn('roster_id', $selectedRosters)->groupBy('employee_id');
-        // Pass all necessary data to the view, including the decrypted ID if available
-        return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
+        $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+
+        return view('pages.apps.hr-module.staff-roaster.staff-roster', array_merge($sharedData, compact(
             'airports',
             'rosters',
             'groupedRosters',
             'groupedFlightRosters',
             'draftPublishedAirline',
-            'selectedRoster', // This is the roster fetched using the decrypted ID
-            'employees',
-            'shifts',
-            'conditions',
-            'flights',
-            'airlines',
-            'sla',
-            'QueryTabData',
-            'listData',
-            'handling_airlines'
-        ));
+            'selectedRoster'
+        )));
     }
 
     public function generateReport(Request $request)
@@ -564,7 +672,7 @@ class RosterController extends Controller
 
             ];
         });
-       
+
         return response()->json(['data' => $data]);
     }
 
@@ -1005,27 +1113,27 @@ class RosterController extends Controller
         DB::beginTransaction();
         try {
             $validatedData = $request->validate([
-                'airport_id'  => 'required|integer',
-                'date'        => 'required|date',
-                'airline_id'  => 'required|integer',
-                'flight_id'   => 'required',
+                'airport_id' => 'required|integer',
+                'date' => 'required|date',
+                'airline_id' => 'required|integer',
+                'flight_id' => 'required',
                 'employee_id' => 'required',
-                'service_id'  => 'required',
-                'sla_id'  => 'required',
+                'service_id' => 'required',
+                'sla_id' => 'required',
             ]);
-            $date         = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
-            $airport_id   = $request->airport_id;
-            $airline_id   = $request->airline_id;
-            $flightId     = explode('-', $request->flight_id);
-            $flight_id    = $flightId[1];
-            $employee_id  = $request->employee_id;
-            $service_id   = $request->service_id;
-            $sla_id   = $request->sla_id;
-            $type         = $request->type;
+            $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+            $airport_id = $request->airport_id;
+            $airline_id = $request->airline_id;
+            $flightId = explode('-', $request->flight_id);
+            $flight_id = $flightId[1];
+            $employee_id = $request->employee_id;
+            $service_id = $request->service_id;
+            $sla_id = $request->sla_id;
+            $type = $request->type;
             $startTimeSla = $request->departuretime;
-            $releaseTimeSla  = $request->arrivaltime;
+            $releaseTimeSla = $request->arrivaltime;
 
-            $fDate    = Carbon::parse($startTimeSla)->format('Y-m-d');
+            $fDate = Carbon::parse($startTimeSla)->format('Y-m-d');
             $serviceMatch = Employee::where('id', $employee_id)
                 ->where('is_active', 1)
                 ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $sla_id) {
@@ -1068,16 +1176,16 @@ class RosterController extends Controller
                     $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
                 } else {
                     $roster = Roster::create([
-                        'airport_id'      => $airport_id,
-                        'airline_id'      => json_encode([$airline_id]),
-                        'from'            => $date,
-                        'to'              => $date,
+                        'airport_id' => $airport_id,
+                        'airline_id' => json_encode([$airline_id]),
+                        'from' => $date,
+                        'to' => $date,
                         'airport_license' => 1,
                         'airline_license' => 1,
-                        'status'          => 1,
-                        'type'            => 1,
-                        'created_at'      => now(),
-                        'updated_at'      => now(),
+                        'status' => 1,
+                        'type' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
                     ]);
                 }
                 // $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
@@ -1096,33 +1204,33 @@ class RosterController extends Controller
                         ]
                     );
 
-                    $formattedDate    = Carbon::parse($startTimeSla)->format('Y-m-d');
+                    $formattedDate = Carbon::parse($startTimeSla)->format('Y-m-d');
 
-                    $sla_time_in      = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
-                    $sla_time_out     = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
+                    $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
+                    $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
 
                     RosterServiceClient::create([
-                        'roster_id'           => $roster->id,
-                        'roster_service_id'   => $rosterService->id,
-                        'employee_id'         => $employee_id,
-                        'airline_id'          => $airline_id,
-                        'flight_id'           => $flight_id,
-                        'airport_id'          => $airport_id,
-                        'department_id'       => Null,
-                        'roster_type_id'      => 1,
-                        'sla_id'              => $service_id,
-                        'is_active'           => 1,
-                        'date'                => $formattedDate,
-                        'dep_service'         => $departure_service ?? 0,
-                        'arr_service'         => $arrival_service ?? 0,
+                        'roster_id' => $roster->id,
+                        'roster_service_id' => $rosterService->id,
+                        'employee_id' => $employee_id,
+                        'airline_id' => $airline_id,
+                        'flight_id' => $flight_id,
+                        'airport_id' => $airport_id,
+                        'department_id' => Null,
+                        'roster_type_id' => 1,
+                        'sla_id' => $service_id,
+                        'is_active' => 1,
+                        'date' => $formattedDate,
+                        'dep_service' => $departure_service ?? 0,
+                        'arr_service' => $arrival_service ?? 0,
                         'turn_around_service' => $turnaround_service ?? 0,
                         'last_modified_by_id' => Auth::user()->id,
-                        'user_ip'             => request()->ip(),
-                        'sla_time_in'         => $sla_time_in,
-                        'sla_time_out'        => $sla_time_out,
-                        'user_id'             => Auth::user()->id,
-                        'created_at'          => now(),
-                        'updated_at'          => now(),
+                        'user_ip' => request()->ip(),
+                        'sla_time_in' => $sla_time_in,
+                        'sla_time_out' => $sla_time_out,
+                        'user_id' => Auth::user()->id,
+                        'created_at' => now(),
+                        'updated_at' => now(),
                     ]);
                 }
 
