@@ -6694,12 +6694,12 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                     CrawlerHistory::create($history_data);
                 }
             } else {
-                dispatch(new App\Jobs\ProcessFlightAwareJob($flight_q->id))->delay(now()->addMinutes(10))->onQueue('call-flight-aware-api');
+                // dispatch(new App\Jobs\ProcessFlightAwareJob($flight_q->id))->delay(now()->addMinutes(10))->onQueue('call-flight-aware-api');
                 Log::error('Failed Update updateFlightByFlightAwareJob: ' . $flight_q->flight_info);
                 // $flight_q->update(['is_processed' => 10]);
             }
         } catch (Exception $e) {
-            dispatch(new App\Jobs\ProcessFlightAwareJob($flight_q->id))->delay(now()->addMinutes(10))->onQueue('call-flight-aware-api');
+            // dispatch(new App\Jobs\ProcessFlightAwareJob($flight_q->id))->delay(now()->addMinutes(10))->onQueue('call-flight-aware-api');
             Log::error('Error occurred in updateFlightByFlightAwareJob: ' . $flight_q->flight_info . $e->getMessage());
             // $flight_q->update(['is_processed' => 10]);
         }
