@@ -16,7 +16,7 @@ use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
-
+use Laravel\Dusk\Chrome\ChromeProcess;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -36,6 +36,8 @@ class ScrapeAircraftDataJob implements ShouldQueue
     {
         set_time_limit(0);
 
+        $chromeProcess = (new ChromeProcess)->toProcess();
+        $chromeProcess->start();
         Log::info('Starting aircraft scrape for: ' . $this->icao);
         Log::info('step1');
 
@@ -61,10 +63,15 @@ class ScrapeAircraftDataJob implements ShouldQueue
         // }
 
         $options = (new ChromeOptions)->addArguments([
-            '--headless',
+            // '--headless',
+            // '--disable-gpu',
+            // '--window-size=1920,1080',
+            // "--user-agent={$userAgent}",
             '--disable-gpu',
-            '--window-size=1920,1080',
-            "--user-agent={$userAgent}",
+            '--headless',
+            '--no-sandbox',
+            '--disable-dev-shm-usage',
+            '--verbose'
            // "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
         Log::info('step3');
@@ -80,8 +87,14 @@ class ScrapeAircraftDataJob implements ShouldQueue
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         Log::info('step4');
         //$driver = RemoteWebDriver::create('http://asg.avsysdev.com:9515', $capabilities);
-        $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+       // $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
         // RemoteWebDriver::create('http://localhost:9515', $capabilities);
+
+       // $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
+        $driver = retry(5, function () use ($capabilities) {
+            return RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        }, 50);
+
 
         Log::info('step5');
         $browser = new Browser($driver);
@@ -144,11 +157,14 @@ class ScrapeAircraftDataJob implements ShouldQueue
                         'hex_code' => $row['hexaId'],
                     ]
                 );
+                
             }
         } catch (\Exception $e) {
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
             $browser->quit();
+            $chromeProcess->stop();
+            Log::info('Browser automation completed.');
             // if (is_dir($tempUserDataDir)) {
             //     exec("rm -rf " . escapeshellarg($tempUserDataDir));
             // }
