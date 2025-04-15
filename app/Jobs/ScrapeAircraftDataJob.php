@@ -40,13 +40,16 @@ class ScrapeAircraftDataJob implements ShouldQueue
             'Mozilla/5.0 ...',
         ];
         $userAgent = $userAgents[array_rand($userAgents)];
+        $tempUserDataDir = '/tmp/chrome-user-data-' . uniqid();
 
         $options = (new ChromeOptions)->addArguments([
             '--headless',
             '--disable-gpu',
             '--window-size=1920,1080',
             "--user-agent={$userAgent}",
+            "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
+        
 
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
