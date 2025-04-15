@@ -34,6 +34,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
         set_time_limit(0);
 
         Log::info('Starting aircraft scrape for: ' . $this->icao);
+        Log::info('step1' );
 
         // $userAgents = [
         //     'Mozilla/5.0 ...',
@@ -42,8 +43,9 @@ class ScrapeAircraftDataJob implements ShouldQueue
         // ];
         // $userAgent = $userAgents[array_rand($userAgents)];
         $tempUserDataDir = storage_path('app/chrome-profile-' . uniqid());
+        Log::info('step2');
         mkdir($tempUserDataDir, 0777, true);
-
+        Log::info('step3');
         $options = (new ChromeOptions)->addArguments([
             //'--headless',
             '--disable-gpu',
@@ -53,13 +55,15 @@ class ScrapeAircraftDataJob implements ShouldQueue
             // '--user-agent={$userAgent}'
             //"--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
-        
+        Log::info('step4');
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
+        Log::info('step5');
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        Log::info('step6');
         $browser = new Browser($driver);
 
 
-
+        Log::info('step7');
 
 
 
@@ -100,7 +104,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
 
 
 
-        try {
+      //  try {
             $browser->visit('https://globe.adsbexchange.com');
 
             for ($i = 0; $i < 8; $i++) {
@@ -159,13 +163,15 @@ class ScrapeAircraftDataJob implements ShouldQueue
                     ]
                 );
             }
-        } catch (\Exception $e) {
-            Log::error("Error scraping aircraft: " . $e->getMessage());
-        } finally {
-            $browser->quit();
-            if (is_dir($tempUserDataDir)) {
-                exec("rm -rf " . escapeshellarg($tempUserDataDir));
-            }
-        }
+        Log::info('step8');
+        // } catch (\Exception $e) {
+        //     Log::error("Error scraping aircraft: " . $e->getMessage());
+        // }
+        //  finally {
+        //     $browser->quit();
+        //     if (is_dir($tempUserDataDir)) {
+        //         exec("rm -rf " . escapeshellarg($tempUserDataDir));
+        //     }
+        // }
     }
 }
