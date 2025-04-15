@@ -185,7 +185,43 @@
             fetchNotifications();
         });
     </script>
+<script>
+    let inactivityTime = function () {
+        let timer;
+        console.log(timer)
+    
+        function logout() {
+            sessionStorage.setItem('lastVisited', window.location.pathname);
 
+            fetch("{{ route('logout') }}", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": '{{ csrf_token() }}',
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                },
+            }).then(() => {
+                window.location.href = "{{ route('login') }}";
+            });
+        }
+    
+        function resetTimer() {
+            clearTimeout(timer);
+            timer = setTimeout(logout, 15 * 60 * 1000); // 15 minutes
+            console.log('timer',timer)
+            sessionStorage.setItem('lastVisited', window.location.pathname);
+        }
+    
+        window.onload = resetTimer;
+        document.onmousemove = resetTimer;
+        document.onkeypress = resetTimer;
+        document.onclick = resetTimer;
+        document.onscroll = resetTimer;
+    };
+    
+    inactivityTime();
+    </script>
+    
 
     {{-- <script type="module">
         import {

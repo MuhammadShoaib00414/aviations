@@ -1216,6 +1216,8 @@ class BillingReportController extends Controller
             ];
         })->sortBy('airline_name');
 
+
+
         if ($data->isEmpty()) {
             return redirect()->back()->with('alert', 'No data available for export.');
         }
@@ -1337,7 +1339,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link =   $flight_number ;
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1483,10 +1485,7 @@ class BillingReportController extends Controller
         if ($data->isEmpty()) {
             return redirect()->back()->with('alert', 'No data available for export.');
         }
-        // return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx');
-        return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx', \Maatwebsite\Excel\Excel::XLSX, [
-            'Content-Type' => 'text/csv',
-        ]);
+        return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx');
     }
 
     private function buildFlightQuery($filters)
@@ -1494,18 +1493,37 @@ class BillingReportController extends Controller
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
-            ->with([
-                'flightNumber:id,flight_number',
-                'departureAirport:id,iata_code',
-                'arrivalAirport:id,iata_code',
-                'aircraft.aircraftType:id,icao',
-                'flightDelays',
-                'airline:id,name',
-                'chat_ssr',
-                'flight_comm_ckin',
-                'flightSequence:id,paired_id,flight_id',
-                'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-            ])
+        ->select([
+            'flights.id',
+            'flights.flight_datetime',
+            'flights.flight_info',
+            'flights.std',
+            'flights.atd',
+            'flights.airline_id',
+            'flights.departure_airport_id',    // Needed for departureAirport
+            'flights.arrival_airport_id',      // Needed for arrivalAirport
+            'flights.aircraft_id',             // Needed for aircraft relationship
+            'flights.pax_y_actual',            // Used in total_pax_out
+            'flights.pax_a_actual',            // Used in total_pax_out
+            'flights.pax_c_actual',            // Used in total_pax_out
+            'flights.pax_inf_actual',          // Used in pax_inf_actual
+            'flights.cancellation_received_at',
+            'flights.cancellation_reason',
+            'flights.updated_by_id'              // Needed for cancel_by_name
+        ])
+        ->with([
+            'flightNumber:id,flight_number',
+            'departureAirport:id,iata_code',
+            'arrivalAirport:id,iata_code',
+            'aircraft.aircraftType:id,icao',
+            'flightDelays:id,flight_id,delay_code,delay_type,delay_date',
+            'airline:id,name',
+            'chat_ssr:id,flight_id,ssr_name,ssr_value',
+            'flight_comm_ckin:id,flight_id,desk_no',
+            'hrm_emp:id,name',
+            'flightSequence:id,paired_id,flight_id',
+            'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
+        ])
             ->whereIn('departure_airport_id', $handlingAirportIds);
 
         if (!empty($filters['airlines_ids'])) {
