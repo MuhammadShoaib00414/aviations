@@ -36,8 +36,8 @@ class ScrapeAircraftDataJob implements ShouldQueue
     {
         set_time_limit(0);
 
-        $chromeProcess = (new ChromeProcess)->toProcess();
-        $chromeProcess->start();
+        $options = (new ChromeProcess)->toProcess();
+        $options->start();
         Log::info('Starting aircraft scrape for: ' . $this->icao);
         Log::info('step1');
 
@@ -62,17 +62,26 @@ class ScrapeAircraftDataJob implements ShouldQueue
         //     }
         // }
 
-        $options = (new ChromeOptions)->addArguments([
-            // '--headless',
-            // '--disable-gpu',
-             '--window-size=1920,1080',
-             "--user-agent={$userAgent}",
-            '--disable-gpu',
-            // '--headless',
+        //         $options = (new ChromeOptions)->addArguments([
+        //             // '--headless',
+        //             // '--disable-gpu',
+        //              '--window-size=1920,1080',
+        //              "--user-agent={$userAgent}",
+        //             '--disable-gpu',
+        //             // '--headless',
+        //             '--no-sandbox',
+        //             '--disable-dev-shm-usage',
+        //             '--verbose',
+        // //            '--user-data-dir=/tmp/chrome-user-data-' . uniqid()
+        //         ]);
+
+        $options = new ChromeOptions();
+        $options->addArguments([
+            '--headless',
             '--no-sandbox',
+            '--window-size=1920,1080',
             '--disable-dev-shm-usage',
-            '--verbose'
-           // "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
+            '--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
         ]);
         Log::info('step3');
 
@@ -100,17 +109,19 @@ class ScrapeAircraftDataJob implements ShouldQueue
         $browser = new Browser($driver);
         Log::info('step6');
         try {
+            Log::info('step7');
             $browser->visit('https://globe.adsbexchange.com');
+            Log::info('step8');
 
             for ($i = 0; $i < 8; $i++) {
                 $browser->waitFor('.ol-zoom-out', 5000)->press('.ol-zoom-out');
             }
-
+            Log::info('step9');
             $browser->waitFor('#tabs', 5000)->press('#ui-id-3');
             $browser->waitFor('#column_registration_cb', 5000)->click('#column_registration_cb');
             $browser->waitFor('#tabs', 5000)->press('#ui-id-2');
             $browser->waitFor('#planesTable', 5000);
-
+            Log::info('step10');
             $browser->type('#filters_callsign_input', $this->icao)
                 ->press('#filters_callsign button[type="submit"]');
 
@@ -162,16 +173,19 @@ class ScrapeAircraftDataJob implements ShouldQueue
         } catch (\Exception $e) {
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
-            $browser->quit();
-            Log::info('Browser automation completed.');
-            $chromeProcess->stop();
-            // if (is_dir($tempUserDataDir)) {
-            //     exec("rm -rf " . escapeshellarg($tempUserDataDir));
-            // }
-            // Do your scraping logic here...
+            if (isset($browser)) {
+                try {
+                    $browser->quit();
+                } catch (\Exception $e) {
+                    Log::warning("Failed to quit browser: " . $e->getMessage());
+                }
+            }
 
-            // Optional cleanup
-         //   File::deleteDirectory($tempUserDataDir);
+            if (!empty($tempUserDataDir) && File::exists($tempUserDataDir)) {
+                File::deleteDirectory($tempUserDataDir);
+            }
+
+            Log::info('Browser automation completed.');
         }
     }
 }

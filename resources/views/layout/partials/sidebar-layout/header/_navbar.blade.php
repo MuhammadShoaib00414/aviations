@@ -60,6 +60,28 @@
 </div>
 <!--end::Navbar-->
 <script>
+    window.initialNotificationCount = {{ session('notifications_read', 0) }};
+    document.addEventListener("DOMContentLoaded", function () {
+    const countSpan = document.getElementById("notification-count");
+    const Countnew = document.getElementById("countNewNotification");
+    const pulseRing = document.querySelector(".pulse-ring");
+
+    let initialCount = window.initialNotificationCount;
+
+    if (initialCount > 0) {
+        Countnew.textContent = `${initialCount} New`;
+        countSpan.innerText = initialCount;
+        countSpan.style.display = "inline-block";
+        pulseRing.style.display = "inline-block";
+    } else {
+        countSpan.style.display = "none";
+        Countnew.style.display = "none";
+        pulseRing.style.display = "none";
+    }
+});
+</script>
+<script>
+
     // document.addEventListener("DOMContentLoaded", function () {
         function updateNotificationCount() {
             fetch("{{ route('admin.user.notifications.unread') }}")
@@ -82,7 +104,7 @@
                 .catch(error => console.error("Error fetching notification count:", error));
         }
 
-        updateNotificationCount(); // Fetch on page load
+        // updateNotificationCount(); // Fetch on page load
 
         // setInterval(updateNotificationCount, 30000); // Refresh every 30 seconds
     // });

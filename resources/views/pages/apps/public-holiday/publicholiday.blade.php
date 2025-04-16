@@ -469,7 +469,7 @@
 
                     $select.find('option[value="select-all"]').prop('selected', allSelected);
 
-                    if (numSelected > 1) {
+                    if (numSelected > 0) {
                         $select.next('span.select2').find('ul').html(function() {
                             return `<li class="select2-selection__choice">${numSelected} selected</li>`;
                         });
@@ -548,7 +548,7 @@
 
                     $select.find('option[value="select-all"]').prop('selected', allSelected);
 
-                    if (numSelected > 1) {
+                    if (numSelected > 0) {
                         $select.next('span.select2').find('ul').html(function() {
                             return `<li class="select2-selection__choice">${numSelected} selected</li>`;
                         });

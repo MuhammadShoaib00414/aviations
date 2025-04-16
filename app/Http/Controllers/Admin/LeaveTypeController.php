@@ -62,7 +62,7 @@ class LeaveTypeController extends Controller
             $leaveType->days       = $request->days;
             $leaveType->created_by = \Auth::id();
             $leaveType->save();
-            return redirect()->back()->with('success', 'LeaveType  successfully created.');
+            return redirect()->back()->with('success', 'Leave type  successfully created.');
 //        } else {
 //            return redirect()->back()->with('error', __('Permission denied.'));
 //        }

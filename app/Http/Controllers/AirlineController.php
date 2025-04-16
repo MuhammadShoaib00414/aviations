@@ -4581,7 +4581,6 @@ class AirlineController extends Controller
                     $grandTotalRow['flights_count'] = '<strong>' . array_sum($grandTotal) . '</strong>';
 
                     $monthlyData[] = $grandTotalRow;
-
                     return response()->json([
                         'data' => $monthlyData,
                     ]);
@@ -5087,7 +5086,7 @@ class AirlineController extends Controller
             $engines = Engine::all();
             $generalInfo = ContactGeneral::where('airline_id', $id)->get();
             $airlineId = Airline::where('id', $id)->first(['id', 'name']);
-            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
+            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture','active','founded','frequent_flyer','fleet_size','destinations','key_people','headquarters','employees','commenced','hubs','parent_company','website','slogan','operating_bases')->get();
             $airline = Airline::where('id', $id)->first();
             $airline_code = Airline::select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
             $airline_name = Airline::select('name')->where('id', $airline->id)->first();
@@ -5218,6 +5217,7 @@ class AirlineController extends Controller
                 ->get();
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
             // $airportData = DB::table('airports')->pluck('icao_code', 'id');
+            // dd($airline);
             return view(
                 'pages.apps.airlines.partials.list',
                 [

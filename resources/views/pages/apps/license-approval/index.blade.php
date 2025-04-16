@@ -1163,6 +1163,17 @@ $
                     });
                 }
 
+                let isAirportTableInitialized = false;
+                $('body').on('shown.bs.tab', 'button[data-bs-toggle="tab"][href="#tabairport"]', function() {
+                    if (!isAirportTableInitialized) {
+                        isAirportTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#airportTable')) {
+                            $('#airportTable').DataTable().destroy();
+                        }
+                        console.log('initialize');
+                        loadAirportData('FRA');
+                    }
+                });
                 function loadAirportData(iataCode) {
                     $('#airportTable').DataTable().destroy();
                     // Show Airport Type Index
@@ -1319,7 +1330,6 @@ $
                         // order: [[1, 'ASC']] // Initial sorting
                     });
                 }
-                loadAirportData('FRA');
 
                 // Handle tab click event
                 $('.subNav').on('click', function() {

@@ -10,6 +10,10 @@
         #dashboardTable td {
             border: 1px solid #ddd !important
         }
+
+        #sortableTableBody tr {
+            cursor: move;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -53,48 +57,62 @@
             </div>
 
         </div>
-
-        <div class="data-table table-responsive">
-            <table class="table dataTable no-footer mt-4 tableStandard" id="dashboardTable">
-                <thead>
-                    <tr>
-                        <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Title</th>
-                        <th class="text-center align-middle text-nowrap px-5">Status</th>
-                        <th class="text-center align-middle text-nowrap px-5">Position</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($sections as $index => $section)
-                        @php
-                            $templateSection = collect($template->template_sections)->firstWhere(
-                                'title',
-                                $section['title'],
-                            );
-                        @endphp
-                        <tr>
-                            <td class="">{{ $index + 1 }}</td>
-                            <td class="w-75">{{ $section['title'] }}</td>
-                            <td class="text-center">
-                                <div class="form-check form-switch">
-                                    <input type="hidden" name="sections[{{ $index }}][title]"
-                                        value="{{ $section['title'] }}">
-                                    <input type="checkbox" name="sections[{{ $index }}][status]"
-                                        class="form-check-input" value="1"
-                                        {{ isset($templateSection['status']) && $templateSection['status'] ? 'checked' : '' }}>
-                                    <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
-                                        style="transform: none !important">On</label>
-                                </div>
-                            </td>
-                            <td class="text-center">
-                                <input type="number" name="sections[{{ $index }}][position]"
-                                    class="input rounded w-100px" min="1"
-                                    value="{{ $templateSection['position'] ?? '' }}">
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+        <div class="row">
+            <div class="col-4">
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="dashboardTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-3 w-1">No</th>
+                                <th class="text-center align-middle text-nowrap px-2">Title</th>
+                                <th class="text-center align-middle text-nowrap px-2">Status</th>
+                                <th class="text-center align-middle text-nowrap px-2">Position</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sortableTableBody">
+                            @php
+                                $positionMap = collect($template->template_sections)->pluck('position', 'title')->toArray();
+                                $sortedSections = collect($sections)
+                                    ->sortBy(function ($section) use ($positionMap) {
+                                        return $positionMap[$section['title']] ?? PHP_INT_MAX;
+                                    })
+                                    ->values(); // Reset keys
+                            @endphp
+                            @foreach ($sortedSections as $index => $section)
+                                @php
+                                    $templateSection = collect($template->template_sections)->firstWhere(
+                                        'title',
+                                        $section['title'],
+                                    );
+                                @endphp
+                                <tr>
+                                    <td style="padding: 0px 10px !important">{{ $index + 1 }}</td>
+                                    <td class="w-75" style="padding: 0px 5px !important">{{ $section['title'] }}</td>
+                                    <td class="text-center"  style="padding: 0px 5px !important">
+                                        <div class="form-check form-switch">
+                                            <input type="hidden" name="sections[{{ $index }}][title]"
+                                                value="{{ $section['title'] }}">
+                                            <input type="checkbox" name="sections[{{ $index }}][status]"
+                                                class="form-check-input" value="1"
+                                                {{ isset($templateSection['status']) && $templateSection['status'] ? 'checked' : '' }}>
+                                            <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
+                                                style="transform: none !important">On</label>
+                                        </div>
+                                    </td>
+                                    <td class="text-center" style="padding: 5px 5px !important">
+                                        <input type="number" name="sections[{{ $index }}][position]"
+                                            class="input rounded w-40px" min="1"
+                                            value="{{ $templateSection['position'] ?? '' }}">
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-9">
+                {{-- @include('pages.dashboards.index') --}}
+            </div>
         </div>
         <div class="row mt-4">
             <div class="col-lg-3 col-sm-6">
@@ -132,6 +150,19 @@
 
     @push('scripts')
         <script>
+            $(function() {
+                $("#sortableTableBody").sortable({
+                    helper: "clone",
+                    update: function(event, ui) {
+                        const rows = $("#sortableTableBody").children("tr");
+                        rows.each(function(index) {
+                            $(this).find("td:first").text(index + 1);
+                            $(this).find('input[type="number"]').val(index + 1);
+                        });
+                    }
+                });
+            });
+
             document.addEventListener('DOMContentLoaded', function() {
                 const checkboxes = document.querySelectorAll('.form-check-input[type="checkbox"]');
                 const positionInputs = document.querySelectorAll('input[type="number"]');
