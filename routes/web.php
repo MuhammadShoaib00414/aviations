@@ -441,7 +441,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
         Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
-
+Route::view('/choose-panel', 'pages.dashboards.choose_panel');
     Route::get('/fetch-read-and-sign-records', [DashboardController::class, 'fetchRecords']);
     Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
     Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
