@@ -79,6 +79,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
         $options->addArguments([
             '--headless',
             '--no-sandbox',
+            '--window-size=1920,1080',
             '--disable-dev-shm-usage',
             '--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
         ]);
