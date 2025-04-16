@@ -36,8 +36,8 @@ class ScrapeAircraftDataJob implements ShouldQueue
     {
         set_time_limit(0);
 
-        $chromeProcess = (new ChromeProcess)->toProcess();
-        $chromeProcess->start();
+        $options = (new ChromeProcess)->toProcess();
+        $options->start();
         Log::info('Starting aircraft scrape for: ' . $this->icao);
         Log::info('step1');
 
@@ -62,21 +62,21 @@ class ScrapeAircraftDataJob implements ShouldQueue
         //     }
         // }
 
-//         $options = (new ChromeOptions)->addArguments([
-//             // '--headless',
-//             // '--disable-gpu',
-//              '--window-size=1920,1080',
-//              "--user-agent={$userAgent}",
-//             '--disable-gpu',
-//             // '--headless',
-//             '--no-sandbox',
-//             '--disable-dev-shm-usage',
-//             '--verbose',
-// //            '--user-data-dir=/tmp/chrome-user-data-' . uniqid()
-//         ]);
+        //         $options = (new ChromeOptions)->addArguments([
+        //             // '--headless',
+        //             // '--disable-gpu',
+        //              '--window-size=1920,1080',
+        //              "--user-agent={$userAgent}",
+        //             '--disable-gpu',
+        //             // '--headless',
+        //             '--no-sandbox',
+        //             '--disable-dev-shm-usage',
+        //             '--verbose',
+        // //            '--user-data-dir=/tmp/chrome-user-data-' . uniqid()
+        //         ]);
 
-        $chromeOptions = new ChromeOptions();
-        $chromeOptions->addArguments([
+        $options = new ChromeOptions();
+        $options->addArguments([
             '--headless',
             '--no-sandbox',
             '--disable-dev-shm-usage',
@@ -180,7 +180,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
 
             // Optional cleanup
             File::deleteDirectory($tempUserDataDir);
-            $chromeProcess->stop();
+            $options->stop();
         }
     }
 }
