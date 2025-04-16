@@ -241,6 +241,57 @@
 
 @push('scripts')
     <script>
+                // First, create a shared format function that can be used by both Select2 instances
+                function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const $option = $(option.element);
+            const iata = $option.data('iata');
+            const icao = $option.data('icao');
+            const name = $option.data('name');
+
+            // Create a jQuery object for the formatted option
+            const $container = $('<div>').css({
+                display: 'grid',
+                gridTemplateColumns: '28px 5px 34px 5px 2fr',
+                gap: '3px'
+            });
+
+            $container.append(
+                $('<span>').text(iata),
+                $('<span>').text('|'),
+                $('<span>').text(icao),
+                $('<span>').text('|'),
+                $('<span>').text(name)
+            );
+
+            return $container;
+        }
+
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const $option = $(option.element);
+            const iata = $option.data('iata');
+            const icao = $option.data('icao');
+            const name = $option.data('name');
+
+            return iata + ' | ' + icao + ' | ' + name;
+        }
+
+        $(document).ready(function() {
+            // Initialize both Select2 instances with the shared format functions
+            $('#arrival_airport').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatOption,
+                templateSelection: formatSelection
+            });
+
+            $('#departure_airport').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatOption,
+                templateSelection: formatSelection
+            });
+        });
+        
         $(document).ready(function() {
             $(document).on('click', ".addFlightType", function() {
                 $(".flight_type_fields").css("display", "block");
