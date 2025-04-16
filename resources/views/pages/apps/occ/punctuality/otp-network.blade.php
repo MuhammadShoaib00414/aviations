@@ -236,11 +236,11 @@
     <div class="tab-content">
         <div class="tab-pane show active" id="dashboard" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row">
-                <div class="col-6 mt-4">
+                <div class="col-6 mt-4" id="punctualityTable">
                     @include('pages.apps.occ.punctuality.partials.punctuality-table')
 
                 </div>
-                <div class="col-6 mt-4">
+                <div class="col-6 mt-4" id="delayTable">
                     @include('pages.apps.occ.punctuality.partials.delay-table')
 
                 </div>
@@ -248,31 +248,35 @@
             <div class="row">
                 <div class="col-6 mt-4">
                     <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
-                    <div id="kt_charts_widget_27_5" class="min-h-auto mb-3 h-250px"></div>
+                    <div id="kt_charts_widget_27_500" class="min-h-auto mb-3 h-250px">
+                    </div>
                 </div>
                 <div class="col-6 mt-4">
                     <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
                     <div class="card-body pt-2 pb-4">
-                        <div class="d-flex justify-content-center w-100">
-                            <div class="d-flex fs-6 fw-semibold align-items-center">
-                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
-                                <div class="text-gray-500 flex-grow-1 me-4">BA RA</div>
-                            </div>
-                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">
-                                <div class="bullet w-8px h-6px rounded-2 bg-success me-3"></div>
-                                <div class="text-gray-500 flex-grow-1 me-4">BA GA</div>
-                            </div>
-                            <div class="d-flex fs-6 fw-semibold align-items-center">
-                                <div class="bullet w-8px h-6px rounded-2 me-3" style="background-color: #E4E6EF">
-                                </div>
-                                <div class="text-gray-500 flex-grow-1 me-4">Others</div>
-                            </div>
-                        </div>
+{{--                        <div class="d-flex justify-content-center w-100">--}}
+{{--                            <div class="d-flex fs-6 fw-semibold align-items-center">--}}
+{{--                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>--}}
+{{--                                <div class="text-gray-500 flex-grow-1 me-4">BA RA</div>--}}
+{{--                            </div>--}}
+{{--                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">--}}
+{{--                                <div class="bullet w-8px h-6px rounded-2 bg-success me-3"></div>--}}
+{{--                                <div class="text-gray-500 flex-grow-1 me-4">BA GA</div>--}}
+{{--                            </div>--}}
+{{--                            <div class="d-flex fs-6 fw-semibold align-items-center">--}}
+{{--                                <div class="bullet w-8px h-6px rounded-2 me-3" style="background-color: #E4E6EF">--}}
+{{--                                </div>--}}
+{{--                                <div class="text-gray-500 flex-grow-1 me-4">Others</div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                         <div class="d-flex flex-center me-5 pt-2">
-                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px"
-                                 data-kt-size="200" data-kt-line="50">
-                                <span></span>
-                                <canvas height="20" width="10"></canvas>
+{{--                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px"--}}
+{{--                                 data-kt-size="200" data-kt-line="50">--}}
+{{--                                <span></span>--}}
+{{--                                <canvas height="20" width="10"></canvas>--}}
+{{--                            </div>--}}
+                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px" data-kt-size="200" data-kt-line="50">
+                                 <canvas id="myChart" width="200" height="200"></canvas>
                             </div>
                         </div>
                     </div>
@@ -548,34 +552,6 @@
 
             $(document).ready(function () {
 
-                // $.ajax({
-                //     url: "otp-data", // Laravel API endpoint
-                //     type: "GET",
-                //     data: formData,
-                //     dataType: "json",
-                //
-                //     success: function (response) {
-                //         console.log("Chart Data:", response.chart);
-                //
-                //         // Update table HTML dynamically
-                //         $("#tableContainer").html(response.table);
-                //
-                //         // Update charts
-                //         // updateCharts(response.chart);
-                //
-                //         var airportLabels = response.chart.airportLabels;
-                //
-                //         // Update charts
-                //         loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.chart.on_time, airportLabels);
-                //         loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response.chart.within_15_mins, airportLabels);
-                //         loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response.chart.within_30_mins, airportLabels);
-                //         loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response.chart.above_60_mins, airportLabels);
-                //     },
-                //     error: function () {
-                //         console.log("Request failed");
-                //     }
-                // });
-
 
                 $("#optNetworksFilterForm").submit(function(event) {
                     event.preventDefault(); // Default submit ko rokna
@@ -590,29 +566,145 @@
 
                         success: function(response) {
 
-                            // // Update table HTML dynamically
-                            // $("#tableContainer").html(response.table);
-                            //
-                            // // Update charts
-                            // // updateCharts(response.chart);
-                            //
-                            // var airportLabels = response.chart.airportLabels;
-                            //
-                            // // Update charts
-                            // loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green',
-                            //     response.chart.on_time, airportLabels);
-                            // loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min',
-                            //     '--bs-blue', response.chart.within_15_mins, airportLabels);
-                            // loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min',
-                            //     '--bs-orange', response.chart.within_30_mins, airportLabels);
-                            // loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr',
-                            //     '--bs-pink', response.chart.above_60_mins, airportLabels);
+                            // Update table HTML dynamically
+                            $("#punctualityTable").html(response.table);
+                            $("#delayTable").html(response.delayTable);
+
+                            // Load Punctuality Graph
+                            loadPunctualityChart(response.graphData);
+
+                            // Load Delay Chart
+                            loadDelayPieChart(
+                                response.racountpercentage,
+                                response.gacountpercentage,
+                                response.othercountpercentage
+                            );
                         },
                         error: function() {
                             console.log("Request failed");
                         }
                     });
                 });
+
+
+
+                var KTChartsWidget27_500 = {
+                    self: null,
+                    rendered: false
+                };
+
+                function loadPunctualityChart(data) {
+                    const element = document.getElementById("kt_charts_widget_27_500");
+
+                    if (!element) return;
+
+                    if (KTChartsWidget27_500.self) {
+                        KTChartsWidget27_500.self.destroy();
+                    }
+
+                    const labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
+                    const borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+
+                    const options = {
+                        series: [{
+                            name: 'Punctuality',
+                            data: data.series
+                        }],
+                        chart: {
+                            type: 'bar',
+                            height: 250,
+                            toolbar: { show: false },
+                            fontFamily: 'inherit'
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 2,
+                                horizontal: true,
+                                distributed: true,
+                                barHeight: 30,
+
+                            }
+                        },
+                        colors: ['#50CD89', '#50cd898f', '#f1416c3d', '#f1416c94', '#f1416c'],
+                        xaxis: {
+                            categories: data.labels,
+                            labels: {
+                                style: {
+                                    colors: labelColor,
+                                    fontSize: '14px',
+                                    fontWeight: '600',
+                                    align: 'left'
+                                }
+                            }
+                        },
+                        yaxis: {
+                            labels: {
+
+                                style: {
+                                    colors: labelColor,
+                                    fontSize: '14px',
+                                    fontWeight: '600'
+                                }
+                            }
+                        },
+                        grid: {
+                            borderColor: borderColor,
+                            strokeDashArray: 4
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: function (val) {
+                                    return val + '%';
+                                }
+                            }
+                        }
+                    };
+
+                    KTChartsWidget27_500.self = new ApexCharts(element, options);
+                    KTChartsWidget27_500.self.render();
+                    KTChartsWidget27_500.rendered = true;
+                }
+
+
+                let pieChartInstance = null;
+
+                function loadDelayPieChart(raPercentage, gaPercentage, othersPercentage) {
+                    if (pieChartInstance) {
+                        pieChartInstance.destroy(); // Destroy previous chart instance
+                    }
+
+                    const ctx = document.getElementById('myChart').getContext('2d');
+
+                    pieChartInstance = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: ['BA RA', 'BA GA', 'Others'],
+                            datasets: [{
+                                label: 'Reasons of Delay',
+                                data: [raPercentage, gaPercentage, othersPercentage],
+                                backgroundColor: ['#f44336', '#4CAF50', '#E4E6EF'],
+                                borderColor: ['#f44336', '#4CAF50', '#E4E6EF'],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'top'
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(tooltipItem) {
+                                            return tooltipItem.label + ': ' + tooltipItem.raw + '%';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+
 
             });
 
