@@ -62,20 +62,25 @@ class ScrapeAircraftDataJob implements ShouldQueue
         //     }
         // }
 
-        $options = (new ChromeOptions)->addArguments([
-            // '--headless',
-            // '--disable-gpu',
-             '--window-size=1920,1080',
-             "--user-agent={$userAgent}",
-            '--disable-gpu',
-            // '--headless',
+//         $options = (new ChromeOptions)->addArguments([
+//             // '--headless',
+//             // '--disable-gpu',
+//              '--window-size=1920,1080',
+//              "--user-agent={$userAgent}",
+//             '--disable-gpu',
+//             // '--headless',
+//             '--no-sandbox',
+//             '--disable-dev-shm-usage',
+//             '--verbose',
+// //            '--user-data-dir=/tmp/chrome-user-data-' . uniqid()
+//         ]);
+
+        $chromeOptions = new ChromeOptions();
+        $chromeOptions->addArguments([
+            '--headless',
             '--no-sandbox',
             '--disable-dev-shm-usage',
-            '--verbose',
-//            '--user-data-dir=/tmp/chrome-user-data-' . uniqid()
-            '--user-data-dir=/tmp/chrome-user-data-' . uniqid('', true)
-
-            //"--user-data-dir={$tempUserDataDir}", // ← temporary unique path
+            '--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
         ]);
         Log::info('step3');
 
