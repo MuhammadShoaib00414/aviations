@@ -71,8 +71,11 @@ class ScrapeAircraftDataJob implements ShouldQueue
             // '--headless',
             '--no-sandbox',
             '--disable-dev-shm-usage',
-            '--verbose'
-           // "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
+            '--verbose',
+//            '--user-data-dir=/tmp/chrome-user-data-' . uniqid()
+            '--user-data-dir=/tmp/chrome-user-data-' . uniqid('', true)
+
+            //"--user-data-dir={$tempUserDataDir}", // ← temporary unique path
         ]);
         Log::info('step3');
 
