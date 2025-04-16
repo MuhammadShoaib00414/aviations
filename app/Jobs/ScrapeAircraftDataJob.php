@@ -164,14 +164,15 @@ class ScrapeAircraftDataJob implements ShouldQueue
         } finally {
             $browser->quit();
             Log::info('Browser automation completed.');
-            $chromeProcess->stop();
+          //  $chromeProcess->stop();
             // if (is_dir($tempUserDataDir)) {
             //     exec("rm -rf " . escapeshellarg($tempUserDataDir));
             // }
             // Do your scraping logic here...
 
             // Optional cleanup
-         //   File::deleteDirectory($tempUserDataDir);
+            File::deleteDirectory($tempUserDataDir);
+            $chromeProcess->stop();
         }
     }
 }
