@@ -2283,15 +2283,15 @@ Route::middleware(['authenticate.both'])->group(function () {
     });
 
     Route::get('test', function () {
-        $flight_numbers = \App\Models\Admin\FlightNumber::all();
-        foreach ($flight_numbers as $key => $flight_number) {
-            $flight = \App\Models\Admin\Flight::select('id', 'call_sign')->where('master_id', $flight_number->id)->whereNotNull('call_sign')->orderBy('id', 'DESC')->first();
-            if (!empty($flight)) {
-                $flight_number->update(['call_sign' => $flight->call_sign]);
-            }
-        }
+        // $flight_numbers = \App\Models\Admin\FlightNumber::all();
+        // foreach ($flight_numbers as $key => $flight_number) {
+        //     $flight = \App\Models\Admin\Flight::select('id', 'call_sign')->where('master_id', $flight_number->id)->whereNotNull('call_sign')->orderBy('id', 'DESC')->first();
+        //     if (!empty($flight)) {
+        //         $flight_number->update(['call_sign' => $flight->call_sign]);
+        //     }
+        // }
 
-        dd($flight_numbers);
+        // dd($flight_numbers);
 
         $flight_delays = \App\Models\Admin\FlightDelays::all();
         foreach ($flight_delays as $key => $flight_delay) {
