@@ -684,10 +684,6 @@ class OTPNetworkController extends Controller
         $startDate = null;
         $endDate = null;
 
-//        $startDate = Carbon::perse('2022-01-01')->startOfDay();
-//        $endDate =  Carbon::perse('2022-01-31')->endOfDay();
-
-
         $handlingAirports = Airport::where('handling_airport', 1)
             ->get(['id', 'iata_code'])
             ->keyBy('id');
@@ -699,6 +695,7 @@ class OTPNetworkController extends Controller
                 'on_time' => 0,
                 'within_15_mins' => 0,
                 'within_30_mins' => 0,
+                'within_60_mins' => 0,
                 'above_60_mins' => 0,
                 'total_flights' => 0,
             ]
@@ -782,7 +779,7 @@ class OTPNetworkController extends Controller
             $query->whereBetween('flight_datetime', [$startDate, $endDate]);
         }
 
-        $flightData = $query->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+        $flightData = $query->get(['id','departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
 
         foreach ($flightData as $flight) {
 
@@ -798,6 +795,7 @@ class OTPNetworkController extends Controller
                         $airportData[$departureAirportId]['on_time'],
                         $airportData[$departureAirportId]['within_15_mins'],
                         $airportData[$departureAirportId]['within_30_mins'],
+                        $airportData[$departureAirportId]['within_60_mins'],
                         $airportData[$departureAirportId]['above_60_mins']
                     );
                     $airportData[$departureAirportId]['total_flights']++;
@@ -812,6 +810,7 @@ class OTPNetworkController extends Controller
                         $airportData[$arrivalAirportId]['on_time'],
                         $airportData[$arrivalAirportId]['within_15_mins'],
                         $airportData[$arrivalAirportId]['within_30_mins'],
+                        $airportData[$arrivalAirportId]['within_60_mins'],
                         $airportData[$arrivalAirportId]['above_60_mins']
                     );
                     $airportData[$arrivalAirportId]['total_flights']++;
@@ -841,27 +840,110 @@ class OTPNetworkController extends Controller
                 'percentage' => round((array_sum(array_column($airportData, 'within_30_mins')) / $totalFlights) * 100, 2),
             ],
             [
+                'time_category' => 'Within 60 mins',
+                'count' => array_sum(array_column($airportData, 'within_60_mins')),
+                'percentage' => round((array_sum(array_column($airportData, 'within_60_mins')) / $totalFlights) * 100, 2),
+            ],
+            [
                 'time_category' => 'Above 60 mins',
                 'count' => array_sum(array_column($airportData, 'above_60_mins')),
                 'percentage' => round((array_sum(array_column($airportData, 'above_60_mins')) / $totalFlights) * 100, 2),
             ],
         ];
 
+        // Create chart data
+        $labels = array_column($formattedData, 'time_category');
+        $series = array_column($formattedData, 'percentage');
+
+
+
+        // Get Delay Data
+        $flightIds = $flightData->pluck('id')->toArray();
+
+      ;
+
+        $delays = FlightDelays::whereIn('flight_id', $flightIds)
+            ->select('delay_type', 'delay_code', 'delay_date')
+            ->get();
+
+        $grouped = [];
+        $totalSeconds = 0; // Initialize total seconds for percentage calculation
+
+        foreach ($delays as $delay) {
+            $code = $delay->delay_type . ' ' . $delay->delay_code;
+
+            // Check if the delay_date is a valid time format (you may want to handle empty or invalid cases)
+            $delayTime = strtotime($delay->delay_date); // Convert delay_date to a timestamp
+
+            // Convert the time to seconds
+            $seconds = ($delayTime !== false) ? $delayTime : 0;
+
+            if (!isset($grouped[$code])) {
+                $grouped[$code] = [
+                    'code' => $code,
+                    'reason' => '-', // Add your reason logic if needed
+                    'count' => 0,
+                    'duration' => 0,
+                ];
+            }
+
+            // Increment count and add the duration in seconds
+            $grouped[$code]['count'] += 1;
+            $grouped[$code]['duration'] += $seconds;
+
+            // Add to total seconds for percentage calculation
+            $totalSeconds += $seconds;
+        }
+
+        $delaySummary = collect($grouped)
+            ->sortByDesc('duration')
+            ->take(7)
+            ->map(function ($item) use ($totalSeconds) {
+                return [
+                    'code' => $item['code'],
+                    'reason' => $item['reason'],
+                    'count' => $item['count'],
+                    'duration' => gmdate('H:i', $item['duration']),
+                    'percentage' => $totalSeconds > 0 ? round(($item['duration'] / $totalSeconds) * 100, 1) . '%' : '0%',
+                ];
+            })->values();
+
+
+        // Delay Graph Data
+        $raPercentage = 0;
+        $gaPercentage = 0;
+        $othersPercentage = 0;
+
+        foreach ($delaySummary as $item) {
+
+            if (strpos($item['code'], 'BA RA') !== false) {
+                $raPercentage += floatval(str_replace('%', '', $item['percentage']));
+            } elseif (strpos($item['code'], 'BA GA') !== false) {
+                $gaPercentage += floatval(str_replace('%', '', $item['percentage']));
+            } else {
+                $othersPercentage += floatval(str_replace('%', '', $item['percentage']));
+            }
+        }
+
+
 
         $tableView = view('pages.apps.occ.punctuality.partials.punctuality-table',
             compact('formattedData'))->render();
 
+        $delayTableView = view('pages.apps.occ.punctuality.partials.delay-table',
+            compact('delaySummary'))->render();
+
         return response()->json([
             'table' => $tableView,
+            'delayTable' => $delayTableView,
+            'graphData' => [
+                'labels' => $labels,
+                'series' => $series
+            ],
+            'racountpercentage' => round($raPercentage, 1),
+            'gacountpercentage' => round($gaPercentage, 1),
+            'othercountpercentage' => round($othersPercentage, 1),
         ]);
-
-
-
-
-
-        dd($formattedData);
-
-
 
     }
 
@@ -903,6 +985,7 @@ class OTPNetworkController extends Controller
                 'on_time' => 0,
                 'within_15_mins' => 0,
                 'within_30_mins' => 0,
+                'within_60_mins' => 0,
                 'above_60_mins' => 0,
                 'total_flights' => 0,
             ]
@@ -1004,6 +1087,7 @@ class OTPNetworkController extends Controller
                         $airportData[$departureAirportId]['on_time'],
                         $airportData[$departureAirportId]['within_15_mins'],
                         $airportData[$departureAirportId]['within_30_mins'],
+                        $airportData[$departureAirportId]['within_60_mins'],
                         $airportData[$departureAirportId]['above_60_mins']
                     );
                     $airportData[$departureAirportId]['total_flights']++;
@@ -1018,6 +1102,7 @@ class OTPNetworkController extends Controller
                         $airportData[$arrivalAirportId]['on_time'],
                         $airportData[$arrivalAirportId]['within_15_mins'],
                         $airportData[$arrivalAirportId]['within_30_mins'],
+                        $airportData[$arrivalAirportId]['within_60_mins'],
                         $airportData[$arrivalAirportId]['above_60_mins']
                     );
                     $airportData[$arrivalAirportId]['total_flights']++;
@@ -1030,8 +1115,11 @@ class OTPNetworkController extends Controller
         $onTimeData = array_column($airportData, 'on_time');
         $within15MinData = array_column($airportData, 'within_15_mins');
         $within30MinData = array_column($airportData, 'within_30_mins');
+        $within60MinData = array_column($airportData, 'within_60_mins');
         $above60MinData = array_column($airportData, 'above_60_mins');
         $totalFlightsData = array_column($airportData, 'total_flights');
+
+
 
 
         // Prepare chart data
@@ -1041,6 +1129,7 @@ class OTPNetworkController extends Controller
             'within_15_mins' => $within15MinData,
             'within_30_mins' => $within30MinData,
             'above_60_mins' => $above60MinData,
+            'within_60_mins' => $within60MinData,
             'total_flights' => $totalFlightsData,
         ];
 
@@ -1048,7 +1137,7 @@ class OTPNetworkController extends Controller
 
         // Render Blade view for the table
         $tableView = view('pages.apps.occ.punctuality.partials.otp_table', compact('airportLabels','onTimeData','within15MinData',
-        'within30MinData','above60MinData'))->render();
+        'within30MinData','within60MinData','above60MinData'))->render();
 
         return response()->json([
             'table' => $tableView, // Table HTML
@@ -1064,7 +1153,7 @@ class OTPNetworkController extends Controller
      * Calculate time categories for a flight.
      */
 
-    private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$above60MinsCount)
+    private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$within60MinsCount , &$above60MinsCount)
     {
         if (!$actualTime || !$scheduledTime) {
             return;
@@ -1084,7 +1173,11 @@ class OTPNetworkController extends Controller
             $within15MinsCount++;
         } elseif ($differenceInMinutes > 15 && $differenceInMinutes <= 30) {
             $within30MinsCount++;
-        }  elseif ($differenceInMinutes > 60) {
+        }
+        elseif ($differenceInMinutes > 30 && $differenceInMinutes <= 60) {
+            $within60MinsCount++;
+        }
+        elseif ($differenceInMinutes > 60) {
             $above60MinsCount++;
         }
     }
