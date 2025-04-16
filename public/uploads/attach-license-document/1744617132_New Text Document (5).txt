@@ -1,0 +1,38 @@
+cabib conf clo ADD AIRCRAF OR AIRCRAFT tYPE MAI
+AICRAFT MAI NEW COLUMN
+Body type Aircraft or aircraft rep
+A/c add in aircarf or aircraft registerion
+
+
+ Session time out in logout
+
+pieces is no update
+ascending order
+
+
+
+
+
+Err-170	On edit staff OCC and HDQ are not showinh in the stations
+Err-171	When i edit the station of any staff it reqiures DOB field that is not mendatory
+Err-171	getting error on edit department Done
+Err-172	In Leave entitlment stations are not working properly
+Err-172	getting error on position click in department
+Err-173	make delete pop-up as standard in department and on delete it is moving to next page Done
+Err-174	these tabs are in pages form it should behave like tabs we can add just id to be on same page (Department)
+Err-196	in staff report  (by airline) show iata an icao code, remove logo name , and it should be sort name and tool tip should be there on logo and remove airline colum
+Err-217	apply leave on dashboard is static
+Err-218	leave management in profile is not working properly
+Err-220	in profile not available tab if i just want to update days it ristrict me update without date selection
+Err-221	"in profile leave information and leave request,attendance,assets,asset accountable, equipment accountable is not showing for that person who's profile im opening but it is showing for the login person"
+Err-222	in hr leave type deletion popup is not as per standard and it showing error on deletion
+
+Err-223 getting error on craete new department 
+
+
+
+
+What's New
+Multiple Delete Action now available for Airline Aircraft Registrations
+Bulk Update Support added for Airline Aircraft Registrations
+Users can now View, Edit, and Delete Aircraft Records

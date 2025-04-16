@@ -18,14 +18,14 @@
                 <div class="w-80px mt-2">From</div>
                 <div class="input-group mt-2">
                     <input type="text" name="from_date" autocomplete="off" class="input rounded h-25px datepicker"
-                        value=" {{ $fromDate ? $fromDate : '' }}">
+                           value=" {{ $fromDate ? $fromDate : '' }}">
                 </div>
             </div>
             <div class="col-lg-2 col-sm-6 d-flex ps-9">
                 <div class="w-40px mt-2">To</div>
                 <div class="input-group mt-2">
                     <input type="text" name="to_date" autocomplete="off" class="input rounded h-25px datepicker"
-                        value="{{ $toDate ? $toDate : '' }}">
+                           value="{{ $toDate ? $toDate : '' }}">
                 </div>
             </div>
             <div class="col-lg-2 col-sm-6">
@@ -34,7 +34,7 @@
             <div class="col-sm-6 mt-1">
                 <div class="d-flex justify-content-end exportBtns">
                     <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
+                            data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
@@ -42,8 +42,8 @@
                         Export
                     </button>
                     <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
+                         class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                         data-kt-menu="true">
                         <div class="menu-item px-3">
                             <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                 clipboard</a>
@@ -66,223 +66,224 @@
         </div>
     </form>
     <div class="table-responsive">
-        <table id="myDutyTable" class="table mt-4 tableStandard" >
+        <table id="myDutyTable" class="table mt-4 tableStandard">
             <thead class="text-center h-25px">
-                <tr>
-                    <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
-                    <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
-                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Airline</th>
-                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Service</th>
-                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
-                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
-                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Release Date Time
-                    </th>
-                    <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Release Date
-                        Time</th>
-                    <th class="px-5 align-middle text-nowrap" scope="col" colspan="2">Break Time</th>
-                    <th class="px-5 align-middle" scope="col" rowspan="2">RMKS</th>
-                    <th class="px-5 align-middle" scope="col" rowspan="2">Actions</th>
-                </tr>
-                <tr>
-                    <th class="px-5">From</th>
-                    <th class="px-5">To</th>
-                </tr>
+            <tr>
+                <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
+                <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
+                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Airline</th>
+                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Service</th>
+                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
+                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
+                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Release Date Time
+                </th>
+                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Release Date
+                    Time
+                </th>
+                <th class="px-5 align-middle text-nowrap" scope="col" colspan="2">Break Time</th>
+                <th class="px-5 align-middle" scope="col" rowspan="2">RMKS</th>
+                <th class="px-5 align-middle" scope="col" rowspan="2">Actions</th>
+            </tr>
+            <tr>
+                <th class="px-5">From</th>
+                <th class="px-5">To</th>
+            </tr>
             </thead>
             <tbody>
-                @foreach ($rosterEmployees as $rosEmployee)
-                    @php
-                        //Get Roster Data
-                        $roster_id = $rosEmployee->roster_id;
-                        $roster = \App\Models\HRM\Roster::where('id', $roster_id)->first();
+            @foreach ($rosterEmployees as $rosEmployee)
+                @php
+                    //Get Roster Data
+                    $roster_id = $rosEmployee->roster_id;
+                    $roster = \App\Models\HRM\Roster::where('id', $roster_id)->first();
 
-                        // Get Condition Data
-                        $condition_id = $rosEmployee->condition_id;
-                        $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
-                        if ($condition) {
-                            $condition_name = $condition->name;
-                        } else {
-                            $condition_name = '-';
+                    // Get Condition Data
+                    $condition_id = $rosEmployee->condition_id;
+                    $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
+                    if ($condition) {
+                        $condition_name = $condition->name;
+                    } else {
+                        $condition_name = '-';
+                    }
+
+                    // Get Sla Service For Operational Roster
+                    $sla_id = $rosEmployee->sla_id;
+                    $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
+
+                    if ($service) {
+                        $service_abbr = $service->abbr;
+                    } else {
+                        $service_abbr = '-';
+                    }
+
+                    $rosterService = $rosEmployee->rosterService;
+
+                    if ($rosterService) {
+                        $slaService = $rosterService->slaService;
+
+                        if ($slaService) {
+                            $turnaround_service = $slaService->turnaround_service ?? null;
+                            $departure_service = $slaService->departure_service ?? null;
+                            $arrival_service = $slaService->arrival_service ?? null;
                         }
-
-                        // Get Sla Service For Operational Roster
-                        $sla_id = $rosEmployee->sla_id;
-                        $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
-
-                        if ($service) {
-                            $service_abbr = $service->abbr;
-                        } else {
-                            $service_abbr = '-';
-                        }
-
-                        $rosterService = $rosEmployee->rosterService;
-
-                        if ($rosterService) {
-                            $slaService = $rosterService->slaService;
-
-                            if ($slaService) {
-                                $turnaround_service = $slaService->turnaround_service ?? null;
-                                $departure_service = $slaService->departure_service ?? null;
-                                $arrival_service = $slaService->arrival_service ?? null;
-                            }
-                        }
+                    }
 
 
 
-                        $flight = $rosterService->flight;
+                    $flight = $rosterService->flight;
 
-                        if ($flight) {
-                            $flight_info = $flight->flight_info;
-                            $departureAirport = \App\Models\HRM\Airport::where(
-                                'id',
-                                $flight->departure_airport_id,
-                            )->first();
-                            $arrivalAirport = \App\Models\HRM\Airport::where(
-                                'id',
-                                $flight->arrival_airport_id,
-                            )->first();
+                    if ($flight) {
+                        $flight_info = $flight->flight_info;
+                        $departureAirport = \App\Models\HRM\Airport::where(
+                            'id',
+                            $flight->departure_airport_id,
+                        )->first();
+                        $arrivalAirport = \App\Models\HRM\Airport::where(
+                            'id',
+                            $flight->arrival_airport_id,
+                        )->first();
 
-                            // Show Airline which is assigned to the Flight
-                            $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
-                            $airline_icao_codes_str = $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
-                        } else {
-                            $flight_info = '';
-                            $departureAirport = 'N/A';
-                            $arrivalAirport = 'N/A';
-                            $airline_icao_codes_str = '-';
-                        }
-
-                        //office Duty Airline
-                        $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
-
-
-                        $offAirline_icao_codes = array_filter([
-                            $offAirline->iata ?? null,
-                            $offAirline->icao ?? null,
-                            $offAirline->name ?? null
-                        ]);
-
-                        $offAirline_icao_codes_str = !empty($offAirline_icao_codes)
-                            ? implode(' | ', $offAirline_icao_codes)
-                            : '-';
-
-
-                        // Show Break Time
-                        $breaks = \App\Models\HRM\StaffBreak::where(
-                            'roster_service_employee_id',
-                            $rosEmployee->id,
-                        )->get();
-
-                        foreach ($breaks as $break) {
-                            $break_from = date('h:i', strtotime($break->from));
-                            $break_to = date('h:i', strtotime($break->to));
-                        }
-
-                    @endphp
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        @if ($roster->type == 1)
-                            <td>{{ $flight_info }} {{ $departureAirport?->iata_code ?? ' ' }} -
-                                {{ $arrivalAirport?->iata_code ?? '' }}<br>
-                                <div class="d-flex">
-                                    @if ($slaService && $slaService->turnaround_service == 1)
-                                        <div
-                                            class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                            TURNAROUND
-                                        </div>
-                                        {{ date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) }}
-                                    @elseif($slaService && $slaService->departure_service == 1)
-                                        <div
-                                            class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                            DEPARTURE
-                                        </div>
-                                        {{ $flight?->scheduled_departure_time ? date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) : '' }}
-
-                                    @elseif ($slaService && $slaService->arrival_service == 1)
-                                        <div
-                                            class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                            ARRIVAL
-                                        </div>
-                                        {{ date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time)) }}
-                                    @endif
-
-                                </div>
-                            </td>
-                        @elseif ($roster->type == 2)
-                            <td>{{ $condition_name }}</td>
-                        @endif
-
-                        @if ($roster->type == 1)
-
-                    <td>
-                        @php
+                        // Show Airline which is assigned to the Flight
                         $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
-                    @endphp
-                        @if ($airline)
-                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}">
-                                {{ $airline_icao_codes_str }}
-                            </a>
-                        @else
-                            {{ $airline_icao_codes_str }} {{-- Display text without a link if airline not found --}}
-                        @endif
+                        $airline_icao_codes_str = $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
+                    } else {
+                        $flight_info = '';
+                        $departureAirport = 'N/A';
+                        $arrivalAirport = 'N/A';
+                        $airline_icao_codes_str = '-';
+                    }
+
+                    //office Duty Airline
+                    $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
+
+
+                    $offAirline_icao_codes = array_filter([
+                        $offAirline->iata ?? null,
+                        $offAirline->icao ?? null,
+                        $offAirline->name ?? null
+                    ]);
+
+                    $offAirline_icao_codes_str = !empty($offAirline_icao_codes)
+                        ? implode(' | ', $offAirline_icao_codes)
+                        : '-';
+
+
+                    // Show Break Time
+                    $breaks = \App\Models\HRM\StaffBreak::where(
+                        'roster_service_employee_id',
+                        $rosEmployee->id,
+                    )->get();
+
+                    foreach ($breaks as $break) {
+                        $break_from = date('h:i', strtotime($break->from));
+                        $break_to = date('h:i', strtotime($break->to));
+                    }
+
+                @endphp
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    @if ($roster->type == 1)
+                        <td>{{ $flight_info }} {{ $departureAirport?->iata_code ?? ' ' }} -
+                            {{ $arrivalAirport?->iata_code ?? '' }}<br>
+                            <div class="d-flex">
+                                @if ($slaService && $slaService->turnaround_service == 1)
+                                    <div
+                                        class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        TURNAROUND
+                                    </div>
+                                    {{ date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) }}
+                                @elseif($slaService && $slaService->departure_service == 1)
+                                    <div
+                                        class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE
+                                    </div>
+                                    {{ $flight?->scheduled_departure_time ? date('d-M-Y h:i', strtotime($flight->scheduled_departure_time)) : '' }}
+
+                                @elseif ($slaService && $slaService->arrival_service == 1)
+                                    <div
+                                        class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        ARRIVAL
+                                    </div>
+                                    {{ date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time)) }}
+                                @endif
+
+                            </div>
+                        </td>
+                    @elseif ($roster->type == 2)
+                        <td>{{ $condition_name }}</td>
+                    @endif
+
+                    @if ($roster->type == 1)
+
+                        <td>
+                            @php
+                                $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                            @endphp
+                            @if ($airline)
+                                <a target="_blank"
+                                   href="{{ route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) }}">
+                                    {{ $airline_icao_codes_str }}
+                                </a>
+                            @else
+                                {{ $airline_icao_codes_str }} {{-- Display text without a link if airline not found --}}
+                            @endif
+                        </td>
+
+                    @else
+                        <td>
+                            @php
+                                $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
+                            @endphp
+                            @if ($offAirline)
+                                <a target="_blank"
+                                   href="{{ route('admin.airline-list.index', ['id' => $offAirline->id, 'mode' => 'edit']) }}">
+                                    {{ $offAirline_icao_codes_str }}  {{-- Assuming 'icao_code' is the correct column in the database --}}
+                                </a>
+                            @else
+                                {{ $offAirline_icao_codes_str }} {{-- Display existing string if no airline found --}}
+                            @endif
+                        </td>
+                    @endif
+
+                    @if ($roster->type == 1)
+                        <td>{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}</td>
+                    @elseif($roster->type == 2)
+                        <td>{{ $service_abbr }}</td>
+                    @endif
+                    <td>{{ $rosEmployee->time_in ? \Carbon\Carbon::parse($rosEmployee->time_in)->format('d-M-Y h:i') : '-' }}
                     </td>
-
-
-                        @else
+                    <td>{{ $rosEmployee->actual_time_in ? \Carbon\Carbon::parse($rosEmployee->actual_time_in)->format('d-M-Y h:i') : '-' }}
+                    </td>
+                    <td>{{ $rosEmployee->time_out ? \Carbon\Carbon::parse($rosEmployee->time_out)->format('d-M-Y h:i') : '-' }}
+                    </td>
+                    <td>{{ $rosEmployee->actual_time_out ? \Carbon\Carbon::parse($rosEmployee->actual_time_out)->format('d-M-Y h:i') : '-' }}
+                    </td>
 
                     <td>
-                        @php
-                        $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
-                    @endphp
-                        @if ($offAirline)
-                            <a target="_blank" href="{{ route('admin.airline-list.index', ['id' => $offAirline->id, 'mode' => 'edit']) }}">
-                                {{ $offAirline_icao_codes_str }}  {{-- Assuming 'icao_code' is the correct column in the database --}}
-                            </a>
+                        @if ($breaks->count() > 0)
+                            @foreach ($breaks as $break)
+                                <div>{{ date('h:i', strtotime($break->from)) }}
+                                </div>
+                            @endforeach
                         @else
-                            {{ $offAirline_icao_codes_str }} {{-- Display existing string if no airline found --}}
+                            -
                         @endif
                     </td>
-
+                    <td>
+                        @if ($breaks->count() > 0)
+                            @foreach ($breaks as $break)
+                                <div>{{ date('h:i', strtotime($break->to)) }}
+                                </div>
+                            @endforeach
+                        @else
+                            -
                         @endif
-                        @if ($roster->type == 1)
-                            <td>{{$slaService && $slaService->abbr }}</td>
-                        @elseif($roster->type == 2)
-                            <td>{{ $service_abbr }}</td>
-                        @endif
-                        <td>{{ $rosEmployee->time_in ? \Carbon\Carbon::parse($rosEmployee->time_in)->format('d-M-Y h:i') : '-' }}
-                        </td>
-                        <td>{{ $rosEmployee->actual_time_in ? \Carbon\Carbon::parse($rosEmployee->actual_time_in)->format('d-M-Y h:i') : '-' }}
-                        </td>
-                        <td>{{ $rosEmployee->time_out ? \Carbon\Carbon::parse($rosEmployee->time_out)->format('d-M-Y h:i') : '-' }}
-                        </td>
-                        <td>{{ $rosEmployee->actual_time_out ? \Carbon\Carbon::parse($rosEmployee->actual_time_out)->format('d-M-Y h:i') : '-' }}
-                        </td>
-
-                        <td>
-                            @if ($breaks->count() > 0)
-                                @foreach ($breaks as $break)
-                                    <div>{{ date('h:i', strtotime($break->from)) }}
-                                    </div>
-                                @endforeach
-                            @else
-                                -
-                            @endif
-                        </td>
-                        <td>
-                            @if ($breaks->count() > 0)
-                                @foreach ($breaks as $break)
-                                    <div>{{ date('h:i', strtotime($break->to)) }}
-                                    </div>
-                                @endforeach
-                            @else
-                                -
-                            @endif
-                        </td>
-                        <td>{{ $rosEmployee->remark ?? '-' }}</td>
-                        <td>
-                            <div class="btn-group btn-group-sm" role="group">
-                                <button class="editBtn inputBtn rounded" data-bs-toggle="modal"
+                    </td>
+                    <td>{{ $rosEmployee->remark ?? '-' }}</td>
+                    <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="editBtn inputBtn rounded" data-bs-toggle="modal"
                                     data-bs-target="#inputTime" data-roster-id="{{ $rosEmployee->id }}"
-                                    @if ($roster->type == 1) data-service-name="{{$slaService && $slaService->abbr }}"
+                                    @if ($roster->type == 1) data-service-name="{{$slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                     data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                     data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
                                     data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
@@ -292,30 +293,30 @@
                                     data-roster-type="{{ $roster->type }}"
                                     data-planned-start="{{ $rosEmployee->time_in }}"
                                     data-planned-end="{{ $rosEmployee->time_out }}">Input Actuals
-                                </button>
-                            </div>
-                        </td>
+                            </button>
+                        </div>
+                    </td>
 
-                    </tr>
-                @endforeach
+                </tr>
+            @endforeach
 
             </tbody>
         </table>
     </div>
     <div class="modal fade" id="inputTime" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light" style="width: 90%">
                 <div class="modal-header darkbluebg text-white px-2 py-2">
                     <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center">
                         flightInfo (departureAirport-arrivalAirport)
                         <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px editBtn"
-                            style="background-color:#ffdd00 !important;padding-top:0.12rem">
+                             style="background-color:#ffdd00 !important;padding-top:0.12rem">
                             serviceName
                         </div>
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -325,7 +326,6 @@
                     <div class="modal-body py-2">
                         <input type="hidden" name="roster_id" id="roster-id" value="">
                         <input type="hidden" name="time_in" id="timein" value="">
-
 
 
                         <div class="row mt-3">
@@ -361,7 +361,7 @@
 
                                         <div class="input-group w-125px">
                                             <input type="text" name="planned_start"
-                                                class="input rounded pln_start" readonly>
+                                                   class="input rounded pln_start" readonly>
                                         </div>
                                     </div>
 
@@ -369,12 +369,12 @@
                                     <div class="col-1">
                                         <div class="col-1">
                                             <button type="button" class="border-0 bg-transparent px-0"
-                                                id="arrow-start">
+                                                    id="arrow-start">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                                    class="size-6 h-25px">
+                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                     class="size-6 h-25px">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                                          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
                                                 </svg>
                                             </button>
                                         </div>
@@ -383,8 +383,8 @@
                                     <div class="col d-flex pe-0">
                                         <div class="input-group w-125px">
                                             <input type="text" name="actual_start" id="actual-start"
-                                                autocomplete="off" class="input rounded w-125px datetimepicker-input"
-                                                value="" disabled>
+                                                   autocomplete="off" class="input rounded w-125px datetimepicker-input"
+                                                   value="" disabled>
                                         </div>
                                     </div>
                                 </div>
@@ -405,12 +405,12 @@
                                     <div class="col-1">
                                         <div class="col-1">
                                             <button type="button" class="border-0 bg-transparent px-0"
-                                                id="arrow-end">
+                                                    id="arrow-end">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                                    class="size-6 h-25px">
+                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                     class="size-6 h-25px">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                                          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
                                                 </svg>
                                             </button>
                                         </div>
@@ -418,8 +418,8 @@
                                     <div class="col d-flex pe-0">
                                         <div class="input-group w-125px">
                                             <input type="text" name="actual_end" id="actual-end"
-                                                autocomplete="off" class="input rounded w-125px datetimepicker-input"
-                                                value="" disabled>
+                                                   autocomplete="off" class="input rounded w-125px datetimepicker-input"
+                                                   value="" disabled>
                                         </div>
                                     </div>
                                 </div>
@@ -436,7 +436,7 @@
                                         <label class="w-100px">From</label>
                                         <div class="input-group w-125px">
                                             <input type="text" name="from" id="from"
-                                                class="input rounded datetimepicker-input" autocomplete="off">
+                                                   class="input rounded datetimepicker-input" autocomplete="off">
                                         </div>
                                     </div>
                                     <div class="col-1">
@@ -445,7 +445,7 @@
                                     <div class="col d-flex pe-0">
                                         <div class="input-group w-125px">
                                             <input type="text" name="to" id="to" autocomplete="off"
-                                                class="input rounded w-125px datetimepicker-input" value="">
+                                                   class="input rounded w-125px datetimepicker-input" value="">
                                         </div>
                                     </div>
                                 </div>
@@ -457,7 +457,7 @@
                                 <label class="w-95px">Remarks</label>
                                 <div class="input-group w-300px ps-2">
                                     <input type="text" name="remark" id="remark" autocomplete="off"
-                                        class="input rounded w-300px" value="">
+                                           class="input rounded w-300px" value="">
                                 </div>
                             </div>
                         </div>
@@ -472,7 +472,7 @@
 
     @push('scripts')
         <script type="text/javascript">
-            $(document).ready(function() {
+            $(document).ready(function () {
                 $('#myDutyTable').DataTable({
                     processing: true,
                     searching: true,
@@ -491,7 +491,7 @@
                 });
             });
 
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 // Initialize DateTimePicker with date range
                 function initDateTimePicker(plannedStart, plannedEnd) {
 
@@ -506,9 +506,8 @@
                 }
 
 
-
                 // Handle Start Time Arrow Button Click
-                document.getElementById('arrow-start').addEventListener('click', function() {
+                document.getElementById('arrow-start').addEventListener('click', function () {
                     var today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
                     var plannedStart = document.querySelector("input[name='planned_start']").value;
                     var plannedEnd = document.querySelector("input[name='planned_end']").value;
@@ -529,7 +528,7 @@
 
 
                 // Handle Release Time Arrow Button Click
-                document.getElementById('arrow-end').addEventListener('click', function() {
+                document.getElementById('arrow-end').addEventListener('click', function () {
                     var today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
                     var plannedStart = document.querySelector("input[name='planned_start']").value;
                     var plannedEnd = document.querySelector("input[name='planned_end']").value;
@@ -551,8 +550,8 @@
             });
 
 
-            $(document).ready(function() {
-                $('.inputBtn').on('click', function() {
+            $(document).ready(function () {
+                $('.inputBtn').on('click', function () {
                     // Get data from the clicked row
                     let rosterId = $(this).data('roster-id');
                     let serviceName = $(this).data('service-name');
@@ -620,7 +619,7 @@
 
                 });
 
-                document.querySelector('.storeRosterBtn').addEventListener('click', function(e) {
+                document.querySelector('.storeRosterBtn').addEventListener('click', function (e) {
                     e.preventDefault(); // Prevent the form from submitting normally
                     // Get values from the modal fields
                     var rosterId = document.getElementById('roster-id').value;

@@ -50,16 +50,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
 
@@ -243,12 +243,6 @@
                     $select.next('span.select2').find('ul').html('');
                 }
             });
-
-
-            // $('#station_id').select2({
-            //     dropdownParent: $('#addNewAnnouncement'),
-            // })
-
 
             $(document).ready(function() {
 
@@ -462,7 +456,7 @@
                     }
 
                 }
-                
+
             })
 
         })
@@ -470,56 +464,110 @@
 
 
         $(document).ready(function() {
-            $('#AnnouncementTable').DataTable({
-                processing: true,
-                serverSide: true,
-                dom: "lfrtip",
-                scrollX: true,
-                autoWidth: true, // 🔥 helps with sizing
+                AnnouncementTable = $('#AnnouncementTable').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    dom: "lfrtip",
+                    scrollX: true,
+                    autoWidth: true,
 
-                ajax: '{{ route('announcement.getAnnouncementData') }}',
-                columns: [{
-                        data: null,
-                        name: 'id',
-                        render: function(data, type, row, meta) {
-                            return meta.row + 1;
+                    ajax: '{{ route('announcement.getAnnouncementData') }}',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Announcement",
+                            filename: 'Announcement_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Announcement"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Announcement",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
                         }
-                    },
-                    {
-                        data: 'title',
-                        name: 'title'
-                    },
-                    {
-                        data: 'announcement',
-                        name: 'announcement'
-                    },
-                    {
-                        data: 'station',
-                        name: 'station'
-                    },
-                    {
-                        data: 'departments',
-                        name: 'departments'
-                    },
-                    {
-                        data: 'positions',
-                        name: 'positions'
-                    },
-                    {
-                        data: 'end_date',
-                        name: 'end_date'
-                    },
-                    {
-                        data: 'action',
-                        name: 'action',
-                        class: 'text-center',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-        });
+                    ],
+                    columns: [{
+                            data: null,
+                            name: 'id',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'title',
+                            name: 'title'
+                        },
+                        {
+                            data: 'announcement',
+                            name: 'announcement'
+                        },
+                        {
+                            data: 'station',
+                            name: 'station'
+                        },
+                        {
+                            data: 'departments',
+                            name: 'departments'
+                        },
+                        {
+                            data: 'positions',
+                            name: 'positions'
+                        },
+                        {
+                            data: 'end_date',
+                            name: 'end_date'
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ]
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    AnnouncementTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    AnnouncementTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    AnnouncementTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    AnnouncementTable.button('.buttons-copy').trigger();
+                });
+            });
         // Edit Announcement Here
         $("#AnnouncementTable").on('click', '.editBtn', function() {
             let id = $(this).data('id');
@@ -575,105 +623,5 @@
                 });
             }
         });
-
-
-
-
-        // $(document).ready(function() {
-
-        //     $('#airport').select2({
-        //         dropdownAutoWidth: true,
-        //         templateResult: formatAirportOption,
-        //         templateSelection: formatAirportSelection,
-        //         closeOnSelect: false
-        //     });
-
-        //     function formatAirportOption(option) {
-        //         if (!option.id) {
-        //             return option.text;
-        //         }
-        //         if (option.text === "Select All") {
-        //             return $('<div class="airport-option">Select All</div>');
-        //         } else {
-        //             return $(
-        //                 '<div class="airport-option">' +
-        //                 '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
-        //                 '</span> | ' +
-        //                 '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-        //                 '</div>'
-        //             );
-        //         }
-        //     }
-
-
-        //     function formatAirportSelection(option) {
-        //         if (!option.id) {
-        //             return option.text;
-        //         }
-        //         if (option.text === "Select All") {
-        //             return "Select All";
-        //         } else {
-        //             return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
-        //         }
-        //     }
-
-
-        //     $('#airport').on('select2:select', function(e) {
-        //         const selectedValue = e.params.data.id;
-        //         const $select = $(this);
-        //         if (selectedValue === "select-all") {
-
-        //             $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
-        //                 true);
-        //             $select.trigger('change');
-        //             $select.select2("close");
-        //         }
-        //     });
-
-
-
-        // });
     </script>
-    {{-- <select class="input rounded h-25px" id="airport" name="airport_iata_code[]" data-close-on-select="false"
-        data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-        <option value="select-all">Select All</option>
-        @foreach ($handling as $codes)
-            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
-                data-iata="{{ $codes->iata_code }}">
-                {{ $codes->icao_code }} | {{ $codes->iata_code }}
-            </option>
-        @endforeach
-    </select> --}}
 </x-default-layout>
-1. Add SLA Service – Functional Tests
-Airline-SLA-01
-Airline-SLA-02
-Airline-SLA-03
-Airline-SLA-04
-Airline-SLA-05
-2. View SLA List by Airline/Airport
-Airline-SLA-06
-Airline-SLA-07
-Airline-SLA-08
-3. Edit SLA Service
-Airline-SLA-10
-Airline-SLA-11
-Airline-SLA-12
-4. SLA Modal (Nested)
-Airline-SLA-13
-Airline-SLA-14
-Airline-SLA-15
-Airline-SLA-16
-Airline-SLA-17
-5. Delete SLA Service
-Airline-SLA-18
-Airline-SLA-19
-6. UI Behavior and Settings
-Airline-SLA-20
-Airline-SLA-21
-Airline-SLA-22
-Airline-SLA-23
-7. Other Scenarios
-Airline-SLA-24
-Airline-SLA-25
-Airline-SLA-26

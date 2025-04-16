@@ -4,16 +4,20 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ApiTestingController extends Controller
 {
 
     public function flightAware($flightId)
     {
-        // $callFrom   =   'UpdateMissingData';
-        //     updateFlight($flightId,$callFrom);
-            
         flightAware15Min($flightId,'fr_status',1);
+    }
+
+    public function flightRadar($flightId)
+    {
+        $callFrom   =   'UpdateMissingData';
+        updateFlight($flightId,$callFrom);            
     }
 
     public function flightSequences($date)
@@ -44,6 +48,41 @@ class ApiTestingController extends Controller
                 }
             }
         }
+    }
+
+    public function readExcel(Request $request)
+    {
+        
+        $path = public_path('BA Delay Codes.xlsx'); // adjust the path
+        $data = Excel::toArray([], $path);
+        if (isset($data[0]) && count($data['0']) > 0) {
+            foreach ($data[0] as $key => $row) {
+                if ($key > 1) {
+                    $airline_code = $row[3];
+                    $numeric_code = $row[4];
+                    $alpha_code = $row[5];
+                    $description = $row[7];
+                    $airline = \App\Models\Admin\Airline::where('iata',$airline_code)->first();
+                    if (!empty($airline)) {
+                        $dc_exist = \App\Models\Admin\DelayCode::where([
+                            'airline'   =>  $airline->id,
+                            'numeric_code'  =>  $numeric_code,
+                            'alpha_code'    =>  $alpha_code
+                        ])
+                        ->first();
+                        if (empty($dc_exist)) {
+                            \App\Models\Admin\DelayCode::create([
+                                'airline'   =>  $airline->id,
+                                'numeric_code'  =>  $numeric_code,
+                                'alpha_code'    =>  $alpha_code,
+                                'description'   =>  $description,
+                            ]);
+                        }
+                    }
+                 } 
+            }
+        }
+
     }
 
 }
