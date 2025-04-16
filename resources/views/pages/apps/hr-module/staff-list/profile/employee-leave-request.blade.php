@@ -199,7 +199,7 @@
 
         <div class="modal fade" id="UserApprovalDetailsModel" tabindex="-1" role="dialog"
              aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-dialog modal-xl" role="document">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white py-1 px-2">
                         <h5 class="modal-title fs-6 text-white" id="toddlersLabel"></h5>
@@ -237,7 +237,7 @@
         <!-- HTML code -->
         <div class="modal fade" id="PendingLeavesDetailsModel" tabindex="-1" role="dialog"
              aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-dialog modal-xl" role="document">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white py-1 px-2">
                         <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
