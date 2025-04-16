@@ -10,6 +10,9 @@
         #dashboardTable td {
             border: 1px solid #ddd !important
         }
+        #sortableTableBody tr {
+            cursor: move;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -60,7 +63,7 @@
                         <th class="text-center align-middle text-nowrap px-5">Position</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody  id="sortableTableBody">
                     @foreach ($sections as $index => $section)
                         <tr>
                             <td class="">{{ $index + 1 }}</td>
@@ -102,11 +105,39 @@
             </div>
             <div class="col ">
                 <button type="submit"
-                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center mt-0 float-end me-0">Save
-                <i class="fa-save fa-solid"></i></button>
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center mt-0 float-end me-0">Save
+                    <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
 
 
     </form>
+    @push('scripts')
+    <script>
+        $(document).ready(function() {
+            $('input[type="checkbox"]').change(function() {
+                if ($(this).is(':checked')) {
+                    $(this).closest('tr').find('input[type="number"]').val($(this).closest('tr').index() +
+                        1);
+                } else {
+                    $(this).closest('tr').find('input[type="number"]').val('');
+                }
+            });
+        });
+        $(function() {
+            $("#sortableTableBody").sortable({
+                helper: "clone",
+                update: function(event, ui) {
+                    const rows = $("#sortableTableBody").children("tr");
+                    rows.each(function(index) {
+                        $(this).find("td:first").text(index + 1);
+                        if ($(this).find('input[type="checkbox"]').is(':checked')) {
+                            $(this).find('input[type="number"]').val(index + 1);
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    @endpush
 </x-default-layout>
