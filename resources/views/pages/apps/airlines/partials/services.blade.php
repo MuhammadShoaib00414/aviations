@@ -1,3 +1,17 @@
+<style>
+    .dataTables_scrollBody {
+        overflow-x: auto;
+        overflow-y: hidden;
+        cursor: grab;
+        user-select: none;
+        white-space: nowrap;
+        padding-bottom: 10px;
+    }
+
+    .dataTables_scrollBody.dragging {
+        cursor: grabbing;
+    }
+</style>
 <div class="add-search row align-items-center mt-md-1">
     @can('Services Create')
         <div class="add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
@@ -133,6 +147,31 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <script>
         $(document).ready(function() {
+            function enableHorizontalScrollOnDrag($wrapper) {
+                let isDragging = false;
+                let startX;
+                let scrollLeft;
+
+                $wrapper.on('mousedown', function(e) {
+                    isDragging = true;
+                    startX = e.pageX - $wrapper.offset().left;
+                    scrollLeft = $wrapper.scrollLeft();
+                    $wrapper.addClass('dragging');
+                });
+
+                $(document).on('mouseup', function() {
+                    isDragging = false;
+                    $wrapper.removeClass('dragging');
+                });
+
+                $(document).on('mousemove', function(e) {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    const x = e.pageX - $wrapper.offset().left;
+                    const walk = (x - startX) * 1.5;
+                    $wrapper.scrollLeft(scrollLeft - walk);
+                });
+            }
 
             $('#service_sla').on('click', function() {
                 if ($.fn.DataTable.isDataTable('#kt_table_airline_service')) {
@@ -148,7 +187,8 @@
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Airline Services",
-                            filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
+                            filename: 'Airline_Services_' + new Date().toISOString().slice(0,
+                                10),
                             exportOptions: {
                                 columns: ':visible' // Export only visible columns
                             }
@@ -380,6 +420,13 @@
                             data: 'actions'
                         },
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_airline_service').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
 
                 });
 
