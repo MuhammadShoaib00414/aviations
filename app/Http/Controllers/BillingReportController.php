@@ -223,10 +223,22 @@ class BillingReportController extends Controller
                     : '',
                 'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
                     ? $flight->chat_ssr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
+                    : null,
                 'umnr_value' => $flight->umnr?->ssr_name === 'MAAS'
                     ? $flight->umnr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->umnr?->ssr_name === 'MAAS'
+                    ? $flight->umnr->ssr_value
+                    : null,
+                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'umnr_value' => $flight->umnr?->ssr_name === 'MAAS'
+                    ? $flight->umnr->ssr_value
+                    : null,
                 'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
                 'No_Of_staff' => 'delay_time_combined',
                 'No_Of_Ckin2' => 'delay_time_combined',
@@ -1076,7 +1088,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link =  $flight_number ;
+            $flight_link =  $flight_number;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1339,7 +1351,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link = $flight_number;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1493,38 +1505,38 @@ class BillingReportController extends Controller
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
-        ->select([
-            'flights.id',
-            'flights.flight_datetime',
-            'flights.flight_info',
-            'flights.std',
-            'flights.atd',
-            'flights.airline_id',
-            'flights.departure_airport_id',    // Needed for departureAirport
-            'flights.arrival_airport_id',      // Needed for arrivalAirport
-            'flights.aircraft_id',             // Needed for aircraft relationship
-            'flights.pax_y_actual',            // Used in total_pax_out
-            'flights.pax_a_actual',            // Used in total_pax_out
-            'flights.pax_c_actual',            // Used in total_pax_out
-            'flights.pax_inf_actual',          // Used in pax_inf_actual
-            'flights.cancellation_received_at',
-            'flights.cancellation_reason',
-            'flights.updated_by_id'              // Needed for cancel_by_name
-        ])
-        ->with([
-            'flightNumber:id,flight_number',
-            'departureAirport:id,iata_code',
-            'arrivalAirport:id,iata_code',
-            'aircraft.aircraftType:id,icao',
-            'flightDelays:id,flight_id,delay_code,delay_type,delay_date',
-            'airline:id,name',
-            'chat_ssr:id,flight_id,ssr_name,ssr_value',
-            'flight_comm_ckin:id,flight_id,desk_no',
-            'hrm_emp:id,name',
-            'flightSequence:id,paired_id,flight_id',
-            'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-        ])
-        ->join('airlines', 'flights.airline_id', '=', 'airlines.id') // Join airlines table
+            ->select([
+                'flights.id',
+                'flights.flight_datetime',
+                'flights.flight_info',
+                'flights.std',
+                'flights.atd',
+                'flights.airline_id',
+                'flights.departure_airport_id',    // Needed for departureAirport
+                'flights.arrival_airport_id',      // Needed for arrivalAirport
+                'flights.aircraft_id',             // Needed for aircraft relationship
+                'flights.pax_y_actual',            // Used in total_pax_out
+                'flights.pax_a_actual',            // Used in total_pax_out
+                'flights.pax_c_actual',            // Used in total_pax_out
+                'flights.pax_inf_actual',          // Used in pax_inf_actual
+                'flights.cancellation_received_at',
+                'flights.cancellation_reason',
+                'flights.updated_by_id'              // Needed for cancel_by_name
+            ])
+            ->with([
+                'flightNumber:id,flight_number',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraft.aircraftType:id,icao',
+                'flightDelays:id,flight_id,delay_code,delay_type,delay_date',
+                'airline:id,name',
+                'chat_ssr:id,flight_id,ssr_name,ssr_value',
+                'flight_comm_ckin:id,flight_id,desk_no',
+                'hrm_emp:id,name',
+                'flightSequence:id,paired_id,flight_id',
+                'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
+            ])
+            ->join('airlines', 'flights.airline_id', '=', 'airlines.id') // Join airlines table
 
             ->whereIn('departure_airport_id', $handlingAirportIds)
             ->orderBy('airline_name'); // Order by the joined airline name

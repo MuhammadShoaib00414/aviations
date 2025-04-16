@@ -267,6 +267,8 @@
                     <th class="text-nowrap px-5 align-middle" colspan="4">Delay / Reason</th>
                     <th class="text-nowrap px-5 align-middle" colspan="6">PAX</th>
                     <th class="text-nowrap px-5 align-middle" colspan="2">UMNR</th>
+                    <th class="text-nowrap px-5 align-middle" colspan="2">MAAS</th>
+                    <th class="text-nowrap px-5 align-middle" colspan="2">VIP</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">No Of CKIN Counters</th>
                     <th class="text-nowrap px-5 align-middle" colspan="4">Cancelled</th>
                 <tr>
@@ -281,6 +283,8 @@
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">INF</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>                    <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>                    <th class="text-nowrap px-5 align-middle">IN</th>
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">By</th>
                     <th class="text-nowrap px-5 align-middle">Date Time</th>
@@ -1077,6 +1081,22 @@
                         data: 'umnr_out_value',
                         name: 'UMNR_out'
                     }, // Baggage IN - PCs
+                    {
+                        data: 'umnr_value',
+                        name: 'MAAS'
+                    },
+                    {
+                        data: 'umnr_out_value',
+                        name: 'MAAS'
+                    },
+                    {
+                        data: 'umnr_value',
+                        name: 'VIP'
+                    },
+                    {
+                        data: 'umnr_out_value',
+                        name: 'VIP'
+                    },
                     {
                         data: 'No_Of_Ckin',
                         name: 'No_Of_Ckin'
