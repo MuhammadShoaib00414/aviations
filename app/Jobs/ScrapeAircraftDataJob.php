@@ -109,17 +109,19 @@ class ScrapeAircraftDataJob implements ShouldQueue
         $browser = new Browser($driver);
         Log::info('step6');
         try {
+            Log::info('step7');
             $browser->visit('https://globe.adsbexchange.com');
+            Log::info('step8');
 
             for ($i = 0; $i < 8; $i++) {
                 $browser->waitFor('.ol-zoom-out', 5000)->press('.ol-zoom-out');
             }
-
+            Log::info('step9');
             $browser->waitFor('#tabs', 5000)->press('#ui-id-3');
             $browser->waitFor('#column_registration_cb', 5000)->click('#column_registration_cb');
             $browser->waitFor('#tabs', 5000)->press('#ui-id-2');
             $browser->waitFor('#planesTable', 5000);
-
+            Log::info('step10');
             $browser->type('#filters_callsign_input', $this->icao)
                 ->press('#filters_callsign button[type="submit"]');
 
@@ -171,17 +173,19 @@ class ScrapeAircraftDataJob implements ShouldQueue
         } catch (\Exception $e) {
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
-            $browser->quit();
-            Log::info('Browser automation completed.');
-          //  $chromeProcess->stop();
-            // if (is_dir($tempUserDataDir)) {
-            //     exec("rm -rf " . escapeshellarg($tempUserDataDir));
-            // }
-            // Do your scraping logic here...
+            if (isset($browser)) {
+                try {
+                    $browser->quit();
+                } catch (\Exception $e) {
+                    Log::warning("Failed to quit browser: " . $e->getMessage());
+                }
+            }
 
-            // Optional cleanup
-            File::deleteDirectory($tempUserDataDir);
-            $options->stop();
+            if (!empty($tempUserDataDir) && File::exists($tempUserDataDir)) {
+                File::deleteDirectory($tempUserDataDir);
+            }
+
+            Log::info('Browser automation completed.');
         }
     }
 }
