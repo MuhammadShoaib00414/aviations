@@ -283,8 +283,10 @@
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">INF</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
-                    <th class="text-nowrap px-5 align-middle">OUT</th>                    <th class="text-nowrap px-5 align-middle">IN</th>
-                    <th class="text-nowrap px-5 align-middle">OUT</th>                    <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>
+                    <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>
+                    <th class="text-nowrap px-5 align-middle">IN</th>
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">By</th>
                     <th class="text-nowrap px-5 align-middle">Date Time</th>
@@ -1082,19 +1084,19 @@
                         name: 'UMNR_out'
                     }, // Baggage IN - PCs
                     {
-                        data: 'umnr_value',
+                        data: 'Mass_value',
                         name: 'MAAS'
                     },
                     {
-                        data: 'umnr_out_value',
+                        data: 'Mass_out_value',
                         name: 'MAAS'
                     },
                     {
-                        data: 'umnr_value',
+                        data: 'VIP_value',
                         name: 'VIP'
                     },
                     {
-                        data: 'umnr_out_value',
+                        data: 'VIP_out_value',
                         name: 'VIP'
                     },
                     {

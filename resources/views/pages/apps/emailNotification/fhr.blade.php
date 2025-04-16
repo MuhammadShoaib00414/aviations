@@ -3,6 +3,9 @@
     @section('title')
         FHR
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -385,7 +388,9 @@
                             if (response.success) {
                                 $('#createFhr').modal('hide');
                                 table.ajax.reload();
-                                toastr.success(response.message);
+                                $('#flash-message-container').html(response.flasher);
+
+                                // toastr.success(response.message);
                             }
                         },
                         error: function(xhr) {
@@ -432,6 +437,8 @@
                             console.log('Response received:', response);
 
                             if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+
                                 var fhr = response.data;
                                 $('#fhr_id').val(fhr.id);
                                 $('#fhr_name').val(fhr.name);
@@ -500,7 +507,7 @@
                             success: function(response) {
                                 if (response.success) {
                                     table.ajax.reload();
-                                    toastr.success(response.message);
+                                    $('#flash-message-container').html(response.flasher);
                                 }
                             },
                             error: function() {

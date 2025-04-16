@@ -33,7 +33,7 @@ class BillingReportExport implements FromCollection, WithHeadings
                 'Late ARR MINs', 'Destination', 'STD', 'ATD', 
                 'Delay / Reason', '', '', '', // Spanning columns for delay/reason
                 'PAX', '', '', '', '', '', // Spanning columns for PAX
-                'UMNR', '', // Spanning columns for UMNR
+                'UMNR', 'MAAS','VIP','', // Spanning columns for UMNR
                 'No Of CKIN Counters',
                 'Cancelled', '', '', '','', // Spanning columns for Cancelled
             ],
@@ -41,7 +41,7 @@ class BillingReportExport implements FromCollection, WithHeadings
                 '', '', '', '', '', '', '', '', '', '', '', '', '', 
                 'DL Code', 'Minutes', 'Total Delay MINs', 'Ind.Min',
                 'IN', 'INF', 'TRA', 'INF', 'OUT', 'INF',
-                'IN', 'OUT', '',
+                'IN', 'OUT','IN', 'OUT','IN', 'OUT', '',
                 'By', 'Date Time', 'Received at', 'Reason'
             ],
         ];

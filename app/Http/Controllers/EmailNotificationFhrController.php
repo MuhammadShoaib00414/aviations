@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Airline;
-use App\Models\EmailNotificationFhr;
 use Illuminate\Http\Request;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use Flasher\Laravel\Facade\Flasher;
+use App\Models\EmailNotificationFhr;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
-use App\Models\Admin\Airport;
+
 class EmailNotificationFhrController extends Controller
 {
     /**
@@ -141,8 +143,14 @@ class EmailNotificationFhrController extends Controller
                 ]);
             }
         }
+    
+        Flasher::addSuccess('FHR created successfully!');
+        return response()->json([
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ]);
+        // return response()->json(['success' => true, 'message' => 'FHR created successfully.']);
 
-        return response()->json(['success' => true, 'message' => 'FHR created successfully.']);
     }
 
     public function update(Request $request, $id)
@@ -196,7 +204,13 @@ class EmailNotificationFhrController extends Controller
             }
         }
 
-        return response()->json(['success' => true, 'message' => 'FHR updated successfully.']);
+        Flasher::addSuccess('FHR updated successfully!');
+        return response()->json([
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ]);
+        // return response()->json(['success' => true, 'message' => 'FHR updated successfully.']);
+
 
         //  return redirect()->route('admin.settings.index')
         //                 ->with('success', 'Template created successfully');
@@ -244,6 +258,11 @@ class EmailNotificationFhrController extends Controller
     public function destroy(EmailNotificationFhr $fhr)
     {
         $fhr->delete();
-        return response()->json(['success' => true, 'message' => 'FHR deleted successfully.']);
+        Flasher::addSuccess('FHR deleted successfully!');
+        return response()->json([
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ]);
+        // return response()->json(['success' => true, 'message' => 'FHR deleted successfully.']);
     }
 }
