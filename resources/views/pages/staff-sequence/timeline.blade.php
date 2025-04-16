@@ -1210,12 +1210,22 @@ $(document).ready(function() {
                 selector: '.color-green',
                 callback: function(key, options) {
                     
-                    var dataId = options.$trigger.attr('data-id');
-                    console.log("Right-clicked element ID:", dataId);
 
                     if (key === "copy") {
-                        console.log("Copy id:", selectedIds.push(dataId));
-                        console.log("selectedIds", selectedIds)
+                        let dataEleme = options.$trigger
+                        let dataId = options.$trigger.attr('data-id');
+                        console.log("Right-clicked element ID:", dataId);
+
+                        let alredyCopied = $(dataEleme).hasClass("copied");
+
+                        if(alredyCopied) {
+                            let newArr = selectedIds.filter(item => item !== dataId);
+                            selectedIds = newArr;
+                            $(dataEleme).removeClass("copied");
+                        } else {
+                            selectedIds.push(dataId);
+                            $(dataEleme).addClass("copied");
+                        }
                     }
 
                     if (key === "paste") {
@@ -1223,7 +1233,7 @@ $(document).ready(function() {
                     }
                 },
                 items: {
-                    "copy": { name: "Copy", icon: "copy" },
+                    "copy": { name: "Copy/Clear", icon: "copy" },
                     "paste": { name: "Paste", icon: "paste" }
                 }
             });

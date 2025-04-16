@@ -894,7 +894,8 @@
                     items: {
                         "assign-line": { name: "Assign Line", icon: "add"},
                         "sla-detail": { name: "Details", icon: "add"},
-                        "copy": { name: "Copy/Clear", icon: "copy"}
+                        "copy": { name: "Copy/Clear", icon: "copy"},
+                        "paste": { name: "Paste", icon: "copy"}
                     }
                 });
 
