@@ -172,7 +172,7 @@
         <script>
             $(document).ready(function() {
                 $('#airline_id').select2({
-
+                    dropdownParent: $('#createFhr'),
                     dropdownAutoWidth: true,
                     templateResult: formatAirlineOption,
                     templateSelection: formatAirlineOption,
@@ -181,9 +181,6 @@
                 function formatAirlineOption(option) {
                     if (!option.id) {
                         return option.text;
-                    }
-                    if (option.text === "select all") {
-                        var $option = $('<div class="airline-option">Select All</div>');
                     } else {
                         var $option = $(
                             '<div class="airline-option">' +

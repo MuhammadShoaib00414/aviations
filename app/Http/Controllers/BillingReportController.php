@@ -1524,7 +1524,10 @@ class BillingReportController extends Controller
             'flightSequence:id,paired_id,flight_id',
             'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
         ])
-            ->whereIn('departure_airport_id', $handlingAirportIds);
+        ->join('airlines', 'flights.airline_id', '=', 'airlines.id') // Join airlines table
+
+            ->whereIn('departure_airport_id', $handlingAirportIds)
+            ->orderBy('airline_name'); // Order by the joined airline name
 
         if (!empty($filters['airlines_ids'])) {
             $airlinesIds = is_array($filters['airlines_ids']) ? $filters['airlines_ids'] : [$filters['airlines_ids']];

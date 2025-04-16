@@ -26,6 +26,10 @@
                         @endforeach
                     </select>
                 </div>
+                @php
+                                    echo($airline)
+
+                @endphp
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Founded</label>
                     <input type="number" name="founded" value="{{ $airline->founded }}" id="founded"
