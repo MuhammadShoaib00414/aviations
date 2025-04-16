@@ -48,6 +48,8 @@ class NotificationController extends Controller
             ->take(20) // Limit the number of notifications
             ->get();
 
+            session()->put('new_notifications', $notifications);
+
         return response()->json($notifications);
     }
 
