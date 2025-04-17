@@ -147,4 +147,9 @@ class AuthenticatedSessionController extends Controller
     
         return redirect('/');
     }
+
+    public function autoLogout()
+    {
+        Auth::logout();
+    }
 }
