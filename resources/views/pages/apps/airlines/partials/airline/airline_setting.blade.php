@@ -551,7 +551,7 @@
                     <h4 class="mb-0">
                         <label>
                             <input type="checkbox" name="" class="">
-                            OTP Report
+                            OTP
                         </label>
                     </h4>
                 </div>
@@ -559,7 +559,7 @@
                     <h4 class="mb-0">
                         <label>
                             <input type="checkbox" name="" class="">
-                            OTP Report of other Operators
+                            OTP of other Operators
                         </label>
                     </h4>
                 </div>
@@ -567,14 +567,26 @@
             <hr class="my-1">
             <div class="row">
                 <h3 class="mb-3">SSR Configration</h3>
-                <div class="form-group mb-3">
-                    <label for="delay-tolerance">SSR</label>
-                    <select name="" id="" class="form-control"
-                        multiple="multiple">
-                        @foreach ($handling_airports as $airport)
-                            <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
-                        @endforeach
-                    </select>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label>SSR for billing</label>
+                        <select name="" id="" class="input rounded h-25px">
+                            <option>AVIH
+                            </option>
+                            <option>
+                                BBSL
+                            </option>
+                            <option>
+                                BDGP
+                            </option>
+                            <option>
+                                BDGR
+                            </option>
+                            <option>
+                                BIKE
+                            </option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
