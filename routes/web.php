@@ -942,6 +942,7 @@ Route::view('/choose-panel', 'pages.dashboards.choose_panel');
             Route::get('/otp-network-report', [OTPNetworkController::class, 'otpNetworkReport'])->name('otp-network-report');
             Route::get('otp-network-data', [OTPNetworkController::class, 'filterOTPNetworkData']);
 
+            Route::get('/get-OtpReport-Data',[OtpNetworkController::class, 'getOtpReportData'])->name('otp-report-data');
 
             Route::resource('otpnetwork', OTPNetworkController::class);
         });

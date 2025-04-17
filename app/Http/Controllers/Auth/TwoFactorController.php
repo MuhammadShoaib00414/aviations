@@ -47,6 +47,7 @@ class TwoFactorController extends Controller
         if ($user && Hash::check($request->password, $user->password)) {
             Auth::login($user);
             $reply  =   1; // For redirect dashboard
+
             // try {
             //     $userAgent = $request->header('User-Agent');
             //     $currentOs = php_uname('s');
@@ -127,6 +128,12 @@ class TwoFactorController extends Controller
             //     $msg    =   $e->getMessage();
             //     \Log::info('Two factor: '.$e->getMessage());
             // }
+            $lastVisited = $request->input('last_visited'); // fallback to root
+            if($lastVisited){
+                $reply  =   3;
+            }
+            session()->put('lastVisited', $lastVisited);
+
             $notifications = Notification::where('user_id', auth()->id())
                 ->latest()
                 ->take(20) // Limit the number of notifications
@@ -142,7 +149,10 @@ class TwoFactorController extends Controller
 
         $response   =   [
             "reply" =>  $reply,
-            "msg"   =>  $msg
+            "msg"   =>  $msg,
+            'lastview' => $lastVisited,
+            "redirect" => session()->pull('lastVisited', '/choose-panel')
+
         ];
 
         return $response;
