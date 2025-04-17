@@ -77,6 +77,7 @@
 
 <script>
     function handleLogout() {
+      sessionStorage.removeItem('lastVisited');
       localStorage.removeItem('fcmToken');
       localStorage.removeItem('fcmTokenSent');
     }

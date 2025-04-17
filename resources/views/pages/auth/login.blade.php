@@ -113,7 +113,8 @@
     </div>
 </form>
 <script>
-    document.getElementById('last_visited').value = sessionStorage.getItem('lastVisited') ?? '/';
+    document.getElementById('last_visited').value = sessionStorage.getItem('lastVisited') ?? '';
+    console.log(sessionStorage.getItem('lastVisited'));
     (function() {
         'use strict';
         var timezone        = 'UTC';
