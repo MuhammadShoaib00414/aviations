@@ -24,6 +24,8 @@
                    
                     <div class="text-gray-500 fw-semibold fs-6">Your Aviation Campaign</div>
                 </div>
+                <input type="hidden" name="last_visited" id="last_visited">
+
                 <div class="fv-row mb-8">
                     <input type="text" placeholder="Email" name="email" autocomplete="off" class="form-control bg-transparent" value=""/>
                 </div>
@@ -111,6 +113,7 @@
     </div>
 </form>
 <script>
+    document.getElementById('last_visited').value = sessionStorage.getItem('lastVisited') ?? '/';
     (function() {
         'use strict';
         var timezone        = 'UTC';
