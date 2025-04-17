@@ -9,6 +9,8 @@ use App\Http\Controllers\Api\ScrapperController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\FlightPositionController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -19,6 +21,7 @@ use App\Http\Controllers\Admin\OrganizationController;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+Route::get('/sync-aircraft-data', [FlightPositionController::class, 'syncFromRemote']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();

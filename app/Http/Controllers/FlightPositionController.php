@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -72,5 +74,15 @@ class FlightPositionController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function syncFromRemote()
+    {
+        $aircrafts = Aircraft::all();
+        $types = AircraftType::all();
+        return response()->json([
+            'aircrafts' => $aircrafts,
+            'aircraft_types' => $types
+        ]);
     }
 }
