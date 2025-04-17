@@ -43,6 +43,24 @@
     @foreach (getCustomJs() as $path)
         {!! sprintf('<script src="%s"></script>', asset($path)) !!}
     @endforeach
+    <div id="inactivityModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; padding:30px; border-radius:8px; text-align:center; width:300px;">
+            <p>Your session has expired due to inactivity.</p>
+            <button id="loginAgain" style="
+            margin-top: 20px;
+            background-color: #3b82f6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        " onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
+            Login
+        </button>        </div>
+    </div>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     <script class="flasher-js">
@@ -186,36 +204,101 @@
         });
     </script>
 <script>
-    let inactivityTime = function () {
-        let timer;
-        // console.log(timer)
-        function logout() {
-            sessionStorage.setItem('lastVisited', window.location.pathname);
+    // let inactivityTime = function () {
+    //     let timer;
+    //     // console.log(timer)
+    //     function logout() {
+    //         sessionStorage.setItem('lastVisited', window.location.pathname);
 
-            fetch("{{ route('logout') }}", {
-                method: "POST",
-                headers: {
-                    "X-CSRF-TOKEN": '{{ csrf_token() }}',
-                    "Accept": "application/json",
-                    "Content-Type": "application/json"
-                },
-            }).then(() => {
-                window.location.href = "{{ route('login') }}";
-            });
-        }  
-        function resetTimer() {
-            clearTimeout(timer);
-            timer = setTimeout(logout, 30 * 60 * 1000); // 15 minutes
-            // console.log('timer',timer)
-            sessionStorage.setItem('lastVisited', window.location.pathname);
+    //         fetch("{{ route('logout') }}", {
+    //             method: "POST",
+    //             headers: {
+    //                 "X-CSRF-TOKEN": '{{ csrf_token() }}',
+    //                 "Accept": "application/json",
+    //                 "Content-Type": "application/json"
+    //             },
+    //         }).then(() => {
+    //             window.location.href = "{{ route('login') }}";
+    //         });
+    //     }  
+    //     function resetTimer() {
+    //         clearTimeout(timer);
+    //         timer = setTimeout(logout, 0.5 * 60 * 1000);
+    //         sessionStorage.setItem('lastVisited', window.location.pathname);
+    //     }
+    //     window.onload = resetTimer;
+    //     document.onmousemove = resetTimer;
+    //     document.onkeypress = resetTimer;
+    //     document.onclick = resetTimer;
+    //     document.onscroll = resetTimer;
+    // };
+    let inactivityTime = function () {
+    let timer;
+    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
+
+    const modal = document.getElementById('inactivityModal');
+    const loginBtn = document.getElementById('loginAgain');
+
+    const channel = new BroadcastChannel('inactivity_channel');
+
+    function showModal() {
+        modal.style.display = 'flex';
+        clearTimeout(timer); // stop further timers
+    }
+
+    function logout() {
+        sessionStorage.setItem('lastVisited', window.location.pathname);
+
+        fetch("{{ route('logout') }}", {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": '{{ csrf_token() }}',
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            },
+        }).then(() => {
+            window.location.href = "{{ route('login') }}";
+        });
+    }
+
+    function resetTimer() {
+        clearTimeout(timer);
+        timer = setTimeout(showModal, INACTIVITY_LIMIT);
+        localStorage.setItem('lastActivity', Date.now());
+    }
+
+    // Cross-tab sync
+    window.addEventListener('storage', function (e) {
+        if (e.key === 'lastActivity') {
+            resetTimer();
         }
-        window.onload = resetTimer;
-        document.onmousemove = resetTimer;
-        document.onkeypress = resetTimer;
-        document.onclick = resetTimer;
-        document.onscroll = resetTimer;
+    });
+
+    channel.onmessage = (event) => {
+        if (event.data === 'activity') {
+            resetTimer();
+        }
     };
-    inactivityTime();
+
+    function reportActivity() {
+        localStorage.setItem('lastActivity', Date.now());
+        channel.postMessage('activity');
+        resetTimer();
+    }
+
+    // 🔘 Event listeners
+    loginBtn.addEventListener('click', logout);
+
+    // User actions
+    ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
+        document.addEventListener(event, reportActivity);
+    });
+
+    // Initialize
+    resetTimer();
+};
+
+inactivityTime();
     </script>
     
 
