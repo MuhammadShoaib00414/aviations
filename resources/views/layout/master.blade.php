@@ -234,7 +234,7 @@
     // };
     let inactivityTime = function () {
     let timer;
-    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
+    const INACTIVITY_LIMIT = 0.5 * 60 * 1000; // 15 minutes
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
@@ -249,7 +249,7 @@
     function logout() {
         sessionStorage.setItem('lastVisited', window.location.pathname);
 
-        fetch("{{ route('logout') }}", {
+        fetch("{{ route('autoLogout') }}", {
             method: "POST",
             headers: {
                 "X-CSRF-TOKEN": '{{ csrf_token() }}',

@@ -43,7 +43,8 @@ var KTSigninGeneral = function () {
             }
         );
     }
-
+  
+    
     var handleSubmitAjax = function (e) {
         // Handle form submit
         submitButton.addEventListener('click', function (e) {
