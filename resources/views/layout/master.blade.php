@@ -234,7 +234,7 @@
     // };
     let inactivityTime = function () {
     let timer;
-    const INACTIVITY_LIMIT = 5 * 60 * 1000; // 15 minutes
+    const INACTIVITY_LIMIT = 0.5 * 60 * 1000; // 15 minutes
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
