@@ -673,7 +673,6 @@ class OTPNetworkController extends Controller
     }
 
    // Filter Otp Network Data
-
     public function filterOTPNetworkData(Request $request)
     {
 
@@ -1278,7 +1277,224 @@ class OTPNetworkController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getOtpReportData(Request $request)
+    {
+        // Apply filters conditionally
+        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
+            return response()->json([
+                'error' => true,
+                'message' => 'Airline selection is mandatory. Please select an airline.'
+            ], 400); // HTTP 400 Bad Request
+        }
+        // dd($request->all());
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
+        // Initialize $flights with a default query
+        $flights = Flight::query()
+            ->with([
+                'flightNumber:id,flight_number',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraft.aircraftType:id,icao',
+                'aircraft',
+                'flightDelays',
+                'airline:id,name',
+                'chat_ssr',
+                'flight_comm_ckin',
+                'hrm_emp',
+                'flightSequence:id,paired_id,flight_id',
+                'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
+            ]);
+
+        $flights->whereIn('departure_airport_id', $handlingAirportIds);
+
+        // if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
+        //     $flights->where('airline_id', $request->airlines_ids);
+        // }
+        if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
+            $airlinesIds = is_array($request->airlines_ids) ? $request->airlines_ids : [$request->airlines_ids];
+            $flights->whereIn('airline_id', $airlinesIds);
+        }
+        if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
+            $flights->whereHas('departureAirport', function ($query) use ($request) {
+                $query->whereIn('iata_code', $request->airport_iata_code);
+            });
+        }
+
+        $currentYear = Carbon::now()->year;
+
+        if ($request->has('fromDate') && !empty($request->fromDate) && $request->has('toDate') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $flights->where('flight_datetime', '>=', $request->fromDate);
+            $toDate = Carbon::parse($request->toDate)->endOfDay()->toDateTimeString();
+            $flights->where('flight_datetime', '<=', $toDate);
+        } else {
+
+            if ($request->has('year') && !empty($request->year)) {
+                $flights->whereYear('flight_datetime', $request->year);
+            } else {
+                $flights->whereYear('flight_datetime', $currentYear);
+            }
+
+
+            if ($request->has('month') && !empty($request->month)) {
+                $flights->whereMonth('flight_datetime', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $flights->whereYear('flight_datetime', $request->year ?? $currentYear)
+                        ->whereMonth('flight_datetime', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+                }
+            }
+        }
+
+
+        // Now map over the results
+        $flightsData = $flights->limit(100)->get()->map(function ($flight) {
+            $convertToMinutes = function ($delay_time) {
+                if (preg_match('/^\d{4}$/', $delay_time)) {
+                    $hours = (int)substr($delay_time, 0, 2);
+                    $minutes = (int)substr($delay_time, 2, 2);
+                    return ($hours * 60) + $minutes; // Convert to total minutes
+                }
+                return 0; // Default to 0 if delay time is invalid
+            };
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            // Calculate the total delay by summing up all delays
+            $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
+                return $convertToMinutes($delay->delay_date);
+            });
+
+            // Convert total delay minutes to hours (rounded to 2 decimal places)
+            $totalDelayHours = $totalDelayMinutes / 60;
+
+            // If there is no delay, return an empty string
+            if ($totalDelayHours === 0) {
+                $totalDelayHours = '';
+            } else {
+                // Otherwise, round to the nearest 0.25
+                $totalDelayHours = round($totalDelayHours * 4) / 4;
+            }
+            return [
+                'flight_datetime' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
+                'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
+                'flight_info' =>  $flight_link,
+                'ACR' => $flight->aircraft ? $flight->aircraft->icao_code : '',
+                'aircraft_type' => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
+                'fo' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Only include flight_info of pairedFlight
+
+                'std'                    => $flight->std
+                    ? (\Carbon\Carbon::parse($flight->std)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime))
+                        ? \Carbon\Carbon::parse($flight->std)->format('H:i')
+                        : \Carbon\Carbon::parse($flight->std)->format('d H:i'))
+                    : '',
+
+                'atd'                    => $flight->atd
+                    ? (\Carbon\Carbon::parse($flight->atd)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime))
+                        ? \Carbon\Carbon::parse($flight->atd)->format('H:i')
+                        : \Carbon\Carbon::parse($flight->atd)->format('d H:i'))
+                    : '',
+                // 'delays' => $flight->flightDelays->map(function ($delay) {
+                //     return [
+                //         'id' => $delay->id,
+                //         'delay_code' => $delay->delay_code,
+                //         'delay_time' => $delay->delay_date,
+                //         'delay_type' => $delay->delay_type,
+                //         'delay_flight_id' => $delay->flight_id,
+                //     ];
+                // }),
+                'delay_code' => $flight->flightDelays->pluck('delay_code')->implode('/'),
+
+                'delay_type' => $flight->flightDelays->pluck('delay_type')->unique()->implode('/'),
+                'delay_code_type' => $flight->flightDelays->map(function ($delay) {
+                    return $delay->delay_code . ' ' . $delay->delay_type; // Concatenate delay_code and delay_type
+                })->implode(' / '), // Join the concatenated strings with " / "
+                'delay_time_combined' => $flight->flightDelays->pluck('delay_date')
+                    ->map(function ($delay_time) {
+                        // Check if the delay time is in the format of 'HHMM' (4 digits)
+                        if (preg_match('/^\d{4}$/', $delay_time)) {
+                            // Format each delay_time as HH:mm (e.g., '0008' => '00:08')
+                            return \Carbon\Carbon::createFromFormat('Hi', $delay_time)->format('H:i');
+                        }
+                        // If it's not in the 'HHMM' format, return the raw value (e.g., 'CTOT 1005')
+                        return $delay_time;
+                    })
+                    ->implode('/'),  // Concatenate formatted delay times with '/'
+                // 'total_delay' => 'total_delay',
+                'total_delay' => $totalDelayHours ? number_format($totalDelayHours, 2) : '', // Format the total delay in hours
+
+                'total_pax_In' => (
+                    isset($flight->flightSequence?->pairedFlight?->pax_y_actual, $flight->flightSequence?->pairedFlight?->pax_a_actual, $flight->flightSequence?->pairedFlight?->pax_c_actual)
+                    ? ((int) ($flight->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
+                        + (int) ($flight->flightSequence?->pairedFlight?->pax_a_actual ?? 0)
+                        + (int) ($flight->flightSequence?->pairedFlight?->pax_c_actual ?? 0))
+                    : ''
+                ),
+                'pax_inf_fo' => isset($flight->flightSequence?->pairedFlight?->pax_inf_actual)
+                    ? (int) $flight->flightSequence?->pairedFlight?->pax_inf_actual
+                    : '',
+
+                'total_pax_out' => (
+                    isset($flight->pax_y_actual, $flight->pax_a_actual, $flight->pax_c_actual)
+                    ? ((int) ($flight->pax_y_actual ?? 0)
+                        + (int) ($flight->pax_a_actual ?? 0)
+                        + (int) ($flight->pax_c_actual ?? 0))
+                    : ''
+                ),
+
+                'pax_inf_actual' => isset($flight->pax_inf_actual)
+                    ? (int) $flight->pax_inf_actual
+                    : '',
+                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'umnr_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_out_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
+                'No_Of_staff' => 'delay_time_combined',
+                'No_Of_Ckin2' => 'delay_time_combined',
+                'cancel_by_name' => $flight->hrm_emp?->name ?? '',
+                'cancellation_received_at' => $flight->cancellation_received_at,
+                'cancellation_reason' =>  $flight->cancellation_reason,
+
+            ];
+        });
+
+        // dd($flightsData);
+
+        return response()->json(['data' => $flightsData]);
+    }
 
 
 
