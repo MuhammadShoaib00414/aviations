@@ -338,7 +338,14 @@
                             orderable: false,
                             searchable: false
                         },
-                    ]
+                    ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#fhr-table').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                 });
                 table.on('draw.dt', function() {
                     var tooltipTriggerList = [].slice.call(document.querySelectorAll(

@@ -445,7 +445,14 @@
                             data: 'actions',
                             class: 'text-nowrap'
                         },
-                    ]
+                    ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#flightNumberTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {
