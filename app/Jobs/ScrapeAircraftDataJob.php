@@ -97,12 +97,12 @@ class ScrapeAircraftDataJob implements ShouldQueue
         Log::info('step4');
         //$driver = RemoteWebDriver::create('http://asg.avsysdev.com:9515', $capabilities);
        // $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
-        // RemoteWebDriver::create('http://localhost:9515', $capabilities);
+         RemoteWebDriver::create('http://localhost:9515', $capabilities);
 
        // $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
-        $driver = retry(5, function () use ($capabilities) {
-            return RemoteWebDriver::create('http://localhost:9515', $capabilities);
-        }, 50);
+        // $driver = retry(5, function () use ($capabilities) {
+        //     return RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        // }, 50);
 
 
         Log::info('step5');
