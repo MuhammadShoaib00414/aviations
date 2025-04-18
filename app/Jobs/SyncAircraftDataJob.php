@@ -1,0 +1,79 @@
+<?php
+namespace App\Jobs;
+
+use App\Models\Admin\Airline;
+use Illuminate\Bus\Queueable;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use App\Models\Aircraft;
+use App\Models\AircraftType;
+use App\Models\MasterAircraftType;
+use Illuminate\Support\Facades\Log;
+
+class SyncAircraftDataJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    protected $airline_id = 1; // Change if dynamic
+
+    public function handle()
+    {
+        $response = Http::get(url('/sync-aircraft-data'));
+    
+        if ($response->successful()) {
+            $data = $response->json();
+    
+            // Step 1: Sync Aircraft Types
+            foreach ($data['aircraft_types'] as $type) {
+                $aircraft_type_master = MasterAircraftType::updateOrCreate(
+                    ['icao' => $type['icao']],
+                    [
+                        'name' => $type['name'] ?? '',
+                        'iata' => $type['iata_name'] ?? null,
+                    ]
+                );
+    
+                $airline = Airline::where('icao', $type['icao'])->first();
+                $airline_id = $airline->id ?? 0;
+    
+                AircraftType::updateOrCreate(
+                    ['icao' => $type['icao'], 'airline_id' => $airline_id],
+                    [
+                        'airline_id' => $airline_id,
+                        'name' => $type['name'] ?? '',
+                        'aircraft_type_master_id' => $aircraft_type_master->id,
+                        'iata_name' => $type['iata_name'] ?? null,
+                    ]
+                );
+            }
+    
+            // Step 2: Sync Aircrafts
+            foreach ($data['aircrafts'] as $row) {
+                // Identify related AircraftType
+                $aircraftType = AircraftType::where('icao', $row['type'])->first();
+    
+                $mvt_name = str_replace('-', '', $row['registration']);
+    
+                Aircraft::updateOrCreate(
+                    ['icao_code' => $row['registration']],
+                    [
+                        'name' => $row['registration'],
+                        'iata_code' => $mvt_name,
+                        'mvt_name' => $mvt_name,
+                        'airline_id' => $aircraftType?->airline_id ?? 0, // Get airline from AircraftType
+                        'aircraft_type_id' => $aircraftType?->id,
+                        'hex_code' => $row['hexaId'],
+                    ]
+                );
+            }
+    
+        } else {
+            Log::error('Failed to sync aircraft data. Response: ' . $response->body());
+        }
+    }
+    
+
+}

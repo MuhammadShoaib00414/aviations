@@ -128,7 +128,7 @@ class TwoFactorController extends Controller
             //     $msg    =   $e->getMessage();
             //     \Log::info('Two factor: '.$e->getMessage());
             // }
-            $lastVisited = $request->input('last_visited', '/'); // fallback to root
+            $lastVisited = $request->input('last_visited'); // fallback to root
             if($lastVisited){
                 $reply  =   3;
             }
@@ -151,7 +151,7 @@ class TwoFactorController extends Controller
             "reply" =>  $reply,
             "msg"   =>  $msg,
             'lastview' => $lastVisited,
-            "redirect" => session()->pull('lastVisited', '/dashboard')
+            "redirect" => session()->pull('lastVisited', '/choose-panel')
 
         ];
 
