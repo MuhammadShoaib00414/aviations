@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\MasterAircraftType;
 use App\Models\Admin\AircraftType;
@@ -134,6 +135,7 @@ class AircraftTypeController extends Controller
 
     public function save(Request $request)
     {
+//        dd($request->all());
 
         try {
             $validatedData = $request->validate([
@@ -176,7 +178,13 @@ class AircraftTypeController extends Controller
 
             AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
 
-            return redirect()->back()->with('success', 'Aircraft type successfully created');
+            Flasher::addSuccess('Aircraft type successfully created!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
 
         } catch (\Exception $e) {
             return response()->json(['error' => 'Internal server error'], 500);
@@ -195,14 +203,7 @@ class AircraftTypeController extends Controller
 
     public function update(Request $request,$id)
     {
-
-//            $validatedData = $request->validate([
-//                'airline_id'    =>  'required',
-//                'aircraft_type_master_id'    =>  'required',
-//                'iata' => 'required|string',
-//                'icao' => 'required|string',
-//
-//            ]);
+//           dd($request->all());
 
             $aircraft_type = AircraftType::findOrFail($id);
             $aircraft_type->name = $request->name;
@@ -247,7 +248,14 @@ class AircraftTypeController extends Controller
                 $subfleet->save();
             }
 
-            return redirect()->back()->with('success', 'Aircraft type successfully updated');
+//        AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
+
+        Flasher::addSuccess('Aircraft type successfully updated!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
 
     }
 
@@ -256,7 +264,15 @@ class AircraftTypeController extends Controller
         try {
             $aircraftType = AircraftType::findOrFail($id);
             $aircraftType->delete();
-            return redirect()->back()->with('success', 'Aircraft Type successfully deleted.');
+
+            Flasher::addSuccess('Aircraft Type successfully deleted!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
+
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Aircraft Type not found!');
         }
