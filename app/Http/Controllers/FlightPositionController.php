@@ -91,7 +91,7 @@ class FlightPositionController extends Controller
     {
         // $flightsPositions = FlightPosition::all();
 
-        $flightsPositions = DB::table('flight_positions_old')->get();
+        $flightsPositions = DB::table('flight_positions')->get();
         
         return response()->json([
             'flightspositions' => $flightsPositions
