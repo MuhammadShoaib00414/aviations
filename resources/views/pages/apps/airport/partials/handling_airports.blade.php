@@ -167,6 +167,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_airports').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 buttons: [{
@@ -432,13 +439,13 @@
                 }
             });
             // document.querySelectorAll(".licenseApprovalBtn").forEach(button => {
-                $(document).on('click', '.licenseApprovalBtn', function() {
-                    let iataCode = this.getAttribute("data-iata");
-                    if (iataCode) {
-                        let redirectUrl =
-                            `/admin/licence-approval?selected_airport=${iataCode}`;
-                        window.open(redirectUrl, "_blank"); // Opens in a new tab
-                    }
+            $(document).on('click', '.licenseApprovalBtn', function() {
+                let iataCode = this.getAttribute("data-iata");
+                if (iataCode) {
+                    let redirectUrl =
+                        `/admin/licence-approval?selected_airport=${iataCode}`;
+                    window.open(redirectUrl, "_blank"); // Opens in a new tab
+                }
             });
 
             $(document).on('click', '.editAirportBtn', function() {
@@ -467,6 +474,5 @@
             });
 
         })
-
     </script>
 @endpush

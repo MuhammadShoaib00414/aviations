@@ -145,6 +145,14 @@
                 fixedColumns: {
                     leftColumns: 4,
                 },
+
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_live_flights').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Live Flights",

@@ -158,7 +158,7 @@
                 if (token) {
                     // Check if token is already saved (prevent duplicate API calls)
                     const lastSavedToken = localStorage.getItem('fcmToken');
-                    console.log(token);
+                    // console.log(token);
                     if (lastSavedToken === token) {
                         return;
                     }
@@ -178,7 +178,7 @@
                     if (response.ok) {
                         localStorage.setItem('fcmToken', token); // Store token locally
                         localStorage.setItem('fcmTokenSent', 'true'); // Mark as sent
-                        console.log("FCM Token saved successfully.");
+                        // console.log("FCM Token saved successfully.");
                     }
                 }
             } catch (err) {
@@ -192,7 +192,7 @@
         }
         // Handle incoming messages (works on all pages)
         onMessage(messaging, (payload) => {
-            console.log("Message received:", payload);
+            // console.log("Message received:", payload);
             // toastr.success(payload.notification.body, payload.notification.title);
             renderFlasher(
                 'success', // Type (success/error/warning/info)
@@ -220,7 +220,7 @@
     //         }).then(() => {
     //             window.location.href = "{{ route('login') }}";
     //         });
-    //     }  
+    //     }
     //     function resetTimer() {
     //         clearTimeout(timer);
     //         timer = setTimeout(logout, 0.5 * 60 * 1000);
@@ -233,8 +233,10 @@
     //     document.onscroll = resetTimer;
     // };
     let inactivityTime = function () {
+    if (window.location.pathname === '/login') return;
+
     let timer;
-    const INACTIVITY_LIMIT = 0.5 * 60 * 1000; // 15 minutes
+    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
@@ -248,6 +250,9 @@
 
     function logout() {
         sessionStorage.setItem('lastVisited', window.location.pathname);
+        if (window.location.pathname === '/login') {
+        sessionStorage.removeItem('lastVisited');
+    }
 
         fetch("{{ route('autoLogout') }}", {
             method: "POST",
@@ -300,7 +305,7 @@
 
 inactivityTime();
     </script>
-    
+
 
     {{-- <script type="module">
         import {
@@ -570,6 +575,31 @@ inactivityTime();
         //     // Initial setup
         //     resetActivityTimer();
         // });
+        function enableHorizontalScrollOnDrag($wrapper) {
+                let isDragging = false;
+                let startX;
+                let scrollLeft;
+
+                $wrapper.on('mousedown', function(e) {
+                    isDragging = true;
+                    startX = e.pageX - $wrapper.offset().left;
+                    scrollLeft = $wrapper.scrollLeft();
+                    $wrapper.addClass('dragging');
+                });
+
+                $(document).on('mouseup', function() {
+                    isDragging = false;
+                    $wrapper.removeClass('dragging');
+                });
+
+                $(document).on('mousemove', function(e) {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    const x = e.pageX - $wrapper.offset().left;
+                    const walk = (x - startX) * 1.5;
+                    $wrapper.scrollLeft(scrollLeft - walk);
+                });
+            }
     </script>
     @livewireScripts
 </body>
