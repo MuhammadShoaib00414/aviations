@@ -648,8 +648,11 @@
                         });
                     },
                     initComplete: function() {
-                        // Adjust header alignment after table is fully loaded
-                        $(window).trigger('resize');
+                        const $tableWrapper = $('#aircraftTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);                        $(window).trigger('resize');
                         this.api().columns.adjust();
                     }
                 });

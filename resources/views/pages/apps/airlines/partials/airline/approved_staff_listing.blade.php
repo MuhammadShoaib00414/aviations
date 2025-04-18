@@ -43,13 +43,13 @@
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
-                
+
             });
 
             $.ajax({
 	            url: "{{ route('admin.airline.approvedStaffList',$airline_id) }}",
 	            method: 'GET',
-                data: { 
+                data: {
                     "isEdit": isEdit
                 },
                 beforeSend: function() {
@@ -57,7 +57,7 @@
                 },
 	            success: function(response) {
 	                $('#items-table-container').html(response.html);
-                    
+
                     if ($.fn.DataTable.isDataTable('#approved_staff_listing')) {
                         $('#approved_staff_listing').DataTable().destroy();
                     }
@@ -80,10 +80,17 @@
                         fixedColumns: {
                             leftColumns: 5
                         },
+                        initComplete: function() {
+                        const $tableWrapper = $('#approved_staff_listing').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                         ordering: true, // Enable ordering globally
                         order: [], // Remove default ordering
                         columnDefs: [
-                            { 
+                            {
                                 targets: 0, // First column (No.)
                                 orderable: false // Disable ordering for first column
                             },
@@ -92,7 +99,7 @@
                                 orderable: true
                             }
                         ],
-                        
+
                     });
 	            },
 	            error: function(error) {
@@ -106,6 +113,6 @@
 
         };
 
-        
+
     </script>
 @endpush
