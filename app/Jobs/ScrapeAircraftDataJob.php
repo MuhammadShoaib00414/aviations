@@ -81,7 +81,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
             '--no-sandbox',
             '--window-size=1920,1080',
             '--disable-dev-shm-usage',
-            '--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
+            //'--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
         ]);
         Log::info('step3');
 
