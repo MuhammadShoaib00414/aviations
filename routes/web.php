@@ -441,7 +441,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
         Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
-
+Route::view('/choose-panel', 'pages.dashboards.choose_panel');
     Route::get('/fetch-read-and-sign-records', [DashboardController::class, 'fetchRecords']);
     Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
     Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
@@ -590,7 +590,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/export-to-excel-Airline', [BillingReportController::class, 'exportToExcelAirline'])->name('exportAirline.flights2');
 
 
-        Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration')->name('admin.Device-Registration');
+        Route::view('/Device-registration', 'pages.apps.device-registration.index')->middleware('can:Device Registration')->name('admin.Device-Registration');
         Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
         Route::get('/', [DashboardController::class, 'index']);
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -942,6 +942,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/otp-network-report', [OTPNetworkController::class, 'otpNetworkReport'])->name('otp-network-report');
             Route::get('otp-network-data', [OTPNetworkController::class, 'filterOTPNetworkData']);
 
+            Route::get('/get-OtpReport-Data',[OtpNetworkController::class, 'getOtpReportData'])->name('otp-report-data');
 
             Route::resource('otpnetwork', OTPNetworkController::class);
         });
@@ -2283,15 +2284,15 @@ Route::middleware(['authenticate.both'])->group(function () {
     });
 
     Route::get('test', function () {
-        $flight_numbers = \App\Models\Admin\FlightNumber::all();
-        foreach ($flight_numbers as $key => $flight_number) {
-            $flight = \App\Models\Admin\Flight::select('id', 'call_sign')->where('master_id', $flight_number->id)->whereNotNull('call_sign')->orderBy('id', 'DESC')->first();
-            if (!empty($flight)) {
-                $flight_number->update(['call_sign' => $flight->call_sign]);
-            }
-        }
+        // $flight_numbers = \App\Models\Admin\FlightNumber::all();
+        // foreach ($flight_numbers as $key => $flight_number) {
+        //     $flight = \App\Models\Admin\Flight::select('id', 'call_sign')->where('master_id', $flight_number->id)->whereNotNull('call_sign')->orderBy('id', 'DESC')->first();
+        //     if (!empty($flight)) {
+        //         $flight_number->update(['call_sign' => $flight->call_sign]);
+        //     }
+        // }
 
-        dd($flight_numbers);
+        // dd($flight_numbers);
 
         $flight_delays = \App\Models\Admin\FlightDelays::all();
         foreach ($flight_delays as $key => $flight_delay) {

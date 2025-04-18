@@ -3978,30 +3978,35 @@ if (!function_exists('updateDLMsgs')) {
                 $delay_data
             );
 
-            /*$flight = Flight::select('airline_id')->where('id',$delay_data['flight_id'])->first();
-            if (!empty($flight)) {
-                $dc = $delay_data['delay_code'];
-                $delay_code = DelayCode::where('airline',$flight->airline_id)
-                    ->where(function ($query) use ($dc) {
-                        $query->where('alpha_code', $dc)
-                              ->orWhere('numeric_code', $dc);
-                    })
-                    ->exists();
-                if (!$delay_code) {
-                    $data   =   [
-                        'flight_delay_id'   =>  $flight_delay->id,
-                        'airline'           =>  $flight->airline_id,
-                        'delay_type'        =>  $flight_delay->delay_type,
-                    ];
+            try {
+                $flight = Flight::select('airline_id')->where('id',$delay_data['flight_id'])->first();
+                if (!empty($flight)) {
+                    $dc = $delay_data['delay_code'];
+                    $delay_code = DelayCode::where('airline',$flight->airline_id)
+                        ->where(function ($query) use ($dc) {
+                            $query->where('alpha_code', $dc)
+                                  ->orWhere('numeric_code', $dc);
+                        })
+                        ->exists();
+                    if (!$delay_code) {
+                        $data   =   [
+                            'flight_delay_id'   =>  $flight_delay->id,
+                            'airline'           =>  $flight->airline_id,
+                            'delay_type'        =>  $flight_delay->delay_type,
+                        ];
 
-                    if (is_numeric($flight_delay->delay_code)) {
-                        $data['numeric_code'] = $flight_delay->delay_code; // If it's a number
-                    } else {
-                        $data['alpha_code'] = $flight_delay->delay_code; // If it's alphanumeric
+                        if (is_numeric($flight_delay->delay_code)) {
+                            $data['numeric_code'] = $flight_delay->delay_code; // If it's a number
+                        } else {
+                            $data['alpha_code'] = $flight_delay->delay_code; // If it's alphanumeric
+                        }
+                        Log::info(json_encode($data));
+                        \App\Models\Admin\DelayCode::create($data);    
                     }
-                    \App\Models\Admin\DelayCode::create($data);    
                 }
-            }*/
+            } catch (Exception $e) {
+                Log::error('Error occurred in updateDLMsgs function : ' . $e->getMessage());
+            }
 
         }
         return true;
