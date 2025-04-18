@@ -590,7 +590,7 @@ Route::view('/choose-panel', 'pages.dashboards.choose_panel');
         Route::get('/export-to-excel-Airline', [BillingReportController::class, 'exportToExcelAirline'])->name('exportAirline.flights2');
 
 
-        Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration')->name('admin.Device-Registration');
+        Route::view('/Device-registration', 'pages.apps.device-registration.index')->middleware('can:Device Registration')->name('admin.Device-Registration');
         Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
         Route::get('/', [DashboardController::class, 'index']);
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

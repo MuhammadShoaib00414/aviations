@@ -220,7 +220,7 @@
     //         }).then(() => {
     //             window.location.href = "{{ route('login') }}";
     //         });
-    //     }  
+    //     }
     //     function resetTimer() {
     //         clearTimeout(timer);
     //         timer = setTimeout(logout, 0.5 * 60 * 1000);
@@ -236,7 +236,7 @@
     if (window.location.pathname === '/login') return;
 
     let timer;
-    const INACTIVITY_LIMIT = 0.5 * 60 * 1000; // 15 minutes
+    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
@@ -305,7 +305,7 @@
 
 inactivityTime();
     </script>
-    
+
 
     {{-- <script type="module">
         import {
