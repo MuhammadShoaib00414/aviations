@@ -3418,6 +3418,13 @@
                     },
                     type: "GET",
                 },
+                initComplete: function() {
+                        const $tableWrapper = $('#kt_table_handling_airline_sla').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 columns: [{
                     data: 'DT_RowIndex',
                     searchable: false,

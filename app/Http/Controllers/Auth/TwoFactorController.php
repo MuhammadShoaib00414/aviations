@@ -2,20 +2,21 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use App\Models\UserDevicesDetails;
-use App\Providers\RouteServiceProvider;
+use GuzzleHttp\Client;
+use ipinfo\ipinfo\IPinfo;
+use Illuminate\Support\Str;
+use App\Models\Notification;
 use Illuminate\Http\Request;
+use App\Models\UserDevicesDetails;
+use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\Verified;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use ipinfo\ipinfo\IPinfo;
-use GuzzleHttp\Client;
-use Stevebauman\Location\Facades\Location;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Str;
+use App\Providers\RouteServiceProvider;
+use Stevebauman\Location\Facades\Location;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 class TwoFactorController extends Controller
 {
@@ -46,6 +47,7 @@ class TwoFactorController extends Controller
         if ($user && Hash::check($request->password, $user->password)) {
             Auth::login($user);
             $reply  =   1; // For redirect dashboard
+
             // try {
             //     $userAgent = $request->header('User-Agent');
             //     $currentOs = php_uname('s');
@@ -126,14 +128,31 @@ class TwoFactorController extends Controller
             //     $msg    =   $e->getMessage();
             //     \Log::info('Two factor: '.$e->getMessage());
             // }
+            $lastVisited = $request->input('last_visited'); // fallback to root
+            if($lastVisited){
+                $reply  =   3;
+            }
+            session()->put('lastVisited', $lastVisited);
 
+            $notifications = Notification::where('user_id', auth()->id())
+                ->latest()
+                ->take(20) // Limit the number of notifications
+                ->get();
+            session()->put('new_notifications', $notifications);
+            $unreadCount = Notification::where('user_id', auth()->id())
+                ->whereNull('read_at') // Only count unread notifications
+                ->count();
+            session()->put('notifications_read', $unreadCount);
         } else {
             $msg    =   "Invalid login credentials.";
         }
 
         $response   =   [
             "reply" =>  $reply,
-            "msg"   =>  $msg
+            "msg"   =>  $msg,
+            'lastview' => $lastVisited,
+            "redirect" => session()->pull('lastVisited', '/choose-panel')
+
         ];
 
         return $response;
@@ -151,7 +170,7 @@ class TwoFactorController extends Controller
         $userId = $request->session()->get('two_factor_user_id');
         $user = \App\Models\User::find($userId);
         $currentOs = php_uname('s'); // Get current OS info
-        $userLogs = UserDevicesDetails::where('user_id',$userId)->where('os',$currentOs)->where('expire_at', '>', now())->orderBy('id','DESC')->first();
+        $userLogs = UserDevicesDetails::where('user_id', $userId)->where('os', $currentOs)->where('expire_at', '>', now())->orderBy('id', 'DESC')->first();
         if (!$user) {
             return back()->withErrors(['two_factor_code' => 'User session not found.']);
         }
@@ -163,7 +182,4 @@ class TwoFactorController extends Controller
         }
         return back()->withErrors(['two_factor_code' => 'The verification code is invalid or expired.']);
     }
-
 }
-
-

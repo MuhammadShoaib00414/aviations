@@ -52,15 +52,39 @@ class CheckEmails extends Command
                 $this->info("Found attachment: $filename");
 
                 if (str_ends_with($filename, '.pdf')) {
-                    $filePath = storage_path('app/' . $filename);
-                    $attachment->save(storage_path('app'), $filename);
+                    $saveDir = public_path('uploads/attach-license-document');
+            
+                    // ✅ Make sure the directory exists
+                    if (!file_exists($saveDir)) {
+                        mkdir($saveDir, 0775, true);
+                    }
+            
+                    // ✅ Save the file correctly
+                    $attachment->save($saveDir, $filename);
+            
+                    $fullPath = $saveDir . DIRECTORY_SEPARATOR . $filename;
+                    $this->info("PDF saved to: " . $fullPath);
+            
+                    // ✅ Optional: read or parse the file
+                    if (file_exists($fullPath)) {
+                        $content = file_get_contents($fullPath);
+                        // Process PDF content here
+                        $this->info("PDF content loaded successfully.");
+                    } else {
+                        $this->error("Failed to read saved PDF at: " . $fullPath);
+                    }
+                // if (str_ends_with($filename, '.pdf')) {
+                //     $filePath = public_path('uploads/attach-license-document');
+                //     // $filePath = storage_path('app/attach-license-document/' . $filename);
+                //     $attachment->save($filePath, $filename);
+                //     // $attachment->save(storage_path('app/public/uploads/attach-license-document'), $filename);
 
-                    // $attachment->save(storage_path('app'));
-                    $this->info("PDF saved to: " . $filePath);
+                //     // $attachment->save(storage_path('app'));
+                //     $this->info("PDF saved to: " . $filePath);
 
                     try {
                         $parser = new Parser();
-                        $pdf = $parser->parseFile($filePath);
+                        $pdf = $parser->parseFile($fullPath);
                         $text = $pdf->getText();
 
                         // Get all lines to work with positions

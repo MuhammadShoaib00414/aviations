@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin\AircraftClass;
 use App\Models\Admin\Engine;
+use App\Models\Admin\MasterAircraftType;
 use App\Models\Admin\OtherOperator;
 use DB;
 use Auth;
@@ -4581,7 +4582,6 @@ class AirlineController extends Controller
                     $grandTotalRow['flights_count'] = '<strong>' . array_sum($grandTotal) . '</strong>';
 
                     $monthlyData[] = $grandTotalRow;
-
                     return response()->json([
                         'data' => $monthlyData,
                     ]);
@@ -5087,7 +5087,7 @@ class AirlineController extends Controller
             $engines = Engine::all();
             $generalInfo = ContactGeneral::where('airline_id', $id)->get();
             $airlineId = Airline::where('id', $id)->first(['id', 'name']);
-            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
+            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture','active','founded','frequent_flyer','fleet_size','destinations','key_people','headquarters','employees','commenced','hubs','parent_company','website','slogan','operating_bases')->get();
             $airline = Airline::where('id', $id)->first();
             $airline_code = Airline::select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
             $airline_name = Airline::select('name')->where('id', $airline->id)->first();
@@ -5217,7 +5217,9 @@ class AirlineController extends Controller
                 ->whereNotIn('u.id', $employees_ids)
                 ->get();
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
-            // $airportData = DB::table('airports')->pluck('icao_code', 'id');
+
+            $master_aircraft_types = MasterAircraftType::select('id','name','iata','icao')->get();
+
             return view(
                 'pages.apps.airlines.partials.list',
                 [
@@ -5255,6 +5257,7 @@ class AirlineController extends Controller
                     'airline_id' => $id,
                     'other_operators' => $other_operators,
                     'engines' => $engines,
+                    'master_aircraft_types' => $master_aircraft_types,
                 ]
             );
         } else {

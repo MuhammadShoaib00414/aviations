@@ -18,7 +18,7 @@ class OTPNetworkController extends Controller
     public function index()
     {
 
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name','asc')->get();
+        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
         $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')
             // ->whereYear('scheduled_arrival_time', Carbon::now()->year)
@@ -54,7 +54,7 @@ class OTPNetworkController extends Controller
 
         $delayFlights = Flight::with('airline')->whereYear('scheduled_arrival_time', Carbon::now()->year)->get();
 
-        return view('pages.apps.occ.punctuality.punctuality-network', compact('airlines', 'airports', 'flights', 'types', 'years', 'months', 'delayFlights' , 'handling' ,'itineraries'));
+        return view('pages.apps.occ.punctuality.punctuality-network', compact('airlines', 'airports', 'flights', 'types', 'years', 'months', 'delayFlights', 'handling', 'itineraries'));
     }
 
 
@@ -67,11 +67,11 @@ class OTPNetworkController extends Controller
 
         $query = Flight::with([
             'airline',
-             'flightDelays',
-             'aircraft.aircraftType',
-             'departureAirport:id,iata_code',
-             'arrivalAirport:id,iata_code',
-             ])
+            'flightDelays',
+            'aircraft.aircraftType',
+            'departureAirport:id,iata_code',
+            'arrivalAirport:id,iata_code',
+        ])
             ->where('status', 'Active')
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at');
@@ -88,7 +88,7 @@ class OTPNetworkController extends Controller
 
         if ($request->filled('airline_id')) {
             $query->whereYear('scheduled_arrival_time', Carbon::now()->year)
-            ->whereIn('airline_id', $request->get('airline_id'))
+                ->whereIn('airline_id', $request->get('airline_id'))
                 ->where(function ($subQuery) use ($handlingAirportIds) {
                     $subQuery->whereIn('departure_airport_id', $handlingAirportIds)
                         ->orWhereIn('arrival_airport_id', $handlingAirportIds);
@@ -224,7 +224,7 @@ class OTPNetworkController extends Controller
                     'logo_url' => $flight->airline->picture ?? null,
                 ],
                 'date' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-y') : '---',
-                'flight_number' =>$flight_link,
+                'flight_number' => $flight_link,
                 'note' => $flight->itinerary ?? '',
                 'from'  => $flight->departureAirport->iata_code ?? '',
                 'to'    => $flight->arrivalAirport->iata_code ?? '',
@@ -599,7 +599,7 @@ class OTPNetworkController extends Controller
             }
         }
 
-// Sort the delay data by delayTime_count in descending order and take the top 5
+        // Sort the delay data by delayTime_count in descending order and take the top 5
         usort($delayData, function ($a, $b) {
             return $b['delayTime_count'] - $a['delayTime_count']; // Sorting in descending order
         });
@@ -664,16 +664,17 @@ class OTPNetworkController extends Controller
     // OTP Network
     public function otpNetworkReport(Request $request)
     {
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name','asc')->get();
+        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
         $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')->get();
-        return view('pages.apps.occ.punctuality.otp-network',
-            compact('airlines','airports','itineraries','flights'));
+        return view(
+            'pages.apps.occ.punctuality.otp-network',
+            compact('airlines', 'airports', 'itineraries', 'flights')
+        );
     }
 
-   // Filter Otp Network Data
-
+    // Filter Otp Network Data
     public function filterOTPNetworkData(Request $request)
     {
 
@@ -683,10 +684,6 @@ class OTPNetworkController extends Controller
 
         $startDate = null;
         $endDate = null;
-
-//        $startDate = Carbon::perse('2022-01-01')->startOfDay();
-//        $endDate =  Carbon::perse('2022-01-31')->endOfDay();
-
 
         $handlingAirports = Airport::where('handling_airport', 1)
             ->get(['id', 'iata_code'])
@@ -699,6 +696,7 @@ class OTPNetworkController extends Controller
                 'on_time' => 0,
                 'within_15_mins' => 0,
                 'within_30_mins' => 0,
+                'within_60_mins' => 0,
                 'above_60_mins' => 0,
                 'total_flights' => 0,
             ]
@@ -714,9 +712,10 @@ class OTPNetworkController extends Controller
         }
 
         if (!empty($airports) && !in_array('select-all', $airports)) {
-            $query->where(fn($q) => $q
-                ->whereIn('departure_airport_id', $airports)
-                ->orWhereIn('arrival_airport_id', $airports)
+            $query->where(
+                fn($q) => $q
+                    ->whereIn('departure_airport_id', $airports)
+                    ->orWhereIn('arrival_airport_id', $airports)
             );
         }
 
@@ -782,7 +781,7 @@ class OTPNetworkController extends Controller
             $query->whereBetween('flight_datetime', [$startDate, $endDate]);
         }
 
-        $flightData = $query->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+        $flightData = $query->get(['id', 'departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
 
         foreach ($flightData as $flight) {
 
@@ -798,6 +797,7 @@ class OTPNetworkController extends Controller
                         $airportData[$departureAirportId]['on_time'],
                         $airportData[$departureAirportId]['within_15_mins'],
                         $airportData[$departureAirportId]['within_30_mins'],
+                        $airportData[$departureAirportId]['within_60_mins'],
                         $airportData[$departureAirportId]['above_60_mins']
                     );
                     $airportData[$departureAirportId]['total_flights']++;
@@ -812,6 +812,7 @@ class OTPNetworkController extends Controller
                         $airportData[$arrivalAirportId]['on_time'],
                         $airportData[$arrivalAirportId]['within_15_mins'],
                         $airportData[$arrivalAirportId]['within_30_mins'],
+                        $airportData[$arrivalAirportId]['within_60_mins'],
                         $airportData[$arrivalAirportId]['above_60_mins']
                     );
                     $airportData[$arrivalAirportId]['total_flights']++;
@@ -841,28 +842,112 @@ class OTPNetworkController extends Controller
                 'percentage' => round((array_sum(array_column($airportData, 'within_30_mins')) / $totalFlights) * 100, 2),
             ],
             [
+                'time_category' => 'Within 60 mins',
+                'count' => array_sum(array_column($airportData, 'within_60_mins')),
+                'percentage' => round((array_sum(array_column($airportData, 'within_60_mins')) / $totalFlights) * 100, 2),
+            ],
+            [
                 'time_category' => 'Above 60 mins',
                 'count' => array_sum(array_column($airportData, 'above_60_mins')),
                 'percentage' => round((array_sum(array_column($airportData, 'above_60_mins')) / $totalFlights) * 100, 2),
             ],
         ];
 
+        // Create chart data
+        $labels = array_column($formattedData, 'time_category');
+        $series = array_column($formattedData, 'percentage');
 
-        $tableView = view('pages.apps.occ.punctuality.partials.punctuality-table',
-            compact('formattedData'))->render();
+
+
+        // Get Delay Data
+        $flightIds = $flightData->pluck('id')->toArray();;
+
+        $delays = FlightDelays::whereIn('flight_id', $flightIds)
+            ->select('delay_type', 'delay_code', 'delay_date')
+            ->get();
+
+        $grouped = [];
+        $totalSeconds = 0; // Initialize total seconds for percentage calculation
+
+        foreach ($delays as $delay) {
+            $code = $delay->delay_type . ' ' . $delay->delay_code;
+
+            // Check if the delay_date is a valid time format (you may want to handle empty or invalid cases)
+            $delayTime = strtotime($delay->delay_date); // Convert delay_date to a timestamp
+
+            // Convert the time to seconds
+            $seconds = ($delayTime !== false) ? $delayTime : 0;
+
+            if (!isset($grouped[$code])) {
+                $grouped[$code] = [
+                    'code' => $code,
+                    'reason' => '-', // Add your reason logic if needed
+                    'count' => 0,
+                    'duration' => 0,
+                ];
+            }
+
+            // Increment count and add the duration in seconds
+            $grouped[$code]['count'] += 1;
+            $grouped[$code]['duration'] += $seconds;
+
+            // Add to total seconds for percentage calculation
+            $totalSeconds += $seconds;
+        }
+
+        $delaySummary = collect($grouped)
+            ->sortByDesc('duration')
+            ->take(7)
+            ->map(function ($item) use ($totalSeconds) {
+                return [
+                    'code' => $item['code'],
+                    'reason' => $item['reason'],
+                    'count' => $item['count'],
+                    'duration' => gmdate('H:i', $item['duration']),
+                    'percentage' => $totalSeconds > 0 ? round(($item['duration'] / $totalSeconds) * 100, 1) . '%' : '0%',
+                ];
+            })->values();
+
+
+        // Delay Graph Data
+        $raPercentage = 0;
+        $gaPercentage = 0;
+        $othersPercentage = 0;
+
+        foreach ($delaySummary as $item) {
+
+            if (strpos($item['code'], 'BA RA') !== false) {
+                $raPercentage += floatval(str_replace('%', '', $item['percentage']));
+            } elseif (strpos($item['code'], 'BA GA') !== false) {
+                $gaPercentage += floatval(str_replace('%', '', $item['percentage']));
+            } else {
+                $othersPercentage += floatval(str_replace('%', '', $item['percentage']));
+            }
+        }
+
+
+
+        $tableView = view(
+            'pages.apps.occ.punctuality.partials.punctuality-table',
+            compact('formattedData')
+        )->render();
+
+        $delayTableView = view(
+            'pages.apps.occ.punctuality.partials.delay-table',
+            compact('delaySummary')
+        )->render();
 
         return response()->json([
             'table' => $tableView,
+            'delayTable' => $delayTableView,
+            'graphData' => [
+                'labels' => $labels,
+                'series' => $series
+            ],
+            'racountpercentage' => round($raPercentage, 1),
+            'gacountpercentage' => round($gaPercentage, 1),
+            'othercountpercentage' => round($othersPercentage, 1),
         ]);
-
-
-
-
-
-        dd($formattedData);
-
-
-
     }
 
 
@@ -871,22 +956,25 @@ class OTPNetworkController extends Controller
 
     // OTP By Station
 
-    public function otpByStationReport(Request $request){
-        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name','asc')->get();
+    public function otpByStationReport(Request $request)
+    {
+        $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
         $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')->get();
 
-        return view('pages.apps.occ.punctuality.by-station',
-            compact('airlines','airports','itineraries','flights'));
+        return view(
+            'pages.apps.occ.punctuality.by-station',
+            compact('airlines', 'airports', 'itineraries', 'flights')
+        );
     }
 
     public function filterOTPStationData(Request $request)
     {
 
-         $airlines = $request->input('airline', []);
-         $airports = $request->input('airport', []);
-         $type = $request->get('type');
+        $airlines = $request->input('airline', []);
+        $airports = $request->input('airport', []);
+        $type = $request->get('type');
 
         $startDate = null;
         $endDate = null;
@@ -903,6 +991,7 @@ class OTPNetworkController extends Controller
                 'on_time' => 0,
                 'within_15_mins' => 0,
                 'within_30_mins' => 0,
+                'within_60_mins' => 0,
                 'above_60_mins' => 0,
                 'total_flights' => 0,
             ]
@@ -918,9 +1007,10 @@ class OTPNetworkController extends Controller
         }
 
         if (!empty($airports) && !in_array('select-all', $airports)) {
-            $query->where(fn($q) => $q
-                ->whereIn('departure_airport_id', $airports)
-                ->orWhereIn('arrival_airport_id', $airports)
+            $query->where(
+                fn($q) => $q
+                    ->whereIn('departure_airport_id', $airports)
+                    ->orWhereIn('arrival_airport_id', $airports)
             );
         }
 
@@ -1004,6 +1094,7 @@ class OTPNetworkController extends Controller
                         $airportData[$departureAirportId]['on_time'],
                         $airportData[$departureAirportId]['within_15_mins'],
                         $airportData[$departureAirportId]['within_30_mins'],
+                        $airportData[$departureAirportId]['within_60_mins'],
                         $airportData[$departureAirportId]['above_60_mins']
                     );
                     $airportData[$departureAirportId]['total_flights']++;
@@ -1018,6 +1109,7 @@ class OTPNetworkController extends Controller
                         $airportData[$arrivalAirportId]['on_time'],
                         $airportData[$arrivalAirportId]['within_15_mins'],
                         $airportData[$arrivalAirportId]['within_30_mins'],
+                        $airportData[$arrivalAirportId]['within_60_mins'],
                         $airportData[$arrivalAirportId]['above_60_mins']
                     );
                     $airportData[$arrivalAirportId]['total_flights']++;
@@ -1030,8 +1122,11 @@ class OTPNetworkController extends Controller
         $onTimeData = array_column($airportData, 'on_time');
         $within15MinData = array_column($airportData, 'within_15_mins');
         $within30MinData = array_column($airportData, 'within_30_mins');
+        $within60MinData = array_column($airportData, 'within_60_mins');
         $above60MinData = array_column($airportData, 'above_60_mins');
         $totalFlightsData = array_column($airportData, 'total_flights');
+
+
 
 
         // Prepare chart data
@@ -1041,14 +1136,21 @@ class OTPNetworkController extends Controller
             'within_15_mins' => $within15MinData,
             'within_30_mins' => $within30MinData,
             'above_60_mins' => $above60MinData,
+            'within_60_mins' => $within60MinData,
             'total_flights' => $totalFlightsData,
         ];
 
 
 
         // Render Blade view for the table
-        $tableView = view('pages.apps.occ.punctuality.partials.otp_table', compact('airportLabels','onTimeData','within15MinData',
-        'within30MinData','above60MinData'))->render();
+        $tableView = view('pages.apps.occ.punctuality.partials.otp_table', compact(
+            'airportLabels',
+            'onTimeData',
+            'within15MinData',
+            'within30MinData',
+            'within60MinData',
+            'above60MinData'
+        ))->render();
 
         return response()->json([
             'table' => $tableView, // Table HTML
@@ -1064,48 +1166,50 @@ class OTPNetworkController extends Controller
      * Calculate time categories for a flight.
      */
 
-    private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$above60MinsCount)
+    private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$within60MinsCount, &$above60MinsCount)
     {
         if (!$actualTime || !$scheduledTime) {
             return;
         }
 
-//        $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, false);
+        //        $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, false);
 
         $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, true);
 
 
-//        dd($differenceInMinutes);
+        //        dd($differenceInMinutes);
 
-//        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+        //        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
         if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;
         } elseif ($differenceInMinutes > 15 && $differenceInMinutes <= 30) {
             $within30MinsCount++;
-        }  elseif ($differenceInMinutes > 60) {
+        } elseif ($differenceInMinutes > 30 && $differenceInMinutes <= 60) {
+            $within60MinsCount++;
+        } elseif ($differenceInMinutes > 60) {
             $above60MinsCount++;
         }
     }
 
 
-//    private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$within60MinsCount, &$above60MinsCount)
-//    {
-//        $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, false);
-//
-//        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-//            $onTimeCount++;
-//        } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
-//            $within15MinsCount++;
-//        } elseif ($differenceInMinutes > 15 && $differenceInMinutes <= 30) {
-//            $within30MinsCount++;
-//        } elseif ($differenceInMinutes > 30 && $differenceInMinutes <= 60) {
-//            $within60MinsCount++;
-//        } elseif ($differenceInMinutes > 60) {
-//            $above60MinsCount++;
-//        }
-//    }
+    //    private function calculateTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount, &$within60MinsCount, &$above60MinsCount)
+    //    {
+    //        $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, false);
+    //
+    //        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+    //            $onTimeCount++;
+    //        } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
+    //            $within15MinsCount++;
+    //        } elseif ($differenceInMinutes > 15 && $differenceInMinutes <= 30) {
+    //            $within30MinsCount++;
+    //        } elseif ($differenceInMinutes > 30 && $differenceInMinutes <= 60) {
+    //            $within60MinsCount++;
+    //        } elseif ($differenceInMinutes > 60) {
+    //            $above60MinsCount++;
+    //        }
+    //    }
 
 
 
@@ -1185,10 +1289,244 @@ class OTPNetworkController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getOtpReportData(Request $request)
+    {
+
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+
+
+        $flights = Flight::query()
+            ->with([
+                'flightNumber:id,flight_number',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraft.aircraftType:id,icao',
+                // 'aircraft',
+                'flightDelays',
+                'airline:id,name,picture',
+                'chat_ssr',
+                'flight_comm_ckin',
+                // 'hrm_emp',
+                'flightSequence:id,paired_id,flight_id',
+                'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
+            ]);
+
+        $flights->whereIn('departure_airport_id', $handlingAirportIds);
 
 
 
+        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
+            return response()->json([
+                'error' => true,
+                'message' => 'Airline selection is mandatory. Please select an airline.'
+            ], 400); // HTTP 400 Bad Request
+        }
+        // Apply filters conditionally
+        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
+            return redirect()->back()->with('alert', 'Airline selection is mandatory. Please select an airline.');
+        }
+
+        if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
+            $flights->where('airline_id', $request->airlines_ids);
+        }
+
+        if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
+            $flights->whereHas('departureAirport', function ($query) use ($request) {
+                $query->whereIn('iata_code', $request->airport_iata_code);
+            });
+        }
+
+        $currentYear = Carbon::now()->year;
+
+        if ($request->has('fromDate') && !empty($request->fromDate) && $request->has('toDate') && !empty($request->toDate)) {
+            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+            $flights->where('flight_datetime', '>=', $request->fromDate);
+            $toDate = Carbon::parse($request->toDate)->endOfDay()->toDateTimeString();
+            $flights->where('flight_datetime', '<=', $toDate);
+        } else {
+
+            if ($request->has('year') && !empty($request->year)) {
+                $flights->whereYear('flight_datetime', $request->year);
+            } else {
+                $flights->whereYear('flight_datetime', $currentYear);
+            }
+
+
+            if ($request->has('month') && !empty($request->month)) {
+                $flights->whereMonth('flight_datetime', $request->month);
+            }
+
+
+            if ($request->has('period') && !empty($request->period)) {
+                $period = $request->period;
+
+                if (str_contains($period, 'monthly')) {
+                    $flights->whereYear('flight_datetime', $request->year ?? $currentYear)
+                        ->whereMonth('flight_datetime', $request->month);
+                }
+
+                if (str_contains($period, 'bi-monthly-1-15')) {
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-01 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-15 23:59:59';
+                    $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+                }
+
+                if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+                    $endOfMonth = $matches[1];
+                    $startDate = ($request->year ?? $currentYear) . '-' . $request->month . '-16 00:00:00';
+                    $endDate = ($request->year ?? $currentYear) . '-' . $request->month . '-' . $endOfMonth . ' 23:59:59';
+                    $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+                }
+            }
+        }
 
 
 
+        $flightsData = $flights->get()->map(function ($flight) {
+            $convertToMinutes = function ($delay_time) {
+                if (preg_match('/^\d{4}$/', $delay_time)) {
+                    $hours = (int)substr($delay_time, 0, 2);
+                    $minutes = (int)substr($delay_time, 2, 2);
+                    return ($hours * 60) + $minutes;
+                }
+                return 0;
+            };
+
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
+                return $convertToMinutes($delay->delay_date);
+            });
+
+
+            $totalDelayHours = $totalDelayMinutes / 60;
+
+            if ($totalDelayHours === 0) {
+                $totalDelayHours = '';
+            } else {
+                // Otherwise, round to the nearest 0.25
+                $totalDelayHours = round($totalDelayHours * 4) / 4;
+            }
+
+
+
+            // Get STA and ATA times
+            $sta = $flight->flightSequence?->pairedFlight?->sta
+                ? \Carbon\Carbon::parse($flight->flightSequence->pairedFlight->sta)
+                : null;
+
+            $ata = $flight->flightSequence?->pairedFlight?->ata
+                ? \Carbon\Carbon::parse($flight->flightSequence->pairedFlight->ata)
+                : null;
+
+
+            // Calculate late arrival minutes if both STA and ATA exist
+            $lateArrivalMinutes = null;
+            if ($sta && $ata && $ata->greaterThan($sta)) {
+                $lateArrivalMinutes = $ata->diffInMinutes($sta);
+            }
+
+            // Format late arrival in "hours.minutes" format
+            $lateArrivalHours = $lateArrivalMinutes !== null
+                ? sprintf(
+                    '%d.%02d',
+                    intdiv($lateArrivalMinutes, 60),
+                    $lateArrivalMinutes % 60
+                )
+                : null;
+
+            // Sum all delay times (delay_date) and format as HH:mm
+            $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) {
+                // Parse each delay_date (e.g., '0012') into minutes
+                if (preg_match('/^\d{4}$/', $delay->delay_date)) {
+                    $hours = (int)substr($delay->delay_date, 0, 2);
+                    $minutes = (int)substr($delay->delay_date, 2, 2);
+                    return ($hours * 60) + $minutes; // Convert to total minutes
+                }
+                return 0; // Skip invalid formats
+            });
+
+            // Convert total minutes to HH:mm format
+            $totalDelayTime = $totalDelayMinutes > 0
+                ? sprintf(
+                    '%02d:%02d',
+                    intdiv($totalDelayMinutes, 60), // Hours
+                    $totalDelayMinutes % 60        // Minutes
+                )
+                : ''; // Show '' if total delay is 0 minutes
+
+            return [
+                'flight_datetime'        => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
+                'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
+                'flight_info'            => $flight_link,
+                'ACR'                    => $flight->aircraft ? $flight->aircraft->icao_code : '',
+                'aircraft_type'          => $flight->aircraft?->aircraftType ? $flight->aircraft->aircraftType->icao : '',
+                'note'                     => '',
+                'statime'                => $flight->flightSequence?->pairedFlight?->sta
+                    ? (\Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->sta)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime))
+                        ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->sta)->format('H:i')
+                        : \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->sta)->format('d H:i'))
+                    : '',
+
+                'atatime'                => $flight->flightSequence?->pairedFlight?->ata
+                    ? (\Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->ata)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime))
+                        ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->ata)->format('H:i')
+                        : \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->ata)->format('d H:i'))
+                    : '',
+                'pta'                => $flight->flightSequence?->pairedFlight?->pta
+                    ? (\Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->pta)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime))
+                        ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->pta)->format('H:i')
+                        : \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->pta)->format('d H:i'))
+                    : '',
+                'eta'                => $flight->flightSequence?->pairedFlight?->eta
+                    ? (\Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->eta)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime))
+                        ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->eta)->format('H:i')
+                        : \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->eta)->format('d H:i'))
+                    : '',
+                'tdn'                => $flight->flightSequence?->pairedFlight?->tdn
+                    ? (\Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->tdn)->isSameDay(\Carbon\Carbon::parse($flight->flight_datetime))
+                        ? \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->tdn)->format('H:i')
+                        : \Carbon\Carbon::parse($flight->flightSequence?->pairedFlight?->tdn)->format('d H:i'))
+                    : '',
+                'late_arrival_minutes'   => $lateArrivalHours ?? '', // Late arrival formatted as "hours.minutes"
+                'arrival_airport_code'   => $flight->arrivalAirport->iata_code ?? '',
+                'std'                    => $flight->std
+                    ? \Carbon\Carbon::parse($flight->std)->format('d H:i')
+                    : '',
+
+                'atd'                    => $flight->atd
+                    ? \Carbon\Carbon::parse($flight->atd)->format('d H:i')
+                    : '',
+                'ptd'                    => $flight->ptd
+                    ? \Carbon\Carbon::parse($flight->ptd)->format('d H:i')
+                    : '',
+                'etd'                    => $flight->etd
+                    ? \Carbon\Carbon::parse($flight->etd)->format('d H:i')
+                    : '',
+                'abn'                    => $flight->abn
+                    ? \Carbon\Carbon::parse($flight->abn)->format('d H:i')
+                    : '',
+
+                'delay_code'             => $flight->flightDelays->pluck('delay_code')->implode('/'),
+                'delay_type'             => $flight->flightDelays->pluck('delay_type')->unique()->implode('/'),
+                'delay_time_combined'    => $flight->flightDelays->pluck('delay_date')
+                    ->map(function ($delay_time) {
+                        // Check if the delay time is in the format of 'HHMM' (4 digits)
+                        if (preg_match('/^\d{4}$/', $delay_time)) {
+                            // Format each delay_time as HH:mm (e.g., '0008' => '00:08')
+                            return \Carbon\Carbon::createFromFormat('Hi', $delay_time)->format('H:i');
+                        }
+                        // If it's not in the 'HHMM' format, return the raw value (e.g., 'CTOT 1005')
+                        return $delay_time;
+                    })
+                    ->implode('/'),  // Concatenate formatted delay times with '/'
+
+                'total_delay_time'      => $totalDelayTime, // Total delay time in HH:mm
+                'picture'           => $flight->airline? '<img src="/storage/airline_img/' . $flight->airline?->picture . '" class="mh-35px mw-80px" />' : '',
+
+            ];
+        });
+
+        return response()->json(['data' => $flightsData]);
+    }
 }

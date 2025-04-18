@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
+use App\Models\HRM\LeaveApproval;
 use Illuminate\Http\Request;
 use App\Models\HRM\Leave as LocalLeave;
 use App\Models\Employee;
@@ -61,7 +62,7 @@ class LeaveTypeController extends Controller
             $leaveType->days       = $request->days;
             $leaveType->created_by = \Auth::id();
             $leaveType->save();
-            return redirect()->back()->with('success', 'LeaveType  successfully created.');
+            return redirect()->back()->with('success', 'Leave type  successfully created.');
 //        } else {
 //            return redirect()->back()->with('error', __('Permission denied.'));
 //        }
@@ -184,6 +185,7 @@ class LeaveTypeController extends Controller
         $allLeave = $allLeaveQuery->get();
 
         return DataTables::of($allLeave)
+
             ->addIndexColumn()
             ->addColumn('employee', function ($row) {
                 return \Auth::user()->type != 'employee' ? ($row->employees->name ?? '-') : '-';
@@ -193,7 +195,16 @@ class LeaveTypeController extends Controller
                 data-bs-target="#userApprovalDetails" data-leave-id="' . $row->id . '">See Approval</div>';
             })
             ->addColumn('status', function ($row) {
-                $class = match ($row->status) {
+                $leaveApproval = LeaveApproval::where('leave_id',$row->id)->select('level')->first();
+
+                $status = $row->status;
+
+                // Custom override for level 1
+                if ($leaveApproval && $leaveApproval->level == 1) {
+                    $status = 'Pending';
+                }
+
+                $class = match ($status) {
                     'Pending' => 'label-warning-ActStaff',
                     'Approved' => 'greenBtn',
                     'Cancelled' => 'bg-dark bg-opacity-50',
@@ -211,7 +222,7 @@ class LeaveTypeController extends Controller
                 }
 
                 return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
-                data-bs-target="#pendingLeavesDetails" data-leave-id="'.$row->id.'">'.$row->status.'</div>';
+                data-bs-target="#pendingLeavesDetails" data-leave-id="'.$row->id.'">'.$status.'</div>';
             })
 
             ->addColumn('leave_type', function ($row) {

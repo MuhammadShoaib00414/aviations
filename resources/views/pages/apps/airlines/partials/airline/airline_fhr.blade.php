@@ -925,7 +925,13 @@ ${year}
                     },
                     fixedHeader: true,
                     scrollX: true,
-
+                    initComplete: function() {
+                        const $tableWrapper = $('#airlineFHRTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "FHR Report",

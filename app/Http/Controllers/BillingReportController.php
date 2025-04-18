@@ -221,12 +221,24 @@ class BillingReportController extends Controller
                 'pax_inf_actual' => isset($flight->pax_inf_actual)
                     ? (int) $flight->pax_inf_actual
                     : '',
-                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
                     ? $flight->chat_ssr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
-                'umnr_value' => $flight->umnr?->ssr_name === 'MAAS'
-                    ? $flight->umnr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
+                    : null,
+                'umnr_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_out_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
                 'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
                 'No_Of_staff' => 'delay_time_combined',
                 'No_Of_Ckin2' => 'delay_time_combined',
@@ -273,12 +285,12 @@ class BillingReportController extends Controller
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                'aircraft',
+                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'chat_ssr',
                 'flight_comm_ckin',
-                'hrm_emp',
+                // 'hrm_emp',
                 'flightSequence:id,paired_id,flight_id',
                 'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
             ]);
@@ -492,11 +504,23 @@ class BillingReportController extends Controller
                 'pax_inf_actual' => isset($flight->pax_inf_actual)
                     ? (int) $flight->pax_inf_actual
                     : '',
-                'umnr_out_value'         => $flight->chat_ssr?->ssr_name === 'UMNR'
+                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
                     ? $flight->chat_ssr->ssr_value
                     : null,
-                'umnr_value'             => $flight->umnr?->ssr_name === 'UMNR'
-                    ? $flight->umnr->ssr_value
+                'umnr_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_out_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
                     : null,
                 'No_Of_Ckin'             => $flight->flight_comm_ckin?->desk_no,
                 'cancel_by_name'         => $flight->hrm_emp?->name ?? '',
@@ -622,7 +646,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link = $flight_number;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -755,15 +779,26 @@ class BillingReportController extends Controller
 
                 'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
                     ? $flight->chat_ssr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
-                'umnr_value' => $flight->umnr?->ssr_name === 'UMNR'
-                    ? $flight->umnr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
+                    : null,
+                'umnr_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_out_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
                 'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
                 'cancel_by_name' => $flight->hrm_emp?->name ?? '',
                 'cancellation_received_at' => $flight->cancellation_received_at,
                 'cancellation_reason' =>  $flight->cancellation_reason,
-
             ];
         });
 
@@ -887,7 +922,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link =  $flight_number;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1022,12 +1057,24 @@ class BillingReportController extends Controller
                 ),
                 'pax_inf_actual' =>  (int) ($flight->pax_inf_actual ?? ''),
 
-                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
                     ? $flight->chat_ssr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
-                'umnr_value' => $flight->umnr?->ssr_name === 'MAAS'
-                    ? $flight->umnr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
+                    : null,
+                'umnr_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_out_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
                 'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
                 'No_Of_Ckin_Staff' => $flight->flight_comm_ckin?->staff_no,
                 'cancel_by_name' => $flight->hrm_emp?->name ?? '',
@@ -1072,7 +1119,7 @@ class BillingReportController extends Controller
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                'aircraft',
+                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'chat_ssr',
@@ -1155,7 +1202,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link =  $flight_number;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1280,11 +1327,23 @@ class BillingReportController extends Controller
                 ),
                 'pax_inf_actual' =>  (int) ($flight->pax_inf_actual ?? ''),
 
-                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
                     ? $flight->chat_ssr->ssr_value
                     : null,
-                'umnr_value' => $flight->umnr?->ssr_name === 'MAAS'
-                    ? $flight->umnr->ssr_value
+                'umnr_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_out_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
                     : null,
                 'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
                 'No_Of_Ckin_Staff' => $flight->flight_comm_ckin?->staff_no,
@@ -1335,7 +1394,7 @@ class BillingReportController extends Controller
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                'aircraft',
+                // 'aircraft',
                 'flightDelays',
                 'airline:id,name',
                 'chat_ssr',
@@ -1418,7 +1477,7 @@ class BillingReportController extends Controller
                 return 0; // Default to 0 if delay time is invalid
             };
             $flight_number = $flight->flight_info ?? '-';
-            $flight_link = '<a class="text-danger" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
+            $flight_link = $flight_number;
             // Calculate the total delay by summing up all delays
             $totalDelayMinutes = $flight->flightDelays->sum(function ($delay) use ($convertToMinutes) {
                 return $convertToMinutes($delay->delay_date);
@@ -1543,13 +1602,24 @@ class BillingReportController extends Controller
                     + (int) ($flight->pax_c_actual ?? '')
                 ),
                 'pax_inf_actual' =>  (int) ($flight->pax_inf_actual ?? ''),
-
-                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                'umnr_out_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
                     ? $flight->chat_ssr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
-                'umnr_value' => $flight->umnr?->ssr_name === 'MAAS'
-                    ? $flight->umnr->ssr_value
-                    : null, // Check for UMNR and get the ssr_value
+                    : null,
+                'umnr_value' => $flight->chat_ssr?->ssr_name === 'UMNR'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_out_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'Mass_value' => $flight->chat_ssr?->ssr_name === 'MAAS'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_out_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
+                'VIP_value' => $flight->chat_ssr?->ssr_name === 'VIP'
+                    ? $flight->chat_ssr->ssr_value
+                    : null,
                 'No_Of_Ckin' => $flight->flight_comm_ckin?->desk_no,
                 'No_Of_Ckin_Staff' => $flight->flight_comm_ckin?->staff_no,
                 'cancel_by_name' => $flight->hrm_emp?->name ?? '',
@@ -1566,4 +1636,99 @@ class BillingReportController extends Controller
         }
         return Excel::download(new AirlineDataExport1($data), 'Billing_V1_data.xlsx');
     }
+
+    // private function buildFlightQuery($filters)
+    // {
+    //     $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+
+    //     $flights = Flight::query()
+    //         ->select([
+    //             'flights.id',
+    //             'flights.flight_datetime',
+    //             'flights.flight_info',
+    //             'flights.std',
+    //             'flights.atd',
+    //             'flights.airline_id',
+    //             'flights.departure_airport_id',    // Needed for departureAirport
+    //             'flights.arrival_airport_id',      // Needed for arrivalAirport
+    //             'flights.aircraft_id',             // Needed for aircraft relationship
+    //             'flights.pax_y_actual',            // Used in total_pax_out
+    //             'flights.pax_a_actual',            // Used in total_pax_out
+    //             'flights.pax_c_actual',            // Used in total_pax_out
+    //             'flights.pax_inf_actual',          // Used in pax_inf_actual
+    //             'flights.cancellation_received_at',
+    //             'flights.cancellation_reason',
+    //             'flights.updated_by_id'              // Needed for cancel_by_name
+    //         ])
+    //         ->with([
+    //             'flightNumber:id,flight_number',
+    //             'departureAirport:id,iata_code',
+    //             'arrivalAirport:id,iata_code',
+    //             'aircraft.aircraftType:id,icao',
+    //             'flightDelays:id,flight_id,delay_code,delay_type,delay_date',
+    //             'airline:id,name',
+    //             'chat_ssr:id,flight_id,ssr_name,ssr_value',
+    //             'flight_comm_ckin:id,flight_id,desk_no',
+    //             'hrm_emp:id,name',
+    //             'flightSequence:id,paired_id,flight_id',
+    //             'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
+    //         ])
+    //         ->join('airlines', 'flights.airline_id', '=', 'airlines.id') // Join airlines table
+
+    //         ->whereIn('departure_airport_id', $handlingAirportIds)
+    //         ->orderBy('airline_name'); // Order by the joined airline name
+
+    //     if (!empty($filters['airlines_ids'])) {
+    //         $airlinesIds = is_array($filters['airlines_ids']) ? $filters['airlines_ids'] : [$filters['airlines_ids']];
+    //         $flights->whereIn('airline_id', $airlinesIds);
+    //     }
+
+    //     if (!empty($filters['airport_iata_code']) && $filters['airport_iata_code'][0] !== null) {
+    //         $flights->whereHas('departureAirport', function ($query) use ($filters) {
+    //             $query->whereIn('iata_code', $filters['airport_iata_code']);
+    //         });
+    //     }
+
+    //     if (!empty($filters['fromDate'])) {
+    //         $flights->where('flight_datetime', '>=', $filters['fromDate']);
+    //     }
+
+    //     if (!empty($filters['toDate'])) {
+    //         $flights->where('flight_datetime', '<=', $filters['toDate']);
+    //     }
+
+    //     if (!empty($filters['year'])) {
+    //         $flights->whereYear('flight_datetime', $filters['year']);
+    //     }
+
+    //     if (!empty($filters['month'])) {
+    //         $flights->whereMonth('flight_datetime', $filters['month']);
+    //     }
+
+    //     if (!empty($filters['period'])) {
+    //         $period = $filters['period'];
+
+    //         if (str_contains($period, 'monthly')) {
+    //             $flights->whereYear('flight_datetime', $filters['year'])
+    //                 ->whereMonth('flight_datetime', $filters['month']);
+    //         }
+
+    //         if (str_contains($period, 'bi-monthly-1-15')) {
+    //             $flights->whereBetween('flight_datetime', [
+    //                 "{$filters['year']}-{$filters['month']}-01",
+    //                 "{$filters['year']}-{$filters['month']}-15"
+    //             ]);
+    //         }
+
+    //         if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
+    //             $endOfMonth = $matches[1];
+    //             $flights->whereBetween('flight_datetime', [
+    //                 "{$filters['year']}-{$filters['month']}-16",
+    //                 "{$filters['year']}-{$filters['month']}-{$endOfMonth}"
+    //             ]);
+    //         }
+    //     }
+
+    //     return $flights;
+    // }
 }

@@ -51,6 +51,10 @@
     @section('title')
         Aircraft Type
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -644,8 +648,11 @@
                         });
                     },
                     initComplete: function() {
-                        // Adjust header alignment after table is fully loaded
-                        $(window).trigger('resize');
+                        const $tableWrapper = $('#aircraftTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);                        $(window).trigger('resize');
                         this.api().columns.adjust();
                     }
                 });
@@ -702,9 +709,12 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                setTimeout(function() {
-                                    location.reload();
-                                }, 1000);
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    $('#aircraftTypeTable').DataTable().ajax.reload();
+                                }else{
+                                    alert('could not delete aircraft type');
+                                }
                             },
                             error: function(xhr, status, error) {
                                 console.error('Error deleting Aircraft type', error);
@@ -927,19 +937,23 @@
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
                     success: function(response) {
-                        $("#aircraftTypeForm")[0].reset();
-                        $("#airline_id").val(null).trigger('change');
-                        $("#aircraft_type_master_id").val(null).trigger('change');
-                        $("#sub_fleet_id").val(null).trigger('change');
+                        if (response.success) {
 
+                            $('#flash-message-container').html(response.flasher);
+                            $('#addAircraftTypeModal').modal('hide');
 
-                        $(this).find('input').val('');
+                            $("#aircraftTypeForm")[0].reset();
+                            $("#airline_id").val(null).trigger('change');
+                            $("#aircraft_type_master_id").val(null).trigger('change');
+                            $("#sub_fleet_id").val(null).trigger('change');
 
-                        location.reload();
+                            $(this).find('input').val('');
+                            $('#aircraftTypeTable').DataTable().ajax.reload();
 
+                        }else{
+                            alert('could not save aircraft type');
+                        }
 
-                        $('#aircraftTypeTable').DataTable().ajax.reload();
-                        $('#addAircraftTypeModal').modal('hide');
                     }
                     // error: function(xhr, status, error) {
                     //     console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);

@@ -115,6 +115,7 @@ class AircraftController extends Controller
             $airlineId = $request->input('airline_id');
             $aircraftType = $request->input('aircraft_type');
             $owner_operator_id = $request->input('owner_operator_id');
+            $body_type = $request->input('body_type');
             $fInput = $request->input('f_input');
             $cInput = $request->input('c_input');
             $wInput = $request->input('w_input');
@@ -134,6 +135,14 @@ class AircraftController extends Controller
                     if($owner_operator_id !=null) {
                         $aircraft->owner_operator_id = $owner_operator_id;
                         $aircraft->type = 'operator';
+                    }
+
+                    if($flexiConfig !=null) {
+                        $aircraft->flexi_config = $flexiConfig;
+                    }
+
+                    if($body_type !=null) {
+                        $aircraft->body_type = $body_type;
                     }
                     if($fInput !=null) {
                         $aircraft->config_a = $fInput;
@@ -321,6 +330,7 @@ class AircraftController extends Controller
 
     public function Aircraftreg_update(Request $request, $id)
     {
+
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
                  'airline_id' => 'required',

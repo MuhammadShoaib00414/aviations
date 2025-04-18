@@ -2,6 +2,20 @@
     @section('title')
         Announcement
     @endsection
+    <style>
+        /* Wrap text for Departments column (adjust nth-child index based on your column order) */
+        #AnnouncementTable td:nth-child(5),
+        #AnnouncementTable td:nth-child(6) {
+            white-space: normal !important;
+            word-break: break-word;
+        }
+
+        /* Optional: wrap headers too, if needed */
+        #AnnouncementTable th:nth-child(5),
+        #AnnouncementTable th:nth-child(6) {
+            white-space: normal !important;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
     </div>
@@ -13,18 +27,14 @@
             </ul>
         </div>
     </div>
-    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewAnnouncement">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Announcement
-        </button>
-    </div>
+
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            {{-- <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div> --}}
+        <div class="add-button col mt-2 text-md-start">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                data-bs-target="#addNewAnnouncement">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Announcement
+            </button>
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -40,16 +50,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
 
@@ -71,23 +81,6 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- <tr>
-                    <td>1</td>
-                    <td>Holiday Notice</td>
-                    <td>Office will be closed for Eid holidays</td>
-                    <td>FRA</td>
-                    <td>HR</td>
-                    <td>HR Manager</td>
-                    <td>2025-04-10</td>
-                    <td>2025-04-14</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr> --}}
-
             </tbody>
         </table>
     </div>
@@ -131,22 +124,27 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Station</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" name="station_id" id="station_id"
-                                        class="input rounded h-25px">
-                                        <option> </option>
+                                    <select autocomplete="off" name="station_id[]" id="station_id"
+                                        class="input rounded h-25px" data-close-on-select="false"
+                                        data-placeholder="Select Airport" data-allow-clear="true"
+                                        multiple="multiple">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($airports as $airport)
                                             <option value={{ $airport->id }}>{{ $airport->iata_code }}</option>
                                         @endforeach
                                     </select>
-                                    <span></span>
                                 </div>
+                                <span></span>
+
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" multiple="multiple" name="department_id[]"
-                                        id="department_id" class="input rounded h-25px">
-                                        {{-- <option> </option> --}}
+                                        id="department_id" class="input rounded h-25px"
+                                        data-placeholder="Select Department" data-close-on-select="false"
+                                        data-allow-clear="true">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}">{{ $department->name }}</option>
                                         @endforeach
@@ -158,7 +156,11 @@
                                 <label class="w-175px">Position</label>
                                 <div class="input-group">
                                     <select autocomplete="off" disabled multiple="multiple" name="position_id[]"
-                                        id="position_id" class="input rounded h-25px" style="display:none;">
+                                        id="position_id" class="input rounded h-25px" style="display:none;"
+                                        data-placeholder="Select Position" data-close-on-select="false"
+                                        data-allow-clear="true">
+                                        <option value="select-all" data-department="select-all">Select All</option>
+
                                         @foreach ($positions as $position)
                                             <option value="{{ $position->id }}"
                                                 data-department="{{ $position->department_id }}">
@@ -202,6 +204,19 @@
                 closeOnSelect: false,
             })
 
+            $('#department_id').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                        'selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
             $('#department_id').on('change', function() {
                 const $select = $(this);
                 const allOptions = $select.find('option:not([value="select-all"])');
@@ -229,16 +244,68 @@
                 }
             });
 
+            $(document).ready(function() {
 
-            $('#station_id').select2({
-                dropdownParent: $('#addNewAnnouncement'),
-            })
+                $('#station_id').select2({
+                    dropdownParent: $('#addNewAnnouncement'),
+
+                    dropdownAutoWidth: true,
+                    closeOnSelect: false
+                });
+
+                $('#station_id').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                            'selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#station_id').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.val()?.length || 0;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text(
+                            "Unselect All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    }
+                });
+            });
+
+
 
             $('#position_id').select2({
                 dropdownParent: $('#addNewAnnouncement'),
             })
 
+            $('#position_id').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
 
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                        'selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
 
             $('#position_id').on('change', function() {
                 const $select = $(this);
@@ -379,6 +446,8 @@
 
                     } else {
                         let errors = response['errors'];
+                        $("#BtnSubmit").prop("disabled", false);
+
                         $.each(errors, function(key, value) {
                             let inputField = $(`[id=${key}]`);
                             inputField.addClass('is-invalid');
@@ -387,6 +456,7 @@
                     }
 
                 }
+
             })
 
         })
@@ -394,53 +464,110 @@
 
 
         $(document).ready(function() {
-            $('#AnnouncementTable').DataTable({
-                processing: true,
-                serverSide: true,
-                dom: "lfrtip",
-                scrollX: true,
-                ajax: '{{ route('announcement.getAnnouncementData') }}',
-                columns: [{
-                        data: null,
-                        name: 'id',
-                        render: function(data, type, row, meta) {
-                            return meta.row + 1;
-                        }
-                    },
-                    {
-                        data: 'title',
-                        name: 'title'
-                    },
-                    {
-                        data: 'announcement',
-                        name: 'announcement'
-                    },
-                    {
-                        data: 'station',
-                        name: 'station'
-                    },
-                    {
-                        data: 'departments',
-                        name: 'departments'
-                    },
-                    {
-                        data: 'positions',
-                        name: 'positions'
-                    },
-                    {
-                        data: 'end_date',
-                        name: 'end_date'
-                    },
-                    {
-                        data: 'action',
-                        name: 'action',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-        });
+                AnnouncementTable = $('#AnnouncementTable').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    dom: "lfrtip",
+                    scrollX: true,
+                    autoWidth: true,
 
+                    ajax: '{{ route('announcement.getAnnouncementData') }}',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Announcement",
+                            filename: 'Announcement_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Announcement"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Announcement",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    columns: [{
+                            data: null,
+                            name: 'id',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'title',
+                            name: 'title'
+                        },
+                        {
+                            data: 'announcement',
+                            name: 'announcement'
+                        },
+                        {
+                            data: 'station',
+                            name: 'station'
+                        },
+                        {
+                            data: 'departments',
+                            name: 'departments'
+                        },
+                        {
+                            data: 'positions',
+                            name: 'positions'
+                        },
+                        {
+                            data: 'end_date',
+                            name: 'end_date'
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ]
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    AnnouncementTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    AnnouncementTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    AnnouncementTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    AnnouncementTable.button('.buttons-copy').trigger();
+                });
+            });
         // Edit Announcement Here
         $("#AnnouncementTable").on('click', '.editBtn', function() {
             let id = $(this).data('id');
@@ -487,6 +614,7 @@
                     dataType: 'json',
                     success: function(response) {
                         $('#flash-message-container').html(response.flasher);
+                        console.log(response.flasher);
                         $('#AnnouncementTable').DataTable().ajax.reload(null, false);
                     },
                     error: function(xhr) {
@@ -495,73 +623,5 @@
                 });
             }
         });
-
-
-
-
-        // $(document).ready(function() {
-
-        //     $('#airport').select2({
-        //         dropdownAutoWidth: true,
-        //         templateResult: formatAirportOption,
-        //         templateSelection: formatAirportSelection,
-        //         closeOnSelect: false
-        //     });
-
-        //     function formatAirportOption(option) {
-        //         if (!option.id) {
-        //             return option.text;
-        //         }
-        //         if (option.text === "Select All") {
-        //             return $('<div class="airport-option">Select All</div>');
-        //         } else {
-        //             return $(
-        //                 '<div class="airport-option">' +
-        //                 '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
-        //                 '</span> | ' +
-        //                 '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-        //                 '</div>'
-        //             );
-        //         }
-        //     }
-
-
-        //     function formatAirportSelection(option) {
-        //         if (!option.id) {
-        //             return option.text;
-        //         }
-        //         if (option.text === "Select All") {
-        //             return "Select All";
-        //         } else {
-        //             return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
-        //         }
-        //     }
-
-
-        //     $('#airport').on('select2:select', function(e) {
-        //         const selectedValue = e.params.data.id;
-        //         const $select = $(this);
-        //         if (selectedValue === "select-all") {
-
-        //             $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
-        //                 true);
-        //             $select.trigger('change');
-        //             $select.select2("close");
-        //         }
-        //     });
-
-
-
-        // });
     </script>
-    {{-- <select class="input rounded h-25px" id="airport" name="airport_iata_code[]" data-close-on-select="false"
-        data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-        <option value="select-all">Select All</option>
-        @foreach ($handling as $codes)
-            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
-                data-iata="{{ $codes->iata_code }}">
-                {{ $codes->icao_code }} | {{ $codes->iata_code }}
-            </option>
-        @endforeach
-    </select> --}}
 </x-default-layout>

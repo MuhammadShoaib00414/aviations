@@ -9,6 +9,7 @@ use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role as ModelsRole;
+use Yajra\DataTables\Facades\DataTables;
 
 class PositionController extends Controller
 {
@@ -21,14 +22,14 @@ class PositionController extends Controller
 
         $positions = Position::with('department' , 'role')->orderBy('name')->get();
         $departments = Department::all(); // Assuming you need to pass departments for the dropdown
-//        $roles = ModelsRole::all();
-         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $roles = ModelsRole::all();
+//         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
 
 
-//        $filteredRoles = $roles->filter(function ($role) {
-//            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
-//        });
+        $roles = $roles->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+        });
         return view('pages.apps.Department.inner-position', compact('positions', 'departments' , 'roles'));
     }
 
@@ -40,23 +41,86 @@ class PositionController extends Controller
         // Retrieve all departments, assuming you need this for the dropdown
         $departments = Department::all();
 
-        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+//        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $roles = ModelsRole::all();
         // Pass the filtered positions and departments to the view
         return view('pages.apps.Department.inner-position', compact('positions', 'departments','roles'));
     }
 
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function positionData(Request $request)
     {
-        //
+        $data = Position::with('department', 'role')->orderBy('name');
+
+        return DataTables::of($data)
+            ->addIndexColumn()
+            ->addColumn('name', function ($row) {
+                return $row->name ?? '-';
+            })
+            ->addColumn('report_to', function ($row) use ($data) {
+                $html = '<div class="text-start text-nowrap report-to-cell" data-id="'.$row->id.'" style="cursor:pointer;">';
+
+                // Yeh visible span jo user ko dikhai dega
+                $reportToName = optional($data->firstWhere('id', $row->report_to))->name ?? 'N/A';
+                $html .= '<span class="report-to-text">'.$reportToName.'</span>';
+
+                // Dropdown with all positions
+                $html .= '<select class="form-control report-to-dropdown d-none">';
+                $html .= '<option value="">N/A</option>';
+
+                foreach ($data as $pos) {
+                    $selected = ($pos->id == $row->report_to) ? 'selected' : '';
+                    $html .= '<option value="'.$pos->id.'" '.$selected.'>'.$pos->name.'</option>';
+                }
+
+                $html .= '</select></div>';
+
+                return $html;
+            })
+
+
+            ->addColumn('alternate_report_to', function ($row) {
+                return $row->alternate_report_to ?? '-';
+            })
+            ->addColumn('department', function ($row) {
+                return $row->department->name ?? '-';
+            })
+            ->addColumn('role', function ($row) {
+                return $row->role->name ?? '-';
+            })
+            ->addColumn('is_head', function ($row) {
+                return $row->is_head
+                    ? '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97..."/></svg>'
+                    : '<span style="color: #ff0000;">x</span>';
+            })
+            ->addColumn('type', function ($row) {
+                return $row->type ?? '-';
+            })
+            ->addColumn('show_all_leave_requests', function ($row) {
+                // You can customize this logic based on how you track this
+                return $row->show_all_leave_requests ? 'Yes' : 'No';
+            })
+            ->addColumn('updated_at', function ($row) {
+                return optional($row->updated_at)->format('Y-m-d H:i') ?? '-';
+            })
+            ->addColumn('action', function ($row) {
+                $btns = '';
+                if (auth()->user()->can('Department Position Edit')) {
+                    $btns .= '<button class="editBtn btn btn-sm btn-primary" data-id="'.$row->id.'">Edit</button> ';
+                }
+                if (auth()->user()->can('Department Position Delete')) {
+                    $btns .= '<button class="deleteBtn btn btn-sm btn-danger" data-id="'.$row->id.'">Delete</button>';
+                }
+                return $btns;
+            })
+            ->rawColumns(['report_to', 'is_head', 'action'])
+            ->make(true);
+
+
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+
+
     public function store(Request $request)
     {
         // dd( $request->all());

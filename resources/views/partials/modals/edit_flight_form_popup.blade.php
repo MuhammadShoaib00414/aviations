@@ -217,6 +217,20 @@
                 </div>
             </div>
         </div>
+        <div class="row mb-2">
+            <div class="col-lg-6 ">
+                <label class="fw-semibold table-heading-conf mb-0">Notes (Remarks)<span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <textarea  type="text" autocomplete="off" class="input rounded" ></textarea>
+                </div>
+            </div>
+            <div class="col-lg-6 ">
+                <label class="fw-semibold table-heading-conf mb-0">Notes (Report)</label>
+                <div class="input-group">
+                    <textarea  type="text" autocomplete="off" class="input rounded" ></textarea>
+                </div>
+            </div>
+        </div>
 
         <div class="col-md-12"  style="text-align: right;">
             <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center editFlightPopupFormBtn w-115px px-1  float-end me-0">Save Changes <i class="fa-save fa-solid"></i> </button>
