@@ -220,7 +220,7 @@
     //         }).then(() => {
     //             window.location.href = "{{ route('login') }}";
     //         });
-    //     }  
+    //     }
     //     function resetTimer() {
     //         clearTimeout(timer);
     //         timer = setTimeout(logout, 0.5 * 60 * 1000);
@@ -236,7 +236,7 @@
     if (window.location.pathname === '/login') return;
 
     let timer;
-    const INACTIVITY_LIMIT = 0.5 * 60 * 1000; // 15 minutes
+    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
@@ -597,6 +597,31 @@ console.log(fullDeviceInfo);
         //     // Initial setup
         //     resetActivityTimer();
         // });
+        function enableHorizontalScrollOnDrag($wrapper) {
+                let isDragging = false;
+                let startX;
+                let scrollLeft;
+
+                $wrapper.on('mousedown', function(e) {
+                    isDragging = true;
+                    startX = e.pageX - $wrapper.offset().left;
+                    scrollLeft = $wrapper.scrollLeft();
+                    $wrapper.addClass('dragging');
+                });
+
+                $(document).on('mouseup', function() {
+                    isDragging = false;
+                    $wrapper.removeClass('dragging');
+                });
+
+                $(document).on('mousemove', function(e) {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    const x = e.pageX - $wrapper.offset().left;
+                    const walk = (x - startX) * 1.5;
+                    $wrapper.scrollLeft(scrollLeft - walk);
+                });
+            }
     </script>
     @livewireScripts
 </body>

@@ -551,7 +551,7 @@
                     <h4 class="mb-0">
                         <label>
                             <input type="checkbox" name="" class="">
-                            OTP
+                            OTP Data
                         </label>
                     </h4>
                 </div>
@@ -559,7 +559,7 @@
                     <h4 class="mb-0">
                         <label>
                             <input type="checkbox" name="" class="">
-                            OTP of other Operators
+                            OTP Data of other Operators
                         </label>
                     </h4>
                 </div>

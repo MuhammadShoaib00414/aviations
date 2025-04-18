@@ -306,7 +306,14 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
-                ]
+                ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_remove_flights').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
             });
             // Export to CSV
             $('.exportCsv3').on('click', function() {

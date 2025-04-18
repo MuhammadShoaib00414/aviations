@@ -877,7 +877,8 @@ class AirportController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
-            $instance = AircraftType::where('airline_id',$id)->get();
+            $instance = AircraftType::where('airline_id', $id)->
+              orderBy('id','DESC')->get();
             return DataTables::of($instance)
             ->addIndexColumn()
 
@@ -908,8 +909,28 @@ class AirportController extends Controller
             ->editColumn('airline_icao', function ($row){
                 return  $row->airline->icao ?: '-';
             })
-            ->rawColumns(['id','actions'])
-            ->make();
+                ->addColumn('action', function ($row) {
+                    $canEdit = \Auth::user()->can('Aircraft Type Edit');
+                    $canDelete = \Auth::user()->can('Aircraft Type Delete');
+
+
+                    $buttons = '';
+                    if ($canEdit) {
+                        $buttons .= '<button id="editBtn_' . $row->id .
+                            '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' .
+                            $row->id . ')">Edit</button>';
+                    }
+                    if ($canDelete) {
+                        $buttons .= '<button id="deleteBtn_' . $row->id .
+                            '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
+                            '">Delete</button>';
+                    }
+                    return $buttons ?: '-';
+                })
+
+                ->rawColumns(['id', 'action'])
+                ->make(true);
+
         }
 
     }

@@ -1,37 +1,40 @@
 @php
-$h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
+    $h_airports = \App\Models\Admin\Airport::with('airportTerminals')
+        ->select('id', 'iata_code')
+        ->where('handling_airport', 1)
+        ->orderBy('iata_code', 'ASC')
+        ->get();
 @endphp
 @push('styles')
-<style>
+    <style>
+        table.terminalsTable tr td {
+            white-space: nowrap;
+            padding: 4px;
+        }
 
-    table.terminalsTable tr td {
-        white-space: nowrap;
-        padding:4px;
-    }
+        .form-check-input[type=checkbox] {
+            border-radius: 0.25em;
+        }
 
-    .form-check-input[type=checkbox] {
-        border-radius: 0.25em;
-    }
-
-    .form-check-input {
-        --bs-form-check-bg: transparent;
-        width: 1.25rem;
-        height: 1.25rem;
-        margin-top: 0.2rem;
-        vertical-align: top;
-        background-color: var(--bs-form-check-bg);
-        background-image: var(--bs-form-check-bg-image);
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-        border: 1px solid var(--bs-gray-300);
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-</style>
+        .form-check-input {
+            --bs-form-check-bg: transparent;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.2rem;
+            vertical-align: top;
+            background-color: var(--bs-form-check-bg);
+            background-image: var(--bs-form-check-bg-image);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            border: 1px solid var(--bs-gray-300);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    </style>
 @endpush
 
 <div class="row mt-4">
@@ -82,118 +85,131 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
 </div>
 
 @push('scripts')
-<script>
+    <script>
+        function edit_airline_handling_airports() {
+            if ($.fn.DataTable.isDataTable('#kt_table_edit_airline_handling_airports')) {
+                $('#kt_table_edit_airline_handling_airports').DataTable().destroy();
+            }
 
-    function edit_airline_handling_airports(){
-        if ($.fn.DataTable.isDataTable('#kt_table_edit_airline_handling_airports')) {
-            $('#kt_table_edit_airline_handling_airports').DataTable().destroy();
-        }
-
-        DataTable = $('#kt_table_edit_airline_handling_airports').DataTable({
-            processing: true,
-            serverSide: false,
-            enableExport: true,
-            "pageLength": 500,
-            lengthMenu: [
-                [10, 25, 50, 100, 500, -1],
-                [10, 25, 50, 100, 500, "All"]
-            ],
-            reportName: "Export Airline Handling Airports",
-            fixedHeader: true,
-            scrollX: true,
-            fixedColumns: {
-                leftColumns: 2
-            },
-            dom: 'lfrtip',
-
-            ajax: {
-                url: "{{ route('admin.airline.airline_handling_airports') }}",
-                type: "GET",
-            },
-            columns: [
-                {
-                    data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
+            DataTable = $('#kt_table_edit_airline_handling_airports').DataTable({
+                processing: true,
+                serverSide: false,
+                enableExport: true,
+                "pageLength": 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                reportName: "Export Airline Handling Airports",
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 2
                 },
-                { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
+                dom: 'lfrtip',
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_edit_airline_handling_airports').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                ajax: {
+                    url: "{{ route('admin.airline.airline_handling_airports') }}",
+                    type: "GET",
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: true,
+                        class: 'fw-bold p-0',
+                        width: '15px',
+                    },
+                    {
+                        data: 'name',
+                        class: 'text-start text-nowrap',
+                        searchable: true,
+                        sortable: true
+                    },
 
-                 @foreach($h_airports as $h_airport)
-                    @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
-                        {
-                            orderable: false,
-                            searchable: false,
-                            data: 'h_airports.{{ $loop->index }}',
-                            class: 'text-center',
-                            render: function(data, type, row) {
-                                if (type === 'display') {
-                                    return $('<span/>').html(data).text();
+                    @foreach ($h_airports as $h_airport)
+                        @if (isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
+                            {
+                                orderable: false,
+                                searchable: false,
+                                data: 'h_airports.{{ $loop->index }}',
+                                class: 'text-center',
+                                render: function(data, type, row) {
+                                    if (type === 'display') {
+                                        return $('<span/>').html(data).text();
+                                    }
+                                    return data;
+                                    return data ? data : '';
                                 }
-                                return data;
-                                return data ? data : '';
-                            }
-                        },
-                    @else
-                        {
-                            data: 'h_airports.{{ $loop->index }}',
-                            name: 'h_airports.{{ $loop->index }}',
-                            searchable: false,
-                            orderable: false,
-                            render: function(data, type, row) {
-                                if (type === 'display') {
-                                    return $('<span/>').html(data).text();
+                            },
+                        @else
+                            {
+                                data: 'h_airports.{{ $loop->index }}',
+                                name: 'h_airports.{{ $loop->index }}',
+                                searchable: false,
+                                orderable: false,
+                                render: function(data, type, row) {
+                                    if (type === 'display') {
+                                        return $('<span/>').html(data).text();
+                                    }
+                                    return data;
+                                    return data ? data : '';
                                 }
-                                return data;
-                                return data ? data : '';
-                            }
-                        },
-                    @endif
-                @endforeach
-            ],
-        });
+                            },
+                        @endif
+                    @endforeach
+                ],
+            });
 
 
-        $('#editAirlineHandlingAirportSearch').on('keyup', function() {
-            DataTable.search($('#editAirlineHandlingAirportSearch').val()).draw();
-        });
-    }
+            $('#editAirlineHandlingAirportSearch').on('keyup', function() {
+                DataTable.search($('#editAirlineHandlingAirportSearch').val()).draw();
+            });
+        }
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
 
-        $(document).on('change','.formCheckInput',function(){
+        $(document).on('change', '.formCheckInput', function() {
 
             var is_checked = 0;
-            if($(this).is(':checked')) {
+            if ($(this).is(':checked')) {
                 var is_checked = 1;
             }
             var airline_id = $(this).attr('airline');
-            var terminal = $(this).attr('terminal')?$(this).attr('terminal'):0;
+            var terminal = $(this).attr('terminal') ? $(this).attr('terminal') : 0;
             var airport_id = $(this).val();
 
             $.ajax({
-                    url: "{{route('admin.airline.airline_handling_airports.submit')}}",
-                    method: 'POST',
-                    data: {
-                        is_checked:is_checked,
-                        airline_id:airline_id,
-                        terminal:terminal,
-                        airport_id:airport_id
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("", data.message, '');
-                        } else {
-                            DataTable.ajax.reload();
-                            // toastr.success("", data.message, '');
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("", errorMessage, '');
+                url: "{{ route('admin.airline.airline_handling_airports.submit') }}",
+                method: 'POST',
+                data: {
+                    is_checked: is_checked,
+                    airline_id: airline_id,
+                    terminal: terminal,
+                    airport_id: airport_id
+                },
+                success: function(data) {
+                    if (data.status == false) {
+                        toastr.error("", data.message, '');
+                    } else {
+                        DataTable.ajax.reload();
+                        // toastr.success("", data.message, '');
                     }
-                });
+                },
+                error: function(xhr, status, error) {
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                        .responseJSON.message : "Failed to remove flight";
+                    toastr.error("", errorMessage, '');
+                }
+            });
         });
-</script>
+    </script>
 @endpush

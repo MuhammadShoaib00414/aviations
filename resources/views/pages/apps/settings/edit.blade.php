@@ -69,14 +69,14 @@
                 <div class="d-flex">
                     <label class="w-115px text-end pe-3">Template Name</label>
                     <input type="text" name="template_name" value="{{ $template->template_name }}"
-                        class="input rounded w-200px" required>
+                        class="input rounded w-225px" required>
                 </div>
             </div>
             <div class="col-lg-4 col-sm-6 mt-3">
                 <div class="d-flex justify-content-end align-items-center">
                 <div class="d-flex">
                     <label class="w-85px text-end pe-3">Select Role</label>
-                    <select name="role_id" class="input rounded w-200px" required>
+                    <select name="role_id" class="input rounded w-225px" required>
                         <option value="">Select Role</option>
                         @foreach ($roles as $role)
                             <option value="{{ $role->id }}" {{ $role->id == $template->role_id ? 'selected' : '' }}
