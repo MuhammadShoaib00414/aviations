@@ -77,7 +77,7 @@ class ScrapeAircraftDataJob implements ShouldQueue
 
         $options = new ChromeOptions();
         $options->addArguments([
-            '--headless',
+            //'--headless',
             '--no-sandbox',
             '--window-size=1920,1080',
             '--disable-dev-shm-usage',
