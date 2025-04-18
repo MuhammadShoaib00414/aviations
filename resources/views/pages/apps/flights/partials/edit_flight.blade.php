@@ -139,3 +139,18 @@
         </div>
     </div>
 </div>
+<div class="row align-items-center mt-4">
+    <div class="d-flex col-lg-6 col-sm-6 align-items-center">
+        <label class="w-lg-100px w-sm-150px">Notes (Remarks)</label>
+        <div class="input-group ps-5 pe-3">
+            <textarea  type="text" autocomplete="off" class="input rounded" ></textarea>
+        </div>
+    </div>
+
+    <div class="d-flex col-lg-6 col-sm-6 align-items-center ">
+        <label class="w-lg-100px w-sm-150px">Notes (Report)</label>
+        <div class="input-group ps-5 pe-3">
+            <textarea  type="text" autocomplete="off" class="input rounded" ></textarea>
+        </div>
+    </div>
+</div>
