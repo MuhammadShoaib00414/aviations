@@ -1253,162 +1253,163 @@
                 </div>
                 <form id="equipmentassign">
                     <div class="modal-body py-2">
-                                <div class="row">
+                        <div class="row">
 
-                                    <input type="hidden" name="equipment_ids" id="equipment_id_new"
-                                        value="" />
+                            <input type="hidden" name="equipment_ids" id="equipment_id_new" value="" />
 
-                                    <div class="d-flex mt-3">
-                                        <input class="h-15px w-15px" type="checkbox" name="accountability"
-                                               id="accountability" value="yes">
-                                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
-                                               for="accountability">
-                                            Equipment Accountability
-                                        </label>
-                                    </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Attachment</label>
-                                            <div class="input-group">
-                                                <input type="file" autocomplete="off" class="input rounded"
-                                                       value="" name="acc_attachment">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Department</label>
-                                            <div class="input-group">
-                                                <select autocomplete="off" class="input rounded h-25px"
-                                                        id="acc_department" name="acc_department">
-                                                    <option value="" selected disabled>Select Department</option>
-                                                    @foreach ($department as $item)
-                                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Position</label>
-                                            <div class="input-group">
-                                                <select autocomplete="off" class="input rounded h-25px" id="acc_position"
-                                                        name="acc_position">
-                                                    <option value="" selected disabled>Select Postion</option>
-                                                    @foreach ($position as $item)
-                                                        <option value="{{ $item->id }}"
-                                                                data-department="{{ $item->department_id }}">{{ $item->name }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-250px">Accountable (Staff)</label>
-                                            <div class="input-group">
-                                                <select autocomplete="off" class="input rounded h-25px" id="acc_staff"
-                                                        name="acc_staff">
-                                                    <option value="" selected disabled>Select Staff</option>
-                                                    @foreach ($employee as $item)
-                                                        <option value="{{ $item->id }}"
-                                                                data-department="{{ $item->department_id }}"
-                                                                data-position="{{ $item->designation_id }}">{{ $item->name }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
+                            <div class="d-flex mt-3">
+                                <input class="h-15px w-15px" type="checkbox" name="accountability"
+                                    id="accountability" value="yes">
+                                <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
+                                    for="accountability">
+                                    Equipment Accountability
+                                </label>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Attachment</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded"
+                                        value="" name="acc_attachment">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Department</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" id="acc_department"
+                                        name="acc_department">
+                                        <option value="" selected disabled>Select Department</option>
+                                        @foreach ($department as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Position</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" id="acc_position"
+                                        name="acc_position">
+                                        <option value="" selected disabled>Select Postion</option>
+                                        @foreach ($position as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}">{{ $item->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Accountable (Staff)</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" id="acc_staff"
+                                        name="acc_staff">
+                                        <option value="" selected disabled>Select Staff</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}"
+                                                data-position="{{ $item->designation_id }}">{{ $item->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
 
-                                    <div class="d-flex mt-3">
-                                        <input class="h-15px w-15px" type="checkbox" name="assign_staff"
-                                               id="assign_staff" value="yes">
-                                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
-                                               for="assign_staff">
-                                            Equipment Assign to Staff
-                                        </label>
-                                    </div>
+                            <div class="d-flex mt-3">
+                                <input class="h-15px w-15px" type="checkbox" name="assign_staff"
+                                    id="assign_staff" value="yes">
+                                <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
+                                    for="assign_staff">
+                                    Equipment Assign to Staff
+                                </label>
+                            </div>
 
 
-                                    <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Asset Location</label>
-                                        <div class="input-group h-25px">
-                                            {{-- <input required="" type="text" autocomplete="off"
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Asset Location</label>
+                                <div class="input-group h-25px">
+                                    {{-- <input required="" type="text" autocomplete="off"
                                             class="input rounded h-25px" value="" name="asset_location"> --}}
-                                            <select autocomplete="off" class="input rounded h-25px"
-                                                name="asset_location" id="asset_location" tabindex="1">
-                                                <option value="" selected disabled>Select Location</option>
-                                                @foreach ($handling as $item)
-                                                    <option value="{{ $item->iata_code }}">{{ $item->iata_code }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Attachment</label>
-                                        <div class="input-group">
-                                            <input type="file" autocomplete="off" class="input rounded"
-                                                value="" name="attachment">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Assigned Department</label>
-                                        <div class="input-group h-25px">
-                                            {{-- <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
+                                    <select autocomplete="off" class="input rounded h-25px" name="asset_location"
+                                        id="asset_location" tabindex="1">
+                                        <option value="" selected disabled>Select Location</option>
+                                        @foreach ($handling as $item)
+                                            <option value="{{ $item->iata_code }}">{{ $item->iata_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Attachment</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded"
+                                        value="" name="attachment">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Assigned Department</label>
+                                <div class="input-group h-25px">
+                                    {{-- <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
                                             <option value="" selected disabled>Select Department</option>
                                             @foreach ($department as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select> --}}
-                                            <select autocomplete="off" class="input rounded h-25px"
-                                                name="department_id" id="departmentid">
-                                                <option value="" selected disabled>Select Department</option>
-                                                @foreach ($department as $department)
-                                                    <option value="{{ $department->id }}">{{ $department->name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Assigned Position</label>
-                                        <div class="input-group h-25px">
-                                            <select autocomplete="off" class="input rounded h-25px"
-                                                name="position_id" id="positionid">
-                                                <option value="" selected disabled>Select Postion</option>
-                                                @foreach ($position as $item)
-                                                    <option value="{{ $item->id }}"
-                                                        data-department="{{ $item->department_id }}">
-                                                        {{ $item->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            {{-- <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
+                                    <select autocomplete="off" class="input rounded h-25px" name="department_id"
+                                        id="departmentid">
+                                        <option value="" selected disabled>Select Department</option>
+                                        @foreach ($department as $department)
+                                            <option value="{{ $department->id }}">{{ $department->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Assigned Position</label>
+                                <div class="input-group h-25px">
+                                    <select autocomplete="off" class="input rounded h-25px" name="position_id"
+                                        id="positionid">
+                                        <option value="" selected disabled>Select Postion</option>
+                                        @foreach ($position as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}">
+                                                {{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    {{-- <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
                                             <option value="" selected disabled>Select Position</option>
                                         </select> --}}
-                                        </div>
-                                    </div>
+                                </div>
+                            </div>
 
-                                    <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Assigned Employee</label>
-                                        <div class="input-group h-25px">
-                                            <select autocomplete="off" class="input rounded h-25px"
-                                                name="employee_id" id="employeeid">
-                                                <option value="" selected disabled>Select Employee</option>
-                                                @foreach ($employee as $item)
-                                                    <option value="{{ $item->id }}"
-                                                        data-position="{{ $item->designation_id }}">
-                                                        {{ $item->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            {{-- <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Assigned Employee</label>
+                                <div class="input-group h-25px">
+                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id"
+                                        id="employeeid">
+                                        <option value="" selected disabled>Select Employee</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-position="{{ $item->designation_id }}">
+                                                {{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    {{-- <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
                                             <option value="" selected disabled>Select Employee</option>
                                         </select> --}}
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Assignment Date</label>
-                                        <div class="input-group h-25px">
-                                            <input required="" type="text" autocomplete="off"
-                                                class="input rounded h-25px datepicker" value=""
-                                                name="assignment_date" id="assignment_date">
-                                        </div>
-                                    </div>
                                 </div>
-                        
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Assignment Date</label>
+                                <div class="input-group h-25px">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded h-25px datepicker" value=""
+                                        name="assignment_date" id="assignment_date">
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="button"
@@ -1464,8 +1465,8 @@
                         <input type="hidden" name="assignment_id" id="documentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
-                                required>
+                            <input type="file" class="input rounded h-25px" name="attachmentD"
+                                id="documentFile" required>
                         </div>
                     </form>
                 </div>
@@ -1482,7 +1483,7 @@
                     <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
-                           Upload Document
+                            Upload Document
                         </h5>
                     </div>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
@@ -1495,13 +1496,14 @@
                         <input type="hidden" name="assignment_id" id="uploadDocumentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
-                                required>
+                            <input type="file" class="input rounded h-25px" name="attachmentD"
+                                id="documentFile" required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green" id="uploadDocumentButton">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green"
+                        id="uploadDocumentButton">Upload</button>
                 </div>
             </div>
         </div>
@@ -1526,13 +1528,14 @@
                         <input type="hidden" name="assignment_id" id="documentIdE">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
-                                required>
+                            <input type="file" class="input rounded h-25px" name="attachmentE"
+                                id="documentFile" required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentE">Save</button>
+                    <button type="submit" class="submitButton submitButton-green"
+                        id="saveDocumentE">Save</button>
                 </div>
             </div>
         </div>
@@ -1558,13 +1561,14 @@
                         <input type="hidden" name="equipment_id" id="equipmentid">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="input rounded h-25px" name="attachment" id="documentFile"
-                                required>
+                            <input type="file" class="input rounded h-25px" name="attachment"
+                                id="documentFile" required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentEQ">Save</button>
+                    <button type="submit" class="submitButton submitButton-green"
+                        id="saveDocumentEQ">Save</button>
                 </div>
             </div>
         </div>
@@ -1590,13 +1594,14 @@
                         <input type="hidden" name="equipment_id" id="equipmentids">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="input rounded h-25px" name="attachment" id="documentFile"
-                                required>
+                            <input type="file" class="input rounded h-25px" name="attachment"
+                                id="documentFile" required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green" id="EQuploadDocumentButton">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green"
+                        id="EQuploadDocumentButton">Upload</button>
                 </div>
             </div>
         </div>
@@ -1621,13 +1626,14 @@
                         <input type="hidden" name="assignment_id" id="uploadDocumentIdE">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
-                                required>
+                            <input type="file" class="input rounded h-25px" name="attachmentE"
+                                id="documentFile" required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green" id="uploadDocumentButtonE">Upload</button>
+                    <button type="submit" class="submitButton submitButton-green"
+                        id="uploadDocumentButtonE">Upload</button>
                 </div>
             </div>
         </div>
@@ -1926,7 +1932,7 @@
                     $('#typeBackBtn').addClass('d-none');
                 });
                 $('#addAsset').on('click', function() {
-                    sessionStorage.removeItem('assignAssetData');                   
+                    sessionStorage.removeItem('assignAssetData');
 
                     $('#BackBtn').removeClass('d-none');
                     $('#typeBackBtn').removeClass('d-none');
@@ -2177,13 +2183,25 @@
                             name: 'receive_by',
                             defaultContent: 'N/A'
                         },
-                        {data: 'acc_department', name: 'department', defaultContent: ''},
-                        {data: 'acc_position', name: 'position', defaultContent: ''},
-                        {data: 'acc_staff', name: 'employee', defaultContent: ''},
+                        {
+                            data: 'acc_department',
+                            name: 'department',
+                            defaultContent: ''
+                        },
+                        {
+                            data: 'acc_position',
+                            name: 'position',
+                            defaultContent: ''
+                        },
+                        {
+                            data: 'acc_staff',
+                            name: 'employee',
+                            defaultContent: ''
+                        },
                         {
                             data: 'acc_attachment',
                             name: 'attachment',
-                            render: function (data, type, row) {
+                            render: function(data, type, row) {
                                 if (row.employee && data && data !== 'N/A') {
                                     return `
                                       <div class="btn-group btn-group-sm" role="group">
@@ -2304,6 +2322,11 @@
                     initComplete: function() {
                         $(window).trigger('resize');
                         this.api().columns.adjust();
+                        const $tableWrapper = $('#EquipnmentTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     }
                 });
 
@@ -2393,7 +2416,8 @@
 
                                     $('#equipment_id_new').val(response.equipment_id);
 
-                                    $('#acc_department').val(response.acc_department).trigger('change');
+                                    $('#acc_department').val(response.acc_department).trigger(
+                                        'change');
                                     $('#acc_position').val(response.acc_position).trigger('change');
                                     $('#acc_staff').val(response.acc_staff).trigger('change');
                                     $('#assign_staff').prop('checked', !!response.assign_staff);
@@ -2913,6 +2937,13 @@
                         url: '/asset-types-data',
                         type: 'GET',
                     },
+                    initComplete: function() {
+                        const $tableWrapper = $('#assetTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     columns: [{
                             data: null,
                             name: 'serial',
@@ -2984,6 +3015,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#equipmentTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     ajax: {
                         url: '/equipment-types-data',
@@ -3175,9 +3213,9 @@
                             $('#nextAssetButton').prop('disabled', false);
                         }
 
-                        if(assetData.asset_id){
+                        if (assetData.asset_id) {
                             $('#asset_id').val(assetData.asset_id);
-                            console.log('Assetid',assetData.asset_id);
+                            console.log('Assetid', assetData.asset_id);
                         }
 
 
@@ -3250,7 +3288,7 @@
                 if (savedData) {
                     try {
                         let assetData = JSON.parse(savedData);
-                        console.log('assetdata',assetData);
+                        console.log('assetdata', assetData);
                         $('#employee_id').val(assetData.employee_id).trigger('change');
                         $('#department_id').val(assetData.department_id).trigger('change');
                         $('#position_id').val(assetData.position_id).trigger('change');
@@ -3328,6 +3366,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#assetTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedColumns: {
                         leftColumns: 2,
@@ -3559,7 +3604,7 @@
                     url: `/assets/${storedAssetId}`,
                     type: 'GET',
                     success: function(response) {
-                        console.log('resposne',response)
+                        console.log('resposne', response)
                         $('#assetId').val(response.id);
                         $('select[name="asset_type"]').val(response.asset_type).trigger('change');
                         $('input[name="asset"]').val(response.asset_id);

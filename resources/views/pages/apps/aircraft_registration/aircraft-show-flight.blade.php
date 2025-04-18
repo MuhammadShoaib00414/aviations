@@ -10,7 +10,7 @@
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">HR</a></li>
+                <li><a href="#">Admin</a></li>
                 <li><a href="{{ route('admin.Aircraft_reg_index') }}" aria-current="page" class="w-225px">Aircraft
                         Registration</a></li>
                 <li><a>Show Flight</a></li>

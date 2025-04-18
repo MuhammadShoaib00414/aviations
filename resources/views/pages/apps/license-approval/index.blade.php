@@ -632,9 +632,9 @@
                 // Step 1: Open the "Airport" Tab First
                 const airportTabButton = document.querySelector('.nav-link.top-button[href="#tabairport"]');
                 if (airportTabButton && selectedAirport) {
-                    setTimeout(()=> {
+                    setTimeout(() => {
                         airportTabButton.click();
-                    },2000)
+                    }, 2000)
                 }
                 // Step 2: After Opening "Airport" Tab, Select the Correct IATA Tab
                 if (selectedAirport) {
@@ -650,8 +650,8 @@
             $(document).ready(function() {
                 $('#Airport_container').hide(); // Ensure it's hidden initially
                 $('#Airport_container2').hide(); // Ensure it's hidden initially
-$
-                $('#type',).change(function() {
+                $
+                $('#type', ).change(function() {
                     if ($(this).val() === 'airport') {
                         $('#Airport_container').addClass('d-flex').fadeIn();
                     } else {
@@ -661,7 +661,7 @@ $
                     }
                 });
 
-                $('#edit_type',).change(function() {
+                $('#edit_type', ).change(function() {
                     if ($(this).val() === 'airport') {
                         $('#Airport_container2').addClass('d-flex').fadeIn();
                     } else {
@@ -696,6 +696,7 @@ $
                     templateSelection: formatAirportSelection,
                     closeOnSelect: false
                 });
+
                 function formatAirportOption(option) {
                     if (!option.id) {
                         return option.text;
@@ -877,6 +878,13 @@ $
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#licenceApprovalTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     fixedColumns: {
@@ -1016,6 +1024,13 @@ $
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]
                         ],
+                        initComplete: function() {
+                            const $tableWrapper = $('#airlineTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         dom: 'lfrtip',
                         buttons: [{
                                 extend: 'excelHtml5',
@@ -1174,6 +1189,7 @@ $
                         loadAirportData('FRA');
                     }
                 });
+
                 function loadAirportData(iataCode) {
                     $('#airportTable').DataTable().destroy();
                     // Show Airport Type Index
@@ -1184,6 +1200,13 @@ $
                         scrollX: true,
                         enableExport: true,
                         paging: true,
+                        initComplete: function() {
+                            const $tableWrapper = $('#airportTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         buttons: [{
                                 extend: 'excelHtml5',
                                 title: () => "License-Approval",
@@ -1364,6 +1387,13 @@ $
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+                    initComplete: function() {
+                        const $tableWrapper = $('#otherTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "License-Approval",
