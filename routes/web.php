@@ -1,10 +1,11 @@
 <?php
 
-use App\Http\Controllers\FlightPositionController;
 use Carbon\Carbon;
+use App\Models\UserDevice;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 use App\Mail\DelayNotificationMail;
 use Flasher\Laravel\Facade\Flasher;
@@ -17,6 +18,7 @@ use App\Http\Controllers\PDFController;
 use App\Http\Controllers\SlaController;
 use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\AssetsController;
+use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\FlightController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\RosterController;
@@ -38,12 +40,14 @@ use App\Http\Controllers\hierarchyController;
 use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\HRM\LeaveController;
 use App\Http\Controllers\HRM\StaffController;
+use App\Http\Controllers\ApiTestingController;
 use App\Http\Controllers\EquipmentsController;
 use App\Http\Controllers\FlightCommController;
 use App\Http\Controllers\FlightTypeController;
 use App\Http\Controllers\HRM\ReportController;
 use App\Http\Controllers\NetworkOTPController;
 use App\Http\Controllers\OTPNetworkController;
+use App\Http\Controllers\ChoosePanelController;
 use App\Http\Controllers\HRM\CompanyController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 use App\Http\Controllers\AircraftTypeController;
@@ -62,18 +66,21 @@ use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\AirlineSettingController;
+
 use App\Http\Controllers\AssetInventoryController;
+
+
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\autoDeploymentController;
-
+use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
-
-
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
+
+use App\Http\Controllers\FingerprintTestController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
@@ -83,34 +90,31 @@ use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
 use App\Http\Controllers\Admin\FlightWatchController;
+
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
+
+
 use App\Http\Controllers\MasterAircraftTypeController;
 
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
-
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 
 
 use App\Http\Controllers\Admin\PublicHolidayController;
-
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
+
 use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
-
-
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-
-use App\Http\Controllers\ApiTestingController;
-use Illuminate\Support\Facades\DB;
 
 
 
@@ -196,7 +200,14 @@ use Illuminate\Support\Facades\DB;
 //         print_r($flights);
 //         echo "</pre>";
 //     });
+Route::get('/fingerprint-test', [FingerprintTestController::class, 'show'])
+     ->name('fingerprint.test');
+     
+Route::post('/check-fingerprint', [FingerprintTestController::class, 'check'])
+     ->name('fingerprint.check');
 
+
+     
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
 Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
@@ -426,7 +437,20 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::put('/announcement-update/{id}', [AnnouncementController::class, 'update'])->name('announcement.update');
     Route::delete('/announcement-delete', [AnnouncementController::class, 'destroy'])->name('announcement.delete');
     // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
-    Route::middleware(['auth', 'verified'])->group(function () {
+    // Route::view('/choose-panel', 'pages.dashboards.choose_panel')->middleware(['auth', 'verified']);
+    Route::get('/choose-panel', function () {
+        $user = auth()->user();
+    
+        $deviceApproved = UserDevice::where('user_id', $user->id)
+            ->where('device_fingerprint', session('fingerprint'))
+            ->where('device_approved', true)
+            ->exists();
+    
+        return view('pages.dashboards.choose_panel', compact('deviceApproved'));
+    })->middleware(['auth', 'verified']);
+    Route::post('/register-device', [DeviceController::class, 'requestRegistration'])->name('device.request')->middleware('auth');
+
+    Route::middleware(['auth', 'verified', 'device.approved'])->group(function () {
 
         Route::get('/read-pdf', [PDFController::class, 'processPDF']);
         Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);
@@ -441,7 +465,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
         Route::get('/parse-psm-data/{type?}', [PDFController::class, 'parsePSMData']);
-Route::view('/choose-panel', 'pages.dashboards.choose_panel');
+    // Route::get('/choose-panel', [ChoosePanelController::class, 'index']);
+
     Route::get('/fetch-read-and-sign-records', [DashboardController::class, 'fetchRecords']);
     Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
     Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);

@@ -86,7 +86,8 @@
                     <div class="card col-xxl-2 col-xl-2 col-md-4 col-sm-6 card-flush shadow-lg">
                         <div class="card-body">
                             <a href="{{ route('dashboard') }}">
-                                <img src="{{ image('panels/my_duties_final.png') }}" class="img-fluid rounded h-80px" alt="">
+                                <img src="{{ image('panels/my_duties_final.png') }}" class="img-fluid rounded h-80px"
+                                    alt="">
                             </a>
                         </div>
                         <div class="">
@@ -98,7 +99,8 @@
                     <div class="card col-xxl-2 col-xl-2 col-md-4 col-sm-6 card-flush shadow-lg">
                         <div class="card-body">
                             <a href="{{ route('dashboard') }}">
-                                <img src="{{ image('panels/airlines_final.png') }}" class="img-fluid rounded h-80px" alt="">
+                                <img src="{{ image('panels/airlines_final.png') }}" class="img-fluid rounded h-80px"
+                                    alt="">
                             </a>
                         </div>
                         <div class="">
@@ -111,4 +113,61 @@
             </div>
         </div>
     </div>
+    @php
+    $user = auth()->user();
+
+    $deviceApproved = \App\Models\UserDevice::where('user_id', $user->id)
+        ->where('device_fingerprint', session('fingerprint'))
+        ->where('device_approved', true)
+        ->exists();
+@endphp
+@push('scripts')
+@if (!$deviceApproved)
+<!-- Optional: Modal HTML -->
+<div class="modal fade" id="unapprovedDeviceModal" tabindex="-1" aria-labelledby="unapprovedDeviceModalLabel" aria-hidden="">
+    <div class="modal-dialog">
+        <div class="modal-content text-center p-4">
+            <h5 class="modal-title mb-3">Unapproved Device</h5>
+            <p>Your device is not registered. Please register it to continue.</p>
+            <a href="#" class="btn btn-primary" id="registerDeviceBtn">Register Now</a>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const modal = new bootstrap.Modal(document.getElementById('unapprovedDeviceModal'));
+        modal.show();
+    });
+    document.getElementById('registerDeviceBtn').addEventListener('click', function (e) {
+        e.preventDefault();
+
+        fetch("{{ route('device.request') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({
+                device_name: navigator.userAgent // optional: send browser/device info
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message);
+            
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Something went wrong!');
+        });
+    });
+</script>
+
+
+
+
+@endif
+@endpush
+
+
 </x-blank-layout>

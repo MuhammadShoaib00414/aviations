@@ -103,8 +103,13 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
     ];
+    public function devices()
+    {
+        return $this->hasMany(UserDevice::class);
+    }
 
-    public function notifications(){
+    public function notifications()
+    {
         return $this->hasMany(Notification::class, 'user_id', 'id');
     }
     public function role()
@@ -167,7 +172,4 @@ class User extends Authenticatable
 
         return date($settings['site_date_format'], strtotime($date));
     }
-
-
-
 }

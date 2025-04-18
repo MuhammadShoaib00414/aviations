@@ -305,7 +305,29 @@
 
 inactivityTime();
     </script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@0.7.28/src/ua-parser.min.js"></script>
+    <script>
+        const parser = new UAParser();
+        const result = parser.getResult();
+        console.log(result);
+        const fullDeviceInfo = {
+    browser: parser.getResult().browser,
+    os: parser.getResult().os,
+    engine: parser.getResult().engine,
+    device: parser.getResult().device,
+    cpu: parser.getResult().cpu,
+    screen: {
+        width: screen.width,
+        height: screen.height
+    },
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    language: navigator.language,
+    platform: navigator.platform
+};
+console.log(fullDeviceInfo);
+
+        // send result.device, result.browser, result.os to your backend
+    </script>
 
     {{-- <script type="module">
         import {

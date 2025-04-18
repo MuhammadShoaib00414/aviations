@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use GuzzleHttp\Client;
 use ipinfo\ipinfo\IPinfo;
+use App\Models\UserDevice;
 use Illuminate\Support\Str;
 use App\Models\Notification;
 use Illuminate\Http\Request;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Cookie;
 use App\Providers\RouteServiceProvider;
+use App\Services\DeviceFingerprintService;
 use Stevebauman\Location\Facades\Location;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
@@ -44,9 +46,36 @@ class TwoFactorController extends Controller
         $msg    =   "";
 
         $user = \App\Models\User::where('email', $request->email)->first();
+
+
         if ($user && Hash::check($request->password, $user->password)) {
             Auth::login($user);
-            $reply  =   1; // For redirect dashboard
+            $reply  =   1;
+            $fingerprint = app(DeviceFingerprintService::class)->createFingerprint($request);
+
+            // Check if this fingerprint already exists for the current user
+            $existingDevice = UserDevice::where('user_id', auth()->id())
+                ->where('device_fingerprint', $fingerprint)
+                ->first();
+
+            if ($existingDevice) {
+                // 👇 Matched - the user is using a known device
+                // You can also check approval status if needed
+                if ($existingDevice->device_approved) {
+                    $reply  =   1;
+                } else {
+                    // Handle unapproved device (maybe show a warning or send request for approval)
+                }
+            } else {
+                // 👇 No match - it's a new device, create it or prompt for approval
+                UserDevice::create([
+                    'user_id' => auth()->id(),
+                    'device_fingerprint' => $fingerprint,
+                    'device_name' => $request->userAgent(), // or custom logic
+                    'device_approved' => false,
+                ]);
+            }
+            session(['fingerprint' => $fingerprint]);
 
             // try {
             //     $userAgent = $request->header('User-Agent');
@@ -129,7 +158,7 @@ class TwoFactorController extends Controller
             //     \Log::info('Two factor: '.$e->getMessage());
             // }
             $lastVisited = $request->input('last_visited'); // fallback to root
-            if($lastVisited){
+            if ($lastVisited) {
                 $reply  =   3;
             }
             session()->put('lastVisited', $lastVisited);
