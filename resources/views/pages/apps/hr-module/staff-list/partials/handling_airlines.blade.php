@@ -40,12 +40,12 @@
 <div class="row mt-2">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
-            <i  >
+            <i>
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
             <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                 class="input rounded py-2 w-250px ps-4" placeholder="Search ">
+                class="input rounded py-2 w-250px ps-4" placeholder="Search ">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -140,52 +140,59 @@
 
 @push('scripts')
     <script>
-    $(window).on('load', function() {
-        airlineTables = $('#kt_table_handling_airlines').DataTable({
-            search: {
-                custom: true,
-                selector: $('[name="datatables-search"]')
-            },
-            processing: true,
-            serverSide: true,
-            searching: false,
-            enableExport: true,
-            paging: false,
-            reportName: "Export Handling Airlines",
-            pageLength: 50,
-            columns: [{
-                    data: 'DT_RowIndex',
-                    searchable: false,
-                    sortable: false,
-                    class: 'fw-bold'
+        $(window).on('load', function() {
+            airlineTables = $('#kt_table_handling_airlines').DataTable({
+                search: {
+                    custom: true,
+                    selector: $('[name="datatables-search"]')
                 },
-                {
-                    data: 'name',
-                    class: 'text-nowrap text-start'
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_airlines').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
                 },
-                {
-                    data: 'code'
+                processing: true,
+                serverSide: true,
+                searching: false,
+                enableExport: true,
+                paging: false,
+                reportName: "Export Handling Airlines",
+                pageLength: 50,
+                columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: false,
+                        class: 'fw-bold'
+                    },
+                    {
+                        data: 'name',
+                        class: 'text-nowrap text-start'
+                    },
+                    {
+                        data: 'code'
+                    },
+                    {
+                        data: 'country'
+                    },
+                    {
+                        data: 'status'
+                    },
+                    {
+                        data: 'actions',
+                        class: 'text-center',
+                        searchable: false,
+                        sortable: false
+                    },
+                ],
+                routes: {
+                    index: "{{ route('admin.airlines.index') }}",
                 },
-                {
-                    data: 'country'
-                },
-                {
-                    data: 'status'
-                },
-                {
-                    data: 'actions',
-                    class: 'text-center',
-                    searchable: false,
-                    sortable: false
-                },
-            ],
-            routes: {
-                index: "{{ route('admin.airlines.index') }}",
-            },
-            order: [
-                [1, 'ASC']
-            ]
-        });
+                order: [
+                    [1, 'ASC']
+                ]
+            });
             $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
                 const btn = $(e.currentTarget);
                 const filter_status = $('[name="filter_status"]');

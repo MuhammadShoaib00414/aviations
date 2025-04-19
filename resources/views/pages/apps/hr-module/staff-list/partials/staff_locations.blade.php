@@ -120,6 +120,13 @@
                 reportName: "Export Handling Staff Locations",
                 datatables: "#kt_table_handling_stafflocations",
                 pageLength: 50,
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_stafflocations').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 columns: [
                     { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
                     { data: 'name', class: 'w-100px'  },

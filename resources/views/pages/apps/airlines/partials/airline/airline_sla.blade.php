@@ -1,9 +1,5 @@
 @push('styles')
     <style>
-        .select2-container {
-            z-index: 9999;
-        }
-
         .user-label.aircraft_type {
             z-index: 9999;
         }
