@@ -84,12 +84,14 @@
                                     </button>
                                 @endcan
                                 @can('Departments Shifts Delete')
-                                <form action="{{ route('hr.shift.destroy', $shift->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this {{$shift->shift_name}}?');" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="deleteBtn rounded-end w-45px">Delete</button>
-                                </form>
-                            @endcan
+                                    <form action="{{ route('hr.shift.destroy', $shift->id) }}" method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this {{ $shift->shift_name }}?');"
+                                        style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="deleteBtn rounded-end w-45px">Delete</button>
+                                    </form>
+                                @endcan
                             </div>
                         </td>
                     </tr>
@@ -193,6 +195,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#shiftTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true
                 });
@@ -262,7 +271,7 @@
                             $('#shiftForm')[0].reset();
                             $('#addNewShift').modal('hide');
                             $('#flash-message-container').html(response.flasher);
-      
+
                             // Show success message
                             // toastr.success(formData.shift_id ? 'Shift updated successfully!' :
                             //     'Shift added successfully!');

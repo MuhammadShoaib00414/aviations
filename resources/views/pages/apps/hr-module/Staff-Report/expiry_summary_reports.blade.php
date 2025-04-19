@@ -8,10 +8,10 @@
                 @foreach($airports as $airport)
                 <option value="{{ $airport->id }}" data-icao="{{ $airport->icao_code }}"
                     data-iata="{{ $airport->iata_code }}">
-                    {{ $airport->iata_code }} | {{ $airport->icao_code }} 
+                    {{ $airport->iata_code }} | {{ $airport->icao_code }}
                 </option>
                 @endforeach
-                
+
             </select>
         </div>
 
@@ -60,7 +60,7 @@
                         {{ $employee->first_name ?? 'N/A' }}
                     </a>
                 </td>
-                
+
                 <td>
                     <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" target="_blank">
                         {{ $employee->last_name ?? 'N/A' }}
@@ -195,6 +195,13 @@ $(document).ready(function() {
                 // fixedColumns: {
                 //     leftColumns: 3
                 // }
+                initComplete: function() {
+                    const $tableWrapper = $('#expirySummaryTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
             });
         });
 
