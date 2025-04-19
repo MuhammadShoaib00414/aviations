@@ -575,6 +575,31 @@ inactivityTime();
         //     // Initial setup
         //     resetActivityTimer();
         // });
+        function enableHorizontalScrollOnDrag($wrapper) {
+                let isDragging = false;
+                let startX;
+                let scrollLeft;
+
+                $wrapper.on('mousedown', function(e) {
+                    isDragging = true;
+                    startX = e.pageX - $wrapper.offset().left;
+                    scrollLeft = $wrapper.scrollLeft();
+                    $wrapper.addClass('dragging');
+                });
+
+                $(document).on('mouseup', function() {
+                    isDragging = false;
+                    $wrapper.removeClass('dragging');
+                });
+
+                $(document).on('mousemove', function(e) {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    const x = e.pageX - $wrapper.offset().left;
+                    const walk = (x - startX) * 1.5;
+                    $wrapper.scrollLeft(scrollLeft - walk);
+                });
+            }
     </script>
     @livewireScripts
 </body>

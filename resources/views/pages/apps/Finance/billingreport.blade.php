@@ -848,7 +848,14 @@
 
         function initializeDataTable() {
             dataTable = $('#BillingReportTable').DataTable({
-                dom: 'frtip', // Define the layout, but the buttons won't appear automatically
+                dom: 'frtip',
+                initComplete: function() {
+                    const $tableWrapper = $('#BillingReportTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                }, // Define the layout, but the buttons won't appear automatically
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Billing-Report",

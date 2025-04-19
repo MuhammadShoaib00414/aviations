@@ -77,11 +77,11 @@ class ScrapeAircraftDataJob implements ShouldQueue
 
         $options = new ChromeOptions();
         $options->addArguments([
-            '--headless',
+            //'--headless',
             '--no-sandbox',
             '--window-size=1920,1080',
             '--disable-dev-shm-usage',
-            '--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
+            //'--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
         ]);
         Log::info('step3');
 
@@ -96,13 +96,13 @@ class ScrapeAircraftDataJob implements ShouldQueue
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         Log::info('step4');
         //$driver = RemoteWebDriver::create('http://asg.avsysdev.com:9515', $capabilities);
-       // $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
-        // RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+       //  RemoteWebDriver::create('http://localhost:9515', $capabilities);
 
        // $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
-        $driver = retry(5, function () use ($capabilities) {
-            return RemoteWebDriver::create('http://localhost:9515', $capabilities);
-        }, 50);
+        // $driver = retry(5, function () use ($capabilities) {
+        //     return RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        // }, 50);
 
 
         Log::info('step5');

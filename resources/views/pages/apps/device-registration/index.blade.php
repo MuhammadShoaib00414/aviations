@@ -45,16 +45,6 @@
     </ul>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="RegisteredDevices" role="tabpanel">
-            @can('Shifts Create')
-                <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                        data-bs-target="#addNewDevice">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Add New Device
-                    </button>
-
-                </div>
-            @endcan
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
@@ -97,13 +87,18 @@
                 <table class="table dataTable no-footer mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device ID</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Status</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
+                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center align-middle px-5">By</th>
+                            <th class="text-center align-middle px-5">Datetime</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -118,11 +113,13 @@
                                     class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
                                     Active</p>
                             </td>
+                            <td class="">Eugenio Manzano</td>
+                            <td class="">2024-12-10 13:22</td>
                             <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
-                                        <button class="editBtn rounded-start w-45px h-20px"data-bs-toggle="modal"
-                                            data-bs-target="#editNewDevice">Edit</button>
-                                        <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                                    <button class="editBtn rounded-start w-45px h-20px"data-bs-toggle="modal"
+                                        data-bs-target="#editNewDevice">Edit</button>
+                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
                                 </div>
                             </td>
                         </tr>
@@ -173,12 +170,17 @@
                 <table class="table dataTable no-footer mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device ID</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
+                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center align-middle px-5">By</th>
+                            <th class="text-center align-middle px-5">Datetime</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -188,6 +190,8 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
+                            <td class="">Eugenio Manzano</td>
+                            <td class="">2024-12-10 13:22</td>
                             <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="blueBtn rounded-start h-20px">
@@ -203,6 +207,8 @@
                             <td class="">Apple iPhone X</td>
                             <td class="">03154</td>
                             <td class="">IOS</td>
+                            <td class="">Eugenio Manzano</td>
+                            <td class="">2024-12-10 13:22</td>
                             <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="blueBtn rounded-start h-20px">
@@ -263,13 +269,18 @@
                 <table class="table dataTable no-footer mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device ID</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Status</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
+                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center align-middle px-5">By</th>
+                            <th class="text-center align-middle px-5">Datetime</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -284,6 +295,8 @@
                                     class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
                                     Valid</p>
                             </td>
+                            <td class="">Eugenio Manzano</td>
+                            <td class="">2024-12-10 13:22</td>
                             <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="deleteBtn rounded h-20px">
@@ -303,6 +316,8 @@
                                     class="label-red text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
                                     Expired</p>
                             </td>
+                            <td class="">Eugenio Manzano</td>
+                            <td class="">2024-12-10 13:22</td>
                             <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="editBtn rounded-start h-20px"data-bs-toggle="modal"
@@ -358,12 +373,17 @@
                 <table class="table dataTable no-footer mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device ID</th>
-                            <th class="text-center align-middle text-nowrap px-5">Device Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
+                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center align-middle px-5">By</th>
+                            <th class="text-center align-middle px-5">Datetime</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -373,6 +393,8 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
+                            <td class="">Eugenio Manzano</td>
+                            <td class="">2024-12-10 13:22</td>
                             <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group"> <button
                                         class="greenBtn rounded-start h-20px">
@@ -388,6 +410,8 @@
                             <td class="">Apple iPhone X</td>
                             <td class="">03154</td>
                             <td class="">IOS</td>
+                            <td class="">Eugenio Manzano</td>
+                            <td class="">2024-12-10 13:22</td>
                             <td class="text-center">
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="blueBtn rounded-start h-20px">
