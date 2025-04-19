@@ -1502,21 +1502,38 @@ class StaffWatchController extends Controller
 
         $lineSets = StaffSequence::where('row','!=',null)
             ->where('date', $date)
+            ->where('others', 0)
+            ->where('left_out', 0)
             ->where('airport_id', $airport_id)
-            ->select('row')
+            // ->select('row')
+            // ->groupBy('row')
+            // ->orderBy('row')
+            ->select('row', DB::raw('MIN(sla_time_in) as min_time'))
             ->groupBy('row')
-            ->orderBy('row')
+            ->orderBy('min_time') // <-- This orders rows by the earliest sla_time_in
             ->get();
 
             foreach ($lineSets as $key => $lineSet) {
+                $rowNumber= $key + 1;
                     DB::table('staff_sequences')
                     ->where('row', $lineSet->row)
                     ->where('date', $date)
                     ->where('airport_id', $airport_id)
-                    ->update(['row' => $key+1]);
             }
+            ->where('airport_id', $airport_id)
+            ->select('row')
+            ->groupBy('row')
+            ->get();
 
-            
+        foreach ($secondlineSets as $key => $secondlineSet) {
+            $rowNumber= $rowNumber+1;
+            DB::table('staff_sequences')
+                ->where('row', $secondlineSet->row)
+                ->where('date', $date)
+                ->where('airport_id', $airport_id)
+                ->update(['row' => $rowNumber]);
+        }
+
     }
 
     public function again($date, $airport_id, $rowCounter)
@@ -1814,7 +1831,7 @@ class StaffWatchController extends Controller
                         ->where('row', $rowNumber)
                         ->where('date', $date)
                         ->where('airport_id', $airport_id)
-                        ->update(['row' => $rowCounter]); // Assign row as 0 (remove)
+                        ->update(['row' => $rowCounter , 'left_out' => 1]); // Assign row as 0 (remove)
                 }
             }
         }
@@ -2021,7 +2038,7 @@ class StaffWatchController extends Controller
                 // Update the database with the row assignment
                 DB::table('staff_sequences')
                     ->where('id', $service->id)
-                    ->update(['row' => $assignedRow]);
+                    ->update(['row' => $assignedRow, 'others' => 1]);
             }
 
             // Assign service 37 at the end using the same logic as before
@@ -2053,7 +2070,7 @@ class StaffWatchController extends Controller
                 $rows[$assignedRow][] = $service;
 
                 // Update the database with the row assignment
-                DB::table('staff_sequences')->where('id', $service->id)->update(['row' => $assignedRow]);
+                DB::table('staff_sequences')->where('id', $service->id)->update(['row' => $assignedRow, 'others' => 1]);
             }
 
             // Assign service 37 at the end using the same logic as before
@@ -2085,7 +2102,7 @@ class StaffWatchController extends Controller
                 $rows[$assignedRow][] = $service;
 
                 // Update the database with the row assignment
-                DB::table('staff_sequences')->where('id', $service->id)->update(['row' => $assignedRow]);
+                DB::table('staff_sequences')->where('id', $service->id)->update(['row' => $assignedRow, 'others' => 1]);
             }
 
 
