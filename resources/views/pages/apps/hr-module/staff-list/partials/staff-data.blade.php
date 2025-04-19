@@ -55,7 +55,7 @@
         </thead>
         <tbody>
 
-              @foreach($data as $key => $row)
+            @foreach ($data as $key => $row)
                 <tr>
                     <td>{!! $row['no'] !!}</td>
                     <td>{!! $row['picture'] !!}</td>
@@ -222,27 +222,34 @@
 
         //     });
         // });
-    $(document).ready(function() {
-        var staffList = $('#employeeTable').DataTable({
-            processing: true,
-            serverSide: false,
-            searching: true,
-            paging: true,
-            pageLength: 500,
-            lengthMenu: [
-                [10, 25, 50, 100, 500, -1],
-                [10, 25, 50, 100, 500, "All"]
-            ],
-            dom: 'lfrtip',
-            fixedHeader: true,
-            scrollX: true,
-            fixedColumns: {
-                leftColumns: 6,
-            },
-            order: []
+        $(document).ready(function() {
+            var staffList = $('#employeeTable').DataTable({
+                processing: true,
+                serverSide: false,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                initComplete: function() {
+                    const $tableWrapper = $('#employeeTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 6,
+                },
+                order: []
 
-        });
-                    // Export to CSV
+            });
+            // Export to CSV
             $('.exportCsv').on('click', function() {
                 staffList.button('.buttons-csv').trigger(); // Trigger CSV export
             });
@@ -261,6 +268,6 @@
             $('.copyToClipboard').on('click', function() {
                 staffList.button('.buttons-copy').trigger();
             });
-    });
+        });
     </script>
 @endpush

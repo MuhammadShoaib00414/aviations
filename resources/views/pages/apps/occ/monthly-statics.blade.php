@@ -387,6 +387,13 @@
                             .responseText);
                     }
                 },
+                initComplete: function() {
+                    const $tableWrapper = $('#monthlyStaticsTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Monthly-Statics",
