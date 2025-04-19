@@ -1519,7 +1519,14 @@ class StaffWatchController extends Controller
                     ->where('row', $lineSet->row)
                     ->where('date', $date)
                     ->where('airport_id', $airport_id)
+                    ->update(['row' => $rowNumber]);
             }
+        $rowNumber= $rowNumber+1;
+        DB::table('staff_sequences')->where('left_out', 1)->where('date', $date)->where('airport_id', $airport_id)->update(['row' => $rowNumber]);
+
+        $secondlineSets = StaffSequence::where('row', '!=', null)
+            ->where('date', $date)
+            ->where('others', 1)
             ->where('airport_id', $airport_id)
             ->select('row')
             ->groupBy('row')
