@@ -110,6 +110,7 @@ use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
 use App\Http\Controllers\ApiTestingController;
+use App\Http\Controllers\TrainingsAndOfficeController;
 use Illuminate\Support\Facades\DB;
 
 
@@ -1392,6 +1393,10 @@ Route::view('/choose-panel', 'pages.dashboards.choose_panel');
             //leave
 
             Route::resource('staff-roster', RosterController::class);
+            Route::get('trainings-and-office-duties', [TrainingsAndOfficeController::class, 'index']);
+
+            Route::get('roster-load-and-publish', [RosterController::class, 'RosterLoadAndPublish'])->name('roster-load-and-publish');
+
             Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
 
             Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');

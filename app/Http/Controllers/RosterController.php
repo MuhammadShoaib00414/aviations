@@ -295,9 +295,6 @@ class RosterController extends Controller
         ));
     }
 
-  
-
-
 
     public function generateReport(Request $request)
     {
@@ -605,10 +602,6 @@ class RosterController extends Controller
     }
 
 
-
-
-
-
     public function saveFlightData(Request $request)
     {
 
@@ -846,7 +839,6 @@ class RosterController extends Controller
         //     ], 500);
         // }
     }
-
 
     public function assignEmployee(Request $request)
     {
@@ -1124,8 +1116,6 @@ class RosterController extends Controller
             ], 500);
         }
     }
-
-
     public function staffSequencePublishData(Request $request)
     {
         DB::beginTransaction();
@@ -1262,7 +1252,6 @@ class RosterController extends Controller
             ], 500);
         }
     }
-
 
     public function removeEmployeeService(Request $request)
     {
@@ -1423,9 +1412,7 @@ class RosterController extends Controller
         }
     }
 
-
-
-    /**
+   /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -1436,7 +1423,6 @@ class RosterController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-
     public function getEmployeesByAirport(Request $request)
     {
         // Fetch employees where the airport_id matches the selected airport
@@ -1570,7 +1556,6 @@ class RosterController extends Controller
 
         return redirect()->back()->with('success', 'Records saved successfully!');
     }
-
     /**
      * Display the specified resource.
      */
@@ -1733,4 +1718,55 @@ class RosterController extends Controller
             'employees' => $availableEmployees
         ]);
     }
+
+    public function RosterLoadAndPublish(Request $request){
+        // Check if a key is provided in the request
+        if ($request->has('key')) {
+            try {
+                // Decrypt the key to get the original ID
+                $decryptedId = decrypt($request->query('key'));
+                
+                // Find the selected roster
+                $selectedRoster = Roster::find($decryptedId);
+                
+                // Get necessary data
+                $airports = DB::table('airports')->where('handling_airport', 1)->get();
+                $airlines = DB::table('airline')->get();
+                $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+                
+                // Staff roster
+                $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+                $groupedRosters = $rosters->where('roster_id', $decryptedId)->groupBy('employee_id');
+                
+                // Flight roster
+                $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])
+                    ->where('roster_id', $decryptedId)
+                    ->get();
+                
+                // Pass all necessary data to the view
+                return view('pages.apps.hr-module.roster-load-and-publish.index', compact(
+                    'airports',
+                    'airlines',
+                    'rosters',
+                    'groupedRosters',
+                    'groupedFlightRosters',
+                    'draftPublishedAirline',
+                    'selectedRoster'
+                ));
+            } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+                // Handle error if decryption fails
+                abort(404, 'Invalid key.');
+            }
+        }
+
+        // If no key is provided, show the initial view with dropdown
+        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+        $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+        
+        return view('pages.apps.hr-module.roster-load-and-publish.index', compact(
+            'airports',
+            'draftPublishedAirline'
+        ));
+    }
+    
 }
