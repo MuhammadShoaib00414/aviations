@@ -8,14 +8,14 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
             /*label {
-                        display: inline-block;
-                        max-width: 100%;
-                        margin-bottom: 5px;
-                        text-align: end;
-                        margin-top: 0.15rem;
-                        padding-right: 8px;
-                        font-weight: 500;
-                    }*/
+                                display: inline-block;
+                                max-width: 100%;
+                                margin-bottom: 5px;
+                                text-align: end;
+                                margin-top: 0.15rem;
+                                padding-right: 8px;
+                                font-weight: 500;
+                            }*/
 
             .highlighted-row {
                 background-color: #ffff00 !important;
@@ -1488,6 +1488,13 @@
                                 fixedColumns: {
                                     leftColumns: 2,
                                 },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#all_flights').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                },
                                 processing: true,
                                 searching: true,
                                 paging: true,
@@ -1547,6 +1554,13 @@
                             enableExport: true,
                             fixedColumns: {
                                 leftColumns: 2,
+                            },
+                            initComplete: function() {
+                                const $tableWrapper = $('#flightMessages').closest(
+                                    '.dataTables_wrapper');
+                                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                    .first(); // Use first to avoid multiple matches
+                                enableHorizontalScrollOnDrag($scrollBody);
                             },
                             processing: true,
                             searching: true,

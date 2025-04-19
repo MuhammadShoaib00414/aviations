@@ -27,27 +27,27 @@
     @can('Airline Detail A/c Type')
         <li class="nav-item-inner cursor-pointer" role="presentation">
             <a role="tab" aria-selected="true" id="subTabActype" href="#tabactype" data-bs-toggle="tab"
-               class="nav-link top-button py-0 px-2 fs-6 mt-2 active"
-               style="background:#eeeeef;border-radius: 0;margin: 4px;color: black;">
+               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active">
                 A/C Type
+                 <span class="underline"></span>
             </a>
         </li>
     @endCan
     @can('Airline Detail Sub Fleet')
-        <li class="nav-item-inner cursor-pointer" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" id="subTabSubfleet" role="tab" aria-selected="false"
-               href="#tabsubfleet" data-bs-toggle="tab"
-               style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;" tabindex="-1">
+        <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center" id="subTabSubfleet" role="tab" aria-selected="false"
+               href="#tabsubfleet" data-bs-toggle="tab" tabindex="-1">
                 Sub Fleet
+                 <span class="underline"></span>
             </a>
         </li>
     @endCan
     @can('Airline Detail A/c Registration')
-        <li class="nav-item-inner cursor-pointer" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" id="subTabRegistration" role="tab"
-               aria-selected="false" href="#tabreg" data-bs-toggle="tab"
-               style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;" tabindex="-1">
+        <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center" id="subTabRegistration" role="tab"
+               aria-selected="false" href="#tabreg" data-bs-toggle="tab" tabindex="-1">
                 A/C Registration
+                 <span class="underline"></span>
             </a>
         </li>
     @endCan
@@ -96,6 +96,13 @@
                 dom: 'lfrtip',
                 fixedColumns: {
                     leftColumns: 4
+                },
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_aircraft').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
                 },
                 ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
                 columns: [
@@ -210,6 +217,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_subfleet').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 ajax: "{{ route('admin.airport-subfleet.index', ['id' => $id]) }}",
                 columns: [{
                     data: 'DT_RowIndex',
@@ -313,6 +327,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_aircraft_registration').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 fixedHeader: true,
                 scrollX: true,
                 dom: 'lfrtip',
@@ -557,6 +578,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_other_operator').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 fixedHeader: true,
                 scrollX: true,
                 dom: 'lfrtip',

@@ -14,8 +14,6 @@
         #attendanceTable td {
             border: 1px solid #ddd !important
         }
-
-
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -27,63 +25,64 @@
     </div>
     <div class="card my-2">
 
-      <form id="filterAttendanceForm">
+        <form id="filterAttendanceForm">
 
-        <div class="card-body py-3 px-5">
-            <div class="row">
-                <h4 class="text-muted">Filter Criteria</h4>
-                <hr class="m-0">
+            <div class="card-body py-3 px-5">
+                <div class="row">
+                    <h4 class="text-muted">Filter Criteria</h4>
+                    <hr class="m-0">
 
 
-                <div class="col-lg-2 col-sm-6 mt-4  ">
-                    <label class="mb-0 ms-2">Employee</label>
-                    <select class="input  rounded h-25px" name="employee_id"  data-control="select2" >
-                        <option value="" selected>Select Employee</option>
-                        @foreach($employees as $employee)
-                            <option value="{{ $employee->id }}">{{ $employee->name }}</option>
-                        @endforeach
-                    </select>
+                    <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <label class="mb-0 ms-2">Employee</label>
+                        <select class="input  rounded h-25px" name="employee_id" data-control="select2">
+                            <option value="" selected>Select Employee</option>
+                            @foreach ($employees as $employee)
+                                <option value="{{ $employee->id }}">{{ $employee->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 mt-4  ">
+                        <label class="mb-0 ms-2">Station</label>
+                        <select class="input  rounded h-25px" name="airport_id" id="airport_id" data-control="select2">
+                            <option value="" selected>Select Airport</option>
+                            @foreach ($airports as $airport)
+                                <option value="{{ $airport->id }}">{{ $airport->icao_code }} |
+                                    {{ $airport->iata_code }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 mt-4 ">
+                        <label class="my-0 ms-2">From</label>
+                        <input class="datepicker input  rounded h-25px">
+                    </div>
+                    <div class="col-lg-2 col-sm-6 mt-4   ">
+                        <label class="my-0 ms-2">To </label>
+                        <input class="datepicker input  rounded h-25px">
+                    </div>
                 </div>
-                <div class="col-lg-2 col-sm-6 mt-4  ">
-                    <label class="mb-0 ms-2">Station</label>
-                    <select class="input  rounded h-25px" name="airport_id" id="airport_id" data-control="select2" >
-                        <option value="" selected>Select Airport</option>
-                        @foreach($airports as $airport)
-                            <option value="{{ $airport->id }}">{{ $airport->icao_code }} | {{$airport->iata_code}}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4 ">
-                    <label class="my-0 ms-2">From</label>
-                    <input class="datepicker input  rounded h-25px">
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4   ">
-                    <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px">
-                </div>
+
             </div>
-
-        </div>
-        <div class="card-footer p-3">
-            <div class="col-sm-12 mt-1 ">
-                <div class="d-flex justify-content-end pe-6">
-                    <button type="submit"
+            <div class="card-footer p-3">
+                <div class="col-sm-12 mt-1 ">
+                    <div class="d-flex justify-content-end pe-6">
+                        <button type="submit"
                             class="submitButton resetForm h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
-                        Reset
-                        <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit"
+                            Reset
+                            <i class="fa-refresh  fa-solid"></i> </button>
+                        <button type="submit"
                             class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
-                        Search <i class="fa-search  fa-solid"></i>
-                    </button>
+                            Search <i class="fa-search  fa-solid"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-      </form>
+        </form>
     </div>
     <div class="row-mt-2">
         <div class="add-button col-12 col-lg-2 text-md-start ps-5">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#manualEntry">
+                data-bs-target="#manualEntry">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Manual Entry
             </button>
@@ -91,53 +90,53 @@
     </div>
     <div class="row mt-2">
 
-        {{--        <div class="col-sm-5 mt-1 pe-4">--}}
-        {{--            <div class="d-flex justify-content-end exportBtns">--}}
-        {{--                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"--}}
-        {{--                    data-kt-menu-placement="bottom-end">--}}
-        {{--                    <i class="ki-duotone ki-exit-up fs-2">--}}
-        {{--                        <span class="path1"></span>--}}
-        {{--                        <span class="path2"></span>--}}
-        {{--                    </i>--}}
-        {{--                    Export--}}
-        {{--                </button>--}}
-        {{--                <div id="kt_datatable_export_menu"--}}
-        {{--                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"--}}
-        {{--                    data-kt-menu="true">--}}
-        {{--                    <div class="menu-item px-3">--}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>--}}
-        {{--                    </div>--}}
-        {{--                    <div class="menu-item px-3">--}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>--}}
-        {{--                    </div>--}}
-        {{--                    <div class="menu-item px-3">--}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>--}}
-        {{--                    </div>--}}
-        {{--                    <div class="menu-item px-3">--}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>--}}
-        {{--                    </div>--}}
-        {{--                </div>--}}
-        {{--            </div>--}}
-        {{--        </div>--}}
+        {{--        <div class="col-sm-5 mt-1 pe-4"> --}}
+        {{--            <div class="d-flex justify-content-end exportBtns"> --}}
+        {{--                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" --}}
+        {{--                    data-kt-menu-placement="bottom-end"> --}}
+        {{--                    <i class="ki-duotone ki-exit-up fs-2"> --}}
+        {{--                        <span class="path1"></span> --}}
+        {{--                        <span class="path2"></span> --}}
+        {{--                    </i> --}}
+        {{--                    Export --}}
+        {{--                </button> --}}
+        {{--                <div id="kt_datatable_export_menu" --}}
+        {{--                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" --}}
+        {{--                    data-kt-menu="true"> --}}
+        {{--                    <div class="menu-item px-3"> --}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a> --}}
+        {{--                    </div> --}}
+        {{--                    <div class="menu-item px-3"> --}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a> --}}
+        {{--                    </div> --}}
+        {{--                    <div class="menu-item px-3"> --}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a> --}}
+        {{--                    </div> --}}
+        {{--                    <div class="menu-item px-3"> --}}
+        {{--                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a> --}}
+        {{--                    </div> --}}
+        {{--                </div> --}}
+        {{--            </div> --}}
+        {{--        </div> --}}
     </div>
     <div class="data-table table-responsive">
         <div id="airline-service-container">
             <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
                 <thead>
-                <tr>
-                    <th class="text-center align-middle text-nowrap px-5">No</th>
-                    <th class="text-center align-middle text-nowrap px-5">Date</th>
-                    <th class="text-center align-middle text-nowrap px-5">Day</th>
-                    <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                    <th class="text-center align-middle text-nowrap px-5">Station</th>
-                    <th class="text-center align-middle text-nowrap px-5">Clock In</th>
-                    <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
-                    <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
-                    <th class="text-center align-middle text-nowrap px-5">Updated By</th>
-                    <th class="text-center align-middle text-nowrap px-5">Updated At</th>
-                    <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
-                    <th class="text-center align-middle text-nowrap px-5">Action</th>
-                </tr>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Date</th>
+                        <th class="text-center align-middle text-nowrap px-5">Day</th>
+                        <th class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                        <th class="text-center align-middle text-nowrap px-5">Station</th>
+                        <th class="text-center align-middle text-nowrap px-5">Clock In</th>
+                        <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
+                        <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
+                        <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+                        <th class="text-center align-middle text-nowrap px-5">Updated At</th>
+                        <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
+                        <th class="text-center align-middle text-nowrap px-5">Action</th>
+                    </tr>
                 </thead>
                 <tbody>
 
@@ -147,7 +146,7 @@
         </div>
     </div>
     <div class="modal fade" id="manualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -156,7 +155,7 @@
                         Manual Entry
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -168,9 +167,10 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Employee</label>
                                 <div class="input-group">
-                                    <select class="input  rounded h-25px employee_id" name="employee_id" id="employee_id" data-control="select2" >
+                                    <select class="input  rounded h-25px employee_id" name="employee_id"
+                                        id="employee_id" data-control="select2">
                                         <option value="" selected>Select Employee</option>
-                                        @foreach($employees as $employee)
+                                        @foreach ($employees as $employee)
                                             <option value="{{ $employee->id }}">{{ $employee->name }}</option>
                                         @endforeach
                                     </select>
@@ -192,13 +192,14 @@
                             <div class="col-sm-6 d-flex mt-4">
                                 <label class="w-125px">Clock In</label>
                                 <div class="input-group w-80px">
-                                    <input class="input  rounded h-25px input-field date_time w-80px" name="clock_in" >
+                                    <input class="input  rounded h-25px input-field date_time w-80px" name="clock_in">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-4">
                                 <label class="w-150px text-end pe-10">Clock Out</label>
                                 <div class="input-group w-80px">
-                                    <input class="input  rounded h-25px input-field date_time w-80px" name="clock_out">
+                                    <input class="input  rounded h-25px input-field date_time w-80px"
+                                        name="clock_out">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -210,7 +211,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Remarks</label>
                                 <div class="input-group">
-                                    <textarea class=" input  rounded " name="remarks" ></textarea>
+                                    <textarea class=" input  rounded " name="remarks"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -218,7 +219,7 @@
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="submit"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                                 class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
@@ -227,7 +228,7 @@
     </div>
 
     <div class="modal fade" id="editmanualEntry" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -236,7 +237,7 @@
                         Edit Manual Entry
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -251,9 +252,10 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Employee</label>
                                 <div class="input-group">
-                                    <select class="input  rounded h-25px employee_id"  id="emp_id" data-control="select2" >
+                                    <select class="input  rounded h-25px employee_id" id="emp_id"
+                                        data-control="select2">
                                         <option value="" selected>Select Employee</option>
-                                        @foreach($employees as $employee)
+                                        @foreach ($employees as $employee)
                                             <option value="{{ $employee->id }}">{{ $employee->name }}</option>
                                         @endforeach
                                     </select>
@@ -269,7 +271,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Date</label>
                                 <div class="input-group">
-                                    <input class="datetimepicker-input bg-transparent w-100 rounded h-25px" id="date">
+                                    <input class="datetimepicker-input bg-transparent w-100 rounded h-25px"
+                                        id="date">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-4">
@@ -300,7 +303,7 @@
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="button"
-                                class="submitButton h-30px updateAttendance submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="submitButton h-30px updateAttendance submitButton-green d-flex justify-content-between align-items-center">Save<i
                                 class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
@@ -308,7 +311,7 @@
         </div>
     </div>
     <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -317,7 +320,7 @@
                         Attendance Info
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -343,7 +346,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <div class="table-responsive">
                                 <table class="table tableStandard">
-                                    <tr >
+                                    <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
                                         <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
                                     </tr>
@@ -367,7 +370,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <div class="table-responsive">
                                 <table class="table tableStandard">
-                                    <tr >
+                                    <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
                                         <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
                                     </tr>
@@ -390,9 +393,9 @@
 
     @push('scripts')
         <script>
-            $(document).ready(function () {
+            $(document).ready(function() {
 
-                $('#manualEntry').on('shown.bs.modal', function () {
+                $('#manualEntry').on('shown.bs.modal', function() {
                     $('#employee_id').select2({
                         dropdownParent: $('#manualEntry'),
                         placeholder: "Select Employee",
@@ -410,7 +413,7 @@
                 });
 
                 var attendanceTable
-                attendanceTable =  $('#attendanceTable').DataTable({
+                attendanceTable = $('#attendanceTable').DataTable({
                     processing: true,
                     searching: true,
                     paging: true,
@@ -421,7 +424,13 @@
                     ],
                     fixedHeader: true,
                     scrollX: true,
-
+                    initComplete: function() {
+                        const $tableWrapper = $('#attendanceTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                 });
 
                 // Filter Data
@@ -467,7 +476,7 @@
                             from_date: fromDate,
                             to_date: toDate
                         },
-                        success: function (response) {
+                        success: function(response) {
                             $('#airline-service-container').html(response.html);
 
                             // Destroy existing DataTable instance if it exists
@@ -493,8 +502,7 @@
                                 },
                                 ordering: true,
                                 order: [],
-                                columnDefs: [
-                                    {
+                                columnDefs: [{
                                         targets: 0,
                                         orderable: false
                                     },
@@ -503,16 +511,19 @@
                                         orderable: true
                                     }
                                 ],
-                                // Remove rowGroup as it's not compatible with your current structure
-                                // drawCallback: function(settings) {
-                                //     // Apply styling to summary rows
-                                //     $('#attendanceTable tr.summary-row').addClass('oceanBg text-light');
-                                // }
+                                initComplete: function() {
+                                    const $tableWrapper = $('#attendanceTable').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find(
+                                            '.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                }
                             });
 
 
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error("AJAX Error: ", error);
                         }
                     });
@@ -528,8 +539,10 @@
                             type: 'GET',
                             success: function(response) {
                                 if (response.airport_id && response.iata) {
-                                    $('input[name="iata"]').val(response.iata); // Show IATA in input field
-                                    $('input[name="airport_id"]').val(response.airport_id); // Store ID in hidden field
+                                    $('input[name="iata"]').val(response
+                                        .iata); // Show IATA in input field
+                                    $('input[name="airport_id"]').val(response
+                                        .airport_id); // Store ID in hidden field
                                 } else {
                                     $('input[name="iata"]').val('No airport assigned');
                                     $('input[name="airport_id"]').val('');
@@ -553,10 +566,10 @@
 
                     let formData = $(this).serialize();
                     $.ajax({
-                        url: 'attendance_manual_entry' ,
+                        url: 'attendance_manual_entry',
                         type: "POST",
-                        data: formData ,
-                        success: function (response) {
+                        data: formData,
+                        success: function(response) {
                             if (response.success) {
                                 $('#addform')[0].reset();
                                 $('#manualEntry').modal('hide');
@@ -566,7 +579,7 @@
                                 alert('Error store attendance!');
                             }
                         },
-                        error: function () {
+                        error: function() {
                             alert('Error processing request.');
                         }
 
@@ -574,7 +587,7 @@
                 });
 
                 // Edit Model
-                $(document).on('click', '.editAttendanceBtn', function () {
+                $(document).on('click', '.editAttendanceBtn', function() {
                     var id = $(this).data('id');
 
                     // Fetch the data using AJAX
@@ -582,7 +595,7 @@
                         url: '/attendance/edit/' + id,
                         type: 'GET',
 
-                        success: function (response) {
+                        success: function(response) {
 
                             // Populate modal fields
                             $('#attendance_id').val(response.id);
@@ -597,13 +610,13 @@
                             // Open the modal
                             $('#editmanualEntry').modal('show');
                         },
-                        error: function () {
+                        error: function() {
                             alert('Error fetching data!');
                         }
                     });
                 });
 
-                $(document).on('click', '.updateAttendance', function () {
+                $(document).on('click', '.updateAttendance', function() {
                     var id = $('#attendance_id').val();
                     var employee_id = $('#emp_id').val();
                     var station_id = $('#airport_id').val();
@@ -614,12 +627,12 @@
                     var remarks = $('#remarks').val();
 
                     $.ajax({
-                        url: '/attendance/update' ,
+                        url: '/attendance/update',
                         type: 'POST',
                         data: {
                             _token: '{{ csrf_token() }}',
-                            id  :  id,
-                            employee_id : employee_id,
+                            id: id,
+                            employee_id: employee_id,
                             station_id: station_id,
                             date: date,
                             clock_in: clock_in,
@@ -627,7 +640,7 @@
                             reason: reason,
                             remarks: remarks
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#editmanualEntry').modal('hide');
                                 $('#flash-message-container').html(response.flasher);
@@ -636,29 +649,29 @@
                                 alert('Error updating operator!');
                             }
                         },
-                        error: function () {
+                        error: function() {
                             alert('Error processing request.');
                         }
                     });
                 });
 
 
-                $(document).on('click', '.delAttendanceBtn', function () {
+                $(document).on('click', '.delAttendanceBtn', function() {
                     var id = $(this).data('id');
                     if (confirm('Are you sure you want to delete this record?')) {
                         $.ajax({
                             url: '/attendance/delete/' + id,
                             type: 'GET',
-                            success: function (response) {
+                            success: function(response) {
                                 if (response.success) {
                                     $('#flash-message-container').html(response.flasher);
                                     location.reload();
-                                }else{
+                                } else {
                                     alert('Error deleting record!');
                                 }
 
                             },
-                            error: function () {
+                            error: function() {
                                 alert('Error deleting record!');
                             }
                         });
@@ -670,4 +683,3 @@
     @endpush
 
 </x-default-layout>
-
