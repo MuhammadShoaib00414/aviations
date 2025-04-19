@@ -13,6 +13,7 @@
                 margin-top: 0.15rem;
                 font-weight: 500;
             }
+
             .input:focus~label,
             input:valid~label,
             select:valid~label,
@@ -784,16 +785,17 @@
                 loadFlights();
 
                 var flightColumns = [{
-                    "data": null,
-        "title": "Airline",
-        className: "p-2 text-center",
-        "render": function (data) {
-            var url = "/storage/airline_img/" + data.logo;
-            var airlineUrl = "/admin/airline-list?id=" + data.id + "&mode=edit"; // Adjust as needed
+                        "data": null,
+                        "title": "Airline",
+                        className: "p-2 text-center",
+                        "render": function(data) {
+                            var url = "/storage/airline_img/" + data.logo;
+                            var airlineUrl = "/admin/airline-list?id=" + data.id +
+                                "&mode=edit"; // Adjust as needed
 
-            return '<a target="_blank" href="' + airlineUrl + '">' +
-                   '<img class="w-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
-                   '</a>';
+                            return '<a target="_blank" href="' + airlineUrl + '">' +
+                                '<img class="w-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
+                                '</a>';
                         }
                     },
                     {
@@ -962,6 +964,13 @@
                                 fixedColumns: {
                                     leftColumns: 2,
                                 },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#departure_all').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                },
                                 buttons: [{
                                         extend: 'excelHtml5',
                                         title: () => "Flight-Tracker-Departure",
@@ -1044,6 +1053,13 @@
                                 enableExport: true,
                                 fixedColumns: {
                                     leftColumns: 2,
+                                },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#arrival_all').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
                                 },
                                 processing: true,
                                 searching: true,
@@ -1128,6 +1144,13 @@
                                 enableExport: true,
                                 fixedColumns: {
                                     leftColumns: 2,
+                                },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#all_flights').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
                                 },
                                 processing: true,
                                 searching: true,
@@ -1246,6 +1269,13 @@
                             fixedColumns: {
                                 leftColumns: 2,
                             },
+                            initComplete: function() {
+                                    const $tableWrapper = $('#flightMessages').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                },
                             buttons: [{
                                     extend: 'excelHtml5',
                                     title: () => "Flight-Messages",

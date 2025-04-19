@@ -1,8 +1,8 @@
 <ul class="nav nav-tabs nav-line-tabs ps-6" role="tablist">
     <li class="nav-item-inner cursor-pointer" role="presentation">
         <a role="tab" aria-selected="true" href="#byStation_all" data-bs-toggle="tab"
-           class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active"
-           tabindex="-1"> All
+            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active" tabindex="-1">
+            All
             <span class="underline"></span>
         </a>
     </li>
@@ -10,7 +10,7 @@
     @foreach ($airports as $id => $iata_code)
         <li class="nav-item-inner cursor-pointer ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative filter-airport"
-               role="tab" aria-selected="false" data-id="{{ $id }}">
+                role="tab" aria-selected="false" data-id="{{ $id }}">
                 {{ $iata_code }}
                 <span class="underline"></span>
             </a>
@@ -20,10 +20,9 @@
 
 </ul>
 <div class="tab-content mb-2">
-    <div class="tab-pane fade show active" id="byStation_all" role="tabpanel"
-         aria-labelledby="flightsTab-tab">
-         <div class="row">
-             <div class="col mt-1">
+    <div class="tab-pane fade show active" id="byStation_all" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="row">
+            <div class="col mt-1">
                 <div class="d-flex justify-content-end exportBtns pe-0">
                     @can('Staff Export')
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -55,28 +54,29 @@
                     @endCan
                 </div>
             </div>
-         </div>
-         <div class="data-table table-responsive  ">
-            <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable" id="byStationEmployeeTable">
+        </div>
+        <div class="data-table table-responsive  ">
+            <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable"
+                id="byStationEmployeeTable">
                 <thead class="text-center">
-                <tr>
-                    <th style="line-height:2" class="text-dark px-3">No</th>
-                    <th style="line-height:2" class="text-dark px-5">Picture</th>
-                    <th style="line-height:2" class="text-dark px-5" nowrap="nowrap">First Name</th>
-                    <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Last Name</th>
-                    <th style="line-height:2" class="text-dark px-5">Location</th>
-                    <th style="line-height:2" class="text-dark px-5">Station</th>
-                    <th style="line-height:2" class="text-dark px-5">Company</th>
-                    <th style="line-height:2" class="text-dark px-5">Department</th>
-                    <th style="line-height:2" class="text-dark px-5">Position</th>
-                    <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Staff No</th>
-                    <th style="line-height:2" class="text-dark px-5">Email</th>
-                    <th style="line-height:2" class="text-dark px-5">DOJ</th>
-                    <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Min Hrs</th>
-                    <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Max Hrs</th>
-                    <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Annual Leave</th>
-                    <th style="line-height:2" class="text-dark px-5">Actions</th>
-                </tr>
+                    <tr>
+                        <th style="line-height:2" class="text-dark px-3">No</th>
+                        <th style="line-height:2" class="text-dark px-5">Picture</th>
+                        <th style="line-height:2" class="text-dark px-5" nowrap="nowrap">First Name</th>
+                        <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Last Name</th>
+                        <th style="line-height:2" class="text-dark px-5">Location</th>
+                        <th style="line-height:2" class="text-dark px-5">Station</th>
+                        <th style="line-height:2" class="text-dark px-5">Company</th>
+                        <th style="line-height:2" class="text-dark px-5">Department</th>
+                        <th style="line-height:2" class="text-dark px-5">Position</th>
+                        <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Staff No</th>
+                        <th style="line-height:2" class="text-dark px-5">Email</th>
+                        <th style="line-height:2" class="text-dark px-5">DOJ</th>
+                        <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Min Hrs</th>
+                        <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Max Hrs</th>
+                        <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Annual Leave</th>
+                        <th style="line-height:2" class="text-dark px-5">Actions</th>
+                    </tr>
 
                 </thead>
                 <tbody>
@@ -94,7 +94,7 @@
 
         var byStationEmployeeTable;
 
-        $(document).on('click', '#byStationTab', function () {
+        $(document).on('click', '#byStationTab', function() {
             initializeByStationEmployeeDataTable();
         });
 
@@ -112,6 +112,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#byStationEmployeeTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -119,13 +126,13 @@
                     leftColumns: 4
                 },
                 buttons: [{
-                    extend: 'excelHtml5',
-                    title: () => "Staff-List-By-Station",
-                    filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
-                    exportOptions: {
-                        columns: ':visible'
-                    }
-                },
+                        extend: 'excelHtml5',
+                        title: () => "Staff-List-By-Station",
+                        filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
                     {
                         extend: 'csvHtml5',
                         text: 'CSV',
@@ -237,7 +244,7 @@
             });
         }
 
-        $(document).on('click', '.filter-airport', function () {
+        $(document).on('click', '.filter-airport', function() {
             var airportId = $(this).data('id'); // Get airport ID
 
             $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
@@ -246,7 +253,7 @@
 
             initializeByStationEmployeeDataTable(airportId); // Call function
         });
-        $(document).on('click', '[href="#byStation_all"]', function () {
+        $(document).on('click', '[href="#byStation_all"]', function() {
             $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
 
             $(this).addClass('active').attr('aria-selected', 'true');
@@ -278,9 +285,5 @@
         $('.copyToClipboard2').on('click', function() {
             byStationEmployeeTable.button('.buttons-copy').trigger();
         });
-
-
-
     </script>
 @endpush
-
