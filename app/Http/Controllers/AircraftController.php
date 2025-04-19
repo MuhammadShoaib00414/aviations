@@ -665,12 +665,25 @@ class AircraftController extends Controller
             }
 
             $iata =  'AA';
-            $aircraft_reg = $row['A'];
+
+           // Replace - with empty string  N-266JB to this N266JB
+//            $aircraft_name = $row['A'];
+//            $aircraft_reg = str_replace('-', '', $aircraft_name);
+//            $aircraft_reg = strtoupper($aircraft_reg);
+
+
+//            // convert  N266JB to this N-266JB
+            $aircraft_reg = $row['A']; // Example: "N266JB"
+            $aircraft_name = str_replace('-', '', $aircraft_reg);
+            $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
+
+//            dd($aircraft_reg,$aircraft_name);
+
+
+
             $aircraft_type = $row['B'];
             $cabin_configuration = $row['C'];
             $date_registered = $row['D'];
-
-
 
 
 
@@ -746,10 +759,12 @@ class AircraftController extends Controller
                 [
                     'prefix_id' => $air_prefix_reg,
                     'name' => $aircraft_reg,
+                    'iata_code' => $aircraft_reg,
+                    'icao_code' => $aircraft_name,
                     'airline_id' => $airline_id,
                     'date_registered' => $date_registered,
                     'aircraft_type_id' => $aircraft_type_check->id,
-                    'mvt_name' => $aircraft_reg,
+                    'mvt_name' => $aircraft_name,
                     'config_a' => $config_a,
                     'config_c' => $config_c,
                     'config_w' => $config_w,
