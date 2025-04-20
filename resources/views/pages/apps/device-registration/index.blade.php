@@ -2,6 +2,9 @@
     @section('title')
         Device Registration
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -57,10 +60,7 @@
             @endcan
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
+
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
@@ -94,7 +94,7 @@
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="devicesTable">
                     <thead>
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -112,7 +112,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        {{-- <tr>
                             <td class="">1</td>
                             <td class="">Jane Moris</td>
                             <td class="">Techno Camon 19</td>
@@ -132,7 +132,7 @@
                                     <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
                                 </div>
                             </td>
-                        </tr>
+                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -140,10 +140,6 @@
         <div class="tab-pane fade" id="PendingDevices" role="tabpanel">
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
@@ -177,7 +173,7 @@
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="pendingDevicesTable">
                     <thead>
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -194,7 +190,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        {{-- <tr>
                             <td class="">1</td>
                             <td class="">Jane Moris</td>
                             <td class="">Techno Camon 19</td>
@@ -231,7 +227,7 @@
                                     <button class="deleteBtn rounded-end h-20px">Reject</button>
                                 </div>
                             </td>
-                        </tr>
+                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -239,10 +235,6 @@
         <div class="tab-pane fade" id="TemporaryDevices" role="tabpanel">
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
@@ -276,7 +268,7 @@
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="temporaryDevicesTable">
                     <thead>
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -294,7 +286,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        {{-- <tr>
                             <td class="">1</td>
                             <td class="">Jane Moris</td>
                             <td class="">Techno Camon 19</td>
@@ -335,7 +327,7 @@
                                     <button class="deleteBtn rounded-end h-20px">Cancel</button>
                                 </div>
                             </td>
-                        </tr>
+                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -343,10 +335,6 @@
         <div class="tab-pane fade" id="RejectedDevices" role="tabpanel">
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                            placeholder="Search">
-                    </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
@@ -380,7 +368,7 @@
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="rejectedDevicesTable">
                     <thead>
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -397,7 +385,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        {{-- <tr>
                             <td class="">1</td>
                             <td class="">Jane Moris</td>
                             <td class="">Techno Camon 19</td>
@@ -430,7 +418,7 @@
                                     <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
                                 </div>
                             </td>
-                        </tr>
+                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -580,4 +568,272 @@
             </div>
         </div>
     </div>
+    @push('scripts')
+        <script>
+            $('#devicesTable').DataTable({
+                ajax: '/user-devices?status=approved',
+                processing: true,
+                serverSide: false,
+                columns: [{
+                        data: 'id'
+                    },
+                    {
+                        data: 'user_name'
+                    },
+                    {
+                        data: 'device_name'
+                    },
+                    {
+                        data: 'device_fingerprint'
+                    },
+                    {
+                        data: 'device_type'
+                    },
+                    {
+                        data: 'device_status',
+                        render: function(data, type, row) {
+                            return `
+                            <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
+                            <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
+                            <option value="Active" ${data === 'Active' ? 'selected' : ''}>Active</option>
+                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                            </select>
+                            `;
+                        }
+                    },
+                    {
+                        data: 'approved_by'
+                    },
+                    {
+                        data: 'approved_at'
+                    },
+                    {
+                        data: 'actions',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $('#pendingDevicesTable').DataTable({
+                ajax: '/user-devices?status=pending',
+                processing: true,
+                serverSide: false,
+                columns: [{
+                        data: 'id'
+                    },
+                    {
+                        data: 'user_name'
+                    },
+                    {
+                        data: 'device_name'
+                    },
+                    {
+                        data: 'device_fingerprint'
+                    },
+                    {
+                        data: 'device_type'
+                    },
+                    {
+                        data: 'updated_by'
+                    },
+                    // { data: 'requested_at' },
+                    {
+                        data: 'approved_at'
+                    },
+                    {
+                        data: 'actions',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $('#temporaryDevicesTable').DataTable({
+                ajax: '/user-devices?status=temporary',
+                processing: true,
+                serverSide: false,
+                columns: [{
+                        data: 'id'
+                    },
+                    {
+                        data: 'user_name'
+                    },
+                    {
+                        data: 'device_name'
+                    },
+                    {
+                        data: 'device_fingerprint'
+                    },
+                    {
+                        data: 'device_type'
+                    },
+                    {
+                        data: 'updated_by'
+                    },
+                    {
+                        data: 'requested_at'
+                    },
+                    {
+                        data: 'approved_at'
+                    },
+
+                    {
+                        data: 'actions',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $('#rejectedDevicesTable').DataTable({
+                ajax: '/user-devices?status=rejected',
+                processing: true,
+                serverSide: false,
+                columns: [{
+                        data: 'id'
+                    },
+                    {
+                        data: 'user_name'
+                    },
+                    {
+                        data: 'device_name'
+                    },
+                    {
+                        data: 'device_fingerprint'
+                    },
+                    {
+                        data: 'device_type'
+                    },
+                    {
+                        data: 'approved_by'
+                    },
+                    {
+                        data: 'rejected_at'
+                    },
+                    {
+                        data: 'actions',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+
+            $(document).on('click', '.restoreBtn', function() {
+                let id = $(this).data('id');
+
+                $.ajax({
+                    url: `/devices/${id}/restore`,
+                    method: 'POST',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        // alert(response.message);
+                        $('#flash-message-container').html(response.flasher);
+
+                        $('#rejectedDevicesTable').DataTable().ajax.reload();
+                        $('#pendingDevicesTable').DataTable().ajax.reload();
+                        $('#devicesTable').DataTable().ajax.reload();
+
+                    },
+                    error: function(xhr) {
+                        alert(xhr.responseJSON.message || 'Something went wrong');
+                    }
+                });
+            });
+
+            $(document).on('click', '.registerBtn', function() {
+                const id = $(this).data('id');
+
+                if (!confirm('Are you sure you want to approve this device?')) return;
+
+                $.ajax({
+                    url: '/devices/' + id + '/approve',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+                        $('#rejectedDevicesTable').DataTable().ajax.reload();
+                        $('#pendingDevicesTable').DataTable().ajax.reload();
+                        $('#devicesTable').DataTable().ajax.reload();
+                    },
+                    error: function() {
+                        alert('Failed to approve device');
+                    }
+                });
+            });
+
+
+            $(document).on('click', '.rejectBtn', function() {
+                const id = $(this).data('id');
+
+                if (confirm('Are you sure you want to reject this device?')) {
+                    $.ajax({
+                        url: `/devices/${id}/reject`,
+                        method: 'POST',
+                        data: {
+                            _token: $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            // alert(response.message);
+                            $('#flash-message-container').html(response.flasher);
+
+                            $('#rejectedDevicesTable').DataTable().ajax.reload();
+                            $('#pendingDevicesTable').DataTable().ajax.reload();
+                            $('#devicesTable').DataTable().ajax.reload();
+                        },
+                        error: function(xhr) {
+                            alert(xhr.responseJSON.message || 'Something went wrong.');
+                        }
+                    });
+                }
+            });
+
+            $(document).on('click', '.softDeleteBtn', function() {
+                const id = $(this).data('id');
+
+                if (confirm('Are you sure you want to delete this device?')) {
+                    $.ajax({
+                        url: `/devices/${id}`,
+                        method: 'DELETE',
+                        data: {
+                            _token: $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            // alert(response.message);
+                            $('#flash-message-container').html(response.flasher);
+
+                            $('#devicesTable').DataTable().ajax.reload();
+                        },
+                        error: function(xhr) {
+                            alert(xhr.responseJSON.message || 'Error occurred');
+                        }
+                    });
+                }
+            });
+
+            $(document).on('change', '.assignedDropdown', function() {
+                let status = $(this).val();
+                let id = $(this).data('id');
+
+                $.ajax({
+                    url: '/update-device-status', // your backend route
+                    type: 'POST',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                        id: id,
+                        status: status
+                    },
+                    success: function(res) {
+                        $('#flash-message-container').html(res.flasher);
+
+                        // toastr.success('Status updated successfully');
+                    },
+                    error: function(err) {
+                        toastr.error('Something went wrong');
+                    }
+                });
+            });
+        </script>
+    @endpush
 </x-default-layout>

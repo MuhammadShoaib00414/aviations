@@ -18,7 +18,13 @@ class EnsureDeviceIsApproved
         }
 
         // Check if user has approved device (adjust as needed)
-        $deviceApproved = UserDevice::where('user_id',$user->id)->where('device_fingerprint', session('fingerprint'))->where('device_approved', true)->exists();
+        // $deviceApproved = UserDevice::where('user_id',$user->id)->where('device_fingerprint', session('fingerprint'))->where('device_approved', true)->exists();
+        $deviceApproved = UserDevice::where('user_id', $user->id)
+        ->where('device_fingerprint', session('fingerprint'))
+        ->where('device_approved', true)
+        ->where('device_status', 'Active')
+        ->exists();
+    
         // Allow /choose-panel page if device is NOT approved
         if (!$deviceApproved && $request->is('choose-panel')) {
             return $next($request);

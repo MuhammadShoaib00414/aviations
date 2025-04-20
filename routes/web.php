@@ -80,7 +80,6 @@ use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 
-use App\Http\Controllers\FingerprintTestController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
@@ -200,13 +199,6 @@ use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 //         print_r($flights);
 //         echo "</pre>";
 //     });
-Route::get('/fingerprint-test', [FingerprintTestController::class, 'show'])
-     ->name('fingerprint.test');
-     
-Route::post('/check-fingerprint', [FingerprintTestController::class, 'check'])
-     ->name('fingerprint.check');
-
-
      
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
@@ -440,7 +432,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     // Route::view('/choose-panel', 'pages.dashboards.choose_panel')->middleware(['auth', 'verified']);
     Route::get('/choose-panel', function () {
         $user = auth()->user();
-    
+        
         $deviceApproved = UserDevice::where('user_id', $user->id)
             ->where('device_fingerprint', session('fingerprint'))
             ->where('device_approved', true)
@@ -451,6 +443,13 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::post('/register-device', [DeviceController::class, 'requestRegistration'])->name('device.request')->middleware('auth');
 
     Route::middleware(['auth', 'verified', 'device.approved'])->group(function () {
+        Route::post('/update-device-status', [DeviceController::class, 'updateStatus']);
+        Route::delete('/devices/{id}', [DeviceController::class, 'destroy'])->name('devices.destroy');
+        Route::post('/devices/{id}/reject', [DeviceController::class, 'reject'])->name('devices.reject');
+        Route::post('/devices/{id}/restore', [DeviceController::class, 'restore'])->name('devices.restore');
+        Route::post('/devices/{id}/approve', [DeviceController::class, 'approve']);
+        
+        Route::get('/user-devices', [DeviceController::class, 'DeviceRequest']);
 
         Route::get('/read-pdf', [PDFController::class, 'processPDF']);
         Route::get('/test-read-pdf', [PDFController::class, 'testReadPdf']);

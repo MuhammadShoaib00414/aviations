@@ -42,11 +42,6 @@
                     </button>
                 </div>
         </div>
-        <div class="mt-3">
-            <a href="{{ route('fingerprint.test') }}" class="btn btn-sm btn-outline-info">
-                Test Device Fingerprint
-            </a>
-        </div>
     </div>
     <div class="modal fade" id="registerNow" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
