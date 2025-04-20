@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\Registered;
 use App\Providers\RouteServiceProvider;
+use App\Services\DeviceFingerprintService;
 
 class RegisteredUserController extends Controller
 {
@@ -56,4 +57,21 @@ class RegisteredUserController extends Controller
 
         return redirect(RouteServiceProvider::HOME);
     }
+
+    public function register(Request $request)
+{
+    // ... normal registration
+    
+    $fingerprint = app(DeviceFingerprintService::class)->createFingerprint($request);
+    dd($fingerprint);
+    // $user->update([
+    //     'device_fingerprint' => $fingerprint,
+    //     'device_approved' => false, // Wait for admin approval
+    //     'device_name' => $request->input('device_name', 'Unknown Device')
+    // ]);
+    
+    // Notify admin to approve device
+}
+
+
 }
