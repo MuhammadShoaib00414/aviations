@@ -212,7 +212,8 @@
                                                     </a>
                                                 @endcan
                                                 @can('Department Edit')
-                                                        <button type="button" class="editBtn depEditBtn h-25px w-65px" data-id="{{$department->id }}">Edit</button>
+                                                    <button type="button" class="editBtn depEditBtn h-25px w-65px"
+                                                        data-id="{{ $department->id }}">Edit</button>
                                                 @endcan
                                                 @if ($department->sub_department)
                                                     <button type="button" class="bg-primary-active text-white border-0"
@@ -272,7 +273,8 @@
                                                             method="POST">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger  btn-sm">Delete</button>
+                                                            <button type="submit"
+                                                                class="btn btn-danger  btn-sm">Delete</button>
                                                         </form>
                                                         <!-- Cancel button -->
                                                         <button type="button" class="btn btn-secondary  btn-sm"
@@ -896,8 +898,8 @@
                     </div>
                     <div class="col-sm-5 mt-1 ">
                         <div class="d-flex justify-content-end exportBtns">
-                            <button type="button" class="btn btn-primary btn-sm w-95px"
-                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-exit-up fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
@@ -1359,91 +1361,83 @@
 
 
 
-    <div class="modal fade" id="editDepartment" tabindex="-1" role="dialog" aria-labelledby="editDepartmentLabel" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content bg-light">
-                        <form id="editdepartmentrForm">
-                            @csrf
+    <div class="modal fade" id="editDepartment" tabindex="-1" role="dialog" aria-labelledby="editDepartmentLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <form id="editdepartmentrForm">
+                    @csrf
 
-                            <input type="hidden" id="dep_id">
-                        <div class="modal-header darkbluebg text-white px-2 py-0">
-                            <h5 class="modal-title fs-6 text-white fw-light">
-                                <img class="py-2 px-1"
-                                     src="{{ asset('assets/media/modal-icon.png') }}"
-                                     height="35px">
-                                Edit Department
-                            </h5>
-                            <button type="button"
-                                    class="close w-30px rounded-circle deleteBtn"
-                                    data-bs-dismiss="modal" aria-label="Close">
-                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                            </button>
-                        </div>
-                        <div class="modal-body py-2">
-                            <div class="row">
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-175px">Name</label>
-                                    <div class="input-group w-75">
+                    <input type="hidden" id="dep_id">
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-light">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Edit Department
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Name</label>
+                                <div class="input-group w-75">
 
-                                        <input type="text" class="input rounded"
-                                               id="name" name="name">
-                                    </div>
+                                    <input type="text" class="input rounded" id="name" name="name">
                                 </div>
+                            </div>
 
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-175px">abbr</label>
-                                    <div class="input-group w-75">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">abbr</label>
+                                <div class="input-group w-75">
 
-                                        <input type="text" class="input rounded"
-                                               id="abbr" name="abbr">
-                                    </div>
+                                    <input type="text" class="input rounded" id="abbr" name="abbr">
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Library</label>
-                                    <div class="input-group w-25px ps-2">
-                                        <input class="input rounded h-20px w-20px"
-                                               type="checkbox" id="library" name="library">
-                                    </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px">Library</label>
+                                <div class="input-group w-25px ps-2">
+                                    <input class="input rounded h-20px w-20px" type="checkbox" id="library"
+                                        name="library">
                                 </div>
+                            </div>
 
 
 
-                                <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4">
 
-                                    <label class="w-150px" for="sub_department">Sub
-                                        Department</label>
-                                    <div class="input-group w-25px ps-2">
+                                <label class="w-150px" for="sub_department">Sub
+                                    Department</label>
+                                <div class="input-group w-25px ps-2">
 
-                                        <input class="input rounded h-20px w-20px subDep_checkbox"
-                                               type="checkbox" id="toggleInputButton"
-                                               name="sub_department">
-                                    </div>
+                                    <input class="input rounded h-20px w-20px subDep_checkbox" type="checkbox"
+                                        id="toggleInputButton" name="sub_department">
                                 </div>
-                                <div id="toggleInput" class="subDep_field" style="display: none;">
-                                    <div class="row">
-                                        <div class="col-sm-12 d-flex mt-4">
-                                            <label class="w-175px"
-                                                   for="sub_department_name">Sub Department
-                                                Name</label>
-                                            <div class="input-group w-75">
-                                                <input type="text"
-                                                       class="input rounded"
-                                                       id="sub_department_name"
-                                                       name="sub_department_name">
-                                            </div>
+                            </div>
+                            <div id="toggleInput" class="subDep_field" style="display: none;">
+                                <div class="row">
+                                    <div class="col-sm-12 d-flex mt-4">
+                                        <label class="w-175px" for="sub_department_name">Sub Department
+                                            Name</label>
+                                        <div class="input-group w-75">
+                                            <input type="text" class="input rounded" id="sub_department_name"
+                                                name="sub_department_name">
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer pt-0">
-                            <button type="button"
-                                    class="submitButton updateDepBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
-                                Changes<i class="fa-save fa-solid"></i></button>
-                        </div>
-                        </form>
                     </div>
-                </div>
+                    <div class="modal-footer pt-0">
+                        <button type="button"
+                            class="submitButton updateDepBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                            Changes<i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 
 
@@ -1570,7 +1564,7 @@
                                 <label class="w-175px">abbr</label>
                                 <div class="input-group w-75">
                                     <input required type="text" name="abbr" autocomplete="off"
-                                           class="input rounded" value="">
+                                        class="input rounded" value="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -1583,8 +1577,9 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Sub department</label>
                                 <div class="input-group w-25px ps-2">
-                                    <input type="checkbox"  id="toggleInputButton" name="sub_department"
-                                        autocomplete="off" class="input rounded h-20px w-20px subDep_checkbox"  value="1">
+                                    <input type="checkbox" id="toggleInputButton" name="sub_department"
+                                        autocomplete="off" class="input rounded h-20px w-20px subDep_checkbox"
+                                        value="1">
                                 </div>
                             </div>
                             <div id="toggleInput" class="subDep_field" style="display: none;">
@@ -1614,81 +1609,89 @@
 
     @push('scripts')
         <script type="text/javascript">
-            var example = $('#example').DataTable({
-                serverSide: false,
-                processing: true,
-                searching: true,
-                enableExport: true,
-                paging: true,
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
+            document.addEventListener('DOMContentLoaded', function() {
+                var example = $('#example').DataTable({
+                    serverSide: false,
+                    processing: true,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
                         leftColumns: 2,
                     },
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Departments",
-                        filename: 'Departments_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
+                    initComplete: function() {
+                        const $tableWrapper = $('#example').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Departments"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Departments",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Departments",
+                            filename: 'Departments_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Departments"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Departments",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
                         }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
-                dom: 'lfrtip',
+                    ],
+                    dom: 'lfrtip'
 
-            });
-            // Export to CSV
-            $('.exportCsv1').on('click', function() {
-                example.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
+                });
+                // Export to CSV
+                $('.exportCsv1').on('click', function() {
+                    example.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
-            // Export to Excel
-            $('.exportExcel1').on('click', function() {
-                example.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+                // Export to Excel
+                $('.exportExcel1').on('click', function() {
+                    example.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
 
-            // Export to PDF
-            $('.exportPdf1').on('click', function() {
-                example.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
+                // Export to PDF
+                $('.exportPdf1').on('click', function() {
+                    example.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
 
-            // Trigger Copy to Clipboard
-            $('.copyToClipboard1').on('click', function() {
-                example.button('.buttons-copy').trigger();
-            });
-            document.addEventListener('DOMContentLoaded', function() {
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard1').on('click', function() {
+                    example.button('.buttons-copy').trigger();
+                });
+
                 const buttons = document.querySelectorAll('.nav-link');
 
                 buttons.forEach(button => {
@@ -1793,13 +1796,13 @@
                 });
             });
 
-            $(document).on('click', '.depEditBtn', function () {
+            $(document).on('click', '.depEditBtn', function() {
 
                 var id = $(this).data('id');
                 $.ajax({
                     url: '/departments/' + id + '/edit', // Ensure this route exists
                     type: 'GET',
-                    success: function (response) {
+                    success: function(response) {
                         if (response) {
                             $('#dep_id').val(response.id);
                             $('#name').val(response.name);
@@ -1820,13 +1823,13 @@
                             alert('Department not found!');
                         }
                     },
-                    error: function () {
+                    error: function() {
                         alert('Error fetching department data');
                     }
                 });
             });
 
-            $(document).on('click', '.updateDepBtn', function () {
+            $(document).on('click', '.updateDepBtn', function() {
                 var id = $('#dep_id').val();
                 var formData = {
                     _token: $('input[name="_token"]').val(),
@@ -1841,13 +1844,13 @@
                     url: '/update/' + id,
                     type: 'POST',
                     data: formData,
-                    success: function (response) {
+                    success: function(response) {
 
                         $('#editDepartment').modal('hide');
                         location.reload();
 
                     },
-                    error: function () {
+                    error: function() {
                         alert('Error processing request.');
                     }
                 });
@@ -1884,7 +1887,7 @@
             });
 
 
-            $('.subDep_checkbox').on('change', function () {
+            $('.subDep_checkbox').on('change', function() {
 
                 if ($(this).is(':checked')) {
                     $('.subDep_field').show();
@@ -1893,8 +1896,5 @@
                 }
             });
         </script>
-
-
     @endpush
 </x-default-layout>
-

@@ -1291,6 +1291,7 @@ class OTPNetworkController extends Controller
 
     public function getOtpReportData(Request $request)
     {
+        $type = $request->get('type');
 
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
@@ -1315,27 +1316,25 @@ class OTPNetworkController extends Controller
 
 
 
-        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
-            return response()->json([
-                'error' => true,
-                'message' => 'Airline selection is mandatory. Please select an airline.'
-            ], 400); // HTTP 400 Bad Request
-        }
-        // Apply filters conditionally
-        if (!$request->has('airlines_ids') || empty($request->airlines_ids)) {
-            return redirect()->back()->with('alert', 'Airline selection is mandatory. Please select an airline.');
+        if ($request->has('airlines_ids') && !empty($request->airlines_ids) && !in_array('select-all', $request->airlines_ids)) {
+            $flights->whereIn('airline_id', $request->airlines_ids);
         }
 
-        if ($request->has('airlines_ids') && !empty($request->airlines_ids)) {
-            $flights->where('airline_id', $request->airlines_ids);
-        }
-
-        if ($request->has('airport_iata_code') && !empty($request->airport_iata_code)) {
+        if ($request->has('airport_iata_code') && !empty($request->airport_iata_code) && !in_array('select-all', $request->airport_iata_code)) {
             $flights->whereHas('departureAirport', function ($query) use ($request) {
                 $query->whereIn('iata_code', $request->airport_iata_code);
             });
         }
-
+        if ($type === 'Departure') {
+            $flights->whereIn('departure_airport_id', $handlingAirportIds);
+        } elseif ($type === 'Arrival') {
+            $flights->whereIn('arrival_airport_id', $handlingAirportIds);
+        } else {
+            $flights->where(function ($q) use ($handlingAirportIds) {
+                $q->whereIn('departure_airport_id', $handlingAirportIds)
+                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+            });
+        }
         $currentYear = Carbon::now()->year;
 
         if ($request->has('fromDate') && !empty($request->fromDate) && $request->has('toDate') && !empty($request->toDate)) {

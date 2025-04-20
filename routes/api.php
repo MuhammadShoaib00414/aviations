@@ -23,6 +23,9 @@ use App\Http\Controllers\FlightPositionController;
 */
 Route::get('/sync-aircraft-data', [FlightPositionController::class, 'syncFromRemote']);
 
+Route::get('/sync-flight-position', [FlightPositionController::class, 'syncFlightPosition']);
+
+
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });

@@ -579,6 +579,13 @@
                     searching: true,
                     enableExport: true,
                     paging: true,
+                    initComplete: function() {
+                        const $tableWrapper = $('#example').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     pageLength: 500,
                     buttons: [{
                             extend: 'excelHtml5',

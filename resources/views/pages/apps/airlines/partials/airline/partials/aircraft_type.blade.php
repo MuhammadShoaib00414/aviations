@@ -1,5 +1,8 @@
-@can('Aircraft Type Create')
-    <div class="add-button col-11 col-lg-4 text-md-start">
+
+
+<div class="row mt-2">
+    @can('Aircraft Type Create')
+    <div class="add-button col-11 mt-1 col-lg-4 text-md-start">
 
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
                     <span class="rounded me-1 text-white pb-1 px-2 greenBtn"
@@ -8,9 +11,6 @@
         </button>
     </div>
 @endCan
-
-<div class="row mt-2">
-
     <div class="col mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"

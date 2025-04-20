@@ -488,6 +488,13 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
+                    initComplete: function() {
+                        const $tableWrapper = $('#myDutyTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 });
             });
 

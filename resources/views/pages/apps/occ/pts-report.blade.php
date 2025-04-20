@@ -373,6 +373,13 @@
                 fixedColumns: {
                     leftColumns: 3,
                 },
+                initComplete: function() {
+                    const $tableWrapper = $('#PtsTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 ajax: {
                     url: '/occ/pts-report-data',
                     type: 'GET',
