@@ -4404,6 +4404,16 @@ if (!function_exists('ajax_form_response')) {
                 $response['body'] = (object) [];
             }
         }
+
+        // if ($status) {
+        //     $msg = $response['message']??"Success";
+        //     Flasher::addSuccess($msg);
+        // } else {
+        //     $msg = $response['message']??"Failed";
+        //     Flasher::addError($msg);
+        // }
+        // $response['flasher'] = Flasher::render();
+
         return response()->json($response, $status_code, ['Content-type' => 'application/json; charset=utf-8'], JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE);
     }
 }
