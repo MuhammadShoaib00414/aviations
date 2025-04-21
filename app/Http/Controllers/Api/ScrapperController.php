@@ -1243,6 +1243,8 @@ class ScrapperController extends Controller
                     'flight_datetime'       =>  $flight['flight_datetime'],
                     'std'   =>  $flight['scheduled_departure_time'],
                     'sta'   =>  $flight['scheduled_arrival_time'],
+                    'created_at'    =>  now(),
+                    'updated_at'    =>  now(),
                 ];
                 $id = Flight::insertGetId($flight_record);
                 if ($id) {
@@ -1271,6 +1273,7 @@ class ScrapperController extends Controller
                     'flight_datetime'           =>  $flight['flight_datetime'],
                     'std'                       =>  $flight['scheduled_departure_time'],
                     'sta'                       =>  $flight['scheduled_arrival_time'],
+                    'updated_at'                =>  now(),
                 ];
                 $result = $flight_exist->update($flight_record);
                 if ($result) {
@@ -1285,6 +1288,7 @@ class ScrapperController extends Controller
                 }
             }
         }
+        futureFlightSequenceByFlightNumber();
         // $result = Flight::insertOrIgnore($bulkInsertData);
         Flasher::addSuccess('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);
         return response()->json('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);
