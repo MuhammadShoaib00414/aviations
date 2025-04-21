@@ -2,15 +2,40 @@
     @section('title')
         Leave Report
     @endsection
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+
     <style>
         .AnnualLeave {
             background-color: rgb(78, 182, 78) !important
         }
+
         .CasualLeave {
-            background-color:rgb(96, 143, 223) !important
+            background-color: rgb(96, 143, 223) !important
         }
+
         .SickLeave {
             background-color: orange !important
+        }
+
+        .dataTables_scrollBody {
+            overflow-x: auto;
+            overflow-y: hidden;
+            cursor: grab;
+            user-select: none;
+            white-space: nowrap;
+            padding-bottom: 10px;
+        }
+
+        .dataTables_scrollBody.dragging {
+            cursor: grabbing;
+        }
+
+        .select2-selection__choice__remove {
+            display: inline-block !important;
+            margin-left: 4px;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
         }
     </style>
     <div class=" d-flex align-items-start">
@@ -40,100 +65,148 @@
     </ul>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="ListView" role="tabpanel">
-            <div class="card my-2">
-                <div class="card-body py-3 px-5">
-                    <div class="row">
-                        <h4 class="text-muted">Filter Criteria</h4>
-                        <hr class="m-0">
-                        <div class="col-lg-2 me-4 mt-4  ">
-                            <label class="ms-2 mb-0">Department</label>
-                            <select class="input  rounded h-25px">
-                            </select>
-                        </div>
-                        <div class="col-lg-2 mx-4 mt-4  ">
-                            <label class="ms-2 mb-0">Station</label>
-                            <select class="input  rounded h-25px">
-                            </select>
-                        </div>
-                        <div class="col-lg-2 mx-4 mt-4">
-                            <div>
-                                <label class="fs-7 my-0 ms-lg-9">From</label>
+            <form id="filterForm">
+                <div class="card my-2">
+                    <div class="card-body py-3 px-5">
+                        <div class="row">
+                            <h4 class="text-muted">Filter Criteria</h4>
+                            <hr class="m-0">
+                            <div class="col-lg-2 me-4 mt-4  ">
+                                <label class="ms-2 mb-0">Department</label>
+
+                                <select class="input rounded h-25px" id="department" name="department[]"
+                                    multiple="multiple" data-close-on-select="false"
+                                    data-placeholder="Select Department">
+                                    <option value="select-all" class="department-option">Select All</option>
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}" class="department-option">
+                                            {{ $department->name }}</option>
+                                    @endforeach
+                                </select>
+
                             </div>
-                            <div class="d-flex">
-                                <input class="form-check-input w-17px h-15px mt-1 radio-filter" type="radio">
-                                <input value="" id="fromDate" name="fromDate"
-                                    class="datepicker input rounded h-25px ms-2">
-                            </div>
-                        </div>
-                        <div class="col-lg-2 mx-4 mt-4   ">
-                            <label class="my-0 ms-2">To </label>
-                            <input class="datepicker input  rounded h-25px" id="input4">
-                        </div>
-                        <div class="col-lg-2 mx-4 mt-4   ">
-                        </div>
-                        <div class="col-lg-2 me-4 mt-4  ">
-                            <label class="ms-2 mb-0">Year</label>
-                            <select class="input  rounded h-25px">
-                            </select>
-                        </div>
-                        <div class="col-lg-2 mx-4 mt-4  ">
-                            <label class="ms-2 mb-0">Month</label>
-                            <select class="input  rounded h-25px">
-                            </select>
-                        </div>
-                        <div class="col-lg-2 mx-4 mt-4  ">
-                            <label class="fs-7 my-0 ms-lg-9">Period</label>
-                            <div class="d-flex">
-                                <input class="form-check-input w-17px h-15px mt-1 me-2 radio-filter" type="radio">
-                                <select class="input  rounded h-25px">
-                                    <option>Monthly</option>
-                                    <option>Weekly</option>
-                                    <option>Daily</option>
+                            <div class="col-lg-2 mx-4 mt-4  ">
+                                <label class="ms-2 mb-0">Station</label>
+                                <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
+                                    data-close-on-select="false" data-placeholder="Select Station"
+                                    data-allow-clear="true" multiple="multiple">
+                                    <option value="select-all">Select All</option>
+                                    @foreach ($handling as $codes)
+                                        <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                            data-iata="{{ $codes->iata_code }}">
+                                            {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                        </option>
+                                    @endforeach
                                 </select>
                             </div>
+                            <div class="col-lg-3 col-sm-6 mt-4 ">
+                                <div>
+                                    <label class="fhrLabel fs-7 my-0 ms-lg-9">From</label>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <input type="radio" name="filterOption"
+                                        class="form-check-input radio-filter w-17px  h-15px mt-1-3" id="fromTo"
+                                        value="FromToDate">
+                                    <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDate">
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 mt-4   ">
+                                <label class="fhrLabelmy-0 ms-2">To </label>
+                                <input type="text" class="datepicker input rounded h-25px" id="toDate">
+                            </div>
+                            <div class="col-lg-3 col-sm-6 mt-4  ">
+                                <div>
+                                    <label class="fhrLabel fs-7 my-0 ms-2">Year</label>
+                                </div>
+                                <?php
+                                $currentYear = date('Y');
+                                ?>
+                                <div class="d-flex">
+                                    <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
+                                        name="filterOption" id="exportradio1" style="margin-right: 8px;"
+                                        value="YearMonth">
 
+
+                                    <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
+                                        multiple>
+                                        @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
+                                            <option value="{{ $year }}">{{ $year }}</option>
+                                        @endfor
+                                    </select>
+
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 mt-4  ">
+                                <div>
+                                    <label class="fhrLabel fs-7 my-0 ms-2">Month</label>
+                                </div>
+                                <div class="d-flex">
+                                    <div id="selectContainer6" class="input-container content"
+                                        style="display: none; width: 100%">
+                                        <select id="yearSelect1" class="input rounded h-25px" disabled>
+                                            <option>Select</option>
+                                        </select>
+                                    </div>
+                                    <div id="selectContainer5" class="input-container content" style="width: 100%">
+                                        <select name="month[]" id="monthSelect"
+                                            class="input rounded h-25px ms-2 multiselect" multiple>
+                                            <option value="1">Jan</option>
+                                            <option value="2">Feb</option>
+                                            <option value="3">Mar</option>
+                                            <option value="4">Apr</option>
+                                            <option value="5">May</option>
+                                            <option value="6">Jun</option>
+                                            <option value="7">Jul</option>
+                                            <option value="8">Aug</option>
+                                            <option value="9">Sep</option>
+                                            <option value="10">Oct</option>
+                                            <option value="11">Nov</option>
+                                            <option value="12">Dec</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 mt-4   ">
+                                <div>
+                                    <label class="fhrLabel fs-7 my-0 ms-2 ms-lg-9">Period</label>
+                                </div>
+                                <div class="d-flex">
+                                    <div class="w-25px">
+                                    </div>
+                                    <select id="periodSelectexport" class="input rounded h-25px">
+                                        <option value="monthly">Monthly</option>
+                                        <option value="weekly">Weekly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer p-3">
+                        <div class="col-sm-12 mt-1 ">
+                            <div class="d-flex justify-content-end pe-3">
+                                <button type="button" id="reset"
+                                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
+                                    fdprocessedid="nkv37y">
+                                    Reset
+                                    <i class="fa-refresh  fa-solid"></i> </button>
+                                <button type="submit"
+                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0"
+                                    fdprocessedid="unnfva">
+                                    Search <i class="fa-search  fa-solid"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="card-footer p-3">
-                    <div class="col-sm-12 mt-1 ">
-                        <div class="d-flex justify-content-end pe-3">
-                            <button type="submit"
-                                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
-                                fdprocessedid="nkv37y">
-                                Reset
-                                <i class="fa-refresh  fa-solid"></i> </button>
-                            <button type="submit"
-                                class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0"
-                                fdprocessedid="unnfva">
-                                Search <i class="fa-search  fa-solid"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            </form>
+
+            <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="monthButtonsContainer">
             </div>
-            <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist"><button
-                    class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" role="tab" aria-selected="true"
-                    href="#january" data-bs-toggle="tab">
-                    January 2025
-                </button><button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" drole="tab"
-                    aria-selected="false" href="#Febraury" data-bs-toggle="tab">
-                    February 2025
-                </button><button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" role="tab"
-                    aria-selected="false" href="#March" data-bs-toggle="tab">
-                    March 2025
-                </button><button class="btn btn-primary mx-2 my-2 p-3 h-35px py-1 month-button" role="tab"
-                    aria-selected="false" href="#April" data-bs-toggle="tab">
-                    April 2025
-                </button></div>
             <div class="tab-contant">
                 <div class="tab-pane fade show active" id="january">
                     <div class="row mt-2">
                         <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
+
                         </div>
                         <div class="col-sm-5 mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
@@ -169,78 +242,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="data-table table-responsive">
-                        <table class="table dataTable no-footer mt-4 tableStandard">
+                    <div class="data-table table-responsive" id="tableContainer">
+                        {{-- <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
+
                             <thead class="h-25px">
                                 <tr>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
                                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department
                                     </th>
                                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
                                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Wed
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Thu
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Fri
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sat
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sun
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Mon
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Tue
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Wed
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Thu
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Fri
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sat
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sun
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Mon
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Tue
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Wed
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Thu
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Fri
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sat
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sun
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Mon
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Tue
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Wed
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Thu
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Fri
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sat
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Sun
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Mon
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Tue
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Wed
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Thu
-                                    </th>
-                                    <th colspan="1" class="text-center align-middle text-nowrap px-2 w-40px">Fri
-                                    </th>
+
                                     <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
                                         style="background-color: rgb(78, 182, 78) !important">Total Annual Leave Days
                                     </th>
@@ -255,238 +268,20 @@
                                         style="background-color: rgb(0, 136, 255) !important">Leave Balance
                                     </th>
                                 </tr>
-                                <tr>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">1</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">2</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">3</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">4</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">5</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">6</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">7</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">8</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">9</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">10</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">11</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">12</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">13</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">14</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">15</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">16</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">17</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">18</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">19</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">20</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">21</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">22</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">23</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">24</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">25</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">26</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">27</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">28</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">29</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">30</th>
-                                    <th class="text-center align-middle text-nowrap px-2 w-40px">31</th>
 
-                                </tr>
+
                             </thead>
                             <tbody>
-                                <tbody>
-                                    <tr>
-                                      <td class="text-center">55</td>
-                                      <td>Aswani Kodali</td>
-                                      <td>Passenger Handling</td>
-                                      <td>Passenger Service Agent</td>
-                                      <td>FRA</td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="SickLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="SickLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td class="text-center">5</td>
-                                      <td class="text-center">2</td>
-                                      <td class="text-center">2</td>
-                                      <td class="text-center">10</td>
-                                    </tr>
-
-                                    <tr>
-                                      <td class="text-center">56</td>
-                                      <td>Aswathy Asokan</td>
-                                      <td>Passenger Handling</td>
-                                      <td>Passenger Service Agent</td>
-                                      <td>MUC</td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="SickLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td><div class="SickLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td class="text-center">4</td>
-                                      <td class="text-center">4</td>
-                                      <td class="text-center">2</td>
-                                      <td class="text-center">9</td>
-                                    </tr>
-
-                                    <tr>
-                                      <td class="text-center">57</td>
-                                      <td>Atiqullah Arsalah</td>
-                                      <td>Security Services (SEC)</td>
-                                      <td>Security Agent</td>
-                                      <td>FRA</td>
-                                      <td></td>
-                                      <td><div class="SickLeave w-35px h-25px"></div></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="SickLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="CasualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="SickLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td></td>
-                                      <td><div class="AnnualLeave w-35px h-25px"></div></td>
-                                      <td class="text-center">5</td>
-                                      <td class="text-center">3</td>
-                                      <td class="text-center">3</td>
-                                      <td class="text-center">6</td>
-                                    </tr>
-
-                                    <!-- You can copy and customize the pattern above for the remaining 7 employees -->
-
-
-
-                                <tr>
-                                    <td class="text-center">58</td>
-                                    <td>Aysem Cöner</td>
-                                    <td>Operations Control Center (OCC)</td>
-                                    <td>Operation Control Center - Controller</td>
-                                    <td>OCC</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">59</td>
-                                    <td>Babar Ahmed</td>
-                                    <td>Passenger Handling</td>
-                                    <td>Passenger Service Agent</td>
-                                    <td>DUS</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">60</td>
-                                    <td>Bahattin Furuncu</td>
-                                    <td>Passenger Handling</td>
-                                    <td>Turnaround Coordinator</td>
-                                    <td>OCC</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">61</td>
-                                    <td>Banu Kurul</td>
-                                    <td>Passenger Handling</td>
-                                    <td>Passenger Service Agent</td>
-                                    <td>HAM</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">62</td>
-                                    <td>Berke Aksoy</td>
-                                    <td>Passenger Handling</td>
-                                    <td>Passenger Service Agent</td>
-                                    <td>DUS</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center">63</td>
-                                    <td>Bibi Fernandez</td>
-                                    <td>Passenger Handling</td>
-                                    <td>Passenger Service Agent</td>
-                                    <td>FRA</td>
-                                <tr>
-                                    <td class="text-center">64</td>
-                                    <td>Bilal Memon</td>
-                                    <td>Passenger Handling</td>
-                                    <td>Passenger Service Agent</td>
-                                    <td>FRA</td>
-                                </tr>
                             </tbody>
 
-                        </table>
+                        </table> --}}
                     </div>
                 </div>
                 <div class="tab-pane fade" id="Febraury" role="tabpanel">
-
                 </div>
                 <div class="tab-pane fade" id="March" role="tabpanel">
-
                 </div>
                 <div class="tab-pane fade" id="April" role="tabpanel">
-
                 </div>
             </div>
         </div>
@@ -494,4 +289,460 @@
 
         </div>
     </div>
+
+
+    @push('scripts')
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+
+        <script>
+            $(document).ready(function() {
+                // multi Select Here
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+
+
+                // Initialize Multiple Select Filter Here
+                $('#airport').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportSelection,
+                    closeOnSelect: false
+                });
+
+                function formatAirportOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return $('<div class="airport-option">Select All</div>');
+                    } else {
+                        return $(
+                            '<div class="airport-option">' +
+                            '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                            '</div>'
+                        );
+                    }
+                }
+
+
+                function formatAirportSelection(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return "Select All";
+                    } else {
+                        return option.element.dataset.iata + ' | ' + option.element.dataset.icao;
+                    }
+                }
+
+
+                $('#airport').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+
+                $('#airport').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+                $('#department').select2({
+                    dropdownAutoWidth: true,
+                    closeOnSelect: false,
+                    templateSelection: function(data) {
+                        if (data.id === 'select-all') return data.text; // don't show × for select-all
+                        return data.text;
+                    }
+                });
+
+                $('#department').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+
+                    if (selectedValue === "select-all") {
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#department').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    // Show count like "3 selected"
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+
+                // Initialize Radio Filter
+
+
+
+
+                // Year And Month Filter Here
+                document.addEventListener("DOMContentLoaded", function() {
+                    const monthSelect = document.getElementById('monthSelect');
+                    const yearSelect = document.getElementById('yearSelect');
+
+                    const currentDate = new Date();
+                    const currentYear = currentDate.getFullYear();
+                    const currentMonth = currentDate.getMonth() + 1;
+                    const currentDay = currentDate.getDate();
+
+                    yearSelect.value = currentYear;
+                    monthSelect.value = currentMonth;
+
+                    yearSelect.addEventListener('change', function() {
+                        const selectedYear = parseInt(this.value) || currentYear;
+                        const selectedMonth = parseInt(monthSelect.value) || currentMonth;
+                    });
+
+                    monthSelect.addEventListener('change', function() {
+                        const selectedMonth = parseInt(this.value) || currentMonth;
+                        const selectedYear = parseInt(yearSelect.value) || currentYear;
+                    });
+
+                });
+
+
+                // Radio Filter Here
+                $('#fromDate').prop('disabled', true);
+                $('#toDate').prop('disabled', true);
+                $('#yearSelect').multiselect('disable');
+                $('#yearSelect').multiselect('rebuild');
+                $('#monthSelect').multiselect('disable');
+                $('#monthSelect').multiselect('rebuild');
+
+                $('#fromTo').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $('#fromDate').prop('disabled', false);
+                        $('#toDate').prop('disabled', false);
+
+                        $('#yearSelect').prop('disabled', true);
+                        $('#yearSelect').multiselect('disable');
+                        $('#yearSelect').multiselect('reset');
+                        $('#yearSelect').multiselect('reload');
+
+
+
+                        $('#monthSelect').prop('disabled', true);
+                        $('#monthSelect').multiselect('disable');
+                        $('#monthSelect').multiselect('reset');
+                        $('#monthSelect').multiselect('reload');
+                    }
+                });
+
+                $('#exportradio1').on('change', function() {
+                    if ($(this).is(':checked')) {
+
+                        $('#yearSelect').prop('disabled', false);
+                        $('#yearSelect').multiselect('enable');
+                        $('#yearSelect').multiselect('reload');
+
+
+                        $('#monthSelect').prop('disabled', false);
+                        $('#monthSelect').multiselect('enable');
+                        $('#monthSelect').multiselect('reload');
+
+                        $('#fromDate').prop('disabled', true);
+                        $('#toDate').prop('disabled', true);
+
+                        $('#fromDate').val('');
+                        $('#toDate').val('');
+                    }
+                });
+
+
+
+
+
+                // Grab Horizontally Scroll Function Here
+                function enableHorizontalScrollOnDrag($wrapper) {
+                    let isDragging = false;
+                    let startX;
+                    let scrollLeft;
+
+                    $wrapper.on('mousedown', function(e) {
+                        isDragging = true;
+                        startX = e.pageX - $wrapper.offset().left;
+                        scrollLeft = $wrapper.scrollLeft();
+                        $wrapper.addClass('dragging');
+                    });
+
+                    $(document).on('mouseup', function() {
+                        isDragging = false;
+                        $wrapper.removeClass('dragging');
+                    });
+
+                    $(document).on('mousemove', function(e) {
+                        if (!isDragging) return;
+                        e.preventDefault();
+                        const x = e.pageX - $wrapper.offset().left;
+                        const walk = (x - startX) * 1.5;
+                        $wrapper.scrollLeft(scrollLeft - walk);
+                    });
+                }
+
+                const $scrollBody = $('.dataTables_scrollBody');
+                enableHorizontalScrollOnDrag($scrollBody);
+
+                // Update Table Head Here
+
+                function loadMonthButtonsAndThead() {
+                    let data = {
+                        filterOption: $("input[name='filterOption']:checked").val(),
+                        fromDate: $('#fromDate').val(),
+                        department: $("#department").val(),
+                        station: $("#airport").val(),
+                        toDate: $('#toDate').val(),
+                        year: $('#yearSelect').val(),
+                        months: $('#monthSelect').val(),
+                        period: $('#periodSelectexport').val()
+                    };
+
+                    $('#monthButtonsContainer').html('');
+                    $('#tableContainer').html('');
+
+                    $.ajax({
+                        url: '{{ route('hrm.getMonthButtonsAndThead') }}',
+                        type: 'GET',
+                        data: data,
+                        success: function(response) {
+                            $('#monthButtonsContainer').html('');
+                            $('#monthButtonsContainer').html(response['monthButtonsHtml']);
+                            $('#tableContainer').html('');
+                            $('#tableContainer').html(response['table']);
+
+                            if ($.fn.DataTable.isDataTable('#LeaveTable')) {
+                                $('#LeaveTable').DataTable().destroy();
+                            }
+
+
+
+                            $("#LeaveTable").DataTable({
+                                serverSide: false,
+                                processing: true,
+                                searching: true,
+                                paging: true,
+                                pageLength: 500,
+                                // autoWidth: false,
+                                lengthMenu: [
+                                    [10, 25, 50, 100, 500, -1],
+                                    [10, 25, 50, 100, 500, "All"],
+                                ],
+                                dom: 'lfrtip',
+                                fixedHeader: true,
+                                scrollX: true,
+                                order: [
+                                    [0, 'asc']
+                                ]
+                            })
+
+                            const $scrollBody = $('.dataTables_scrollBody');
+                            enableHorizontalScrollOnDrag($scrollBody);
+
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                        }
+                    });
+                }
+
+
+
+
+
+                // Initialize Button Request Here
+                $(document).on('click', '.month-button', function() {
+                    const month = $(this).data('month');
+                    const year = $(this).data('year');
+
+                    let data = {
+                        department: $("#department").val(),
+                        station: $("#airport").val(),
+                        fromDate: $('#fromDate').val(),
+                        toDate: $('#toDate').val(),
+                        SelectedMonth: month,
+                        SelectedYear: year,
+                        period: $('#periodSelectexport').val(),
+                        filterOption: $("input[name='filterOption']:checked").val(),
+                    }
+
+                    $('#tableContainer').html('');
+
+                    $.ajax({
+                        url: '{{ route('hrm.getMonthButtonsAndThead') }}',
+                        type: 'GET',
+                        data: data,
+                        success: function(response) {
+
+                            $('#tableContainer').html('');
+                            $('#tableContainer').html(response['table']);
+
+                            if ($.fn.DataTable.isDataTable('#LeaveTable')) {
+                                $('#LeaveTable').DataTable().destroy();
+                            }
+
+                            $("#LeaveTable").DataTable({
+                                serverSide: false,
+                                processing: true,
+                                searching: true,
+                                paging: true,
+                                pageLength: 500,
+                                // autoWidth: false,
+                                lengthMenu: [
+                                    [10, 25, 50, 100, 500, -1],
+                                    [10, 25, 50, 100, 500, "All"],
+                                ],
+                                dom: 'lfrtip',
+                                fixedHeader: true,
+                                scrollX: true,
+                                order: [
+                                    [0, 'asc']
+                                ]
+                            })
+
+                            const $scrollBody = $('.dataTables_scrollBody');
+                            enableHorizontalScrollOnDrag($scrollBody);
+
+
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                        }
+                    });
+
+
+
+                })
+
+
+
+
+
+                // Apply Filter Here
+                $('#filterForm').on('submit', function(e) {
+                    e.preventDefault();
+
+                    console.log('Submit pressed');
+
+                    const filterOption = $("input[name='filterOption']:checked").val();
+                    const fromDate = $('#fromDate').val();
+                    const toDate = $('#toDate').val();
+                    const selectedYears = $('#yearSelect').val(); 
+                    const selectedMonths = $('#monthSelect').val(); 
+
+                    if (filterOption !== undefined && filterOption !== null && filterOption !== '') {
+
+                        if (filterOption === 'FromToDate') {
+                            if (fromDate === '' || toDate === '') {
+                                alert('Please select both From Date and To Date.');
+                                return;
+                            }
+                            
+                        } else if (filterOption === 'YearMonth') {
+                            if ((selectedYears === null || selectedYears.length === 0) ||
+                                (selectedMonths === null || selectedMonths.length === 0)) {
+                                alert('Please select both Year(s) and Month(s).');
+                                return;
+                            }
+                            
+                        }
+
+                    } else {
+                        alert('Please select a filter option.');
+                        return;
+                    }
+
+
+                    loadMonthButtonsAndThead();
+
+                });
+
+                // Apply Reset Here
+                $('#reset').on('click', function() {
+                    $('#department').val('').trigger('change');
+                    $('#airport').val('').trigger('change');
+                    $('#fromDate').val('');
+                    $('#toDate').val('');
+                    $('#yearSelect').multiselect('reset');
+                    $('#monthSelect').multiselect('reset');
+                    $("input[name='filterOption']").prop('checked', false);
+                    $("#periodSelectexport").val('monthly');
+
+                    if ($.fn.DataTable.isDataTable('#LeaveTable')) {
+                        let table = $('#LeaveTable').DataTable();
+                        table.destroy();
+                    }
+
+                    $('#monthButtonsContainer').html('');
+                    $('#tableContainer').html('');
+
+                });
+
+            })
+        </script>
+    @endpush
+
 </x-default-layout>
