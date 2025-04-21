@@ -16,7 +16,7 @@ use App\Models\HRM\Employee;
 use App\Models\HRM\License;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
-
+use Yajra\DataTables\Facades\DataTables;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
 use App\Models\HRM\RosterServiceClient;
@@ -35,25 +35,10 @@ class StaffReportController extends Controller
     {
 
 
-        if ($request->ajax()) {
-
-            $userIds = \App\Models\User::where('airport_id', $request->exp_airport_id)->pluck('id');
-            $hrm_employees = Employee::with(['position', 'department', 'user.airport'])
-                ->whereIn('user_id', $userIds)
-                ->get();
-            $license_approvals = LicenseApproval::all();
-
-            return response()->json([
-                'hrm_employees' => $hrm_employees,
-                'license_approvals' => $license_approvals
-            ]);
-        }
 
 
-        $hrm_employees = Employee::with(['position', 'department', 'user.airport'])->get();
 
         $license_approvals = LicenseApproval::all();
-
         // Show Airports
         $airports = Airport::where('handling_airport', 1)->get();
 
@@ -70,59 +55,74 @@ class StaffReportController extends Controller
         // Show All Services
         $services = Service::all();
 
+        // Today's expiries (exact today)
         $employeesWithLicensesToday = Employee::whereHas('attachLicenses', function ($query) {
             $query->whereDate('dex', '=', now('Asia/Karachi')->toDateString());
         })
-            ->with(['attachLicenses' => function ($query) {
-                $query->whereDate('dex', '=', now('Asia/Karachi')->toDateString());
-            }, 'position', 'department', 'user.airport'])
-            ->get();
+        ->with(['attachLicenses' => function ($query) {
+            $query->whereDate('dex', '=', now('Asia/Karachi')->toDateString());
+        }, 'position', 'department', 'user.airport'])
+        ->get();
 
+        // 7 days expiries (between tomorrow and 7 days from now)
         $employeesWithLicenses7Days = Employee::whereHas('attachLicenses', function ($query) {
-            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
+            $query->whereDate('dex', '>', now()->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(7)->toDateString());
         })
-            ->with(['attachLicenses' => function ($query) {
-                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
-            }, 'position', 'department', 'user.airport'])
-            ->get();
+        ->with(['attachLicenses' => function ($query) {
+            $query->whereDate('dex', '>', now()->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(7)->toDateString());
+        }, 'position', 'department', 'user.airport'])
+        ->get();
 
+        // 14 days expiries (between 8 days and 14 days from now)
         $employeesWithLicenses14Days = Employee::whereHas('attachLicenses', function ($query) {
-            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
+            $query->whereDate('dex', '>', now()->addDays(7)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(14)->toDateString());
         })
-            ->with(['attachLicenses' => function ($query) {
-                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
-            }, 'position', 'department', 'user.airport'])
-            ->get();
+        ->with(['attachLicenses' => function ($query) {
+            $query->whereDate('dex', '>', now()->addDays(7)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(14)->toDateString());
+        }, 'position', 'department', 'user.airport'])
+        ->get();
 
+        // 30 days expiries (between 15 days and 30 days from now)
         $employeesWithLicenses30Days = Employee::whereHas('attachLicenses', function ($query) {
-            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
+            $query->whereDate('dex', '>', now()->addDays(14)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(30)->toDateString());
         })
-            ->with(['attachLicenses' => function ($query) {
-                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
-            }, 'position', 'department', 'user.airport'])
-            ->get();
+        ->with(['attachLicenses' => function ($query) {
+            $query->whereDate('dex', '>', now()->addDays(14)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(30)->toDateString());
+        }, 'position', 'department', 'user.airport'])
+        ->get();
 
+        // 60 days expiries (between 31 days and 60 days from now)
         $employeesWithLicenses60Days = Employee::whereHas('attachLicenses', function ($query) {
-            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
+            $query->whereDate('dex', '>', now()->addDays(30)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(60)->toDateString());
         })
-            ->with(['attachLicenses' => function ($query) {
-                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
-            }, 'position', 'department', 'user.airport'])
-            ->get();
+        ->with(['attachLicenses' => function ($query) {
+            $query->whereDate('dex', '>', now()->addDays(30)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(60)->toDateString());
+        }, 'position', 'department', 'user.airport'])
+        ->get();
 
+        // 90 days expiries (between 61 days and 90 days from now)
         $employeesWithLicenses90Days = Employee::whereHas('attachLicenses', function ($query) {
-            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
+            $query->whereDate('dex', '>', now()->addDays(60)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(90)->toDateString());
         })
-            ->with(['attachLicenses' => function ($query) {
-                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
-            }, 'position', 'department', 'user.airport'])
-            ->get();
+        ->with(['attachLicenses' => function ($query) {
+            $query->whereDate('dex', '>', now()->addDays(60)->toDateString())
+                ->whereDate('dex', '<=', now()->addDays(90)->toDateString());
+        }, 'position', 'department', 'user.airport'])
+        ->get();
 
 
         return view(
             'pages.apps.hr-module.Staff-Report.Staff-Reports',
             compact(
-                'hrm_employees',
                 'license_approvals',
                 'airports',
                 'airlines',
@@ -1801,5 +1801,100 @@ class StaffReportController extends Controller
             'defaultYears',
             'defaultPeriod'
         ));
+    }
+    //expirySummaryReport
+    public function getExpirySummaryData(Request $request)
+    {
+        // Start query builder with optimized eager loading
+        $query = Employee::with([
+            'position:id,name', 
+            'department:id,name', 
+            'user:id,airport_id', 
+            'user.airport:id,icao_code,iata_code',
+            'attachLicenses' // Always needed for license data
+        ]);
+        
+        // Filter by airport if selected
+        if ($request->exp_airport_id) {
+            $userIds = \App\Models\User::where('airport_id', $request->exp_airport_id)->pluck('id');
+            $query->whereIn('user_id', $userIds);
+        }
+        
+        // Get license approvals - cache these for 30 minutes to improve performance
+        $license_approvals = \Cache::remember('license_approvals', 30*60, function() {
+            return LicenseApproval::all();
+        });
+        
+        $datatable = DataTables::of($query)
+            ->addIndexColumn()
+            ->addColumn('station', function ($employee) {
+                return $employee->user && $employee->user->airport ? $employee->user->airport->icao_code : 'N/A';
+            })
+            ->addColumn('company', function ($employee) {
+                return $employee->company ?? '-';
+            })
+            ->addColumn('department', function ($employee) {
+                return $employee->department ? $employee->department->name : '-';
+            })
+            ->addColumn('position', function ($employee) {
+                return $employee->position ? $employee->position->name : '-';
+            })
+            ->addColumn('company_doj', function ($employee) {
+                return $employee->company_doj ? \Carbon\Carbon::parse($employee->company_doj)->format('d M Y') : '-';
+            })
+            ->editColumn('first_name', function ($employee) {
+                return '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->first_name ?? 'N/A') . '</a>';
+            })
+            ->editColumn('last_name', function ($employee) {
+                return '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->last_name ?? 'N/A') . '</a>';
+            });
+        
+        // Add dynamic columns for each license approval
+        $rawColumns = ['first_name', 'last_name'];
+        
+        foreach ($license_approvals as $licenseApproval) {
+            $licenseId = $licenseApproval->id;
+            
+            // DOI Column
+            $datatable->addColumn('license_' . $licenseId . '_doi', function ($employee) use ($licenseId) {
+                $license = $employee->attachLicenses->firstWhere('license_id', $licenseId);
+                if ($license && $license->doi) {
+                    return '<span class="clickable-na text-center" data-license-id="' . $licenseId . '" data-employee-id="' . $employee->id . '" data-field="doi">' .
+                        \Carbon\Carbon::parse($license->doi)->format('d M Y') .
+                        '</span>';
+                }
+                return '<span class="text-center">-</span>';
+            });
+            $rawColumns[] = 'license_' . $licenseId . '_doi';
+            
+            // DEX Column
+            $datatable->addColumn('license_' . $licenseId . '_dex', function ($employee) use ($licenseId) {
+                $license = $employee->attachLicenses->firstWhere('license_id', $licenseId);
+                if ($license && $license->dex) {
+                    return '<span class="clickable-na text-center" data-license-id="' . $licenseId . '" data-employee-id="' . $employee->id . '" data-field="dex">' .
+                        \Carbon\Carbon::parse($license->dex)->format('d M Y') .
+                        '</span>';
+                }
+                return '<span class="text-center">Un Assign</span>';
+            });
+            $rawColumns[] = 'license_' . $licenseId . '_dex';
+            
+            // Status Column
+            $datatable->addColumn('license_' . $licenseId . '_status', function ($employee) use ($licenseId) {
+                $license = $employee->attachLicenses->firstWhere('license_id', $licenseId);
+                $dex = $license ? $license->dex : null;
+                
+                if (is_null($dex)) {
+                    return '<span class="text-center">-</span>';
+                } elseif (\Carbon\Carbon::parse($dex)->lt(\Carbon\Carbon::now())) {
+                    return '<div class="bg-danger text-light text-center rounded w-75px fs-8 me-2">Expired</div>';
+                } else {
+                    return '<div class="greenBtn text-light text-center rounded w-75px fs-8 me-2">Valid</div>';
+                }
+            });
+            $rawColumns[] = 'license_' . $licenseId . '_status';
+        }
+        
+        return $datatable->rawColumns($rawColumns)->make(true);
     }
 }
