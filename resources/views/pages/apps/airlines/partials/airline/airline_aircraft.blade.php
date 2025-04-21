@@ -52,6 +52,22 @@
         </li>
     @endCan
 
+{{--        @can('Airline Detail A/c Registration')--}}
+{{--            <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">--}}
+{{--                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center"--}}
+{{--                   id="subTabRegistration"--}}
+{{--                   role="tab"--}}
+{{--                   aria-selected="false"--}}
+{{--                   href="{{ route('admin.ailine-aircraft-registration', $id) }}"--}}
+{{--                   target="_blank"--}}
+{{--                   tabindex="-1">--}}
+{{--                    A/C Registration--}}
+{{--                    <span class="underline"></span>--}}
+{{--                </a>--}}
+{{--            </li>--}}
+{{--        @endcan--}}
+
+
 </ul>
 
 <div class="tab-content mb-2">
@@ -125,6 +141,9 @@
                     },
                     {
                         data: 'sub_fleet'
+                    },
+                    {
+                        data: 'count'
                     },
                     {
                         data: 'airline_name'
@@ -381,10 +400,10 @@
                         }
                     },
                     {
-                        data: 'icao'
+                        data: 'iata'
                     },
                     {
-                        data: 'iata'
+                        data: 'icao'
                     },
                     {
                         data: "type_subfleet",
@@ -440,12 +459,14 @@
                         data: "flexi_config",
                         class: "text-nowrap px-5",
                         render: function (data, type, row) {
-                            if (data === 1) {
-                                return '<span class="badge badge-light-success">Yes</span>';
-                            } else {
-                                return '<span class="badge badge-light-danger">No</span>';
-                            }
+                            var status = data === 1 ? 'Yes' : 'No';
+                            var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+
+                            return '<span class="flexiConfigEdit  badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
                         }
+                    },
+                    {
+                        data: "body_type",
                     },
                     {
                         data: "engine_name",
@@ -482,15 +503,27 @@
                             return data ? data : "-";
                         }
                     },
+                    // {
+                    //     data: "airframe_status",
+                    //     class: 'text-nowrap px-5',
+                    //     "render": function (data, type, row) {
+                    //         if (data === 1) {
+                    //             return '<span class="badge badge-light-success">Active</span>';
+                    //         } else {
+                    //             return '<span class="badge badge-light-danger">Inactive</span>';
+                    //         }
+                    //     }
+                    // },
                     {
                         data: "airframe_status",
                         class: 'text-nowrap px-5',
-                        "render": function (data, type, row) {
-                            if (data === 1) {
-                                return '<span class="badge badge-light-success">Active</span>';
-                            } else {
-                                return '<span class="badge badge-light-danger">Inactive</span>';
-                            }
+                        render: function (data, type, row) {
+                            var statusText = (data === 1) ? 'Active' : 'Inactive';
+                            var badgeClass = (data === 1) ? 'badge-light-success' : 'badge-light-danger';
+
+                            return '<span class="badge ' + badgeClass + ' airframeStatusEdit" ' +
+                                'data-id="' + row.id + '" data-value="' + data + '" ' +
+                                'style="cursor:pointer;">' + statusText + '</span>';
                         }
                     },
                     {
@@ -828,6 +861,76 @@
         });
 
 
+        // Flex Config Change
+
+        $(document).on('click', '.flexiConfigEdit', function() {
+            var currentValue = parseInt($(this).data('value'));
+            var recordId = $(this).data('id');
+            var newValue = currentValue === 1 ? 0 : 1;
+
+            if (!confirm('Are you sure you want to change Flexi Config?')) {
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('admin.update-flexi-config') }}",
+                type: 'POST',
+                data: {
+                    id: recordId,
+                    flexi_config: newValue,
+                    _token: '{{ csrf_token() }}',
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#kt_table_handling_aircraft_registration').DataTable().ajax
+                            .reload();
+                        $('#flash-message-container').html(response.flasher);
+                    } else {
+                        alert("Failed to delete records.");
+                    }
+                },
+                error: function(xhr) {
+                    alert('Something went wrong!');
+                }
+            });
+        });
+
+        // Aircraft Reg Status Change
+
+        $(document).on('click', '.airframeStatusEdit', function() {
+            var currentValue = parseInt($(this).data('value'));
+            var recordId = $(this).data('id');
+            var newValue = currentValue === 1 ? 0 : 1;
+
+            if (!confirm('Are you sure you want to change Status?')) {
+                return; // Cancel kar diya to kuch nahi hoga
+            }
+
+            $.ajax({
+                url: "{{ route('admin.update-aircraftReg-status') }}",
+                type: 'POST',
+                data: {
+                    id: recordId,
+                    airframe_status: newValue,
+                    _token: '{{ csrf_token() }}',
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#kt_table_handling_aircraft_registration').DataTable().ajax
+                            .reload();
+                        $('#flash-message-container').html(response.flasher);
+                    } else {
+                        alert("Failed to delete records.");
+                    }
+                },
+                error: function(xhr) {
+                    console.error(xhr.responseText);
+                    alert('Something went wrong!');
+                }
+            });
+        });
+
+
         // For Bulk Delete
         $('#bulk-delete-btn').on('click', function () {
             var selectedIds = [];
@@ -838,14 +941,14 @@
             if (selectedIds.length > 0) {
                 if (confirm('Are you sure you want to delete the selected records?')) {
                     $.ajax({
-                        url: '/aircraft-bulk-delete',
+                        url: 'aircraft-bulk-delete',
                         type: "GET",
                         data: {
                             ids: selectedIds // Send selected IDs
                         },
                         success: function (response) {
                             if (response.success) {
-                                $('#kt_table_aircraft_registration').DataTable().ajax
+                                $('#kt_table_handling_aircraft_registration').DataTable().ajax
                                     .reload();
                                 $('#flash-message-container').html(response.flasher);
                             } else {
@@ -891,6 +994,7 @@
             var airlineId = $('#airlineID').val();
             var aircraftType = $('#aircraftType').val();
             var owner_operator_id = $('#owner_operator_ID').val();
+            var bodyType = $('#air_body_type').val();
             var fInput = $('#fInput').val();
             var cInput = $('#cInput').val();
             var wInput = $('#wInput').val();
@@ -907,6 +1011,7 @@
                     airline_id: airlineId,
                     aircraft_type: aircraftType,
                     owner_operator_id: owner_operator_id,
+                    body_type: bodyType,
                     f_input: fInput,
                     c_input: cInput,
                     w_input: wInput,
@@ -916,7 +1021,7 @@
                 success: function (response) {
                     if (response.success) {
                         $('#flash-message-container').html(response.flasher);
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                        $('#kt_table_handling_aircraft_registration').DataTable().ajax.reload();
                         $('#quickeditaircraft').modal('hide');
                         $('#bulkchangeForm')[0].reset();
                         $('#owner_operator_ID').val(null).trigger('change');
@@ -1302,7 +1407,7 @@
                         $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
                             .trigger(
                                 'change');
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                        $('#kt_table_handling_aircraft_registration').DataTable().ajax.reload();
                         $('#addNewaircraftreg').modal('hide');
                         $('#flash-message-container').html(response.flasher);
                     }

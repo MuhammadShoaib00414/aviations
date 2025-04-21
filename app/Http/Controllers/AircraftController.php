@@ -74,11 +74,25 @@ class AircraftController extends Controller
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
+                ->addColumn('body_type', function ($row) {
+                    return $row->body_type ? $row->body_type : '';
+                })
                 ->make(true);
         }
 
         return view('pages.apps.aircraft_registration.aircraft-registration-home',
             compact('airlines', 'engines','other_operators'));
+    }
+
+   // Show Aircraft Reg list in Airline Side
+    public function airlineAircraftRegIndex($id)
+    {
+        $other_operators = OtherOperator::all();
+        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao',  'picture',)->get();
+        $engines = Engine::all();
+
+        return view('pages.apps.airlines.partials.airline.partials.aircraft_reg',
+            compact('id','other_operators','airlines','engines'));
     }
 
 
@@ -639,6 +653,44 @@ class AircraftController extends Controller
                 ->make(true);
         }
     }
+
+
+    public function updateFlexiConfig(Request $request)
+    {
+
+//        dd($request->all());
+
+
+        $aircraft = Aircraft::find($request->id);;
+        $aircraft->flexi_config = $request->flexi_config;
+        $aircraft->save();
+
+        Flasher::addSuccess('Flexi Configuration updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
+    }
+
+    public function updateAirframeStatus(Request $request)
+    {
+//        dd($request->all());
+        $aircraft = Aircraft::find($request->id);
+
+        $aircraft->airframe_status = $request->airframe_status;
+        $aircraft->save();
+
+        Flasher::addSuccess('Airframe Status updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+    }
+
+
 
     public function uploadAircraft(Request $request)
     {

@@ -89,6 +89,7 @@
                     </th>
                     <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config
                     </th>
+                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Body Type</th>
                     <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
                     <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
                     </th>
@@ -136,8 +137,7 @@
                     </th>
                     <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
                     </th>
-                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config
-                    </th>
+                    <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config</th>
                     <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
                     <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
                     </th>
@@ -926,7 +926,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-150px">Body Type</label>
                             <div class="input-group ms-6">
-                                <select class="input rounded w-200px" id="body_type"
+                                <select class="input rounded w-200px" id="air_body_type" name="body_type"
                                         data-control="select2" data-placeholder="Select Body Type">
                                     <option value=""></option>
                                     <option value="narrow body">Narrow Body</option>
@@ -934,6 +934,8 @@
                                 </select>
                             </div>
                         </div>
+
+
 
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-150px"><b>Default Configuration</b></label>

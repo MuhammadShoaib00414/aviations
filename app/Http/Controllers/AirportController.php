@@ -900,6 +900,11 @@ class AirportController extends Controller
                 return $sub_fleet;
             })
 
+            ->addColumn('count', function($row) {
+                $count = Aircraft::where('aircraft_type_id', $row->id)->count();
+                return $count;
+            })
+
             ->editColumn('airline_name', function ($row){
                 return $row->airline->name  ?: '-';
             })
@@ -975,6 +980,7 @@ class AirportController extends Controller
                     return  $row->airline->icao ?: '--';
                 })
 
+
                 ->addColumn('actions', function ($row) {
                     return '<td>
                 <div class="btn-group btn-group-sx" role="group"
@@ -1008,6 +1014,9 @@ class AirportController extends Controller
 
             return DataTables::of($instance)
                 ->addIndexColumn()
+                ->addColumn('id', function ($row) {
+                    return $row->id;
+                })
 
                 ->editColumn('name', function ($row){
                     return $row->name ?: '-';
@@ -1043,6 +1052,9 @@ class AirportController extends Controller
                 })
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
+                })
+                ->addColumn('body_type', function ($row) {
+                    return $row->body_type ? $row->body_type : '';
                 })
 
                 ->rawColumns(['id','actions'])

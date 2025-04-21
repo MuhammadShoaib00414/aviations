@@ -1259,6 +1259,9 @@
                             }
                         },
                         {
+                            data: "body_type",
+                        },
+                        {
                             "data": "engine_name",
                             class: "text-nowrap px-5",
                             render: function(data, type, row) {
