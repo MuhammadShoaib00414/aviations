@@ -104,7 +104,13 @@ class User extends Authenticatable
         'last_login_at' => 'datetime',
     ];
 
-    public function notifications(){
+    public function favoriteFlights()
+    {
+        return $this->belongsToMany(\App\Models\Flight::class, 'favorite_flights')->withTimestamps();
+    }
+
+    public function notifications()
+    {
         return $this->hasMany(Notification::class, 'user_id', 'id');
     }
     public function role()
@@ -167,7 +173,4 @@ class User extends Authenticatable
 
         return date($settings['site_date_format'], strtotime($date));
     }
-
-
-
 }
