@@ -114,6 +114,8 @@ use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
+use App\Http\Controllers\TrainingsAndOfficeController;
+
 
 
 
@@ -1417,6 +1419,10 @@ Route::middleware(['authenticate.both'])->group(function () {
             //leave
 
             Route::resource('staff-roster', RosterController::class);
+            Route::get('trainings-and-office-duties', [TrainingsAndOfficeController::class, 'index']);
+
+            Route::get('roster-load-and-publish', [RosterController::class, 'RosterLoadAndPublish'])->name('roster-load-and-publish');
+
             Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
 
             Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
