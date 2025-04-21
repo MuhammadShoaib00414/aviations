@@ -45,14 +45,14 @@
     @endforeach
     <div id="inactivityModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999; justify-content:center; align-items:center;">
         <div class="pb-4 bg-light rounded text-center w-300px">
-            <div class="modal-header darkbluebg text-white px-2 py-0 rounded-top mb-5">
+            <div class="modal-header submitButton-orange text-white px-2 py-0 rounded-top mb-5">
                 <h5 class="modal-title fs-6 text-white fw-bold">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Session Expired
                 </h5>
             </div>
             <p>Your session has expired due to inactivity.</p>
-            <button id="loginAgain" class="submitButton submitButton-green" onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
+            <button id="loginAgain" class="submitButton submitButton-orange" onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
             Login
         </button>        </div>
     </div>

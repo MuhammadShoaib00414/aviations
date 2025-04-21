@@ -71,7 +71,7 @@
                         <div class="row">
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
-                            <div class="col-lg-2 me-4 mt-4  ">
+                            <div class="col-lg-2 mt-4  ">
                                 <label class="ms-2 mb-0">Department</label>
 
                                 <select class="input rounded h-25px" id="department" name="department[]"
@@ -85,7 +85,7 @@
                                 </select>
 
                             </div>
-                            <div class="col-lg-2 mx-4 mt-4  ">
+                            <div class="col-lg-2 mt-4  ">
                                 <label class="ms-2 mb-0">Station</label>
                                 <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
                                     data-close-on-select="false" data-placeholder="Select Station"
@@ -99,7 +99,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-lg-3 col-sm-6 mt-4 ">
+                            <div class="col-lg-2 col-sm-6 mt-4 ">
                                 <div>
                                     <label class="fhrLabel fs-7 my-0 ms-lg-9">From</label>
                                 </div>
@@ -110,33 +110,25 @@
                                     <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDate">
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-sm-6 mt-4   ">
-                                <label class="fhrLabelmy-0 ms-2">To </label>
+                            <div class="col-lg-2 col-sm-6 mt-4   ">
+                                <label class="fhrLabel my-0 ms-2">To </label>
                                 <input type="text" class="datepicker input rounded h-25px" id="toDate">
                             </div>
-                            <div class="col-lg-3 col-sm-6 mt-4  ">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-2 col-sm-6 mt-4   ">
                                 <div>
-                                    <label class="fhrLabel fs-7 my-0 ms-2">Year</label>
+                                    <label class="fhrLabel fs-7 my-0 ms-2 ms-lg-2">Period</label>
                                 </div>
-                                <?php
-                                $currentYear = date('Y');
-                                ?>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
-                                        name="filterOption" id="exportradio1" style="margin-right: 8px;"
-                                        value="YearMonth">
-
-
-                                    <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
-                                        multiple>
-                                        @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
-                                            <option value="{{ $year }}">{{ $year }}</option>
-                                        @endfor
+                                    <select id="periodSelectexport" class="input rounded h-25px">
+                                        <option value="monthly">Monthly</option>
+                                        <option value="weekly">Weekly</option>
                                     </select>
-
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-sm-6 mt-4  ">
+
+                            <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <div>
                                     <label class="fhrLabel fs-7 my-0 ms-2">Month</label>
                                 </div>
@@ -166,17 +158,25 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-sm-6 mt-4   ">
+                            <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <div>
-                                    <label class="fhrLabel fs-7 my-0 ms-2 ms-lg-9">Period</label>
+                                    <label class="fhrLabel fs-7 my-0 ms-9">Year</label>
                                 </div>
+                                <?php
+                                $currentYear = date('Y');
+                                ?>
                                 <div class="d-flex">
-                                    <div class="w-25px">
-                                    </div>
-                                    <select id="periodSelectexport" class="input rounded h-25px">
-                                        <option value="monthly">Monthly</option>
-                                        <option value="weekly">Weekly</option>
+                                    <input class="form-check-input w-17px h-15px mt-1 radio-filter1 me-2"
+                                        type="radio" name="filterOption" id="exportradio1" value="YearMonth">
+
+
+                                    <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
+                                        multiple>
+                                        @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
+                                            <option value="{{ $year }}">{{ $year }}</option>
+                                        @endfor
                                     </select>
+
                                 </div>
                             </div>
                         </div>
@@ -199,16 +199,82 @@
                     </div>
                 </div>
             </form>
+            <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="true" href="#LeaveDetail" data-bs-toggle="tab"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+                        tabindex="-1"> Leave Detail Report
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-3" role="presentation">
+                    <a role="tab" aria-selected="false" href="#LeaveSummary" data-bs-toggle="tab"
+                        id="airline_info"
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">Leave
+                        Summary Report
+                        <span class="underline"></span>
+                    </a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="LeaveDetail">
+                    <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="monthButtonsContainer">
+                    </div>
+                    <div class="tab-contant">
+                        <div class="tab-pane fade show active" id="january">
+                            <div class="row mt-2">
+                                <div class="col mt-1 ">
+                                    <div class="d-flex justify-content-end exportBtns">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-exit-up fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Export
+                                        </button>
+                                        <div id="kt_datatable_export_menu"
+                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                            data-kt-menu="true">
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
+                                                    to
+                                                    clipboard</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3"
+                                                    data-kt-export="excel">Export as
+                                                    Excel</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export
+                                                    as
+                                                    CSV</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
+                                                    as
+                                                    PDF</a>
+                                            </div>
+                                        </div>
 
-            <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="monthButtonsContainer">
-            </div>
-            <div class="tab-contant">
-                <div class="tab-pane fade show active" id="january">
-                    <div class="row mt-2">
-                        <div class="col ms-0 searchCol">
-
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="data-table table-responsive" id="tableContainer">
+                            </div>
                         </div>
-                        <div class="col-sm-5 mt-1 ">
+                        <div class="tab-pane fade" id="Febraury" role="tabpanel">
+                        </div>
+                        <div class="tab-pane fade" id="March" role="tabpanel">
+                        </div>
+                        <div class="tab-pane fade" id="April" role="tabpanel">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="LeaveSummary" role="tabpanel">
+                    <div class="row mt-2">
+                        <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -222,19 +288,23 @@
                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
+                                            to
                                             clipboard</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                        <a href="#" class="menu-link px-3"
+                                            data-kt-export="excel">Export as
                                             Excel</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export
+                                            as
                                             CSV</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
+                                            as
                                             PDF</a>
                                     </div>
                                 </div>
@@ -242,46 +312,79 @@
                             </div>
                         </div>
                     </div>
-                    <div class="data-table table-responsive" id="tableContainer">
-                        {{-- <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
-
+                    <div class="table-responsive">
+                        <table class="table dataTable no-footer mt-4 tableStandard">
                             <thead class="h-25px">
                                 <tr>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department
+                                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                    <th class="text-center align-middle text-nowrap px-3">Leave Type</th>
+                                    <th class="text-center align-middle text-nowrap px-3">january
                                     </th>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
-
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
-                                        style="background-color: rgb(78, 182, 78) !important">Total Annual Leave Days
-                                    </th>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-info"
-                                        style="background-color: rgb(96, 143, 223) !important">Total Casual Leave Days
-                                    </th>
-                                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange"
-                                        style="background-color: orange !important">Total Sick Leave Days
-                                    </th>
-                                    <th rowspan="2"
-                                        class="text-center align-middle text-nowrap px-5 bg-orange text-light"
-                                        style="background-color: rgb(0, 136, 255) !important">Leave Balance
-                                    </th>
+                                    <th class="text-center align-middle text-nowrap px-3">February</th>
+                                    <th class="text-center align-middle text-nowrap px-3">March</th>
+                                    <th class="text-center align-middle text-nowrap px-3">April</th>
+                                    <th class="text-center align-middle text-nowrap px-3">May</th>
+                                    <th class="text-center align-middle text-nowrap px-3">June</th>
+                                    <th class="text-center align-middle text-nowrap px-3">July</th>
+                                    <th class="text-center align-middle text-nowrap px-3">August</th>
+                                    <th class="text-center align-middle text-nowrap px-3">September</th>
+                                    <th class="text-center align-middle text-nowrap px-3">October</th>
+                                    <th class="text-center align-middle text-nowrap px-3">November</th>
+                                    <th class="text-center align-middle text-nowrap px-3">December</th>
                                 </tr>
-
-
                             </thead>
                             <tbody>
-                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Casual Leave Days</td>
+                                    </td>
+                                    <td>5</td>
+                                    <td></td>
+                                    <td>10</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>18</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>2</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Annual Leave Days</td>
 
-                        </table> --}}
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>2</td>
+                                    <td>5</td>
+                                    <td></td>
+                                    <td>10</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>18</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Sick Leave Days</td>
+                                    <td>4</td>
+                                    <td></td>
+                                    <td>18</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>5</td>
+                                    <td>3</td>
+                                    <td>3</td>
+                                    <td>6</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                </div>
-                <div class="tab-pane fade" id="Febraury" role="tabpanel">
-                </div>
-                <div class="tab-pane fade" id="March" role="tabpanel">
-                </div>
-                <div class="tab-pane fade" id="April" role="tabpanel">
                 </div>
             </div>
         </div>
@@ -690,8 +793,8 @@
                     const filterOption = $("input[name='filterOption']:checked").val();
                     const fromDate = $('#fromDate').val();
                     const toDate = $('#toDate').val();
-                    const selectedYears = $('#yearSelect').val(); 
-                    const selectedMonths = $('#monthSelect').val(); 
+                    const selectedYears = $('#yearSelect').val();
+                    const selectedMonths = $('#monthSelect').val();
 
                     if (filterOption !== undefined && filterOption !== null && filterOption !== '') {
 
@@ -700,14 +803,14 @@
                                 alert('Please select both From Date and To Date.');
                                 return;
                             }
-                            
+
                         } else if (filterOption === 'YearMonth') {
                             if ((selectedYears === null || selectedYears.length === 0) ||
                                 (selectedMonths === null || selectedMonths.length === 0)) {
                                 alert('Please select both Year(s) and Month(s).');
                                 return;
                             }
-                            
+
                         }
 
                     } else {

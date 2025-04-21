@@ -17,6 +17,19 @@
             overflow-y: auto;
             max-height: 80vh;
         }
+
+        .dataTables_scrollBody {
+            overflow-x: auto;
+            overflow-y: hidden;
+            cursor: grab;
+            user-select: none;
+            white-space: nowrap;
+            padding-bottom: 10px;
+        }
+
+        .dataTables_scrollBody.dragging {
+            cursor: grabbing;
+        }
     </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -533,7 +546,7 @@
                                         name="authorised_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -545,7 +558,7 @@
                                     <select autocomplete="off" class="input rounded h-25px order" name="order_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -558,7 +571,7 @@
                                     <select autocomplete="off" class="input rounded h-25px recive" name="receive_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1067,10 +1080,7 @@
                     <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
 
                     <div class="modal-footer pt-0">
-                        <button type="button" id="typeBackBtn"
-                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
-                            data-bs-toggle="modal" data-bs-target="#addNewEquipment"><i
-                                class="fa-arrow-left fa-solid"></i> Back</button>
+
                         <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
@@ -3184,6 +3194,32 @@
                     });
                 });
             });
+            // Grab Horizontally Scroll Function Here
+            function enableHorizontalScrollOnDrag($wrapper) {
+                let isDragging = false;
+                let startX;
+                let scrollLeft;
+
+                $wrapper.on('mousedown', function(e) {
+                    isDragging = true;
+                    startX = e.pageX - $wrapper.offset().left;
+                    scrollLeft = $wrapper.scrollLeft();
+                    $wrapper.addClass('dragging');
+                });
+
+                $(document).on('mouseup', function() {
+                    isDragging = false;
+                    $wrapper.removeClass('dragging');
+                });
+
+                $(document).on('mousemove', function(e) {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    const x = e.pageX - $wrapper.offset().left;
+                    const walk = (x - startX) * 1.5;
+                    $wrapper.scrollLeft(scrollLeft - walk);
+                });
+            }
 
             $('#BackBtnassign').click(function() {
                 let savedData = sessionStorage.getItem('assetFormData');

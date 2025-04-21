@@ -448,7 +448,6 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::post('/devices/{id}/reject', [DeviceController::class, 'reject'])->name('devices.reject');
         Route::post('/devices/{id}/restore', [DeviceController::class, 'restore'])->name('devices.restore');
         Route::post('/devices/{id}/approve', [DeviceController::class, 'approve']);
-
         Route::get('/user-devices', [DeviceController::class, 'DeviceRequest']);
 
         Route::get('/read-pdf', [PDFController::class, 'processPDF']);
@@ -499,7 +498,9 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
         });
-
+        Route::get('/Leave-Log',[LeaveController::class,'LeaveReport'])->name('hrm.LeaveReport');
+        Route::get('/Leave-Log-data',[LeaveController::class,'LeaveReportData'])->name('hrm.LeaveReportData');
+        Route::get('/getMonthButtonsAndThead',[LeaveController::class,'getMonthButtonsAndTheadData'])->name('hrm.getMonthButtonsAndThead');
         Route::view('/Pax-report', 'pages.apps.occ.pax-report')->name('occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed')->name('occ.pax-detailed-report');
         Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report')->name('occ.pax-transfer-report');
@@ -779,9 +780,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
-        Route::get('/Leave-Log',[LeaveController::class,'LeaveReport'])->name('hrm.LeaveReport');
-        Route::get('/Leave-Log-data',[LeaveController::class,'LeaveReportData'])->name('hrm.LeaveReportData');
-        Route::get('/getMonthButtonsAndThead',[LeaveController::class,'getMonthButtonsAndTheadData'])->name('hrm.getMonthButtonsAndThead');
+
         Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
