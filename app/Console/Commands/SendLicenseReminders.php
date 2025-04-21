@@ -70,7 +70,7 @@ class SendLicenseReminders extends Command
     //     $this->info('License reminders sent successfully.');
     // }
     public function handle()
-    {
+    { 
         // Fetch all active license approvals
         $licenseApprovals = LicenseApprovalEmailNotifi::where('disabled', false)->get();
     
