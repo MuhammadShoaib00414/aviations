@@ -800,18 +800,26 @@
             $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
         }
 
+        let popupController = null;
+        let flightInfoController = null;
+
         function openModal(flightId) {
+            clearAjaxRequests();
+            // Abort previous popup fetch if in progress
+            if (popupController) popupController.abort();
+            popupController = new AbortController();
+
             startInterval();
             jQuery(".popupHtmlContent").empty();
+
             fetch("api/flight-watch/ajax-get-popup", {
                 headers: {
                     "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
                     "Content-Type": "application/json"
                 },
                 method: "POST",
-                body: JSON.stringify({
-                    flightId
-                })
+                body: JSON.stringify({ flightId }),
+                signal: popupController.signal
             }).then(response => {
                 if (!response.ok) {
                     throw new Error("Network response was not ok " + response.statusText);
@@ -819,23 +827,33 @@
                 return response.text();
             }).then(htmlContent => {
                 jQuery(".popupHtmlContent").html(htmlContent);
-                flightInfo(flightId);
+                var flightDetailsModal = new bootstrap.Modal(document.getElementById('kt_modal_scrollable_2'));
+                flightDetailsModal.show();
+                flightInfo(flightId); // Load extra info
             }).catch(error => {
-                console.error("There has been a problem with your fetch operation:", error);
+                if (error.name === 'AbortError') {
+                    console.log('Popup fetch aborted');
+                } else {
+                    console.error("Fetch error:", error);
+                }
             });
         }
 
         function flightInfo(flightId) {
-            jQuery('.flighInfoHtmlContent').empty()
+            // Abort previous flightInfo fetch if in progress
+            if (flightInfoController) flightInfoController.abort();
+            flightInfoController = new AbortController();
+
+            jQuery('.flighInfoHtmlContent').empty();
+
             fetch("api/flight-watch/ajax-get-flight-info", {
                 headers: {
                     "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
                     "Content-Type": "application/json"
                 },
                 method: "POST",
-                body: JSON.stringify({
-                    flightId
-                })
+                body: JSON.stringify({ flightId }),
+                signal: flightInfoController.signal
             }).then(response => {
                 if (!response.ok) {
                     throw new Error("Network response was not ok " + response.statusText);
@@ -861,31 +879,13 @@
                 initializeMultiSelect();
                 initializeAirlineSelect2();
                 initDateTimePicker();
-                // loadStaff(flightId);
             }).catch(error => {
-                console.error("There has been a problem with your fetch operation:", error);
+                if (error.name === 'AbortError') {
+                    console.log('FlightInfo fetch aborted');
+                } else {
+                    console.error("Fetch error:", error);
+                }
             });
-            /*$.ajax({
-                type: 'POST',
-                url: 'api/flight-watch/ajax-get-flight-info',
-                data: {flightId: flightId},
-                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
-                success: function(response) {
-                    jQuery('#flightInformationTab-tab').trigger('click');
-                    jQuery('.flighInfoHtmlContent').empty(); //update
-                    jQuery('.flighInfoHtmlContent').html(response);
-                    jQuery('.flighInfoHtmlContent').show();
-                    jQuery('.flighInfoHtmlContent2').hide(); //create
-                    $('.flighInfoHtmlContent select[data-control="select2"]').select2();
-                    $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
-                    $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
-                    initializeMultiSelect();
-                    initDateTimePicker();
-                },
-                error: function() {
-                    alert('An error occurred while fetching flight details.');
-                },
-            });*/
         }
 
         function loadStaff(flightId) {
