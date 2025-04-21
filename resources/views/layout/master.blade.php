@@ -199,55 +199,25 @@
         });
     </script>
 <script>
-    // let inactivityTime = function () {
-    //     let timer;
-    //     // console.log(timer)
-    //     function logout() {
-    //         sessionStorage.setItem('lastVisited', window.location.pathname);
-
-    //         fetch("{{ route('logout') }}", {
-    //             method: "POST",
-    //             headers: {
-    //                 "X-CSRF-TOKEN": '{{ csrf_token() }}',
-    //                 "Accept": "application/json",
-    //                 "Content-Type": "application/json"
-    //             },
-    //         }).then(() => {
-    //             window.location.href = "{{ route('login') }}";
-    //         });
-    //     }
-    //     function resetTimer() {
-    //         clearTimeout(timer);
-    //         timer = setTimeout(logout, 0.5 * 60 * 1000);
-    //         sessionStorage.setItem('lastVisited', window.location.pathname);
-    //     }
-    //     window.onload = resetTimer;
-    //     document.onmousemove = resetTimer;
-    //     document.onkeypress = resetTimer;
-    //     document.onclick = resetTimer;
-    //     document.onscroll = resetTimer;
-    // };
-    let inactivityTime = function () {
+let inactivityTime = function () {
     if (window.location.pathname === '/login') return;
 
     let timer;
-    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
+    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 30 mins
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
-
     const channel = new BroadcastChannel('inactivity_channel');
 
     function showModal() {
         modal.style.display = 'flex';
-        clearTimeout(timer); // stop further timers
+        clearTimeout(timer);
+        localStorage.setItem('inactivityExpired', 'true');
     }
 
     function logout() {
         sessionStorage.setItem('lastVisited', window.location.pathname);
-        if (window.location.pathname === '/login') {
-        sessionStorage.removeItem('lastVisited');
-    }
+        localStorage.removeItem('inactivityExpired');
 
         fetch("{{ route('autoLogout') }}", {
             method: "POST",
@@ -263,9 +233,19 @@
 
     function resetTimer() {
         clearTimeout(timer);
+        localStorage.removeItem('inactivityExpired');
         timer = setTimeout(showModal, INACTIVITY_LIMIT);
         localStorage.setItem('lastActivity', Date.now());
     }
+
+    // On page load, check if modal should reappear
+    window.onload = function () {
+        if (localStorage.getItem('inactivityExpired') === 'true') {
+            showModal();
+        } else {
+            resetTimer();
+        }
+    };
 
     // Cross-tab sync
     window.addEventListener('storage', function (e) {
@@ -281,24 +261,93 @@
     };
 
     function reportActivity() {
+        if (localStorage.getItem('inactivityExpired') === 'true') return; // Don't reset if modal is already showing
         localStorage.setItem('lastActivity', Date.now());
         channel.postMessage('activity');
         resetTimer();
     }
 
-    // 🔘 Event listeners
     loginBtn.addEventListener('click', logout);
 
-    // User actions
+    // User events
     ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
         document.addEventListener(event, reportActivity);
     });
-
-    // Initialize
-    resetTimer();
 };
 
 inactivityTime();
+//     let inactivityTime = function () {
+//     if (window.location.pathname === '/login') return;
+
+//     let timer;
+//     const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
+
+//     const modal = document.getElementById('inactivityModal');
+//     const loginBtn = document.getElementById('loginAgain');
+
+//     const channel = new BroadcastChannel('inactivity_channel');
+
+//     function showModal() {
+//         modal.style.display = 'flex';
+//         clearTimeout(timer); // stop further timers
+//     }
+
+//     function logout() {
+//         sessionStorage.setItem('lastVisited', window.location.pathname);
+//         if (window.location.pathname === '/login') {
+//         sessionStorage.removeItem('lastVisited');
+//     }
+
+//         fetch("{{ route('autoLogout') }}", {
+//             method: "POST",
+//             headers: {
+//                 "X-CSRF-TOKEN": '{{ csrf_token() }}',
+//                 "Accept": "application/json",
+//                 "Content-Type": "application/json"
+//             },
+//         }).then(() => {
+//             window.location.href = "{{ route('login') }}";
+//         });
+//     }
+
+//     function resetTimer() {
+//         clearTimeout(timer);
+//         timer = setTimeout(showModal, INACTIVITY_LIMIT);
+//         localStorage.setItem('lastActivity', Date.now());
+//     }
+
+//     // Cross-tab sync
+//     window.addEventListener('storage', function (e) {
+//         if (e.key === 'lastActivity') {
+//             resetTimer();
+//         }
+//     });
+
+//     channel.onmessage = (event) => {
+//         if (event.data === 'activity') {
+//             resetTimer();
+//         }
+//     };
+
+//     function reportActivity() {
+//         localStorage.setItem('lastActivity', Date.now());
+//         channel.postMessage('activity');
+//         resetTimer();
+//     }
+
+//     // 🔘 Event listeners
+//     loginBtn.addEventListener('click', logout);
+
+//     // User actions
+//     ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
+//         document.addEventListener(event, reportActivity);
+//     });
+
+//     // Initialize
+//     resetTimer();
+// };
+
+// inactivityTime();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@0.7.28/src/ua-parser.min.js"></script>
     <script>
