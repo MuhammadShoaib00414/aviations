@@ -1636,6 +1636,8 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::any('/flight-comm/get_sod_form', [FlightCommController::class, 'get_sod_form']);
     Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
     Route::any('/flight-comm/get_arr_form', [FlightCommController::class, 'get_upperARR_form']);
+    Route::post('/flights/{flight}/toggle-favorite', [FlightCommController::class, 'toggleFavorite'])->name('flights.toggleFavorite');
+
 
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();

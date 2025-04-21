@@ -108,6 +108,11 @@ class User extends Authenticatable
         return $this->hasMany(UserDevice::class);
     }
 
+    public function favoriteFlights()
+    {
+        return $this->belongsToMany(\App\Models\Flight::class, 'favorite_flights')->withTimestamps();
+    }
+
     public function notifications()
     {
         return $this->hasMany(Notification::class, 'user_id', 'id');
