@@ -446,7 +446,7 @@
                     if (option.text === "Select All") {
                         return "Select All";
                     } else {
-                        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                        return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
                     }
                 }
 
@@ -469,7 +469,7 @@
 
                     $select.find('option[value="select-all"]').prop('selected', allSelected);
 
-                    if (numSelected > 1) {
+                    if (numSelected > 0) {
                         $select.next('span.select2').find('ul').html(function() {
                             return `<li class="select2-selection__choice">${numSelected} selected</li>`;
                         });
@@ -523,7 +523,7 @@
                     if (option.text === "Select All") {
                         return "Select All";
                     } else {
-                        return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                        return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
                     }
                 }
 
@@ -548,7 +548,7 @@
 
                     $select.find('option[value="select-all"]').prop('selected', allSelected);
 
-                    if (numSelected > 1) {
+                    if (numSelected > 0) {
                         $select.next('span.select2').find('ul').html(function() {
                             return `<li class="select2-selection__choice">${numSelected} selected</li>`;
                         });
@@ -579,6 +579,13 @@
                     searching: true,
                     enableExport: true,
                     paging: true,
+                    initComplete: function() {
+                        const $tableWrapper = $('#example').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     pageLength: 500,
                     buttons: [{
                             extend: 'excelHtml5',

@@ -133,7 +133,6 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <script>
         $(document).ready(function() {
-
             $('#service_sla').on('click', function() {
                 if ($.fn.DataTable.isDataTable('#kt_table_airline_service')) {
                     $('#kt_table_airline_service').DataTable().destroy();
@@ -148,7 +147,8 @@
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Airline Services",
-                            filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
+                            filename: 'Airline_Services_' + new Date().toISOString().slice(0,
+                                10),
                             exportOptions: {
                                 columns: ':visible' // Export only visible columns
                             }
@@ -380,6 +380,13 @@
                             data: 'actions'
                         },
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_airline_service').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
 
                 });
 

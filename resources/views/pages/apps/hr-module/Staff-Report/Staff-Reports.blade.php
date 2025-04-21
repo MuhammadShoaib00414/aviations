@@ -1416,6 +1416,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#rosterHoursReportTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -1677,6 +1684,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#staffExportRosterTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Export-Roters",
@@ -1802,6 +1816,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#staffAllocationTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -1923,6 +1944,13 @@
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 4
+                },
+                initComplete: function() {
+                    const $tableWrapper = $('#byStaffTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
                 },
                 buttons: [{
                         extend: 'excelHtml5',
@@ -2072,6 +2100,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#officeDutyTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -2236,6 +2271,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#airlineDataTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 ajax: {
@@ -2298,11 +2340,12 @@
                         title: 'Logo',
                         render: function(data, type, row) {
 
-                            {{--return '<a target="_blank" href="' +--}}
-                            {{--    '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +--}}
-                            {{--    '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +--}}
-                            {{--    '</a>';--}}
-                                return '<a target="_blank" href="/admin/airlines/list/' + row.airline_id + '">' +
+                            {{-- return '<a target="_blank" href="' + --}}
+                            {{--    '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + --}}
+                            {{--    '<img src="' + data + '" class="w-80px" alt="Airline Logo">' + --}}
+                            {{--    '</a>'; --}}
+                            return '<a target="_blank" href="/admin/airlines/list/' + row
+                                .airline_id + '">' +
                                 '<img src="' + data + '" class="w-80px" alt="Airline Logo" ' +
                                 'data-bs-toggle="tooltip" title="' + row.airline + '">' +
                                 '</a>';
@@ -2366,7 +2409,8 @@
         // });
 
         $('#airlineDataTable').on('draw.dt', function() {
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                '[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.map(function(tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl);
             });
@@ -2395,6 +2439,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#flightDataTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 ajax: {
@@ -2502,6 +2553,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#byFlightDateTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 buttons: [{

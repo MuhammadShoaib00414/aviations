@@ -1,7 +1,6 @@
-
 <div class="add-button  col-11  col-lg-2  text-md-start mt-2">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-    data-bs-target="#addStaffLocation">
+        data-bs-target="#addStaffLocation">
         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Staff Location
     </button>
@@ -10,12 +9,12 @@
 <div class="row mt-2">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
-            <i  >
+            <i>
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
             <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                 class="input rounded py-2 w-250px ps-4" placeholder="Search ">
+                class="input rounded py-2 w-250px ps-4" placeholder="Search ">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -51,61 +50,63 @@
     <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_stafflocations">
         <thead>
             <tr>
-        <th class="px-5 text-nowrap">No.</th>
-        <th class="px-5 text-nowrap">Name</th>
-        <th class="px-5 text-nowrap">IATA</th>
-        <th class="px-5 text-nowrap">ICAO</th>
-        <th class="px-5 text-nowrap">City</th>
+                <th class="px-5 text-nowrap">No.</th>
+                <th class="px-5 text-nowrap">Name</th>
+                <th class="px-5 text-nowrap">IATA</th>
+                <th class="px-5 text-nowrap">ICAO</th>
+                <th class="px-5 text-nowrap">City</th>
 
-        <th class="px-5 text-nowrap">Country</th>
-        <th class="px-5 text-nowrap">Time-zone</th>
-        <th class="px-5 text-nowrap">Handling Airports</th>
-        <th class="px-5 text-nowrap">Email Forwarding</th>
-        <th class="no_export" class="px-5 text-nowrap">Actions</th>
-    </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+                <th class="px-5 text-nowrap">Country</th>
+                <th class="px-5 text-nowrap">Time-zone</th>
+                <th class="px-5 text-nowrap">Handling Airports</th>
+                <th class="px-5 text-nowrap">Email Forwarding</th>
+                <th class="no_export" class="px-5 text-nowrap">Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
 
-<div class="modal fade" id="addStaffLocation" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <form  id="create-modal-form"  data-url="{{ route('admin.staff-location.store') }}">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white px-2 py-0">
-                <h5 class="modal-title fs-6 text-white fw-bold">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Add New Staff Location
-                </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close" fdprocessedid="bwar4">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12 d-flex">
-                        <label class="w-100px mb-0">Locations</label>
-                        <select class="input rounded" name="location">
-                            <option disabled selected>Select location</option>
-                            @foreach($airports as $airport)
-                                <option value="{{ $airport->id }}">{{ $airport->name }}</option>
-                            @endforeach
-                        </select>
+    <div class="modal fade" id="addStaffLocation" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="create-modal-form" data-url="{{ route('admin.staff-location.store') }}">
+                <div class="modal-content bg-light">
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Add New Staff Location
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close" fdprocessedid="bwar4">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex">
+                                <label class="w-100px mb-0">Locations</label>
+                                <select class="input rounded" name="location">
+                                    <option disabled selected>Select location</option>
+                                    @foreach ($airports as $airport)
+                                        <option value="{{ $airport->id }}">{{ $airport->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="submitButton submitButton-green">Save</button>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="submit" class="submitButton submitButton-green">Save</button>
-            </div>
+            </form>
         </div>
-        </form>
     </div>
-</div>
 
 
 </div>
 @push('scripts')
     <script>
-        $('#stafflocations').on('click', function () {
+        $('#stafflocations').on('click', function() {
 
             const TblCrudStaffLocation = new Crud({
                 search: {
@@ -122,35 +123,73 @@
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
-                    leftColumns:4,
+                    leftColumns: 4,
                 },
-                columns: [
-                    { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                    { data: 'name', class: 'w-100px'  },
-                    { data: 'iata_code' },
-                    { data: 'icao_code' },
-                    { data: 'city' },
-                    { data: 'country' },
-                    { data: 'timezone' },
-                    { data: 'handling_airports', class: 'text-center' },
-                    { data: 'email_fordwarding', class: 'text-center' },
-                    { data: 'actions', class: 'text-center', searchable: false, sortable: false },
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_stafflocations').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: false,
+                        class: 'fw-bold'
+                    },
+                    {
+                        data: 'name',
+                        class: 'w-100px'
+                    },
+                    {
+                        data: 'iata_code'
+                    },
+                    {
+                        data: 'icao_code'
+                    },
+                    {
+                        data: 'city'
+                    },
+                    {
+                        data: 'country'
+                    },
+                    {
+                        data: 'timezone'
+                    },
+                    {
+                        data: 'handling_airports',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'email_fordwarding',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'actions',
+                        class: 'text-center',
+                        searchable: false,
+                        sortable: false
+                    },
                 ],
                 routes: {
-                    index: "{{route('admin.staff-location.index')}}",
+                    index: "{{ route('admin.staff-location.index') }}",
                 },
-                order: [[1, 'ASC']]
+                order: [
+                    [1, 'ASC']
+                ]
             });
             $(this).attr('id', '');
-            $(this).attr('class', 'nav-link active btn btn-active-light btn-active-color-dark fw-bold btn-filter-reset');
+            $(this).attr('class',
+                'nav-link active btn btn-active-light btn-active-color-dark fw-bold btn-filter-reset');
             $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
-                const btn           = $(e.currentTarget);
+                const btn = $(e.currentTarget);
                 const filter_status = $('[name="filter_status"]');
-                if(btn.is('.btn-filter-apply')){
-                    TblCrudStaffLocation.data.filter_status   = filter_status.val();
+                if (btn.is('.btn-filter-apply')) {
+                    TblCrudStaffLocation.data.filter_status = filter_status.val();
                 }
-                if(btn.is('.btn-filter-reset')){
-                    TblCrudStaffLocation.data.filter_status   = 'Active';
+                if (btn.is('.btn-filter-reset')) {
+                    TblCrudStaffLocation.data.filter_status = 'Active';
                     filter_status.eq(1).prop('selected', true);
                 }
                 TblCrudStaffLocation.refreshTable();

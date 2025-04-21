@@ -79,8 +79,8 @@ class SendLicenseReminders extends Command
             $reminderDate = now()->addDays($license->reminder_period);
     
             // Debugging: Print reminder period and calculated reminder date
-            $this->info("Reminder Period: {$license->reminder_period} days");
-            $this->info("Reminder Date: {$reminderDate}");
+            // $this->info("Reminder Period: {$license->reminder_period} days");
+            // $this->info("Reminder Date: {$reminderDate}");
     
             // Fetch employees whose licenses are expiring within the reminder period
             $expiringLicenses = DB::table('hrm_attach_license')
@@ -95,10 +95,10 @@ class SendLicenseReminders extends Command
                 ->get();
     
             // Debugging: Print fetched employees and their expiry dates
-            $this->info("Fetched Employees for Reminder Period {$license->reminder_period} days:");
-            foreach ($expiringLicenses as $expiringLicense) {
-                $this->info("Employee Name: {$expiringLicense->employee_name}, Email: {$expiringLicense->employee_email}, Expiry Date: {$expiringLicense->expiry_date}");
-            }
+            // $this->info("Fetched Employees for Reminder Period {$license->reminder_period} days:");
+            // foreach ($expiringLicenses as $expiringLicense) {
+            //     $this->info("Employee Name: {$expiringLicense->employee_name}, Email: {$expiringLicense->employee_email}, Expiry Date: {$expiringLicense->expiry_date}");
+            // }
     
             // Send emails to employees fetched from hrm_attach_license
             foreach ($expiringLicenses as $expiringLicense) {
@@ -113,14 +113,20 @@ class SendLicenseReminders extends Command
                 $emailBody = strip_tags($emailBody);
     
                 // Debugging: Print email body
-                $this->info("Email Body for {$expiringLicense->employee_email}:");
-                $this->info($emailBody);
+                // $this->info("Email Body for {$expiringLicense->employee_email}:");
+                // $this->info($emailBody);
     
                 // Send email to the employee
-                Mail::to($expiringLicense->employee_email)->queue(new LicenseReminderMail([
-                    'email_subject' => $license->email_subject,
-                    'email_body' => $emailBody,
-                ]));
+                // Mail::to($expiringLicense->employee_email)->queue(new LicenseReminderMail([
+                //     'email_subject' => $license->email_subject,
+                //     'email_body' => $emailBody,
+                // ]));
+                Mail::to($expiringLicense->employee_email)->queue(
+                    (new LicenseReminderMail([
+                        'email_subject' => $license->email_subject,
+                        'email_body' => $emailBody,
+                    ]))->onQueue('license-reminders')
+                );
             }
     
             // Send emails to email_addresses from license_approval_email_notifis
@@ -137,14 +143,20 @@ class SendLicenseReminders extends Command
                 $emailBody = strip_tags($emailBody);
     
                 // Debugging: Print email body
-                $this->info("Email Body for {$email}:");
-                $this->info($emailBody);
+                // $this->info("Email Body for {$email}:");
+                // $this->info($emailBody);
     
                 // Send email to the recipient
-                Mail::to($email)->queue(new LicenseReminderMail([
-                    'email_subject' => $license->email_subject,
-                    'email_body' => $emailBody,
-                ]));
+                // Mail::to($email)->queue(new LicenseReminderMail([
+                //     'email_subject' => $license->email_subject,
+                //     'email_body' => $emailBody,
+                // ]));
+                Mail::to($email)->queue(
+                    (new LicenseReminderMail([
+                        'email_subject' => $license->email_subject,
+                        'email_body' => $emailBody,
+                    ]))->onQueue('license-reminders')
+                );
             }
         }
     

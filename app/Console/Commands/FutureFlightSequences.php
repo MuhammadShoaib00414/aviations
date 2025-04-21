@@ -5,6 +5,8 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Models\Admin\UpcomingFlightUpdate;
+use App\Models\Admin\Flight;
 
 class FutureFlightSequences extends Command
 {
@@ -27,8 +29,32 @@ class FutureFlightSequences extends Command
      */
     public function handle()
     {
-        Log::info("Future flight sequence called.");
-        futureFlightSequenceByFlightNumber();
+        $last_flight = Flight::select("updated_at")
+            ->whereNotNull("updated_at")
+            ->where('updated_at', '>', now()->addDay())
+            ->orderBy('id', 'desc')
+            ->first();
+        Log::info(json_encode($last_flight));
+
+        if ($last_flight) {
+            $c = UpcomingFlightUpdate::count();
+
+            if ($c > 0) {
+                $uc = UpcomingFlightUpdate::where('last_update', '<', $last_flight->updated_at)->first();
+
+                if ($uc) {
+                    Log::info("Future flight sequence called (existing update).");
+                    $uc->update(['last_update' => $last_flight->updated_at]);
+                }
+            } else {
+                Log::info("Future flight sequence called (new update).");
+                futureFlightSequenceByFlightNumber();
+                UpcomingFlightUpdate::create(['last_update' => $last_flight->updated_at]);
+            }
+        } else {
+            Log::info("No flight found in the database.");
+        }
+        // futureFlightSequenceByFlightNumber();
 
         return Command::SUCCESS;
     }

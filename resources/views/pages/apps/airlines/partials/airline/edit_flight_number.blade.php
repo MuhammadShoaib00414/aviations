@@ -3,13 +3,19 @@
     <div class="col-sm-12 d-flex mt-4">
         <label class="w-175px" for="e_airline_id">Airline</label>
         <div class="input-group">
-            <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="e_airline_id" name="airline_id">
+            @foreach($airlines ?? [] as $airline)
+            @if($airline->id == $flight_number->airline_id)
+            <p for="">{{!empty($airline->iata) ? $airline->iata : ""}} | {{!empty($airline->icao) ? $airline->icao : ""}} | {{ $airline->name }}</p>
+            @endif
+            @endforeach
+      
+            {{-- <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="e_airline_id" name="airline_id">
                 @foreach($airlines ?? [] as $airline)
                     @if($airline->id == $flight_number->airline_id)
                     <option value="{{ $airline->id }}">{{!empty($airline->iata) ? $airline->iata : ""}} | {{!empty($airline->icao) ? $airline->icao : ""}} | {{ $airline->name }}</option>
                     @endif
                 @endforeach
-            </select>
+            </select> --}}
         </div>
     </div>
 
@@ -46,9 +52,15 @@
             <div class="input-group">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="e_departure_airport" name="departure_airport">
                     <option value="">Select</option>
-                    @foreach($airports AS $airport)
+                    {{-- @foreach($airports AS $airport)
                         <option {{($flight_number->departure_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
-                    @endforeach
+                    @endforeach --}}
+                    @foreach ($airports as $airport)
+                    <option {{($flight_number->departure_airport_id == $airport->id)?"selected":""}} value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                        data-icao="{{ $airport->icao_code }}" data-name="{{ $airport->name }}">
+                        {{ $airport->iata_code }}|{{ $airport->icao_code }}|{{ $airport->name }}
+                    </option>
+                @endforeach
                 </select>
             </div>
         </div>
@@ -59,9 +71,15 @@
             <div class="input-group">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="e_arrival_airport" name="arrival_airport">
                     <option value="">Select</option>
-                    @foreach($handling_airports AS $airport)
+                    {{-- @foreach($handling_airports AS $airport)
                         <option {{($flight_number->arrival_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
-                    @endforeach
+                    @endforeach --}}
+                    @foreach ($handling_airports as $airport)
+                    <option {{($flight_number->arrival_airport_id == $airport->id)?"selected":""}} value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                        data-icao="{{ $airport->icao_code }}" data-name="{{ $airport->name }}">
+                        {{ $airport->iata_code }}|{{ $airport->icao_code }}|{{ $airport->name }}
+                    </option>
+                @endforeach
                 </select>
             </div>
         </div>
@@ -72,9 +90,15 @@
             <div class="input-group">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="e_departure_airport" name="departure_airport">
                     <option value="">Select</option>
-                    @foreach($handling_airports AS $airport)
+                    {{-- @foreach($handling_airports AS $airport)
                         <option {{($flight_number->departure_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
-                    @endforeach
+                    @endforeach --}}
+                    @foreach ($handling_airports as $airport)
+                    <option {{($flight_number->departure_airport_id == $airport->id)?"selected":""}} value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                        data-icao="{{ $airport->icao_code }}" data-name="{{ $airport->name }}">
+                        {{ $airport->iata_code }}|{{ $airport->icao_code }}|{{ $airport->name }}
+                    </option>
+                @endforeach
                 </select>
             </div>
         </div>
@@ -85,9 +109,15 @@
             <div class="input-group">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="e_arrival_airport" name="arrival_airport">
                     <option value="">Select</option>
-                    @foreach($airports AS $airport)
+                    {{-- @foreach($airports AS $airport)
                         <option {{($flight_number->arrival_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
-                    @endforeach
+                    @endforeach --}}
+                    @foreach ($airports as $airport)
+                    <option {{($flight_number->arrival_airport_id == $airport->id)?"selected":""}} value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                        data-icao="{{ $airport->icao_code }}" data-name="{{ $airport->name }}">
+                        {{ $airport->iata_code }}|{{ $airport->icao_code }}|{{ $airport->name }}
+                    </option>
+                @endforeach
                 </select>
             </div>
         </div>
@@ -119,3 +149,78 @@
     </div>
 
 </div>
+<script>
+      $(document).ready(function() {
+        $('#e_departure_airport').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            console.log(iata);
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 28px 5px 34px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
+
+    $(document).ready(function() {
+        $('#e_arrival_airport').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            console.log(iata);
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 28px 5px 34px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
+</script>

@@ -55,7 +55,7 @@
         </thead>
         <tbody>
 
-              @foreach($data as $key => $row)
+            @foreach ($data as $key => $row)
                 <tr>
                     <td>{!! $row['no'] !!}</td>
                     <td>{!! $row['picture'] !!}</td>
@@ -221,58 +221,53 @@
         //         ],
 
         //     });
-        //     // Export to CSV
-        //     $('.exportCsv').on('click', function() {
-        //         staffList.button('.buttons-csv').trigger(); // Trigger CSV export
-        //     });
-
-        //     // Export to Excel
-        //     $('.exportExcel').on('click', function() {
-        //         staffList.button('.buttons-excel').trigger(); // Trigger Excel export
-        //     });
-
-        //     // Export to PDF
-        //     $('.exportPdf').on('click', function() {
-        //         staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
-        //     });
-
-        //     // Trigger Copy to Clipboard
-        //     $('.copyToClipboard').on('click', function() {
-        //         staffList.button('.buttons-copy').trigger();
-        //     });
-
         // });
+        $(document).ready(function() {
+            var staffList = $('#employeeTable').DataTable({
+                processing: true,
+                serverSide: false,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                initComplete: function() {
+                    const $tableWrapper = $('#employeeTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 6,
+                },
+                order: []
 
+            });
+            // Export to CSV
+            $('.exportCsv').on('click', function() {
+                staffList.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
-    $(document).ready(function() {
-        var staffList = $('#employeeTable').DataTable({
-            processing: true,
-            serverSide: false,
-            searching: true,
-            paging: true,
-            pageLength: 500,
-            lengthMenu: [
-                [10, 25, 50, 100, 500, -1],
-                [10, 25, 50, 100, 500, "All"]
-            ],
-            dom: 'lfrtip',
-            fixedHeader: true,
-            scrollX: true,
-            fixedColumns: {
-                leftColumns: 6,
-            },
-            order: []
+            // Export to Excel
+            $('.exportExcel').on('click', function() {
+                staffList.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
 
+            // Export to PDF
+            $('.exportPdf').on('click', function() {
+                staffList.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                staffList.button('.buttons-copy').trigger();
+            });
         });
-    });
-
-
-
-
-
-
-
-
-
     </script>
 @endpush

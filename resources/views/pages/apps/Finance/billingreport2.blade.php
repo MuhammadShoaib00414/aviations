@@ -279,7 +279,9 @@
                     <th class="text-nowrap px-5 align-middle" rowspan="2">ATD</th>
                     <th class="text-nowrap px-5 align-middle" colspan="3">Delay / Reason</th>
                     <th class="text-nowrap px-5 align-middle" colspan="4">PAX</th>
+                    <th class="text-nowrap px-5 align-middle" colspan="2">UMNR</th>
                     <th class="text-nowrap px-5 align-middle" colspan="2">MAAS</th>
+                    <th class="text-nowrap px-5 align-middle" colspan="2">VIP</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">No Of CKIN Counters</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">No Of CKIN Staff</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Notes</th>
@@ -293,6 +295,10 @@
                     <th class="text-nowrap px-5 align-middle">INF</th>
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">INF</th>
+                    <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>
+                    <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
                     <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">By</th>
@@ -864,7 +870,14 @@
 
         function initializeDataTable() {
             dataTable = $('#BillingReportTable').DataTable({
-                dom: 'frtip', // Define the layout, but the buttons won't appear automatically
+                dom: 'frtip',
+                initComplete: function() {
+                    const $tableWrapper = $('#BillingReportTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                }, // Define the layout, but the buttons won't appear automatically
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Billing-Report",
@@ -1050,14 +1063,29 @@
                         name: 'pax_inf_actual'
                     }, // PAX - INF
                     {
-                        data: 'umnr_out_value',
+                        data: 'umnr_value',
                         name: 'UMNR'
                     },
-
                     {
-                        data: 'umnr_value',
+                        data: 'umnr_out_value',
                         name: 'UMNR_out'
                     }, // Baggage IN - PCs
+                    {
+                        data: 'Mass_value',
+                        name: 'MAAS'
+                    },
+                    {
+                        data: 'Mass_out_value',
+                        name: 'MAAS'
+                    },
+                    {
+                        data: 'VIP_value',
+                        name: 'VIP'
+                    },
+                    {
+                        data: 'VIP_out_value',
+                        name: 'VIP'
+                    },
                     {
                         data: 'No_Of_Ckin',
                         name: 'No_Of_Ckin'

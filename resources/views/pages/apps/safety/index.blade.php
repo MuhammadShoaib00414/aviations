@@ -13,18 +13,14 @@
             </ul>
         </div>
     </div>
-    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewSafety">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Safety & Security
-        </button>
-    </div>
+
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            {{-- <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div> --}}
+        <div class="add-button col mt-2 text-md-start">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                data-bs-target="#addNewSafety">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Safety & Security
+            </button>
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -40,19 +36,18 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -68,20 +63,6 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- <tr>
-                    <td>1</td>
-                    <td>Runway Safety Protocol</td>
-                    <td>Employees must wear reflective vests and
-                        follow marshaling signals strictly.</td>
-                    <td>2025-04-01</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                        </div>
-                    </td>
-                </tr> --}}
-
             </tbody>
         </table>
     </div>
@@ -144,146 +125,200 @@
             </div>
         </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script>
-        // Safety Data Fetch Here
-        $(document).ready(function() {
-            $('#SafetyTable').DataTable({
-                processing: true,
-                serverSide: true,
-                dom: 'lfrtip',
-                ajax: "{{ route('safety.getData') }}",
-                columns: [{
-                        data: null,
-                        name: 'id',
-                        render: function(data, type, row, meta) {
-                            return meta.row + 1;
+    @push('scripts')
+        <script>
+            // Safety Data Fetch Here
+            $(document).ready(function() {
+                AnnouncementTable = $('#SafetyTable').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    dom: 'lfrtip',
+                    ajax: "{{ route('safety.getData') }}",
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Safety&Security",
+                            filename: 'Safety&Security_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Safety&Security"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Safety&Security",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
                         }
-                    },
-                    {
-                        data: 'headline',
-                        name: 'headline'
-                    },
-                    {
-                        data: 'description',
-                        name: 'description'
-                    },
-                    {
-                        data: 'published_date',
-                        name: 'published_date'
-                    },
-                    {
-                        data: 'action',
-                        name: 'action',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-        });
-
-
-        $(document).ready(function() {
-            $('#addNewSafety').on('hidden.bs.modal', function() {
-                $('#SafetyForm')[0].reset();
-                $('.text-danger').text('');
-                $('#SafetyType').val('add');
-                $('#SafetyId').val('');
-                $('#ModelTitle').html(function(_, html) {
-                    return html.replace(/[^<>]*$/, 'Add New Safety');
+                    ],
+                    columns: [{
+                            data: null,
+                            name: 'id',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'headline',
+                            name: 'headline'
+                        },
+                        {
+                            data: 'description',
+                            name: 'description'
+                        },
+                        {
+                            data: 'published_date',
+                            name: 'published_date'
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ]
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    AnnouncementTable.button('.buttons-csv').trigger(); // Trigger CSV export
                 });
 
-                $("#BtnSubmit").prop("disabled", false);
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    AnnouncementTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    AnnouncementTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    AnnouncementTable.button('.buttons-copy').trigger();
+                });
             });
-        })
 
 
+            $(document).ready(function() {
+                $('#addNewSafety').on('hidden.bs.modal', function() {
+                    $('#SafetyForm')[0].reset();
+                    $('.text-danger').text('');
+                    $('#SafetyType').val('add');
+                    $('#SafetyId').val('');
+                    $('#ModelTitle').html(function(_, html) {
+                        return html.replace(/[^<>]*$/, 'Add New Safety');
+                    });
 
-        // Safety Store & Update Here Request here
-
-        $("#SafetyForm").submit(function(event) {
-            event.preventDefault();
-            let element = $(this);
-            let SafetyType = $('#SafetyType').val();
-            let SafetyId = $('#SafetyId').val();
-            let ActionMethod = SafetyType === 'add' ? 'POST' : 'PUT';
-            let ActionUrl = SafetyType === 'add' ? '{{ route('safety.store') }}' :
-                '{{ route('safety.update', '') }}/' + SafetyId;
-            $("#BtnSubmit").prop("disabled", true);
-
-            $.ajax({
-                url: ActionUrl,
-                type: ActionMethod,
-                data: element.serializeArray(),
-                dataType: 'json',
-                success: function(response) {
-                    $('#flash-message-container').html(response.flasher);
                     $("#BtnSubmit").prop("disabled", false);
-
-
-                    if (response['status'] === true) {
-
-                        $('#addNewSafety').modal('hide');
-                        $('#SafetyTable').DataTable().ajax.reload(null, false);
-
-                    } else {
-                        let errors = response['errors'];
-                        $.each(errors, function(key, value) {
-                            let inputField = $(`[id=${key}]`);
-                            inputField.addClass('is-invalid');
-                            inputField.siblings('span').addClass('text-danger').text(value[0]);
-                        });
-                    }
-
-                }
+                });
             })
 
-        })
 
-        // Safety Edit Here
 
-        $("#SafetyTable").on('click', '.editBtn', function() {
-            let id = $(this).data('id');
-            const rowData = $('#SafetyTable').DataTable().row($(this).closest('tr')).data();
-            $('#headline').val(rowData.headline);
-            $('#description').val(rowData.description);
-            $('#published_date').val(rowData.published_date);
-            $('#SafetyId').val(rowData.id);
-            $('#SafetyType').val("edit");
-            $('#ModelTitle').html(function(_, html) {
-                return html.replace(/[^<>]*$/, 'Edit Safety');
-            });
-            $('#addNewSafety').modal('show');
-            
-        });
+            // Safety Store & Update Here Request here
 
-        // Safety Delete Here
+            $("#SafetyForm").submit(function(event) {
+                event.preventDefault();
+                let element = $(this);
+                let SafetyType = $('#SafetyType').val();
+                let SafetyId = $('#SafetyId').val();
+                let ActionMethod = SafetyType === 'add' ? 'POST' : 'PUT';
+                let ActionUrl = SafetyType === 'add' ? '{{ route('safety.store') }}' :
+                    '{{ route('safety.update', '') }}/' + SafetyId;
+                $("#BtnSubmit").prop("disabled", true);
 
-        $("#SafetyTable").on('click', '.deleteBtn', function() {
-            let id = $(this).data('id');
-
-            if (confirm("Are you sure you want to delete this?")) {
                 $.ajax({
-                    url: '{{ route('safety.delete') }}',
-                    type: 'DELETE',
-
-                    data: {
-                        id: id,
-                        _token: $('meta[name="csrf-token"]').attr('content')
-                    },
+                    url: ActionUrl,
+                    type: ActionMethod,
+                    data: element.serializeArray(),
                     dataType: 'json',
                     success: function(response) {
                         $('#flash-message-container').html(response.flasher);
-                        $('#SafetyTable').DataTable().ajax.reload(null, false);
-                    },
-                    error: function(xhr) {
-                        alert("Error Deleting Safety")
-                    }
-                });
-            }
-        });
-    </script>
+                        $("#BtnSubmit").prop("disabled", false);
 
+
+                        if (response['status'] === true) {
+
+                            $('#addNewSafety').modal('hide');
+                            $('#SafetyTable').DataTable().ajax.reload(null, false);
+
+                        } else {
+                            let errors = response['errors'];
+                            $.each(errors, function(key, value) {
+                                let inputField = $(`[id=${key}]`);
+                                inputField.addClass('is-invalid');
+                                inputField.siblings('span').addClass('text-danger').text(value[0]);
+                            });
+                        }
+
+                    }
+                })
+
+            })
+
+            // Safety Edit Here
+
+            $("#SafetyTable").on('click', '.editBtn', function() {
+                let id = $(this).data('id');
+                const rowData = $('#SafetyTable').DataTable().row($(this).closest('tr')).data();
+                $('#headline').val(rowData.headline);
+                $('#description').val(rowData.description);
+                $('#published_date').val(rowData.published_date);
+                $('#SafetyId').val(rowData.id);
+                $('#SafetyType').val("edit");
+                $('#ModelTitle').html(function(_, html) {
+                    return html.replace(/[^<>]*$/, 'Edit Safety');
+                });
+                $('#addNewSafety').modal('show');
+
+            });
+
+            // Safety Delete Here
+
+            $("#SafetyTable").on('click', '.deleteBtn', function() {
+                let id = $(this).data('id');
+
+                if (confirm("Are you sure you want to delete this?")) {
+                    $.ajax({
+                        url: '{{ route('safety.delete') }}',
+                        type: 'DELETE',
+
+                        data: {
+                            id: id,
+                            _token: $('meta[name="csrf-token"]').attr('content')
+                        },
+                        dataType: 'json',
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+                            $('#SafetyTable').DataTable().ajax.reload(null, false);
+                        },
+                        error: function(xhr) {
+                            alert("Error Deleting Safety")
+                        }
+                    });
+                }
+            });
+        </script>
+    @endpush
 </x-default-layout>

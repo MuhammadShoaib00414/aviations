@@ -17,7 +17,7 @@
 
             <h4 class="d-flex align-items-center justify-content-between px-6 rounded-top">
                 <span class="text-white">Notifications</span>
-                <span id="countNewNotification" class="btn btn-text btn-success btn-sm font-weight-bold btn-font-md ml-2 ms-3">23 new</span>
+                <span id="countNewNotification" class="btn btn-text btn-success btn-sm font-weight-bold btn-font-md ml-2 ms-3">No Notification</span>
             </h4>
         </div>
         <div id="user-notifications">
@@ -34,6 +34,10 @@
     </form>
 </div>
 <!--end::Dropdown-->
+
+<script>
+    window.initialNotifications = @json(session('new_notifications', []));
+</script>
 <script>
 //     document.addEventListener("DOMContentLoaded", function() {
 //         fetch("{{ route('admin.user.notifications') }}")
@@ -78,6 +82,13 @@
 //             })
 //             .catch(error => console.error("Error fetching notifications:", error));
 //     });
+let lastNotificationId = 0;
+
+// Step 1: Render initial session notifications
+if (window.initialNotifications?.length) {
+    renderNotifications(window.initialNotifications);
+    lastNotificationId = window.initialNotifications[0]?.id || 0;
+}
 
 
     // Extract the notification fetching logic
@@ -93,18 +104,10 @@
                 if (latestId !== lastNotificationId) {
                     renderNotifications(data);
                     lastNotificationId = latestId;
-                    
-                    // Only show alert if there are new unread notifications
-                    const newUnread = data.filter(n => !n.read_at && n.id > lastNotificationId);
-                    if (newUnread.length > 0) {
-                        showNewNotificationAlert(newUnread.length);
-                    }
                 }
             }
         } catch (error) {
             console.error("Error fetching notifications:", error);
-        } finally {
-            isFetching = false;
         }
     }
     
@@ -155,11 +158,7 @@
             </div>
         </div>`;
     }
-    
-    // Initial load
-    fetchNotifications();
-    
-  
+        
 
 
 
@@ -173,9 +172,10 @@
     }
         
     });
-    
+    window.open(url, '_blank');
+
     // Navigate to URL
-    window.location.href = url;
+    // window.location.href = url;
 }
 
     function formatNotificationDate(createdAt) {

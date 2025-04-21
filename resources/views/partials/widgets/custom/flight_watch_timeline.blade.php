@@ -188,6 +188,23 @@
 
 <!-- Flight Info Modals Begin -->
 
+<!-- Add Aircraft Type Modal Begin -->
+<div class="modal fade" id="flightDataApiResponsesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"></h5>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body" id="flightDataApiResponsesModalContent">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Add Aircraft Type Modal End -->
 @push('scripts')
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script type="text/javascript">
@@ -228,10 +245,18 @@
                                 dropdownParent: "#addAircraftTypeFIModal"
                             });
                         }).catch(error => {
-                            console.error("There has been a problem with your fetch operation:", error);
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', "There has been a problem with your fetch operation");
+                            } else {
+                                console.error("There has been a problem with your fetch operation:", error);
+                            }
                         });
                     } else {
-                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', "Select airline first.");
+                        } else {
+                            toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                        }
                     }
                 });
 
@@ -258,23 +283,33 @@
                             success: function(data) {
                                 if (data.status == false) {
                                     if (data.error_code == "error_exception") {
-                                        // ShowNotification(data.message,'failed');
-                                        toastr.error("", data.message, MESSAGE_ERROR);
+                                        if (typeof renderFlasher === 'function') {
+                                            renderFlasher('error', 'Error', data.message);
+                                        } else {
+                                            toastr.error("", data.message, MESSAGE_ERROR);
+                                        }
                                     } else {
                                         $("#error_" + data.error_code).html(data.message);
                                     }
                                 } else {
                                     $("#addAircraftTypeFIModal").modal('hide');
                                     $("#addAircraftTypeFIForm")[0].reset();
-                                    // getAirlineAircraftType();
-                                    toastr.success("", data.message, MESSAGE_SUCCESS);
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('success', 'Success', data.message);
+                                    } else {
+                                        toastr.success("", data.message, MESSAGE_SUCCESS);
+                                    }
                                 }
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                     xhr
                                     .responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
                             }
                         });
                     }
@@ -288,7 +323,11 @@
                     e.preventDefault();
                     var fi_ao_airline_name = $("#fi_ao_airline_name").val() ?? "";
                     if (fi_ao_airline_name == "") {
-                        toastr.error("", "Operator name is required.", MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', "Operator name is required.");
+                        } else {
+                            toastr.error("", "Operator name is required.", MESSAGE_ERROR);
+                        }
                         return;
                     }
                     var form_fields = $(this).serializeArray();
@@ -297,7 +336,11 @@
                         method: 'POST',
                         data: form_fields,
                         success: function(data) {
-                            toastr.success("", "Airline Added!", "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('success', 'Success', "Airline Added!");
+                            } else {
+                                toastr.success("", "Airline Added!", "");
+                            }
                             $("#addoperatorModal").modal("hide");
                         }
                     });
@@ -328,12 +371,20 @@
                                 dropdownParent: "#addFlightNoFIModal"
                             });
                         }).catch(error => {
-                            console.error("There has been a problem with your fetch operation:", error);
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', "There has been a problem with your fetch operation:");
+                            } else {
+                                console.error("There has been a problem with your fetch operation:", error);
+                            }
                         });
 
                         // $("#addFlightNo_airline_id").val(airline_id);
                     } else {
-                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', "Select airline first.");
+                        } else {
+                            toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                        }
                     }
                 });
 
@@ -360,7 +411,11 @@
                             success: function(data) {
                                 if (data.status == false) {
                                     if (data.error_code == "error_exception") {
-                                        toastr.error("Error", data.message, MESSAGE_ERROR);
+                                        if (typeof renderFlasher === 'function') {
+                                            renderFlasher('error', 'Error', data.message);
+                                        } else {
+                                            toastr.error("", data.message, "");
+                                        }
                                     } else {
                                         $("#error_" + data.error_code).html(data.message);
                                     }
@@ -374,7 +429,11 @@
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                     xhr.responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
                             }
                         });
                     }
@@ -998,11 +1057,11 @@
                     var jsonData = data.jsonData,
                         flights = prepareDataForTimeline(jsonData, true);
 
-                    if (flights.length) {
+                    //if (flights.length) {
                         timeline.setData(flights);
                         timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                         timeline.redraw();
-                    }
+                    //}
                 } else {
                     toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
                 }
@@ -1016,7 +1075,11 @@
 
             } catch (error) {
                 if (error.statusText !== "abort") {
-                    toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Error', "Request failed: " + error.statusText);
+                    } else {
+                        toastr.error("Error", "Request failed: " + error.statusText, MESSAGE_ERROR);
+                    }
                 }
             } finally {
                 loading.hide();
@@ -1233,11 +1296,19 @@
 
                     loadFlightTables();
                 } else {
-                    toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Error', "Request failed: " + data.text);
+                    } else {
+                        toastr.error("Error", "Request failed: " + data.text, MESSAGE_ERROR);
+                    }
                 }
             } catch (error) {
                 if (error.statusText !== "abort") {
-                    toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Error', "Request failed: " + "Request failed: " + error.statusText);
+                    } else {
+                        toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+                    }
                 }
             } finally {
                 my_method();
@@ -1406,9 +1477,12 @@
             });
             request.fail(function(jqXHR, textStatus) {
                 if (textStatus !== "abort") {
-                    toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Error', "Request failed: " + textStatus);
+                    } else {
+                        toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                    }
                 }
-                // showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
             });
             request.always(function() {
                 loading.delay(2000).fadeOut(500);
@@ -1617,7 +1691,11 @@
                         }
                     });
                 } else {
-                    toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Error', "Please provide Message!");
+                    } else {
+                        toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
+                    }
                 }
                 $(this).removeAttr('disabled');
                 $(this).html('Submit');
@@ -1878,7 +1956,11 @@
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                             .responseJSON.message : "Failed to add aircraft type";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
                     }
                 });
             }
@@ -1899,7 +1981,11 @@
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                             .responseJSON.message : "Failed to add aircraft type";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
                     }
                 });
             }
@@ -1920,7 +2006,11 @@
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                             .responseJSON.message : "Failed to add aircraft type";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
                     }
                 });
             }
@@ -1986,7 +2076,11 @@
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                             .responseJSON.message : "Failed to add Flight No ";
-                        toastr.error("", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
                     }
                 });
             });
@@ -2028,7 +2122,11 @@
                     });
                 },
                 error: function(xhr, status, error) {
-                    alert("Failed to fetch staff data. Please try again.");
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Error', "Failed to fetch staff data. Please try again.");
+                    } else {
+                        toastr.error("Error", "Failed to fetch staff data. Please try again.", MESSAGE_ERROR);
+                    }
                 }
             });
         });
@@ -2108,7 +2206,11 @@
 
                     },
                     error: function() {
-                        alert('Error occurred.');
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', 'Error occurred.');
+                        } else {
+                            toastr.error("Error", 'Error occurred.', MESSAGE_ERROR);
+                        }
                     },
                 });
             }
@@ -2120,7 +2222,49 @@
             $(document).on('click','.flightAwareJob',function(){
                 let id = $(this).attr('data-id');
                 $.ajax({
-                    url: "{{ url('/flight-aware-job') }}",
+                    url: "{{ url('/api/flight-watch/flight-aware-job') }}",
+                    method: 'POST',
+                    data: {id:id},
+                    success: function(response) {
+                        console.log(response);
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed flightAwareJob ";
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    }
+                });
+            });
+
+            $(document).on('click','.flightDataApiResponses',function(){
+                let flightId = $(this).attr('data-id');
+                fetch("api/flight-watch/flight-data-api-responses", {
+                    headers: {
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                        "Content-Type": "application/json"
+                    },
+                    method: "POST",
+                    body: JSON.stringify({
+                        flightId
+                    })
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok " + response.statusText);
+                    }
+                    return response.text();
+                }).then(htmlContent => {
+                    $("#kt_modal_scrollable_2").modal("hide");
+                    jQuery("#flightDataApiResponsesModalContent").html(htmlContent);
+                    $("#flightDataApiResponsesModal").modal("show");
+                }).catch(error => {
+                    console.error("There has been a problem with your fetch operation:", error);
+                });
+                {{-- $.ajax({
+                    url: "{{ url('/api/flight-watch/flight-data-api-responses') }}",
                     method: 'POST',
                     data: {id:id},
                     success: function(response) {
@@ -2131,7 +2275,7 @@
                             .responseJSON.message : "Failed flightAwareJob ";
                         toastr.error("", errorMessage, MESSAGE_ERROR);
                     }
-                });
+                }); --}}
             });
         //In flight click popup
     </script>

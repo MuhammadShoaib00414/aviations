@@ -38,8 +38,12 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
                 'PAX INF' => $item['pax_inf_fo'],
                 'Total_PAX_Out' => $item['total_pax_out'],
                 'PAX_INF_in' => $item['pax_inf_actual'],
-                'MAAS_IN' => $item['umnr_out_value'],
-                'MAAS_OUT' => $item['umnr_value'],
+                'UMNR_IN' => $item['umnr_out_value'],
+                'UMNR_OUT' => $item['umnr_value'],
+                'MAAS_IN' => $item['Mass_out_value'],
+                'MAAS_OUT' => $item['Mass_value'],            
+                'VIP_IN' => $item['VIP_out_value'],
+                'VIP_OUT' => $item['VIP_value'],
                 'CKIN Counters' => $item['No_Of_Ckin'],
                 'CKIN Staff' => $item['No_Of_Ckin_Staff'],
                 'Cancelled By' => $item['cancel_by_name'],
@@ -64,7 +68,9 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
                 'ATD',
                 'Delay / Reason', '', '', // Grouped header spanning 3 columns
                 'PAX', '', '', '', // Grouped header spanning 4 columns
+                'UMNR', '', // Grouped header spanning 2 columns
                 'MAAS', '', // Grouped header spanning 2 columns
+                'VIP', '', // Grouped header spanning 2 columns
                 'No Of CKIN Counters',
                 'No Of CKIN Staff',
                 'Notes',
@@ -74,20 +80,21 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
                 '', '', '', '', '', '', '', '', 
                 'DL Code', 'Minutes', 'Ind.Min', 
                 'IN', 'INF', 'OUT', 'INF',
-                'IN', 'OUT',
+                'IN', 'OUT','IN', 'OUT','IN', 'OUT',
                 '', '', '',
                 'By', 'Date Time', 'Received at', 'Reason'
             ]
         ];
     }
-
     public function styles(Worksheet $sheet)
     {
-        // Merge cells for grouped headers
-        $sheet->mergeCells('I1:K1'); // Delay / Reason header
-        $sheet->mergeCells('L1:O1'); // PAX header
-        $sheet->mergeCells('P1:Q1'); // MAAS header
-        $sheet->mergeCells('U1:X1'); // Cancelled header
+       
+        $sheet->mergeCells('I1:K1'); 
+        $sheet->mergeCells('L1:O1'); 
+        $sheet->mergeCells('P1:Q1'); 
+        $sheet->mergeCells('R1:S1'); 
+        $sheet->mergeCells('T1:U1'); 
+        $sheet->mergeCells('Y1:AB1'); 
     
         // Style merged cells
         $sheet->getStyle('I1:K1')->applyFromArray([
@@ -100,7 +107,13 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
                 'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
             ],
         ]);
-    
+
+        $sheet->getStyle('I3:I1000')->applyFromArray([
+            'font' => [
+                'color' => ['rgb' => 'FF0000'], // Set font color to red
+            ],
+        ]);
+
         $sheet->getStyle('L1:O1')->applyFromArray([
             'font' => [
                 'bold' => true,
@@ -112,7 +125,7 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
     
-        $sheet->getStyle('P1:Q1')->applyFromArray([
+        $sheet->getStyle('P1:Q1', 'R1:S1','Y1:AB1')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'size' => 12,
@@ -134,7 +147,7 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
 
-        $singleColumnHeadings = ['A1:H1', 'R1:S1', 'T1:T1']; // Adjust ranges for your headings
+        $singleColumnHeadings = ['A1:H1', 'R1:S1', 'T1:U1' ,'Y1:AB1']; // Adjust ranges for your headings
         foreach ($singleColumnHeadings as $range) {
             $sheet->getStyle($range)->applyFromArray([
                 'font' => [
@@ -147,13 +160,9 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
                 ],
             ]);
         }
-        $sheet->getStyle('I3:I1000')->applyFromArray([
-            'font' => [
-                'color' => ['rgb' => 'FF0000'], // Set font color to red
-            ],
-        ]);
+    
 
-        $sheet->getStyle('A2:X2')->applyFromArray([
+        $sheet->getStyle('A2:AB2')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'size' => 11,
@@ -164,17 +173,17 @@ class SingleAirlineSheet2 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
 
-        $dataRange = 'A1:X1000';
+        $dataRange = 'A1:AB1000'; // Adjust this range to match the full data range
         $sheet->getStyle($dataRange)->applyFromArray([
             'borders' => [
-                'vertical' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => 'b6b6b6'],
+                    'color' => ['argb' => 'b6b6b6'], 
                 ],
             ],
         ]);
 
-        $headingsRange = 'A2:X2'; // Adjust this range to match your headings row
+        $headingsRange = 'A2:AB2'; // Adjust this range to match your headings row
         $sheet->getStyle($headingsRange)->applyFromArray([
             'borders' => [
                 'bottom' => [

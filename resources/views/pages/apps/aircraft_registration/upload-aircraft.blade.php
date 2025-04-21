@@ -46,24 +46,11 @@
             <thead class="text-center">
             <tr class="align-middle">
                 <th class="px-5 text-nowrap">A/C REG</th>
-                <th class="px-5 text-nowrap">Type ICAO</th>
-                <th class="px-5 text-nowrap">Type IATA</th>
-                <th class="px-5 text-nowrap">Sub Fleet</th>
-                <th class="px-5 text-nowrap">A/C Class</th>
-                <th class="px-5 text-nowrap">Body Type</th>
-                <th class="px-5 text-nowrap">ICAO 24/ HEX</th>
-                <th class="px-5 text-nowrap">A/C Model</th>
-                <th class="px-5 text-nowrap">A/C Technical</th>
-                <th class="px-5 text-nowrap">Cabin Type</th>
+                <th class="px-5 text-nowrap">Aircraft Type</th>
                 <th class="px-5 text-nowrap">Cabin Configuration</th>
-                <th class="px-5 text-nowrap">Engine Models
                 <th class="px-5 text-nowrap">Date Registered</th>
-                <th class="px-5 text-nowrap">MSN</th>
-                <th class="px-5 text-nowrap">ACARS</th>
-                <th class="px-5 text-nowrap">ADSB</th>
-                <th class="px-5 text-nowrap">Built</th>
-                <th class="px-5 text-nowrap">WTC</th>
-                <th class="px-5 text-nowrap">Approach Category</th>
+{{--                <th class="px-5 text-nowrap">Aircraft Name</th>--}}
+
 
             </tr>
             </thead>
@@ -109,25 +96,11 @@
                             response.data.forEach(function (row) {
                                 $('#aircraftTableBody').append(
                                     `<tr>
-                                        <td>${row.name}</td>
-                                        <td>${row.iata}</td>
-                                        <td>${row.icao}</td>
-                                        <td>${row.subfleet}</td>
-                                        <td>${row.aircraft_class}</td>
-                                        <td>${row.body_type}</td>
-                                        <td>${row.hex_code}</td>
-                                        <td>${row.aircraft_model}</td>
-                                        <td>${row.aircraft_technical}</td>
-                                        <td>${row.cabin_type}</td>
-                                        <td>${row.cabin_configuration}</td>
-                                        <td>${row.engine}</td>
+                                        <td>${row.ac_reg}</td>
+                                        <td>${row.ac_type}</td>
+                                        <td>${row.config}</td>
                                         <td>${row.data_registered}</td>
-                                        <td>${row.msn}</td>
-                                        <td>${row.acars}</td>
-                                        <td>${row.adsb}</td>
-                                        <td>${row.built}</td>
-                                        <td>${row.wtc}</td>
-                                        <td>${row.approach_category}</td>
+
                                     </tr>`
                                 );
                             });

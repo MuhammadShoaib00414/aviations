@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airport;
+use App\Models\Admin\Flight;
+use App\Models\HRM\Employee;
+use App\Models\HRM\Roster;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
+use Illuminate\Support\Facades\DB;
+use App\Models\HRM\Shift;
+use App\Models\HRM\Condition;
+use App\Models\HRM\Airline;
+use Illuminate\Support\Facades\Auth;
+
+class TrainingsAndOfficeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+     public function index(Request $request)
+     {
+      
+        $conditions = Condition::all();
+        $flights = Flight::select('id','flight_info')->get();
+    
+        $employees = Employee::with(['user.airport'])->get();
+        $shifts = Shift::all();
+        $airlines = Airline::all();
+       
+        $sla = DB::table('services')->select('abbr', 'id')->get();
+        $handling_airlines = Airport::where('handling_airport', 1)->get();
+        $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
+            ->whereHas('roster', function ($query) {
+                $query->where('status', 1);
+            })
+            ->get();
+        $listData = RosterServiceClient::with(['shift', 'airline'])->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+            ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+            ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+            ->select(
+                'hrm_employees.first_name',
+                'hrm_employees.last_name',
+                'hrm_employees.company as company',
+                'hrm_employees.staff_no as staff_no',
+                'conditions.name as condition_name',
+                'roster_service_employee.time_in as time_in',
+                'roster_service_employee.time_out as time_out',
+                'roster_service_employee.actual_time_in as actual_time_in',
+                'roster_service_employee.actual_time_out as actual_time_out',
+                'roster_service_employee.remark as remark',
+                'roster_service_employee.created_at as created_at',
+                'roster_service_employee.updated_at as updated_at',
+                'positions.name as position_name',
+                'roster_service_employee.shift_id',
+                'roster_service_employee.airline_id'
+
+            )->where('roster_service_employee.roster_type_id', 2)->get();
+          
+         return view('pages.apps.hr-module.trainings-and-office-duties.index', compact('handling_airlines', 'flights', 'employees', 'shifts', 'conditions', 'airlines', 'sla', 'QueryTabData', 'listData'));
+     }
+  
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
