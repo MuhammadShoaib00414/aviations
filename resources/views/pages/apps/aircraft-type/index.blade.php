@@ -112,9 +112,10 @@
             <thead class="text-center">
                 <tr>
                     <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+{{--                    <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>--}}
+                    <th rowspan="1" class="px-5 align-middle" colspan="5">Aircraft Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+{{--                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>--}}
                     {{--                    <th rowspan="2" class="px-5 align-middle" nowrap="2">Fleet Type</th> --}}
                     <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
@@ -127,6 +128,8 @@
                     <th class="px-5 align-middle" nowrap="nowrap">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Count</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
@@ -556,6 +559,13 @@
                             "orderable": true,
                         },
                         {
+                            "data": "sub_fleet",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            data: 'count'
+                        },
+                        {
                             "data": "airline",
                             "class": "text-nowrap text-start",
                             "orderable": true,
@@ -568,10 +578,11 @@
                             "data": "airline_icao",
                             "orderable": true,
                         },
-                        {
-                            "data": "sub_fleet",
-                            "class": "text-nowrap text-start"
-                        },
+                        // {
+                        //     "data": "sub_fleet",
+                        //     "class": "text-nowrap text-start"
+                        // },
+
                         {
                             "data": "config_a"
                         },

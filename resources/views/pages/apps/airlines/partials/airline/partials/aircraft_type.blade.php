@@ -50,7 +50,7 @@
         <thead class="text-center">
         <tr>
             <th rowspan="2" class="px-1 align-middle">Id</th>
-            <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
+            <th rowspan="1" class="px-5 align-middle" colspan="5">Aircraft Type</th>
             <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
 {{--            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>--}}
             <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
@@ -65,6 +65,7 @@
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
             <th class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+            <th class="px-5 align-middle" nowrap="nowrap">Count</th>
             <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
