@@ -85,6 +85,57 @@
     @endforeach
     @stack('scripts')
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script class="flasher-js">
+        (function() {
+            var rootScript = 'https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.js';
+
+            // ===== Reusable Flasher Renderer =====
+            window.renderFlasher = function(type, title, message) {
+                var options = {
+                    envelopes: [{
+                        notification: {
+                            type,
+                            title,
+                            message,
+                            options: []
+                        },
+                        handler: "flasher",
+                        priority: 0
+                    }],
+                    styles: ["https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.css"],
+                    options: {
+                        "theme.flasher": []
+                    }
+                };
+
+                // Reuse existing rendering logic
+                if (window.flasher) {
+                    flasher.render(options);
+                } else {
+                    loadFlasherAndRender(options);
+                }
+            };
+
+            // ===== Original Script Logic (Minimal Changes) =====
+            function loadFlasherAndRender(options) {
+                if (document.querySelector('script[src="' + rootScript + '"]')) return;
+
+                var tag = document.createElement('script');
+                tag.src = rootScript;
+                tag.onload = function() {
+                    flasher.render(options);
+                };
+                document.head.appendChild(tag);
+            }
+
+            // Initialize if this is the first flasher-js script
+            if (document.querySelectorAll('script.flasher-js').length === 1) {
+                document.addEventListener('flasher:render', function(event) {
+                    if (window.flasher) flasher.render(event.detail);
+                });
+            }
+        })();
+    </script>
     <script>
         document.addEventListener('livewire:load', () => {
             Livewire.on('success', (message) => {
