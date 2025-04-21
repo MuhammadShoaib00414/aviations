@@ -103,6 +103,7 @@
                         <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Airline</th>
                         <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Configuration</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
+                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Body Type</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Engine</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Delivered</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MSN</th>

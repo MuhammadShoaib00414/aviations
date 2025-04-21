@@ -696,6 +696,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 //  Route::delete('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
                 //  Route::get('/public-holiday-edit/{id}', [PublicHolidayController::class, 'edit'])->name('public-holiday.edit');
                 //  Route::put('/public-holiday-update/{id}', [PublicHolidayController::class, 'update'])->name('public-holiday.update');
+                Route::get('/staff-reports/expiry-summary-data', [StaffReportController::class, 'getExpirySummaryData'])->name('staff.expiry.summary.data');
             });
 
             Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -1332,7 +1333,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/sub-fleet-save', [AircraftTypeController::class, 'subFleetSave'])->name('subFleetSave');
             Route::post('/aircraft-type/add', [AircraftTypeController::class, 'save'])->name('aircraft-type.save')->middleware('can:Aircraft Type Create');
             Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type-edit')->middleware('can:Aircraft Type Edit');
-            Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update')->middleware('can:Aircraft Type Edit');
+            Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type-update')->middleware('can:Aircraft Type Edit');
             Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
 
             // Aircraft Registration
@@ -1341,6 +1342,11 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
             Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
             Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update')->middleware('can:Aircraft Registration Edit');
+            Route::post('update-flexi-config', [AircraftController::class, 'updateFlexiConfig'])->name('update-flexi-config');
+            Route::post('update-airframe-status', [AircraftController::class, 'updateAirframeStatus'])->name('update-aircraftReg-status');
+
+            Route::get('admin/airlines/aircraft-registration/{id}', [AircraftController::class, 'airlineAircraftRegIndex'])->name('ailine-aircraft-registration');
+
 
             // For BulkChange
             Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
