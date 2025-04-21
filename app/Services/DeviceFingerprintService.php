@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Jenssegers\Agent\Agent;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DeviceFingerprintService
 {
@@ -17,7 +18,8 @@ class DeviceFingerprintService
     public function createFingerprint(Request $request)
     {
         $components = [
-            $request->ip(),
+            // $request->ip(),
+            $this->normalizeEmail($userEmail ?? Auth::user()->email ?? ''),
             $this->getStableBrowserSignature(),
             $this->getStablePlatformSignature(),
             $this->getDeviceType(),
@@ -28,6 +30,11 @@ class DeviceFingerprintService
             'fingerprint' => hash('sha256', implode('|', $components)),
             'platform_data' => $this->getPlatformDetails()
         ];
+    }
+
+    protected function normalizeEmail($email)
+    {
+        return strtolower(trim($email));
     }
 
     public function getPlatformDetails()
