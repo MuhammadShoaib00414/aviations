@@ -11,6 +11,7 @@ use App\Models\AssetReturn;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
 use App\Models\AssetAssignment;
+use App\Models\HRM\Employee as HRMEmployee;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -28,17 +29,17 @@ class AssetsController extends Controller
             return response()->json(['error' => 'Failed to fetch positions.'], 500);
         }
     }
-//     public function getPositionsByDepartment($departmentId)
-// {
-//     $positions = Position::where('department_id', $departmentId)->get();
-//     return response()->json(['positions' => $positions]);
-// }
+    //     public function getPositionsByDepartment($departmentId)
+    // {
+    //     $positions = Position::where('department_id', $departmentId)->get();
+    //     return response()->json(['positions' => $positions]);
+    // }
 
-// public function getStaffByDepartment($positionId)
-// {
-//     $staff = Employee::where('designation_id', $positionId)->get();
-//     return response()->json(['staff' => $staff]);
-// }
+    // public function getStaffByDepartment($positionId)
+    // {
+    //     $staff = Employee::where('designation_id', $positionId)->get();
+    //     return response()->json(['staff' => $staff]);
+    // }
 
 
     public function index()
@@ -57,7 +58,7 @@ class AssetsController extends Controller
         try {
             // Find the asset by ID
             $asset = Asset::findOrFail($id);
-// dd($asset);
+            // dd($asset);
             // Return the asset data as a JSON response
             return response()->json($asset);
         } catch (\Exception $e) {
@@ -85,7 +86,7 @@ class AssetsController extends Controller
 
             AssetType::create([
                 'name' => $data['name'],
-                'created_by' => auth()->user()->name,
+                'created_by' => auth()->user()->id,
                 'created_date' => now(),
             ]);
 
@@ -96,7 +97,6 @@ class AssetsController extends Controller
                 'success' => true,
                 'flasher' => Flasher::render(), // Render the flasher script
             ]);
-
         } catch (\Illuminate\Validation\ValidationException $e) {
             Flasher::addError('Validation error occurred. please Check if name already exist');
 
@@ -111,14 +111,16 @@ class AssetsController extends Controller
     public function AssetTypeShow()
     {
         $assettype = AssetType::get();
-
+        
         $formattedassettype = $assettype->map(function ($assettype) {
+            $CreatedByEmployee = HRMEmployee::where("user_id",$assettype->created_by)->first(["id","name"]);
+            $UpdatedByEmployee = HRMEmployee::where("user_id",$assettype->updated_by)->first(["id","name"]);
             return [
                 'id' => $assettype->id,
                 'name' => $assettype->name,
-                'created_by' => $assettype->created_by ?? 'N/A',
+                'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
                 'created_date' => $assettype->created_date ?? 'N/A',
-                'updated_by' => $assettype->updated_by ?? 'N/A',
+                'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
                 'updated_date' => $assettype->updated_date ?? 'N/A',
                 'actions' => '
                 <div class="btn-group btn-group-sm"> <button class="editBtn w-45px rounded-start edit-btn" data-id="' . $assettype->id . '">Edit</button>
@@ -145,7 +147,7 @@ class AssetsController extends Controller
 
         $assetType->update([
             'name' => $data['name'],
-            'updated_by' => Auth::user()->name, // Add your logic for updated_by
+            'updated_by' => Auth::user()->id, // Add your logic for updated_by
             'updated_date' => now(),
         ]);
         Flasher::addSuccess('Asset Type successfully updated');
@@ -234,29 +236,29 @@ class AssetsController extends Controller
             // Generate the new asset_id with a hyphen separator
             $asset_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
 
-if(!$request->input('allocate_now')){
-            $asset = Asset::create([
-                'asset_type' => $request->input('asset_type'), // Correct way to get input
-                'asset_id' => $asset_id, // Placeholder for now
-                'asset_name' => $request->input('asset_name'),
-                'brand' => $request->input('brand'),
-                'model' => $request->input('model'),
-                'serial_number' => $request->input('serial_number'),
-                'details' => $request->input('details'),
-                'purchase_date' => $request->input('purchase_date'),
-                'warranty_expiry_date' => $request->input('warranty_expiry_date'),
-                'purchase_cost' => $request->input('purchase_cost'),
-                'condition' => $request->input('condition'),
-                'current_location' => $request->input('current_location'),
-                'authorised_by' => $request->input('authorised_by'),
-                'order_by' => $request->input('order_by'),
-                'receive_by' => $request->input('receive_by'),
-                'asset_status' => 'In Hand',
-            ]);
-        }else{
-            $asset = session(['first_model_data' => array_merge($validatedData, ['asset_id' => $asset_id])]);
-            $firstModelData = session('first_model_data');
-        }
+            if (!$request->input('allocate_now')) {
+                $asset = Asset::create([
+                    'asset_type' => $request->input('asset_type'), // Correct way to get input
+                    'asset_id' => $asset_id, // Placeholder for now
+                    'asset_name' => $request->input('asset_name'),
+                    'brand' => $request->input('brand'),
+                    'model' => $request->input('model'),
+                    'serial_number' => $request->input('serial_number'),
+                    'details' => $request->input('details'),
+                    'purchase_date' => $request->input('purchase_date'),
+                    'warranty_expiry_date' => $request->input('warranty_expiry_date'),
+                    'purchase_cost' => $request->input('purchase_cost'),
+                    'condition' => $request->input('condition'),
+                    'current_location' => $request->input('current_location'),
+                    'authorised_by' => $request->input('authorised_by'),
+                    'order_by' => $request->input('order_by'),
+                    'receive_by' => $request->input('receive_by'),
+                    'asset_status' => 'In Hand',
+                ]);
+            } else {
+                $asset = session(['first_model_data' => array_merge($validatedData, ['asset_id' => $asset_id])]);
+                $firstModelData = session('first_model_data');
+            }
             if ($request->allocate_now) {
                 return response()->json([
                     'success' => true,
@@ -284,7 +286,7 @@ if(!$request->input('allocate_now')){
                 'errors' => $e->errors(),
             ], 422);
         }
-        }
+    }
 
 
     public function updateAsset(Request $request, $id)
@@ -367,7 +369,7 @@ if(!$request->input('allocate_now')){
 
     public function assignAsset(Request $request)
     {
-// dd($request->all());
+        // dd($request->all());
 
         try {
 
@@ -461,7 +463,7 @@ if(!$request->input('allocate_now')){
             } elseif ($request->flexCheckAccountability) {
                 // Only Accountability checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $asset_id] , // Search criteria
+                    ['asset_id' => $asset_id], // Search criteria
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
                         'department_id' => $validated['department_id'],
@@ -477,7 +479,7 @@ if(!$request->input('allocate_now')){
             } elseif ($request->flexCheckstaff) {
                 // Only Staff checked
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' =>$asset_id], // Search criteria
+                    ['asset_id' => $asset_id], // Search criteria
                     [
                         'attachmentE' => $validated['attachmentE'] ?? null,
                         'employee_id' => $validated['employee_id'],
@@ -499,7 +501,6 @@ if(!$request->input('allocate_now')){
             return response()->json([
                 'flasher' => Flasher::render(),
             ], 201);
-
         } catch (\Illuminate\Validation\ValidationException $e) {
             Flasher::addError('Validation error occurred.');
             return response()->json([
@@ -517,6 +518,9 @@ if(!$request->input('allocate_now')){
             ->get()
             ->map(function ($asset) {
                 $assignment = $asset->assignment;
+                $authorisedByEmployee = HRMEmployee::find($asset->authorised_by,["id","name"]);
+                $orderByEmployee = HRMEmployee::find($asset->order_by,["id","name"]);
+                $receiveByEmployee = HRMEmployee::find($asset->receive_by,["id","name"]);
 
                 return [
                     'id' => $asset->id,
@@ -532,23 +536,23 @@ if(!$request->input('allocate_now')){
                     'purchase_cost' => $asset->purchase_cost ?? '',
                     'condition' => $asset->condition ?? '',
                     'current_location' => $asset->current_location ?? null,
-                    'authorised_by' => $asset->authorised_by ?? '',
-                    'order_by' => $asset->order_by ?? '',
-                    'receive_by' => $asset->receive_by ?? '',
+                    'authorised_by' => $authorisedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($authorisedByEmployee->id)]) . '" target="_blank">' . $authorisedByEmployee->name . '</a>'  : '',
+                    'order_by' => $orderByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($orderByEmployee->id)]) . '" target="_blank">' . $orderByEmployee->name . '</a>'  : '',
+                    'receive_by' => $receiveByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($receiveByEmployee->id)]) . '" target="_blank">' . $receiveByEmployee->name . '</a>'  : '',
                     'department_id' => $assignment->department->id ?? null,
                     'department_acc' => $assignment->department->name ?? null,
                     'position_id' => $assignment->position->id ?? null,
                     'position' => $assignment->position->name ?? null,
                     'staff_id_uni' => $assignment->staff->id ?? null,
-                    'staff_id' => $assignment->staff->name ?? '',
+                    'staff_id' => $assignment->staff ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->staff->id)]) . '" target="_blank">' . $assignment->staff->name . '</a>' : '',
                     'documentD' => $assignment->attachmentD ?? null,
                     'department' => $assignment->empdepdartment->name ?? null,
                     'position' => $assignment->emppostion->name ?? null,
                     'employee_id' => $assignment->employee->id ?? null,
-                    'employee' => $assignment->employee->name ?? null,
+                    'employee' => $assignment->employee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->employee->id)]) . '" target="_blank">' . $assignment->employee->name . '</a>' : '',
                     'documentE' => $assignment->attachmentE ?? '',
                     'asset_status' => $asset->asset_status ?? '',
-                    'assigned_by' => $assignment->assignedBy->name ?? '',
+                    'assigned_by' => $assignment->assignedBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->assignedBy->id)]) . '" target="_blank">' . $assignment->assignedBy->name . '</a>' : '',
                     'assignment_date' => $assignment->assigning_date ?? '',
                     'review_date' => $assignment->review_date ?? '',
                     'usage_purpose' => $assignment->usage_purpose ?? '',
@@ -557,7 +561,9 @@ if(!$request->input('allocate_now')){
                 ];
             });
 
-        return datatables()->of($assets)->make(true);
+        return datatables()->of($assets)
+        ->rawColumns(['authorised_by', 'order_by', 'receive_by','staff_id','assigned_by','employee'])
+        ->make(true);
     }
 
     public function updateDocument(Request $request)
@@ -683,7 +689,7 @@ if(!$request->input('allocate_now')){
         ]);
     }
 
-// assign document delete
+    // assign document delete
 
     public function deleteDocumentE($id)
     {
@@ -723,7 +729,7 @@ if(!$request->input('allocate_now')){
     }
 
 
-// assign document Uploads
+    // assign document Uploads
 
     public function uploadDocumentE(Request $request)
     {
@@ -796,7 +802,6 @@ if(!$request->input('allocate_now')){
         $nextAssetId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
 
         return response()->json(['nextAssetId' => $nextAssetId]);
-
     }
 
     public function returnform(Request $request)
@@ -877,14 +882,14 @@ if(!$request->input('allocate_now')){
         return response()->json([
             'flasher' => Flasher::render(),
         ]);
-
     }
 
     public function getUserProfileAssets(Request $request)
     {
-        $user_id =  $request->staff_id;
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $assets = AssetAssignment::where('employee_id', $user_id)
+        $assets = AssetAssignment::where('employee_id', $employee_id)
             ->with(['asset', 'asset.assetType'])
             ->get();
 
@@ -911,8 +916,8 @@ if(!$request->input('allocate_now')){
                 return $asset_purchase_cost;
             })
             ->addColumn('condition', function ($row) {
-                  $condition = $row->asset?->condition ?? '-';
-                  return $condition;
+                $condition = $row->asset?->condition ?? '-';
+                return $condition;
             })
             ->addColumn('assigned_by', function ($row) {
                 $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
