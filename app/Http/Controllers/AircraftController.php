@@ -35,7 +35,11 @@ class AircraftController extends Controller
 
         if ($request->ajax()) {
 
-            $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])
+            $data = Aircraft::with(['airline:id,name,iata,icao', 'aircraft_type.sub_fleet', 'engine:id,name'])
+                ->select('id', 'name', 'airline_id', 'aircraft_type_id', 'engine_id', 'mvt_name',
+                    'hex_code', 'delivery_date', 'line_number',  'first_flight', 'msn',
+                    'config_a','config_c','config_w','config_y','flexi_config','airframe_status',
+                    'body_type', 'email_recipients', 'stop_emails')
                 ->whereNull('type')
                 ->orderBy('id', 'desc')
                 ->get();
@@ -202,6 +206,7 @@ class AircraftController extends Controller
 
     public function aircraftBulkDelete(Request $request)
     {
+
 
         if ($request->has('ids')) {
 
