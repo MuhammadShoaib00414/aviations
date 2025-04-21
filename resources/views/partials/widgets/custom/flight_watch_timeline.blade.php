@@ -192,10 +192,12 @@
 <div class="modal fade" id="flightDataApiResponsesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content bg-light">
-            <div class="modal-header">
+            <div class="modal-header" style="padding:10px 10px!important">
                 <h5 class="modal-title" id="exampleModalLongTitle"></h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+
+                <a class="mx-1 popupHbtn" href="javascript:void(0)" style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;position: absolute;" id="backFlightModal">Back</a>
+
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close"><span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
 
@@ -804,6 +806,7 @@
         let flightInfoController = null;
 
         function openModal(flightId) {
+            $('#loader').show();
             clearAjaxRequests();
             // Abort previous popup fetch if in progress
             if (popupController) popupController.abort();
@@ -822,6 +825,7 @@
                 signal: popupController.signal
             }).then(response => {
                 if (!response.ok) {
+                    $('#loader').hide();
                     throw new Error("Network response was not ok " + response.statusText);
                 }
                 return response.text();
@@ -829,8 +833,10 @@
                 jQuery(".popupHtmlContent").html(htmlContent);
                 var flightDetailsModal = new bootstrap.Modal(document.getElementById('kt_modal_scrollable_2'));
                 flightDetailsModal.show();
+                $('#loader').hide();
                 flightInfo(flightId); // Load extra info
             }).catch(error => {
+                $('#loader').hide();
                 if (error.name === 'AbortError') {
                     console.log('Popup fetch aborted');
                 } else {
@@ -2258,6 +2264,7 @@
                     return response.text();
                 }).then(htmlContent => {
                     $("#kt_modal_scrollable_2").modal("hide");
+                    $("#backFlightModal").attr("flight-id",flightId);
                     jQuery("#flightDataApiResponsesModalContent").html(htmlContent);
                     $("#flightDataApiResponsesModal").modal("show");
                 }).catch(error => {
@@ -2276,6 +2283,13 @@
                         toastr.error("", errorMessage, MESSAGE_ERROR);
                     }
                 }); --}}
+            });
+
+            $(document).on("click","#backFlightModal",function(){
+                clearAjaxRequests();
+                let flightId = $(this).attr("flight-id");
+                $("#flightDataApiResponsesModal").modal("hide");
+                openModal(flightId);
             });
         //In flight click popup
     </script>
