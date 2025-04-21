@@ -1254,7 +1254,7 @@ class ScrapperController extends Controller
                         'flight_info' => $flight_record['flight_info'],
                         'api_response'  =>  json_encode($flight_record),
                         'call_function' =>  'prScrapperSave',
-                        'type' => 'PR',
+                        'type' => 'RP',
                     ]);
                     $insertCount++;
                 }
@@ -1282,7 +1282,7 @@ class ScrapperController extends Controller
                         'flight_info' => $flight_record['flight_info'],
                         'api_response'  =>  json_encode($flight_record),
                         'call_function' =>  'prScrapperSave',
-                        'type' => 'PR',
+                        'type' => 'RP',
                     ]);
                     $updateCount++;
                 }
