@@ -201,7 +201,7 @@ use App\Http\Controllers\TrainingsAndOfficeController;
 //         print_r($flights);
 //         echo "</pre>";
 //     });
-     
+
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
 Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
@@ -434,12 +434,12 @@ Route::middleware(['authenticate.both'])->group(function () {
     // Route::view('/choose-panel', 'pages.dashboards.choose_panel')->middleware(['auth', 'verified']);
     Route::get('/choose-panel', function () {
         $user = auth()->user();
-        
+
         $deviceApproved = UserDevice::where('user_id', $user->id)
             ->where('device_fingerprint', session('fingerprint'))
             ->where('device_approved', true)
             ->exists();
-    
+
         return view('pages.dashboards.choose_panel', compact('deviceApproved'));
     })->middleware(['auth', 'verified']);
     Route::post('/register-device', [DeviceController::class, 'requestRegistration'])->name('device.request')->middleware('auth');
@@ -450,7 +450,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::post('/devices/{id}/reject', [DeviceController::class, 'reject'])->name('devices.reject');
         Route::post('/devices/{id}/restore', [DeviceController::class, 'restore'])->name('devices.restore');
         Route::post('/devices/{id}/approve', [DeviceController::class, 'approve']);
-        
+
         Route::get('/user-devices', [DeviceController::class, 'DeviceRequest']);
 
         Route::get('/read-pdf', [PDFController::class, 'processPDF']);
@@ -781,7 +781,9 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
-        Route::view('/Leave-Log', 'pages.apps.hr-module.leave-management.leave-report');
+        Route::get('/Leave-Log',[LeaveController::class,'LeaveReport'])->name('hrm.LeaveReport');
+        Route::get('/Leave-Log-data',[LeaveController::class,'LeaveReportData'])->name('hrm.LeaveReportData');
+        Route::get('/getMonthButtonsAndThead',[LeaveController::class,'getMonthButtonsAndTheadData'])->name('hrm.getMonthButtonsAndThead');
         Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');

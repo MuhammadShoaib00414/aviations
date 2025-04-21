@@ -82,7 +82,7 @@
                         class="btn btn-primary btn-sm text-nowrap ms-5">Authorize Access</button>
                 </div>
 
-                <div class="col-lg-7 col-sm-6 pe-0 d-flex justify-content-end">
+                <div class="col-lg-7 col-sm-6 pe-0 d-flex justify-content-end align-items-center">
                     <div class="mt-3">
                         <label class="form-check-label fw-medium" for="approvedStaffSwitch"
                             style="color: var(--bs-body-color)">Edit </label>
@@ -93,6 +93,37 @@
                     <button type="button" id="submitSelection"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0 w-95px d-none">Save
                         <i class="fa-save fa-solid"></i></button>
+                    <div class="d-flex justify-content-end exportBtns ms-2">
+                        @can('Airline Operator Export')
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                        @endCan
+                        @can('Airline Operator Clipboard')
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboardStaff">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcelStaff">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsvStaff">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdfStaff">Export to PDF</button>
+                                </div>
+                            </div>
+                        @endCan
+                    </div>
                 </div>
             </div>
 

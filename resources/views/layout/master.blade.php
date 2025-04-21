@@ -44,20 +44,15 @@
         {!! sprintf('<script src="%s"></script>', asset($path)) !!}
     @endforeach
     <div id="inactivityModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999; justify-content:center; align-items:center;">
-        <div style="background:white; padding:30px; border-radius:8px; text-align:center; width:300px;">
+        <div class="pb-4 bg-light rounded text-center w-300px">
+            <div class="modal-header darkbluebg text-white px-2 py-0 rounded-top mb-5">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Session Expired
+                </h5>
+            </div>
             <p>Your session has expired due to inactivity.</p>
-            <button id="loginAgain" style="
-            margin-top: 20px;
-            background-color: #3b82f6;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        " onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
+            <button id="loginAgain" class="submitButton submitButton-green" onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
             Login
         </button>        </div>
     </div>
