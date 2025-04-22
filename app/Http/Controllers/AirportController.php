@@ -914,7 +914,8 @@ class AirportController extends Controller
             ->editColumn('airline_icao', function ($row){
                 return  $row->airline->icao ?: '-';
             })
-                ->addColumn('action', function ($row) {
+
+            ->addColumn('action', function ($row) {
                     $canEdit = \Auth::user()->can('Aircraft Type Edit');
                     $canDelete = \Auth::user()->can('Aircraft Type Delete');
 
@@ -925,19 +926,29 @@ class AirportController extends Controller
                             '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' .
                             $row->id . ')">Edit</button>';
                     }
+
+                    if (!empty($row->icao)) {
+                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
+                        $buttons .= '<a href="' . $url . '" target="_blank" class=""><button class="greenBtn"> Aircraft Detail </button></a>';
+
+                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
+                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="" title="View on Eurocontrol"><button class="blueBtn">Aircraft Performance
+                            </button></a>';
+                    }
+
                     if ($canDelete) {
                         $buttons .= '<button id="deleteBtn_' . $row->id .
                             '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
                             '">Delete</button>';
                     }
 
-                    if (!empty($row->icao)) {
-                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
-                        $buttons .= '<a href="' . $url . '" target="_blank" class="btn btn-sm btn-info mx-1">Aircraft Detail</a>';
 
-                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
-                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="btn btn-sm btn-primary mx-1" title="View on Eurocontrol">Aircraft Performance</a>';
-                    }
+//                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
+//                        $buttons .= '<a href="' . $url . '" target="_blank" class="btn btn-sm btn-info mx-1">Aircraft Detail</a>';
+//
+//                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
+//                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="btn btn-sm btn-primary mx-1" title="View on Eurocontrol">Aircraft Performance</a>';
+
 
                     return $buttons ?: '-';
                 })
@@ -1058,10 +1069,11 @@ class AirportController extends Controller
 
                     if ($icao) {
                         $url = 'https://skybrary.aero/aircraft/' . urlencode($icao);
-                        $buttons .= '<a href="' . $url . '" target="_blank" class="btn btn-sm btn-info mx-1">Aircraft Detail</a>';
+                        $buttons .= '<a href="' . $url . '" target="_blank" class=""><button class="greenBtn rounded-start"> Aircraft Detail </button></a>';
 
                         $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
-                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="btn btn-sm btn-primary mx-1" title="View on Eurocontrol">Aircraft Performance</a>';
+                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="" title="View on Eurocontrol"><button class="blueBtn rounded-end">Aircraft Performance
+                        </button></a>';
                     }
 
                     return $buttons ?: '-';
