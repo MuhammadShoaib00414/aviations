@@ -80,13 +80,13 @@
         @include('pages.apps.airlines.partials.airline.partials.subfleet')
     </div>
 
-    <div class="tab-pane fade" id="tabreg" role="tabpanel" aria-labelledby="flightsTab-tab">
+{{--    <div class="tab-pane fade" id="tabreg" role="tabpanel" aria-labelledby="flightsTab-tab">--}}
 
 
-        @include('pages.apps.airlines.partials.airline.partials.aircraft_reg')
+{{--        @include('pages.apps.airlines.partials.airline.partials.aircraft_reg')--}}
 
 
-    </div>
+{{--    </div>--}}
 
 </div>
 
