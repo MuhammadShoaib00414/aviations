@@ -37,7 +37,13 @@ class DeviceController extends Controller
         if ($request->ajax()) {
             $status = $request->get('status', 'pending');
 
-            $query = UserDevice::with('user:id,name', 'approver:id,name')->where('status', $status);
+            $query = UserDevice::with(
+                'user:id,name', 
+                'approver:id,name',
+                'user.employee:id,user_id,designation_id,department_id',
+                'user.employee.department:id,name',
+                'user.employee.devicedesignation:id,name',
+                )->where('status', $status);
 
             return DataTables::of($query)
                 ->addColumn('user_name', function ($device) {
@@ -57,6 +63,12 @@ class DeviceController extends Controller
                 })
                 ->addColumn('device_status', function ($device) {
                     return  $device->device_status ?? 'Inactive';
+                })
+                ->addColumn('position', function ($device) {
+                    return $device->user->employee->devicedesignation->name ?? '-';
+                })
+                ->addColumn('department', function ($device) {
+                    return  $device->user->employee->department->name ?? '-';
                 })
                 ->addColumn('requested_at', function ($device) {
                     return optional($device->requested_at)->format('Y-m-d H:i') ?? 'N/A';

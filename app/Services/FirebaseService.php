@@ -28,7 +28,20 @@ class FirebaseService
                     "token" => $token,
                     "notification" => [
                         "title" => $title,
-                        "body" => $body
+                        "body" => $body,
+                    ],
+                    'android' => [
+                        'priority' => 'high',
+                        'notification' => [
+                            'sound' => 'default',
+                        ]
+                    ],
+                    'apns' => [
+                        'payload' => [
+                            'aps' => [
+                                'sound' => 'default'
+                            ]
+                        ]
                     ]
                 ]
             ]);
