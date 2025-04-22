@@ -184,10 +184,18 @@
                                                     $item->service->service_id,
                                                 );
                                                 $flight = \App\Models\Admin\Flight::find($item->service->flight_id);
-                                                $flightsArrivalTime =
-                                                    $service && $service->arrival_service == 1
-                                                        ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
-                                                        : \Carbon\Carbon::parse($flight->scheduled_departure_time);
+                                                $flightsArrivalTime = null;
+                                                
+                                                if ($flight) {
+                                                    $flightsArrivalTime =
+                                                        $service && $service->arrival_service == 1
+                                                            ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
+                                                            : \Carbon\Carbon::parse($flight->scheduled_departure_time);
+                                                } else {
+                                                    // Default to current date if flight not found
+                                                    $flightsArrivalTime = \Carbon\Carbon::now();
+                                                }
+                                                
                                                 return $flightsArrivalTime->format('Y-m-d');
                                             });
 
