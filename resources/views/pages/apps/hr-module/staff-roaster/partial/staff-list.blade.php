@@ -229,8 +229,8 @@
                                                             ? \Carbon\Carbon::parse($flight->sta)
                                                             : \Carbon\Carbon::parse($flight->std);
 
-                                                    $depReportTime = intval($service->dep_report_time);
-                                                    $depReleaseTime = intval($service->dep_release_time);
+                                                    $depReportTime = $service ? intval($service->dep_report_time) : 0;
+                                                    $depReleaseTime = $service ? intval($service->dep_release_time) : 0;
                                                     $depReportInterval = CarbonInterval::minutes($depReportTime);
 
                                                     $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
@@ -426,12 +426,12 @@
                                                                             $service && $service->arrival_service == 1
                                                                                 ? \Carbon\Carbon::parse($flight->sta)
                                                                                 : \Carbon\Carbon::parse($flight->std);
-                                                                        $depReportTime = intval(
+                                                                        $depReportTime = $service ? intval(
                                                                             $service->dep_report_time,
-                                                                        );
-                                                                        $depReleaseTime = intval(
+                                                                        ) : 0;
+                                                                        $depReleaseTime = $service ? intval(
                                                                             $service->dep_release_time,
-                                                                        );
+                                                                        ) : 0;
                                                                         $depReportInterval = CarbonInterval::minutes(
                                                                             $depReportTime,
                                                                         );
@@ -476,7 +476,7 @@
                                                                             class="d-flex">
                                                                             <p class="mb-0 w-100px">
                                                                                 {{ $flightsArrivalTime->format('d M y H:i') }}
-                                                                                @if ($service->arrival_service == 1)
+                                                                                @if ($service && $service->arrival_service == 1)
                                                                             </p>
                                                                             <div
                                                                                 class="lightBlueBtn w-30px text-center h-15px">
