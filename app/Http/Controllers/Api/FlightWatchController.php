@@ -1248,7 +1248,9 @@ class FlightWatchController extends Controller
                 $flt_info = "Unknown";
                 if (isset($schedule->flight?->ata) && !empty($schedule->flight?->ata) && $schedule->flight?->ata != "--" && formatTimestamps($schedule->flight?->ata) !== "--") {
                     $flt_info = "Landed " . formatTimestamps($schedule->flight?->ata)['time'];
-                } else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
+                } elseif ($schedule->flight?->status == "Cancelled"){
+                    $flt_info = "Cancelled";
+                }else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
 
                     $eta_dt = Carbon::parse($schedule->flight?->eta);
                     $etaPlusOneHour = $eta_dt->addHour();
@@ -1260,11 +1262,11 @@ class FlightWatchController extends Controller
                     } else {
                         $flt_info = "Est. Arrival " . formatTimestamps($schedule->flight?->eta)['time'];
                     }
-                }
+                } 
 
                 $data = [
                     'flight_id'         => $schedule->id,
-                    'notes'             => '',
+                    'notes'             => ($schedule->flight?->status == "Cancelled")?"Cancelled":"",
                     'logo'              => $airline_picture,
                     'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
                     'fltflt_no'         => '<a href="/flight-tracker-history/' . $schedule->flight_id . '" target="_blank">' . $flight_info . '</a>',
