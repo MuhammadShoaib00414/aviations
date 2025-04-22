@@ -70,13 +70,6 @@ class DeviceController extends Controller
                 ->addColumn('approved_by', function ($device) {
                     return optional($device->approver)->name ?? 'N/A';
                 })
-                // ->addColumn('action', function ($device) {
-                //     return '
-                //         <div class="btn-group btn-group-sm" role="group">
-                //             <button class="blueBtn rounded-start h-20px" data-id="'.$device->id.'">Register</button>
-                //             <button class="deleteBtn rounded-end h-20px" data-id="'.$device->id.'">Reject</button>
-                //         </div>';
-                // })
                 ->addColumn('actions', function ($device) {
                     $btnGroup = '<div class="btn-group btn-group-sm" role="group">';
 
@@ -137,7 +130,6 @@ class DeviceController extends Controller
                 'success' => true,
                 'flasher' => Flasher::render(),
             ], 200);
-            // return response()->json(['success' => true, 'message' => 'Device restored to pending.']);
         }
 
         return response()->json(['success' => false, 'message' => 'Device not in rejected state.'], 400);
@@ -150,17 +142,17 @@ class DeviceController extends Controller
         $device->status = 'approved';
         $device->approved_by = $user->id;
         $device->device_approved = true;
+        $device->device_status = 'Active';
         $device->approved_at = now();
         $device->rejected_at = null;
         $device->save();
-
+        
         Flasher::addSuccess('Device approved!');
 
         return response()->json([
             'success' => true,
             'flasher' => Flasher::render(),
         ], 200);
-        // return response()->json(['success' => true, 'message' => 'Device approved']);
     }
 
     public function reject($id)
@@ -183,7 +175,6 @@ class DeviceController extends Controller
                 'success' => true,
                 'flasher' => Flasher::render(),
             ], 200);
-            // return response()->json(['message' => 'Device rejected successfully.']);
         }
 
         return response()->json(['message' => 'Device is already rejected.'], 400);
@@ -200,7 +191,6 @@ class DeviceController extends Controller
             'success' => true,
             'flasher' => Flasher::render(),
         ], 200);
-        // return response()->json(['message' => 'Device deleted successfully.']);
     }
 
     public function updateStatus(Request $request)
@@ -220,6 +210,5 @@ class DeviceController extends Controller
             'success' => true,
             'flasher' => Flasher::render(),
         ], 200);
-        // return response()->json(['message' => 'Status updated']);
     }
 }
