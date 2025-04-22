@@ -196,16 +196,18 @@
         document.addEventListener("DOMContentLoaded", function () {
             // Get all select elements with the class 'service-employee-select'
             const serviceSelectElements = document.querySelectorAll('.service-employee-select');
-
+             console.log('serviceSelectElements', serviceSelectElements);
             // Iterate over each select element and populate the employee options
             serviceSelectElements.forEach(function (selectElement) {
                 const serviceId = selectElement.getAttribute('data-service-id'); // Get the service ID
+                console.log('serviceId', serviceId);
                 populateEmployeeOptions(selectElement, serviceId); // Call the function to append options
             });
         });
 
         // Function to append employee options to the select element
         function populateEmployeeOptions(selectElement, serviceId) {
+            console
             // Iterate over the employees data
             employeesData.forEach(function (employee) {
                 // Create an option element
