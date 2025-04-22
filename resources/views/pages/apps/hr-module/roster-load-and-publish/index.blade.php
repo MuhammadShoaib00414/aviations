@@ -96,7 +96,7 @@
                                 $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
                                 $encryptedId = encrypt($value->id);
                                 $currentDate = $value->published_on
-                                ? $value->published_on
+                                ? \Carbon\Carbon::parse( $value->published_on)->format('d/M/y')
                                 :\Carbon\Carbon::now()->format('d/M/y');
                                 // Check if the current value is the selected one
                                 $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
