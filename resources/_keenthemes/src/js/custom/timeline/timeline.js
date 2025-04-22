@@ -4222,6 +4222,7 @@ var clicking = false, clickingAndMove = false, doubleClicking = false;
  });*/
 
 $(document).on("click touchstart", ".timeline-event", function () {
+    return;
     var _this = $(this), flightHover = _this.find(".timeline-event-content>div");
     //flight_info_modal = $('#flight_info_modal');
 

@@ -5803,11 +5803,21 @@ if (!function_exists('updateFlightData12AM')) {
                                     'flight_info' => $flight_q->flight_info,
                                     'api_response'  =>  json_encode($flight_data),
                                     'call_function' =>  'updateFlightData12AM',
-                                    'type' => 'FA',
+                                    'type' => 'AF',
                                 ]);
 
                                 $atd_val = "";
                                 $ata_val = "";
+
+                                if (!empty($flight_data) && $flight_data['cancelled'] === true) {
+                                    $update_data['status'] = 'Cancelled';
+                                    $update_data['cancellation_reason'] = 'By Crawler';
+
+                                    $history_data['status'] = 'Cancelled';
+                                    $history_data['cancellation_reason'] = 'By Crawler';
+                                    $history_data['old_status'] = $flight_q->status;
+                                    $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
+                                }
 
                                 if (!empty($flight_data) && !empty($flight_data['scheduled_out']) and ($flight_q->std === "" || $flight_q->std === null)) {
                                     $update_data['std'] = Carbon::parse($flight_data['scheduled_out'])->toDateTimeString();
@@ -6081,11 +6091,21 @@ if (!function_exists('flightAware15Min')) {
                         'flight_info' => $flight_q->flight_info,
                         'api_response'  =>  json_encode($flight_data),
                         'call_function' =>  'flightAware15Min',
-                        'type' => 'FA',
+                        'type' => 'AF',
                     ]);
 
                     $atd_val = $flight_q->atd;
                     $ata_val = $flight_q->ata;
+
+                    if (!empty($flight_data) && $flight_data['cancelled'] === true) {
+                        $update_data['status'] = 'Cancelled';
+                        $update_data['cancellation_reason'] = 'By Crawler';
+
+                        $history_data['status'] = 'Cancelled';
+                        $history_data['cancellation_reason'] = 'By Crawler';
+                        $history_data['old_status'] = $flight_q->status;
+                        $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
+                    }
 
                     if (!empty($flight_data) && !empty($flight_data['scheduled_out']) and ($flight_q->std === "" || $flight_q->std === null)) {
                         $update_data['std'] = Carbon::parse($flight_data['scheduled_out'])->toDateTimeString();
@@ -6545,12 +6565,21 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                         'flight_info' => $flight_q->flight_info,
                         'api_response'  =>  json_encode($flight_data),
                         'call_function' =>  'updateFlightByFlightAwareJob',
-                        'type' => 'FA',
+                        'type' => 'AF',
                     ]);
 
                     $atd_val = $flight_q->atd;
                     $ata_val = $flight_q->ata;
+                    if (!empty($flight_data) && $flight_data['cancelled'] === true) {
+                        $update_data['status'] = 'Cancelled';
+                        $update_data['cancellation_reason'] = 'By Crawler';
 
+                        $history_data['status'] = 'Cancelled';
+                        $history_data['cancellation_reason'] = 'By Crawler';
+                        $history_data['old_status'] = $flight_q->status;
+                        $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
+                    }
+                            
                     if (!empty($flight_data) && !empty($flight_data['scheduled_out']) and ($flight_q->std === "" || $flight_q->std === null)) {
                         $update_data['std'] = Carbon::parse($flight_data['scheduled_out'])->toDateTimeString();
 
@@ -6844,7 +6873,7 @@ if (!function_exists('updateFlight')) {
                         'flight_info' => $flight->flight_info,
                         'api_response'  =>  json_encode($result),
                         'call_function' =>  'updateFlight',
-                        'type' => 'FR',
+                        'type' => 'RF',
                     ]);
 
                     $update_data    = [];
