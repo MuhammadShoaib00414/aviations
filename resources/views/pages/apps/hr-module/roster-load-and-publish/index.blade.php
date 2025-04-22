@@ -81,7 +81,10 @@
                                 ->whereIn('id', $airportIds)
                                 ->get()
                                 ->keyBy('id');
-                            $currentDate = \Carbon\Carbon::now()->format('d/M/y');
+                           // $currentDate = \Carbon\Carbon::now()->format('d/M/y');
+
+                           
+
                             $selectedRosterId = isset($selectedRoster) && $selectedRoster ? $selectedRoster->id : null;
                         @endphp
                         <option value="" selected>Select</option>
@@ -92,7 +95,9 @@
                                 $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
                                 $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
                                 $encryptedId = encrypt($value->id);
-
+                                $currentDate = $value->published_on
+                                ? $value->published_on
+                                :\Carbon\Carbon::now()->format('d/M/y');
                                 // Check if the current value is the selected one
                                 $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
                             @endphp
