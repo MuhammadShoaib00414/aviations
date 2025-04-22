@@ -1247,16 +1247,29 @@
                                 return data ? data : "-";
                             }
                         },
+                        // {
+                        //     "data": "flexi_config",
+                        //     class: "text-nowrap px-5",
+                        //     render: function(data, type, row) {
+                        //         if (data === 1) {
+                        //             return '<span class="badge badge-light-success">Yes</span>';
+                        //         } else {
+                        //             return '<span class="badge badge-light-danger">No</span>';
+                        //         }
+                        //     }
+                        // },
                         {
-                            "data": "flexi_config",
+                            data: "flexi_config",
                             class: "text-nowrap px-5",
-                            render: function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Yes</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">No</span>';
-                                }
+                            render: function (data, type, row) {
+                                var status = data === 1 ? 'Yes' : 'No';
+                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+
+                                return '<span class="flexiConfigEdit  badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
                             }
+                        },
+                        {
+                            data: "body_type",
                         },
                         {
                             "data": "engine_name",
@@ -1295,13 +1308,14 @@
                         },
                         {
                             "data": "airframe_status",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Active</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">Inactive</span>';
-                                }
+                            class: 'text-nowrap px-5',
+                            render: function (data, type, row) {
+                                var statusText = (data === 1) ? 'Active' : 'Inactive';
+                                var badgeClass = (data === 1) ? 'badge-light-success' : 'badge-light-danger';
+
+                                return '<span class="badge ' + badgeClass + ' airframeStatusEdit" ' +
+                                    'data-id="' + row.id + '" data-value="' + data + '" ' +
+                                    'style="cursor:pointer;">' + statusText + '</span>';
                             }
                         },
                         {
@@ -1397,6 +1411,77 @@
 
                     AT_REGtable.search(searchText).draw();
                 });
+
+
+                // Flex Config Change
+
+                $(document).on('click', '.flexiConfigEdit', function() {
+                    var currentValue = parseInt($(this).data('value'));
+                    var recordId = $(this).data('id');
+                    var newValue = currentValue === 1 ? 0 : 1;
+
+                    if (!confirm('Are you sure you want to change Flexi Config?')) {
+                        return;
+                    }
+
+                    $.ajax({
+                        url: "{{ route('admin.update-flexi-config') }}",
+                        type: 'POST',
+                        data: {
+                            id: recordId,
+                            flexi_config: newValue,
+                            _token: '{{ csrf_token() }}',
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#kt_table_aircraft_registration').DataTable().ajax
+                                    .reload();
+                                $('#flash-message-container').html(response.flasher);
+                            } else {
+                                alert("Failed to delete records.");
+                            }
+                        },
+                        error: function(xhr) {
+                            alert('Something went wrong!');
+                        }
+                    });
+                });
+
+                // Aircraft Reg Status Change
+
+                $(document).on('click', '.airframeStatusEdit', function() {
+                    var currentValue = parseInt($(this).data('value'));
+                    var recordId = $(this).data('id');
+                    var newValue = currentValue === 1 ? 0 : 1;
+
+                    if (!confirm('Are you sure you want to change Status?')) {
+                        return; // Cancel kar diya to kuch nahi hoga
+                    }
+
+                    $.ajax({
+                        url: "{{ route('admin.update-aircraftReg-status') }}",
+                        type: 'POST',
+                        data: {
+                            id: recordId,
+                            airframe_status: newValue,
+                            _token: '{{ csrf_token() }}',
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#kt_table_aircraft_registration').DataTable().ajax
+                                    .reload();
+                                $('#flash-message-container').html(response.flasher);
+                            } else {
+                                alert("Failed to delete records.");
+                            }
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                            alert('Something went wrong!');
+                        }
+                    });
+                });
+
 
                 $('#bulk-change-btn').on('click', function() {
                     var selectedIds = [];

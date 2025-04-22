@@ -201,7 +201,7 @@ use App\Http\Controllers\TrainingsAndOfficeController;
 //         print_r($flights);
 //         echo "</pre>";
 //     });
-     
+
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
 Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSequences'])->name('flightSequences');
@@ -434,12 +434,12 @@ Route::middleware(['authenticate.both'])->group(function () {
     // Route::view('/choose-panel', 'pages.dashboards.choose_panel')->middleware(['auth', 'verified']);
     Route::get('/choose-panel', function () {
         $user = auth()->user();
-        
+
         $deviceApproved = UserDevice::where('user_id', $user->id)
             ->where('device_fingerprint', session('fingerprint'))
             ->where('device_approved', true)
             ->exists();
-    
+
         return view('pages.dashboards.choose_panel', compact('deviceApproved'));
     })->middleware(['auth', 'verified']);
     Route::post('/register-device', [DeviceController::class, 'requestRegistration'])->name('device.request')->middleware('auth');
@@ -450,7 +450,6 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::post('/devices/{id}/reject', [DeviceController::class, 'reject'])->name('devices.reject');
         Route::post('/devices/{id}/restore', [DeviceController::class, 'restore'])->name('devices.restore');
         Route::post('/devices/{id}/approve', [DeviceController::class, 'approve']);
-        
         Route::get('/user-devices', [DeviceController::class, 'DeviceRequest']);
 
         Route::get('/read-pdf', [PDFController::class, 'processPDF']);
@@ -501,7 +500,9 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
         });
-
+        Route::get('/Leave-Log',[LeaveController::class,'LeaveReport'])->name('hrm.LeaveReport');
+        Route::get('/Leave-Log-data',[LeaveController::class,'LeaveReportData'])->name('hrm.LeaveReportData');
+        Route::get('/getMonthButtonsAndThead',[LeaveController::class,'getMonthButtonsAndTheadData'])->name('hrm.getMonthButtonsAndThead');
         Route::view('/Pax-report', 'pages.apps.occ.pax-report')->name('occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed')->name('occ.pax-detailed-report');
         Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report')->name('occ.pax-transfer-report');
@@ -695,6 +696,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 //  Route::delete('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
                 //  Route::get('/public-holiday-edit/{id}', [PublicHolidayController::class, 'edit'])->name('public-holiday.edit');
                 //  Route::put('/public-holiday-update/{id}', [PublicHolidayController::class, 'update'])->name('public-holiday.update');
+                Route::get('/staff-reports/expiry-summary-data', [StaffReportController::class, 'getExpirySummaryData'])->name('staff.expiry.summary.data');
             });
 
             Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -781,7 +783,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
-        Route::view('/Leave-Log', 'pages.apps.hr-module.leave-management.leave-report');
+
         Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
         // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
@@ -1331,7 +1333,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/sub-fleet-save', [AircraftTypeController::class, 'subFleetSave'])->name('subFleetSave');
             Route::post('/aircraft-type/add', [AircraftTypeController::class, 'save'])->name('aircraft-type.save')->middleware('can:Aircraft Type Create');
             Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type-edit')->middleware('can:Aircraft Type Edit');
-            Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update')->middleware('can:Aircraft Type Edit');
+            Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type-update')->middleware('can:Aircraft Type Edit');
             Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
 
             // Aircraft Registration
@@ -1340,6 +1342,11 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
             Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
             Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update')->middleware('can:Aircraft Registration Edit');
+            Route::post('update-flexi-config', [AircraftController::class, 'updateFlexiConfig'])->name('update-flexi-config');
+            Route::post('update-airframe-status', [AircraftController::class, 'updateAirframeStatus'])->name('update-aircraftReg-status');
+
+            Route::get('admin/airlines/aircraft-registration/{id}', [AircraftController::class, 'airlineAircraftRegIndex'])->name('ailine-aircraft-registration');
+
 
             // For BulkChange
             Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
@@ -1635,6 +1642,8 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::any('/flight-comm/get_sod_form', [FlightCommController::class, 'get_sod_form']);
     Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
     Route::any('/flight-comm/get_arr_form', [FlightCommController::class, 'get_upperARR_form']);
+    Route::post('/flights/{flight}/toggle-favorite', [FlightCommController::class, 'toggleFavorite'])->name('flights.toggleFavorite');
+
 
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();

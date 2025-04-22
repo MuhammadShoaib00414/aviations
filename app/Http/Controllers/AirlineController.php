@@ -5881,42 +5881,6 @@ class AirlineController extends Controller
     }
 
 
-    // public function authorizeAccess(Request $request)
-    // {
-    //     try {
-    //         $employeeIds = $request->input('employee_ids');
-    //         $airlineId = $request->input('airline_id');
-    //         $user = Employee::where('id', $employeeIds[0])->first();
-
-    //         foreach ($employeeIds as $employeeId) {
-    //             $user = Employee::where('id', $employeeId)->first();
-    //             if (!DB::table('staff_airline_slas')->where([
-    //                 'staff_id' => $user->user_id,
-    //                 'airline_id' => $airlineId,
-    //             ])->exists()) {
-    //                 DB::table('staff_airline_slas')->insert([
-    //                     'staff_id' => $user->user_id,
-    //                     'airline_id' => $airlineId,
-    //                     'created_at' => now(),
-    //                     'updated_at' => now(),
-    //                 ]);
-    //             }
-
-    //         }
-
-    //         $newData = Employee::whereIn('id', $employeeIds)
-    //             ->with(['user.airport'])
-    //             ->get();
-
-    //         Flasher::addSuccess('Employees successfully authorized.');
-    //         // , 'data' => $newData
-    //         // Return the response with new data
-    //         return response()->json(['success' => true, 'data' => $newData]);
-    //     } catch (\Exception $e) {
-    //         \Log::error('Error authorizing access: ' . $e->getMessage());
-    //         return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
-    //     }
-    // }
 
     public function unAuthorizeEmployees(Request $request)
     {

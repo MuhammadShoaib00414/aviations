@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Aircraft;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\MasterAircraftType;
@@ -53,6 +54,10 @@ class AircraftTypeController extends Controller
 
                     }
                     return $sub_fleet;
+                })
+                ->addColumn('count', function($row) {
+                    $count = Aircraft::where('aircraft_type_id', $row->id)->count();
+                    return $count;
                 })
 
                 ->rawColumns(['airline','airline_iata','airline_icao','sub_fleet'])

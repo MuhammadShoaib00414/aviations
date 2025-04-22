@@ -165,6 +165,10 @@ class Flight extends Model
         'comment',
         'c_next_week',
     ];
+    public function favoritedByUsers()
+    {
+        return $this->belongsToMany(User::class, 'favorite_flights')->withTimestamps();
+    }
     public function flightSequence()
     {
         return $this->hasOne(FlightSequence::class, 'flight_id');
