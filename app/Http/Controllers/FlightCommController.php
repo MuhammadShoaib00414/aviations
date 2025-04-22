@@ -39,6 +39,7 @@ use App\Models\Admin\AirlineSlaService;
 use App\Models\HRM\RosterServiceClient;
 use Yajra\DataTables\Facades\DataTables;
 use App\Http\Resources\FlightCommModalResource;
+use App\Services\FlightChatNotifier;
 
 class FlightCommController extends Controller
 {
@@ -2498,7 +2499,7 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.chat-body', compact('chats'));
     }
 
-    public function chat_send(Request $request)
+    public function chat_send(Request $request, FlightChatNotifier $notifier)
     {
         $chat_message = trim($request->chat_message) ?? "";
         if (!empty($chat_message)) {
@@ -2520,8 +2521,12 @@ class FlightCommController extends Controller
                 }
             }
         }
+        $notifier->notify($chat);
+
         return response()->json(['message' => 'Chat sent successfully']);
     }
+
+
 
     public function attach_send(Request $request)
     {

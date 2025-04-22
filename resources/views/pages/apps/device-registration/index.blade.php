@@ -90,7 +90,9 @@
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -169,7 +171,9 @@
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
@@ -264,7 +268,9 @@
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -364,7 +370,9 @@
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
@@ -574,8 +582,14 @@
                         data: 'device_name'
                     },
                     {
-                        data: 'device_fingerprint'
+                        data: 'department'
                     },
+                    {
+                        data: 'position'
+                    },
+                    // {
+                    //     data: 'device_fingerprint'
+                    // },
                     {
                         data: 'device_type'
                     },
@@ -618,8 +632,14 @@
                         data: 'device_name'
                     },
                     {
-                        data: 'device_fingerprint'
+                        data: 'department'
                     },
+                    {
+                        data: 'position'
+                    },
+                    // {
+                    //     data: 'device_fingerprint'
+                    // },
                     {
                         data: 'device_type'
                     },
@@ -651,8 +671,14 @@
                         data: 'device_name'
                     },
                     {
-                        data: 'device_fingerprint'
+                        data: 'department'
                     },
+                    {
+                        data: 'position'
+                    },
+                    // {
+                    //     data: 'device_fingerprint'
+                    // },
                     {
                         data: 'device_type'
                     },
@@ -687,8 +713,14 @@
                         data: 'device_name'
                     },
                     {
-                        data: 'device_fingerprint'
+                        data: 'department'
                     },
+                    {
+                        data: 'position'
+                    },
+                    // {
+                    //     data: 'device_fingerprint'
+                    // },
                     {
                         data: 'device_type'
                     },
@@ -716,7 +748,6 @@
                         _token: $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
-                        // alert(response.message);
                         $('#flash-message-container').html(response.flasher);
 
                         $('#rejectedDevicesTable').DataTable().ajax.reload();
@@ -765,7 +796,6 @@
                             _token: $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
-                            // alert(response.message);
                             $('#flash-message-container').html(response.flasher);
 
                             $('#rejectedDevicesTable').DataTable().ajax.reload();
@@ -790,7 +820,6 @@
                             _token: $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
-                            // alert(response.message);
                             $('#flash-message-container').html(response.flasher);
 
                             $('#devicesTable').DataTable().ajax.reload();
@@ -807,7 +836,7 @@
                 let id = $(this).data('id');
 
                 $.ajax({
-                    url: '/update-device-status', // your backend route
+                    url: '/update-device-status',
                     type: 'POST',
                     data: {
                         _token: $('meta[name="csrf-token"]').attr('content'),
@@ -816,8 +845,6 @@
                     },
                     success: function(res) {
                         $('#flash-message-container').html(res.flasher);
-
-                        // toastr.success('Status updated successfully');
                     },
                     error: function(err) {
                         toastr.error('Something went wrong');
