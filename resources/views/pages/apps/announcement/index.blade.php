@@ -2,20 +2,6 @@
     @section('title')
         Announcement
     @endsection
-    <style>
-        /* Wrap text for Departments column (adjust nth-child index based on your column order) */
-        #AnnouncementTable td:nth-child(5),
-        #AnnouncementTable td:nth-child(6) {
-            white-space: normal !important;
-            word-break: break-word;
-        }
-
-        /* Optional: wrap headers too, if needed */
-        #AnnouncementTable th:nth-child(5),
-        #AnnouncementTable th:nth-child(6) {
-            white-space: normal !important;
-        }
-    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
     </div>
@@ -70,14 +56,22 @@
         <table class="table dataTable no-footer mt-4 tableStandard" id="AnnouncementTable">
             <thead>
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                    <th class="text-center align-middle text-nowrap px-5">Title</th>
-                    <th class="text-center align-middle text-nowrap px-5">Announcement</th>
-                    <th class="text-center align-middle text-nowrap px-5">Station</th>
-                    <th class="text-center align-middle text-nowrap px-5">Department</th>
-                    <th class="text-center align-middle text-nowrap px-5">Position</th>
-                    <th class="text-center align-middle text-nowrap px-5">End Date</th>
-                    <th class="text-center align-middle text-nowrap px-5">Action</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Title</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Thumbnail</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Attachment</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement Date</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">End Date</th>
+                    <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                </tr>
+                <tr>
+                    <th class="px-5">By</th>
+                    <th class="px-5">Datetime</th>
                 </tr>
             </thead>
             <tbody>
@@ -106,7 +100,7 @@
                     <div class="modal-body py-2">
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Title</label>
+                                <label class="w-200px">Title</label>
                                 <div class="input-group">
                                     <input required="" name="title" id="title" type="text"
                                         autocomplete="off" class="input rounded" value="">
@@ -114,7 +108,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Announcement</label>
+                                <label class="w-200px">Announcement</label>
                                 <div class="input-group">
                                     <textarea required="" name="announcement" id="announcement" type="text" autocomplete="off"
                                         class="input rounded" rows="2" value=""></textarea>
@@ -122,7 +116,21 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Station</label>
+                                <label class="w-200px">Thumbnail</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded"
+                                        value="" name="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">Attachment</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded"
+                                        value="" name="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">Station</label>
                                 <div class="input-group">
                                     <select autocomplete="off" name="station_id[]" id="station_id"
                                         class="input rounded h-25px" data-close-on-select="false"
@@ -138,7 +146,7 @@
 
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Department</label>
+                                <label class="w-200px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" multiple="multiple" name="department_id[]"
                                         id="department_id" class="input rounded h-25px"
@@ -153,7 +161,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Position</label>
+                                <label class="w-200px">Position</label>
                                 <div class="input-group">
                                     <select autocomplete="off" disabled multiple="multiple" name="position_id[]"
                                         id="position_id" class="input rounded h-25px" style="display:none;"
@@ -173,7 +181,15 @@
                             </div>
 
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">End date</label>
+                                <label class="w-200px">Announcement Date</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="end_date" id="end_date"
+                                        autocomplete="off" class="input rounded datepicker" value="">
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">End date</label>
                                 <div class="input-group">
                                     <input required="" type="text" name="end_date" id="end_date"
                                         autocomplete="off" class="input rounded datepicker" value="">
