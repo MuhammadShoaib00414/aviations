@@ -219,7 +219,7 @@
                                 <select name="service_id" id="service_id" class="input rounded  w-100"
                                         data-close-on-select="false" data-placeholder="Select Service"
                                         data-allow-clear="true" multiple="multiple">
-                                    <option value="">Select All</option>
+                                    <option value=" ">Select All</option>
                                     @foreach ($services as $service)
                                         <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}">
                                             {{ $service->abbr }}</option>
