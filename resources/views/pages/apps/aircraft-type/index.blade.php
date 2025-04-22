@@ -629,9 +629,10 @@
                             "data": "landing_weight"
                         },
                         {
-                            "data":"action"
+                            "data":"action",
+                            "class":"text-center",
                         }
-                     
+
                     ],
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
@@ -671,25 +672,7 @@
                     ATtable.button('.buttons-copy').trigger();
                 });
 
-                // ATtable.fixedHeader.adjust();
 
-                // $(window).on('resize', function() {
-                //     ATtable.columns.adjust();
-                //     ATtable.fixedHeader.adjust();
-                // });
-                // $(window).on('scroll', function() {
-                //     if (ATtable) {
-                //          ATtable.fixedHeader.adjust();
-
-                //         if (ATtable.fixedColumns) {
-                //             ATtable.columns.adjust();  // This is the correct way to adjust columns
-                //         }
-                //     }
-                // });
-                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-                //     var searchText = $(this).val();
-                //     ATtable.search(searchText).draw();
-                // });
 
                 $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                     if (confirm('Are you sure you want to delete this Aircraft type?')) {

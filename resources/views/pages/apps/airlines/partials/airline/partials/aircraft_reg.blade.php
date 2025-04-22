@@ -109,7 +109,7 @@
                        id="kt_table_handling_aircraft_registration">
                     <thead class="text-center">
                     <tr>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sel</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAll"> Sel</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
@@ -1106,6 +1106,11 @@
 
         <script>
             $(document).ready(function () {
+                $('#selectAll').off('change').on('change', function() {
+                    const isChecked = $(this).prop('checked');
+                    $('.row-select').prop('checked', isChecked);
+                });
+
                 aircraftRegTable = $('#kt_table_handling_aircraft_registration').DataTable({
                     processing: true,
                     searching: true,

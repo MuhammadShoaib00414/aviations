@@ -75,12 +75,31 @@ class AircraftController extends Controller
                         : '';
                 })
 
+                ->addColumn('link', function ($row) {
+                    $icao = optional($row->aircraft_type)->icao; // <- "optional" magic use karo
+
+                    $buttons = '';
+
+                    if ($icao) {
+                        $url = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                        $buttons .= '<a href="' . $url . '" target="_blank" class=""><button class="greenBtn rounded-start"> Aircraft Detail </button></a>';
+
+                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="" title="View on Eurocontrol"><button class="blueBtn rounded-end">Aircraft Performance
+                        </button></a>';
+                    }
+
+                    return $buttons ?: '-';
+                })
+
+
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
                 ->addColumn('body_type', function ($row) {
                     return $row->body_type ? $row->body_type : '';
                 })
+                ->rawColumns(['link'])
                 ->make(true);
         }
 
@@ -206,7 +225,6 @@ class AircraftController extends Controller
 
     public function aircraftBulkDelete(Request $request)
     {
-
 
         if ($request->has('ids')) {
 
