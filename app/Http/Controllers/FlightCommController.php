@@ -69,8 +69,7 @@ class FlightCommController extends Controller
                 'flight_id' => $flightId,
             ]);
             $status = 'added';
-             Flasher::addSuccess('Favorite added successfully.');
-
+            Flasher::addSuccess('Favorite added successfully.');
         }
 
         return response()->json([
@@ -87,27 +86,57 @@ class FlightCommController extends Controller
         $startDate = $currentDate->startOfDay();
         $endDate = $currentDate->copy()->endOfDay();
         $flight_id = \Request::get('flight_id');
-        
-        $userId = auth()->user()->id;
-        $employee = Employee::where('user_id', $userId)->first();  
-        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)->get();
-        
-        foreach ($rosterEmployees as $rosterEmployee) {
-            $rosterService = RosterService::find($rosterEmployee->roster_service_id);
-            
-            if ($rosterService && $rosterService->flight_id) {
-                $flightId = $rosterService->flight_id;
-        
-                $exists = FavoriteFlight::where('user_id', $userId)
-                    ->where('flight_id', $flightId)
-                    ->exists();
-        
-                if (!$exists) {
-                    FavoriteFlight::create([
-                        'user_id' => $userId,
-                        'flight_id' => $flightId,
-                    ]);
-                }
+
+        // $userId = auth()->user()->id;
+        // $employee = Employee::where('user_id', $userId)->first();  
+        // $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)->get();
+
+        // foreach ($rosterEmployees as $rosterEmployee) {
+        //     $rosterService = RosterService::find($rosterEmployee->roster_service_id);
+
+        //     if ($rosterService && $rosterService->flight_id) {
+        //         $flightId = $rosterService->flight_id;
+
+        //         $exists = FavoriteFlight::where('user_id', $userId)
+        //             ->where('flight_id', $flightId)
+        //             ->exists();
+
+        //         if (!$exists) {
+        //             FavoriteFlight::create([
+        //                 'user_id' => $userId,
+        //                 'flight_id' => $flightId,
+        //             ]);
+        //         }
+        //     }
+        // }
+        $userId = auth()->id();
+        $employee = Employee::where('user_id', $userId)
+        ->select('id', 'user_id') 
+        ->first();
+        if ($employee) {
+            // Get only the roster_service_ids
+            $rosterServiceIds = RosterServiceClient::where('employee_id', $employee->id)
+                ->pluck('roster_service_id');
+
+            // Get only flight_ids from roster services
+            $flightIds = RosterService::whereIn('id', $rosterServiceIds)
+                ->pluck('flight_id')
+                ->filter(fn ($id) => is_numeric($id) && $id > 0); // Only positive valid IDs
+
+            // Get existing favorites to avoid duplicate insert
+            $existingFavorites = FavoriteFlight::where('user_id', $userId)
+                ->whereIn('flight_id', $flightIds)
+                ->pluck('flight_id')
+                ->toArray();
+
+            // Insert only non-existing ones
+            $newFavorites = $flightIds->diff($existingFavorites);
+
+            foreach ($newFavorites as $flightId) {
+                FavoriteFlight::create([
+                    'user_id' => $userId,
+                    'flight_id' => $flightId,
+                ]);
             }
         }
 

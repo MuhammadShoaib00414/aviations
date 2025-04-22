@@ -2414,3 +2414,10 @@ Route::middleware(['authenticate.both'])->group(function () {
     // });
     // More protected routes
 });
+
+// Route to trigger aircraft scraping
+Route::get('scrape-planes', function ($aircraft = null) {
+    Artisan::call('aircraft:scrape-planes-table');
+    
+    return "Aircraft scraping jobs dispatched successfully.";
+})->name('scrape.planes');

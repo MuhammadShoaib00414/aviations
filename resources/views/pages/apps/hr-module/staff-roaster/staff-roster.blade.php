@@ -1,5 +1,4 @@
 <x-fullscreen-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @push('styles')
         <style>
             .input:focus~label,
@@ -9,41 +8,10 @@
                 transform: translateY(0%) scale(0.8);
             }
 
-            /* .tableStandard td,
-                #tabgeneral td,
-                .airlineDetailsTable td {
-                    text-align: center;
-                } */
-
-            .select2-results__option {
-                font-size: 12px
-            }
-
-            .select2-container .select2-selection--single .select2-selection__rendered {
-                padding-left: 3px !important;
-            }
-
-            .ms-options-wrap {
-                display: flex;
-                justify-content: center
-            }
-
-            #tabreports .select2-container--bootstrap5 .select2-selection__clear {
-                right: 1rem !important;
-            }
-
-            .select2-container--bootstrap5 .select2-selection__clear {
-                display: block;
-                height: 0.7rem;
-                width: 0.7rem;
-                top: 60%;
-                right: 1rem;
-                position: absolute;
-                transform: translateY(-90%) !important;
-            }
-
-            .dtfh-floatingparent.dtfh-floatingparenthead {
-                top: 0px !important;
+            .tableStandard td,
+            #tabgeneral td,
+            .airlineDetailsTable td {
+                text-align: center !important;
             }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -57,19 +25,51 @@
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
     </div>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class="container-fluid">
-        <div class="row justify-content-between align-items-center mt-3 ps-2">
-            <div class="col-lg-2 col-sm-6"> @php
-                $logo = \App\Models\ClientConfiguration::first();
-            @endphp
-                <a href="{{ route('dashboard') }}" class="d-flex">
-                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
-                        class="mh-70px mw-150px">
-                </a>
-            </div>
+        <div class="main-logo mt-6">
+            <img alt="Logo" src="assets/media/logo/logo_client.png" class="h-60px">
+
         </div>
         <hr>
-       <h1>Staff Roster</h1>
+        <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
+            @if (request()->has('key'))
+                <li class="nav-item-inner" role="presentation">
+                    <a href="staff-roster"
+                        class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                        Roster
+                    </a>
+                </li>
+            @else
+                @can('Roster')
+                    <li class="nav-item-inner" role="presentation">
+                        <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}"
+                            data-bs-toggle="tab" href="#Roster"
+                            class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                            Roster
+                        </a>
+                    </li>
+                @endcan
+            @endif
+            @can('Trainigs And Office Dutie')
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        Trainings and Office Duties
+                    </a>
+                </li>
+            @endcan
+            @can('Load And Publish')
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish"
+                        data-bs-toggle="tab"
+                        class="{{ request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                        Load And Publish
+                    </a>
+                </li>
+            @endcan
+        </ul>
+
         <div class="tab-content">
             @can('Roster')
                 {{-- tab-pane fade show active  --}}
@@ -79,29 +79,48 @@
                         @csrf
                         <div class="row mt-4">
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
-                                <div class="w-80px mt-0 text-end pe-3">
+                                <div class="w-60px mt-0">
                                     Airport
                                 </div>
                                 <div class="input-group">
-                                    <select class="input rounded h-25px" name="airport_id" id="airport_id" required>
+                                    {{-- <select class="input rounded h-25px" name="airport_id" required>
+                                        <option value="">Select Airport</option>
+                                        @foreach ($airports as $airport)
+                                            <option value="{{ $airport->id }}">
+                                                {{ $airport->iata_code }}  | {{ $airport->icao_code }}
+                                            </option>
+                                        @endforeach
+                                    </select> --}}
+                                    <select autocomplete="off" name="airport_id" class="input rounded h-25px"
+                                        data-close-on-select="false" id="airport-drop">
                                         <option value="" selected disabled>Select Airport</option>
                                         @foreach ($airports as $airport)
-                                            <option value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
-                                                data-icao="{{ $airport->icao_code }}">
-                                                {{ $airport->iata_code }}|{{ $airport->icao_code }}
+                                            <option value="{{ $airport->id }}" class="airport-option"
+                                                data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                                data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                                <span>{{ $airport->icao_code ?? 'X' }}</span>
                                             </option>
                                         @endforeach
                                     </select>
                                 </div>
+
                             </div>
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
-                                <div class="w-90px mt-0 text-end pe-3">
+                                <div class="w-60px mt-0">
                                     Airline
                                 </div>
                                 <div class="input-group">
+                                    {{-- <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}">
+                                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select> --}}
                                     <select autocomplete="off" class="input rounded" name="airline_ids[]"
                                         data-close-on-select="false" data-placeholder="Select Options"
-                                        data-allow-clear="true" id="airline_id" multiple="multiple">
+                                        data-allow-clear="true" id="airline_id_drop" multiple="multiple">
                                         <option value="select-all" class="airline-option">select all</option>
                                         @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}" class="airline-option"
@@ -115,7 +134,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex">
-                                <div class="w-60px mt-0 text-end pe-3">
+                                <div class="w-60px mt-0">
                                     From
                                 </div>
                                 <div class="input-group">
@@ -124,7 +143,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-2 mt-2 col-sm-6 d-flex">
-                                <div class="w-60px mt-0 text-end pe-3">
+                                <div class="w-60px mt-0">
                                     To
                                 </div>
                                 <div class="input-group">
@@ -142,7 +161,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6">
-                                <div class="d-flex g-2 justify-content-end" role="group" aria-label="Basic example">
+                                <div class="d-flex g-2" role="group" aria-label="Basic example">
                                     <button type="button"
                                         class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
                                         id="generateReportButton">Generate
@@ -154,34 +173,31 @@
                                                 fill="#ffff">
                                                 <path
                                                     d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                                                                40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                                                                -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                                                                20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                                                                45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                                                                -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                                                                293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
+                                                40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                                -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                                20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                                45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                                -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                                293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
                                                 </path>
-                                                <path
-                                                    d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                                                                49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                                                                -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                                                                96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                                                                -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                                                                24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                                                                -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                                                                115 -145 321 -181 364 -47 55 -115 77 -176 55z">
-                                                </path>
-                                                <path
-                                                    d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                                                                -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                                                                -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                                                                -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                                                                202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                                                                105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                                                                154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                                                                -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                                                                -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                                                                23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
+                                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                                49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                                -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                                96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                                -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                                24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                                -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                                115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                                -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                                -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                                -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                                202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                                105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                                154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                                -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                                -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                                23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
                                                 </path>
                                             </g>
                                         </svg>
@@ -207,29 +223,29 @@
                             </div>
                             <div class="col-lg-3 col-sm-6">
                                 <div class="form-check d-flex">
-                                    <input class="form-check-input h-15px w-15px mt-1" type="radio"
+                                    <input class="form-check-input h-20px w-20px mt-1" type="radio"
                                         name="flexRadioDefault2" id="flexRadioDefault2">
-                                    <p class="form-check-label text-dark fs-6 ms-2" for="flexRadioDefault2">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="flexRadioDefault2">
                                         Auto Roster
                                     </p>
                                 </div>
                             </div>
 
                             <div class="col-lg-3 col-sm-6 d-flex">
-                                <div class="form-check d-flex ps-0">
-                                    <input class="h-15px w-15px mt-1" type="checkbox" value="1" id="manual_roster"
-                                        name="manual_roster">
-                                    <p class="form-check-label text-dark fs-6 ms-2" for="manual_roster">
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                        id="manual_roster" name="manual_roster">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="manual_roster">
                                         Manual Roster
                                     </p>
                                 </div>
                             </div>
 
                             <div class="col-lg-3 col-sm-6 d-flex">
-                                <div class="form-check d-flex ps-0">
-                                    <input class="h-15px w-15px mt-1" type="checkbox" value="1"
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
                                         id="include_roster_staff" name="include_roster_staff">
-                                    <p class="form-check-label text-dark fs-6 ms-2" for="include_roster_staff">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="include_roster_staff">
                                         Include Rostered Staff
                                     </p>
                                 </div>
@@ -271,19 +287,19 @@
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex">
-                                <div class="form-check d-flex ps-0">
-                                    <input class="h-15px w-15px mt-1" type="checkbox" value="1"
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
                                         id="airport_license" name="airport_license">
-                                    <p class="form-check-label text-dark fs-6 ms-2" for="airport_license">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airport_license">
                                         Airport License Check
                                     </p>
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex">
-                                <div class="form-check d-flex ps-0">
-                                    <input class="h-15px w-15px mt-1" type="checkbox" value="1"
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
                                         id="airline_license" name="airline_license">
-                                    <p class="form-check-label text-dark fs-6 ms-2" for="airline_license">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airline_license">
                                         Airline License Check
                                     </p>
                                 </div>
@@ -310,11 +326,43 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-sm-6 d-flex justify-content-end">
+                            <div class="col-lg-4 col-sm-6 d-flex">
                                 <div class="mt-n2 d-flex" role="group" aria-label="Basic example">
                                     <button type="button"
                                         class="submitButton h-30px submitButton-info w-90px d-flex justify-content-between align-items-center ps-3">Load
                                         Flights
+                                        {{-- <div
+                                            class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
+                                            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"  viewBox="0 0 512.000000 512.000000"
+                                            preserveAspectRatio="xMidYMid meet">
+
+                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                                        fill="#000000" stroke="none">
+                                        <path d="M2525 5105 c-225 -49 -410 -234 -461 -462 -21 -96 -15 -240 15 -334
+                                        81 -255 349 -434 622 -415 153 10 267 59 378 162 129 119 193 263 194 439 1
+                                        118 -13 183 -60 284 -49 104 -168 224 -273 275 -128 62 -279 81 -415 51z"/>
+                                        <path d="M1051 4424 c-90 -30 -162 -77 -228 -147 -106 -112 -153 -228 -153
+                                        -379 0 -169 48 -286 165 -403 112 -113 236 -165 392 -165 158 0 286 53 399
+                                        166 112 111 164 238 164 397 0 156 -52 280 -165 392 -117 118 -234 165 -405
+                                        165 -75 0 -111 -6 -169 -26z"/>
+                                        <path d="M4028 4136 c-48 -13 -62 -21 -111 -65 -99 -89 -100 -259 -2 -356 57
+                                        -58 117 -79 203 -73 135 10 231 113 232 248 0 166 -162 291 -322 246z"/>
+                                        <path d="M511 2959 c-197 -35 -375 -225 -400 -429 -27 -212 55 -386 243 -513
+                                        104 -70 297 -89 428 -43 149 53 281 191 323 340 20 68 22 212 5 277 -30 110
+                                        -127 239 -229 303 -95 60 -247 87 -370 65z"/>
+                                        <path d="M4584 2736 c-188 -87 -238 -331 -99 -484 20 -23 62 -54 93 -69 76
+                                        -37 182 -39 257 -5 248 113 238 461 -17 567 -59 24 -172 20 -234 -9z"/>
+                                        <path d="M1094 1465 c-191 -60 -324 -241 -324 -440 0 -129 48 -241 141 -330
+                                        103 -98 244 -145 377 -125 118 18 179 48 262 129 247 242 148 651 -186 765
+                                        -57 19 -209 20 -270 1z"/>
+                                        <path d="M3968 1357 c-150 -63 -234 -194 -226 -351 6 -131 82 -244 204 -306
+                                        37 -18 69 -25 134 -28 118 -5 183 19 266 102 83 83 107 148 102 266 -5 97 -27
+                                        154 -91 226 -90 102 -265 143 -389 91z"/>
+                                        <path d="M2565 806 c-75 -19 -132 -52 -192 -112 -232 -232 -102 -630 225 -686
+                                        130 -22 256 19 352 115 81 80 120 173 120 282 0 268 -247 465 -505 401z"/>
+                                        </g>
+                                        </svg>
+                                        </div> --}}
                                     </button>
                                     <button type="button"
                                         class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
@@ -333,7 +381,8 @@
                                         </i>
                                     </button>
                                     <button id="saveReportButton"
-                                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap">Save
+                                        class="submitButton h-30px submitButton-green w-125px d-flex justify-content-between align-items-center text-nowrap">Save
+                                        Changes
                                         <i class="fa-save fa-solid"></i>
                                     </button>
                                     {{-- <button type="button" class="submitButton h-30px w-100px" id="saveReportButton">Save Changes</button> --}}
@@ -367,142 +416,87 @@
                     </div>
                 </div>
             @endcan
-           
+
+            @can('Load And Publish')
+                {{-- @dd($selectedRoster); --}}
+                <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
+                    role="tabpanel" aria-labelledby="publishTab-tab">
+
+                    <div class="row mt-4">
+                        <div class="col-lg-4 col-sm-6 d-flex">
+                            <label class="w-75px">Flights</label>
+                            <div class="input-group">
+                                <select id="flightSelect" class="input rounded h-25px">
+                                    @php
+                                        // Get airport IDs and their details
+                                        $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
+                                        $airportIds = $draftPublishedAirline->pluck('airport_id');
+                                        $airports = DB::table('airports')
+                                            ->whereIn('id', $airportIds)
+                                            ->get()
+                                            ->keyBy('id');
+                                        $currentDate = \Carbon\Carbon::now()->format('d/M/y');
+                                        $selectedRosterId = $selectedRoster && $selectedRoster->id ?? null;
+                                    @endphp
+                                    <option value="" selected>Select</option>
+                                    @foreach ($draftPublishedAirline as $key => $value)
+                                        @php
+                                            $airport = $airports->get($value->airport_id);
+                                            $statusText = $value->status == 1 ? 'Published' : 'Draft';
+                                            $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
+                                            $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
+                                            $encryptedId = encrypt($value->id);
+
+                                            // Check if the current value is the selected one
+                                            $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
+                                        @endphp
+                                        <option value="{{ $encryptedId }}" {{ $isSelected }}>
+                                            {{ $selectedRosterId }} - {{ $airport->iata_code }} | {{ $statusText }} on:
+                                            {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
+                                        </option>
+                                    @endforeach
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="mt-n2" role="group" aria-label="Basic example">
+
+                                <button type="button" id="loadFlightsBtn"
+                                    class="submitButton submitButton-yellow w-100px mt-1">Load Flights</button>
+                                @if (isset($selectedRoster))
+                                    @php
+                                        $rosterStatus = DB::table('rosters')
+                                            ->where('id', $selectedRoster->id)
+                                            ->where('type', '=', 1)
+                                            ->first();
+                                    @endphp
+                                    @if ($rosterStatus && $rosterStatus->status == 0)
+                                        <button type="button" id="publishBtn"
+                                            class="submitButton submitButton-green w-100px mt-1">Publish</button>
+                                    @endif
+                                @endif
+
+
+                            </div>
+                        </div>
+                    </div>
+                    @if (request()->has('key'))
+                        {{-- Include the specific partial Blade file --}}
+                        @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+                    @endif
+                </div>
+            @endcan
         </div>
 
     </div>
 
-  
+
 
     @push('scripts')
         <script>
-            $(document).ready(function() {
-                $(".toggleTable").hide();
-                $(".toggleRow").click(function() {
-                    $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
-                });
-            });
-        </script>
-
-        <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
-        <script>
-            $(document).ready(function() {
-                let isTableInitailized = false;
-                $('a[href="#TrainingsandOfficeDuties"]').on('shown.bs.tab', function() {
-                    if (!isTableInitailized) {
-                        isTableInitailized = true;
-                        // console.log("clicked")
-                        if ($.fn.DataTable.isDataTable('#rosterTable')) {
-                            $('#rosterTable').DataTable().destroy();
-                        }
-                        getEquipmentDetails();
-                    }
-                });
-
-                function getEquipmentDetails() {
-                    if ($.fn.DataTable.isDataTable('#rosterTable')) {
-                        $('#rosterTable').DataTable().destroy();
-                    }
-                    $('#rosterTable').DataTable({
-                        processing: true,
-                        searching: true,
-                        paging: true,
-                        scrollX: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        fixedHeader: true,
-                        fixedColumns: {
-                            leftColumns: 3
-                        },
-                        ajax: "{{ route('searchListReport') }}",
-                        columns: [{
-                                data: 'DT_RowIndex',
-                                name: 'DT_RowIndex',
-                                orderable: false,
-                                searchable: false
-                            },
-                            {
-                                data: 'staff_no',
-                                name: 'staff_no'
-                            },
-                            {
-                                data: 'first_name',
-                                name: 'first_name'
-                            },
-                            {
-                                data: 'last_name',
-                                name: 'last_name'
-                            },
-                            {
-                                data: 'position_name',
-                                name: 'position_name'
-                            },
-                            {
-                                data: 'costcenter',
-                                name: 'costcenter'
-                            },
-                            {
-                                data: 'company',
-                                name: 'company'
-                            },
-                            {
-                                data: 'airlinebase',
-                                name: 'base'
-                            },
-                            {
-                                data: 'condition_name',
-                                name: 'condition_name'
-                            },
-                            {
-                                data: 'airline',
-                                name: 'airline'
-                            },
-
-                            {
-                                data: 'shift',
-                                name: 'shift'
-                            },
-                            {
-                                data: 'time_in',
-                                name: 'time_in'
-                            },
-                            {
-                                data: 'time_out',
-                                name: 'time_out'
-                            },
-                            {
-                                data: 'actual_time_in',
-                                name: 'actual_time_in'
-                            },
-                            {
-                                data: 'actual_time_out',
-                                name: 'actual_time_out'
-                            },
-                            {
-                                data: 'remark',
-                                name: 'remark'
-                            },
-                            {
-                                data: 'created_at',
-                                name: 'created_at'
-                            },
-                            {
-                                data: 'updated_at',
-                                name: 'updated_at'
-                            }
-                        ]
-                    });
-                };
-
-            });
-        </script>
-        <script>
-            $('#airline_id').select2({
+            $('#airline_id_drop').select2({
 
                 dropdownAutoWidth: true,
                 templateResult: formatAirlineOption,
@@ -528,7 +522,7 @@
                 return $option;
             }
 
-            $('#airline_id').on('select2:select', function(e) {
+            $('#airline_id_drop').on('select2:select', function(e) {
                 const selectedValue = e.params.data.id;
                 const $select = $(this);
                 if (selectedValue === "select-all") {
@@ -538,8 +532,7 @@
                 }
             });
 
-
-            $('#airline_id').on('change', function() {
+            $('#airline_id_drop').on('change', function() {
                 const $select = $(this);
                 const allOptions = $select.find('option:not([value="select-all"])');
                 const selectedOptions = $select.val()?.length || 0;
@@ -558,37 +551,58 @@
             });
 
 
-            $(document).ready(function() {
-                $('#airport_id').select2({
-                    dropdownAutoWidth: true,
-                    templateResult: formatOption, // Customize option appearance
-                    templateSelection: formatSelection // Customize selected item
-                });
-
-                // Format options with minimized spacing
-                function formatOption(option) {
-                    if (!option.id) return option.text; // For placeholder
-                    const iata = $(option.element).data('iata');
-                    const icao = $(option.element).data('icao');
-
-                    return $(
-                        `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 3px;">
-                    <span>${iata}</span>
-                    <span>|</span>
-                    <span>${icao}</span>
-                </div>`
-                    );
-                }
-
-                // Format the selected option
-                function formatSelection(option) {
-                    if (!option.id) return option.text; // For placeholder
-                    const iata = $(option.element).data('iata');
-                    const icao = $(option.element).data('icao');
-                    return `${iata} | ${icao}`;
-                }
+            $('#airport-drop').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportOption,
+                minimumResultsForSearch: -1
             });
 
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airline-option">' + option.text + '</div>'
+                );
+                return $option;
+            }
+
+            function formatGroupOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="group-option">' + option.text + '</div>'
+                );
+                return $option;
+            }
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airport-option-icao w-50px">' + option.element.dataset.icao + '</span>' +
+                    '</div>'
+                );
+                return $option;
+            }
+
+
+            $(document).ready(function() {
+                $(".toggleTable").hide();
+                $(".toggleRow").click(function() {
+                    $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+                });
+            });
+        </script>
+
+        <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+        <script>
             function initializeMultiSelect() {
                 $('.multiselect').multiselect({
                     columns: 1,
@@ -773,7 +787,48 @@
                     }
                 });
             });
-          
+            document.getElementById('loadFlightsBtn').addEventListener('click', function() {
+                // Get the selected value from the dropdown
+                var selectedValue = document.getElementById('flightSelect').value;
+
+                // Check if a value is selected
+                if (selectedValue) {
+                    // Redirect to the URL with the selected key
+                    window.location.href = "staff-roster?key=" + selectedValue;
+                } else {
+                    alert('Please select a flight first.');
+                }
+            });
+            $(document).ready(function() {
+                $('#publishBtn').on('click', function() {
+                    var selectedOption = $('#flightSelect').val();
+
+                    if (selectedOption) {
+                        $.ajax({
+                            url: '{{ route('admin.updateStatus') }}', // The route to your controller method
+                            method: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}', // Laravel CSRF token
+                                key: selectedOption // The encrypted ID from the selected option
+                            },
+                            success: function(response) {
+
+                                setTimeout(function() {
+                                    window.location.href =
+                                        '{{ url('staff-roster') }}';
+                                }, 3000);
+                            },
+                            error: function(xhr) {
+                                // Handle error
+                                alert('An error occurred: ' + xhr.responseText);
+                            }
+                        });
+                    } else {
+                        alert('Please select an option.');
+                    }
+                });
+
+            });
             $('.datepicker').datetimepicker({
                 format: 'Y-m-d',
                 timepicker: false
@@ -784,6 +839,111 @@
                 step: 5,
             });
 
+            document.addEventListener('livewire:load', () => {
+                Livewire.on('success', (message) => {
+                    toastr.success(message);
+                });
+                Livewire.on('error', (message) => {
+                    toastr.error(message);
+                });
+                Livewire.on('swal', (message, icon, confirmButtonText) => {
+                    if (typeof icon === 'undefined') {
+                        icon = 'success';
+                    }
+                    if (typeof confirmButtonText === 'undefined') {
+                        confirmButtonText = 'Ok, got it!';
+                    }
+                    Swal.fire({
+                        text: message,
+                        icon: icon,
+                        buttonsStyling: false,
+                        confirmButtonText: confirmButtonText,
+                        customClass: {
+                            confirmButton: 'btn btn-primary'
+                        }
+                    });
+                });
+            });
+        </script>
+
+        <script>
+            $(document).ready(function() {
+
+                var conditionsTable = $('#conditionsTable').DataTable({
+                    ajax: {
+                        url: '{{ route('hr.conditions.data') }}', // Route for loading conditions data
+                        type: 'GET',
+                        dataSrc: 'data' // DataTables expects the key 'data' for the array of items
+                    },
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    columns: [{
+                            data: 'id',
+                            title: 'ID'
+                        },
+                        {
+                            data: 'name',
+                            title: 'Name',
+                            class: 'text-start'
+                        },
+                        {
+                            data: null,
+                            title: 'Actions',
+                            render: function(data, type, row) {
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start" data-id="${row.id}" data-name="${row.name}">Edit</button>
+                                        <button class="deleteBtn rounded-end">Delete</button></div>`;
+                            }
+                        }
+                    ]
+                });
+
+                $('#submitCondition').on('click', function(e) {
+                    e.preventDefault();
+
+                    var conditionId = $('#condition_id').val();
+                    var url = conditionId ? "{{ route('hr.condition.update', '') }}/" + conditionId :
+                        "{{ route('hr.condition.store') }}";
+                    var type = conditionId ? 'PUT' : 'POST';
+
+                    // Get form data
+                    var formData = {
+                        '_token': $('input[name="_token"]').val(),
+                        'condition_name': $('#condition_name').val()
+                    };
+
+                    // AJAX request to submit form data
+                    $.ajax({
+                        url: url,
+                        type: type,
+                        data: formData,
+                        success: function(response) {
+                            // Hide the modal
+                            $('#CreateCondition').modal('hide');
+
+                            $.get('/get-flash-message', function(flasherHtml) {
+                                $('#flash-message-container').html(flasherHtml);
+                            });
+
+                            // Reset form after submission
+                            $('#conditionForm')[0].reset();
+                            $('#condition_id').val(''); // Clear the condition_id field
+
+                            // Reload the DataTable with new data
+                            conditionsTable.ajax.reload();
+                        },
+                        error: function(xhr, status, error) {
+                            // Handle error
+                            toastr.error('An error occurred while saving the condition.');
+                        }
+                    });
+                });
+
+
+
+            });
         </script>
     @endpush
 </x-fullscreen-layout>
