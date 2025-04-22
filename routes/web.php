@@ -1401,6 +1401,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
+            Route::view('/Announcement-Dasboard', 'pages.apps.announcement.dashboard');
+            Route::view('Announcement-detail', 'pages.apps.announcement.detail');
             Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
             // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
             Route::view('/Licence-Approval', 'pages.apps.license-approval.index');

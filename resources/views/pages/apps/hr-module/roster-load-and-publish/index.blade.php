@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-    Roster Load And Publish
+        Roster Load And Publish
     @endsection
     @push('styles')
         <style>
@@ -13,10 +13,10 @@
             }
 
             /* .tableStandard td,
-                #tabgeneral td,
-                .airlineDetailsTable td {
-                    text-align: center;
-                } */
+                                    #tabgeneral td,
+                                    .airlineDetailsTable td {
+                                        text-align: center;
+                                    } */
 
             .select2-results__option {
                 font-size: 12px
@@ -48,7 +48,7 @@
             .dtfh-floatingparent.dtfh-floatingparenthead {
                 top: 0px !important;
             }
-            
+
             .tableStandard td {
                 padding: 3px 8px !important;
             }
@@ -60,13 +60,151 @@
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="{{ route('dashboard') }}">Home</a></li>
                 <li><a href="#">HR</a></li>
-                <li><a href="#" class="w-200px">Roster Load And Publish</a></li>
+                <li><a href="#" class="secondStep w-250px">Roster Load And Publish</a></li>
             </ul>
         </div>
     </div>
+    <div class="card my-2">
+        <div class="card-body py-3 px-5">
+            <div class="row">
+                <h4 class="text-muted">Filter Criteria</h4>
+                <hr class="m-0">
+                <div class="col-lg-2 col-sm-6 mt-4">
+                    <label class="mb-0 w-60px ms-2">Airport</label>
+                    <select class="input  rounded h-25px">
+                        <option>EDDF | FRA</option>
+                        <option>EDDH | HAM</option>
+                        <option>EDDL | DUS</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4">
+                    <div>
+                        <label class=" fs-7 my-0 ms-2">From</label>
+                    </div>
+                    <input class="datepicker  input  rounded h-25px">
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4">
+                    <label class="my-0 ms-2">To </label>
+                    <input class="datepicker input  rounded h-25px" id="input4">
+                </div>
+            </div>
+        </div>
+        <div class="card-footer p-3">
+            <div class="col-sm-12 mt-1 ">
+                <div class="d-flex justify-content-end pe-6">
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                        Reset
+                        <i class="fa-refresh fa-solid"></i> </button>
+                    <button type="submit"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                        Search <i class="fa-search fa-solid"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table dataTable no-footer mt-4 tableStandard">
+            <thead>
+                <tr>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-2 w-1">No</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-2">Roster Id</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-2">Airport</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-2">From</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-2">To</th>
+                    <th colspan="2" class="text-center align-middle text-nowrap px-2">Created</th>
+                    <th colspan="2" class="text-center align-middle text-nowrap px-2">Published</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-2">Action</th>
+                </tr>
+                <tr>
+                    <th class="px-2 align-middle">By</th>
+                    <th class="px-2 align-middle">Datetime</th>
+                    <th class="px-2 align-middle">By</th>
+                    <th class="px-2 align-middle">Datetime</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>14256</td>
+                    <td>FRA</td>
+                    <td>2025-04-10</td>
+                    <td>2025-04-12</td>
+                    <td>Arti Kapoor</td>
+                    <td>2025-04-19</td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-center"><button class="editBtn rounded">Publish</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>45689</td>
+                    <td>MUC</td>
+                    <td>2025-04-05</td>
+                    <td>2025-04-08</td>
+                    <td>Asha Vijayan</td>
+                    <td>2025-04-17</td>
+                    <td>Asha Vijayan</td>
+                    <td>2025-04-18</td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="greenBtn rounded-start">View details</button>
+                            <button class="deleteBtn rounded-end">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>89523</td>
+                    <td>DUS</td>
+                    <td>2025-03-28</td>
+                    <td>2025-03-31</td>
+                    <td>Bahattin Furuncu</td>
+                    <td>2025-04-15</td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-center"><button class="editBtn rounded">Publish</button></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>12356</td>
+                    <td>HAM</td>
+                    <td>2025-03-22</td>
+                    <td>2025-03-24</td>
+                    <td>Catalina Elizabeta Arsenescu</td>
+                    <td>2025-04-14</td>
+                    <td>Aswathy Njattuvetty Asokan</td>
+                    <td>2025-04-15</td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="greenBtn rounded-start">View details</button>
+                            <button class="deleteBtn rounded-end">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>15489</td>
+                    <td>FRA</td>
+                    <td>2025-04-01</td>
+                    <td>2025-04-03</td>
+                    <td>Berke Aksoy</td>
+                    <td>2025-04-13</td>
+                    <td>Arun Raj Veedu</td>
+                    <td>2025-04-14</td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="greenBtn rounded-start">View details</button>
+                            <button class="deleteBtn rounded-end">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
 
+        </table>
+    </div>
     <div class="container-fluid mt-5">
         <div class="row mt-4 ps-4">
             <div class="col-lg-4 col-sm-6 d-flex">
@@ -77,10 +215,7 @@
                             // Get airport IDs and their details
                             $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
                             $airportIds = $draftPublishedAirline->pluck('airport_id');
-                            $airports = DB::table('airports')
-                                ->whereIn('id', $airportIds)
-                                ->get()
-                                ->keyBy('id');
+                            $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
                             $currentDate = \Carbon\Carbon::now()->format('d/M/y');
                             $selectedRosterId = isset($selectedRoster) && $selectedRoster ? $selectedRoster->id : null;
                         @endphp
@@ -162,7 +297,8 @@
                             success: function(response) {
                                 alert('Roster has been published successfully!');
                                 setTimeout(function() {
-                                    window.location.href = '{{ url('roster-load-and-publish') }}';
+                                    window.location.href =
+                                        '{{ url('roster-load-and-publish') }}';
                                 }, 2000);
                             },
                             error: function(xhr) {
