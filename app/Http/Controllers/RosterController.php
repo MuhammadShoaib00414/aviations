@@ -50,6 +50,7 @@ class RosterController extends Controller
         $roster = Roster::findOrFail($rosterId);
         $roster->status = 1; // Assuming 1 is the 'Published' status
         $roster->updated_at = now(); // Assuming 1 is the 'Published' status
+        $roster->published_on = now(); // Assuming 1 is the 'Published' status
         $roster->save();
 
         RosterService::where('roster_id', $rosterId)->update(['updated_at' => now()]);
