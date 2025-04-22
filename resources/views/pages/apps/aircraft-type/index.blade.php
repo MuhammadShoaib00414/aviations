@@ -629,25 +629,9 @@
                             "data": "landing_weight"
                         },
                         {
-                            "data": null,
-                            "class": "text-nowrap",
-                            "orderable": false,
-                            "searchable": false,
-                            "render": function(data, type, row) {
-                                var buttons = '';
-                                if (canEdit) {
-                                    buttons += '<button id="editBtn_' + row.id +
-                                        '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' +
-                                        row.id + ')">Edit</button>';
-                                }
-                                if (canDelete) {
-                                    buttons += '<button id="deleteBtn_' + row.id +
-                                        '" class="w-45px rounded-end deleteBtn" data-id="' + row.id +
-                                        '">Delete</button>';
-                                }
-                                return buttons || '-'; // Return '-' if no buttons
-                            }
+                            "data":"action"
                         }
+                     
                     ],
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)

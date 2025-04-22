@@ -60,7 +60,35 @@ class AircraftTypeController extends Controller
                     return $count;
                 })
 
-                ->rawColumns(['airline','airline_iata','airline_icao','sub_fleet'])
+                ->addColumn('action', function ($row) {
+                    $canEdit = \Auth::user()->can('Aircraft Type Edit');
+                    $canDelete = \Auth::user()->can('Aircraft Type Delete');
+
+
+                    $buttons = '';
+                    if ($canEdit) {
+                        $buttons .= '<button id="editBtn_' . $row->id .
+                            '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' .
+                            $row->id . ')">Edit</button>';
+                    }
+                    if ($canDelete) {
+                        $buttons .= '<button id="deleteBtn_' . $row->id .
+                            '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
+                            '">Delete</button>';
+                    }
+
+                    if (!empty($row->icao)) {
+                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
+                        $buttons .= '<a href="' . $url . '" target="_blank" class="btn btn-sm btn-info mx-1">Aircraft Detail</a>';
+
+                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
+                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="btn btn-sm btn-primary mx-1" title="View on Eurocontrol">Aircraft Performance</a>';
+                    }
+
+                    return $buttons ?: '-';
+                })
+
+                ->rawColumns(['airline','airline_iata','airline_icao','sub_fleet','action'])
                 ->make(true);
         }
 
