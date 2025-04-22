@@ -121,7 +121,7 @@ class FlightCommController extends Controller
             // Get only flight_ids from roster services
             $flightIds = RosterService::whereIn('id', $rosterServiceIds)
                 ->pluck('flight_id')
-                ->filter(); // remove nulls if any
+                ->filter(fn ($id) => is_numeric($id) && $id > 0); // Only positive valid IDs
 
             // Get existing favorites to avoid duplicate insert
             $existingFavorites = FavoriteFlight::where('user_id', $userId)
