@@ -381,8 +381,9 @@ class AirportController extends Controller
         return view('pages.apps.airport.partials.edit_airport_form',$data);
     }
 
-    public function updateAirport(Request $request)
+    public function updateAirportData(Request $request)
     {
+
         $validator = Validator::make($request->all(),[
             'id'        =>  ['required', 'integer'],
             'name'      =>  ['required'],
@@ -458,9 +459,10 @@ class AirportController extends Controller
                     }
                 }
 
-                Flasher::addSuccess('Airport update successfully!');
-//                $msg = "Airport update successfully.";
-                $reply = 1;
+                return redirect()->back()->with('success', 'Airport update successfully');
+//                Flasher::addSuccess('Airport update successfully!');
+////                $msg = "Airport update successfully.";
+//                $reply = 1;
             } else {
                 Flasher::addError('No airport found!');
 //                $msg = "No airport found.";
@@ -1028,7 +1030,11 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
-                ->with('aircraft_type.sub_fleet','engine')
+               ->with(['airline:id,name,iata,icao', 'aircraft_type.sub_fleet', 'engine:id,name'])
+                    ->select('id', 'name', 'airline_id', 'aircraft_type_id', 'engine_id', 'mvt_name',
+                        'hex_code', 'delivery_date', 'line_number',  'first_flight', 'msn',
+                        'config_a','config_c','config_w','config_y','flexi_config','airframe_status',
+                        'body_type', 'email_recipients', 'stop_emails')
                 ->whereNull('type')
                 ->get();
 

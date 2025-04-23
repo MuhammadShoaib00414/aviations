@@ -184,6 +184,7 @@ class StaffReportController extends Controller
     // Roster Hours Report
     public function getRosterHoursReport(Request $request)
     {
+
         $query = RosterServiceClient::where('is_active', 1)
             ->where('roster_type_id', 1);
 
@@ -202,10 +203,19 @@ class StaffReportController extends Controller
                 ->pluck('id');
             $query->whereIn('sla_id', $slaIds);
         }
+
+        if ($request->filled('flight_id')) {
+            $flight_id = $request->flight_id;
+
+            $flightIds = Flight::whereIn('master_id', (array) $flight_id)
+                ->pluck('id');
+            $query->whereIn('flight_id', $flightIds);
+        }
+
+
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
-            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
             $query->where('date', '<=', $to_date);
@@ -365,14 +375,11 @@ class StaffReportController extends Controller
             $query->where('airport_id', $airport_id);
         }
 
-        // $query->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
-        //     $fromDate = Carbon::parse($request->from_date)->startOfDay();
-        //     $toDate = Carbon::parse($request->to_date)->endOfDay();
-        //     $query->whereBetween('date', [$fromDate, $toDate]);
-        // });
+
+
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
@@ -502,7 +509,7 @@ class StaffReportController extends Controller
                         $timeOutList[] = '<span class="text-danger">-</span>';
                     }
                 } elseif ($assignedCount > $requiredStaff) {
-                    
+
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
                         $employeeList[$requiredStaff + $i] = '<a class="d-inline-block w-45px" href="/hr/profileview/' . $employee_ids[$requiredStaff + $i] . '" target="_blank"><span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span></a>';
                         $timeInList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeInList[$requiredStaff + $i] . '</span>';
@@ -559,8 +566,7 @@ class StaffReportController extends Controller
 
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
-            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
             $query->where('date', '<=', $to_date);
@@ -731,8 +737,7 @@ class StaffReportController extends Controller
 
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
-            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
             $query->where('date', '<=', $to_date);
@@ -1030,8 +1035,7 @@ class StaffReportController extends Controller
 
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
-            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
             $query->where('date', '<=', $to_date);
@@ -1162,8 +1166,7 @@ class StaffReportController extends Controller
 
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
-            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
             $query->where('date', '<=', $to_date);
@@ -1301,8 +1304,7 @@ class StaffReportController extends Controller
 
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
-            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
             $query->where('date', '<=', $to_date);
@@ -1432,8 +1434,7 @@ class StaffReportController extends Controller
 
         $currentYear = Carbon::now()->year;
 
-        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->toDate)) {
-            // $flights->whereBetween('flight_datetime', [$request->fromDate, $request->toDate]);
+        if ($request->has('from_date') && !empty($request->from_date) && $request->has('to_date') && !empty($request->to_date)) {
             $query->where('date', '>=', $request->from_date);
             $to_date = Carbon::parse($request->to_date)->endOfDay()->toDateTimeString();
             $query->where('date', '<=', $to_date);
@@ -1566,53 +1567,7 @@ class StaffReportController extends Controller
     }
 
 
-    // public function staff_turnover_index(Request $request)
-    // {
 
-    //     $handling_airlines = Airport::where('handling_airport', 1)->get();
-
-
-    //     $staff_turnover = Employee::with(['user.airport', 'designation']);
-
-
-    //     if ($request->has('airport') && !empty($request->airport)) {
-    //         $staff_turnover->whereHas('user.airport', function ($query) use ($request) {
-    //             $query->where('iata_code', $request->airport);
-    //         });
-    //     }
-
-    //     if ($request->has('from') && $request->has('to') && !empty($request->from) && !empty($request->to)) {
-    //         $fromDate = Carbon::parse($request->from)->startOfDay();
-    //         $toDate = Carbon::parse($request->to)->endOfDay();
-    //         $staff_turnover->whereBetween('company_doj', [$fromDate, $toDate]);
-    //     }
-
-    //     $staff_turnover = $staff_turnover->get();
-
-    //     $grouped_data = $staff_turnover->groupBy(function ($item) {
-    //         return Carbon::parse($item->company_doj)->format('Y-m');
-    //     });
-
-    //     $sorted_grouped_data = $grouped_data->sortKeysDesc();
-
-    //     $totals = [];
-    //     foreach ($sorted_grouped_data as $monthYear => $employees) {
-    //         $total_joined = $employees->count();
-    //         $total_left = $employees->whereNotNull('company_dot')->count();
-    //         $totals[$monthYear] = $total_joined - $total_left;
-    //     }
-
-    //     $airlines = Airline::orderBy('name', 'ASC')->get();
-    //     $currentYear = date('Y');
-    //     $airports = Airport::where('handling_airport', 1)->get();
-
-    //     $years = range(2018, $currentYear);
-
-
-    //     return view('pages.apps.hr-module.staff-turnover.index', compact('sorted_grouped_data', 'totals', 'handling_airlines' , 'airlines' , 'years' , 'airports'));
-    // }
-    // Updated Controller Method
-    // Updated Controller Method
     // Updated Controller Method
     public function staff_turnover_index(Request $request)
     {
@@ -1625,14 +1580,7 @@ class StaffReportController extends Controller
         $defaultMonths = [$currentMonth];
         $defaultYears = [$currentYear];
         $defaultPeriod = 'monthly';
-        // Default filter for current month and year if no filters selected
-        // if (!$request->has('airport') && !$request->has('filterType')) {
-        //     $currentMonth = date('m');
-        //     $currentYear = date('Y');
 
-        //     $staff_turnover->whereYear('company_doj', $currentYear)
-        //         ->whereMonth('company_doj', $currentMonth);
-        // }
         // Filter by airport if selected
         if ($request->has('airport') && !empty($request->airport)) {
             $staff_turnover->whereHas('user.airport', function ($query) use ($request) {
@@ -1807,24 +1755,24 @@ class StaffReportController extends Controller
     {
         // Start query builder with optimized eager loading
         $query = Employee::with([
-            'position:id,name', 
-            'department:id,name', 
-            'user:id,airport_id', 
+            'position:id,name',
+            'department:id,name',
+            'user:id,airport_id',
             'user.airport:id,icao_code,iata_code',
             'attachLicenses' // Always needed for license data
         ]);
-        
+
         // Filter by airport if selected
         if ($request->exp_airport_id) {
             $userIds = \App\Models\User::where('airport_id', $request->exp_airport_id)->pluck('id');
             $query->whereIn('user_id', $userIds);
         }
-        
+
         // Get license approvals - cache these for 30 minutes to improve performance
         $license_approvals = \Cache::remember('license_approvals', 30*60, function() {
             return LicenseApproval::all();
         });
-        
+
         $datatable = DataTables::of($query)
             ->addIndexColumn()
             ->addColumn('station', function ($employee) {
@@ -1848,13 +1796,13 @@ class StaffReportController extends Controller
             ->editColumn('last_name', function ($employee) {
                 return '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->last_name ?? 'N/A') . '</a>';
             });
-        
+
         // Add dynamic columns for each license approval
         $rawColumns = ['first_name', 'last_name'];
-        
+
         foreach ($license_approvals as $licenseApproval) {
             $licenseId = $licenseApproval->id;
-            
+
             // DOI Column
             $datatable->addColumn('license_' . $licenseId . '_doi', function ($employee) use ($licenseId) {
                 $license = $employee->attachLicenses->firstWhere('license_id', $licenseId);
@@ -1866,7 +1814,7 @@ class StaffReportController extends Controller
                 return '<span class="text-center">-</span>';
             });
             $rawColumns[] = 'license_' . $licenseId . '_doi';
-            
+
             // DEX Column
             $datatable->addColumn('license_' . $licenseId . '_dex', function ($employee) use ($licenseId) {
                 $license = $employee->attachLicenses->firstWhere('license_id', $licenseId);
@@ -1878,12 +1826,12 @@ class StaffReportController extends Controller
                 return '<span class="text-center">Un Assign</span>';
             });
             $rawColumns[] = 'license_' . $licenseId . '_dex';
-            
+
             // Status Column
             $datatable->addColumn('license_' . $licenseId . '_status', function ($employee) use ($licenseId) {
                 $license = $employee->attachLicenses->firstWhere('license_id', $licenseId);
                 $dex = $license ? $license->dex : null;
-                
+
                 if (is_null($dex)) {
                     return '<span class="text-center">-</span>';
                 } elseif (\Carbon\Carbon::parse($dex)->lt(\Carbon\Carbon::now())) {
@@ -1894,7 +1842,7 @@ class StaffReportController extends Controller
             });
             $rawColumns[] = 'license_' . $licenseId . '_status';
         }
-        
+
         return $datatable->rawColumns($rawColumns)->make(true);
     }
 }
