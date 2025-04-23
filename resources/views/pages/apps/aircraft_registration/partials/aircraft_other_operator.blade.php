@@ -2,7 +2,7 @@
     <div class="col-lg-12 col-sm-6 mt-1 m-t-1 ">
         <div class="d-flex justify-content-end exportBtns">
 
-            <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
+            <button type="button" class="submitButton mt-0 submitButton-red bulk-operator-btn me-3" >
                 Delete
             </button>
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -36,7 +36,7 @@
     <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="kt_table_other_operator">
         <thead class="text-center">
             <tr>
-                <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sel</th>
+                <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAllOperator"> Sel</th>
                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>

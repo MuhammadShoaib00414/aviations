@@ -55,7 +55,7 @@
                             </div>
 
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow' , 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0
@@ -116,7 +116,7 @@
                             </div>
 
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange','within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0

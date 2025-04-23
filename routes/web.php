@@ -1002,7 +1002,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airport/add-form', [AirportController::class, 'addAirportForm'])->name('airport.addAirportForm');
             Route::post('/admin/airport/store', [AirportController::class, 'saveAirport'])->name('airport.saveAirport');
             Route::get('/admin/airport/edit-form/{id}', [AirportController::class, 'editAirportForm'])->name('airport.editAirportForm');
-            Route::post('/admin/airport/update', [AirportController::class, 'updateAirport'])->name('airport.updateAirport');
+            Route::post('/admin/airport/update', [AirportController::class, 'updateAirportData'])->name('airport.updateAirport');
             Route::post('/admin/airport/delete-airports', [AirportController::class, 'deleteAirport'])->name('airport.deleteAirport');
             Route::post('/admin/airport/delete-multiple-airports', [AirportController::class, 'deleteMultipleAirport'])->name('airport.deleteMultipleAirport');
             Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
@@ -2418,6 +2418,6 @@ Route::middleware(['authenticate.both'])->group(function () {
 // Route to trigger aircraft scraping
 Route::get('scrape-planes', function ($aircraft = null) {
     Artisan::call('aircraft:scrape-planes-table');
-    
+
     return "Aircraft scraping jobs dispatched successfully.";
 })->name('scrape.planes');

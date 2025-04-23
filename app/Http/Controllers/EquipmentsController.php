@@ -69,14 +69,14 @@ class EquipmentsController extends Controller
     public function EquipmentTypeShow()
     {
         $equipmentTypes = EquipmentType::get();
-        
-       
+
+
 
         $formattedequipmentTypes = $equipmentTypes->map(function ($equipmentTypes) {
             $CreatedByEmployee = HRMEmployee::where("user_id",$equipmentTypes->created_by)->first(["id","name"]);
             $UpdatedByEmployee = HRMEmployee::where("user_id",$equipmentTypes->updated_by)->first(["id","name"]);
-            
-           
+
+
             return [
                 'id' => $equipmentTypes->id,
                 'name' => $equipmentTypes->name,
@@ -777,12 +777,11 @@ class EquipmentsController extends Controller
         ]);
     }
 
-    public function getStaffEquipment()
+    public function getStaffEquipment(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+        $user_id =  $request->staff_id;
 
-        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+        $equipments = EquipmentAssignment::where('employee_id', $user_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->get();
 
@@ -851,13 +850,12 @@ class EquipmentsController extends Controller
             ->make(true);
     }
 
-    public function getAccountableEquipment()
+    public function getAccountableEquipment(Request $request)
     {
 
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+        $user_id =  $request->staff_id;
 
-        $equipments = EquipmentAssignment::where('acc_staff', $employee_id)
+        $equipments = EquipmentAssignment::where('acc_staff', $user_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->where('accountability', 'yes')
             ->get();

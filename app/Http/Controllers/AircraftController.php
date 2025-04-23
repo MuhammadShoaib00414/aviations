@@ -47,6 +47,9 @@ class AircraftController extends Controller
 
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('id', function ($row) {
+                    return $row->id;
+                })
                 ->addColumn('airline_name', function ($row) {
                     $airline_name =  "-";
                     if ($row->airline) {
@@ -225,6 +228,7 @@ class AircraftController extends Controller
 
     public function aircraftBulkDelete(Request $request)
     {
+
 
         if ($request->has('ids')) {
 
@@ -632,6 +636,9 @@ class AircraftController extends Controller
             $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])->where('type', 'operator')->get();
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('id', function ($row) {
+                    return $row->id;
+                })
                 ->addColumn('airline_name', function ($row) {
                     $airline_name =  "-";
                     if ($row->airline) {
