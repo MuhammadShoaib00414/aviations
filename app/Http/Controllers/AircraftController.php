@@ -50,6 +50,36 @@ class AircraftController extends Controller
                 ->addColumn('id', function ($row) {
                     return $row->id;
                 })
+
+                ->editColumn('iata', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->iata_name;
+                    } else {
+                        return '-';
+                    }
+                })
+
+                ->editColumn('icao', function ($row) {
+                    $icao = optional($row->aircraft_type)->icao;
+
+                    if (!$icao) {
+                        return '-';
+                    }
+
+                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+
+                    return $icao . '
+                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                            <i class="fas fa-plane-departure text-success"></i>
+                        </a>
+                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                            <i class="fas fa-tachometer-alt text-primary"></i>
+                        </a>
+                    ';
+                })
+
+
                 ->addColumn('airline_name', function ($row) {
                     $airline_name =  "-";
                     if ($row->airline) {
@@ -78,22 +108,6 @@ class AircraftController extends Controller
                         : '';
                 })
 
-                ->addColumn('link', function ($row) {
-                    $icao = optional($row->aircraft_type)->icao; // <- "optional" magic use karo
-
-                    $buttons = '';
-
-                    if ($icao) {
-                        $url = 'https://skybrary.aero/aircraft/' . urlencode($icao);
-                        $buttons .= '<a href="' . $url . '" target="_blank" class=""><button class="greenBtn rounded-start"> Aircraft Detail </button></a>';
-
-                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
-                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="" title="View on Eurocontrol"><button class="blueBtn rounded-end">Aircraft Performance
-                        </button></a>';
-                    }
-
-                    return $buttons ?: '-';
-                })
 
 
                 ->addColumn('engine_name', function ($row) {
@@ -102,7 +116,7 @@ class AircraftController extends Controller
                 ->addColumn('body_type', function ($row) {
                     return $row->body_type ? $row->body_type : '';
                 })
-                ->rawColumns(['link'])
+                ->rawColumns(['icao'])
                 ->make(true);
         }
 
