@@ -114,7 +114,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
+                        <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
                         <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
                         </th>
@@ -139,7 +139,6 @@
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                         <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Link</th>
                         <th class="text-center align-middle px-5 text-nowrap">Name</th>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
@@ -1223,9 +1222,6 @@
                             "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
-                        },
-                        {
-                            data: 'link'
                         },
 
                         {

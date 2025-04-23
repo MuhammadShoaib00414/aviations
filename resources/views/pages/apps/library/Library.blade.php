@@ -769,6 +769,20 @@
                 formData.append('document', documentFile);
                 formData.append('library_id', library_id);
 
+                if (!documentFile) {
+                    alert('Please select a file first.');
+                    return;
+                }
+
+                const allowedType = 'application/pdf';
+                const allowedExt = /\.pdf$/i;
+
+                if (documentFile.type !== allowedType || !allowedExt.test(documentFile.name)) {
+                    alert('❌ Only PDF files are allowed.');
+                    $('#document').val(''); // reset input
+                    return;
+                }
+
                 $.ajax({
                     type: 'POST',
                     url: 'library/upload_document',

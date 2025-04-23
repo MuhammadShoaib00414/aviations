@@ -1177,19 +1177,10 @@
                             }
                         },
                         {
-                            "data": "type_iata_code",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
-                            }
+                            data: 'iata'
                         },
                         {
-                            "data": "type_icao_code",
-
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
-                            }
+                            data: 'icao'
                         },
                         {
                             "data": "type_subfleet",
@@ -1197,9 +1188,6 @@
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
-                        },
-                        {
-                            data: 'link'
                         },
 
                         {
@@ -1473,9 +1461,9 @@
                             if (response.success) {
                                 $('#kt_table_aircraft_registration').DataTable().ajax
                                     .reload();
-                                // $('#kt_table_other_operator').DataTable().ajax
-                                //     .reload();
                                 $('#flash-message-container').html(response.flasher);
+                                $('#kt_table_other_operator').DataTable().ajax
+                                    .reload();
 
 
                             } else {
