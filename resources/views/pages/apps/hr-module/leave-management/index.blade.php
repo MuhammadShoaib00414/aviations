@@ -69,13 +69,6 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                    initComplete: function() {
-                        const $tableWrapper = $('#entitlementTable').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     fixedColumns: {
@@ -479,7 +472,7 @@
                     $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
                     $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
                     submitForm('review-required',
-                        newLeaveReason); // Submit form with "review-required" status and the new remark
+                    newLeaveReason); // Submit form with "review-required" status and the new remark
                 });
             });
         </script>
@@ -507,13 +500,6 @@
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]
                         ],
-                        initComplete: function() {
-                            const $tableWrapper = $('#pendingLeaveTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
-                            enableHorizontalScrollOnDrag($scrollBody);
-                        },
                         dom: 'lfrtip',
                         fixedHeader: true,
                         fixedColumns: {
@@ -636,17 +622,11 @@
                             leftColumns: 2
                         },
                         scrollX: true,
-                        initComplete: function() {
-                            const $tableWrapper = $('#overrideLeaveTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
-                            enableHorizontalScrollOnDrag($scrollBody);
-                        },
+
                         ajax: {
                             url: "{{ url('override-leaves') }}",
                             type: "GET",
-                            data: function(d) {
+                            data: function (d) {
                                 d.from_date = $('input[name="from_date"]').val();
                                 d.to_date = $('input[name="to_date"]').val();
                             }
@@ -742,17 +722,11 @@
                             leftColumns: 2
                         },
                         scrollX: true,
-                        initComplete: function() {
-                            const $tableWrapper = $('#inLineLeaveTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
-                            enableHorizontalScrollOnDrag($scrollBody);
-                        },
+
                         ajax: {
                             url: "{{ url('inline-leaves') }}",
                             type: "GET",
-                            data: function(d) {
+                            data: function (d) {
                                 d.from_date = $('input[name="from_date"]').val();
                                 d.to_date = $('input[name="to_date"]').val();
                             }
@@ -846,19 +820,12 @@
                         fixedColumns: {
                             leftColumns: 2
                         },
-                        initComplete: function() {
-                            const $tableWrapper = $('#approvedLeaveTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
-                            enableHorizontalScrollOnDrag($scrollBody);
-                        },
                         scrollX: true,
 
                         ajax: {
                             url: "{{ url('approved-leaves') }}",
                             type: "GET",
-                            data: function(d) {
+                            data: function (d) {
                                 d.from_date = $('input[name="from_date"]').val();
                                 d.to_date = $('input[name="to_date"]').val();
                             }
@@ -952,18 +919,12 @@
                         fixedColumns: {
                             leftColumns: 2
                         },
-                        initComplete: function() {
-                            const $tableWrapper = $('#declinedLeaveTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
-                            enableHorizontalScrollOnDrag($scrollBody);
-                        },
                         scrollX: true,
+
                         ajax: {
                             url: "{{ url('declined-leaves') }}",
                             type: "GET",
-                            data: function(d) {
+                            data: function (d) {
                                 d.from_date = $('input[name="from_date"]').val();
                                 d.to_date = $('input[name="to_date"]').val();
                             }
@@ -1058,17 +1019,11 @@
                             leftColumns: 2
                         },
                         scrollX: true,
-                        initComplete: function() {
-                            const $tableWrapper = $('#voidLeaveTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
-                            enableHorizontalScrollOnDrag($scrollBody);
-                        },
+
                         ajax: {
                             url: "{{ url('void-leaves') }}",
                             type: "GET",
-                            data: function(d) {
+                            data: function (d) {
                                 d.from_date = $('input[name="from_date"]').val();
                                 d.to_date = $('input[name="to_date"]').val();
                             }
@@ -1157,17 +1112,11 @@
                             leftColumns: 2
                         },
                         scrollX: true,
-                        initComplete: function() {
-                            const $tableWrapper = $('#allLeaveTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
-                            enableHorizontalScrollOnDrag($scrollBody);
-                        },
+
                         ajax: {
                             url: "{{ url('all-leaves') }}",
                             type: "GET",
-                            data: function(d) {
+                            data: function (d) {
                                 d.from_date = $('input[name="from_date"]').val();
                                 d.to_date = $('input[name="to_date"]').val();
                             }
@@ -1235,7 +1184,7 @@
                     });
                 }
 
-                $('.date-filter-form').on('submit', function(e) {
+                $('.date-filter-form').on('submit', function (e) {
                     e.preventDefault();
 
                     let fromDate = $('input[name="from_date"]').val();
@@ -1256,7 +1205,7 @@
                     reloadTable('#allLeaveTable');
                 });
 
-                $('#resetFilters').on('click', function() {
+                $('#resetFilters').on('click', function () {
                     $('input[name="from_date"]').val('');
                     $('input[name="to_date"]').val('');
 
@@ -1278,26 +1227,25 @@
             });
         </script>
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 // Give the page time to fully load tabs
-                setTimeout(function() {
+                setTimeout(function () {
                     let hash = window.location.hash;
                     console.log("Hash from URL:", hash);
-
+        
                     if (hash && hash.includes('-')) {
                         let [mainTabHash, subTabHash] = hash.split('-');
                         console.log("Main tab:", mainTabHash, "Sub tab:", subTabHash);
-
+        
                         // Click the main tab (Leave Requests)
-                        let mainTab = document.querySelector(
-                            `[href="${mainTabHash}"], [data-bs-target="${mainTabHash}"]`);
+                        let mainTab = document.querySelector(`[href="${mainTabHash}"], [data-bs-target="${mainTabHash}"]`);
                         if (mainTab) {
                             mainTab.click();
                             console.log("Clicked main tab:", mainTab);
                         } else {
                             console.log("Main tab not found:", mainTabHash);
                         }
-
+        
                         // Wait a bit for main tab content to appear
                         setTimeout(() => {
                             let subTab = document.querySelector(`[href="#${subTabHash}"]`);
@@ -1312,6 +1260,7 @@
                 }, 1500); // Adjust as needed depending on load speed
             });
         </script>
+        
     @endpush
 
 
