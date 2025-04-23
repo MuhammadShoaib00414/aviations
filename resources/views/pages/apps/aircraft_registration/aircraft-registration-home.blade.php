@@ -1077,6 +1077,14 @@
                         'change');
                 });
 
+                $('#selectAll').off('change').on('change', function() {
+                    const isChecked = $(this).prop('checked');
+                    $('.row-select').prop('checked', isChecked);
+                });
+
+
+
+
 
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
@@ -1189,7 +1197,9 @@
                                 return data ? data : "-";
                             }
                         },
-
+                        {
+                            data: 'link'
+                        },
 
                         {
                             "data": "airline_name",
@@ -1247,17 +1257,7 @@
                                 return data ? data : "-";
                             }
                         },
-                        // {
-                        //     "data": "flexi_config",
-                        //     class: "text-nowrap px-5",
-                        //     render: function(data, type, row) {
-                        //         if (data === 1) {
-                        //             return '<span class="badge badge-light-success">Yes</span>';
-                        //         } else {
-                        //             return '<span class="badge badge-light-danger">No</span>';
-                        //         }
-                        //     }
-                        // },
+
                         {
                             data: "flexi_config",
                             class: "text-nowrap px-5",
@@ -2190,7 +2190,7 @@
                             "searchable": false,
                             "class": "text-center",
                             "render": function(data, type, row) {
-                                return '<input type="checkbox" class="row-select" data-id="' + row.id +
+                                return '<input type="checkbox" class="rowCheckbox" data-id="' + row.id +
                                     '">';
                             }
                         },

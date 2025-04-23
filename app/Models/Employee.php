@@ -68,6 +68,8 @@ class Employee extends Model
 
 
     ];
+
+    
     public function staffAirports()
     {
         return $this->hasMany(\App\Models\StaffAirport::class, 'employee_id');
@@ -293,6 +295,11 @@ class Employee extends Model
         return $this->hasOne('App\Models\Designation', 'id', 'designation_id');
     }
 
+    public function devicedesignation()
+{
+    return $this->hasOne(Position::class, 'id', 'designation_id');
+}
+
     public function salaryType()
     {
         return $this->hasOne('App\Models\PayslipType', 'id', 'salary_type');
@@ -348,4 +355,5 @@ class Employee extends Model
     {
         return $this->belongsToMany(\App\Models\HRM\Airport::class, 'airport_employee');
     }
+    
 }

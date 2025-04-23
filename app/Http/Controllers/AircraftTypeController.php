@@ -9,6 +9,8 @@ use App\Models\Admin\MasterAircraftType;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airline;
 use App\Models\Admin\SubFleet;
+use App\Models\AirlineSetting;
+use App\Models\AirlineCabin;
 use Yajra\DataTables\Facades\DataTables;
 
 class AircraftTypeController extends Controller
@@ -71,19 +73,29 @@ class AircraftTypeController extends Controller
                             '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' .
                             $row->id . ')">Edit</button>';
                     }
+
+                    if (!empty($row->icao)) {
+                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
+                        $buttons .= '<a href="' . $url . '" target="_blank" class=""><button class="greenBtn"> Aircraft Detail </button></a>';
+
+                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
+                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="" title="View on Eurocontrol"><button class="blueBtn">Aircraft Performance
+                            </button></a>';
+                    }
+
                     if ($canDelete) {
                         $buttons .= '<button id="deleteBtn_' . $row->id .
                             '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
                             '">Delete</button>';
                     }
 
-                    if (!empty($row->icao)) {
-                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
-                        $buttons .= '<a href="' . $url . '" target="_blank" class="btn btn-sm btn-info mx-1">Aircraft Detail</a>';
 
-                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
-                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="btn btn-sm btn-primary mx-1" title="View on Eurocontrol">Aircraft Performance</a>';
-                    }
+//                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
+//                        $buttons .= '<a href="' . $url . '" target="_blank" class="btn btn-sm btn-info mx-1">Aircraft Detail</a>';
+//
+//                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
+//                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="btn btn-sm btn-primary mx-1" title="View on Eurocontrol">Aircraft Performance</a>';
+
 
                     return $buttons ?: '-';
                 })
@@ -94,9 +106,10 @@ class AircraftTypeController extends Controller
 
         $airlines = Airline::select('id','name','iata','icao')->get();
         $master_aircraft_types = MasterAircraftType::select('id','name','iata','icao')->get();
-         $sub_fleets = SubFleet::select('id','name')->get();
-         $canEdit = \Auth::user()->can('Aircraft Type Edit');
-         $canDelete = \Auth::user()->can('Aircraft Type Delete');
+        $sub_fleets = SubFleet::select('id','name')->get();
+        $canEdit = \Auth::user()->can('Aircraft Type Edit');
+        $canDelete = \Auth::user()->can('Aircraft Type Delete');
+
 
         $data   =   [
             'airlines'  =>  $airlines,
@@ -124,6 +137,9 @@ class AircraftTypeController extends Controller
 
     public function airlineSubFleets(Request $request)
     {
+//        dd($request->all());
+
+        // Get SubFleet based on airline_id
         $edit_id = "";
         $ac = AircraftType::select('sub_fleet_id')->where('id',$request->edit_id)->first();
         if (!empty($ac)) {
@@ -140,6 +156,14 @@ class AircraftTypeController extends Controller
                 $response .= "<option $sltd value='".$sub_fleet->id."'>".$sub_fleet->name  ."</option>";
             }
         }
+
+        // Get Airline Cabin Configurations
+        $airlineSetting = AirlineSetting::where('airline_id', $request->airline_id)->pluck('id');
+
+        $airlineCabins = AirlineCabin::whereIn('airline_setting_id', $airlineSetting)->get();
+//        dd($airlineCabins);
+
+
         return $response;
     }
 

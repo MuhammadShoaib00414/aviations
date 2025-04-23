@@ -201,7 +201,8 @@
                         "data": "landing_weight"
                     },
                     {
-                       "data":"action"
+                       "data":"action",
+                        "class":"text-center",
                     }
 
                 ],

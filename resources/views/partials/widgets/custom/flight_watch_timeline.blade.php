@@ -1117,9 +1117,13 @@
                 "data": "notes",
                 "title": "Notes",
                 className: "",
-                /*"render": function(data) {
-                    return "<div class='td-flt-no'>saaaffd</div>"
-                }*/
+                "render": function(data) {
+                    if(data != ""){
+                        return "<span style='color:red'>Cancelled</span>"
+                    } else {
+                        return "";
+                    }
+                }
             },
             {
                 "data": "ac_registration",
@@ -1254,7 +1258,11 @@
                 "title": "FLT INFO",
                 className: "text-nowrap p-2 text-start",
                 "render": function(data) {
-                    return data;
+                    if(data == "Cancelled"){
+                        return "<span style='color:red'>Cancelled</span>"
+                    } else {
+                        return data;
+                    }
                 }
             },
         ];
