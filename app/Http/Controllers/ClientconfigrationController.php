@@ -89,4 +89,23 @@ class ClientconfigrationController extends Controller
         'message' => 'Country saved'
     ]);
 }
+public function updateCompany(Request $request)
+{
+    $request->validate([
+        'company_name' => 'required|string|max:255',
+    ]);
+    $config = ClientConfiguration::first(); // or use condition
+    if (!$config) {
+        $config = new ClientConfiguration();
+    }
+    $config->company_name = $request->company_name;
+    $config->save();
+
+    Flasher::addSuccess("Company Name Update Successfully");
+
+    return response()->json([
+        'status' => true,
+        'flasher' => Flasher::render(),
+    ]);
+}
 }

@@ -38,6 +38,25 @@
         </div>
     </div>
 </div>
+
+<form id="client-config-form">
+    @csrf
+
+    <label for="company_name">Company Name</label>
+    <input type="text" name="company_name" id="company_name" value="{{ old('company_name', $logo->company_name ?? '') }}" />
+
+    {{-- <label for="country_selector">Country</label>
+    <input type="text" id="country_selector" name="country_selector" />
+
+    <input type="hidden" name="country_name" id="country_name">
+    <input type="hidden" name="country_code" id="country_code"> --}}
+
+    <button type="submit">Save</button>
+</form>
+
+<div id="response-message" style="margin-top: 10px; color: green;"></div>
+
+
 <form action="">
     <label for="country_selector">Country:</label>
     <input type="text" id="country_selector">
@@ -103,10 +122,35 @@
                     country_code: countryCode
                 },
                 success: function(response) {
+                    window.location.href = window.location.pathname +
+                                    '#Companysettings';
+                                window.location.reload();
                     console.log("Saved to client_configurations:", response);
                 }
             });
         });
+
+         // Submit via AJAX
+    $('#client-config-form').on('submit', function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: "{{ route('client.config.update.company') }}",
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                company_name: $('#company_name').val(),
+            },
+            success: function (response) {
+                $('#flash-message-container').html(response.flasher);
+                // $('#response-message').text(response.message).css('color', 'green');
+            },
+            error: function (xhr) {
+                $('#response-message').text('Something went wrong.').css('color', 'red');
+            }
+        });
+    });
+        
     </script>
 @endpush
 

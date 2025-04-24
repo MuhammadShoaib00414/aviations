@@ -1,20 +1,22 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Admin\LicenseApproval;
 use App\Models\Position;
-use App\Models\Admin\Service;
-use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\Sla;
-use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Service;
+use App\Models\ClientConfiguration;
+use Flasher\Laravel\Facade\Flasher;
+use App\Models\Admin\AirlineLicense;
+use App\Models\Admin\LicenseApproval;
 
 class LicenseApprovalController extends Controller
 {
     public function index(Request $request)
     {
         $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $logo = ClientConfiguration::first();
 
         if ($request->ajax()) {
             $data = LicenseApproval::all();  // No need to eager load relationships here
@@ -53,7 +55,7 @@ class LicenseApprovalController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.license-approval.index' , compact('handling'));
+        return view('pages.apps.license-approval.index' , compact('handling','logo'));
     }
 
     public function getPositions() {
