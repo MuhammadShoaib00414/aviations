@@ -188,11 +188,15 @@
         if (isLoggedIn) {
             requestPermission();
         }
+        if(auth()->user()){
+        const userAudio = "{{ auth()->user()->notification_audio ? asset(auth()->user()->notification_audio) : '/sounds/notification.mp3' }}";
+        }
         // Handle incoming messages (works on all pages)
         onMessage(messaging, (payload) => {
             // console.log("Message received:", payload);
             // toastr.success(payload.notification.body, payload.notification.title);
-            const audio = new Audio('/sounds/notification.mp3');
+            
+            const audio = new Audio(userAudio);
             audio.muted = false;
             audio.play().catch(e => {
                 console.warn('Autoplay prevented:', e);

@@ -62,14 +62,15 @@ use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
+use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
+
 use App\Http\Controllers\AirlineSettingController;
 
+
 use App\Http\Controllers\AssetInventoryController;
-
-
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\autoDeploymentController;
@@ -78,43 +79,43 @@ use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
-use App\Http\Controllers\Admin\LeaveTypeController;
 
+use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
-use App\Http\Controllers\RolesPermissionsController;
 
+use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
-use App\Http\Controllers\Admin\FlightWatchController;
 
+use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\Admin\OrganizationController;
+
+
 use App\Http\Controllers\ClientconfigrationController;
 
-
 use App\Http\Controllers\MasterAircraftTypeController;
-
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
+use App\Http\Controllers\TrainingsAndOfficeController;
+
+
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
-
-
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
+
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
-
 use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-use App\Http\Controllers\TrainingsAndOfficeController;
 
 
 
@@ -445,6 +446,11 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::post('/register-device', [DeviceController::class, 'requestRegistration'])->name('device.request')->middleware('auth');
 
     Route::middleware(['auth', 'verified', 'device.approved'])->group(function () {
+        Route::post('/user/upload-audio', [AccountSettingController::class, 'uploadNotificationAudio'])->name('user.upload_audio');
+        Route::get('/account-setting',[AccountSettingController::class, 'index'])->name('account.setting');
+        Route::post('/account-sound',[AccountSettingController::class, 'usersound'])->name('account.setting.sound');
+
+
         Route::post('/update-device-status', [DeviceController::class, 'updateStatus']);
         Route::delete('/devices/{id}', [DeviceController::class, 'destroy'])->name('devices.destroy');
         Route::post('/devices/{id}/reject', [DeviceController::class, 'reject'])->name('devices.reject');
@@ -671,6 +677,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::post('/upload', [ClientconfigrationController::class, 'store'])->name('upload.save');
         Route::post('/client/config/update-country', [ClientconfigrationController::class, 'updateCountry'])->name('client.config.update.country');
         Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
+        Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');

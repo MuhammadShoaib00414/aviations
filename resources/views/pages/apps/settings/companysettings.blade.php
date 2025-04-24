@@ -30,8 +30,8 @@
 
 <div class="container mt-5">
     <div class="row">
-        <label class="w-125px ps-0 pe-0 align-self-center text-nowrap">Upload Logo</label>
-        <div class="col-2 ps-0"> <img id="imagePreview" class="logo-img mw-200px mh-150px"
+        <div class="col-1 pe-0 align-self-center text-nowrap">Upload Logo</div>
+        <div class="col-2"> <img id="imagePreview" class="logo-img mw-200px mh-150px"
                 src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
             <!-- Hidden File Input -->
             <input type="file" id="fileInput" style="display: none;" accept="image/*">
@@ -41,21 +41,25 @@
 
 <form id="client-config-form">
     @csrf
-    <div class="row mt-4">
-        <label class="w-125px ps-3" for="company_name">Company Name</label>
-        <input type="text" class="input rounded w-200px" name="company_name" id="company_name"
-            value="{{ old('company_name', $logo->company_name ?? '') }}" />
-            <button type="submit" class="submitButton submitButton-green">Save</button>
-    </div>
 
+    <label for="company_name">Company Name</label>
+    <input type="text" name="company_name" id="company_name" value="{{ old('company_name', $logo->company_name ?? '') }}" />
+    <button type="submit">Save</button>
 </form>
 
 <div id="response-message" style="margin-top: 10px; color: green;"></div>
 
 
 <form action="">
-        <label class="w-115px ps-0 mt-4" for="country_selector">Country:</label>
-        <input type="text" class="input rounded w-200px mt-4" id="country_selector">
+    <label for="country_selector">Country:</label>
+    <input type="text" id="country_selector">
+</form>
+
+<form id="Noti_Sound">
+    @csrf
+    <label for="notification_audio">Upload Notification Sound:</label>
+    <input type="file" id="notification_audio" name="notification_audio" accept="audio/*">
+    <button type="submit">Save</button>
 </form>
 
 <!-- Image Editor Modal -->
@@ -108,7 +112,7 @@
 
             let countryName = countryData.name;
             let countryCode = countryData.iso2.toUpperCase(); // Optional: uppercase like 'GB'
-            console.log(countryCode, countryName)
+            console.log(countryCode,countryName)
             $.ajax({
                 url: '{{ route('client.config.update.country') }}',
                 method: 'POST',
@@ -119,33 +123,55 @@
                 },
                 success: function(response) {
                     window.location.href = window.location.pathname +
-                        '#Companysettings';
-                    window.location.reload();
+                                    '#Companysettings';
+                                window.location.reload();
                     console.log("Saved to client_configurations:", response);
                 }
             });
         });
 
-        // Submit via AJAX
-        $('#client-config-form').on('submit', function(e) {
-            e.preventDefault();
+         // Submit via AJAX
+    $('#client-config-form').on('submit', function (e) {
+        e.preventDefault();
 
-            $.ajax({
-                url: "{{ route('client.config.update.company') }}",
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    company_name: $('#company_name').val(),
-                },
-                success: function(response) {
-                    $('#flash-message-container').html(response.flasher);
-                    // $('#response-message').text(response.message).css('color', 'green');
-                },
-                error: function(xhr) {
-                    $('#response-message').text('Something went wrong.').css('color', 'red');
-                }
-            });
+        $.ajax({
+            url: "{{ route('client.config.update.company') }}",
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                company_name: $('#company_name').val(),
+            },
+            success: function (response) {
+                $('#flash-message-container').html(response.flasher);
+                // $('#response-message').text(response.message).css('color', 'green');
+            },
+            error: function (xhr) {
+                $('#response-message').text('Something went wrong.').css('color', 'red');
+            }
         });
+    });
+
+    $('#Noti_Sound').on('submit', function(e) {
+    e.preventDefault();
+    
+    // Create FormData object
+    var formData = new FormData(this);
+    
+    $.ajax({
+        url: "{{ route('client.config.update.Sound') }}",
+        method: 'POST',
+        data: formData,
+        processData: false,  // Important for file upload
+        contentType: false,  // Important for file upload
+        success: function(response) {
+            $('#flash-message-container').html(response.flasher);
+        },
+        error: function(xhr) {
+            $('#response-message').text('Something went wrong.').css('color', 'red');
+        }
+    });
+});
+        
     </script>
 @endpush
 
