@@ -178,6 +178,7 @@ class AircraftController extends Controller
 
             foreach ($ids as $id) {
                 $aircraft = Aircraft::find($id);
+
                 if ($aircraft) {
 
                     if ($airlineId !=null) {
@@ -217,6 +218,12 @@ class AircraftController extends Controller
                         $aircraft->flexi_config = $flexiConfig;
                     }
                     $aircraft->save();
+
+                    if ($body_type !== null && $aircraft->aircraft_type_id) {
+                        AircraftType::where('id', $aircraft->aircraft_type_id)
+                            ->update(['body_type' => $body_type]);
+                    }
+
                 }
             }
 

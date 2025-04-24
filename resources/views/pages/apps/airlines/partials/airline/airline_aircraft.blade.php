@@ -94,8 +94,12 @@
 
 @push('scripts')
     <script>
+
         // DataTables for Aircraft Type
         function loadAircraftTypes() {
+
+            const cabinSymbols = @json(getCabinSymbolsByAirline($id));
+
             if ($.fn.DataTable.isDataTable('#kt_table_handling_aircraft')) {
                 $('#kt_table_handling_aircraft').DataTable().destroy();
             }
@@ -139,9 +143,7 @@
                     {
                         data: 'icao'
                     },
-                    {
-                        data: 'sub_fleet'
-                    },
+
                     {
                         data: 'count'
                     },
@@ -156,50 +158,9 @@
                     },
 
                     {
-                        "data": "config_a"
+                        data : 'body_type',
                     },
-                    {
-                        "data": "config_c"
-                    },
-                    {
-                        "data": "config_w"
-                    },
-                    {
-                        "data": "config_y"
-                    },
-                    {
-                        "data": "min_ccm"
-                    },
-                    {
-                        "data": "policy_ccm"
-                    },
-                    {
-                        "data": "min_fcm"
-                    },
-                    {
-                        "data": "policy_fcm"
-                    },
-                    {
-                        "data": "crew"
-                    },
-                    {
-                        "data": "passenger"
-                    },
-                    {
-                        "data": "speed"
-                    },
-                    {
-                        "data": "ceiling"
-                    },
-                    {
-                        "data": "range"
-                    },
-                    {
-                        "data": "mtow"
-                    },
-                    {
-                        "data": "landing_weight"
-                    },
+
                     {
                        "data":"action",
                         "class":"text-center",
