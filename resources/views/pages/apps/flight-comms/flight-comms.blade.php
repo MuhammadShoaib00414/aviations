@@ -1795,7 +1795,7 @@
                 }
                 loadFlightsInterval = setInterval(function() {
                     loadFlights(true);
-                }, 500000000);
+                }, 5000);
             }
 
             function loadFlights(updateOnly = false) {
