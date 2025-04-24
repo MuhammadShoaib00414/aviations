@@ -34,7 +34,7 @@ class LicenseApprovalController extends Controller
                 })
                 ->addColumn('airport_name', function($row) {
                     $airportIds = $row->airport_ids; // Already an array, no need for json_decode()
-                
+
                     if (!empty($airportIds)) {
                         $airports = Airport::whereIn('id', $airportIds)->pluck('iata_code')->toArray();
                         return implode(', ', $airports);
@@ -119,10 +119,10 @@ class LicenseApprovalController extends Controller
     public function update(Request $request, $id)
     {
 
-// dd($request->all());
-$airportIds = array_values(array_filter($request->airportids, function ($value) {
-    return $value !== "select-all";
-}));
+        // dd($request->all());
+        $airportIds = array_values(array_filter($request->airportids, function ($value) {
+            return $value !== "select-all";
+        }));
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
@@ -212,7 +212,7 @@ $airportIds = array_values(array_filter($request->airportids, function ($value) 
                     }
                 })
                 ->addColumn('airport_name', function ($row) use ($allowedAirportId) {
-                    $airportIds = $row->airport_ids; 
+                    $airportIds = $row->airport_ids;
                     if (!empty($airportIds)) {
                         $filteredIds = array_intersect($airportIds, [$allowedAirportId]);
                         if (!empty($filteredIds)) {

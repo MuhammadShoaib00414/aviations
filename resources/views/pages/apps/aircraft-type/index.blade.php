@@ -551,12 +551,10 @@
                             "orderable": true,
                         },
                         {
-                            "data": "iata_name",
-                            "orderable": true,
+                            data: 'iata'
                         },
                         {
-                            "data": "icao",
-                            "orderable": true,
+                            data: 'icao'
                         },
                         {
                             "data": "sub_fleet",
@@ -629,25 +627,10 @@
                             "data": "landing_weight"
                         },
                         {
-                            "data": null,
-                            "class": "text-nowrap",
-                            "orderable": false,
-                            "searchable": false,
-                            "render": function(data, type, row) {
-                                var buttons = '';
-                                if (canEdit) {
-                                    buttons += '<button id="editBtn_' + row.id +
-                                        '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' +
-                                        row.id + ')">Edit</button>';
-                                }
-                                if (canDelete) {
-                                    buttons += '<button id="deleteBtn_' + row.id +
-                                        '" class="w-45px rounded-end deleteBtn" data-id="' + row.id +
-                                        '">Delete</button>';
-                                }
-                                return buttons || '-'; // Return '-' if no buttons
-                            }
+                            "data":"action",
+                            "class":"text-center",
                         }
+
                     ],
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
@@ -687,25 +670,7 @@
                     ATtable.button('.buttons-copy').trigger();
                 });
 
-                // ATtable.fixedHeader.adjust();
 
-                // $(window).on('resize', function() {
-                //     ATtable.columns.adjust();
-                //     ATtable.fixedHeader.adjust();
-                // });
-                // $(window).on('scroll', function() {
-                //     if (ATtable) {
-                //          ATtable.fixedHeader.adjust();
-
-                //         if (ATtable.fixedColumns) {
-                //             ATtable.columns.adjust();  // This is the correct way to adjust columns
-                //         }
-                //     }
-                // });
-                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-                //     var searchText = $(this).val();
-                //     ATtable.search(searchText).draw();
-                // });
 
                 $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                     if (confirm('Are you sure you want to delete this Aircraft type?')) {

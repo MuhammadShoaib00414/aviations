@@ -1366,3 +1366,7 @@ div.dataTables_wrapper div.dataTables_filter label {
 .dataTables_scrollBody.dragging {
     cursor: grabbing;
 }
+a.active .filterBtn {
+    background-color: #3378b9 !important;
+    color: white !important;
+}

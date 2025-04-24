@@ -43,8 +43,8 @@
                     <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Role</th>
                             <th class="text-center align-middle text-nowrap px-5">Template</th>
+                            <th class="text-center align-middle text-nowrap px-5">Role</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -52,11 +52,11 @@
                         @foreach ($templates as $index => $template)
                             <tr>
                                 <td>{{ $index + 1 }}</td>
-                                <td class="w-75">{{ $template->role->name }}</td>
-                                <td class="text-center">
+                                <td>
                                     {{ $template->template_name }}
                                 </td>
-                                <td>
+                                <td class="w-50">{{ $template->role->name }}</td>
+                                <td class="text-center">
                                     <div class="btn-group btn-group-sm" role="group">
                                         @can('Shifts Edit')
                                             <a href="{{ route('admin.settings.edit', $template->id) }}">

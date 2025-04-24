@@ -49,8 +49,8 @@
             }
 
             /*.tab-pane {
-                                            animation: slideIn 0.5s ease-in-out;
-                                        }*/
+                                                animation: slideIn 0.5s ease-in-out;
+                                            }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -189,7 +189,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                            min-width: 315px;*/
+                                                min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -287,14 +287,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                            content: "";
-                                            position: absolute;
-                                            width: 6px;
-                                            min-height: 46px;
-                                            background-color: #0040ff;
-                                            top: 0px;
-                                            left: 0px;
-                                        }*/
+                                                content: "";
+                                                position: absolute;
+                                                width: 6px;
+                                                min-height: 46px;
+                                                background-color: #0040ff;
+                                                top: 0px;
+                                                left: 0px;
+                                            }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -668,11 +668,6 @@
                 }
             }
 
-            a.active .filterBtn {
-                background-color: #3378b9 !important;
-                color: white !important;
-            }
-
             .align-items {
                 align-items: center !important;
             }
@@ -889,8 +884,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                            overflow-y: auto;
-                                        }*/
+                                                overflow-y: auto;
+                                            }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -939,9 +934,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                            font-weight:700!important;
-                                            color: rgb(12, 175, 85)!important;
-                                        }*/
+                                                font-weight:700!important;
+                                                color: rgb(12, 175, 85)!important;
+                                            }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1171,7 +1166,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="w-100 position-relative nav nav-tabs" style="border-bottom:none;">
+                        <div class="w-100 position-relative nav nav-tabs justify-content-between" style="border-bottom:none;">
                             <a role="tab" id="all_flights" aria-selected="false" href="#AllFlightTab"
                                 data-bs-toggle="tab">
                                 <button type="button"
@@ -1197,18 +1192,19 @@
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark">Cancelled</button>
                             </a>
 
-                            <a role="tab" id="My_flights" aria-selected="false" href="#MyFlightTab"
-                                data-bs-toggle="tab">
-                                <button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark">My
-                                    Flights</button>
-                            </a>
 
                             <a href="{{ route('flight-watch') }}" target="_blank">
                                 <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                     Watch</button>
                             </a>
+                            <a role="tab" id="My_flights" aria-selected="false" href="#MyFlightTab" class="d-block w-100 "
+                                data-bs-toggle="tab">
+                                <button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom w-100 mt-2 fs-8 text-center d-flex justify-content-center oceanBg filterBtn text-ligt">My
+                                    Flights</button>
+                            </a>
+
                         </div>
 
                     </div>
@@ -1532,8 +1528,8 @@
             }
             //ALL
 
-            //MY 
-             function initializeMyDataTable(data) {
+            //MY
+            function initializeMyDataTable(data) {
                 my_flightsTotalRecords = data.length;
                 my_flightsFlightsTable = $('#myFlightTable').DataTable({
                     processing: true,

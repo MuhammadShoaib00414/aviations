@@ -45,7 +45,7 @@
 
             <div class="col-lg-8 col-sm-6 mt-2">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
+                    <button type="button" class="submitButton mt-0 submitButton-red me-3 bulk-delete-btn" >
                         Delete
                     </button>
                     <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-125px"
@@ -94,7 +94,7 @@
                 id="kt_table_aircraft_registration">
                 <thead class="text-center">
                     <tr>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sel</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAll"> Sel</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>
