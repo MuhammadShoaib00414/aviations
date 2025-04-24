@@ -137,7 +137,8 @@
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <form id="updateAirportsForm" action="{{ route('admin.airport.updateAirport') }}">
+            <form id="updateAirportsForm" method="POST" action="{{ route('admin.airport.updateAirport') }}">
+                @csrf
                 <div class="modal-body py-2" id="editAirportsFormBody">
 
                 </div>

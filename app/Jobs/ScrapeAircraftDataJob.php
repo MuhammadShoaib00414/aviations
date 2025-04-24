@@ -16,10 +16,6 @@ use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
-use Laravel\Dusk\Chrome\ChromeProcess;
-
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 
 class ScrapeAircraftDataJob implements ShouldQueue
 {
@@ -36,92 +32,56 @@ class ScrapeAircraftDataJob implements ShouldQueue
     {
         set_time_limit(0);
 
-        $options = (new ChromeProcess)->toProcess();
-        $options->start();
         Log::info('Starting aircraft scrape for: ' . $this->icao);
-        Log::info('step1');
 
         $userAgents = [
             'Mozilla/5.0 ...',
             'Mozilla/5.0 ...',
             'Mozilla/5.0 ...',
         ];
-        Log::info('step2');
         $userAgent = $userAgents[array_rand($userAgents)];
-         $tempUserDataDir = storage_path('app/chrome-user-data-' . uniqid());
-        //$tempUserDataDir = storage_path('app/chrome-user-data-213213');
-        mkdir($tempUserDataDir, 0777, true);
+        
+        // Create a unique directory path using system's temporary directory
+        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . rand(1000, 9999);
+        
+        // Create the directory if it doesn't exist
+        if (!file_exists($tempUserDataDir)) {
+            mkdir($tempUserDataDir, 0755, true);
+        }
 
-        // $tempUserDataDir = storage_path('app/chrome-user-data-213213');
-        // Log::info('Trying to create: ' . $tempUserDataDir);
+        Log::info('Using temp directory: ' . $tempUserDataDir);
 
-        // if (!is_dir($tempUserDataDir)) {
-        //     if (!mkdir($tempUserDataDir, 0777, true) && !is_dir($tempUserDataDir)) {
-        //         Log::error('mkdir() failed: Directory could not be created: ' . $tempUserDataDir);
-        //         return;
-        //     }
-        // }
-
-        //         $options = (new ChromeOptions)->addArguments([
-        //             // '--headless',
-        //             // '--disable-gpu',
-        //              '--window-size=1920,1080',
-        //              "--user-agent={$userAgent}",
-        //             '--disable-gpu',
-        //             // '--headless',
-        //             '--no-sandbox',
-        //             '--disable-dev-shm-usage',
-        //             '--verbose',
-        // //            '--user-data-dir=/tmp/chrome-user-data-' . uniqid()
-        //         ]);
-
-        $options = new ChromeOptions();
-        $options->addArguments([
-            //'--headless',
-            '--no-sandbox',
+        $options = (new ChromeOptions)->addArguments([
+            '--headless',
+            '--disable-gpu',
             '--window-size=1920,1080',
+            "--user-agent={$userAgent}",
+            "--user-data-dir={$tempUserDataDir}",
+            '--no-sandbox',
             '--disable-dev-shm-usage',
-            //'--user-data-dir=/tmp/chrome-profile-' . uniqid(), // ✅ Unique per session
         ]);
-        Log::info('step3');
-
-
-
-
-
-
-        // Log::info('Trying to create: ' . $tempUserDataDir);
-        // $result = mkdir($tempUserDataDir, 0700, true);
-        // Log::info('mkdir() result: ' . ($result ? 'success' : 'failed'));
+        
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
-        Log::info('step4');
-        //$driver = RemoteWebDriver::create('http://asg.avsysdev.com:9515', $capabilities);
-        $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
-       //  RemoteWebDriver::create('http://localhost:9515', $capabilities);
-
-       // $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
-        // $driver = retry(5, function () use ($capabilities) {
-        //     return RemoteWebDriver::create('http://localhost:9515', $capabilities);
-        // }, 50);
-
-
-        Log::info('step5');
+        
+        // Verify ChromeDriver endpoint
+        $chromeDriverUrl = 'http://localhost:9515';
+        Log::info('Connecting to ChromeDriver at: ' . $chromeDriverUrl);
+        
+        $driver = RemoteWebDriver::create($chromeDriverUrl, $capabilities);
         $browser = new Browser($driver);
-        Log::info('step6');
+
         try {
-            Log::info('step7');
             $browser->visit('https://globe.adsbexchange.com');
-            Log::info('step8');
 
             for ($i = 0; $i < 8; $i++) {
                 $browser->waitFor('.ol-zoom-out', 5000)->press('.ol-zoom-out');
             }
-            Log::info('step9');
+
             $browser->waitFor('#tabs', 5000)->press('#ui-id-3');
             $browser->waitFor('#column_registration_cb', 5000)->click('#column_registration_cb');
             $browser->waitFor('#tabs', 5000)->press('#ui-id-2');
             $browser->waitFor('#planesTable', 5000);
-            Log::info('step10');
+
             $browser->type('#filters_callsign_input', $this->icao)
                 ->press('#filters_callsign button[type="submit"]');
 
@@ -168,24 +128,43 @@ class ScrapeAircraftDataJob implements ShouldQueue
                         'hex_code' => $row['hexaId'],
                     ]
                 );
-                
             }
         } catch (\Exception $e) {
             Log::error("Error scraping aircraft: " . $e->getMessage());
+            Log::error("Stack trace: " . $e->getTraceAsString());
         } finally {
-            if (isset($browser)) {
-                try {
-                    $browser->quit();
-                } catch (\Exception $e) {
-                    Log::warning("Failed to quit browser: " . $e->getMessage());
+            $browser->quit();
+            
+            // Clean up the temporary directory
+            if (file_exists($tempUserDataDir) && is_dir($tempUserDataDir)) {
+                $this->recursiveRemoveDir($tempUserDataDir);
+                Log::info('Cleaned up temp directory: ' . $tempUserDataDir);
+            }
+        }
+    }
+    
+    /**
+     * Recursively remove a directory and its contents
+     * 
+     * @param string $dir Directory to remove
+     * @return bool
+     */
+    protected function recursiveRemoveDir($dir) 
+    {
+        if (is_dir($dir)) {
+            $objects = scandir($dir);
+            foreach ($objects as $object) {
+                if ($object != "." && $object != "..") {
+                    if (is_dir($dir . DIRECTORY_SEPARATOR . $object)) {
+                        $this->recursiveRemoveDir($dir . DIRECTORY_SEPARATOR . $object);
+                    } else {
+                        unlink($dir . DIRECTORY_SEPARATOR . $object);
+                    }
                 }
             }
-
-            if (!empty($tempUserDataDir) && File::exists($tempUserDataDir)) {
-                File::deleteDirectory($tempUserDataDir);
-            }
-
-            Log::info('Browser automation completed.');
+            rmdir($dir);
+            return true;
         }
+        return false;
     }
 }

@@ -38,7 +38,7 @@ class DeviceController extends Controller
             $status = $request->get('status', 'pending');
 
             $query = UserDevice::with(
-                'user:id,name', 
+                'user:id,name',
                 'approver:id,name',
                 'user.employee:id,user_id,designation_id,department_id',
                 'user.employee.department:id,name',
@@ -88,7 +88,7 @@ class DeviceController extends Controller
                     switch ($device->status) {
                         case 'approved':
                             $btnGroup .= '
-                                <button class="deleteBtn rounded-end w-45px h-20px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
+                                <button class="deleteBtn rounded w-45px h-20px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
                             ';
                             break;
 
@@ -109,7 +109,7 @@ class DeviceController extends Controller
 
                         case 'rejected':
                             $btnGroup .= '
-                            <button class="greenBtn restoreBtn rounded-start h-20px" data-id="' . $device->id . '">Restore</button>
+                            <button class="blueBtn restoreBtn rounded-start h-20px" data-id="' . $device->id . '">Restore</button>
                             <button class="deleteBtn rounded-end w-45px h-20px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
                         ';
                             break;
@@ -158,7 +158,7 @@ class DeviceController extends Controller
         $device->approved_at = now();
         $device->rejected_at = null;
         $device->save();
-        
+
         Flasher::addSuccess('Device approved!');
 
         return response()->json([

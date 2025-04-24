@@ -25,7 +25,8 @@ class Roster extends Model
         'status',
         'created_at',
         'updated_at',
-        'flight_type'
+        'flight_type',
+        'published_on'
     ];
 
 
