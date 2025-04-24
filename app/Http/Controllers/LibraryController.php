@@ -13,6 +13,7 @@ use App\Models\Admin\Document;
 use App\Models\Admin\ReadAndSign;
 use App\Services\FirebaseService;
 use Illuminate\Support\Facades\DB;
+use App\Models\ClientConfiguration;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
 use Illuminate\Support\Facades\Auth;
@@ -46,6 +47,7 @@ class LibraryController extends Controller
             ->get();
 
         $selectedFolderId = $request->get('folder_id');
+        $logo = ClientConfiguration::first();
 
         $librariesQuery = Library::with(['readAndSign.user', 'libraryLocations'])
             ->where('airline_id', null);
@@ -105,7 +107,7 @@ class LibraryController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.library.Library', compact('folders', 'locations', 'libraries'));
+        return view('pages.apps.library.Library', compact('logo','folders', 'locations', 'libraries'));
     }
 
 
@@ -784,7 +786,9 @@ class LibraryController extends Controller
     public function openLibrary(){
         $folders = LibraryClosure::whereNull('airline_id')->get();
         $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
-        return view('pages.apps.library.OpenLibrary', compact('airlines','folders'));
+        $logo = ClientConfiguration::first();
+
+        return view('pages.apps.library.OpenLibrary', compact('logo','airlines','folders'));
     }
 
     // GSRM Document

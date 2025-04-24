@@ -124,6 +124,8 @@
                                     <select id="periodSelectexport" class="input rounded h-25px">
                                         <option value="monthly">Monthly</option>
                                         <option value="weekly">Weekly</option>
+                                        <option value="quarterly">Quarterly</option>
+                                        <option value="daily">Daily</option>
                                     </select>
                                 </div>
                             </div>
@@ -273,6 +275,8 @@
                     </div>
                 </div>
                 <div class="tab-pane fade" id="LeaveSummary" role="tabpanel">
+                    <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="LeaveSummaryButtonsContainer">
+                    </div>
                     <div class="row mt-2">
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
@@ -293,8 +297,7 @@
                                             clipboard</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3"
-                                            data-kt-export="excel">Export as
+                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
                                             Excel</a>
                                     </div>
                                     <div class="menu-item px-3">
@@ -312,78 +315,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="table-responsive">
-                        <table class="table dataTable no-footer mt-4 tableStandard">
-                            <thead class="h-25px">
-                                <tr>
-                                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                                    <th class="text-center align-middle text-nowrap px-3">Leave Type</th>
-                                    <th class="text-center align-middle text-nowrap px-3">january
-                                    </th>
-                                    <th class="text-center align-middle text-nowrap px-3">February</th>
-                                    <th class="text-center align-middle text-nowrap px-3">March</th>
-                                    <th class="text-center align-middle text-nowrap px-3">April</th>
-                                    <th class="text-center align-middle text-nowrap px-3">May</th>
-                                    <th class="text-center align-middle text-nowrap px-3">June</th>
-                                    <th class="text-center align-middle text-nowrap px-3">July</th>
-                                    <th class="text-center align-middle text-nowrap px-3">August</th>
-                                    <th class="text-center align-middle text-nowrap px-3">September</th>
-                                    <th class="text-center align-middle text-nowrap px-3">October</th>
-                                    <th class="text-center align-middle text-nowrap px-3">November</th>
-                                    <th class="text-center align-middle text-nowrap px-3">December</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Casual Leave Days</td>
-                                    </td>
-                                    <td>5</td>
-                                    <td></td>
-                                    <td>10</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>18</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>2</td>
-                                    <td></td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Annual Leave Days</td>
+                    <div class="table-responsive" id="LeaveSummaryTableContainer">
 
-                                    <td>4</td>
-                                    <td>4</td>
-                                    <td>2</td>
-                                    <td>5</td>
-                                    <td></td>
-                                    <td>10</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>18</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Sick Leave Days</td>
-                                    <td>4</td>
-                                    <td></td>
-                                    <td>18</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>2</td>
-                                    <td></td>
-                                    <td>5</td>
-                                    <td>3</td>
-                                    <td>3</td>
-                                    <td>6</td>
-                                </tr>
-                            </tbody>
-                        </table>
                     </div>
                 </div>
             </div>
@@ -618,6 +551,10 @@
 
 
 
+                // Tab Click Function Here
+
+                
+
 
 
                 // Grab Horizontally Scroll Function Here
@@ -712,6 +649,68 @@
                     });
                 }
 
+                // Leave Summary Table Set Here
+
+                function LoadLeaveSummaryTable() {
+                    let data = {
+                        filterOption: $("input[name='filterOption']:checked").val(),
+                        fromDate: $('#fromDate').val(),
+                        department: $("#department").val(),
+                        station: $("#airport").val(),
+                        toDate: $('#toDate').val(),
+                        year: $('#yearSelect').val(),
+                        months: $('#monthSelect').val(),
+                        period: $('#periodSelectexport').val()
+                    };
+
+                    $('#LeaveSummaryTableContainer').html('');
+
+                    $.ajax({
+                        url: '{{ route('hrm.GetLeaveSummaryTable') }}',
+                        type: 'GET',
+                        data: data,
+                        success: function(response) {
+
+                            $('#LeaveSummaryTableContainer').html('');
+                            $('#LeaveSummaryTableContainer').html(response['table']);
+                            console.log(response);
+
+                            if ($.fn.DataTable.isDataTable('#LeaveSummaryTable')) {
+                                $('#LeaveSummaryTable').DataTable().destroy();
+                            }
+
+
+
+                            $("#LeaveSummaryTable").DataTable({
+                                serverSide: false,
+                                processing: true,
+                                searching: true,
+                                paging: true,
+                                pageLength: 500,
+                                // autoWidth: false,
+                                lengthMenu: [
+                                    [10, 25, 50, 100, 500, -1],
+                                    [10, 25, 50, 100, 500, "All"],
+                                ],
+                                dom: 'lfrtip',
+                                fixedHeader: true,
+                                scrollX: true,
+                                order: [
+                                    [0, 'asc']
+                                ]
+                            })
+
+                            const $scrollBody = $('.dataTables_scrollBody');
+                            enableHorizontalScrollOnDrag($scrollBody);
+
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                        }
+                    });
+
+                }
+
 
 
 
@@ -781,6 +780,11 @@
                 })
 
 
+                // Leave Summary Report Data Fetch Here
+
+
+
+
 
 
 
@@ -790,11 +794,16 @@
 
                     console.log('Submit pressed');
 
+
+
                     const filterOption = $("input[name='filterOption']:checked").val();
                     const fromDate = $('#fromDate').val();
                     const toDate = $('#toDate').val();
                     const selectedYears = $('#yearSelect').val();
                     const selectedMonths = $('#monthSelect').val();
+                    const period = $('#periodSelectexport').val();
+
+
 
                     if (filterOption !== undefined && filterOption !== null && filterOption !== '') {
 
@@ -818,10 +827,22 @@
                         return;
                     }
 
+                    LoadLeaveSummaryTable();
 
-                    loadMonthButtonsAndThead();
+
+                    if ($.fn.DataTable.isDataTable('#LeaveTable')) {
+                        $('#LeaveTable').DataTable().destroy();
+                    }
+
+                    $('#tableContainer').html('');
+
+
+                    if (period !== 'daily' && period !== 'quarterly') {
+                        loadMonthButtonsAndThead();
+                    }
 
                 });
+
 
                 // Apply Reset Here
                 $('#reset').on('click', function() {
@@ -839,8 +860,14 @@
                         table.destroy();
                     }
 
+                    if ($.fn.DataTable.isDataTable('#LeaveSummaryTable')) {
+                        let table = $('#LeaveSummaryTable').DataTable();
+                        table.destroy();
+                    }
+
                     $('#monthButtonsContainer').html('');
                     $('#tableContainer').html('');
+                    $('#LeaveSummaryTableContainer').html('');
 
                 });
 

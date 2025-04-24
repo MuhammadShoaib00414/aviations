@@ -424,7 +424,7 @@
                 </div>
                 <div class="card-footer py-4">
                     <div class="d-flex justify-content-center">
-                        <a href="{{ url('Announcement-Dasboard') }}">
+                        <a href="{{ url('Announcement-Dasboard') }}" target="_blank">
                             <button class="submitButton submitButton-info">View All</button>
                         </a>
                     </div>

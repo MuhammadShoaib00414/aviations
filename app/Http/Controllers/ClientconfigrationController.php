@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\NotificationSound;
 use App\Models\ClientConfiguration;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Storage;
@@ -23,23 +24,23 @@ class ClientconfigrationController extends Controller
             'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // 2MB max
             'name' => 'required|string|max:255',
         ]);
-    
+
         // Check if a record already exists
         $existingRecord = ClientConfiguration::first();
-    
+
         // Handle file upload
         if ($request->hasFile('logo')) {
             $file = $request->file('logo');
             $filename = time() . '_' . $file->getClientOriginalName(); // Unique filename
             $file->move(public_path('attachments'), $filename); // Save in public/attachments
             $publicPath = 'attachments/' . $filename; // Relative path for the database
-    
+
             // Delete the old image file if it exists
             if ($existingRecord && file_exists(public_path($existingRecord->logo_path))) {
                 unlink(public_path($existingRecord->logo_path));
             }
         }
-    
+
         // Update or create the record
         if ($existingRecord) {
             // Update the existing record
@@ -54,21 +55,94 @@ class ClientconfigrationController extends Controller
                 'logo_path' => $publicPath,
             ]);
         }
-    
-    // Set a flash message for the next request
-    session()->flash('success', 'Image saved successfully!');
 
-    // Return a JSON response
-    return response()->json([
-        'success' => true,
-        'message' => 'Image saved successfully!',
-        'imagePath' => asset($publicPath), // Full public URL
-    ]);
+        // Set a flash message for the next request
+        session()->flash('success', 'Image saved successfully!');
 
-        // return response()->json([
-        //     'success' => true,
-        //     'message' => 'Image saved successfully!',
-        //     'imagePath' => asset($publicPath), // Full public URL
-        // ]);
+        // Return a JSON response
+        return response()->json([
+            'success' => true,
+            'message' => 'Image saved successfully!',
+            'imagePath' => asset($publicPath), // Full public URL
+        ]);
+    }
+
+    public function updateCountry(Request $request)
+    {
+        // dd($request->all());
+        $request->validate([
+            'country_name' => 'required|string|max:255',
+            'country_code' => 'required|string|max:5'
+        ]);
+
+        $config = ClientConfiguration::first();
+        if (!$config) {
+            $config = new ClientConfiguration();
+        }
+
+        $config->country_name = $request->country_name;
+        $config->country_code = strtoupper($request->country_code);
+        $config->save();
+
+        session()->flash('success', 'Country saved!');
+        return response()->json([
+            'success' => true,
+            'message' => 'Country saved'
+        ]);
+    }
+    public function updateCompany(Request $request)
+    {
+        $request->validate([
+            'company_name' => 'required|string|max:255',
+        ]);
+        $config = ClientConfiguration::first(); // or use condition
+        if (!$config) {
+            $config = new ClientConfiguration();
+        }
+        $config->company_name = $request->company_name;
+        $config->save();
+
+        Flasher::addSuccess("Company Name Update Successfully");
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+        ]);
+    }
+
+
+    public function CompanySound(Request $request)
+    {
+
+
+        $validated = $request->validate([
+            'notification_audio' => 'required|file|mimes:mp3,wav,aac,ogg|max:5120', // 5MB max
+        ]);
+
+        // Handle file upload
+        if ($request->hasFile('notification_audio')) {
+            $file = $request->file('notification_audio');
+            $destinationPath = public_path('sounds');
+
+            // Generate unique filename
+            $filename = 'sound_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move($destinationPath, $filename);
+
+            $filePath = '/sounds/' . $filename;
+
+            NotificationSound::create([
+                'name' => $file->getClientOriginalName(),
+                'file_path' => $filePath,
+            ]);
+
+            Flasher::addSuccess("Company sound Added Successfully");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        return back()->with('error', 'File upload failed');
     }
 }

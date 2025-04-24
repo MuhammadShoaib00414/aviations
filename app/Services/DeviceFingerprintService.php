@@ -23,6 +23,14 @@ class DeviceFingerprintService
             $this->getStableBrowserSignature(),
             $this->getStablePlatformSignature(),
             $this->getDeviceType(),
+            $request->header('User-Agent'), // Full user agent
+            $request->header('Accept-Language'), // Language preferences
+            // $this->getScreenResolution($request), // If available via JS
+            // $this->getTimezoneOffset(), // If available via JS
+            // $this->getWebGLRenderer(), // If available via JS
+            $request->header('HTTP2-Settings', 'none'),
+            // TLS/SSL fingerprint (requires HTTPS)
+            $request->header('SSL_CIPHER', 'none'),
             config('app.key')
         ];
 
