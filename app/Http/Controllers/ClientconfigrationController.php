@@ -131,7 +131,7 @@ class ClientconfigrationController extends Controller
             $filePath = '/sounds/' . $filename;
 
             NotificationSound::create([
-                'name' => $filename,
+                'name' => $file->getClientOriginalName(),
                 'file_path' => $filePath,
             ]);
 
