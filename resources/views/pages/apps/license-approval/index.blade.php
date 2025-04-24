@@ -46,7 +46,7 @@
                     <button
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
-                        GSRM</button>
+                        {{$logo->company_name}}</button>
                 </li>
             @endcan
 
