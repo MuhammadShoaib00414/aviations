@@ -1,6 +1,8 @@
 <?php
 
 use Carbon\Carbon;
+use App\Models\AirlineSetting;
+use App\Models\AirlineCabin;
 use App\Models\Chat;
 use App\Models\User;
 use GuzzleHttp\Client;
@@ -54,7 +56,6 @@ use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
 use GuzzleHttp\Exception\RequestException;
 
-
 function renderModuleRow($module)
 {
     $html = '';
@@ -106,7 +107,6 @@ function renderModuleRow($module)
 
     return $html;
 }
-
 
 if (!function_exists('getCabinSymbolsByAirline')) {
     function getCabinSymbolsByAirline($airline_id)
@@ -6815,6 +6815,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
     }
 }
 
+
+
 if (!function_exists('notifyFlightUpdates')) {
     function notifyFlightUpdates($flightId,$updateMessage)
     {
@@ -6834,12 +6836,12 @@ if (!function_exists('notifyFlightUpdates')) {
 
         foreach ($users as $employee) {
             $user = $employee->user;
+            \Log::info($user);
 
             if ($user && $user->id && $user->fcm_token) {
                 $message = $flight
                     ? "$updateMessage (Flight: {$flight->flight_info})"
                     : "$updateMessage (Flight ID: $flightId)";
-
                 $firebaseService->sendNotification('Flight Update', $message, $user->fcm_token);
 
                 Notification::create([
@@ -6857,6 +6859,8 @@ if (!function_exists('notifyFlightUpdates')) {
 if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
+        dispatch(new \App\Jobs\SendFlightUpdateNotification($flight_id, 'Flight std recived'))->onQueue('flight-notificaton-updates');
+        die();
         $flight     =   Flight::where('id', $flight_id)->first();
         $date   = $flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
@@ -7043,8 +7047,8 @@ if (!function_exists('updateFlight')) {
                                 $update_data['created_by_email'] = 13;
                             }
                             dispatch(new SendFlightUpdateNotification($flight_id, 'Flight std recived'))
-                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
-                                
+                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
+
                             $history_data['std'] = $result['date'] . " " . $std;
                             $history_data['old_std'] = $flight->std;
                         }
@@ -9582,7 +9586,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
         $endDate = $parseDate->copy()->endOfDay()->addDays(1);
 
         /**********************************
-            Delete Duplicate Flights Begin
+        Delete Duplicate Flights Begin
          ***********************************/
         $d_flights = Flight::select(
             DB::raw('ANY_VALUE(id) as id'),
@@ -9616,7 +9620,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             }
         }
         /*******************************
-            Delete Duplicate Flights End
+        Delete Duplicate Flights End
          *******************************/
         $airlines = Flight::select('airline_id')
             ->whereBetween('flight_datetime', [$startDate, $endDate])
@@ -9929,7 +9933,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                 spacesNew($startDate, $endDate);
 
                 DB::statement("
-                        DELETE FROM flight_sequences 
+                        DELETE FROM flight_sequences
                         WHERE id NOT IN (
                             SELECT MAX(id)
                             FROM (
@@ -9973,7 +9977,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
         $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
         // $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
         /**********************************
-            Delete Duplicate Flights Begin
+        Delete Duplicate Flights Begin
          ***********************************/
         $d_flights = Flight::select(
             DB::raw('ANY_VALUE(id) as id'),
@@ -10007,7 +10011,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
             }
         }
         /*******************************
-            Delete Duplicate Flights End
+        Delete Duplicate Flights End
          *******************************/
 
         $airlines = Flight::select('airline_id')
@@ -10288,7 +10292,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                 spacesNew($startDate, $endDate);
 
                 DB::statement("
-                        DELETE FROM flight_sequences 
+                        DELETE FROM flight_sequences
                         WHERE id NOT IN (
                             SELECT MAX(id)
                             FROM (
@@ -11257,11 +11261,11 @@ if (!function_exists('getFrankfortAirportData')) {
         $baseUrl = "https://www.frankfurt-airport.com/en/_jcr_content.flights.json/";
         $endpoint = ($flighttype === 'departures') ? "search?" : "filter?";
         $url = $baseUrl . $endpoint . http_build_query([
-            'q' => $flight_number,
-            'lang' => 'en-GB',
-            'flighttype' => $flighttype,
-            'time' => $date_param
-        ]);
+                'q' => $flight_number,
+                'lang' => 'en-GB',
+                'flighttype' => $flighttype,
+                'time' => $date_param
+            ]);
         try {
             $response = $client->get($url, ['headers' => $headers]);
             $data = json_decode((string) $response->getBody(), true);
