@@ -45,6 +45,7 @@ use App\Imports\EmployeesImport;
 use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\DB;
+use App\Models\ClientConfiguration;
 use App\Models\HRM\StaffAirlineSla;
 use Flasher\Laravel\Facade\Flasher;
 use App\Http\Controllers\Controller;
@@ -1145,8 +1146,8 @@ class StaffController extends Controller
         $leaveType = LeaveType::get()->toArray();
         $airports = DB::table('airports')->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
-
-        return view('pages.apps.hr-module.staff-list.create', compact('companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
+        $logo = ClientConfiguration::first();
+        return view('pages.apps.hr-module.staff-list.create', compact('logo','companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -3141,6 +3142,7 @@ class StaffController extends Controller
 
         $data = $this->staffservice(Crypt::encrypt($id));
 
+        $logo = ClientConfiguration::first();
 
         $staffserviceData = [
             'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
@@ -3215,7 +3217,7 @@ class StaffController extends Controller
                     'employeesReportingTo',
                     'employeeassets',
                     'users',
-                    //                    'allAirports',
+                    'logo',
                     'airportData',
                     'employees_airport',
                     'companies',
