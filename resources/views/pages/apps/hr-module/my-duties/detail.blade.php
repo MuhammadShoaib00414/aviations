@@ -84,8 +84,8 @@
                 opacity: 1;
             }
 
-            .w-320px {
-                width: 320px;
+            .w-337px {
+                width: 337px;
             }
         </style>
     @endpush
@@ -127,7 +127,9 @@
         <div class="tab-pane fade show active tableStandard" id="TodayData" role="tabpanel"
             aria-labelledby="flightsTab-tab">
             <div class="row mb-5">
-                <h3 class="mt-5 ms-2">2025-04-24</h3>
+                <h3 class="mt-5 ms-2">2025-04-24 ( <span class="label-warning-PlnStaff rounded fs-3 text-light p-1">PLN
+                        Time 3hrs</span><span class="label-warning-ActStaff rounded fs-3 text-light p-1 ms-3">ACT Time
+                        3hrs 10mins</span> )</h3>
                 <div class="col-lg-2 col-sm-2 my-5">
                     <div class="card position-relative p-5 rosterDuties">
                         <div class="card-details text-dark h-100 d-grid">
@@ -251,7 +253,8 @@
         </div>
         <div class="tab-pane fade tableStandard" id="Last7Days" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mb-5">
-                <h3 class="mt-5 ms-2">2025-04-24</h3>
+                <h3 class="mt-5 ms-2">2025-04-24 ( <span class="label-warning-PlnStaff rounded fs-3 text-light p-1">PLN
+                    Time 4hrs</span><span class="label-warning-ActStaff rounded fs-3 text-light p-1 ms-3">ACT Time 4hrs 06mins</span> )</h3>
                 <div class="col-lg-2 col-sm-2 my-5">
                     <div class="card position-relative p-5 officeDuties">
                         <div class="card-details text-dark h-100 d-grid">
@@ -356,7 +359,8 @@
             </div>
             <hr>
             <div class="row mb-5">
-                <h3 class="mt-5 ms-2">2025-04-23</h3>
+                <h3 class="mt-5 ms-2">2025-04-23 ( <span class="label-warning-PlnStaff rounded fs-3 text-light p-1">PLN
+                    Time 6hrs 20mins</span><span class="label-warning-ActStaff rounded fs-3 text-light p-1 ms-3">ACT Time 5hrs</span> )</h3>
                 <div class="col-lg-2 col-sm-2 my-5">
                     <div class="card position-relative p-5 markedDuties">
                         <div class="card-details text-dark h-100 d-grid">
@@ -486,7 +490,8 @@
             </div>
             <hr>
             <div class="row mb-5">
-                <h3 class="mt-5 ms-2">2025-04-21</h3>
+                <h3 class="mt-5 ms-2">2025-04-21 ( <span class="label-warning-PlnStaff rounded fs-3 text-light p-1">PLN
+                    Time 5hrs</span><span class="label-warning-ActStaff rounded fs-3 text-light p-1 ms-3">ACT Time 5hrs</span> )</h3>
                 <div class="col-lg-2 col-sm-2 my-5">
                     <div class="card position-relative p-5 officeDuties">
                         <div class="card-details text-dark h-100 d-grid">
@@ -601,7 +606,8 @@
             </div>
             <hr>
             <div class="row mb-5">
-                <h3 class="mt-5 ms-2">2025-04-19</h3>
+                <h3 class="mt-5 ms-2">2025-04-19 ( <span class="label-warning-PlnStaff rounded fs-3 text-light p-1">PLN
+                    Time 7hrs</span><span class="label-warning-ActStaff rounded fs-3 text-light p-1 ms-3">ACT Time 7hrs 15mins</span> )</h3>
                 <div class="col-lg-2 col-sm-2 my-5">
                     <div class="card position-relative p-5 officeDuties">
                         <div class="card-details text-dark h-100 d-grid">
@@ -757,7 +763,8 @@
             </div>
             <hr>
             <div class="row mb-5">
-                <h3 class="mt-5 ms-2">2025-04-18</h3>
+                <h3 class="mt-5 ms-2">2025-04-18 ( <span class="label-warning-PlnStaff rounded fs-3 text-light p-1">PLN
+                    Time 3hrs</span><span class="label-warning-ActStaff rounded fs-3 text-light p-1 ms-3">ACT Time 3hrs 10mins</span> )</h3>
                 <div class="col-lg-2 col-sm-2 my-5">
                     <div class="card position-relative p-5 rosterDuties">
                         <div class="card-details text-dark h-100 d-grid">
@@ -919,7 +926,7 @@
 
                     <form id="myDuty">
                         <meta name="csrf-token" content="{{ csrf_token() }}">
-                        <div class="modal-body py-2 px-4">
+                        <div class="modal-body py-2 ps-2 pe-0">
                             <input type="hidden" name="roster_id" id="roster-id" value="">
                             <input type="hidden" name="time_in" id="timein" value="">
 
@@ -930,8 +937,8 @@
                                         <div class="col d-flex pe-0">
                                             <label class="w-100px"></label>
 
-                                            <div class="input-group w-115px text-center">
-                                                <label class="w-115px d-flex justify-content-center"><span
+                                            <div class="input-group w-125px text-center">
+                                                <label class="w-125px d-flex justify-content-center"><span
                                                         class="label-warning-PlnStaff rounded text-light p-1 h-25px">PLN
                                                         Time</span></label>
                                             </div>
@@ -939,7 +946,7 @@
                                         <div class="col-2 ps-5">
                                         </div>
                                         <div class="col d-flex pe-0 justify-content-end"><label
-                                                class="w-115px d-flex justify-content-center"><span
+                                                class="w-125px d-flex justify-content-center"><span
                                                     class="label-warning-ActStaff rounded text-light p-1 h-25px">ACT
                                                     Time</span></label>
                                         </div>
@@ -948,8 +955,9 @@
                                         <div class="col d-flex pe-0">
                                             <label class="w-100px">Start Time</label>
 
-                                            <div class="input-group w-115px">
-                                                <input type="text" class="input rounded" readonly>
+                                            <div class="input-group w-125px">
+                                                <input type="text" class="input rounded" readonly
+                                                    value="2025-04-24 08:00:00">
                                             </div>
                                         </div>
                                         <div class="col-2 ps-5">
@@ -965,9 +973,9 @@
                                         </div>
 
                                         <div class="col d-flex pe-0 justify-content-end">
-                                            <div class="input-group w-115px">
+                                            <div class="input-group w-125px">
                                                 <input type="text" autocomplete="off"
-                                                    class="input rounded w-115px datetimepicker-input" value=""
+                                                    class="input rounded w-125px datetimepicker-input" value=""
                                                     disabled>
                                             </div>
                                         </div>
@@ -982,9 +990,9 @@
                                     <div class="row w-100 mt-2">
                                         <div class="col d-flex pe-0">
                                             <label class="w-100px">Release Time</label>
-                                            <div class="input-group w-115px">
+                                            <div class="input-group w-125px">
                                                 <input type="text" name="planned_end" class="input rounded"
-                                                    readonly>
+                                                    value="2025-04-24 08:00:00" readonly>
                                             </div>
                                         </div>
                                         <div class="col-2 ps-5">
@@ -999,9 +1007,9 @@
                                             </button>
                                         </div>
                                         <div class="col d-flex pe-0 justify-content-end">
-                                            <div class="input-group w-115px">
+                                            <div class="input-group w-125px">
                                                 <input type="text" autocomplete="off"
-                                                    class="input rounded w-115px datetimepicker-input" value=""
+                                                    class="input rounded w-125px datetimepicker-input" value=""
                                                     disabled>
                                             </div>
                                         </div>
@@ -1017,7 +1025,7 @@
                                     <div class="row w-100 mt-2">
                                         <div class="col d-flex pe-0">
                                             <label class="w-100px">From</label>
-                                            <div class="input-group w-115px">
+                                            <div class="input-group w-125px">
                                                 <input type="text" class="input rounded datetimepicker-input"
                                                     autocomplete="off">
                                             </div>
@@ -1026,9 +1034,9 @@
                                             To
                                         </div>
                                         <div class="col d-flex pe-0 justify-content-end">
-                                            <div class="input-group w-115px">
+                                            <div class="input-group w-125px">
                                                 <input type="text" autocomplete="off"
-                                                    class="input rounded w-115px datetimepicker-input" value="">
+                                                    class="input rounded w-125px datetimepicker-input" value="">
                                             </div>
                                         </div>
                                     </div>
@@ -1038,14 +1046,14 @@
                             <div class="row mt-5">
                                 <div class="col-sm-12 d-flex">
                                     <label class="w-95px">Remarks</label>
-                                    <div class="input-group w-320px ps-1">
-                                        <input type="text" autocomplete="off" class="input rounded w-320px"
+                                    <div class="input-group w-337px ps-1">
+                                        <input type="text" autocomplete="off" class="input rounded w-337px"
                                             value="">
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer pt-0">
+                        <div class="modal-footer pt-0 px-2">
                             <button class="submitButton submitButton-green w-100px">Save Changes</button>
                         </div>
                     </form>
