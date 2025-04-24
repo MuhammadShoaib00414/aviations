@@ -6774,6 +6774,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
     }
 }
 
+
+
 if (!function_exists('notifyFlightUpdates')) {
     function notifyFlightUpdates($flightId,$updateMessage)
     {
@@ -6793,12 +6795,12 @@ if (!function_exists('notifyFlightUpdates')) {
 
         foreach ($users as $employee) {
             $user = $employee->user;
+                \Log::info($user);
 
             if ($user && $user->id && $user->fcm_token) {
                 $message = $flight
                     ? "$updateMessage (Flight: {$flight->flight_info})"
                     : "$updateMessage (Flight ID: $flightId)";
-
                 $firebaseService->sendNotification('Flight Update', $message, $user->fcm_token);
 
                 Notification::create([
@@ -6816,6 +6818,8 @@ if (!function_exists('notifyFlightUpdates')) {
 if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
+        dispatch(new \App\Jobs\SendFlightUpdateNotification($flight_id, 'Flight std recived'))->onQueue('flight-notificaton-updates');
+        die();
         $flight     =   Flight::where('id', $flight_id)->first();
         $date   = $flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
