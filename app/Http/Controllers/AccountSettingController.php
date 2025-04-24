@@ -48,7 +48,7 @@ class AccountSettingController extends Controller
         //     'notification_sound_id' => 'required|mimes:mp3,wav,ogg|max:2048',
         // ]);
 
-        $sound = NotificationSound::where('id',$request->notification_sound_id)->get();
+        $sound = NotificationSound::where('id', $request->notification_sound_id)->first();
         // dd($request->all(),$sound);
 
         $user = Auth::user();
