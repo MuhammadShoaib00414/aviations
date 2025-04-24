@@ -19,6 +19,7 @@
             transition: all 0.2s linear;
             background: linear-gradient(180deg, rgb(255 255 225 / 0%) 0%, rgb(1 1 1) 35%);
         }
+
         .homeshistory .label-box .pra {
             -webkit-transition: 0.5s;
             transition: 0.5s;
@@ -29,6 +30,7 @@
             top: 0;
             background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, rgb(1 1 1) 100%)
         }
+
         .homeshistory:hover .label-box .pra {
             opacity: 1;
         }
@@ -37,14 +39,14 @@
             padding-top: 50%;
         }
     </style>
-        <div class="d-flex align-items-start">
-            <div aria-label="Breadcrumb" class="steps rounded">
-                <ul class="d-flex mb-0 list-style-none ps-0">
-                    <li><a href="#">Admin</a></li>
-                    <li><a href="#" class="secondStep w-275px">Announcement Dashboard</a></li>
-                </ul>
-            </div>
+    <div class="d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep w-275px">Announcement Dashboard</a></li>
+            </ul>
         </div>
+    </div>
     <div class="row">
         <div class="col-md-12">
             <ul class="history-slider ps-0 slick-initialized slick-slider">
@@ -57,9 +59,11 @@
                                     style="background:url({{ asset('storage/uploads/sample/announcement/1.jpg') }}) no-repeat">
                                     <div class="overlay-area"></div>
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold"> New Ground Crew Safety Protocols Introduced</h3>
+                                        <h3 class="text-light fs-3 fw-bold"> New Ground Crew Safety Protocols Introduced
+                                        </h3>
                                         <div class="pra mt-3">
-                                            <a href="{{url('Announcement-detail')}}" class="text-light fw-semibold"><span>
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
+                                                class="text-light fw-semibold"><span>
                                                     Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>
@@ -74,9 +78,11 @@
                                     style="background:url({{ asset('storage/uploads/sample/announcement/2.jpeg') }}) no-repeat">
                                     <div class="overlay-area"></div>
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold"> Military Aircraft Handling Briefing Update</h3>
+                                        <h3 class="text-light fs-3 fw-bold"> Military Aircraft Handling Briefing Update
+                                        </h3>
                                         <div class="pra mt-3">
-                                            <a href="{{url('Announcement-detail')}}" class="text-light fw-semibold"><span>
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
+                                                class="text-light fw-semibold"><span>
                                                     Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>
@@ -93,7 +99,8 @@
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
                                         <h3 class="text-light fs-3 fw-bold">Emergency Evacuation Drill Scheduled</h3>
                                         <div class="pra mt-3">
-                                            <a href="{{url('Announcement-detail')}}" class="text-light fw-semibold"><span>
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
+                                                class="text-light fw-semibold"><span>
                                                     Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>
@@ -110,7 +117,8 @@
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
                                         <h3 class="text-light fs-3 fw-bold">Aerial Training Operations Underway</h3>
                                         <div class="pra mt-3">
-                                            <a href="{{url('Announcement-detail')}}" class="text-light fw-semibold"><span>
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
+                                                class="text-light fw-semibold"><span>
                                                     Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>
@@ -127,7 +135,7 @@
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
                                         <h3 class="text-light fs-3 fw-bold">Urban Air Mobility Strategy Discussion</h3>
                                         <div class="pra mt-3">
-                                            <a href="{{url('Announcement-detail')}}" class="text-light fw-semibold"
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
                                                 tabindex="0"><span> Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>
@@ -144,7 +152,7 @@
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
                                         <h3 class="text-light fs-3 fw-bold">New Cargo Packaging Regulations</h3>
                                         <div class="pra mt-3">
-                                            <a href="{{url('Announcement-detail')}}" class="text-light fw-semibold"
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
                                                 tabindex="0"><span> Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>
@@ -161,7 +169,7 @@
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
                                         <h3 class="text-light fs-3 fw-bold">Aircraft Maintenance Training Program</h3>
                                         <div class="pra mt-3">
-                                            <a href="{{url('Announcement-detail')}}" class="text-light fw-semibold"
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
                                                 tabindex="0"><span> Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>
@@ -178,8 +186,8 @@
                                     <div class="label-box h-100 w-100 text-start text-light position-absolute">
                                         <h3 class="text-light fs-3 fw-bold">New Aircraft Component Sourcing Policy</h3>
                                         <div class="pra mt-3">
-                                            <a href="https://www.colombiausedcars.net/ "
-                                                class="text-light fw-semibold" tabindex="0"><span>
+                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
+                                                tabindex="0"><span>
                                                     Learn More
                                                 </span> <i class="learn_more_icon"></i></a>
                                         </div>

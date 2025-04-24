@@ -6,9 +6,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#" class="w-200px">My Duties</a></li>
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="w-200px secondStep">My Duties</a></li>
             </ul>
         </div>
     </div>

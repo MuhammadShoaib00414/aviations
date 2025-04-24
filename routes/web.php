@@ -813,6 +813,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             // My Duties
             Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
             Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
+            Route::view('/My-duties', 'pages.apps.hr-module.my-duties.detail');
 
             // Upload Staff
             Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
@@ -2418,6 +2419,6 @@ Route::middleware(['authenticate.both'])->group(function () {
 // Route to trigger aircraft scraping
 Route::get('scrape-planes', function ($aircraft = null) {
     Artisan::call('aircraft:scrape-planes-table');
-    
+
     return "Aircraft scraping jobs dispatched successfully.";
 })->name('scrape.planes');
