@@ -529,7 +529,7 @@ $('#designation_id').on('change', function() {
     $(document).ready(function() {
         // Function to initialize intlTelInput for a given input element and hidden input
         function initializeIntlTelInput(inputElement, hiddenInputElement) {
-            var initialCountry = "de";
+            var initialCountry = "{{ strtolower($logo->country_code) }}";
 
             let itiInstance = window.intlTelInput(inputElement, {
                 initialCountry: initialCountry,

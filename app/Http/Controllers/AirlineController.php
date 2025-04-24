@@ -5098,6 +5098,7 @@ class AirlineController extends Controller
             $airport1 = Airport::select('id', 'name', 'iata_code', 'icao_code')
                 ->where('handling_airport', 1)
                 ->get();
+            $logo = ClientConfiguration::first();
 
             $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $id)->pluck('airport_id')->toArray();
 
@@ -5250,7 +5251,7 @@ class AirlineController extends Controller
                     'employees' => $employees,
                     'staffapproservices' => $staffapproservices,
                     'staffServiceedit' => $staffServiceedit,
-                    // 'airportData' => $airportData,
+                    'logo' => $logo,
                     'employees_airports' => $employees_airports,
                     'servicesGroupedByUser' => $servicesGroupedByUser,
                     'employees_staff' => $employees_staff,
@@ -5310,6 +5311,7 @@ class AirlineController extends Controller
                 'folders' => $folders,
                 'flighttypes' => $flighttypes,
                 'generalInfo' => $generalInfo,
+                'logo' => $logo,
                 'slaData' => $slaData,
                 'id' => $id,
                 'airlineId' => $airlineId,

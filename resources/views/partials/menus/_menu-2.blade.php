@@ -34,7 +34,6 @@
     </form>
 </div>
 <!--end::Dropdown-->
-<button onclick="new Audio('/sounds/notification.mp3').play()">Play Sound</button>
 
 <script>
     window.initialNotifications = @json(session('new_notifications', []));
