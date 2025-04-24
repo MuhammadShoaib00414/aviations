@@ -13,7 +13,6 @@
         </tr>
     </thead>
     <tbody>
-    <tbody>
         @php
             $count = 1;
         @endphp

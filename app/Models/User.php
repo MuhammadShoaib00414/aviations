@@ -103,6 +103,12 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
     ];
+    
+    public function notificationSound()
+    {
+        return $this->belongsTo(NotificationSound::class);
+    }
+
     public function devices()
     {
         return $this->hasMany(UserDevice::class);

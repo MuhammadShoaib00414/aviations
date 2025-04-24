@@ -44,13 +44,6 @@
 
     <label for="company_name">Company Name</label>
     <input type="text" name="company_name" id="company_name" value="{{ old('company_name', $logo->company_name ?? '') }}" />
-
-    {{-- <label for="country_selector">Country</label>
-    <input type="text" id="country_selector" name="country_selector" />
-
-    <input type="hidden" name="country_name" id="country_name">
-    <input type="hidden" name="country_code" id="country_code"> --}}
-
     <button type="submit">Save</button>
 </form>
 
@@ -60,6 +53,13 @@
 <form action="">
     <label for="country_selector">Country:</label>
     <input type="text" id="country_selector">
+</form>
+
+<form id="Noti_Sound">
+    @csrf
+    <label for="notification_audio">Upload Notification Sound:</label>
+    <input type="file" id="notification_audio" name="notification_audio" accept="audio/*">
+    <button type="submit">Save</button>
 </form>
 
 <!-- Image Editor Modal -->
@@ -150,6 +150,27 @@
             }
         });
     });
+
+    $('#Noti_Sound').on('submit', function(e) {
+    e.preventDefault();
+    
+    // Create FormData object
+    var formData = new FormData(this);
+    
+    $.ajax({
+        url: "{{ route('client.config.update.Sound') }}",
+        method: 'POST',
+        data: formData,
+        processData: false,  // Important for file upload
+        contentType: false,  // Important for file upload
+        success: function(response) {
+            $('#flash-message-container').html(response.flasher);
+        },
+        error: function(xhr) {
+            $('#response-message').text('Something went wrong.').css('color', 'red');
+        }
+    });
+});
         
     </script>
 @endpush

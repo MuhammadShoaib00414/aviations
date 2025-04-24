@@ -673,6 +673,7 @@
 
                             $('#LeaveSummaryTableContainer').html('');
                             $('#LeaveSummaryTableContainer').html(response['table']);
+                            console.log(response);
 
                             if ($.fn.DataTable.isDataTable('#LeaveSummaryTable')) {
                                 $('#LeaveSummaryTable').DataTable().destroy();
