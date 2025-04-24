@@ -246,7 +246,6 @@
                         <tr class="align-middle">
                             <th rowspan="1" class="px-5">No</th>
                             <th rowspan="1" class="px-5">Logo</th>
-                            <th rowspan="1" class="px-5">Airline</th>
                             <th rowspan="1" class="px-5">IATA</th>
                             <th rowspan="1" class="px-5">ICAO</th>
                             <th rowspan="1" class="px-5">No of Documents</th>
@@ -368,6 +367,9 @@
                 $('#parent_id').select2({
                     dropdownParent: $('#Create-Folder'),
                 });
+
+                // Tool Tip initialize
+                $('[data-bs-toggle="tooltip"]').tooltip();
             });
 
             document.querySelectorAll('.nav-link').forEach(function(link) {
@@ -954,11 +956,7 @@
                         name: 'logo',
                         class: 'text-nowrap'
                     },
-                    {
-                        data: 'name',
-                        name: 'Airline',
-                        class: 'text-nowrap text-start'
-                    },
+
                     {
                         data: 'iata',
                         name: 'IATA',
@@ -1010,6 +1008,10 @@
             });
             $('#airlineSearchField').on('keyup', function() {
                 LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
+            });
+
+            $('#kt_table_airline_library').on('draw.dt', function () {
+                $('[data-bs-toggle="tooltip"]').tooltip();
             });
 
 

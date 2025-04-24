@@ -881,6 +881,8 @@ class AirportController extends Controller
         if ($request->ajax()) {
             $instance = AircraftType::where('airline_id', $id)->
               orderBy('id','DESC')->get();
+
+
             return DataTables::of($instance)
             ->addIndexColumn()
 
@@ -934,6 +936,10 @@ class AirportController extends Controller
                 return  $row->airline->icao ?: '-';
             })
 
+            ->addColumn('body_type', function ($row) {
+                return $row->body_type ?: '-';
+            })
+
             ->addColumn('action', function ($row) {
                     $canEdit = \Auth::user()->can('Aircraft Type Edit');
                     $canDelete = \Auth::user()->can('Aircraft Type Delete');
@@ -956,7 +962,7 @@ class AirportController extends Controller
                     return $buttons ?: '-';
                 })
 
-                ->rawColumns(['id','icao', 'action'])
+                ->rawColumns(['id','icao','body_type', 'action'])
                 ->make(true);
 
         }

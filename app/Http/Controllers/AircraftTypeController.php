@@ -69,20 +69,16 @@ class AircraftTypeController extends Controller
                     }
                     return $airline_icao;
                 })
-                ->addColumn('sub_fleet', function ($row) {
-                    $sub_fleet = "-";
 
-                    if (!empty($row->sub_fleet)) {
-                        $sub_fleet = $row->sub_fleet->name;
-
-
-                    }
-                    return $sub_fleet;
-                })
                 ->addColumn('count', function ($row) {
                     $count = Aircraft::where('aircraft_type_id', $row->id)->count();
                     return $count;
                 })
+
+                ->addColumn('body_type', function ($row) {
+                    return $row->body_type ?: '-';
+                })
+
                 ->addColumn('action', function ($row) {
                     $canEdit = \Auth::user()->can('Aircraft Type Edit');
                     $canDelete = \Auth::user()->can('Aircraft Type Delete');
@@ -104,7 +100,7 @@ class AircraftTypeController extends Controller
 
                     return $buttons ?: '-';
                 })
-                ->rawColumns(['airline','icao', 'airline_iata', 'airline_icao', 'sub_fleet', 'action'])
+                ->rawColumns(['airline','icao', 'airline_iata', 'airline_icao', 'body_type', 'action'])
                 ->make(true);
         }
 

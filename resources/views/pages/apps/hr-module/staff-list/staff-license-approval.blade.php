@@ -11,14 +11,14 @@
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
-            @if (\Auth::user()->type === 'admin')
+             @can('staff-list-license-approvals-create')
                 <div class="row">
                     <div class="col">
                         <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
                         </button>
                     </div>
                 </div>
-            @endif
+            @endcan
             <div class="data-table table-responsive  ">
                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable">
                     <thead class="text-center">
@@ -28,13 +28,9 @@
                             <th class="align-middle px-5">Abbr</th>
                             <th class="align-middle px-5">DOI</th>
                             <th class="align-middle px-5">DEX</th>
-                            @if (\Auth::user()->type === 'admin')
-                                <th class="align-middle px-5">Remove</th>
-                            @endif
+                            <th class="align-middle px-5">Remove</th>
                             <th class="align-middle px-5">Status</th>
-                            @if (\Auth::user()->type === 'admin')
-                                <th class="align-middle px-5">Actions</th>
-                            @endif
+                            <th class="align-middle px-5">Actions</th>
                             <th class="align-middle px-5">Upload</th>
                             <th class="align-middle px-5">Created</th>
                             <th class="align-middle px-5">Updated</th>
