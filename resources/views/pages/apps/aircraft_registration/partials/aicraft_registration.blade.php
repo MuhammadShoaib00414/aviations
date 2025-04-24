@@ -45,7 +45,7 @@
 
             <div class="col-lg-8 col-sm-6 mt-2">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
+                    <button type="button" class="submitButton mt-0 submitButton-red me-3 bulk-delete-btn" >
                         Delete
                     </button>
                     <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-125px"
@@ -99,7 +99,7 @@
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">HEX Code</th>
-                        <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Type</th>
+                        <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Type</th>
                         <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Airline</th>
                         <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Configuration</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
@@ -119,7 +119,6 @@
                         <th nowrap="nowrap" class="px-5">IATA</th>
                         <th nowrap="nowrap" class="px-5">ICAO</th>
                         <th nowrap="nowrap" class="px-5">Subfleet</th>
-                        <th nowrap="nowrap" class="px-5">Link</th>
                         <th nowrap="nowrap" class="px-5">Name</th>
                         <th nowrap="nowrap" class="px-5">IATA</th>
                         <th nowrap="nowrap" class="px-5">ICAO</th>

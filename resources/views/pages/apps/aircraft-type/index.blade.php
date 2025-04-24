@@ -551,12 +551,10 @@
                             "orderable": true,
                         },
                         {
-                            "data": "iata_name",
-                            "orderable": true,
+                            data: 'iata'
                         },
                         {
-                            "data": "icao",
-                            "orderable": true,
+                            data: 'icao'
                         },
                         {
                             "data": "sub_fleet",

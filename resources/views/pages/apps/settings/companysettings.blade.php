@@ -14,6 +14,8 @@
         margin-top: 20px;
     }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/css/countrySelect.min.css">
+
 <!-- Flash Message -->
 @if (session('success'))
     <div class="alert alert-success">
@@ -25,6 +27,7 @@
     <!-- Initial message rendering if available -->
 </div>
 
+
 <div class="container mt-5">
     <div class="row">
         <div class="col-1 pe-0 align-self-center text-nowrap">Upload Logo</div>
@@ -35,6 +38,29 @@
         </div>
     </div>
 </div>
+
+<form id="client-config-form">
+    @csrf
+
+    <label for="company_name">Company Name</label>
+    <input type="text" name="company_name" id="company_name" value="{{ old('company_name', $logo->company_name ?? '') }}" />
+
+    {{-- <label for="country_selector">Country</label>
+    <input type="text" id="country_selector" name="country_selector" />
+
+    <input type="hidden" name="country_name" id="country_name">
+    <input type="hidden" name="country_code" id="country_code"> --}}
+
+    <button type="submit">Save</button>
+</form>
+
+<div id="response-message" style="margin-top: 10px; color: green;"></div>
+
+
+<form action="">
+    <label for="country_selector">Country:</label>
+    <input type="text" id="country_selector">
+</form>
 
 <!-- Image Editor Modal -->
 <div id="imageEditorModal" class="modal fade" tabindex="-1" aria-hidden="true">
@@ -69,10 +95,65 @@
         </div>
     </div>
 </div>
-
 <!-- Bootstrap JS and Cropper.js -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+@push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/js/countrySelect.min.js"></script>
+
+    <script>
+        $("#country_selector").countrySelect({
+            defaultCountry: "{{ strtolower($logo->country_code) }}"
+        });
+
+        $('#country_selector').on('change', function() {
+            let countryData = $("#country_selector").countrySelect("getSelectedCountryData");
+
+            let countryName = countryData.name;
+            let countryCode = countryData.iso2.toUpperCase(); // Optional: uppercase like 'GB'
+            console.log(countryCode,countryName)
+            $.ajax({
+                url: '{{ route('client.config.update.country') }}',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    country_name: countryName,
+                    country_code: countryCode
+                },
+                success: function(response) {
+                    window.location.href = window.location.pathname +
+                                    '#Companysettings';
+                                window.location.reload();
+                    console.log("Saved to client_configurations:", response);
+                }
+            });
+        });
+
+         // Submit via AJAX
+    $('#client-config-form').on('submit', function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: "{{ route('client.config.update.company') }}",
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                company_name: $('#company_name').val(),
+            },
+            success: function (response) {
+                $('#flash-message-container').html(response.flasher);
+                // $('#response-message').text(response.message).css('color', 'green');
+            },
+            error: function (xhr) {
+                $('#response-message').text('Something went wrong.').css('color', 'red');
+            }
+        });
+    });
+        
+    </script>
+@endpush
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const fileInput = document.getElementById('fileInput');

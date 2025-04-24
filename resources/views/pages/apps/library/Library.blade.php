@@ -27,7 +27,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
-                    GSRM
+                    {{$logo->company_name}}
                 </a>
             </li>
         @endcan
@@ -768,6 +768,20 @@
                 var formData = new FormData();
                 formData.append('document', documentFile);
                 formData.append('library_id', library_id);
+
+                if (!documentFile) {
+                    alert('Please select a file first.');
+                    return;
+                }
+
+                const allowedType = 'application/pdf';
+                const allowedExt = /\.pdf$/i;
+
+                if (documentFile.type !== allowedType || !allowedExt.test(documentFile.name)) {
+                    alert('❌ Only PDF files are allowed.');
+                    $('#document').val(''); // reset input
+                    return;
+                }
 
                 $.ajax({
                     type: 'POST',

@@ -64,11 +64,48 @@ class ClientconfigrationController extends Controller
         'message' => 'Image saved successfully!',
         'imagePath' => asset($publicPath), // Full public URL
     ]);
-
-        // return response()->json([
-        //     'success' => true,
-        //     'message' => 'Image saved successfully!',
-        //     'imagePath' => asset($publicPath), // Full public URL
-        // ]);
     }
+
+    public function updateCountry(Request $request)
+{
+    // dd($request->all());
+    $request->validate([
+        'country_name' => 'required|string|max:255',
+        'country_code' => 'required|string|max:5'
+    ]);
+
+    $config = ClientConfiguration::first();
+    if (!$config) {
+        $config = new ClientConfiguration();
+    }
+
+    $config->country_name = $request->country_name;
+    $config->country_code = strtoupper($request->country_code);
+    $config->save();
+
+    session()->flash('success', 'Country saved!');
+    return response()->json([
+        'success' => true,
+        'message' => 'Country saved'
+    ]);
+}
+public function updateCompany(Request $request)
+{
+    $request->validate([
+        'company_name' => 'required|string|max:255',
+    ]);
+    $config = ClientConfiguration::first(); // or use condition
+    if (!$config) {
+        $config = new ClientConfiguration();
+    }
+    $config->company_name = $request->company_name;
+    $config->save();
+
+    Flasher::addSuccess("Company Name Update Successfully");
+
+    return response()->json([
+        'status' => true,
+        'flasher' => Flasher::render(),
+    ]);
+}
 }

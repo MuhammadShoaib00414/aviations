@@ -45,6 +45,9 @@
     </div>
 </form>
 <script>
+    localStorage.removeItem('inactivityExpired');
+</script>
+<script>
     document.getElementById('last_visited').value = sessionStorage.getItem('lastVisited') ?? '';
     console.log(sessionStorage.getItem('lastVisited'));
     (function() {

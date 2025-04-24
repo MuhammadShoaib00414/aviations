@@ -114,7 +114,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
+                        <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
                         <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
                         </th>
@@ -139,7 +139,6 @@
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                         <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Link</th>
                         <th class="text-center align-middle px-5 text-nowrap">Name</th>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
@@ -154,11 +153,48 @@
         </div>
 
         <div class="tab-pane fade" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">
+
+            <div class="row mt-2">
+                <div class="col-lg-12 col-sm-6 mt-1 m-t-1 ">
+                    <div class="d-flex justify-content-end exportBtns">
+
+                        <button type="button" class="submitButton mt-0 submitButton-red bulk-operator-btn me-3" >
+                            Delete
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                             data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table class="table mt-4 align-middle tableStandard"
                        id="kt_table_other_operator">
                     <thead class="text-center">
                     <tr>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAllOperator"> Sel</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
@@ -182,7 +218,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email
                             Forwarding
                         </th>
-                        {{-- <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th> --}}
+                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                     </tr>
                     <tr>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
@@ -1187,9 +1223,6 @@
                                 return data ? data : "-";
                             }
                         },
-                        {
-                            data: 'link'
-                        },
 
                         {
                             data: "airline_name",
@@ -1616,7 +1649,20 @@
                     },
 
                     ajax: "{{ route('admin.airport-aircraft_operator.index', ['id' => $id]) }}",
-                    columns: [{
+                    columns: [
+
+                    {
+                        "data": null,
+                        "orderable": false,
+                        "searchable": false,
+                        "class": "text-center",
+                        "render": function(data, type, row) {
+                            return '<input type="checkbox" class="rowCheckbox" data-id="' + row.id +
+                                '">';
+                        }
+                    },
+
+                    {
                         data: 'DT_RowIndex',
                         searchable: false,
                         orderable: false,
@@ -1779,6 +1825,50 @@
                             }
                         },
 
+                        {
+                            "data": null,
+                            "class": "text-nowrap px-5",
+                            "orderable": false,
+                            "searchable": false,
+                            "render": function(data, type, row) {
+                                var editBtnId = 'editBtn_' + row.id;
+                                var deleteBtnId = 'deleteBtn_' + row.id;
+
+                                var action = '';
+
+                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
+                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
+                                var showFlight = @json(auth()->user()->can('Show Flight View'));
+                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+
+                                if (showFlight) {
+                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row
+                                            .id +
+                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                }
+
+                                if (canEdit) {
+                                    action += '<button id="' + editBtnId +
+                                        '" class="editBtn w-50px" onclick="editAircraftreg(' + row.id +
+                                        ')">Edit</button>';
+                                }
+
+                                if (view) {
+                                    action +=
+                                        '<button type="button" class="greenBtn w-50px">View</button>';
+                                }
+
+                                if (canDelete) {
+                                    action += '<button id="' + deleteBtnId +
+                                        '" class="deleteBtn delAircraftBtn rounded-end" data-id="' + row.id +
+                                        '">Remove</button>';
+                                }
+
+                                return action;
+
+                            }
+                        }
+
                         // { data: 'actions' },
                     ],
                     // order: [[1, 'ASC']]
@@ -1791,6 +1881,47 @@
                 // $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
                 aircraftRegTable.fixedHeader.adjust();
             }
+
+            // For Aircraft Operator
+            $('#selectAllOperator').off('change').on('change', function() {
+                const isChecked = $(this).prop('checked');
+                $('.rowCheckbox').prop('checked', isChecked);
+            });
+
+            // For Bulk Operator Delete
+            $('.bulk-operator-btn').on('click', function() {
+                var selectedIds = [];
+                $('.rowCheckbox:checked').each(function() {
+                    selectedIds.push($(this).data('id'));
+                });
+
+                if (selectedIds.length > 0) {
+                    if (confirm('Are you sure you want to delete the selected records?')) {
+                        $.ajax({
+                            url: '/aircraft-bulk-delete',
+                            type: "GET",
+                            data: {
+                                ids: selectedIds // Send selected IDs
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    $('#kt_table_other_operator').DataTable().ajax
+                                        .reload();
+                                    $('#flash-message-container').html(response.flasher);
+                                } else {
+                                    alert("Failed to delete records.");
+                                }
+                            },
+                            error: function(xhr) {
+                                alert("An error occurred: " + xhr.responseText);
+                            }
+                        });
+                    }
+                } else {
+                    alert('No rows selected for deletion.');
+                }
+
+            });
 
             // For Edit Aircraft Registration
             function editAircraftreg(id) {

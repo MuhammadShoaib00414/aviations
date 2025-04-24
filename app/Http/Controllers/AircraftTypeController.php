@@ -20,12 +20,34 @@ class AircraftTypeController extends Controller
      */
     public function index(Request $request)
     {
-        $data = AircraftType:: orderBy('id','DESC')->get();
+        $data = AircraftType:: orderBy('id', 'DESC')->get();
 
         if ($request->ajax()) {
-            $data = AircraftType::orderBy('id','DESC')->get();
+            $data = AircraftType::orderBy('id', 'DESC')->get();
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->editColumn('iata', function ($row) {
+                    return $row->iata_name ?: '-';
+                })
+                ->editColumn('icao', function ($row) {
+                    $icao = $row->icao;
+
+                    if (!$icao) {
+                        return '-';
+                    }
+
+                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+
+                    return $icao . '
+                            <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                                <i class="fas fa-plane-departure text-success"></i>
+                            </a>
+                            <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                                <i class="fas fa-tachometer-alt text-primary"></i>
+                            </a>
+                        ';
+                })
                 ->addColumn('airline', function ($row) {
                     $airline = "-";
                     if (!empty($row->airline)) {
@@ -57,11 +79,10 @@ class AircraftTypeController extends Controller
                     }
                     return $sub_fleet;
                 })
-                ->addColumn('count', function($row) {
+                ->addColumn('count', function ($row) {
                     $count = Aircraft::where('aircraft_type_id', $row->id)->count();
                     return $count;
                 })
-
                 ->addColumn('action', function ($row) {
                     $canEdit = \Auth::user()->can('Aircraft Type Edit');
                     $canDelete = \Auth::user()->can('Aircraft Type Delete');
@@ -74,15 +95,6 @@ class AircraftTypeController extends Controller
                             $row->id . ')">Edit</button>';
                     }
 
-                    if (!empty($row->icao)) {
-                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
-                        $buttons .= '<a href="' . $url . '" target="_blank" class=""><button class="greenBtn"> Aircraft Detail </button></a>';
-
-                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
-                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="" title="View on Eurocontrol"><button class="blueBtn">Aircraft Performance
-                            </button></a>';
-                    }
-
                     if ($canDelete) {
                         $buttons .= '<button id="deleteBtn_' . $row->id .
                             '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
@@ -90,38 +102,29 @@ class AircraftTypeController extends Controller
                     }
 
 
-//                        $url = 'https://skybrary.aero/aircraft/' . urlencode($row->icao);
-//                        $buttons .= '<a href="' . $url . '" target="_blank" class="btn btn-sm btn-info mx-1">Aircraft Detail</a>';
-//
-//                        $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $row->icao;
-//                        $buttons .= '<a href="' . $eurocontrolUrl . '" target="_blank" class="btn btn-sm btn-primary mx-1" title="View on Eurocontrol">Aircraft Performance</a>';
-
-
                     return $buttons ?: '-';
                 })
-
-                ->rawColumns(['airline','airline_iata','airline_icao','sub_fleet','action'])
+                ->rawColumns(['airline','icao', 'airline_iata', 'airline_icao', 'sub_fleet', 'action'])
                 ->make(true);
         }
 
-        $airlines = Airline::select('id','name','iata','icao')->get();
-        $master_aircraft_types = MasterAircraftType::select('id','name','iata','icao')->get();
-        $sub_fleets = SubFleet::select('id','name')->get();
+        $airlines = Airline::select('id', 'name', 'iata', 'icao')->get();
+        $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
+        $sub_fleets = SubFleet::select('id', 'name')->get();
         $canEdit = \Auth::user()->can('Aircraft Type Edit');
         $canDelete = \Auth::user()->can('Aircraft Type Delete');
 
 
-        $data   =   [
-            'airlines'  =>  $airlines,
+        $data = [
+            'airlines' => $airlines,
             'master_aircraft_types' => $master_aircraft_types,
-             'sub_fleets'    =>  $sub_fleets,
-             'canEdit'=> $canEdit,
-             'canDelete'=> $canDelete,
+            'sub_fleets' => $sub_fleets,
+            'canEdit' => $canEdit,
+            'canDelete' => $canDelete,
         ];
 
-        return view('pages.apps.aircraft-type.index',$data);
+        return view('pages.apps.aircraft-type.index', $data);
     }
-
 
 
     public function masterAircraftTypeDetails(Request $request)
@@ -141,11 +144,11 @@ class AircraftTypeController extends Controller
 
         // Get SubFleet based on airline_id
         $edit_id = "";
-        $ac = AircraftType::select('sub_fleet_id')->where('id',$request->edit_id)->first();
+        $ac = AircraftType::select('sub_fleet_id')->where('id', $request->edit_id)->first();
         if (!empty($ac)) {
             $edit_id = $ac->sub_fleet_id;
         }
-        $sub_fleets =  SubFleet::where('airline_id',$request->airline_id)->get();
+        $sub_fleets = SubFleet::where('airline_id', $request->airline_id)->get();
         $response = "<option selected disabled value=''>Select Sub Fleet</option>";
         if (isset($sub_fleets) && count($sub_fleets) > 0) {
             foreach ($sub_fleets as $key => $sub_fleet) {
@@ -153,7 +156,7 @@ class AircraftTypeController extends Controller
                 if ($edit_id == $sub_fleet->id) {
                     $sltd = "selected";
                 }
-                $response .= "<option $sltd value='".$sub_fleet->id."'>".$sub_fleet->name  ."</option>";
+                $response .= "<option $sltd value='" . $sub_fleet->id . "'>" . $sub_fleet->name . "</option>";
             }
         }
 
@@ -170,12 +173,12 @@ class AircraftTypeController extends Controller
     public function subFleetSave(Request $request)
     {
         $sf = SubFleet::create([
-            'airline_id'  =>  $request->airline_id,
-            'name'  =>  $request->sub_fleet_name,
-            'created_by'    =>  auth()->user()->id??0,
+            'airline_id' => $request->airline_id,
+            'name' => $request->sub_fleet_name,
+            'created_by' => auth()->user()->id ?? 0,
         ]);
 
-        $sub_fleets =  SubFleet::where('airline_id',$request->airline_id)->get();
+        $sub_fleets = SubFleet::where('airline_id', $request->airline_id)->get();
         $response = "<option selected disabled value=''>Select Sub Fleet</option>";
         if (isset($sub_fleets) && count($sub_fleets) > 0) {
             foreach ($sub_fleets as $key => $sub_fleet) {
@@ -183,7 +186,7 @@ class AircraftTypeController extends Controller
                 if ($sf->id == $sub_fleet->id) {
                     $sltd = "selected";
                 }
-                $response .= "<option $sltd  value='".$sub_fleet->id."'>".$sub_fleet->name  ."</option>";
+                $response .= "<option $sltd  value='" . $sub_fleet->id . "'>" . $sub_fleet->name . "</option>";
             }
         }
         return $response;
@@ -196,8 +199,8 @@ class AircraftTypeController extends Controller
 
         try {
             $validatedData = $request->validate([
-                'airline_id'    =>  'required',
-                'aircraft_type_master_id'    =>  'required',
+                'airline_id' => 'required',
+                'aircraft_type_master_id' => 'required',
                 'name' => 'required|string',
                 'iata' => 'required|string',
                 'icao' => 'required|string',
@@ -228,12 +231,12 @@ class AircraftTypeController extends Controller
             $aircraft_type->save();
 
             $sub_fleet = SubFleet::create([
-                'airline_id'  =>  $request->airline_id,
-                'name'  =>  $request->sub_fleet_name,
-                'created_by'    =>  auth()->user()->id??0,
+                'airline_id' => $request->airline_id,
+                'name' => $request->sub_fleet_name,
+                'created_by' => auth()->user()->id ?? 0,
             ]);
 
-            AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
+            AircraftType::where('id', $aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
 
             Flasher::addSuccess('Aircraft type successfully created!');
             $response = [
@@ -258,52 +261,52 @@ class AircraftTypeController extends Controller
         }
     }
 
-    public function update(Request $request,$id)
+    public function update(Request $request, $id)
     {
 //           dd($request->all());
 
-            $aircraft_type = AircraftType::findOrFail($id);
-            $aircraft_type->name = $request->name;
-            $aircraft_type->airline_id = $request->airline_id;
-            $aircraft_type->aircraft_type_master_id = $request->aircraft_type_master_id;
-            $aircraft_type->iata_name = $request->iata;
-            $aircraft_type->icao = $request->icao;
-            $aircraft_type->sub_fleet_id = $request->sub_fleet_id;
-            $aircraft_type->config_a = $request->f;
-            $aircraft_type->config_c = $request->c;
-            $aircraft_type->config_w = $request->w;
-            $aircraft_type->config_y = $request->y;
-            $aircraft_type->min_ccm = $request->ccmMin;
-            $aircraft_type->policy_ccm = $request->ccmPolicy;
-            $aircraft_type->min_fcm = $request->fcmMin;
-            $aircraft_type->policy_fcm = $request->fcmPolicy;
-            $aircraft_type->crew = $request->crew;
-            $aircraft_type->passenger = $request->passenger;
-            $aircraft_type->speed = $request->speed;
-            $aircraft_type->ceiling = $request->ceiling;
-            $aircraft_type->range = $request->range;
-            $aircraft_type->mtow = $request->mtow;
-            $aircraft_type->landing_weight = $request->landing_weight;
-            $aircraft_type->save();
+        $aircraft_type = AircraftType::findOrFail($id);
+        $aircraft_type->name = $request->name;
+        $aircraft_type->airline_id = $request->airline_id;
+        $aircraft_type->aircraft_type_master_id = $request->aircraft_type_master_id;
+        $aircraft_type->iata_name = $request->iata;
+        $aircraft_type->icao = $request->icao;
+        $aircraft_type->sub_fleet_id = $request->sub_fleet_id;
+        $aircraft_type->config_a = $request->f;
+        $aircraft_type->config_c = $request->c;
+        $aircraft_type->config_w = $request->w;
+        $aircraft_type->config_y = $request->y;
+        $aircraft_type->min_ccm = $request->ccmMin;
+        $aircraft_type->policy_ccm = $request->ccmPolicy;
+        $aircraft_type->min_fcm = $request->fcmMin;
+        $aircraft_type->policy_fcm = $request->fcmPolicy;
+        $aircraft_type->crew = $request->crew;
+        $aircraft_type->passenger = $request->passenger;
+        $aircraft_type->speed = $request->speed;
+        $aircraft_type->ceiling = $request->ceiling;
+        $aircraft_type->range = $request->range;
+        $aircraft_type->mtow = $request->mtow;
+        $aircraft_type->landing_weight = $request->landing_weight;
+        $aircraft_type->save();
 
 
-             if($request->sub_fleet_id == null){
-                $sub_fleet = SubFleet::create([
-                    'airline_id'  =>  $request->airline_id,
-                    'name'  =>  $request->sub_fleet_name,
-                    'created_by'    =>  auth()->user()->id??0,
-                ]);
-                AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
-            }else{
-                $subfleet = SubFleet::findOrFail($request->sub_fleet_id);
-                $subfleetname = $request->sub_fleet_name;
-                if ($subfleetname == null) {
-                    $subfleet->name = $subfleet->name;
-                } else {
-                    $subfleet->name = $subfleetname;
-                }
-                $subfleet->save();
+        if ($request->sub_fleet_id == null) {
+            $sub_fleet = SubFleet::create([
+                'airline_id' => $request->airline_id,
+                'name' => $request->sub_fleet_name,
+                'created_by' => auth()->user()->id ?? 0,
+            ]);
+            AircraftType::where('id', $aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
+        } else {
+            $subfleet = SubFleet::findOrFail($request->sub_fleet_id);
+            $subfleetname = $request->sub_fleet_name;
+            if ($subfleetname == null) {
+                $subfleet->name = $subfleet->name;
+            } else {
+                $subfleet->name = $subfleetname;
             }
+            $subfleet->save();
+        }
 
 //        AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
 
