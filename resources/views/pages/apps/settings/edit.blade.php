@@ -72,7 +72,7 @@
                         class="input rounded w-225px" required>
                 </div>
             </div>
-            <div class="col-lg-4 col-sm-6 mt-3">
+            <div class="col-lg-5 col-sm-6 mt-3">
                 <div class="d-flex justify-content-end align-items-center">
                 <div class="d-flex">
                     <label class="w-85px text-end pe-3">Select Role</label>
@@ -5597,7 +5597,7 @@
     </form>
 
     @push('scripts')
-        
+
         <script>
             document.addEventListener("DOMContentLoaded", function () {
     const leftPanel = document.querySelector(".sticky-left-panel");
@@ -5653,7 +5653,7 @@ $(function () {
                 // Update position number
                 $(this).find("td:first").text(index + 1);
                 $(this).find('input[type="number"]').val(index + 1);
-                
+
                 // Get title and convert to ID format
                 const title = $(this).find("input[type='hidden']").val().trim();
                 const sectionId = title
@@ -5662,9 +5662,9 @@ $(function () {
                     .trim()
                     .replace(/[^a-z0-9]+/g, '_')
                     .replace(/^_+|_+$/g, '');
-                    
+
                     const card = $("#" + sectionId);
-                    
+
                     if (card.length) {
                     dashboardContainer.append(card.detach());
                 } else {

@@ -150,12 +150,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
-                    <div class="d-flex">
-
-                        <button id="actionBtn" onclick="Aircrafttype_save()"
-                            class="submitButton submitButton-green w-100"></button>
-                    </div>
+                <div class="modal-footer py-4">
+                    <button id="actionBtn" onclick="Aircrafttype_save()"
+                    class="submitButton h-30px submitButton-green float-end me-0">Save</button>
                 </div>
             </div>
         </div>

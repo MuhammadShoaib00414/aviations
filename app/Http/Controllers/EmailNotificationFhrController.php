@@ -39,7 +39,7 @@ class EmailNotificationFhrController extends Controller
                         return $row->airline && isset($row->airline->picture)
                         ? '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->airline_id]) . '">
                             <img src="' . asset('storage/airline_img/' . $row->airline->picture) . '" width="100px" data-bs-toggle="tooltip" data-bs-placement="right"
-                                        data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '">
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->airline->name . '">
                           </a>'
                         : 'N/A';
                                         }
@@ -143,7 +143,7 @@ class EmailNotificationFhrController extends Controller
                 ]);
             }
         }
-    
+
         Flasher::addSuccess('FHR created successfully!');
         return response()->json([
             'flasher' => Flasher::render(),
