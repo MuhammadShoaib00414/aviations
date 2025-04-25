@@ -367,6 +367,8 @@ class LibraryController extends Controller
                 'employee_id' => 'nullable|array',
                 'id' => 'nullable|integer',
             ]);
+            $validatedData['location'] = array_filter($validatedData['location'], fn($id) => is_numeric($id));
+
 
             // Prepare the library data
             $libraryData = [

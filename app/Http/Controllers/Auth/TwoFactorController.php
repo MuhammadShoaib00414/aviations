@@ -57,8 +57,9 @@ class TwoFactorController extends Controller
             $fingerprint = $fingerprintdata['fingerprint'];
             // Check if this fingerprint already exists for the current user
             $existingDevice = UserDevice::where('user_id', auth()->id())
-                ->where('device_fingerprint', $fingerprint)
-                ->first();
+            ->where('device_fingerprint', $fingerprint)
+            ->whereNull('deleted_at')
+            ->first();
 
             if ($existingDevice) {
                 if ($existingDevice->device_approved) {
