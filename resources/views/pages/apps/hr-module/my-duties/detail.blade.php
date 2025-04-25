@@ -22,6 +22,27 @@
             .arrow-rotated {
                 transform: rotate(90deg);
                 /* ← left */
+                stroke: red
+            }
+
+            .grid-container {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                /* Default: <1100px */
+                gap: 5px;
+            }
+
+            @media (min-width: 1400px) {
+                .grid-container {
+                    grid-template-columns: repeat(7, 1fr);
+                    /* ≥1100px */
+                }
+            }
+
+            .highlight-box {
+                background: #e2e2f7;
+                border-radius: 5px;
+                transition: background 0.3s ease;
             }
 
 
@@ -49,6 +70,10 @@
             .dayOff {
                 background: rgb(240, 166, 64);
                 border: 2px solid rgb(255, 149, 0);
+            }
+
+            .w-140px {
+                width: 140px;
             }
 
             .card {
@@ -355,16 +380,16 @@
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                     data-bs-toggle="tab" id="service_sla" href="#Last7Days" aria-selected="false" role="tab"
                     tabindex="-1">
-                    Last 7 Days</button>
+                    Last 4 weeks</button>
             </li>
-            <li class="nav-item-inner px-0" role="presentation">
+            {{-- <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                     data-bs-toggle="tab" id="report_tab" href="#Last15Days" aria-selected="false" role="tab"
                     tabindex="-1">
                     Last 15 Days
                 </button>
-            </li>
+            </li> --}}
         </ul>
     </div>
 
@@ -373,12 +398,12 @@
             aria-labelledby="flightsTab-tab">
             <div class="row mb-5">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="mt-5 ms-2">2025-04-24 Thursday</h5>
-                    <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start time
+                    <h5 class="mt-5 ms-2 mt-5 ms-2 fs-xxl-6 fs-lg-7">2025-04-24 Thursday</h5>
+                    <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                            time
                             03:00
                         </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                             06:00</span></div>
-
                 </div>
                 <div class="col-lg-2 col-sm-6 my-5">
                     <div class="card position-relative p-0 text-light CKIN text-light">
@@ -390,7 +415,8 @@
                             </div>
                             <p class="mb-2  text-nowrap text-center">BA 905</p>
                             <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
+                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                    Time</span>
                                 13:40 - 16:50
                             </p>
                             <p class="mb-2 fs-8 text-nowrap"><span
@@ -413,7 +439,8 @@
                             </div>
                             <p class="mb-2  text-nowrap text-center">BA 905</p>
                             <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
+                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                    Time</span>
                                 17:00 - 18:10
                             </p>
                             <p class="mb-2 fs-8 text-nowrap"><span
@@ -432,7 +459,8 @@
                             <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Office Duty</p>
                             <p class="mb-2  text-nowrap text-center">British Airways</p>
                             <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
+                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                    Time</span>
                                 19:00 - 19:50
                             </p>
                             <p class="mb-2 fs-8 text-nowrap"><span
@@ -451,7 +479,8 @@
                             <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
                             <p class="mb-2  text-nowrap text-center">British Airways</p>
                             <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
+                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                    Time</span>
                                 20:12 - 21:30
                             </p>
                             <p class="mb-2 fs-8 text-nowrap"><span
@@ -473,7 +502,8 @@
                             </div>
                             <p class="mb-2  text-nowrap text-center">British Airways</p>
                             <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
+                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                    Time</span>
                                 21:40 - 22:10
                             </p>
                             <p class="mb-2 fs-8 text-nowrap"><span
@@ -496,7 +526,8 @@
                             </div>
                             <p class="mb-2  text-nowrap text-center">BA 905</p>
                             <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
+                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                    Time</span>
                                 22:15 - 23:00
                             </p>
                             <p class="mb-2 fs-8 text-nowrap"><span
@@ -570,15 +601,94 @@
             </div>
         </div>
         <div class="tab-pane fade tableStandard" id="Last7Days" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mt-5 ms-2">2025-04-24 Thursday</h5>
-                        <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
-                                time
-                                03:00
-                            </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
-                                06:00</span><button class="collapse-toggle-btn border-0 bg-transparent ms-3"
+            <div class="week">
+                <h4 class="ms-2 mb-0 mt-5">Week 14</h4>
+                <div class="grid-container">
+
+
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-21 Monday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    08:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:49</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster3" aria-expanded="false"
+                                aria-controls="collapse_roster3">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            04.09hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-22 Tuesday</h5>
+                        <div class="row mb-5">
+                            <div class="col-lg-12 col-sm-2">
+                                <div class="card position-relative p-5 Leave h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">
+                                            Leave
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-23 Wednesday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    07:45
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    22:18</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster2" aria-expanded="false"
+                                aria-controls="collapse_roster2">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            05.33hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-24 Thursday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    03:00
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2 mb-2">End
+                                    Time
+                                    06:00</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
                                 data-bs-toggle="collapse" data-bs-target="#collapse_roster" aria-expanded="false"
                                 aria-controls="collapse_roster">
                                 <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -589,699 +699,24 @@
                                 </svg>
                             </button>
                         </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            30hr</span>
                     </div>
-                </div>
-            </div>
-            <div class="row mb-5 collapse" id="collapse_roster">
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 GATE text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">AI122</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                06:45 - 08:11
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 CKIN text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">AI122</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                10:00 - 11:01
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 10:00 - 11:01
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 LOFO text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">AI122</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                19:00 - 20:30
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Support</p>
-                            <p class="mb-2  text-nowrap text-center">Air India</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                20:00 - 21:07
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                            <p class="mb-2  text-nowrap text-center">Air India</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                20:15 - 21:13
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                            <p class="mb-2  text-nowrap text-center">Air India</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                20:30 - 21:28
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-            </div>
-            <hr>
-            <div class="row">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mt-5 ms-2">2025-04-23 Wednesday</h5>
-                        <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
-                                time
-                                07:45
-                            </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
-                                22:18</span><button class="collapse-toggle-btn border-0 bg-transparent ms-3"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster2" aria-expanded="false"
-                                aria-controls="collapse_roster2">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button></div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mb-5 collapse" id="collapse_roster2">
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">BA128</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                07:45 - 08:59
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 07:45 - 08:59
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                            <p class="mb-2  text-nowrap text-center">British Airways</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                09:45 - 10:41
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 09:45 - 10:41
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 LOFO text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">BA128</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                12:15 - 13:43
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 TKTG text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">BA128</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                14:00 - 14:54
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 14:00 - 14:54
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                            <p class="mb-2  text-nowrap text-center">British Airways</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                15:45 - 16:32
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                            <p class="mb-2  text-nowrap text-center">British Airways</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                18:45 - 19:47
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 18:45 - 19:47
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 CKIN text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">BA844</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                21:30 - 22:18
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-            </div>
-            <hr>
-            <div class="row mb-5">
-                <h5 class="mt-5 ms-2">2025-04-22 Tuesday</h5>
-                <div class="col-lg-12 col-sm-2 my-5">
-                    <div class="card position-relative p-5 Leave h-25px">
-                        <div class="card-details h-100 d-grid">
-                            <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">Leave</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <hr>
-            <div class="row">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mt-5 ms-2">2025-04-21 Monday</h5>
-                        <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
-                                time
-                                08:15
-                            </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
-                                21:49</span><button class="collapse-toggle-btn border-0 bg-transparent ms-3"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster3" aria-expanded="false"
-                                aria-controls="collapse_roster3">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button></div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mb-5 collapse" id="collapse_roster3">
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                            <p class="mb-2  text-nowrap text-center">EgyptAir</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                08:15 - 09:25
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                            <p class="mb-2  text-nowrap text-center">EgyptAir</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                08:30 - 09:55
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 08:30 - 09:55
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 LOFO text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS307</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                11:15 - 12:36
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                            <p class="mb-2  text-nowrap text-center">EgyptAir</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                12:15 - 13:05
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 GATE text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS356</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                15:00 - 15:46
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                            <p class="mb-2  text-nowrap text-center">EgyptAir</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                21:00 - 21:49
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 21:00 - 21:49
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-            </div>
-            <hr>
-            <div class="row mb-5">
-                <h5 class="mt-5 ms-2">2025-04-20 Sunday</h5>
-                <div class="col-lg-12 col-sm-2 my-5">
-                    <div class="card position-relative p-5 dayOff h-25px">
-                        <div class="card-details h-100 d-grid">
-                            <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">Day Off</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <hr>
-            <div class="row">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mt-5 ms-2">2025-04-19 Saturday</h5>
-                        <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
-                                time
-                                06:15
-                            </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
-                                21:16</span><button class="collapse-toggle-btn border-0 bg-transparent ms-3"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster4" aria-expanded="false"
-                                aria-controls="collapse_roster4">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button></div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mb-5 collapse" id="collapse_roster4">
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 SECS text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS220</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                06:15 - 07:35
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 TRC text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS220</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                13:00 - 14:04
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 SPVR text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS340</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                14:00 - 15:17
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 ADMN text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS149</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                16:45 - 17:42
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 CKIN text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS777</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                18:00 - 19:24
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                            <p class="mb-2  text-nowrap text-center">EgyptAir</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                18:15 - 19:21
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                            <p class="mb-2  text-nowrap text-center">EgyptAir</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                19:00 - 19:46
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                            <p class="mb-2  text-nowrap text-center">EgyptAir</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                20:00 - 21:09
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 20:00 - 21:09
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 LOFO text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
-                            </div>
-                            <p class="mb-2  text-nowrap text-center">MS993</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                20:15 - 21:16
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-            </div>
-            <hr>
-            <div class="row">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mt-5 ms-2">2025-04-18 Friday</h5>
-                        <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
-                                time
-                                06:15
-                            </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
-                                23:44</span><button class="collapse-toggle-btn border-0 bg-transparent ms-3"
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-25 Friday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    06:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    23:44</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
                                 data-bs-toggle="collapse" data-bs-target="#collapse_roster5" aria-expanded="false"
                                 aria-controls="collapse_roster5">
                                 <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -1290,161 +725,3833 @@
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
                                 </svg>
-                            </button></div>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            06.59hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-26 Saturday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    16:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:16</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster4" aria-expanded="false"
+                                aria-controls="collapse_roster4">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            07.31hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-27 Sunday</h5>
+                        <div class="row mb-5">
+                            <div class="col-lg-12 col-sm-2">
+                                <div class="card position-relative p-5 dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">
+                                            Day
+                                            Off
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 
+                  
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">AI122</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:45 - 08:11
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">AI122</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    10:00 - 11:01
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 10:00 - 11:01
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">AI122</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    19:00 - 20:30
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Support</p>
+                                <p class="mb-2  text-nowrap text-center">Air India</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:00 - 21:07
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">Air India</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:15 - 21:13
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
+                                <p class="mb-2  text-nowrap text-center">Air India</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:30 - 21:28
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
                     </div>
                 </div>
+                <div class="row mb-5 collapse" id="collapse_roster2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    07:45 - 08:59
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 07:45 - 08:59
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    09:45 - 10:41
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 09:45 - 10:41
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:43
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TKTG text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 14:54
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 14:00 - 14:54
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:45 - 16:32
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:45 - 19:47
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 18:45 - 19:47
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA844</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:30 - 22:18
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster3">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:15 - 09:25
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:30 - 09:55
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 08:30 - 09:55
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS307</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    11:15 - 12:36
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:05
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS356</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:00 - 15:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:00 - 21:49
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 21:00 - 21:49
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster4">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SECS text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:35
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    13:00 - 14:04
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS340</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 15:17
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS149</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:42
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS777</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:00 - 19:24
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:15 - 19:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    19:00 - 19:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:00 - 21:09
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 20:00 - 21:09
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS993</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:15 - 21:16
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster5">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY275</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY555</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:45 - 09:58
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    10:15 - 11:08
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 10:15 - 11:08
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY463</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:15 - 17:34
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:37
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ASVC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:00 - 23:06
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:30 - 23:44
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
             </div>
-            <div class="row mb-5 collapse" id="collapse_roster5">
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 TRC text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+            <div class="week">
+                <h4 class="ms-2 mb-0 mt-5">Week 13</h4>
+                <div class="grid-container">
+
+
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-14 Monday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    08:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:49</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster9" aria-expanded="false"
+                                aria-controls="collapse_roster9">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            04.09hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-15 Tuesday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    06:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    23:44</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster12" aria-expanded="false"
+                                aria-controls="collapse_roster12">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                        class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                        Hours
+                        04.09hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-16 Wednesday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    07:45
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    22:18</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster8" aria-expanded="false"
+                                aria-controls="collapse_roster8">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            05.33hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-17 Thursday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    03:00
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2 mb-2">End
+                                    Time
+                                    06:00</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster7" aria-expanded="false"
+                                aria-controls="collapse_roster7">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            30hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-18 Friday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    06:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    23:44</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster11" aria-expanded="false"
+                                aria-controls="collapse_roster11">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            06.59hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-19 Saturday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    16:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:16</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster10" aria-expanded="false"
+                                aria-controls="collapse_roster10">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            07.31hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-20 Sunday</h5>
+                        <div class="row mb-5">
+                            <div class="col-lg-12 col-sm-2">
+                                <div class="card position-relative p-5 dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">
+                                            Day
+                                            Off
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
-                            <p class="mb-2  text-nowrap text-center">VY275</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                06:15 - 07:21
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
                         </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
                     </div>
+
+
                 </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 GATE text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+                <div class="row mb-5 collapse" id="collapse_roster7">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">AI122</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:45 - 08:11
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
                             </div>
-                            <p class="mb-2  text-nowrap text-center">VY555</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                08:45 - 09:58
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
                         </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
                     </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                            <p class="mb-2  text-nowrap text-center">Vueling</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                10:15 - 11:08
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> 10:15 - 11:08
-                            </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 ADMN text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">AI122</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    10:00 - 11:01
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 10:00 - 11:01
+                                </p>
                             </div>
-                            <p class="mb-2  text-nowrap text-center">VY463</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                16:15 - 17:34
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
                         </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
                     </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                            <p class="mb-2  text-nowrap text-center">Vueling</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                16:45 - 17:37
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 ASVC text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
-                            <p class="mb-2  text-nowrap text-center">VY737</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                22:00 - 23:06
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
-                        </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 SPVR text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">AI122</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    19:00 - 20:30
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
                             </div>
-                            <p class="mb-2  text-nowrap text-center">VY737</p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned Time</span>
-                                22:30 - 23:44
-                            </p>
-                            <p class="mb-2 fs-8 text-nowrap"><span
-                                    class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
-                                    Time</span> </p>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
                         </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
-                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                            Duty</button>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Support</p>
+                                <p class="mb-2  text-nowrap text-center">Air India</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:00 - 21:07
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">Air India</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:15 - 21:13
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
+                                <p class="mb-2  text-nowrap text-center">Air India</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:30 - 21:28
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
                     </div>
                 </div>
+                <div class="row mb-5 collapse" id="collapse_roster8">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    07:45 - 08:59
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 07:45 - 08:59
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    09:45 - 10:41
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 09:45 - 10:41
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:43
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TKTG text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 14:54
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 14:00 - 14:54
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:45 - 16:32
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:45 - 19:47
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 18:45 - 19:47
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA844</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:30 - 22:18
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster9">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:15 - 09:25
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:30 - 09:55
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 08:30 - 09:55
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS307</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    11:15 - 12:36
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:05
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS356</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:00 - 15:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:00 - 21:49
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 21:00 - 21:49
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster10">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SECS text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:35
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    13:00 - 14:04
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS340</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 15:17
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS149</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:42
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS777</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:00 - 19:24
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:15 - 19:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    19:00 - 19:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:00 - 21:09
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 20:00 - 21:09
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS993</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:15 - 21:16
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster11">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY275</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY555</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:45 - 09:58
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    10:15 - 11:08
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 10:15 - 11:08
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY463</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:15 - 17:34
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:37
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ASVC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:00 - 23:06
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:30 - 23:44
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster12">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:15 - 09:25
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:30 - 09:55
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 08:30 - 09:55
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS307</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    11:15 - 12:36
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:05
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS356</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:00 - 15:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:00 - 21:49
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 21:00 - 21:49
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
             </div>
-            <hr>
+            <div class="week">
+                <h4 class="ms-2 mb-0 mt-5">Week 12</h4>
+                <div class="grid-container">
+
+
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-07 Monday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    08:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:49</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster13" aria-expanded="false"
+                                aria-controls="collapse_roster13">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            04.09hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-08 Tuesday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    06:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    23:44</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster14" aria-expanded="false"
+                                aria-controls="collapse_roster14">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                        class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                        Hours
+                        04.09hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-09 Wednesday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    07:45
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    22:18</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster18" aria-expanded="false"
+                                aria-controls="collapse_roster18">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            05.33hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-10 Thursday</h5>
+                        <div class="col-lg-12 col-sm-2">
+                            <div class="card position-relative p-5 Leave h-25px">
+                                <div class="card-details h-100 d-grid">
+                                    <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">
+                                        Leave
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-11 Friday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    06:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    23:44</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster16" aria-expanded="false"
+                                aria-controls="collapse_roster16">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            06.59hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-12 Saturday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    16:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:16</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster17" aria-expanded="false"
+                                aria-controls="collapse_roster17">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            07.31hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-20 Sunday</h5>
+                        <div class="row mb-5">
+                            <div class="col-lg-12 col-sm-2">
+                                <div class="card position-relative p-5 dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">
+                                            Day
+                                            Off
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster18">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    07:45 - 08:59
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 07:45 - 08:59
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    09:45 - 10:41
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 09:45 - 10:41
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:43
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TKTG text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 14:54
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 14:00 - 14:54
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:45 - 16:32
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:45 - 19:47
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 18:45 - 19:47
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA844</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:30 - 22:18
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster13">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:15 - 09:25
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:30 - 09:55
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 08:30 - 09:55
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS307</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    11:15 - 12:36
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:05
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS356</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:00 - 15:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:00 - 21:49
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 21:00 - 21:49
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster17">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SECS text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:35
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    13:00 - 14:04
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS340</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 15:17
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS149</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:42
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS777</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:00 - 19:24
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:15 - 19:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    19:00 - 19:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:00 - 21:09
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 20:00 - 21:09
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS993</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:15 - 21:16
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster16">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY275</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY555</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:45 - 09:58
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    10:15 - 11:08
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 10:15 - 11:08
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY463</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:15 - 17:34
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:37
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ASVC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:00 - 23:06
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:30 - 23:44
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster14">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:15 - 09:25
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:30 - 09:55
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 08:30 - 09:55
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS307</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    11:15 - 12:36
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:05
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS356</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:00 - 15:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:00 - 21:49
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 21:00 - 21:49
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+
+            <div class="week">
+                <h4 class="ms-2 mb-0 mt-5">Week 11</h4>
+                <div class="grid-container">
+
+
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-03-31 Monday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    08:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:49</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster15" aria-expanded="false"
+                                aria-controls="collapse_roster15">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            04.09hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-01 Tuesday</h5>
+                        <div class="col-lg-12 col-sm-2">
+                            <div class="card position-relative p-5 Leave h-25px">
+                                <div class="card-details h-100 d-grid">
+                                    <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">
+                                        Leave
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-02 Wednesday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    07:45
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    22:18</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster20" aria-expanded="false"
+                                aria-controls="collapse_roster20">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            05.33hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-03 Thursday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    06:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    23:44</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster19" aria-expanded="false"
+                                aria-controls="collapse_roster19">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                        class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                        Hours
+                        04.09hr</span>
+                     
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-04 Friday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    06:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    23:44</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster21" aria-expanded="false"
+                                aria-controls="collapse_roster21">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            06.59hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-12 Saturday</h5>
+                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span
+                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
+                                    Time
+                                    16:15
+                                </span><span
+                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
+                                    Time
+                                    21:16</span>
+                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
+                                data-bs-toggle="collapse" data-bs-target="#collapse_roster22" aria-expanded="false"
+                                aria-controls="collapse_roster22">
+                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="collapse-icon h-25px transition-arrow arrow-default">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
+                            Hours
+                            07.31hr</span>
+                    </div>
+                    <div class="dateBox mt-5 p-1">
+                        <h5 class="ms-2 fs-xxl-6 fs-lg-7">2025-04-20 Sunday</h5>
+                        <div class="row mb-5">
+                            <div class="col-lg-12 col-sm-2">
+                                <div class="card position-relative p-5 dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-3 mb-0 mt-3">
+                                            Day
+                                            Off
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster20">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    07:45 - 08:59
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 07:45 - 08:59
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    09:45 - 10:41
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 09:45 - 10:41
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:43
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TKTG text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA128</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 14:54
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 14:00 - 14:54
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:45 - 16:32
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">British Airways</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:45 - 19:47
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 18:45 - 19:47
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">BA844</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:30 - 22:18
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster15">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:15 - 09:25
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:30 - 09:55
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 08:30 - 09:55
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS307</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    11:15 - 12:36
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:05
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS356</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:00 - 15:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:00 - 21:49
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 21:00 - 21:49
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster22">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SECS text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:35
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS220</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    13:00 - 14:04
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS340</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    14:00 - 15:17
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS149</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:42
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 CKIN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS777</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:00 - 19:24
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    18:15 - 19:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    19:00 - 19:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:00 - 21:09
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 20:00 - 21:09
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS993</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    20:15 - 21:16
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster21">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 TRC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY275</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    06:15 - 07:21
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY555</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:45 - 09:58
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    10:15 - 11:08
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 10:15 - 11:08
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ADMN text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY463</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:15 - 17:34
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">Vueling</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    16:45 - 17:37
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 ASVC text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:00 - 23:06
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 SPVR text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">VY737</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    22:30 - 23:44
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster19">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:15 - 09:25
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    08:30 - 09:55
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 08:30 - 09:55
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 LOFO text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS307</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    11:15 - 12:36
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 officeDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    12:15 - 13:05
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 GATE text-light">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
+                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                </div>
+                                <p class="mb-2  text-nowrap text-center">MS356</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    15:00 - 15:46
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 markedDuties">
+                            <div class="card-details h-100 d-grid mt-n1">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
+                                <p class="mb-2  text-nowrap text-center">EgyptAir</p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-PlnStaff rounded text-light p-1 fs-8 me-2">Planned
+                                        Time</span>
+                                    21:00 - 21:49
+                                </p>
+                                <p class="mb-2 fs-8 text-nowrap"><span
+                                        class="label-warning-ActStaff rounded text-light py-1 px-2 fs-8 me-3">Actual
+                                        Time</span> 21:00 - 21:49
+                                </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-3 fs-5 position-absolute border-0">Marked</button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
             <div class="row">
                 <div class="col-sm-12 d-flex flex-wrap">
                     <span
@@ -1504,7 +4611,8 @@
                 </div>
             </div>
         </div>
-        <div class="tab-pane fade tableStandard" id="Last15Days" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="tab-pane fade tableStandard" id="Last15Days" role="tabpanel"
+            aria-labelledby="flightsTab-tab">
         </div>
         <div class="modal fade" id="inputTime" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
             aria-hidden="true">
@@ -1518,8 +4626,8 @@
                                 CKIN
                             </div>
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -1650,20 +4758,24 @@
                 const targetSelector = toggle.getAttribute('data-bs-target');
                 const collapseEl = document.querySelector(targetSelector);
                 const icon = toggle.querySelector('.collapse-icon');
+                const dateBox = toggle.closest('.dateBox');
 
-                if (collapseEl && icon) {
+                if (collapseEl && icon && dateBox) {
                     collapseEl.addEventListener('shown.bs.collapse', () => {
                         icon.classList.remove('arrow-default');
                         icon.classList.add('arrow-rotated');
+                        dateBox.classList.add('highlight-box');
                     });
 
                     collapseEl.addEventListener('hidden.bs.collapse', () => {
                         icon.classList.remove('arrow-rotated');
                         icon.classList.add('arrow-default');
+                        dateBox.classList.remove('highlight-box');
                     });
                 }
             });
         });
     </script>
+
 
 </x-default-layout>
