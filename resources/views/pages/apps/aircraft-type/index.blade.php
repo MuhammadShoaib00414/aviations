@@ -511,7 +511,7 @@
                     // fixedHeader: {
                     //     header: true,
                     // },
-                    scrollX: true,
+                    // scrollX: true,
                     autoWidth: true,
                     scrollCollapse: true,
 
