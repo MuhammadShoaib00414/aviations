@@ -1,10 +1,10 @@
 <div class=" h-md-100" id="otp_by_airline">
     <div class="card card-flush h-md-100 mb-5 mb-xl-10 ">
         <!--begin::Header-->
-        <div class="card-header px-lg-5 pt-0">
+        <div class="card-header ps-lg-5 pe-0 pt-0">
             <h3 class="card-title align-items-start flex-column">
                 <div class="card-label fw-bold text-dark me-0 d-flex align-items-center">OTP By Airline
-                     {{-- <div
+                    {{-- <div
                         class="d-inline-block text-start text-nowrap ToggleCell cursor-pointer"> <span
                             class="ToggleText">Departure</span>
                         <select class="form-control ToggleDropdown d-none">
@@ -15,16 +15,16 @@
                     <ul class="nav nav-tabs nav-line-tabs ps-xxl-5 ps-lg-1" role="tablist">
                         <li class="nav-item-inner ms-xxl-3" role="presentation">
                             <a role="tab" aria-selected="false" href="#departure-pane" data-bs-toggle="tab"
-                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0 text-dark border-0 position-relative text-center active"
-                                tabindex="-1">Departure
-                                <span class="underline"></span>
+                                class="active" tabindex="-1"> <button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
+                                </button>
                             </a>
                         </li>
                         <li class="nav-item-inner ms-xxl-2 ms-lg-0" role="presentation">
                             <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab"
-                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0 text-dark border-0 position-relative text-center"
-                                tabindex="-1"> Arrival
-                                <span class="underline"></span>
+                                class="" tabindex="-1"><button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                                </button>
                             </a>
                         </li>
                     </ul>
@@ -55,7 +55,7 @@
                             </div>
 
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow' , 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0
@@ -63,7 +63,7 @@
                                                 : 0;
                                     @endphp
                                     <div class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
-                                        <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                        <span class="text-gray-500 fw-semibold pe-3 w-115px">
                                             {{ ucfirst(str_replace('_', ' ', $key)) }}
                                         </span>
                                         <div class="w-xxl-85px w-lg-60px w-xl-60px">
@@ -116,7 +116,7 @@
                             </div>
 
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'above_60_min' => 'bg-pink'] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange','within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0
@@ -124,11 +124,12 @@
                                                 : 0;
                                     @endphp
                                     <div class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
-                                        <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                        <span class="text-gray-500 fw-semibold pe-3 w-115px">
                                             {{ ucfirst(str_replace('_', ' ', $key)) }}
                                         </span>
                                         <div class="w-xxl-85px w-lg-60px w-xl-60px">
-                                            <div class="text-gray-500 fw-semibold text-center fs-9">{{ $percentage }}%
+                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                {{ $percentage }}%
                                             </div>
                                             <div class="progress h-6px w-100 me-3">
                                                 <div class="progress-bar {{ $color }}" role="progressbar"

@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class ClientConfiguration extends Model
 {
     use HasFactory;
-    protected $fillable = ['name', 'logo_path'];
+    protected $fillable = ['name', 'logo_path','country_name','country_code','country_name'];
 
 }

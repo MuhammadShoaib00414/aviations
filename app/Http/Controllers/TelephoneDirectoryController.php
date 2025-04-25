@@ -9,6 +9,7 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\AirlineContact;
 use App\Models\TelephoneDirectory;
+use App\Models\ClientConfiguration;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Log;
 use Yajra\DataTables\Facades\DataTables;
@@ -20,11 +21,11 @@ class TelephoneDirectoryController extends Controller
     {
         $airlines = Airline::all();
         $airports = Airport::select('id', 'iata_code', 'icao_code', 'name')->where('handling_airport', 1)->get();
-
+        $logo = ClientConfiguration::first();
 
         return view(
             'pages.apps.telephone-directory.index',
-            compact('airlines', 'airports')
+            compact('airlines', 'airports','logo')
         );
     }
     public function show($id)

@@ -113,7 +113,13 @@
         })();
     </script>
     @stack('scripts')
-
+    @auth
+        <script>
+            const userAudio =
+                "{{ auth()->user()->notification_audio ? asset(auth()->user()->notification_audio) : asset('sounds/notification.mp3') }}";
+            const audio = new Audio(userAudio);
+        </script>
+    @endauth
     <script type="module">
         import {
             initializeApp
@@ -188,20 +194,31 @@
         if (isLoggedIn) {
             requestPermission();
         }
+
+        document.addEventListener('click', () => {
+            window.hasInteracted = true;
+        });
         // Handle incoming messages (works on all pages)
         onMessage(messaging, (payload) => {
             // console.log("Message received:", payload);
             // toastr.success(payload.notification.body, payload.notification.title);
-            const audio = new Audio('/sounds/notification.mp3');
-            audio.muted = false;
-            audio.play().catch(e => {
-                console.warn('Autoplay prevented:', e);
-            });
+
+
             renderFlasher(
                 'success', // Type (success/error/warning/info)
                 payload.notification.title, // Title
                 payload.notification.body // Message
             );
+            const audio = new Audio(userAudio);
+
+            if (window.hasInteracted) {
+                audio.play();
+            }
+            console.log(audio, userAudio);
+            audio.muted = false;
+            audio.play().catch(e => {
+                console.warn('Autoplay prevented:', e);
+            });
             updateNotificationCount();
             fetchNotifications();
         });

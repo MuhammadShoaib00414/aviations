@@ -27,7 +27,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
-                    GSRM
+                    {{$logo->company_name}}
                 </a>
             </li>
         @endcan
@@ -246,7 +246,6 @@
                         <tr class="align-middle">
                             <th rowspan="1" class="px-5">No</th>
                             <th rowspan="1" class="px-5">Logo</th>
-                            <th rowspan="1" class="px-5">Airline</th>
                             <th rowspan="1" class="px-5">IATA</th>
                             <th rowspan="1" class="px-5">ICAO</th>
                             <th rowspan="1" class="px-5">No of Documents</th>
@@ -368,6 +367,9 @@
                 $('#parent_id').select2({
                     dropdownParent: $('#Create-Folder'),
                 });
+
+                // Tool Tip initialize
+                $('[data-bs-toggle="tooltip"]').tooltip();
             });
 
             document.querySelectorAll('.nav-link').forEach(function(link) {
@@ -769,6 +771,20 @@
                 formData.append('document', documentFile);
                 formData.append('library_id', library_id);
 
+                if (!documentFile) {
+                    alert('Please select a file first.');
+                    return;
+                }
+
+                const allowedType = 'application/pdf';
+                const allowedExt = /\.pdf$/i;
+
+                if (documentFile.type !== allowedType || !allowedExt.test(documentFile.name)) {
+                    alert('❌ Only PDF files are allowed.');
+                    $('#document').val(''); // reset input
+                    return;
+                }
+
                 $.ajax({
                     type: 'POST',
                     url: 'library/upload_document',
@@ -940,11 +956,7 @@
                         name: 'logo',
                         class: 'text-nowrap'
                     },
-                    {
-                        data: 'name',
-                        name: 'Airline',
-                        class: 'text-nowrap text-start'
-                    },
+
                     {
                         data: 'iata',
                         name: 'IATA',
@@ -996,6 +1008,10 @@
             });
             $('#airlineSearchField').on('keyup', function() {
                 LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
+            });
+
+            $('#kt_table_airline_library').on('draw.dt', function () {
+                $('[data-bs-toggle="tooltip"]').tooltip();
             });
 
 

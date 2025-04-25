@@ -45,20 +45,6 @@
                         {{ $slot }}
                     </div>
                 </div>
-                <div class="d-flex flex-center flex-wrap px-5">
-                    <div class="d-flex fw-semibold text-primary fs-base">
-                        <div class="alert alert-danger d-flex align-items-center p-5">
-                            <i class="ki-duotone ki-shield-cross fs-2hx text-danger me-4">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                                <span class="path3"></span>
-                            </i>
-                            <div class="d-flex flex-column">
-                                <span>Your device is not registered. Please <a data-bs-toggle="modal" data-bs-target="#registerNow" class="text-dark">register</a> to proceed with login. </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
             <div class="d-flex flex-lg-row-fluid w-lg-50 bgi-size-cover bgi-position-center order-1 order-lg-1 position-relative" style="background-color: #294763;">
                 <div class="d-flex flex-column flex-center py-7 py-lg-15 px-5 px-md-15 w-100 z-index-1">

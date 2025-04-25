@@ -13,6 +13,7 @@ use App\Models\Admin\Document;
 use App\Models\Admin\ReadAndSign;
 use App\Services\FirebaseService;
 use Illuminate\Support\Facades\DB;
+use App\Models\ClientConfiguration;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
 use Illuminate\Support\Facades\Auth;
@@ -46,6 +47,7 @@ class LibraryController extends Controller
             ->get();
 
         $selectedFolderId = $request->get('folder_id');
+        $logo = ClientConfiguration::first();
 
         $librariesQuery = Library::with(['readAndSign.user', 'libraryLocations'])
             ->where('airline_id', null);
@@ -105,7 +107,7 @@ class LibraryController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.library.Library', compact('folders', 'locations', 'libraries'));
+        return view('pages.apps.library.Library', compact('logo','folders', 'locations', 'libraries'));
     }
 
 
@@ -539,7 +541,9 @@ class LibraryController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
-            $data = Airline::with('country')->orderByDesc('picture')->get();
+
+            $data = Airline::with('country')->orderBy('name')->get();
+
 
 
             foreach ($data as $airline) {
@@ -558,28 +562,36 @@ class LibraryController extends Controller
                     return $airline->document_count;
                 })
                 ->addColumn('picture', function ($row) {
-                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    $route_url = route('admin.airline-list.index', ['id' => $row->id]);
+                    $image_path = ($row->picture)
+                        ? asset('storage/airline_img/' . $row->picture)
+                        : asset('storage/airline_img/no_logo.png');
+
+                    $route_url = url('airline-library-index', ['airlineId' => $row->id]);
+
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                            <a href="' . $route_url . '#libraryTab" onclick="redirectToPage(event, \'' . $route_url . '\')"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
-                        </div>';
+                                <a href="' . $route_url . '#libraryTab"
+                                   target="_blank"
+                                   data-bs-toggle="tooltip"
+                                   data-bs-placement="top"
+                                   title="' . e($row->name) . '">
+                                    <img src="' . $image_path . '" alt="' . e($row->name) . '"
+                                         style="max-width: 80px; max-height: 35px;" />
+                                </a>
+                            </div>';
                 })
 
-                ->editColumn('name', function ($row) {
-                    $route_url = route('admin.airline-list.index', ['id' => $row->id]);
-                    return '<a class="text-nowrap" href="' . $route_url . '#libraryTab">' . ($row->name ?: '--') . '</a>';
-                })
+
 
                 ->editColumn('icao', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a href="' . url('airline-library-index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a href="' . url('airline-library-index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->addColumn('last_updated', function ($airline) {
                     return $airline->last_updated ? $airline->last_updated : '--';
                 })
-                ->rawColumns(['picture', 'name', 'icao', 'iata'])
+                ->rawColumns(['picture',  'icao', 'iata'])
                 ->make(true);
         }
 
@@ -774,7 +786,9 @@ class LibraryController extends Controller
     public function openLibrary(){
         $folders = LibraryClosure::whereNull('airline_id')->get();
         $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
-        return view('pages.apps.library.OpenLibrary', compact('airlines','folders'));
+        $logo = ClientConfiguration::first();
+
+        return view('pages.apps.library.OpenLibrary', compact('logo','airlines','folders'));
     }
 
     // GSRM Document
@@ -976,7 +990,7 @@ class LibraryController extends Controller
                 'url' => url('/airline-library-index/' . $library->airline_id),
                 'document' => null,
             ]);
-            
+
 
             Flasher::addSuccess('Document marked as viewed!');
 
