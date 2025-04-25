@@ -473,6 +473,36 @@
 
                 // Initialize Radio Filter
 
+                $(".subNav").on("click", function() {
+                    let id = $(this).attr("href");
+                    let table = $(`${id} .data-table`).find("table");
+                    let tableID = table.attr("id");
+
+                    if ($.fn.DataTable.isDataTable(`#${tableID}`)) {
+                        $(`#${tableID}`).DataTable().destroy();
+
+                        $(`#${tableID}`).DataTable({
+                            serverSide: false,
+                            processing: true,
+                            searching: true,
+                            paging: true,
+                            pageLength: 500,
+                            // autoWidth: false,
+                            lengthMenu: [
+                                [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"],
+                            ],
+                            dom: 'lfrtip',
+                            fixedHeader: true,
+                            scrollX: true,
+                            order: [
+                                [0, 'asc']
+                            ]
+                        })
+                    }
+
+                })
+
 
 
 
@@ -553,7 +583,7 @@
 
                 // Tab Click Function Here
 
-                
+
 
 
 
@@ -581,6 +611,16 @@
                         const x = e.pageX - $wrapper.offset().left;
                         const walk = (x - startX) * 1.5;
                         $wrapper.scrollLeft(scrollLeft - walk);
+                    });
+                }
+
+                function initializeTooltips() {
+                    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el) {
+                        const tooltipInstance = bootstrap.Tooltip.getInstance(el);
+                        if (tooltipInstance) {
+                            tooltipInstance.dispose();
+                        }
+                        new bootstrap.Tooltip(el);
                     });
                 }
 
@@ -642,6 +682,12 @@
                             const $scrollBody = $('.dataTables_scrollBody');
                             enableHorizontalScrollOnDrag($scrollBody);
 
+                            setTimeout(initializeTooltips, 1000);
+                            $('#tableContainer').on('draw.dt', '#LeaveTable', function() {
+                                initializeTooltips();
+                            });
+
+
                         },
                         error: function(xhr) {
                             console.error(xhr.responseText);
@@ -673,7 +719,6 @@
 
                             $('#LeaveSummaryTableContainer').html('');
                             $('#LeaveSummaryTableContainer').html(response['table']);
-                            console.log(response);
 
                             if ($.fn.DataTable.isDataTable('#LeaveSummaryTable')) {
                                 $('#LeaveSummaryTable').DataTable().destroy();
