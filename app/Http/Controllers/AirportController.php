@@ -458,8 +458,13 @@ class AirportController extends Controller
                         }
                     }
                 }
+                // Flasher::addSuccessr('Airport update successfully!');
 
-                return redirect()->back()->with('success', 'Airport update successfully');
+                // return redirect()->back()->with('success', 'Airport update successfully');
+                // return response()->json([
+                //     'success' => true,
+                //     'flasher' =>Flasher::render(),
+                // ]);
 //                Flasher::addSuccess('Airport update successfully!');
 ////                $msg = "Airport update successfully.";
 //                $reply = 1;
@@ -467,7 +472,13 @@ class AirportController extends Controller
                 Flasher::addError('No airport found!');
 //                $msg = "No airport found.";
             }
+            DB::commit();
+            return redirect()->back()->with('success', 'Airport update successfully');
 
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([
@@ -479,6 +490,8 @@ class AirportController extends Controller
 
         if ($reply == 1) {
             DB::commit();
+            return redirect()->back()->with('success', 'Airport update successfully');
+
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => true,
