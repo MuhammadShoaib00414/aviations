@@ -36,35 +36,49 @@ class AccountSettingController extends Controller
             $user->notification_audio = '/'.'sounds/' . $filename;
             $user->notification_sound_id = null;
             $user->save();
+        }   
+        elseif ($request->notification_sound_id) {
+            $sound = NotificationSound::find($request->notification_sound_id);
+            if ($sound) {
+                $user->notification_sound_id = $sound->id;
+                $user->notification_audio = $sound->file_path;
+            }
         }
+
     
-        return back()->with('success', 'Notification audio saved.');
-    }
-
-    public function usersound(Request $request)
-    {
-
-        // $request->validate([
-        //     'notification_sound_id' => 'required|mimes:mp3,wav,ogg|max:2048',
-        // ]);
-
-        $sound = NotificationSound::where('id', $request->notification_sound_id)->first();
-        // dd($request->all(),$sound);
-
-        $user = Auth::user();
-        if ($user) {
-            $user->notification_audio = $sound->file_path;
-            $user->notification_sound_id =  $sound->id;
-            $user->save();
-        }
-    
-        Flasher::addSuccess("Company Name Update Successfully");
+        Flasher::addSuccess("Setting added Successfully");
 
         return response()->json([
             'status' => true,
             'flasher' => Flasher::render(),
         ]);
-        }
+        // return back()->with('success', 'Notification audio saved.');
+    }
+
+    // public function usersound(Request $request)
+    // {
+
+    //     // $request->validate([
+    //     //     'notification_sound_id' => 'required|mimes:mp3,wav,ogg|max:2048',
+    //     // ]);
+
+    //     $sound = NotificationSound::where('id', $request->notification_sound_id)->first();
+    //     // dd($request->all(),$sound);
+
+    //     $user = Auth::user();
+    //     if ($user) {
+    //         $user->notification_audio = $sound->file_path;
+    //         $user->notification_sound_id =  $sound->id;
+    //         $user->save();
+    //     }
+    
+    //     Flasher::addSuccess("Company Name Update Successfully");
+
+    //     return response()->json([
+    //         'status' => true,
+    //         'flasher' => Flasher::render(),
+    //     ]);
+    //     }
 
 
 }

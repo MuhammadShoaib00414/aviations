@@ -17,7 +17,7 @@ class HRMLeaveSeeder extends Seeder
 
         $leaves = [];
 
-        for ($i = 1; $i <= 50; $i++) {
+        for ($i = 1; $i <= 200; $i++) {
             $startDate = Carbon::now()->subDays(rand(1, 30));
             $leaveDays = rand(1, 15);
             $endDate = $startDate->copy()->addDays($leaveDays);
