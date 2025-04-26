@@ -801,9 +801,8 @@
 
 
 
-        
-               
-function extractFlightData (htmlString) {
+
+function extractSidebarData (htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
     const lineItem = doc.querySelector('.timeline-groups-text .color-green'); 
@@ -1002,7 +1001,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                         //airline_id: $("#airline").val(),
                         date: $(".dateFilter").val(),
                         employee_id: employee_id,
-                        ...extractFlightData(elementToUpdate)
+                        ...extractSidebarData(elementToUpdate),
                     };
 
                     MOVED_CAN_CALL_API && $.ajax({
@@ -1162,7 +1161,7 @@ function handleDragAndDropSidebar(selector, callBack = () => { console.log("API 
                             department_id: $("#group_id").val(),
                             date: $(".dateFilter").val(),
                             employee_id: employee_id,
-                            ...extractFlightData(elementToUpdate)
+                            ...extractSidebarData(elementToUpdate)
                         };
 
                         $.ajax({
@@ -1243,9 +1242,8 @@ $(document).ready(function() {
                         selectedIds.push(dataId);
                         $(dataEleme).addClass("copied");
                         
-                        selectedPayload.push(extractFlightData(dataEleme[0]));
+                        selectedPayload.push(extractSidebarData(dataEleme[0]));
                         console.log("Cut: element ID:", dataId, selectedIds, selectedPayload);
-
                     }
 
                     if (key === "clear") {
@@ -1286,8 +1284,8 @@ $(document).ready(function() {
                     }
                 },
                 items: {
-                    "cut": { name: "cut", icon: "copy" },
-                    "clear": { name: "clear", icon: "copy" },
+                    "cut": { name: "Cut", icon: "copy" },
+                    "clear": { name: "Clear", icon: "copy" },
                     "paste": { name: "Paste", icon: "paste" }
                 }
             });

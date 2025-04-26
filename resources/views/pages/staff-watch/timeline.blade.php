@@ -616,7 +616,7 @@
         });
 
         
-function extractFlightData (htmlString) {
+function extractFlightData(htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
     const flightItem = doc.querySelector('.fw-flight-item');
