@@ -67,82 +67,116 @@ class ClientconfigrationController extends Controller
         ]);
     }
 
-    public function updateCountry(Request $request)
-    {
-        // dd($request->all());
-        $request->validate([
-            'country_name' => 'required|string|max:255',
-            'country_code' => 'required|string|max:5'
-        ]);
+    public function updateAllClientConfig(Request $request)
+{
+    $request->validate([
+        'company_name' => 'required|string|max:255',
+        'country_name' => 'required|string|max:255',
+        'country_code' => 'required|string|max:5',
+        'notification_audio' => 'nullable|file|mimes:mp3,wav,aac,ogg|max:5120',
+    ]);
 
-        $config = ClientConfiguration::first();
-        if (!$config) {
-            $config = new ClientConfiguration();
-        }
+    $config = ClientConfiguration::firstOrNew();
 
-        $config->country_name = $request->country_name;
-        $config->country_code = strtoupper($request->country_code);
-        $config->save();
+    $config->company_name = $request->company_name;
+    $config->country_name = $request->country_name;
+    $config->country_code = strtoupper($request->country_code);
+    $config->save();
 
-        session()->flash('success', 'Country saved!');
-        return response()->json([
-            'success' => true,
-            'message' => 'Country saved'
-        ]);
-    }
-    public function updateCompany(Request $request)
-    {
-        $request->validate([
-            'company_name' => 'required|string|max:255',
-        ]);
-        $config = ClientConfiguration::first(); // or use condition
-        if (!$config) {
-            $config = new ClientConfiguration();
-        }
-        $config->company_name = $request->company_name;
-        $config->save();
+    if ($request->hasFile('notification_audio')) {
+        $file = $request->file('notification_audio');
+        $filename = 'sound_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('sounds'), $filename);
 
-        Flasher::addSuccess("Company Name Update Successfully");
-
-        return response()->json([
-            'status' => true,
-            'flasher' => Flasher::render(),
+        NotificationSound::create([
+            'name' => $file->getClientOriginalName(),
+            'file_path' => '/sounds/' . $filename,
         ]);
     }
 
+    Flasher::addSuccess("Client configuration updated successfully.");
 
-    public function CompanySound(Request $request)
-    {
+    return response()->json([
+        'status' => true,
+        'flasher' => Flasher::render(),
+    ]);
+}
+    // public function updateCountry(Request $request)
+    // {
+    //     // dd($request->all());
+    //     $request->validate([
+    //         'country_name' => 'required|string|max:255',
+    //         'country_code' => 'required|string|max:5'
+    //     ]);
+
+    //     $config = ClientConfiguration::first();
+    //     if (!$config) {
+    //         $config = new ClientConfiguration();
+    //     }
+
+    //     $config->country_name = $request->country_name;
+    //     $config->country_code = strtoupper($request->country_code);
+    //     $config->save();
+
+    //     session()->flash('success', 'Country saved!');
+    //     return response()->json([
+    //         'success' => true,
+    //         'message' => 'Country saved'
+    //     ]);
+    // }
+    // public function updateCompany(Request $request)
+    // {
+    //     $request->validate([
+    //         'company_name' => 'required|string|max:255',
+    //     ]);
+    //     $config = ClientConfiguration::first(); // or use condition
+    //     if (!$config) {
+    //         $config = new ClientConfiguration();
+    //     }
+    //     $config->company_name = $request->company_name;
+    //     $config->save();
+
+    //     Flasher::addSuccess("Company Name Update Successfully");
+
+    //     return response()->json([
+    //         'status' => true,
+    //         'flasher' => Flasher::render(),
+    //     ]);
+    // }
 
 
-        $validated = $request->validate([
-            'notification_audio' => 'required|file|mimes:mp3,wav,aac,ogg|max:5120', // 5MB max
-        ]);
+    // public function CompanySound(Request $request)
+    // {
 
-        // Handle file upload
-        if ($request->hasFile('notification_audio')) {
-            $file = $request->file('notification_audio');
-            $destinationPath = public_path('sounds');
 
-            // Generate unique filename
-            $filename = 'sound_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-            $file->move($destinationPath, $filename);
+    //     $validated = $request->validate([
+    //         'notification_audio' => 'required|file|mimes:mp3,wav,aac,ogg|max:5120', // 5MB max
+    //     ]);
 
-            $filePath = '/sounds/' . $filename;
+    //     // Handle file upload
+    //     if ($request->hasFile('notification_audio')) {
+    //         $file = $request->file('notification_audio');
+    //         $destinationPath = public_path('sounds');
 
-            NotificationSound::create([
-                'name' => $file->getClientOriginalName(),
-                'file_path' => $filePath,
-            ]);
+    //         // Generate unique filename
+    //         $filename = 'sound_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+    //         $file->move($destinationPath, $filename);
 
-            Flasher::addSuccess("Company sound Added Successfully");
+    //         $filePath = '/sounds/' . $filename;
 
-            return response()->json([
-                'status' => true,
-                'flasher' => Flasher::render(),
-            ]);
-        }
+    //         NotificationSound::create([
+    //             'name' => $file->getClientOriginalName(),
+    //             'file_path' => $filePath,
+    //         ]);
 
-        return back()->with('error', 'File upload failed');
-    }
+    //         Flasher::addSuccess("Company sound Added Successfully");
+
+    //         return response()->json([
+    //             'status' => true,
+    //             'flasher' => Flasher::render(),
+    //         ]);
+    //     }
+
+    //     return back()->with('error', 'File upload failed');
+    // }
 }

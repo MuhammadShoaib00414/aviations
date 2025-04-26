@@ -675,9 +675,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/upload', [ClientconfigrationController::class, 'create'])->name('upload.form');
         Route::post('/upload', [ClientconfigrationController::class, 'store'])->name('upload.save');
-        Route::post('/client/config/update-country', [ClientconfigrationController::class, 'updateCountry'])->name('client.config.update.country');
-        Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
-        Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
+        // Route::post('/client/config/update-country', [ClientconfigrationController::class, 'updateCountry'])->name('client.config.update.country');
+        // Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
+        // Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
+        Route::post('/client/config/update-all', [ClientconfigrationController::class, 'updateAllClientConfig'])->name('client.config.update.all');
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');
