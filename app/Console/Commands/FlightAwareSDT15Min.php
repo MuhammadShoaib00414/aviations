@@ -54,7 +54,6 @@ class FlightAwareSDT15Min extends Command
                         ->whereHas('airline')
                         ->orderBy('scheduled_departure_time', 'asc')
                         ->first();
-            \Log::info("Call app:flight-aware-s-d-t15-min");
             if (!empty($flight)) {
                 flightAware15Min($flight->id,'fr_status',1);
             }

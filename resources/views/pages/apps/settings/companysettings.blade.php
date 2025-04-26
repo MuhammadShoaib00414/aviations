@@ -38,10 +38,25 @@
         </div>
     </div>
 </div>
-
-<form id="client-config-form">
+<form id="client-config-form" enctype="multipart/form-data">
     @csrf
 
+    <label for="company_name">Company Name</label>
+    <input type="text" name="company_name" id="company_name"
+        value="{{ old('company_name', $logo->company_name ?? '') }}" />
+
+    <label for="country_selector">Country:</label>
+    <input type="text" id="country_selector">
+
+    <label for="notification_audio">Upload Notification Sound:</label>
+    <input type="file" id="notification_audio" name="notification_audio" accept="audio/*">
+
+    <button type="submit">Save All</button>
+</form>
+
+<div id="response-message" style="margin-top: 10px;"></div>
+{{-- <form id="client-config-form">
+    @csrf
     <label for="company_name">Company Name</label>
     <input type="text" name="company_name" id="company_name" value="{{ old('company_name', $logo->company_name ?? '') }}" />
     <button type="submit">Save</button>
@@ -60,7 +75,7 @@
     <label for="notification_audio">Upload Notification Sound:</label>
     <input type="file" id="notification_audio" name="notification_audio" accept="audio/*">
     <button type="submit">Save</button>
-</form>
+</form> --}}
 
 <!-- Image Editor Modal -->
 <div id="imageEditorModal" class="modal fade" tabindex="-1" aria-hidden="true">
@@ -105,73 +120,93 @@
     <script>
         $("#country_selector").countrySelect({
             defaultCountry: "{{ strtolower($logo->country_code) }}"
-        });
-
-        $('#country_selector').on('change', function() {
+        });           
+        $('#client-config-form').on('submit', function(e) {
+            e.preventDefault();
             let countryData = $("#country_selector").countrySelect("getSelectedCountryData");
+            let formData = new FormData(this);
+            formData.append('country_name', countryData.name);
+            formData.append('country_code', countryData.iso2.toUpperCase());
 
-            let countryName = countryData.name;
-            let countryCode = countryData.iso2.toUpperCase(); // Optional: uppercase like 'GB'
-            console.log(countryCode,countryName)
             $.ajax({
-                url: '{{ route('client.config.update.country') }}',
+                url: "{{ route('client.config.update.all') }}",
                 method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    country_name: countryName,
-                    country_code: countryCode
-                },
+                data: formData,
+                processData: false,
+                contentType: false,
                 success: function(response) {
-                    window.location.href = window.location.pathname +
-                                    '#Companysettings';
-                                window.location.reload();
-                    console.log("Saved to client_configurations:", response);
+                    $('#flash-message-container').html(response.flasher);
+                },
+                error: function(xhr) {
+                    $('#response-message').text('Something went wrong.').css('color', 'red');
                 }
             });
         });
+        //         $("#country_selector").countrySelect({
+        //             defaultCountry: "{{ strtolower($logo->country_code) }}"
+        //         });
 
-         // Submit via AJAX
-    $('#client-config-form').on('submit', function (e) {
-        e.preventDefault();
+        //         $('#country_selector').on('change', function() {
+        //             let countryData = $("#country_selector").countrySelect("getSelectedCountryData");
 
-        $.ajax({
-            url: "{{ route('client.config.update.company') }}",
-            method: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}',
-                company_name: $('#company_name').val(),
-            },
-            success: function (response) {
-                $('#flash-message-container').html(response.flasher);
-                // $('#response-message').text(response.message).css('color', 'green');
-            },
-            error: function (xhr) {
-                $('#response-message').text('Something went wrong.').css('color', 'red');
-            }
-        });
-    });
+        //             let countryName = countryData.name;
+        //             let countryCode = countryData.iso2.toUpperCase(); // Optional: uppercase like 'GB'
+        //             console.log(countryCode,countryName)
+        //             $.ajax({
+        //                 method: 'POST',
+        //                 data: {
+        //                     _token: '{{ csrf_token() }}',
+        //                     country_name: countryName,
+        //                     country_code: countryCode
+        //                 },
+        //                 success: function(response) {
+        //                     window.location.href = window.location.pathname +
+        //                                     '#Companysettings';
+        //                                 window.location.reload();
+        //                     console.log("Saved to client_configurations:", response);
+        //                 }
+        //             });
+        //         });
 
-    $('#Noti_Sound').on('submit', function(e) {
-    e.preventDefault();
-    
-    // Create FormData object
-    var formData = new FormData(this);
-    
-    $.ajax({
-        url: "{{ route('client.config.update.Sound') }}",
-        method: 'POST',
-        data: formData,
-        processData: false,  // Important for file upload
-        contentType: false,  // Important for file upload
-        success: function(response) {
-            $('#flash-message-container').html(response.flasher);
-        },
-        error: function(xhr) {
-            $('#response-message').text('Something went wrong.').css('color', 'red');
-        }
-    });
-});
-        
+        //          // Submit via AJAX
+        //     $('#client-config-form').on('submit', function (e) {
+        //         e.preventDefault();
+
+        //         $.ajax({
+        //             method: 'POST',
+        //             data: {
+        //                 _token: '{{ csrf_token() }}',
+        //                 company_name: $('#company_name').val(),
+        //             },
+        //             success: function (response) {
+        //                 $('#flash-message-container').html(response.flasher);
+        //                 // $('#response-message').text(response.message).css('color', 'green');
+        //             },
+        //             error: function (xhr) {
+        //                 $('#response-message').text('Something went wrong.').css('color', 'red');
+        //             }
+        //         });
+        //     });
+
+        //     $('#Noti_Sound').on('submit', function(e) {
+        //     e.preventDefault();
+
+        //     // Create FormData object
+        //     var formData = new FormData(this);
+
+        //     $.ajax({
+        //         method: 'POST',
+        //         data: formData,
+        //         processData: false,  // Important for file upload
+        //         contentType: false,  // Important for file upload
+        //         success: function(response) {
+        //             $('#flash-message-container').html(response.flasher);
+        //         },
+        //         error: function(xhr) {
+        //             $('#response-message').text('Something went wrong.').css('color', 'red');
+        //         }
+        //     });
+        // });
     </script>
 @endpush
 
