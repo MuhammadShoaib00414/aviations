@@ -513,6 +513,34 @@
     <!-- Add new flight modal End -->
     @push('scripts')
         <script>
+
+
+function extractFlightData (htmlString) {
+    
+    if(!htmlString) {
+        console.log("not found extractFlightData")
+    }
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
+    const flightItem = doc.querySelector('.fw-flight-item');
+    if (!flightItem) {
+        console.warn("No element with class '.fw-flight-item' found.");
+        return null;
+    }
+
+    return {
+        "service_id": flightItem.getAttribute("data-service_id") || null,
+        "sla_id": flightItem.getAttribute("data-sla_id") || null,
+        "airline_id": flightItem.getAttribute("data-airline_id") || null,
+        "data-department_id": flightItem.getAttribute("data-department_id") || null,
+        "departuretime": flightItem.getAttribute("data-departuretime") || null,
+        "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
+        "flight_id": flightItem.getAttribute("id") || null,
+        "type": flightItem.getAttribute("data-type") || null,
+        "airport_id": jQuery('#airport').val(),
+    };
+};
+
             function extractFlightID(inputString) {
                 const regex = /flight-(\d+)/;
                 const match = inputString.match(regex);
@@ -627,23 +655,23 @@
                     selector: '.context-menu-one',
                     callback: function (key, opt, e) {
 
-                        if (key === "copy") {
+                        let dataEleme = opt.$trigger
+                        let dataId = opt.$trigger.attr('data-staff_sequences');
+                        let alredyCopied = $(dataEleme).hasClass("copied");
 
-                            let dataEleme = opt.$trigger
-                            let dataId = opt.$trigger.attr('data-staff_sequences');
+                        if (key === "cut") {
+                            selectedIds.push(dataId);
+                            $(dataEleme).addClass("copied");
+                            console.log("dataEleme", dataEleme[0])
+                            selectedPayload.push(extractFlightData(dataEleme[0]));
+                            console.log("Cut: clicked", dataId, selectedIds)
+                        }
 
-                            let alredyCopied = $(dataEleme).hasClass("copied");
-
-                            if(alredyCopied) {
-                                let newArr = selectedIds.filter(item => item !== dataId);
-                                selectedIds = newArr;
-                                $(dataEleme).removeClass("copied");
-                            } else {
-                                selectedIds.push(dataId);
-                                $(dataEleme).addClass("copied");
-                            }
-
-                            console.log("options", opt.$trigger, selectedIds)
+                        if (key === "clear") {
+                            let newArr = selectedIds.filter(item => item !== dataId);
+                            selectedIds = newArr;
+                            $(dataEleme).removeClass("copied");
+                            console.log("clear: clicked", dataId, selectedIds)
                         }
 
                         
@@ -723,7 +751,8 @@
                     items: {
                         "swap": { name: "Swap Row", icon: "add"},
                         "add": { name: "Add New", icon: "paste"},
-                        "copy": { name: "Copy/Clear", icon: "copy"}
+                        "cut": { name: "Cut", icon: "copy"},
+                        "clear": { name: "Clear", icon: "copy"}
                     }
                 });
 
@@ -737,6 +766,31 @@
 
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds)
+
+                            let pastePayload = {
+                                airport_id: $("#select2-data-airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                data: selectedPayload,
+                            };
+
+                            $.ajax({
+                                url: '/update-module-name',
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        toastr.success('updated successfully!');
+                                    } else {
+                                        toastr.error('Failed to update');
+                                    }
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error('Failed to update');
+                                }
+                            });
+                            
                         }
 
                         if (key === "delete") {
@@ -774,6 +828,8 @@
                     },
                     items: {
                         "delete": {name: "Delete Row", icon: "add"},
+                        "cut": {name: "Cut", icon: "copy"},
+                        "cut": {name: "Clear", icon: "copy"},
                         "paste": {name: "Paste", icon: "paste"}
                     }
                 });
@@ -787,22 +843,22 @@
                     selector: '.context-menu-three',
                     callback: function (key, opt, e) {
 
-                        if (key === "copy") {
-                            let dataEleme = opt.$trigger
-                            let dataId = opt.$trigger.attr('data-staff_sequences');
+                        let dataEleme = opt.$trigger
+                        let dataId = opt.$trigger.attr('data-staff_sequences');
+                        let alredyCopied = $(dataEleme).hasClass("copied");
 
-                            let alredyCopied = $(dataEleme).hasClass("copied");
+                        if (key === "cut") {
+                            selectedIds.push(dataId);
+                            $(dataEleme).addClass("copied");
+                            selectedPayload = extractFlightData(dataEleme[0]);
+                            console.log("options", dataEleme[0], selectedIds)
+                        }
 
-                            if(alredyCopied) {
-                                let newArr = selectedIds.filter(item => item !== dataId);
-                                selectedIds = newArr;
-                                $(dataEleme).removeClass("copied");
-                            } else {
-                                selectedIds.push(dataId);
-                                $(dataEleme).addClass("copied");
-                            }
-
-                            console.log("options", opt.$trigger, selectedIds)
+                        if (key === "clear") {
+                            let newArr = selectedIds.filter(item => item !== dataId);
+                            selectedIds = newArr;
+                            $(dataEleme).removeClass("copied");
+                            console.log("options", dataEleme[0], selectedIds)
                         }
 
                         if (key === "assign-line") {
@@ -894,7 +950,8 @@
                     items: {
                         "assign-line": { name: "Assign Line", icon: "add"},
                         "sla-detail": { name: "Details", icon: "add"},
-                        "copy": { name: "Copy/Clear", icon: "copy"},
+                        "cut": { name: "Cut", icon: "copy"},
+                        "clear": { name: "Clear", icon: "copy"},
                         "paste": { name: "Paste", icon: "copy"}
                     }
                 });

@@ -615,7 +615,7 @@
             });
         });
 
-        
+
 function extractFlightData (htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
@@ -652,6 +652,7 @@ start time sla  <-
         // "data-sla-abbr": flightItem.getAttribute("data-sla-abbr") || null,
     };
 };
+
 function checkYAxisMatch(draggedElement) {
     let timelineTexts = document.querySelectorAll(".timeline-groups-text.siebarList a");
     let draggedRect = draggedElement.getBoundingClientRect();
@@ -793,7 +794,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                         
                     console.log("Checking intersection...");
 
-                    let employee_id = checkYAxisMatch(elementToUpdate);
+                    let employee_id = checkYAxisMatch && checkYAxisMatch(elementToUpdate);
                     if (!employee_id) {
                         console.warn("No matching employee found, skipping API request.");
                         return;

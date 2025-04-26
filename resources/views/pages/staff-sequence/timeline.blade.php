@@ -822,39 +822,41 @@ function extractFlightData (htmlString) {
 
 
 
-// function checkYAxisMatch(draggedElement) {
-//     let timelineTexts = document.querySelectorAll(".timeline-groups-text");
-//     let draggedRect = draggedElement.getBoundingClientRect();
+function checkYAxisMatch(draggedElement) {
+    let timelineTexts = document.querySelectorAll(".timeline-groups-text");
+    let draggedRect = draggedElement.getBoundingClientRect();
 
-//     let matched = false;
-//     let response = null;
+    let matched = false;
+    let response = null;
 
-//     timelineTexts.forEach(textElement => {
-//         let textRect = textElement.getBoundingClientRect();
+    timelineTexts.forEach(textElement => {
+        let textRect = textElement.getBoundingClientRect();
         
-//         if (
-//             (draggedRect.top) < textRect.bottom &&
-//             (draggedRect.bottom) > textRect.top
-//         ) {
-//             matched = true;
-//             // textElement.style.backgroundColor = "green"; // Testing ke liye
-//             console.log("Y-axis match found with:", textElement);
-//             let dataId = textElement.getAttribute("data-id"); 
-//             response = dataId
-//         } else {
-//             console.log("not matched")
-//         }
-//     });
+        if (
+            (draggedRect.top) < textRect.bottom &&
+            (draggedRect.bottom) > textRect.top
+        ) {
+            matched = true;
+            // textElement.style.backgroundColor = "green"; // Testing ke liye
+            console.log("Y-axis match found with:", textElement);
+            let dataId = textElement.getAttribute("data-id"); 
+            response = dataId
+        } else {
+            console.log("not matched")
+        }
+    });
 
-//     if (matched) {
-//         console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
-//     } else {
-//         console.log("No Y-axis match detected.");
-//     }
+    if (matched) {
+        console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
+    } else {
+        console.log("No Y-axis match detected.");
+    }
 
-//     return response
-// }
-       
+    return response
+}
+
+
+
 function handleDragAndDrop(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
     
     let isDragging = false;
@@ -906,14 +908,26 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
 
     document.querySelectorAll(selector).forEach(element => {
         element.addEventListener("mousedown", (e) => {
-            isDragging = true;
-            activeElement = element;
-           
-            offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
-            // offsetY = e.clientY - activeElement.offsetTop;
-            activeElement.style.cursor = "grabbing";
 
-            initialTop = activeElement.offsetTop;
+            if (event.button === 0) {
+
+                isDragging = true;
+                activeElement = element;
+                offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
+                // offsetY = e.clientY - activeElement.offsetTop;
+                activeElement.style.cursor = "grabbing";
+                initialTop = activeElement.offsetTop;
+                console.log('Left mouse button clicked');
+
+            } 
+            // else if (event.button === 2) {
+            //     isDragging = false;
+            //     console.log('Right mouse button clicked');
+            // } else if (event.button === 1){
+            //     isDragging = false;
+            //     console.log('Middle mouse button clicked');
+            // }
+
         });
     });
 
@@ -946,7 +960,12 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         
     });
 
+
     document.addEventListener("mouseup", () => {
+
+        if(!isDragging || !activeElement) return
+        alert(isDragging);
+        
         
         if (isDragging && activeElement) {
             activeElement.style.cursor = "grab";
@@ -968,7 +987,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                     
                 console.log("Checking intersection...");
 
-                let employee_id = checkYAxisMatch(elementToUpdate);
+                let employee_id = checkYAxisMatch && checkYAxisMatch(elementToUpdate);
                 if (!employee_id) {
                     console.warn("No matching employee found, skipping API request.");
                     return;
@@ -1201,6 +1220,7 @@ function handleDragAndDropSidebar(selector, callBack = () => { console.log("API 
 
 
 var selectedIds = []
+var selectedPayload = []
 
 
 
@@ -1210,22 +1230,26 @@ $(document).ready(function() {
                 selector: '.color-green',
                 callback: function(key, options) {
                     
+                    console.log("clicked key", key);
 
-                    if (key === "copy") {
-                        let dataEleme = options.$trigger
-                        let dataId = options.$trigger.attr('data-id');
-                        console.log("Right-clicked element ID:", dataId);
+                    let dataEleme = options.$trigger
+                    let dataId = options.$trigger.attr('data-id');
+                    let alredyCopied = $(dataEleme).hasClass("copied");
 
-                        let alredyCopied = $(dataEleme).hasClass("copied");
+                    if (key === "cut") {
+                        selectedIds.push(dataId);
+                        $(dataEleme).addClass("copied");
+                        
+                        selectedPayload.push(extractFlightData(dataEleme[0]));
+                        console.log("Cut: element ID:", dataId, selectedIds, selectedPayload);
 
-                        if(alredyCopied) {
-                            let newArr = selectedIds.filter(item => item !== dataId);
-                            selectedIds = newArr;
-                            $(dataEleme).removeClass("copied");
-                        } else {
-                            selectedIds.push(dataId);
-                            $(dataEleme).addClass("copied");
-                        }
+                    }
+
+                    if (key === "clear") {
+                        let newArr = selectedIds.filter(item => item !== dataId);
+                        selectedIds = newArr;
+                        $(dataEleme).removeClass("copied");
+                        console.log("Clear: element ID:", dataId, selectedIds);
                     }
 
                     if (key === "paste") {
@@ -1233,7 +1257,8 @@ $(document).ready(function() {
                     }
                 },
                 items: {
-                    "copy": { name: "Copy/Clear", icon: "copy" },
+                    "cut": { name: "cut", icon: "copy" },
+                    "clear": { name: "clear", icon: "copy" },
                     "paste": { name: "Paste", icon: "paste" }
                 }
             });
