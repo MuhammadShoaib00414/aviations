@@ -1254,6 +1254,32 @@ $(document).ready(function() {
 
                     if (key === "paste") {
                         console.log("Paste action ids", selectedIds);
+
+                        let pastePayload = {
+                            airport_id: $("#select2-data-airport").val(),
+                            department_id: $("#group_id").val(),
+                            date: $(".dateFilter").val(),
+                            selectedIds: selectedIds,
+                            data: selectedPayload
+                        };
+
+                        $.ajax({
+                            url: '/update-sequence-timeline',
+                            method: 'POST',
+                            data: pastePayload,
+                            success: function(response) {
+                                if (response.success) {
+                                    toastr.success('updated successfully!');
+                                } else {
+                                    toastr.error('Failed to update');
+                                }
+                            },
+                            error: function(xhr) {
+                                console.log("err", xhr)
+                                toastr.error('Failed to update');
+                            }
+                        });
+                        
                     }
                 },
                 items: {

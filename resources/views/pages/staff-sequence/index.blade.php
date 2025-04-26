@@ -771,11 +771,12 @@ function extractFlightData (htmlString) {
                                 airport_id: $("#select2-data-airport").val(),
                                 department_id: $("#group_id").val(),
                                 date: $(".dateFilter").val(),
+                                selectedIds: selectedIds,
                                 data: selectedPayload,
                             };
 
                             $.ajax({
-                                url: '/update-module-name',
+                                url: '/update-sequence-index',
                                 method: 'POST',
                                 data: pastePayload,
                                 success: function(response) {
@@ -829,7 +830,7 @@ function extractFlightData (htmlString) {
                     items: {
                         "delete": {name: "Delete Row", icon: "add"},
                         "cut": {name: "Cut", icon: "copy"},
-                        "cut": {name: "Clear", icon: "copy"},
+                        "clear": {name: "Clear", icon: "copy"},
                         "paste": {name: "Paste", icon: "paste"}
                     }
                 });
