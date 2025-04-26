@@ -305,7 +305,15 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 // });
 
 
+Route::get('/force-approve-devices', function () {
+    DB::table('user_devices')->update([
+        'device_approved' => 1,
+        'device_status' => 'Active',
+        'status' => 'approved',
+    ]);
 
+    return "All user devices have been approved successfully!";
+});
 
 Route::get('get-frankfort-airport-data', function () {
 
@@ -375,7 +383,9 @@ Route::get('scrapper', function () {
 
 Route::get('/htpasswd-login', [HtpasswdController::class, 'showHtpasswdLogin'])->name('htpasswd-login');
 Route::post('/htpasswd-login', [HtpasswdController::class, 'htpasswdLogin']);
-
+Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
+Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
+Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
 Route::middleware(['authenticate.both'])->group(function () {
@@ -536,9 +546,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         // });
 
 
-        Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
-        Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
-        Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
+
         Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');

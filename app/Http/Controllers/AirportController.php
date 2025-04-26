@@ -94,18 +94,28 @@ class AirportController extends Controller
                     return view('pages.apps.airport.partials.airport_terminsal', compact('airportTerminals'))->render();
                 })
                 ->addColumn('handling_airports',function($row) {
-                    return '<div class="text-center">
+                    if($row->handling_airport) {
+                        return '<div class="text-center">
+                        <i class="fa-solid fa-check" style="color: #28a745 !important;">
+                            <span class="d-none">✓</span>
+                        </i>
+                    </div>';
+                    }else{
+                        return '<div class="text-center">
                                 <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
+                    }
                 })
                 ->addColumn('staff_locations',function($row) {
 
                     if($row->staff_locations == 'Active') {
                         return '<div class="text-center">
-                                <i class="fa-solid fa-check" style="color: #00ff00;"> </i>
-                            </div>';
+                        <i class="fa-solid fa-check" style="color: #28a745 !important;">
+                            <span class="d-none">✓</span>
+                        </i>
+                    </div>';
                     }else{
                         return '<div class="text-center">
                                 <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
@@ -114,23 +124,35 @@ class AirportController extends Controller
                             </div>';
                     }
                 })
-                ->addColumn('flight_watch',function($row) {
-                    if($row->flight_watch == 1) {
-
-                    }else{
+                ->addColumn('flight_watch', function ($row) {
+                    if ($row->flight_watch == 1) {
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                    <span class="d-none">x</span>
-                                </i>
-                            </div>';
+                                    <i class="fa-solid fa-check" style="color: #28a745 !important;">
+                                        <span class="d-none">✓</span>
+                                    </i>
+                                </div>';
+                    } else {
+                        return '<div class="text-center">
+                                    <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+                                        <span class="d-none">x</span>
+                                    </i>
+                                </div>';
                     }
                 })
                 ->addColumn('email_fordwarding',function($row) {
-                    return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                    <span class="d-none">x</span>
-                                </i>
-                            </div>';
+                    if ($row->stop_emails == 1) {
+                        return '<div class="text-center">
+                                    <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+                                        <span class="d-none">x</span>
+                                    </i>
+                                </div>';
+                    } else {
+                        return '<div class="text-center">
+                                    <i class="fa-solid fa-check" style="color: #28a745 !important;">
+                                        <span class="d-none">✓</span>
+                                    </i>
+                                </div>';
+                    }
                 })
                 ->addColumn('actions', function ($row) {
                     $actions = "";
@@ -383,7 +405,6 @@ class AirportController extends Controller
 
     public function updateAirportData(Request $request)
     {
-
         $validator = Validator::make($request->all(),[
             'id'        =>  ['required', 'integer'],
             'name'      =>  ['required'],
@@ -472,9 +493,10 @@ class AirportController extends Controller
                 Flasher::addError('No airport found!');
 //                $msg = "No airport found.";
             }
-            DB::commit();
-            return redirect()->back()->with('success', 'Airport update successfully');
 
+            DB::commit();
+
+            return redirect()->back()->with('success', 'Airport update successfully');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => true,
