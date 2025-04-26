@@ -615,7 +615,7 @@
             });
         });
 
-
+        
 function extractFlightData (htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
@@ -652,7 +652,6 @@ start time sla  <-
         // "data-sla-abbr": flightItem.getAttribute("data-sla-abbr") || null,
     };
 };
-
 function checkYAxisMatch(draggedElement) {
     let timelineTexts = document.querySelectorAll(".timeline-groups-text.siebarList a");
     let draggedRect = draggedElement.getBoundingClientRect();
@@ -692,7 +691,6 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         let MOVED_CAN_CALL_API = false;
         
         let initialTop = null; // Store initial Y position
-        let positionUpdateInterval = null;
 
         function updateElementPosition(clientY) {
             if (activeElement) {
@@ -795,14 +793,14 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                         
                     console.log("Checking intersection...");
 
-                    let employee_id = checkYAxisMatch && checkYAxisMatch(elementToUpdate);
+                    let employee_id = checkYAxisMatch(elementToUpdate);
                     if (!employee_id) {
                         console.warn("No matching employee found, skipping API request.");
                         return;
                     }
 
                         let payload = {
-                            airport_id: $("#airport").val(),
+                            airport_id: $("#select2-data-airport").val(),
                             department_id: $("#group_id").val(),
                             //airline_id: $("#airline").val(),
                             date: $(".dateFilter").val(),
