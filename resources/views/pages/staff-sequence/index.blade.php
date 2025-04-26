@@ -664,14 +664,14 @@ function extractFlightData (htmlString) {
                             $(dataEleme).addClass("copied");
                             console.log("dataEleme", dataEleme[0])
                             selectedPayload.push(extractFlightData(dataEleme[0]));
-                            console.log("Cut: clicked", dataId, selectedIds)
+                            console.log("Cut: clicked", dataId, selectedIds, selectedPayload)
                         }
 
                         if (key === "clear") {
                             let newArr = selectedIds.filter(item => item !== dataId);
                             selectedIds = newArr;
                             $(dataEleme).removeClass("copied");
-                            console.log("clear: clicked", dataId, selectedIds)
+                            console.log("clear: clicked", dataId, selectedIds, selectedPayload)
                         }
 
                         
@@ -764,19 +764,23 @@ function extractFlightData (htmlString) {
                     selector: '.context-menu-two',
                     callback: function (key, opt, e) {
 
+                        if (key === "cut") {
+                            alert("cute")
+                        }
+
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds)
 
                             let pastePayload = {
-                                airport_id: $("#select2-data-airport").val(),
+                                airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
                                 date: $(".dateFilter").val(),
                                 selectedIds: selectedIds,
-                                data: selectedPayload,
+                                ...selectedPayload[(selectedPayload.length - 1)]
                             };
 
                             $.ajax({
-                                url: '/update-sequence-index',
+                                url: '/assign-employeeDrag',
                                 method: 'POST',
                                 data: pastePayload,
                                 success: function(response) {
@@ -852,14 +856,14 @@ function extractFlightData (htmlString) {
                             selectedIds.push(dataId);
                             $(dataEleme).addClass("copied");
                             selectedPayload = extractFlightData(dataEleme[0]);
-                            console.log("options", dataEleme[0], selectedIds)
+                            console.log("options", dataEleme[0], selectedIds, selectedPayload)
                         }
 
                         if (key === "clear") {
                             let newArr = selectedIds.filter(item => item !== dataId);
                             selectedIds = newArr;
                             $(dataEleme).removeClass("copied");
-                            console.log("options", dataEleme[0], selectedIds)
+                            console.log("options", dataEleme[0], selectedIds, selectedPayload)
                         }
 
                         if (key === "assign-line") {

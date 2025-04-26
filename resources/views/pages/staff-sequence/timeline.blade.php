@@ -823,7 +823,7 @@ function extractFlightData (htmlString) {
 
 
 function checkYAxisMatch(draggedElement) {
-    let timelineTexts = document.querySelectorAll(".timeline-groups-text");
+    let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text");
     let draggedRect = draggedElement.getBoundingClientRect();
 
     let matched = false;
@@ -832,6 +832,8 @@ function checkYAxisMatch(draggedElement) {
     timelineTexts.forEach(textElement => {
         let textRect = textElement.getBoundingClientRect();
         
+        console.log("textElement", draggedRect, textElement)
+
         if (
             (draggedRect.top) < textRect.bottom &&
             (draggedRect.bottom) > textRect.top
@@ -868,6 +870,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
     let MOVED_CAN_CALL_API = false;
     
     let initialTop = null; // Store initial Y position
+    let positionUpdateInterval = null;
 
     function updateElementPosition(clientY) {
         if (activeElement) {
@@ -994,7 +997,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                 }
 
                     let payload = {
-                        airport_id: $("#select2-data-airport").val(),
+                        airport_id: $("#airport").val(),
                         department_id: $("#group_id").val(),
                         //airline_id: $("#airline").val(),
                         date: $(".dateFilter").val(),
@@ -1155,7 +1158,7 @@ function handleDragAndDropSidebar(selector, callBack = () => { console.log("API 
                         MOVED_CAN_CALL_API = true;
 
                         let payload = {
-                            airport_id: $("#select2-data-airport").val(),
+                            airport_id: $("#airport").val(),
                             department_id: $("#group_id").val(),
                             date: $(".dateFilter").val(),
                             employee_id: employee_id,
@@ -1256,11 +1259,11 @@ $(document).ready(function() {
                         console.log("Paste action ids", selectedIds);
 
                         let pastePayload = {
-                            airport_id: $("#select2-data-airport").val(),
+                            airport_id: $("#airport").val(),
                             department_id: $("#group_id").val(),
                             date: $(".dateFilter").val(),
                             selectedIds: selectedIds,
-                            data: selectedPayload
+                            ...selectedPayload[(selectedPayload.length - 1)]
                         };
 
                         $.ajax({

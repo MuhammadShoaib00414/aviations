@@ -692,6 +692,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         let MOVED_CAN_CALL_API = false;
         
         let initialTop = null; // Store initial Y position
+        let positionUpdateInterval = null;
 
         function updateElementPosition(clientY) {
             if (activeElement) {
@@ -801,7 +802,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                     }
 
                         let payload = {
-                            airport_id: $("#select2-data-airport").val(),
+                            airport_id: $("#airport").val(),
                             department_id: $("#group_id").val(),
                             //airline_id: $("#airline").val(),
                             date: $(".dateFilter").val(),
