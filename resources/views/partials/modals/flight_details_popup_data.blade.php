@@ -31,7 +31,9 @@
                                     Flight Aware
                                 </a>
 
-                                <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" style="color:#032E66" aria-hidden="true"></i></a>
+                                <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
+
+                                <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a>
 
                                 <a href="javascript:void(0);" class="flightDataApiResponses" data-id="{{$flight_details['id']}}"><i class="fa fa-eye" style="color:#032E66" aria-hidden="true"></i></a>
                             </td>
