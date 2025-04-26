@@ -964,7 +964,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
     document.addEventListener("mouseup", () => {
 
         if(!isDragging || !activeElement) return
-        alert(isDragging);
+        // alert(isDragging);
         
         
         if (isDragging && activeElement) {
