@@ -91,23 +91,24 @@ use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
 
 use App\Http\Controllers\Admin\FlightWatchController;
+use App\Http\Controllers\userdevicesaccessController;
+
+
 use App\Http\Controllers\Admin\OrganizationController;
 
-
 use App\Http\Controllers\ClientconfigrationController;
-
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
+
+
 use App\Http\Controllers\TrainingsAndOfficeController;
-
-
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
-use App\Http\Controllers\Apps\RoleManagementController;
 
+use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
@@ -305,15 +306,8 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 // });
 
 
-Route::get('/force-approve-devices', function () {
-    DB::table('user_devices')->update([
-        'device_approved' => 1,
-        'device_status' => 'Active',
-        'status' => 'approved',
-    ]);
+Route::post('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
-    return "All user devices have been approved successfully!";
-});
 
 Route::get('get-frankfort-airport-data', function () {
 
