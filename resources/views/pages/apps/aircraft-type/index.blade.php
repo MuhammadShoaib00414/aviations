@@ -112,39 +112,19 @@
             <thead class="text-center">
                 <tr>
                     <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+                    <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
-                    {{--                    <th rowspan="2" class="px-5 align-middle" nowrap="2">Fleet Type</th> --}}
-                    <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
+                    <th rowspan="2" class="px-5 align-middle">Body Type</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
                 <tr>
                     <th class="px-5 align-middle" nowrap="nowrap">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Count</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">F</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">C</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">W</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Y</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Range</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
 
                 </tr>
             </thead>
@@ -531,7 +511,7 @@
                     // fixedHeader: {
                     //     header: true,
                     // },
-                    scrollX: true,
+                    // scrollX: true,
                     autoWidth: true,
                     scrollCollapse: true,
 
@@ -548,12 +528,14 @@
                             "orderable": true,
                         },
                         {
-                            "data": "iata_name",
-                            "orderable": true,
+                            data: 'iata'
                         },
                         {
-                            "data": "icao",
-                            "orderable": true,
+                            data: 'icao'
+                        },
+
+                        {
+                            data: 'count'
                         },
                         {
                             "data": "airline",
@@ -569,74 +551,14 @@
                             "orderable": true,
                         },
                         {
-                            "data": "sub_fleet",
-                            "class": "text-nowrap text-start"
+                            data : 'body_type',
                         },
+
                         {
-                            "data": "config_a"
-                        },
-                        {
-                            "data": "config_c"
-                        },
-                        {
-                            "data": "config_w"
-                        },
-                        {
-                            "data": "config_y"
-                        },
-                        {
-                            "data": "min_ccm"
-                        },
-                        {
-                            "data": "policy_ccm"
-                        },
-                        {
-                            "data": "min_fcm"
-                        },
-                        {
-                            "data": "policy_fcm"
-                        },
-                        {
-                            "data": "crew"
-                        },
-                        {
-                            "data": "passenger"
-                        },
-                        {
-                            "data": "speed"
-                        },
-                        {
-                            "data": "ceiling"
-                        },
-                        {
-                            "data": "range"
-                        },
-                        {
-                            "data": "mtow"
-                        },
-                        {
-                            "data": "landing_weight"
-                        },
-                        {
-                            "data": null,
-                            "class": "text-nowrap",
-                            "orderable": false,
-                            "searchable": false,
-                            "render": function(data, type, row) {
-                                var buttons = '';
-                                if (canEdit) {
-                                    buttons += '<button id="editBtn_' + row.id +
-                                        '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' +
-                                        row.id + ')">Edit</button>';
-                                }
-                                if (canDelete) {
-                                    buttons += '<button id="deleteBtn_' + row.id +
-                                        '" class="w-45px rounded-end deleteBtn" data-id="' + row.id +
-                                        '">Delete</button>';
-                                }
-                                return buttons || '-'; // Return '-' if no buttons
-                            }
+                            "data":"action",
+                            "class":"text-center",
                         }
+
                     ],
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
@@ -676,25 +598,7 @@
                     ATtable.button('.buttons-copy').trigger();
                 });
 
-                // ATtable.fixedHeader.adjust();
 
-                // $(window).on('resize', function() {
-                //     ATtable.columns.adjust();
-                //     ATtable.fixedHeader.adjust();
-                // });
-                // $(window).on('scroll', function() {
-                //     if (ATtable) {
-                //          ATtable.fixedHeader.adjust();
-
-                //         if (ATtable.fixedColumns) {
-                //             ATtable.columns.adjust();  // This is the correct way to adjust columns
-                //         }
-                //     }
-                // });
-                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-                //     var searchText = $(this).val();
-                //     ATtable.search(searchText).draw();
-                // });
 
                 $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                     if (confirm('Are you sure you want to delete this Aircraft type?')) {

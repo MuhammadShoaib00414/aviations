@@ -310,6 +310,7 @@ class DashboardController extends Controller
                 'on_time' => 0,
                 'within_15_mins' => 0,
                 'within_30_mins' => 0,
+                'within_60_min' => 0,
                 'above_60_mins' => 0,
                 'total_flights' => 0,
             ]
@@ -340,6 +341,7 @@ class DashboardController extends Controller
                     'on_time' => 0,
                     'within_15_min' => 0,
                     'within_30_min' => 0,
+                    'within_60_min' => 0,
                     'above_60_min' => 0,
                 ];
             }
@@ -347,12 +349,13 @@ class DashboardController extends Controller
             if (in_array($arrivalAirportId, $handlingAirportIds)) {
                 $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                 $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
-                $this->calculateTimeCategories(
+                $this->calculateAirlineTimeCategories(
                     $actualTime,
                     $scheduledTime,
                     $arrivalAirlineData[$airlineId]['on_time'],
                     $arrivalAirlineData[$airlineId]['within_15_min'],
                     $arrivalAirlineData[$airlineId]['within_30_min'],
+                    $arrivalAirlineData[$airlineId]['within_60_min'],
                     $arrivalAirlineData[$airlineId]['above_60_min']
                 );
 
@@ -374,6 +377,7 @@ class DashboardController extends Controller
                     'on_time' => 0,
                     'within_15_min' => 0,
                     'within_30_min' => 0,
+                    'within_60_min' => 0,
                     'above_60_min' => 0,
                 ];
             }
@@ -384,12 +388,13 @@ class DashboardController extends Controller
 
                 if ($actualTime && $scheduledTime) {
 
-                    $this->calculateTimeCategories(
+                    $this->calculateAirlineTimeCategories(
                         $actualTime,
                         $scheduledTime,
                         $departureAirlineData[$airlineId]['on_time'],
                         $departureAirlineData[$airlineId]['within_15_min'],
                         $departureAirlineData[$airlineId]['within_30_min'],
+                        $departureAirlineData[$airlineId]['within_60_min'],
                         $departureAirlineData[$airlineId]['above_60_min']
                     );
 
@@ -397,6 +402,8 @@ class DashboardController extends Controller
                 }
             }
         }
+
+
 
 
         // Filter out airlines with zero flights
@@ -426,6 +433,7 @@ class DashboardController extends Controller
             ->sortByDesc('total_flights')
             ->toArray();
 
+//        dd($arrivalAirlineData, $departureAirlineData);
 
 
 
@@ -498,10 +506,35 @@ class DashboardController extends Controller
             $within15MinsCount++;
         } elseif ($differenceInMinutes > 15 && $differenceInMinutes <= 30) {
             $within30MinsCount++;
-        }  elseif ($differenceInMinutes > 60) {
+        } elseif ($differenceInMinutes > 60) {
             $above60MinsCount++;
         }
     }
 
+    private function calculateAirlineTimeCategories($actualTime, $scheduledTime, &$onTimeCount, &$within15MinsCount, &$within30MinsCount,&$within60MinsCount, &$above60MinsCount)
+    {
+        if (!$actualTime || !$scheduledTime) {
+            return;
+        }
+
+//        $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, false);
+
+        $differenceInMinutes = $actualTime->diffInMinutes($scheduledTime, true);
+
+//        dd($differenceInMinutes);
+
+//        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+            $onTimeCount++;
+        } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
+            $within15MinsCount++;
+        } elseif ($differenceInMinutes > 15 && $differenceInMinutes <= 30) {
+            $within30MinsCount++;
+        }elseif ($differenceInMinutes > 30 && $differenceInMinutes <= 60) {
+            $within60MinsCount++;
+        } elseif ($differenceInMinutes > 60) {
+            $above60MinsCount++;
+        }
+    }
 }
 

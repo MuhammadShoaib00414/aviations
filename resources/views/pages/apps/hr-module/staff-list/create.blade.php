@@ -792,7 +792,7 @@
 
     function initializeIntlTelInput(inputElement, hiddenInputElement) {
         let itiInstance = window.intlTelInput(inputElement, {
-            initialCountry: "de",
+            initialCountry: "{{ strtolower($logo->country_code) }}",
             separateDialCode: true,
             preferredCountries: ["DE", "ES"],
             utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",

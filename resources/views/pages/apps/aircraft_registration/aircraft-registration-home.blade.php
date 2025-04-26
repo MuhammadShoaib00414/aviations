@@ -1077,6 +1077,12 @@
                         'change');
                 });
 
+                $('#selectAll').off('change').on('change', function() {
+                    const isChecked = $(this).prop('checked');
+                    $('.row-select').prop('checked', isChecked);
+                });
+
+
 
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
@@ -1144,7 +1150,10 @@
                         },
 
                         {
-                            "data": "id"
+                            data: 'DT_RowIndex',
+                            searchable: false,
+                            orderable: false,
+                            class: 'fw-bold'
                         },
                         {
                             "data": "name",
@@ -1168,19 +1177,10 @@
                             }
                         },
                         {
-                            "data": "type_iata_code",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
-                            }
+                            data: 'iata'
                         },
                         {
-                            "data": "type_icao_code",
-
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
-                            }
+                            data: 'icao'
                         },
                         {
                             "data": "type_subfleet",
@@ -1189,7 +1189,6 @@
                                 return data ? data : "-";
                             }
                         },
-
 
                         {
                             "data": "airline_name",
@@ -1247,16 +1246,19 @@
                                 return data ? data : "-";
                             }
                         },
+
                         {
-                            "data": "flexi_config",
+                            data: "flexi_config",
                             class: "text-nowrap px-5",
-                            render: function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Yes</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">No</span>';
-                                }
+                            render: function (data, type, row) {
+                                var status = data === 1 ? 'Yes' : 'No';
+                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+
+                                return '<span class="flexiConfigEdit  badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
                             }
+                        },
+                        {
+                            data: "body_type",
                         },
                         {
                             "data": "engine_name",
@@ -1295,13 +1297,14 @@
                         },
                         {
                             "data": "airframe_status",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Active</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">Inactive</span>';
-                                }
+                            class: 'text-nowrap px-5',
+                            render: function (data, type, row) {
+                                var statusText = (data === 1) ? 'Active' : 'Inactive';
+                                var badgeClass = (data === 1) ? 'badge-light-success' : 'badge-light-danger';
+
+                                return '<span class="badge ' + badgeClass + ' airframeStatusEdit" ' +
+                                    'data-id="' + row.id + '" data-value="' + data + '" ' +
+                                    'style="cursor:pointer;">' + statusText + '</span>';
                             }
                         },
                         {
@@ -1353,7 +1356,7 @@
 
                                 if (canDelete) {
                                     action += '<button id="' + deleteBtnId +
-                                        '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                        '" class="deleteBtn delAircraftBtn rounded-end" data-id="' + row.id +
                                         '">Remove</button>';
                                 }
 
@@ -1398,6 +1401,83 @@
                     AT_REGtable.search(searchText).draw();
                 });
 
+
+                // Flex Config Change
+
+                $(document).on('click', '.flexiConfigEdit', function() {
+                    var currentValue = parseInt($(this).data('value'));
+                    var recordId = $(this).data('id');
+                    var newValue = currentValue === 1 ? 0 : 1;
+
+                    if (!confirm('Are you sure you want to change Flexi Config?')) {
+                        return;
+                    }
+
+                    $.ajax({
+                        url: "{{ route('admin.update-flexi-config') }}",
+                        type: 'POST',
+                        data: {
+                            id: recordId,
+                            flexi_config: newValue,
+                            _token: '{{ csrf_token() }}',
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#kt_table_aircraft_registration').DataTable().ajax
+                                    .reload();
+                                $('#flash-message-container').html(response.flasher);
+                                $('#kt_table_other_operator').DataTable().ajax
+                                    .reload();
+                            } else {
+                                alert("Failed to delete records.");
+                            }
+                        },
+                        error: function(xhr) {
+                            alert('Something went wrong!');
+                        }
+                    });
+                });
+
+                // Aircraft Reg Status Change
+
+                $(document).on('click', '.airframeStatusEdit', function() {
+                    var currentValue = parseInt($(this).data('value'));
+                    var recordId = $(this).data('id');
+                    var newValue = currentValue === 1 ? 0 : 1;
+
+                    if (!confirm('Are you sure you want to change Status?')) {
+                        return; // Cancel kar diya to kuch nahi hoga
+                    }
+
+                    $.ajax({
+                        url: "{{ route('admin.update-aircraftReg-status') }}",
+                        type: 'POST',
+                        data: {
+                            id: recordId,
+                            airframe_status: newValue,
+                            _token: '{{ csrf_token() }}',
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#kt_table_aircraft_registration').DataTable().ajax
+                                    .reload();
+                                $('#flash-message-container').html(response.flasher);
+                                $('#kt_table_other_operator').DataTable().ajax
+                                    .reload();
+
+
+                            } else {
+                                alert("Failed to delete records.");
+                            }
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                            alert('Something went wrong!');
+                        }
+                    });
+                });
+
+
                 $('#bulk-change-btn').on('click', function() {
                     var selectedIds = [];
                     $('.row-select:checked').each(function() {
@@ -1412,8 +1492,8 @@
                     }
                 });
 
-                // For Bulk Delete
-                $('#bulk-delete-btn').on('click', function() {
+                // For Bulk Aircraft Delete
+                $('.bulk-delete-btn').on('click', function() {
                     var selectedIds = [];
                     $('.row-select:checked').each(function() {
                         selectedIds.push($(this).data('id'));
@@ -1446,6 +1526,7 @@
                     }
 
                 });
+
 
 
             });
@@ -1841,6 +1922,10 @@
                 });
             }
 
+
+
+
+
             // Store Bulk Change Data
             $('.bulk_save').on('click', function() {
 
@@ -1898,7 +1983,11 @@
                     }
                 });
             });
-            $('#kt_table_aircraft_registration').on('click', '.deleteBtn', function() {
+
+
+
+            // Delete Aircraft
+            $(document).on('click', '.delAircraftBtn', function() {
                 if (confirm('Are you sure you want to delete aircraft registration?')) {
                     var id = $(this).data('id');
                     $.ajax({
@@ -2099,19 +2188,23 @@
                     fixedColumns: {
                         leftColumns: 3,
                     },
-                    "columns": [{
+                    "columns": [
+                        {
                             "data": null,
                             "orderable": false,
                             "searchable": false,
                             "class": "text-center",
                             "render": function(data, type, row) {
-                                return '<input type="checkbox" class="row-select" data-id="' + row.id +
+                                return '<input type="checkbox" class="rowCheckbox" data-id="' + row.id +
                                     '">';
                             }
                         },
 
                         {
-                            "data": "id"
+                            data: 'DT_RowIndex',
+                            searchable: false,
+                            orderable: false,
+                            class: 'fw-bold'
                         },
                         {
                             "data": "name",
@@ -2216,14 +2309,13 @@
                             }
                         },
                         {
-                            "data": "flexi_config",
+                            data: "flexi_config",
                             class: "text-nowrap px-5",
-                            render: function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Yes</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">No</span>';
-                                }
+                            render: function (data, type, row) {
+                                var status = data === 1 ? 'Yes' : 'No';
+                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+
+                                return '<span class="flexiConfigEdit  badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
                             }
                         },
                         {
@@ -2262,14 +2354,15 @@
                             }
                         },
                         {
-                            "data": "airframe_status",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Active</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">Inactive</span>';
-                                }
+                            data: "airframe_status",
+                            class: 'text-nowrap px-5',
+                            render: function (data, type, row) {
+                                var statusText = (data === 1) ? 'Active' : 'Inactive';
+                                var badgeClass = (data === 1) ? 'badge-light-success' : 'badge-light-danger';
+
+                                return '<span class="badge ' + badgeClass + ' airframeStatusEdit" ' +
+                                    'data-id="' + row.id + '" data-value="' + data + '" ' +
+                                    'style="cursor:pointer;">' + statusText + '</span>';
                             }
                         },
                         {
@@ -2321,7 +2414,7 @@
 
                                 if (canDelete) {
                                     action += '<button id="' + deleteBtnId +
-                                        '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                        '" class="deleteBtn delAircraftBtn rounded-end" data-id="' + row.id +
                                         '">Remove</button>';
                                 }
 
@@ -2364,16 +2457,47 @@
 
             });
 
+            // For Aircraft Operator
+            $('#selectAllOperator').off('change').on('change', function() {
+                const isChecked = $(this).prop('checked');
+                $('.rowCheckbox').prop('checked', isChecked);
+            });
 
-            // $('#scrollLeft').click(function () {
-            //     var container = $('.data-table .table-responsive');
-            //     container.scrollLeft(container.scrollLeft() - 100);
-            // });
-            //
-            // $('#scrollRight').click(function () {
-            //     var container = $('.data-table .table-responsive');
-            //     container.scrollLeft(container.scrollLeft() + 100);
-            // });
+            // For Bulk Operator Delete
+            $('.bulk-operator-btn').on('click', function() {
+                var selectedIds = [];
+                $('.rowCheckbox:checked').each(function() {
+                    selectedIds.push($(this).data('id'));
+                });
+
+                if (selectedIds.length > 0) {
+                    if (confirm('Are you sure you want to delete the selected records?')) {
+                        $.ajax({
+                            url: '/aircraft-bulk-delete',
+                            type: "GET",
+                            data: {
+                                ids: selectedIds // Send selected IDs
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    $('#kt_table_other_operator').DataTable().ajax
+                                        .reload();
+                                    $('#flash-message-container').html(response.flasher);
+                                } else {
+                                    alert("Failed to delete records.");
+                                }
+                            },
+                            error: function(xhr) {
+                                alert("An error occurred: " + xhr.responseText);
+                            }
+                        });
+                    }
+                } else {
+                    alert('No rows selected for deletion.');
+                }
+
+            });
+
         </script>
     @endpush
 </x-default-layout>

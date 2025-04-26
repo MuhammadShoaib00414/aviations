@@ -1,4 +1,7 @@
-
+@php
+    $symbols = getCabinSymbolsByAirline($airline->id);
+//    dd($symbols);
+@endphp
 
 <div class="row mt-2">
     @can('Aircraft Type Create')
@@ -52,37 +55,18 @@
             <th rowspan="2" class="px-1 align-middle">Id</th>
             <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
             <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-{{--            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>--}}
-            <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-            <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
-            <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
-            <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
-            <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
+            <th rowspan="2" class="px-5 align-middle">Body Type</th>
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
         </tr>
         <tr>
             <th class="px-5 align-middle" nowrap="nowrap">Name</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+            <th class="px-5 align-middle" nowrap="nowrap">Count</th>
             <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-            <th class="px-5 align-middle" nowrap="nowrap">F</th>
-            <th class="px-5 align-middle" nowrap="nowrap">C</th>
-            <th class="px-5 align-middle" nowrap="nowrap">W</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Y</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
-            <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Range</th>
-            <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
+
 
         </tr>
         </thead>

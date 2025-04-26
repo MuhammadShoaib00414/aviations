@@ -381,8 +381,9 @@ class AirportController extends Controller
         return view('pages.apps.airport.partials.edit_airport_form',$data);
     }
 
-    public function updateAirport(Request $request)
+    public function updateAirportData(Request $request)
     {
+
         $validator = Validator::make($request->all(),[
             'id'        =>  ['required', 'integer'],
             'name'      =>  ['required'],
@@ -457,15 +458,27 @@ class AirportController extends Controller
                         }
                     }
                 }
+                // Flasher::addSuccessr('Airport update successfully!');
 
-                Flasher::addSuccess('Airport update successfully!');
-//                $msg = "Airport update successfully.";
-                $reply = 1;
+                // return redirect()->back()->with('success', 'Airport update successfully');
+                // return response()->json([
+                //     'success' => true,
+                //     'flasher' =>Flasher::render(),
+                // ]);
+//                Flasher::addSuccess('Airport update successfully!');
+////                $msg = "Airport update successfully.";
+//                $reply = 1;
             } else {
                 Flasher::addError('No airport found!');
 //                $msg = "No airport found.";
             }
+            DB::commit();
+            return redirect()->back()->with('success', 'Airport update successfully');
 
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([
@@ -477,6 +490,8 @@ class AirportController extends Controller
 
         if ($reply == 1) {
             DB::commit();
+            return redirect()->back()->with('success', 'Airport update successfully');
+
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => true,
@@ -879,17 +894,36 @@ class AirportController extends Controller
         if ($request->ajax()) {
             $instance = AircraftType::where('airline_id', $id)->
               orderBy('id','DESC')->get();
+
+
             return DataTables::of($instance)
             ->addIndexColumn()
 
             ->editColumn('name', function ($row){
                 return $row->name ?: '-';
             })
-            ->editColumn('icao', function ($row){
-                return $row->icao ?: '-';
-            })
             ->editColumn('iata', function ($row){
                 return $row->iata_name ?: '-';
+            })
+
+            ->editColumn('icao', function ($row){
+                $icao = $row->icao;
+
+                if (!$icao) {
+                    return '-';
+                }
+
+                $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+
+                return $icao . '
+                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                        <i class="fas fa-plane-departure text-success"></i>
+                    </a>
+                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                        <i class="fas fa-tachometer-alt text-primary"></i>
+                    </a>
+                ';
             })
 
             ->addColumn('sub_fleet', function ($row) {
@@ -898,6 +932,11 @@ class AirportController extends Controller
                     $sub_fleet = $row->sub_fleet->name;
                 }
                 return $sub_fleet;
+            })
+
+            ->addColumn('count', function($row) {
+                $count = Aircraft::where('aircraft_type_id', $row->id)->count();
+                return $count;
             })
 
             ->editColumn('airline_name', function ($row){
@@ -909,7 +948,12 @@ class AirportController extends Controller
             ->editColumn('airline_icao', function ($row){
                 return  $row->airline->icao ?: '-';
             })
-                ->addColumn('action', function ($row) {
+
+            ->addColumn('body_type', function ($row) {
+                return $row->body_type ?: '-';
+            })
+
+            ->addColumn('action', function ($row) {
                     $canEdit = \Auth::user()->can('Aircraft Type Edit');
                     $canDelete = \Auth::user()->can('Aircraft Type Delete');
 
@@ -920,15 +964,18 @@ class AirportController extends Controller
                             '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' .
                             $row->id . ')">Edit</button>';
                     }
+
+
                     if ($canDelete) {
                         $buttons .= '<button id="deleteBtn_' . $row->id .
                             '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
                             '">Delete</button>';
                     }
+
                     return $buttons ?: '-';
                 })
 
-                ->rawColumns(['id', 'action'])
+                ->rawColumns(['id','icao','body_type', 'action'])
                 ->make(true);
 
         }
@@ -975,6 +1022,7 @@ class AirportController extends Controller
                     return  $row->airline->icao ?: '--';
                 })
 
+
                 ->addColumn('actions', function ($row) {
                     return '<td>
                 <div class="btn-group btn-group-sx" role="group"
@@ -1002,23 +1050,24 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
-                ->with('aircraft_type.sub_fleet','engine')
+               ->with(['airline:id,name,iata,icao', 'aircraft_type.sub_fleet', 'engine:id,name'])
+                    ->select('id', 'name', 'airline_id', 'aircraft_type_id', 'engine_id', 'mvt_name',
+                        'hex_code', 'delivery_date', 'line_number',  'first_flight', 'msn',
+                        'config_a','config_c','config_w','config_y','flexi_config','airframe_status',
+                        'body_type', 'email_recipients', 'stop_emails')
                 ->whereNull('type')
                 ->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn()
+                ->addColumn('id', function ($row) {
+                    return $row->id;
+                })
 
                 ->editColumn('name', function ($row){
                     return $row->name ?: '-';
                 })
-                ->editColumn('icao', function ($row){
-                    if ($row->aircraft_type) {
-                        return $row->aircraft_type->icao;
-                    } else {
-                        return '-';
-                    }
-                })
+
                 ->editColumn('iata', function ($row){
                     if ($row->aircraft_type) {
                         return $row->aircraft_type->iata_name;
@@ -1026,6 +1075,29 @@ class AirportController extends Controller
                         return '-';
                     }
                 })
+
+                ->editColumn('icao', function ($row) {
+                    $icao = optional($row->aircraft_type)->icao;
+
+                    if (!$icao) {
+                        return '-';
+                    }
+
+                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+
+                    return $icao . '
+                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                            <i class="fas fa-plane-departure text-success"></i>
+                        </a>
+                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                            <i class="fas fa-tachometer-alt text-primary"></i>
+                        </a>
+                    ';
+                })
+
+
+
                 ->addColumn('type_subfleet', function ($row) {
                     return $row->aircraft_type && $row->aircraft_type->sub_fleet
                         ? $row->aircraft_type->sub_fleet->name
@@ -1044,8 +1116,11 @@ class AirportController extends Controller
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
+                ->addColumn('body_type', function ($row) {
+                    return $row->body_type ? $row->body_type : '';
+                })
 
-                ->rawColumns(['id','actions'])
+                ->rawColumns(['id','icao','actions'])
                 ->make();
 
         }

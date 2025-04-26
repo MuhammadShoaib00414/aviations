@@ -1248,7 +1248,9 @@ class FlightWatchController extends Controller
                 $flt_info = "Unknown";
                 if (isset($schedule->flight?->ata) && !empty($schedule->flight?->ata) && $schedule->flight?->ata != "--" && formatTimestamps($schedule->flight?->ata) !== "--") {
                     $flt_info = "Landed " . formatTimestamps($schedule->flight?->ata)['time'];
-                } else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
+                } elseif ($schedule->flight?->status == "Cancelled"){
+                    $flt_info = "Cancelled";
+                }else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
 
                     $eta_dt = Carbon::parse($schedule->flight?->eta);
                     $etaPlusOneHour = $eta_dt->addHour();
@@ -1260,11 +1262,11 @@ class FlightWatchController extends Controller
                     } else {
                         $flt_info = "Est. Arrival " . formatTimestamps($schedule->flight?->eta)['time'];
                     }
-                }
+                } 
 
                 $data = [
                     'flight_id'         => $schedule->id,
-                    'notes'             => '',
+                    'notes'             => ($schedule->flight?->status == "Cancelled")?"Cancelled":"",
                     'logo'              => $airline_picture,
                     'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
                     'fltflt_no'         => '<a href="/flight-tracker-history/' . $schedule->flight_id . '" target="_blank">' . $flight_info . '</a>',
@@ -3255,57 +3257,59 @@ class FlightWatchController extends Controller
             $messages   =   $request->messages;
             $received_datetimes   =   $request->received_datetimes;
             $flight_cancel = $request->flight_cancel ?? "";
-            foreach ($messages as $m_key => $message) {
+            if (isset($messages) && count($messages) > 0) {
+                foreach ($messages as $m_key => $message) {
 
-                $message_body       = trim($message);
-                $message_id         = '000';
-                $message_subject    = 'copy message entry';
-                $message_source     = trim($request->get('user_email'));
-                $message_received   = $received_datetimes[$m_key];
-                if ($message_body) {
-                    $message_type = IMAPMsgs::getMsgType($message_body);
-                    if (empty($message_type)) {
-                        $message_type = Str::before($message_body, "\n");
-                    }
-                    $exist = Messages::where('flight_id', $request->flight_id)->where('received_datetime', '>', $received_datetimes[$m_key])->first();
-
-                    $copy_msg = Messages::select('id', 'message_id')->where('id', $m_key)->first();
-
-                    $new_message    = IMAPMsgs::create([
-                        'message_type'      => trim($message_type),
-                        'message_no'        => $message_id,
-                        'message'           => $message_body,
-                        'source'            => $message_source,
-                        'subject'           => $message_subject,
-                        'attachment'        => "",
-                        'received_datetime' => $message_received,
-                        'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                        'merge_message_id'  =>  $copy_msg->message_id,
-                    ]);
-
-                    if (empty($exist)) {
-                        createFlightSchedule($new_message);
-                        $new_msg = Messages::where('message_id', $new_message->id)->first();
-                        if (!empty($new_msg)) {
-                            $new_msg->update([
-                                'merge_message_id' => $copy_msg->id,
-                            ]);
+                    $message_body       = trim($message);
+                    $message_id         = '000';
+                    $message_subject    = 'copy message entry';
+                    $message_source     = trim($request->get('user_email'));
+                    $message_received   = $received_datetimes[$m_key];
+                    if ($message_body) {
+                        $message_type = IMAPMsgs::getMsgType($message_body);
+                        if (empty($message_type)) {
+                            $message_type = Str::before($message_body, "\n");
                         }
-                    } else {
-                        $attribute_message  = [
-                            'flight_id'         => $flight_id,
-                            'message_type'      => $new_message->message_type,
-                            'message_id'        => $new_message->id,
-                            'message'           => $new_message->message,
-                            'is_arrival'        => 0,
-                            'subject'           => $new_message->subject ?? '',
-                            'source'            => $new_message->source ?? '',
-                            'received_datetime' => $new_message->received_datetime,
-                            'merge_message_id'  => $copy_msg->id,
-                            'created_at'        => Carbon::now()->toDateTimeString(),
-                            'updated_at'        => Carbon::now()->toDateTimeString()
-                        ];
-                        Messages::create($attribute_message);
+                        $exist = Messages::where('flight_id', $request->flight_id)->where('received_datetime', '>', $received_datetimes[$m_key])->first();
+
+                        $copy_msg = Messages::select('id', 'message_id')->where('id', $m_key)->first();
+
+                        $new_message    = IMAPMsgs::create([
+                            'message_type'      => trim($message_type),
+                            'message_no'        => $message_id,
+                            'message'           => $message_body,
+                            'source'            => $message_source,
+                            'subject'           => $message_subject,
+                            'attachment'        => "",
+                            'received_datetime' => $message_received,
+                            'created_at'        => Carbon::now('UTC')->toDateTimeString(),
+                            'merge_message_id'  =>  $copy_msg->message_id,
+                        ]);
+
+                        if (empty($exist)) {
+                            createFlightSchedule($new_message);
+                            $new_msg = Messages::where('message_id', $new_message->id)->first();
+                            if (!empty($new_msg)) {
+                                $new_msg->update([
+                                    'merge_message_id' => $copy_msg->id,
+                                ]);
+                            }
+                        } else {
+                            $attribute_message  = [
+                                'flight_id'         => $flight_id,
+                                'message_type'      => $new_message->message_type,
+                                'message_id'        => $new_message->id,
+                                'message'           => $new_message->message,
+                                'is_arrival'        => 0,
+                                'subject'           => $new_message->subject ?? '',
+                                'source'            => $new_message->source ?? '',
+                                'received_datetime' => $new_message->received_datetime,
+                                'merge_message_id'  => $copy_msg->id,
+                                'created_at'        => Carbon::now()->toDateTimeString(),
+                                'updated_at'        => Carbon::now()->toDateTimeString()
+                            ];
+                            Messages::create($attribute_message);
+                        }
                     }
                 }
             }

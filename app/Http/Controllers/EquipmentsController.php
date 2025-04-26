@@ -13,8 +13,10 @@ use App\Models\Position;
 use Illuminate\Support\Arr; // Import Arr helper
 
 use App\Models\EquipmentAssignment;
+use App\Models\HRM\Employee as HRMEmployee;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
@@ -42,7 +44,7 @@ class EquipmentsController extends Controller
 
             $equipmentType = EquipmentType::create([
                 'name' => $request->name,
-                'created_by' => auth()->user()->name,
+                'created_by' => auth()->user()->id,
                 'created_date' => now(),
             ]);
 
@@ -68,13 +70,19 @@ class EquipmentsController extends Controller
     {
         $equipmentTypes = EquipmentType::get();
 
+
+
         $formattedequipmentTypes = $equipmentTypes->map(function ($equipmentTypes) {
+            $CreatedByEmployee = HRMEmployee::where("user_id",$equipmentTypes->created_by)->first(["id","name"]);
+            $UpdatedByEmployee = HRMEmployee::where("user_id",$equipmentTypes->updated_by)->first(["id","name"]);
+
+
             return [
                 'id' => $equipmentTypes->id,
                 'name' => $equipmentTypes->name,
-                'created_by' => $equipmentTypes->created_by ?? 'N/A',
+                'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
                 'created_date' => $equipmentTypes->created_date ?? 'N/A',
-                'updated_by' => $equipmentTypes->updated_by ?? 'N/A',
+                'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
                 'updated_date' => $equipmentTypes->updated_date ?? 'N/A',
                 'actions' => '
                 <div class="btn-group btn-group-sm">
@@ -84,6 +92,7 @@ class EquipmentsController extends Controller
                 ',
             ];
         });
+
 
         return response()->json(['data' => $formattedequipmentTypes]);
     }
@@ -105,7 +114,7 @@ class EquipmentsController extends Controller
 
         $equipmentType->update([
             'name' => $data['name'],
-            'updated_by' => Auth::user()->name, // Add your logic for updated_by
+            'updated_by' => Auth::user()->id, // Add your logic for updated_by
             'updated_date' => now(),
         ]);
 
@@ -378,7 +387,7 @@ class EquipmentsController extends Controller
                 $validated['attachment'] = 'attachments/' . $filename;
             }
 
-            $firstModelData = session('Equipment_first_model_data',[]);
+            $firstModelData = session('Equipment_first_model_data', []);
             // dd($firstModelData);
             $filteredData = Arr::except($firstModelData, ['allocate_now2']);
             // dd($filteredData);
@@ -409,8 +418,9 @@ class EquipmentsController extends Controller
                         'asset_life_span' => $filteredData['asset_life_span'] ?? null,
                         'equipment_status' => 'In Stock',
                     ]
-                );}
-                $equipmentId = $validated['equipment_ids'] ?? ($firstModel && isset($firstModel->id) ? $firstModel->id : null);
+                );
+            }
+            $equipmentId = $validated['equipment_ids'] ?? ($firstModel && isset($firstModel->id) ? $firstModel->id : null);
 
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
@@ -431,7 +441,7 @@ class EquipmentsController extends Controller
             );
 
             // Update asset status
-            Equipment::findOrFail( $equipmentId)->update(['equipment_status' => 'In Use']);
+            Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
 
             Flasher::addSuccess('Equipment assigned successfully!');
 
@@ -467,7 +477,7 @@ class EquipmentsController extends Controller
             ->map(function ($equipment) {
 
                 $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
-//
+                //
                 // Check if $EquipmentsAssign exists
                 if ($EquipmentsAssign) {
                     // Show department name
@@ -480,7 +490,7 @@ class EquipmentsController extends Controller
 
                     // Show employee name
                     $emp = Employee::where('id', $EquipmentsAssign->acc_staff)->select('name')->first();
-                    $acc_staff = $emp ? $emp->name : 'N/A';
+                    $acc_staff = $emp ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]) . '" target="_blank">' . $emp->name . '</a>' : 'N/A';
                 } else {
                     // Handle case where $EquipmentsAssign is null
                     $acc_department = '';
@@ -501,9 +511,9 @@ class EquipmentsController extends Controller
                     'qr_code' => $equipment->qr_code ?? 'N/A',
                     'purchase_date' => $equipment->purchase_date ?? 'N/A',
                     'warranty_date' => $equipment->warranty_date ?? 'N/A',
-                    'authorised_by' => $equipment->authorisedBy->name ?? 'N/A',
-                    'order_by' => $equipment->orderBy->name ?? 'N/A',
-                    'receive_by' => $equipment->receiveBy->name ?? 'N/A',
+                    'authorised_by' => $equipment->authorisedBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->authorisedBy->id)]) . '" target="_blank">' . $equipment->authorisedBy->name . '</a>' : 'N/A',
+                    'order_by' => $equipment->orderBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->orderBy->id)]) . '" target="_blank">' . $equipment->orderBy->name . '</a>' : 'N/A',
+                    'receive_by' => $equipment->receiveBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->receiveBy->id)]) . '" target="_blank">' . $equipment->receiveBy->name . '</a>' : 'N/A',
                     'acc_department' => $acc_department,
                     'acc_position' => $acc_position,
                     'acc_attachment' => $EquipmentsAssign->acc_attachment ?? '',
@@ -515,7 +525,7 @@ class EquipmentsController extends Controller
                     'departmentid' => $EquipmentsAssign->department->id ?? 'N/A',
                     'position' => $EquipmentsAssign->position->name ?? 'N/A',
                     'positionid' => $EquipmentsAssign->position->id ?? 'N/A',
-                    'employee' => $EquipmentsAssign->employee->name ?? null,
+                    'employee' => $EquipmentsAssign  ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($EquipmentsAssign->employee->id)]) . '" target="_blank">' . $EquipmentsAssign->employee->name . '</a>' : "",
                     'employeeid' => $EquipmentsAssign->employee->id ?? null,
                     'attachment' => $EquipmentsAssign->attachment ?? 'N/A',
                     'year_of_manufacture' => $equipment->year_of_manufacture ?? 'N/A',
@@ -537,7 +547,9 @@ class EquipmentsController extends Controller
                 ];
             });
 
-        return datatables()->of($equipments)->make(true);
+        return datatables()->of($equipments)
+            ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'acc_staff', 'employee'])
+            ->make(true);
     }
 
     public function equipmentupdateDocument(Request $request)
@@ -767,7 +779,6 @@ class EquipmentsController extends Controller
 
     public function getStaffEquipment(Request $request)
     {
-
         $user_id =  $request->staff_id;
 
         $equipments = EquipmentAssignment::where('employee_id', $user_id)
@@ -841,11 +852,14 @@ class EquipmentsController extends Controller
 
     public function getAccountableEquipment(Request $request)
     {
+
         $user_id =  $request->staff_id;
+
         $equipments = EquipmentAssignment::where('acc_staff', $user_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->where('accountability', 'yes')
             ->get();
+
 
 
         return datatables()->of($equipments)

@@ -31,7 +31,9 @@ messaging.onBackgroundMessage(function(payload) {
   const notificationTitle = payload.data.title;
   const notificationOptions = {
     body: payload.data.body,
-    data: { url: payload.data.link }
+    data: { url: payload.data.link },
+    vibrate: [200, 100, 200],
+
   };
   // self.registration.hideNotification();
   self.registration.showNotification(notificationTitle, notificationOptions);

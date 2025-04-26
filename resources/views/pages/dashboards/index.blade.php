@@ -9,6 +9,13 @@
         #kt_app_toolbar.app-toolbar.py-4 {
             padding-left: 1.75rem;
         }
+
+        .textWrap {
+            white-space: nowrap;
+            width: 95%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
     </style>
     <script>
         const sections = @json($sections);
@@ -391,17 +398,19 @@
                     @foreach ($announcements as $key => $announcement)
                         <!--begin::Item-->
                         <div class="d-flex align-items-center">
-                            <a class="text-dark fw-bold fs-6 w-30px">{{ $key + 1 }}.</a>
-
-                            <div class="d-flex flex-column w-100">
+                            <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
+                            <div class="w-40px ms-2">
+                                <img src="{{ asset('storage/uploads/sample/announcement/8.jpg') }}" height="40px">
+                            </div>
+                            <div class="d-flex flex-column w-xxl-225px w-lg-200px ms-xxl-4 ms-lg-2">
                                 <div class="d-flex">
-                                    <a class="text-dark fw-bold fs-5 me-2 w-100">{{ $announcement->title }}</a>
-                                    <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">
+                                    <a class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
+                                    <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
                                         {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
                                     </span>
                                 </div>
 
-                                <a class="text-dark fw-semibold fs-6 me-2 w-100">
+                                <a class="text-dark fw-semibold fs-6 me-2 textWrap">
                                     {{ $announcement->announcement }}
                                 </a>
                             </div>
@@ -412,6 +421,13 @@
                         <div class="separator separator-dashed my-3"></div>
                         <!--end::Separator-->
                     @endforeach
+                </div>
+                <div class="card-footer py-4">
+                    <div class="d-flex justify-content-center">
+                        <a href="{{ url('Announcement-Dasboard') }}" target="_blank">
+                            <button class="submitButton submitButton-info">View All</button>
+                        </a>
+                    </div>
                 </div>
                 <!--end::Body-->
 
@@ -663,13 +679,13 @@
                                         <td>0</td>
                                     @endif
                                 </a>
-                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
+                                {{-- <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
                                     @if ($leave->status == 'Approved')
                                         {{ $leave->leaveType->days - $leave->total_leave_days }}
                                     @else
                                         {{ $leave->leaveType->days ?? 0 }}
                                     @endif
-                                </a>
+                                </a> --}}
 
                             </div>
                             <!--end::Item-->
@@ -1559,7 +1575,7 @@
                 success: function(response) {
                     $("#readAndSignCount").text(response.read_and_sign_count + ' Docs Pending');
                     $("#readAndSignContainer").html(response.html);
-                    $("#readAndSignDateRange").text( response.start_date +  ' - ' +  response.end_date);
+                    $("#readAndSignDateRange").text(response.start_date + ' - ' + response.end_date);
                 },
                 error: function() {
                     alert("Failed to fetch records. Please try again.");
@@ -1578,7 +1594,7 @@
                 },
                 success: function(response) {
                     $("#totalFlightsByStation").text('Total : ' + response.flight_count + ' Flights')
-                    $("#flightDateRange").text( response.fromDate +  ' - ' +  response.toDate);
+                    $("#flightDateRange").text(response.fromDate + ' - ' + response.toDate);
 
                     loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData);
                     loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response

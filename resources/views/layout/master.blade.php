@@ -43,23 +43,21 @@
     @foreach (getCustomJs() as $path)
         {!! sprintf('<script src="%s"></script>', asset($path)) !!}
     @endforeach
-    <div id="inactivityModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999; justify-content:center; align-items:center;">
-        <div style="background:white; padding:30px; border-radius:8px; text-align:center; width:300px;">
+    <div id="inactivityModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999; justify-content:center; align-items:center;">
+        <div class="pb-4 bg-light rounded text-center w-300px">
+            <div class="modal-header submitButton-orange text-white px-2 py-0 rounded-top mb-5">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Session Expired
+                </h5>
+            </div>
             <p>Your session has expired due to inactivity.</p>
-            <button id="loginAgain" style="
-            margin-top: 20px;
-            background-color: #3b82f6;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        " onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
-            Login
-        </button>        </div>
+            <button id="loginAgain" class="submitButton submitButton-orange"
+                onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">
+                Login
+            </button>
+        </div>
     </div>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
@@ -115,7 +113,13 @@
         })();
     </script>
     @stack('scripts')
-
+    @auth
+        <script>
+            const userAudio =
+                "{{ auth()->user()->notification_audio ? asset(auth()->user()->notification_audio) : asset('sounds/notification.mp3') }}";
+            const audio = new Audio(userAudio);
+        </script>
+    @endauth
     <script type="module">
         import {
             initializeApp
@@ -190,122 +194,210 @@
         if (isLoggedIn) {
             requestPermission();
         }
+
+        document.addEventListener('click', () => {
+            window.hasInteracted = true;
+        });
         // Handle incoming messages (works on all pages)
         onMessage(messaging, (payload) => {
             // console.log("Message received:", payload);
             // toastr.success(payload.notification.body, payload.notification.title);
+
+
             renderFlasher(
                 'success', // Type (success/error/warning/info)
                 payload.notification.title, // Title
                 payload.notification.body // Message
             );
+            const audio = new Audio(userAudio);
+
+            if (window.hasInteracted) {
+                audio.play();
+            }
+            console.log(audio, userAudio);
+            audio.muted = false;
+            audio.play().catch(e => {
+                console.warn('Autoplay prevented:', e);
+            });
             updateNotificationCount();
             fetchNotifications();
         });
     </script>
-<script>
-    // let inactivityTime = function () {
-    //     let timer;
-    //     // console.log(timer)
-    //     function logout() {
-    //         sessionStorage.setItem('lastVisited', window.location.pathname);
+    <script>
+        let inactivityTime = function() {
+            if (window.location.pathname === '/login') return;
 
-    //         fetch("{{ route('logout') }}", {
-    //             method: "POST",
-    //             headers: {
-    //                 "X-CSRF-TOKEN": '{{ csrf_token() }}',
-    //                 "Accept": "application/json",
-    //                 "Content-Type": "application/json"
-    //             },
-    //         }).then(() => {
-    //             window.location.href = "{{ route('login') }}";
-    //         });
-    //     }
-    //     function resetTimer() {
-    //         clearTimeout(timer);
-    //         timer = setTimeout(logout, 0.5 * 60 * 1000);
-    //         sessionStorage.setItem('lastVisited', window.location.pathname);
-    //     }
-    //     window.onload = resetTimer;
-    //     document.onmousemove = resetTimer;
-    //     document.onkeypress = resetTimer;
-    //     document.onclick = resetTimer;
-    //     document.onscroll = resetTimer;
-    // };
-    let inactivityTime = function () {
-    if (window.location.pathname === '/login') return;
+            let timer;
+            const INACTIVITY_LIMIT = 30 * 60 * 1000; // 30 mins
 
-    let timer;
-    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
+            const modal = document.getElementById('inactivityModal');
+            const loginBtn = document.getElementById('loginAgain');
+            const channel = new BroadcastChannel('inactivity_channel');
 
-    const modal = document.getElementById('inactivityModal');
-    const loginBtn = document.getElementById('loginAgain');
+            function showModal() {
+                modal.style.display = 'flex';
+                clearTimeout(timer);
+                localStorage.setItem('inactivityExpired', 'true');
+            }
 
-    const channel = new BroadcastChannel('inactivity_channel');
+            function logout() {
+                sessionStorage.setItem('lastVisited', window.location.pathname);
+                localStorage.removeItem('inactivityExpired');
 
-    function showModal() {
-        modal.style.display = 'flex';
-        clearTimeout(timer); // stop further timers
-    }
+                fetch("{{ route('autoLogout') }}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRF-TOKEN": '{{ csrf_token() }}',
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                }).then(() => {
+                    window.location.href = "{{ route('login') }}";
+                });
+            }
 
-    function logout() {
-        sessionStorage.setItem('lastVisited', window.location.pathname);
-        if (window.location.pathname === '/login') {
-        sessionStorage.removeItem('lastVisited');
-    }
+            function resetTimer() {
+                clearTimeout(timer);
+                localStorage.removeItem('inactivityExpired');
+                timer = setTimeout(showModal, INACTIVITY_LIMIT);
+                localStorage.setItem('lastActivity', Date.now());
+            }
 
-        fetch("{{ route('autoLogout') }}", {
-            method: "POST",
-            headers: {
-                "X-CSRF-TOKEN": '{{ csrf_token() }}',
-                "Accept": "application/json",
-                "Content-Type": "application/json"
-            },
-        }).then(() => {
-            window.location.href = "{{ route('login') }}";
-        });
-    }
+            // On page load, check if modal should reappear
+            window.onload = function() {
+                if (localStorage.getItem('inactivityExpired') === 'true') {
+                    showModal();
+                } else {
+                    resetTimer();
+                }
+            };
 
-    function resetTimer() {
-        clearTimeout(timer);
-        timer = setTimeout(showModal, INACTIVITY_LIMIT);
-        localStorage.setItem('lastActivity', Date.now());
-    }
+            // Cross-tab sync
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'lastActivity') {
+                    resetTimer();
+                }
+            });
 
-    // Cross-tab sync
-    window.addEventListener('storage', function (e) {
-        if (e.key === 'lastActivity') {
-            resetTimer();
-        }
-    });
+            channel.onmessage = (event) => {
+                if (event.data === 'activity') {
+                    resetTimer();
+                }
+            };
 
-    channel.onmessage = (event) => {
-        if (event.data === 'activity') {
-            resetTimer();
-        }
-    };
+            function reportActivity() {
+                if (localStorage.getItem('inactivityExpired') === 'true')
+                    return; // Don't reset if modal is already showing
+                localStorage.setItem('lastActivity', Date.now());
+                channel.postMessage('activity');
+                resetTimer();
+            }
 
-    function reportActivity() {
-        localStorage.setItem('lastActivity', Date.now());
-        channel.postMessage('activity');
-        resetTimer();
-    }
+            loginBtn.addEventListener('click', logout);
 
-    // 🔘 Event listeners
-    loginBtn.addEventListener('click', logout);
+            // User events
+            ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
+                document.addEventListener(event, reportActivity);
+            });
+        };
 
-    // User actions
-    ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
-        document.addEventListener(event, reportActivity);
-    });
+        inactivityTime();
+        //     let inactivityTime = function () {
+        //     if (window.location.pathname === '/login') return;
 
-    // Initialize
-    resetTimer();
-};
+        //     let timer;
+        //     const INACTIVITY_LIMIT = 30 * 60 * 1000; // 15 minutes
 
-inactivityTime();
+        //     const modal = document.getElementById('inactivityModal');
+        //     const loginBtn = document.getElementById('loginAgain');
+
+        //     const channel = new BroadcastChannel('inactivity_channel');
+
+        //     function showModal() {
+        //         modal.style.display = 'flex';
+        //         clearTimeout(timer); // stop further timers
+        //     }
+
+        //     function logout() {
+        //         sessionStorage.setItem('lastVisited', window.location.pathname);
+        //         if (window.location.pathname === '/login') {
+        //         sessionStorage.removeItem('lastVisited');
+        //     }
+
+        //         fetch("{{ route('autoLogout') }}", {
+        //             method: "POST",
+        //             headers: {
+        //                 "X-CSRF-TOKEN": '{{ csrf_token() }}',
+        //                 "Accept": "application/json",
+        //                 "Content-Type": "application/json"
+        //             },
+        //         }).then(() => {
+        //             window.location.href = "{{ route('login') }}";
+        //         });
+        //     }
+
+        //     function resetTimer() {
+        //         clearTimeout(timer);
+        //         timer = setTimeout(showModal, INACTIVITY_LIMIT);
+        //         localStorage.setItem('lastActivity', Date.now());
+        //     }
+
+        //     // Cross-tab sync
+        //     window.addEventListener('storage', function (e) {
+        //         if (e.key === 'lastActivity') {
+        //             resetTimer();
+        //         }
+        //     });
+
+        //     channel.onmessage = (event) => {
+        //         if (event.data === 'activity') {
+        //             resetTimer();
+        //         }
+        //     };
+
+        //     function reportActivity() {
+        //         localStorage.setItem('lastActivity', Date.now());
+        //         channel.postMessage('activity');
+        //         resetTimer();
+        //     }
+
+        //     // 🔘 Event listeners
+        //     loginBtn.addEventListener('click', logout);
+
+        //     // User actions
+        //     ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
+        //         document.addEventListener(event, reportActivity);
+        //     });
+
+        //     // Initialize
+        //     resetTimer();
+        // };
+
+        // inactivityTime();
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@0.7.28/src/ua-parser.min.js"></script>
+    <script>
+        const parser = new UAParser();
+        const result = parser.getResult();
+        console.log(result);
+        const fullDeviceInfo = {
+            browser: parser.getResult().browser,
+            os: parser.getResult().os,
+            engine: parser.getResult().engine,
+            device: parser.getResult().device,
+            cpu: parser.getResult().cpu,
+            screen: {
+                width: screen.width,
+                height: screen.height
+            },
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            language: navigator.language,
+            platform: navigator.platform
+        };
+        console.log(fullDeviceInfo);
 
+        // send result.device, result.browser, result.os to your backend
+    </script>
 
     {{-- <script type="module">
         import {
@@ -576,30 +668,30 @@ inactivityTime();
         //     resetActivityTimer();
         // });
         function enableHorizontalScrollOnDrag($wrapper) {
-                let isDragging = false;
-                let startX;
-                let scrollLeft;
+            let isDragging = false;
+            let startX;
+            let scrollLeft;
 
-                $wrapper.on('mousedown', function(e) {
-                    isDragging = true;
-                    startX = e.pageX - $wrapper.offset().left;
-                    scrollLeft = $wrapper.scrollLeft();
-                    $wrapper.addClass('dragging');
-                });
+            $wrapper.on('mousedown', function(e) {
+                isDragging = true;
+                startX = e.pageX - $wrapper.offset().left;
+                scrollLeft = $wrapper.scrollLeft();
+                $wrapper.addClass('dragging');
+            });
 
-                $(document).on('mouseup', function() {
-                    isDragging = false;
-                    $wrapper.removeClass('dragging');
-                });
+            $(document).on('mouseup', function() {
+                isDragging = false;
+                $wrapper.removeClass('dragging');
+            });
 
-                $(document).on('mousemove', function(e) {
-                    if (!isDragging) return;
-                    e.preventDefault();
-                    const x = e.pageX - $wrapper.offset().left;
-                    const walk = (x - startX) * 1.5;
-                    $wrapper.scrollLeft(scrollLeft - walk);
-                });
-            }
+            $(document).on('mousemove', function(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                const x = e.pageX - $wrapper.offset().left;
+                const walk = (x - startX) * 1.5;
+                $wrapper.scrollLeft(scrollLeft - walk);
+            });
+        }
     </script>
     @livewireScripts
 </body>
