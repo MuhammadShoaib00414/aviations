@@ -1435,7 +1435,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
 
             // Route::view('/Department','pages.apps.Department.index');
-            // Route::view('/Department-position','pages.apps.Department.inner-position');
+          
             // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
             Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
             Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');
@@ -1454,6 +1454,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('trainings-and-office-duties', [TrainingsAndOfficeController::class, 'index']);
 
             Route::get('roster-load-and-publish', [RosterController::class, 'RosterLoadAndPublish'])->name('roster-load-and-publish');
+            Route::get('roster-data', [RosterController::class, 'indexData'])->name('roster.data');
 
             Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
 
@@ -1472,6 +1473,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
 
             Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
+            Route::post('/delete-roster', [RosterController::class, 'deleteRoster'])->name('deleteRoster');
             Route::get('/fetch-available-employees', [RosterController::class, 'fetchAvailableEmployees'])->name('fetch.available.employees');
 
 
@@ -2445,3 +2447,5 @@ Route::get('scrape-planes', function ($aircraft = null) {
 
     return "Aircraft scraping jobs dispatched successfully.";
 })->name('scrape.planes');
+
+Route::get('/roster-load-and-publish/data', 'App\Http\Controllers\RosterLoadAndPublishController@getData');

@@ -53,6 +53,47 @@ use Symfony\Component\DomCrawler\Crawler;
 use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
 use GuzzleHttp\Exception\RequestException;
+use App\Models\AirlineSetting;
+use App\Models\AirlineCabin;
+
+if (!function_exists('getCabinSymbolsByAirline')) {
+    function getCabinSymbolsByAirline($airline_id)
+    {
+        $airline_set = AirlineSetting::where('airline_id', $airline_id)->select('id')->first();
+
+        if (!$airline_set) {
+            return []; // agar setting nahi mili
+        }
+
+        $airline_cabin = AirlineCabin::where('airline_setting_id', $airline_set->id)
+            ->select('cabin_type', 'symbol')
+            ->get();
+
+        $grouped = $airline_cabin->groupBy('cabin_type');
+
+        $cabinOrder = [
+            'First class',
+            'Business class',
+            'Premium economy',
+            'Economy class',
+        ];
+
+        $orderedSymbols = [];
+        foreach ($cabinOrder as $cabinType) {
+            if (isset($grouped[$cabinType])) {
+                $symbols = $grouped[$cabinType]->pluck('symbol')->unique()->values()->toArray();
+
+                $orderedSymbols[] = count($symbols) === 1
+                    ? $symbols[0]
+                    : implode('/', $symbols);
+            } else {
+                $orderedSymbols[] = '';
+            }
+        }
+
+        return $orderedSymbols;
+    }
+}
 
 function renderModuleRow($module)
 {
@@ -5997,6 +6038,11 @@ if (!function_exists('updateFlightData12AM')) {
 
                                     $history_data['call_sign'] = $flight_data['atc_ident'];
                                     $history_data['old_call_sign'] = $flight_q->call_sign;
+                                } elseif (empty($flight_q->call_sign) && !empty($flight_data['ident_icao'])) {
+                                    $update_data['call_sign'] = $flight_data['ident_icao'];
+
+                                    $history_data['call_sign'] = $flight_data['ident_icao'];
+                                    $history_data['old_call_sign'] = $flight_q->call_sign;
                                 }
 
                                 if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
@@ -6339,10 +6385,16 @@ if (!function_exists('flightAware15Min')) {
                         }
                     }
 
+                    //atc_ident par ident_icao daal de
                     if (empty($flight_q->call_sign) && !empty($flight_data['atc_ident'])) {
                         $update_data['call_sign'] = $flight_data['atc_ident'];
 
                         $history_data['call_sign'] = $flight_data['atc_ident'];
+                        $history_data['old_call_sign'] = $flight_q->call_sign;
+                    } elseif (empty($flight_q->call_sign) && !empty($flight_data['ident_icao'])) {
+                        $update_data['call_sign'] = $flight_data['ident_icao'];
+
+                        $history_data['call_sign'] = $flight_data['ident_icao'];
                         $history_data['old_call_sign'] = $flight_q->call_sign;
                     }
 
@@ -6603,21 +6655,21 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                     }
 
                     //New
-                    if (!empty($flight_data) && !empty($flight_data['estimated_out'])) {
-                        $etd = Carbon::parse($flight_data['estimated_out'])->toDateTimeString();
-                        $update_data['etd'] = $etd;
+                        if (!empty($flight_data) && !empty($flight_data['estimated_out'])) {
+                            $etd = Carbon::parse($flight_data['estimated_out'])->toDateTimeString();
+                            $update_data['etd'] = $etd;
 
-                        $history_data['etd'] = $etd;
-                        $history_data['old_etd'] = $flight_q->etd;
-                    }
+                            $history_data['etd'] = $etd;
+                            $history_data['old_etd'] = $flight_q->etd;
+                        }
 
-                    if (!empty($flight_data) && !empty($flight_data['estimated_in'])) {
-                        $eta = Carbon::parse($flight_data['estimated_in'])->toDateTimeString();
+                        if (!empty($flight_data) && !empty($flight_data['estimated_in'])) {
+                            $eta = Carbon::parse($flight_data['estimated_in'])->toDateTimeString();
 
-                        $update_data['eta'] = $eta;
-                        $history_data['eta'] = $eta;
-                        $history_data['old_eta'] = $flight_q->eta;
-                    }
+                            $update_data['eta'] = $eta;
+                            $history_data['eta'] = $eta;
+                            $history_data['old_eta'] = $flight_q->eta;
+                        }
                     //New
 
                     if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
@@ -6681,27 +6733,6 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                         }
                     }
 
-                    // if (!empty($flight_data) && !empty($flight_data['actual_off']) and ($flight_q->abn === "" || $flight_q->abn === null)) {
-                    //     $abn = Carbon::parse($flight_data['actual_off'])->toDateTimeString();
-                    //     $update_data['abn'] = $abn;
-                    //     $update_data['scheduled_departure_time'] = $abn;
-
-                    //     $history_data['abn'] = $abn;
-                    //     $history_data['old_abn'] = $flight_q->abn;
-                    //     $history_data['scheduled_departure_time'] = $abn;
-                    //     $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
-                    // }
-
-                    // if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
-                    //     $tdn = Carbon::parse($flight_data['actual_on'])->toDateTimeString();
-                    //     $update_data['tdn'] = $tdn;
-                    //     $update_data['scheduled_arrival_time'] = $tdn;
-
-                    //     $history_data['tdn'] = $tdn;
-                    //     $history_data['old_tdn'] = $flight_q->tdn;
-                    //     $history_data['scheduled_arrival_time'] = $tdn;
-                    //     $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
-                    // }
 
                     if (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
                         $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);
@@ -6722,14 +6753,51 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                             $history_data['aircraft_type_id'] = $aircraft_type->id;
                             $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                         } else {
-                            $aircraft_type = AircraftType::create([
-                                'airline_id' => $flight_q->airline_id,
-                                'icao' => $flight_data['aircraft_type'],
-                            ]);
-                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                            $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($flight_data) {
+                                $q->where('icao', $flight_data['aircraft_type'])
+                                    ->orWhere('iata', $flight_data['aircraft_type']);
+                            })->first();
+                            if (!empty($mat)) {
+                                $aircraft_type = AircraftType::create([
+                                    'airline_id' => $flight_q->airline_id,
+                                    'aircraft_type_master_id' => $mat->id,
+                                    'name'  => $mat->name,
+                                    'icao' => $mat->icao,
+                                    'iata_name' => $mat->iata,
+                                ]);
+                                if (!empty($aircraft_type)) {
+                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
 
-                            $history_data['aircraft_type_id'] = $aircraft_type->id;
-                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                }
+                            } else {
+                                $icao = null;
+                                $iata = null;
+                                if (strlen($flight_data['aircraft_type']) == 3) {
+                                    $iata = $flight_data['aircraft_type'];
+                                } else {
+                                    $icao = $flight_data['aircraft_type'];
+                                }
+                                $mat = \App\Models\Admin\MasterAircraftType::create([
+                                    'icao'  =>  $icao,
+                                    'iata'  =>  $iata,
+                                ]);
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'icao' => $mat->icao,
+                                        'iata' => $mat->iata,
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    }
+                                }
+                            }
                         }
                     }
 
@@ -6737,6 +6805,11 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                         $update_data['call_sign'] = $flight_data['atc_ident'];
 
                         $history_data['call_sign'] = $flight_data['atc_ident'];
+                        $history_data['old_call_sign'] = $flight_q->call_sign;
+                    } elseif (empty($flight_q->call_sign) && !empty($flight_data['ident_icao'])) {
+                        $update_data['call_sign'] = $flight_data['ident_icao'];
+
+                        $history_data['call_sign'] = $flight_data['ident_icao'];
                         $history_data['old_call_sign'] = $flight_q->call_sign;
                     }
 
@@ -6774,6 +6847,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
     }
 }
 
+
+
 if (!function_exists('notifyFlightUpdates')) {
     function notifyFlightUpdates($flightId,$updateMessage)
     {
@@ -6793,12 +6868,12 @@ if (!function_exists('notifyFlightUpdates')) {
 
         foreach ($users as $employee) {
             $user = $employee->user;
+                \Log::info($user);
 
             if ($user && $user->id && $user->fcm_token) {
                 $message = $flight
                     ? "$updateMessage (Flight: {$flight->flight_info})"
                     : "$updateMessage (Flight ID: $flightId)";
-
                 $firebaseService->sendNotification('Flight Update', $message, $user->fcm_token);
 
                 Notification::create([

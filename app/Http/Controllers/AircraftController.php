@@ -69,14 +69,14 @@ class AircraftController extends Controller
                     $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
                     $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
 
-                    return $icao . '
-                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-                            <i class="fas fa-plane-departure text-success"></i>
-                        </a>
-                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
-                            <i class="fas fa-tachometer-alt text-primary"></i>
-                        </a>
-                    ';
+                    return '<p class="w-35px mb-0 d-inline-flex"> '.$icao .'</p>
+                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                        <i class="fas fa-plane-departure text-success"></i>
+                    </a>
+                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                        <i class="fas fa-tachometer-alt text-primary"></i>
+                    </a>
+                ';
                 })
 
 
@@ -178,6 +178,7 @@ class AircraftController extends Controller
 
             foreach ($ids as $id) {
                 $aircraft = Aircraft::find($id);
+
                 if ($aircraft) {
 
                     if ($airlineId !=null) {
@@ -217,6 +218,12 @@ class AircraftController extends Controller
                         $aircraft->flexi_config = $flexiConfig;
                     }
                     $aircraft->save();
+
+                    if ($body_type !== null && $aircraft->aircraft_type_id) {
+                        AircraftType::where('id', $aircraft->aircraft_type_id)
+                            ->update(['body_type' => $body_type]);
+                    }
+
                 }
             }
 

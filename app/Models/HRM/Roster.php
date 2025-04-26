@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Airport;
 use App\Models\AirportTerminal;
+use App\Models\User;
+
 class Roster extends Model
 {
     use HasFactory;
@@ -26,7 +28,9 @@ class Roster extends Model
         'created_at',
         'updated_at',
         'flight_type',
-        'published_on'
+        'published_on',
+        'created_by',
+        'published_by'
     ];
 
 
@@ -55,6 +59,21 @@ class Roster extends Model
     {
         return $this->belongsTo(Airline::class, 'airline_id', 'id');
     }
-
+    
+    /**
+     * Get the user who created the roster.
+     */
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id');
+    }
+    
+    /**
+     * Get the user who published the roster.
+     */
+    public function publishedBy()
+    {
+        return $this->belongsTo(User::class, 'published_by', 'id');
+    }
 }
 
