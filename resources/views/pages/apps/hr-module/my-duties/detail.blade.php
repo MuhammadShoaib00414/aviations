@@ -4026,9 +4026,9 @@
                     <div class="modal-header darkbluebg text-white px-2 py-2">
                         <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center">
 
-                            <div class="text-dark text-center rounded w-115px fs-8 ms-2 px-2 infoData h-20px editBtn d-flex justify-content-between align-items-center"
+                            <div class="text-dark text-center rounded w-115px fs-8 ms-2 p-2 infoData h-25px editBtn d-flex justify-content-between align-items-center"
                                 style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                                <p class="mb-0">
+                                <p class="mb-0 rounded-4 border border-dark" style="padding-left: 0.35rem;padding-right:0.35rem">
                                     D
                                 </p>
                                 <p class="mb-0">
