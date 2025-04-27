@@ -312,31 +312,33 @@
                 });
             });
 
-            $(document).on('submit', '#updateAirportForm', function(e) {
-                e.preventDefault(); // Prevent default form submission
+            // $(document).on('submit', '#updateAirportForm', function(e) {
+            //     e.preventDefault(); // Prevent default form submission
 
-                var url = $(this).attr('action');
-                var form_data = $(this).serialize();
+            //     var url = $(this).attr('action');
+            //     var form_data = $(this).serialize();
 
-                $.ajax({
-                    url: url,
-                    type: 'POST',
-                    data: form_data,
-                    success: function(response) {
-                        if (response.success) {
-                            $("#editAirportModal").modal('hide');
-                            $('#updateAirportForm')[0].reset();
-                            $('#flash-message-container').html(response.flasher);
-                            allAirportTable.ajax.reload();
+            //     $.ajax({
+            //         url: url,
+            //         type: 'POST',
+            //         data: form_data,
+            //         success: function(response) {
+            //             // window.location.reload();
 
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error(error);
-                        $('#flash-message-container').html(response.flasher);
-                    }
-                });
-            })
+            //             if (response.success) {
+            //                 $("#editAirportModal").modal('hide');
+            //                 $('#updateAirportForm')[0].reset();
+            //                 $('#flash-message-container').html(response.flasher);
+            //                 allAirportTable.ajax.reload();
+
+            //             }
+            //         },
+            //         error: function(xhr, status, error) {
+            //             console.error(error);
+            //             $('#flash-message-container').html(response.flasher);
+            //         }
+            //     });
+            // })
 
             $(document).on('click', '.addMoreTerminal2', function() {
                 var row = $(this).closest('.modal-body').find('.newAirports2').last();

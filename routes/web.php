@@ -91,23 +91,24 @@ use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
 
 use App\Http\Controllers\Admin\FlightWatchController;
+use App\Http\Controllers\userdevicesaccessController;
+
+
 use App\Http\Controllers\Admin\OrganizationController;
 
-
 use App\Http\Controllers\ClientconfigrationController;
-
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
+
+
 use App\Http\Controllers\TrainingsAndOfficeController;
-
-
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
-use App\Http\Controllers\Apps\RoleManagementController;
 
+use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
@@ -305,6 +306,7 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 // });
 
 
+Route::post('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
 
 Route::get('get-frankfort-airport-data', function () {
@@ -375,7 +377,9 @@ Route::get('scrapper', function () {
 
 Route::get('/htpasswd-login', [HtpasswdController::class, 'showHtpasswdLogin'])->name('htpasswd-login');
 Route::post('/htpasswd-login', [HtpasswdController::class, 'htpasswdLogin']);
-
+Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
+Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
+Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
 Route::middleware(['authenticate.both'])->group(function () {
@@ -536,9 +540,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         // });
 
 
-        Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
-        Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
-        Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
+
         Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
@@ -675,9 +677,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/upload', [ClientconfigrationController::class, 'create'])->name('upload.form');
         Route::post('/upload', [ClientconfigrationController::class, 'store'])->name('upload.save');
-        Route::post('/client/config/update-country', [ClientconfigrationController::class, 'updateCountry'])->name('client.config.update.country');
-        Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
-        Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
+        // Route::post('/client/config/update-country', [ClientconfigrationController::class, 'updateCountry'])->name('client.config.update.country');
+        // Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
+        // Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
+        Route::post('/client/config/update-all', [ClientconfigrationController::class, 'updateAllClientConfig'])->name('client.config.update.all');
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');

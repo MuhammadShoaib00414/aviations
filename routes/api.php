@@ -61,6 +61,7 @@ Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTi
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
 Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
 Route::post('/flight-watch/flight-aware-job', [FlightWatchController::class, 'flightAwareJob'])->name('flightAwareJob');
+Route::post('/flight-watch/flight-rad-job', [FlightWatchController::class, 'flightRadarJob'])->name('flightRadarJob');
 Route::post('/flight-watch/flight-data-api-responses', [FlightWatchController::class, 'flightDataApiResponses'])->name('flightDataApiResponses');
 Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
