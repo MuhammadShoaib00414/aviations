@@ -735,7 +735,7 @@
                     selector: '.context-menu-two',
                     callback: function (key, opt, e) {
 
-                        let dataEleme = opt.$trigger
+                        let dataEleme = opt.$trigger;
                         let dataId = opt.$trigger.attr('data-id');
                         let alredyCopied = $(dataEleme).hasClass("copied");
 

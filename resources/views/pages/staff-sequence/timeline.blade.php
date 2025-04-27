@@ -808,16 +808,26 @@
 function extractSidebarData (htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
-    const lineItem = doc.querySelector('.timeline-groups-text .color-green'); 
+    const targetItem = doc.querySelector('.timeline-groups-text .color-green');
+    const isLineItem = targetItem?.querySelector('.item-line');
 
-    if (!lineItem) {
+    console.log("targetItem", targetItem)
+
+    let payload = {}
+    if (isLineItem) {
+        payload = { "line_id": targetItem.getAttribute("data-id") || null }
+    } else {
+        payload = { "employee_id": targetItem.getAttribute("data-id") || null }
+    }
+
+    if (!targetItem) {
         console.warn("No element with class '.timeline-groups-text' found.");
         return null;
     }
 
     return {
-        "line_id": lineItem.getAttribute("data-id") || null,
         "airport_id": jQuery('#airport').val(),
+        ...payload
     };
 };
 
