@@ -691,6 +691,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         let MOVED_CAN_CALL_API = false;
         
         let initialTop = null; // Store initial Y position
+        let positionUpdateInterval = null; // 🔥 ADD THIS LINE
 
         function updateElementPosition(clientY) {
             if (activeElement) {
