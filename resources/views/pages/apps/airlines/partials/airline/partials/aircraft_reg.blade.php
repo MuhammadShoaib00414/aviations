@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-        Airlines Details
+        Aircraft Registration
     @endsection
 
     <div id="flash-message-container">
@@ -114,7 +114,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                        <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
+                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
                         <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
                         </th>
@@ -136,6 +136,7 @@
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                     </tr>
                     <tr>
+                        <th class="text-center align-middle px-5 text-nowrap">Name</th>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                         <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
@@ -199,7 +200,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                        <th colspan="3" class="text-center align-middle px-5 text-nowrap">Type</th>
+                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner
                             Operator
                         </th>
@@ -221,6 +222,7 @@
                          <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                     </tr>
                     <tr>
+                        <th class="text-center align-middle px-5 text-nowrap">Name</th>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
                         <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
@@ -1211,6 +1213,10 @@
                             }
                         },
                         {
+                            "data": 'aircraft_name',
+                            "class": "text-center",
+                        },
+                        {
                             data: 'iata'
                         },
                         {
@@ -1686,6 +1692,10 @@
                             "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
+                        },
+                        {
+                            "data": 'aircraft_name',
+                            "class": "text-center",
                         },
                         {
                             data: 'icao'

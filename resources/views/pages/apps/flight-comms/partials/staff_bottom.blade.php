@@ -6,7 +6,7 @@
 <div class="row px-0">
     <div class="col-lg-4 col-sm-6 justify-content-center d-flex">
         <label class="px-1"><b>{{ $flight->flight_info }} {{ $flight->itinerary ?? '' }}</b></label>
-    </div>
+
 
     @if (isset($rosterServiceClients[0]) && $rosterServiceClients[0]->dep_service == 1)
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
@@ -274,7 +274,10 @@
         <div class="col-12 mt-3" id="service-employee-container-{{ $rosterService->service_id }}"></div>
     @endforeach
 @else
-    No Employee Found
+
+    {{--if Not Service Assign    --}}
+
+    No Employee Assigned
 
 @endif
 

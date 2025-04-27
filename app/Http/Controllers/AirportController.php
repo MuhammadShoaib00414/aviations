@@ -1090,6 +1090,11 @@ class AirportController extends Controller
                     return $row->name ?: '-';
                 })
 
+                ->addColumn('aircraft_name', function ($row) {
+
+                    return $row->aircraft_type->name ?? '-';
+                })
+
                 ->editColumn('iata', function ($row){
                     if ($row->aircraft_type) {
                         return $row->aircraft_type->iata_name;
@@ -1142,7 +1147,7 @@ class AirportController extends Controller
                     return $row->body_type ? $row->body_type : '';
                 })
 
-                ->rawColumns(['id','icao','actions'])
+                ->rawColumns(['id','aircraft_name','icao','actions'])
                 ->make();
 
         }
@@ -1164,6 +1169,11 @@ class AirportController extends Controller
                 ->editColumn('name', function ($row){
                     return $row->name ?: '-';
                 })
+                ->addColumn('aircraft_name', function ($row) {
+
+                    return $row->aircraft_type->name ?? '-';
+                })
+
                 ->editColumn('icao', function ($row){
                     if ($row->aircraft_type) {
                         return $row->aircraft_type->icao;
@@ -1205,7 +1215,7 @@ class AirportController extends Controller
                 })
 
 
-                ->rawColumns(['id','actions'])
+                ->rawColumns(['id','aircraft_name','actions'])
                 ->make();
 
         }
