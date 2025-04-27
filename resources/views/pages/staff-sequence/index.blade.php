@@ -758,12 +758,18 @@
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds);
 
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                employee_id: selectedIds[(selectedIds.length - 1)],
+                                line_id: dataId
+                            }
+                            
                             let payload = {
                                 airport_id: $("#airport").val(),
                                 department_id: $("#group_id").val(),
                                 date: $(".dateFilter").val(),
-                                line_id: selectedIds[(selectedIds.length - 1)],
-                                test: "staff-sequence"
+                                ...fromItemPayLoad,
+                                test: "member-to-line"
                             };
 
                             $.ajax({

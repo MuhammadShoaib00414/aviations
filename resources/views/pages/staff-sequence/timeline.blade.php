@@ -804,32 +804,46 @@
 
 
 
-
-function extractSidebarData (htmlString) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
-    const targetItem = doc.querySelector('.timeline-groups-text .color-green');
-    const isLineItem = targetItem?.querySelector('.item-line');
-
-    console.log("targetItem", targetItem)
-
-    let payload = {}
-    if (isLineItem) {
-        payload = { "line_id": targetItem.getAttribute("data-id") || null }
+var isLineItem = null;
+function extractSidebarData(htmlStringOrElement) {
+    let doc;
+    
+    if (typeof htmlStringOrElement === 'string') {
+        const parser = new DOMParser();
+        doc = parser.parseFromString(htmlStringOrElement, 'text/html');
+    } else if (htmlStringOrElement instanceof HTMLElement) {
+        doc = document.implementation.createHTMLDocument();
+        doc.body.appendChild(htmlStringOrElement.cloneNode(true));
     } else {
-        payload = { "employee_id": targetItem.getAttribute("data-id") || null }
-    }
-
-    if (!targetItem) {
-        console.warn("No element with class '.timeline-groups-text' found.");
+        console.warn("Invalid input provided.");
         return null;
     }
+
+    // Fix: Search only '.color-green' (no .timeline-groups-text)
+    const targetItem = doc.querySelector('.color-green');
+    
+    if (!targetItem) {
+        console.warn("No element with class '.color-green' found.");
+        return null;
+    }
+
+    isLineItem = targetItem.classList.contains('item-line');
+
+    let payload = {};
+    if (isLineItem) {
+        payload = { "line_id": targetItem.getAttribute("data-id") || null };
+    } else {
+        payload = { "employee_id": targetItem.getAttribute("data-id") || null };
+    }
+
+    console.log("targetItem", doc, targetItem, payload);
 
     return {
         "airport_id": jQuery('#airport').val(),
         ...payload
     };
-};
+}
+
 
 
 
@@ -1270,16 +1284,23 @@ $(document).ready(function() {
                     if (key === "paste") {
                         console.log("Paste action ids", selectedIds);
 
+                        let fromItemPayLoad = {
+                            isLineItem: isLineItem,
+                            employee_id: dataId,
+                            line_id: selectedIds[(selectedIds.length - 1)],
+                        }
+
                         let pastePayload = {
                             airport_id: $("#airport").val(),
                             department_id: $("#group_id").val(),
                             date: $(".dateFilter").val(),
-                            selectedIds: selectedIds,
-                            ...selectedPayload[(selectedPayload.length - 1)]
+                            // selectedIds: selectedIds,
+                            ...selectedPayload,
+                            test: "line-to-member"
                         };
 
                         $.ajax({
-                            url: '/update-sequence-timeline',
+                            url: '/assign-employeeLineDrag',
                             method: 'POST',
                             data: pastePayload,
                             success: function(response) {
