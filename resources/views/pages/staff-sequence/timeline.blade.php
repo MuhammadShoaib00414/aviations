@@ -13,8 +13,11 @@
     width: 100%;
     padding: 2px 8px;
 }
-.timeline-groups-text .item-employee {
-    display: block;
+
+.timeline-groups-text .item-employee,
+.timeline-groups-text .color-green {
+    display: inline-block;
+    width: 100%;
 }
 
 .tooltip-wrapper {
@@ -1240,9 +1243,10 @@ $(document).ready(function() {
 
                     if (key === "cut") {
                         selectedIds.push(dataId);
+                        $(".color-green").removeClass("copied");
                         $(dataEleme).addClass("copied");
                         
-                        selectedPayload.push(extractSidebarData(dataEleme[0]));
+                        selectedPayload = extractSidebarData(dataEleme[0]);
                         console.log("Cut: element ID:", dataId, selectedIds, selectedPayload);
                     }
 

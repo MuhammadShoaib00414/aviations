@@ -741,6 +741,7 @@
 
                         if (key === "cut") {
                             selectedIds.push(dataId);
+                            $(".color-green").removeClass("copied");
                             $(dataEleme).addClass("copied");
                             
                             selectedPayload = extractSidebarData(dataEleme[0]);
