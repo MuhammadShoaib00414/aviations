@@ -20,109 +20,73 @@
     width: 100%;
 }
 
+
+
 .tooltip-wrapper {
-      display: flex;
-      position: relative;
-      height: 32px;
-        align-items: center;
-    }
+  display: flex;
+  position: relative;
+  height: 32px;
+  align-items: center;
+}
 
-    .tooltip-trigger {
-      cursor: pointer;
-      outline: none;
-      margin-left: 10px;
-        min-width: 20px;
-        border-radius: 20px;
-        border: 1px solid #ddd;
-        width: 20px;
-        height: 20px;
-        line-height: 10px;
-        transform: scale(0.7);
-    }
+.tooltip-trigger {
+  cursor: pointer;
+  outline: none;
+  margin-left: 10px;
+  min-width: 20px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  width: 20px;
+  height: 20px;
+  line-height: 10px;
+  transform: scale(0.7);
+}
 
-    .tooltip-content {
-      visibility: hidden;
-      opacity: 0;
-      position: absolute;
-      padding: 8px 12px;
-      background: #333;
-      color: #fff;
-      border-radius: 6px;
-      transition: opacity 0.3s ease;
-      white-space: nowrap;
-      z-index: 10;
-      pointer-events: none;
-      min-width: 100%;
-        white-space: normal;
-        font-size: 10px;
-    }
+.tooltip-content {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  padding: 8px 12px;
+  background: #333;
+  color: #fff;
+  border-radius: 6px;
+  transition: opacity 0.3s ease;
+  white-space: normal;
+  font-size: 10px;
+  z-index: 1;
+  pointer-events: none;
+  min-width: 100%;
+}
 
-    .tooltip-wrapper:focus-within .tooltip-content {
-      visibility: visible;
-      opacity: 1;
-      pointer-events: auto;
-    }
+/* 👉 IMPORTANT: hover to show tooltip */
+.tooltip-wrapper .tooltip-trigger:hover + .tooltip-content {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
 
-    /* Positioning */
-    .tooltip-top {
-      bottom: 125%;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+/* Tooltip positioning */
+.tooltip-top {
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+}
 
-    .tooltip-right {
-      top: 50%;
-      left: 125%;
-      transform: translateY(-50%);
-    }
+/* Arrow */
+.tooltip-content::after {
+  content: "";
+  position: absolute;
+  border-width: 5px;
+  border-style: solid;
+}
 
-    .tooltip-bottom {
-      top: 125%;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+.tooltip-top::after {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-color: #333 transparent transparent transparent;
+}
 
-    .tooltip-left {
-      top: 50%;
-      right: 125%;
-      transform: translateY(-50%);
-    }
-
-    /* Arrow styling */
-    .tooltip-content::after {
-      content: "";
-      position: absolute;
-      border-width: 5px;
-      border-style: solid;
-    }
-
-    .tooltip-top::after {
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      border-color: #333 transparent transparent transparent;
-    }
-
-    .tooltip-right::after {
-      top: 50%;
-      left: -5px;
-      transform: translateY(-50%);
-      border-color: transparent #333 transparent transparent;
-    }
-
-    .tooltip-bottom::after {
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      border-color: transparent transparent #333 transparent;
-    }
-
-    .tooltip-left::after {
-      top: 50%;
-      right: -5px;
-      transform: translateY(-50%);
-      border-color: transparent transparent transparent #333;
-    }
 
 </style>
 <div class="flight_watch_container">
