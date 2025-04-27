@@ -68,7 +68,7 @@
 /* Tooltip positioning */
 .tooltip-top {
   bottom: 125%;
-  left: 50%;
+  left: 94%;
   transform: translateX(-50%);
 }
 
