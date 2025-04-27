@@ -68,7 +68,7 @@
 /* Tooltip positioning */
 .tooltip-top {
   bottom: 125%;
-  left: 94%;
+  left: 50%;
   transform: translateX(-50%);
 }
 
@@ -82,7 +82,7 @@
 
 .tooltip-top::after {
   top: 100%;
-  left: 50%;
+  left: 94%;
   transform: translateX(-50%);
   border-color: #333 transparent transparent transparent;
 }
