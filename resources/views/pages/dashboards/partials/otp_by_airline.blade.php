@@ -1,38 +1,32 @@
 <div class=" h-md-100" id="otp_by_airline">
     <div class="card card-flush h-md-100 mb-5 mb-xl-10 ">
         <!--begin::Header-->
-        <div class="card-header ps-lg-5 pe-0 pt-0">
-            <h3 class="card-title align-items-start flex-column">
-                <div class="card-label fw-bold text-dark me-0 d-flex align-items-center">OTP By Airline
-                    {{-- <div
-                        class="d-inline-block text-start text-nowrap ToggleCell cursor-pointer"> <span
-                            class="ToggleText">Departure</span>
-                        <select class="form-control ToggleDropdown d-none">
-                            <option value="Arrival">Arrival</option>
-                            <option value="Departure">Departure</option>
-                        </select>
-                    </div> --}}
-                    <ul class="nav nav-tabs nav-line-tabs ps-xxl-5 ps-lg-1" role="tablist">
-                        <li class="nav-item-inner ms-xxl-3" role="presentation">
+        <div class="card-header px-xxl-5 px-lg-2 pt-0">
+            <p class="text-muted fw-semibold mt-5 mb-0">
+                {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
+            </p>
+            <h3 class="card-title align-items-center justify-content-between w-100">
+                <div class="card-label fw-bold text-dark me-0 d-flex align-items-center justify-content-between w-100">
+                    <p>OTP By Airline</p>
+                    <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
+                        <li class="nav-item-inner" role="presentation">
                             <a role="tab" aria-selected="false" href="#departure-pane" data-bs-toggle="tab"
                                 class="active" tabindex="-1"> <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
                                 </button>
                             </a>
                         </li>
-                        <li class="nav-item-inner ms-xxl-2 ms-lg-0" role="presentation">
+                        <li class="nav-item-inner ms-xxl-2 ms-lg-0 w-75px" role="presentation">
                             <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab"
                                 class="" tabindex="-1"><button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
                                 </button>
                             </a>
                         </li>
                     </ul>
                 </div>
             </h3>
-            <p class="text-muted fw-semibold mt-1">
-                {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
-            </p>
+
         </div>
         <div class="tab-content mt-2">
             <div class="tab-pane fade show active" id="departure-pane">
