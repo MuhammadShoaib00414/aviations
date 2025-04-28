@@ -59,7 +59,7 @@
         <table class="table dataTable no-footer mt-4 tableStandard" id="AnnouncementTable">
             <thead>
                 <tr>
-                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Title</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Thumbnail</th>
@@ -129,7 +129,7 @@
                                 </div>
                             </div>
                             <div id="ThumbnailImage" style="width: 100px; height: 100px;">
-                               
+
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-200px">Banner Image</label>
@@ -403,10 +403,6 @@
                     }
                 });
 
-
-
-
-
                 $('#position_id').select2({
                     dropdownParent: $('#addNewAnnouncement'),
                 })
@@ -522,7 +518,6 @@
 
                 const allPositions = $('#position_id option').clone();
 
-
                 $('#department_id').on('change', function() {
                     const departmentIds = $(this).val();
 
@@ -575,9 +570,7 @@
                     });
                 }
 
-
                 // Multiple File Upload Using Dropzone here
-
 
                 const dropzone = $("#attachment").dropzone({
                     url: "{{ route('temp.store') }}",
@@ -601,7 +594,7 @@
 
                         var html = `<div class="col-4" id="row-image-${response.FileId}">
                      <div class="card">
-                     <input type="hidden" name="file_array[]" value="${response.FileId}">  
+                     <input type="hidden" name="file_array[]" value="${response.FileId}">
                      <img src="{{ asset('assets/media/logo/icon') }}/${icon}" class="card-img-top" alt="...">
                      <div class="card-body">
                      <span>${response.FileName}</span>
@@ -630,9 +623,6 @@
                     let id = $(this).data('id');
                     $('#row-image-' + id).remove();
                 });
-
-
-
 
                 // Announcement Store And Update Here
                 $("#AnnouncementForm").submit(function(event) {
@@ -690,7 +680,13 @@
                     dom: "lfrtip",
                     scrollX: true,
                     autoWidth: true,
-
+                    initComplete: function() {
+                        const $tableWrapper = $('#AnnouncementTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     ajax: '{{ route('announcement.getAnnouncementData') }}',
                     buttons: [{
                             extend: 'excelHtml5',
@@ -741,7 +737,8 @@
                         },
                         {
                             data: 'announcement',
-                            name: 'announcement'
+                            name: 'announcement',
+                            class:'text-wrap min-w-300px'
                         },
                         {
                             data: 'thumbnail',
@@ -761,11 +758,13 @@
                         },
                         {
                             data: 'departments',
-                            name: 'departments'
+                            name: 'departments',
+                            class:'text-wrap min-w-300px'
                         },
                         {
                             data: 'positions',
-                            name: 'positions'
+                            name: 'positions',
+                            class:'text-wrap min-w-300px'
                         },
                         {
                             data: 'announcement_date',

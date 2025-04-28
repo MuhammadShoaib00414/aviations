@@ -52,7 +52,7 @@
 
             @if(request()->has('key'))
             [data-kt-app-sidebar-fixed=true] .app-wrapper {
-                margin-left: 0 !important;
+                margin: 0 !important;
             }
             @endif
         </style>
@@ -369,7 +369,7 @@
                 $('.copyToClipboard1').on('click', function() {
                     rosterTable.button('.buttons-copy').trigger();
                 });
-                // Initialize toastr 
+                // Initialize toastr
                 // Initialize datepicker
                 $('.datepicker').datetimepicker({
                     format: 'Y-m-d',
