@@ -49,6 +49,12 @@
                     transform: rotate(360deg);
                 }
             }
+
+            @if(request()->has('key'))
+            [data-kt-app-sidebar-fixed=true] .app-wrapper {
+                margin-left: 0 !important;
+            }
+            @endif
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
