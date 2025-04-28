@@ -400,11 +400,12 @@
                         <div class="d-flex align-items-center">
                             <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
-                                <img src="{{ asset('storage/uploads/sample/announcement/8.jpg') }}" height="40px">
+                                <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
+                                    height="40px">
                             </div>
                             <div class="d-flex flex-column w-xxl-225px w-lg-200px ms-xxl-4 ms-lg-2">
                                 <div class="d-flex">
-                                    <a class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
+                                    <a href="{{ route('announcement.detail',\Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
                                         {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
                                     </span>
@@ -424,7 +425,7 @@
                 </div>
                 <div class="card-footer py-4">
                     <div class="d-flex justify-content-center">
-                        <a href="{{ url('Announcement-Dasboard') }}" target="_blank">
+                        <a href="{{ route('announcement.dashboard') }}" target="_blank">
                             <button class="submitButton submitButton-info">View All</button>
                         </a>
                     </div>

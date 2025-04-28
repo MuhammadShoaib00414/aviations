@@ -682,9 +682,9 @@
                                 ],
                                 dom: 'lfrtip',
                                 fixedHeader: true,
-                                // fixedColumns: {
-                                //     leftColumns: 5,
-                                // },
+                                fixedColumns: {
+                                    leftColumns: 5,
+                                },
                                 scrollX: true,
                                 order: [
                                     [0, 'asc']
@@ -821,9 +821,9 @@
                                 ],
                                 dom: 'lfrtip',
                                 fixedHeader: true,
-                                // fixedColumns: {
-                                //     leftColumns: 5,
-                                // },
+                                fixedColumns: {
+                                    leftColumns: 5,
+                                },
                                 scrollX: true,
                                 order: [
                                     [0, 'asc']

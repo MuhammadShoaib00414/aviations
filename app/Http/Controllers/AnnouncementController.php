@@ -4,10 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin\Airport;
 use App\Models\Announcement;
+use App\Models\AnnouncementAttachment;
 use App\Models\Department;
+use App\Models\HRM\Employee;
 use App\Models\Position;
+use App\Models\TempFile;
+use App\Rules\BannerImageDimensions;
+use App\Rules\ThumbnailImageDimensions;
+use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -29,15 +37,51 @@ class AnnouncementController extends Controller
     {
 
         if ($request->ajax()) {
-            $announcements = Announcement::query();
+            $announcements = Announcement::query()->with('attachments');
+
 
             return DataTables::of($announcements)
-                // ->addColumn('station', function ($row) {
-                //     return optional(Airport::find($row->station_id))->iata_code ?? '-';
-                // })
-                // ->addColumn('station_id', function ($row) {
-                //     return optional(Airport::find($row->station_id))->id ?? '-';
-                // })
+                ->addColumn('thumbnail', function ($row) {
+                    $path = asset('announcementFiles/thumbnail/' . $row->thumbnail);
+                    return '<img src="' . $path . '" class="img-thumbnail" alt="...">';
+                })
+                ->addColumn('banner', function ($row) {
+                    $path = asset('announcementFiles/banner/' . $row->banner_img);
+                    return '<img src="' . $path . '" class="img-thumbnail" alt="...">';
+                })
+                ->addColumn('thumbnail_path', function ($row) {
+                    return $row->thumbnail;
+                })
+                ->addColumn('banner_image', function ($row) {
+                    return $row->banner_img;
+                })
+                ->addColumn('attachments', function ($row) {
+                    $html = '';
+
+                    foreach ($row->attachments as $attachment) {
+                        $filePath = $attachment['file_path']; // adjust if needed
+                        $fileId = $attachment['id']; // for edit/delete actions
+
+                        $html .= '
+                         <div style="display: flex; flex-direction: column;">
+                            <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
+                                <button class="greenBtn w-45px attachment-view-btn viewDocument rounded-start" data-url="' . $filePath . '">View</button>
+                                <button class="editBtn w-45px attachment-edit-btn editDocument" data-id="' . $fileId . '">Edit</button>
+                                <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
+                            </div>
+                         </div>';
+                    }
+
+                    return $html;
+                })
+                ->addColumn('attachments_path', function ($row) {
+                    return $row->attachments->map(function ($item) {
+                        return [
+                            'id' => $item->id,
+                            'file_path' => $item->file_path,
+                        ];
+                    })->toArray();
+                })
                 ->addColumn('station', function ($row) {
                     $ids = json_decode($row->station_id, true);
                     $ids = is_array($ids) ? $ids : explode(',', $row->station_id);
@@ -45,9 +89,8 @@ class AnnouncementController extends Controller
                     $names = Airport::whereIn('id', $ids)->pluck('iata_code')->toArray();
                     return implode(', ', $names);
                 })
-
                 ->addColumn('station_id', function ($row) {
-                    return html_entity_decode($row->station_id);
+                    return html_entity_decode($row->station_id);;
                 })
 
                 ->addColumn('departments', function ($row) {
@@ -73,16 +116,35 @@ class AnnouncementController extends Controller
                 ->addColumn('position_id', function ($row) {
                     return html_entity_decode($row->position_id);
                 })
+                ->addColumn('announcement_date', function ($row) {
+                    return Carbon::parse($row->announcement_date)->format('d M Y');
+                })
+                ->addColumn('announcement_date_input', function ($row) {
+                    return $row->announcement_date;
+                })
+                ->addColumn('end_date', function ($row) {
+                    return Carbon::parse($row->end_date)->format('d M Y');
+                })
+                ->addColumn('end_date_input', function ($row) {
+                    return $row->end_date;
+                })
+                ->addColumn('updated_by', function ($row) {
+                    $employee = Employee::where('user_id', $row->updated_by)->first(["id", "name"]);
+                    return  $employee ? $employee->name : '';
+                })
+                ->addColumn('updated_by_date', function ($row) {
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M Y') : '';
+                })
 
                 ->addColumn('action', function ($row) {
                     $id = $row->id;
                     return '<div class="btn-group btn-group-sm" role="group">
-                            <button data-id="' . $id . '" class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button data-id="' . $id . '" class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                            <button data-id="' . $id . '" class="editBtn announcement-edit-btn rounded-start w-45px h-20px">Edit</button>
+                            <button data-id="' . $id . '" class="deleteBtn announcement-delete-btn rounded-end w-45px h-20px">Delete</button>
                         </div>';
                 })
 
-                ->rawColumns(['department_id', 'position_id', 'action'])
+                ->rawColumns(['station_id', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'attachments'])
                 ->make(true);
         }
     }
@@ -107,15 +169,20 @@ class AnnouncementController extends Controller
         // Validate Data Here
 
         $Validation = Validator::make($request->all(), [
-            'title' => 'required|min:3|max:255',
-            'announcement' => 'required|min:3',
-            'department_id' => 'required|array',
-            'position_id' => 'required',
-            'station_id' => 'required',
-            'end_date' => 'required|date',
+            'title' => ['required', 'min:3', 'max:255'],
+            'announcement' => ['required', 'min:3'],
+            'department_id' => ['required', 'array'],
+            'thumbnail' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new ThumbnailImageDimensions(300, 300)],
+            'banner_image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new BannerImageDimensions(750, 800, 400)],
+            'position_id' => ['required'],
+            'station_id' => ['required'],
+            'announcement_date' => ['required', 'date', 'after_or_equal:today'],
+            'end_date' => ['required', 'date', 'after:announcement_date'],
         ]);
 
-    
+
+
+
         if ($Validation->fails()) {
 
             Flasher::addError("Validation Error");
@@ -127,17 +194,84 @@ class AnnouncementController extends Controller
             ]);
         }
 
+        $AttachmentFiles = is_array($request->file_array) ? count($request->file_array) : 0;
+        if ($AttachmentFiles > 5) {
+            Flasher::addError("You can only upload up to 5 Attachment Files");
+            return response()->json([
+                'status' => true,
+                'flasher' =>  Flasher::render(),
+            ]);
+        }
+
         // Store Data Here
+
+        // Thumbnail & Banner Work Here
+
+        $thumbnail = $request->thumbnail;
+        $thumbnailext = $thumbnail->getClientOriginalExtension();
+        $ThumbnailImgName = '-' . time() . '.' . $thumbnailext;
+        $thumbnail->move(public_path() . '/announcementFiles/thumbnail', $ThumbnailImgName);
+
+
+        $BannerImg = $request->banner_image;
+        $Bannerext = $BannerImg->getClientOriginalExtension();
+        $BannerImgName = time() . '.' . $Bannerext;
+        $BannerImg->move(public_path() . '/announcementFiles/banner', $BannerImgName);
+
 
 
         $announcement = new Announcement();
         $announcement->title = $request->title;
         $announcement->announcement = $request->announcement;
+        $announcement->thumbnail = $ThumbnailImgName;
+        $announcement->banner_img = $BannerImgName;
         $announcement->departments_id = json_encode($request->department_id);
         $announcement->position_id = json_encode($request->position_id);
         $announcement->station_id = json_encode($request->station_id);
+        $announcement->announcement_date = $request->announcement_date;
         $announcement->end_date = $request->end_date;
         $announcement->save();
+
+
+
+
+
+        // Upload Attachments here
+
+        if (!empty($request->file_array)) {
+            foreach ($request->file_array as $tempfileid) {
+
+                $tempFileInfo = TempFile::find($tempfileid);
+                $extArray = explode('.', $tempFileInfo->name);
+                $ext = last($extArray);
+                $Attachment = new AnnouncementAttachment();
+                $Attachment->announcement_id = $announcement->id;
+                $Attachment->file_path = "null";
+                $Attachment->save();
+
+
+                $AttachmentName = $announcement->id . '-' . $Attachment->id . '-' . time() . '.' . $ext;
+
+
+                $from = public_path('temp/' . $tempFileInfo->name);
+                $to = public_path('announcementFiles/attachments/' . $AttachmentName);
+
+
+                if (!file_exists(public_path('announcementFiles/attachments'))) {
+                    mkdir(public_path('announcementFiles/attachments'), 0777, true);
+                }
+
+
+                rename($from, $to);
+
+
+                $Attachment->file_path = $AttachmentName;
+                $Attachment->save();
+
+
+                // $tempFileInfo->delete();
+            }
+        }
 
         Flasher::addSuccess("Announcement Created Successfully");
 
@@ -151,6 +285,7 @@ class AnnouncementController extends Controller
 
     public function update(Request $request, string $id)
     {
+        // dd($request->all());
         $id = $request->id;
         $announcement = Announcement::find($id);
 
@@ -165,12 +300,15 @@ class AnnouncementController extends Controller
         // Validate Data Here
 
         $Validation = Validator::make($request->all(), [
-            'title' => 'required|min:3|max:255',
-            'announcement' => 'required|min:3',
-            'department_id' => 'required|array',
-            'position_id' => 'required',
-            'station_id' => 'required',
-            'end_date' => 'required|date',
+            'title' => ['required', 'min:3', 'max:255'],
+            'announcement' => ['required', 'min:3'],
+            'department_id' => ['required', 'array'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new ThumbnailImageDimensions(200, 200)],
+            'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new BannerImageDimensions(750, 800, 400)],
+            'position_id' => ['required'],
+            'station_id' => ['required'],
+            'announcement_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after:announcement_date'],
         ]);
 
 
@@ -186,6 +324,17 @@ class AnnouncementController extends Controller
         }
 
 
+        $TotalattachmentFiles = AnnouncementAttachment::where('announcement_id', $announcement->id)->count();
+
+        if ($TotalattachmentFiles == 5) {
+            Flasher::addError("You can only upload up to 5 Attachment Files");
+
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
 
         // Update Here
 
@@ -193,9 +342,70 @@ class AnnouncementController extends Controller
         $announcement->announcement = $request->announcement;
         $announcement->departments_id = json_encode($request->department_id);
         $announcement->position_id = json_encode($request->position_id);
-        $announcement->station_id = $request->station_id;
+        $announcement->station_id = json_encode($request->station_id);
         $announcement->end_date = $request->end_date;
+        $announcement->announcement_date = $request->announcement_date;
+        $announcement->updated_by = auth()->user()->id;
+        $announcement->updated_by_time = now()->format('Y-m-d');;
+
+        if ($request->hasFile('thumbnail')) {
+            $thumbnail = $request->thumbnail;
+            $ext = $thumbnail->getClientOriginalExtension();
+            $ImageName = time() . '.' . $ext;
+            $thumbnail->move(public_path() . '/announcementFiles/thumbnail', $ImageName);
+            $announcement->thumbnail = $ImageName;
+        }
+
+        if ($request->hasFile('banner_image')) {
+            $banner = $request->banner_image;
+            $ext = $banner->getClientOriginalExtension();
+            $ImageName = time() . '.' . $ext;
+            $banner->move(public_path() . '/announcementFiles/banner', $ImageName);
+            $announcement->banner_img = $ImageName;
+        }
+
+
+
+
+
+        if (!empty($request->file_array)) {
+            foreach ($request->file_array as $tempfileid) {
+
+                $tempFileInfo = TempFile::find($tempfileid);
+                $extArray = explode('.', $tempFileInfo->name);
+                $ext = last($extArray);
+                $Attachment = new AnnouncementAttachment();
+                $Attachment->announcement_id = $announcement->id;
+                $Attachment->file_path = "null";
+                $Attachment->save();
+
+
+                $AttachmentName = $announcement->id . '-' . $Attachment->id . '-' . time() . '.' . $ext;
+
+
+                $from = public_path('temp/' . $tempFileInfo->name);
+                $to = public_path('announcementFiles/attachments/' . $AttachmentName);
+
+
+                if (!file_exists(public_path('announcementFiles/attachments'))) {
+                    mkdir(public_path('announcementFiles/attachments'), 0777, true);
+                }
+
+
+                rename($from, $to);
+
+
+                $Attachment->file_path = $AttachmentName;
+                $Attachment->save();
+
+
+                // $tempFileInfo->delete();
+            }
+        }
+
         $announcement->update();
+
+
 
         Flasher::addSuccess("Announcement Updated Successfully");
 
@@ -219,6 +429,27 @@ class AnnouncementController extends Controller
             ]);
         }
 
+        $attachments  = AnnouncementAttachment::where("announcement_id", $announcement->id)->get();
+
+        if (!empty($attachments)) {
+            foreach ($attachments as $attachment) {
+                if (File::exists(public_path("announcementFiles/attachments/" . $attachment->file_path))) {
+                    File::delete(public_path("announcementFiles/attachments/" . $attachment->file_path));
+                }
+
+                $attachment->delete();
+            }
+        }
+
+        if (File::exists(public_path("announcementFiles/thumbnail/" . $announcement->thumbnail))) {
+            File::delete(public_path("announcementFiles/thumbnail/" . $announcement->thumbnail));
+        }
+
+        if (File::exists(public_path("announcementFiles/banner/" . $announcement->banner_img))) {
+            File::delete(public_path("announcementFiles/banner/" . $announcement->banner_img));
+        }
+
+
         $announcement->delete();
 
         Flasher::addSuccess("Announcement Deleted Successfully");
@@ -227,5 +458,120 @@ class AnnouncementController extends Controller
             "status" => true,
             "flasher" => Flasher::render(),
         ]);
+    }
+
+    public function AttachmentDelete(Request $request)
+    {
+
+        $id  = $request->id;
+        $attachment = AnnouncementAttachment::find($id);
+
+        if (!$attachment) {
+            Flasher::addError("Attachment not found");
+            return response()->json([
+                "status" => false,
+                "flasher" => Flasher::render(),
+            ]);
+        }
+
+        if (File::exists(public_path("announcementFiles/attachments/" . $attachment->file_path))) {
+            File::delete(public_path("announcementFiles/attachments/" . $attachment->file_path));
+        }
+
+        $attachment->delete();
+
+        Flasher::addSuccess("Attachment Deleted Successfully");
+
+        return response()->json([
+            "status" => true,
+            "flasher" => Flasher::render(),
+        ]);
+    }
+
+    public function AttachmentUpdate(Request $request)
+    {
+
+
+        $Validation = Validator::make($request->all(), [
+            'attachment_file' => "required"
+        ]);
+
+        if ($Validation->fails()) {
+            Flasher::addError("Validation Error");
+
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $Validation->errors(),
+            ]);
+        }
+
+        $id  = $request->attachment_id;
+        $attachment = AnnouncementAttachment::find($id);
+
+        if (!$attachment) {
+            Flasher::addError("Attachment not found");
+            return response()->json([
+                "status" => false,
+                "flasher" => Flasher::render(),
+            ]);
+        }
+
+
+
+        if ($request->hasFile('attachment_file')) {
+            $oldFile = $attachment->file_path;
+            $parts = explode('-', $oldFile);
+            $FirstValue = $parts[0];
+
+            $attachmentFile = $request->attachment_file;
+            $ext = $attachmentFile->getClientOriginalExtension();
+            $ImageName =  $FirstValue . '-' . $attachment->id . '-' . time() . '.' . $ext;
+            $attachmentFile->move(public_path() . '/announcementFiles/attachments', $ImageName);
+
+            if (File::exists(public_path("announcementFiles/attachments/" . $attachment->file_path))) {
+                File::delete(public_path("announcementFiles/attachments/" . $attachment->file_path));
+            }
+            $attachment->file_path = $ImageName;
+            $attachment->update();
+
+            Flasher::addSuccess("Attachment File Updated Successfully");
+            return response()->json([
+                "status" => true,
+                "flasher" => Flasher::render(),
+            ]);
+        } else {
+
+            Flasher::addError("You can only upload a file");
+            return response()->json([
+                "status" => false,
+                "flasher" => Flasher::render(),
+            ]);
+        }
+    }
+
+    public function AnnouncementDashboard(Request $request)
+    {
+
+        $announcements = Announcement::query()
+            ->latest()
+            ->get();
+
+        return view("pages.apps.announcement.dashboard", compact("announcements"));
+    }
+
+    public function AnnouncementDetail(string $id)
+    {
+
+        $id = Crypt::decrypt($id);
+
+        $announcement =  Announcement::with('attachments')->find($id);
+
+        if (empty($announcement)) {
+            return redirect()->back();
+        }
+
+
+        return view("pages.apps.announcement.detail", compact("announcement"));
     }
 }
