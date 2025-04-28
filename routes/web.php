@@ -835,6 +835,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
 
             Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
+            Route::delete('/conditions-delete/{id}', [HRMDepartmentController::class, 'Conditiondestroy'])->name('delete.condition');
 
             // My Duties
             Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
