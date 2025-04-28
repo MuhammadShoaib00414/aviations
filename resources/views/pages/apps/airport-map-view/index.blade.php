@@ -101,8 +101,8 @@
             }
 
             /*.tab-pane {
-                                                        animation: slideIn 0.5s ease-in-out;
-                                                    }*/
+                                                                        animation: slideIn 0.5s ease-in-out;
+                                                                    }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -241,7 +241,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                        min-width: 315px;*/
+                                                                        min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -339,14 +339,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                        content: "";
-                                                        position: absolute;
-                                                        width: 6px;
-                                                        min-height: 46px;
-                                                        background-color: #0040ff;
-                                                        top: 0px;
-                                                        left: 0px;
-                                                    }*/
+                                                                        content: "";
+                                                                        position: absolute;
+                                                                        width: 6px;
+                                                                        min-height: 46px;
+                                                                        background-color: #0040ff;
+                                                                        top: 0px;
+                                                                        left: 0px;
+                                                                    }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -630,7 +630,7 @@
             }
 
             .tabLowerTrc2 {
-                padding: 40px !important !important;
+                padding: 40px !important;
                 display: inline-table !important;
             }
 
@@ -941,8 +941,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                        overflow-y: auto;
-                                                    }*/
+                                                                        overflow-y: auto;
+                                                                    }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -991,9 +991,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                        font-weight:700!important;
-                                                        color: rgb(12, 175, 85)!important;
-                                                    }*/
+                                                                        font-weight:700!important;
+                                                                        color: rgb(12, 175, 85)!important;
+                                                                    }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1167,23 +1167,31 @@
     @endpush
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
         value="{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}"
-        style="margin:0px;text-align: center;font-size: 14px;" type="text">
+        style="margin:0px;text-align: center;font-size: 14px;display: none;" type="text">
     <div class="row">
         <div class="col-lg-3 col-sm-6">
+
             <div class="topHead p-2">
-                <div class="d-flex align-items-center fs-5">
-                    <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-8"> FRA | HAM | MUC |
-                    DUS | STR
+                <div class="d-flex align-items-center fs-3">
+                    <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-3">
+                    <div class="text-center mt-2">
+                        @foreach($airports as $airport)
+                            <a href="javascript:void(0)"
+                                class="airport-link text-black {{ request()->airport_id == $airport->id ? 'fw-bold text-primary' : '' }}"
+                                data-airport-id="{{ $airport->id }}">{{ $airport->iata_code }}</a>
+                            @if(!$loop->last) | @endif
+                        @endforeach
+                    </div>
                 </div>
             </div>
             <div class="midHead text-light BlueBg p-2 ps-18">
-                <span class="text-danger headerDate"></span>
+                <span class="text-white headerDate"></span>
                 <span class="px-2 timeNow" id="timeNow"></span>
             </div>
             <div class="scrollingDiv scroll-y me-n3 h-lg-auto">
                 <div class="acheduleDiv">
                     <div class="ps-4 grayHead darkbluebgs text-light ">
-                        <div class="p-2 ps-20">
+                        <div class="p-2 ps-14">
                             ARRIVALS
                         </div>
                     </div>
@@ -1235,39 +1243,43 @@
                         <p>Allowed Flight Category: VFR</p>
                     </div>
                 </div>
+
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:87%; height: 0; overflow: hidden;">
                     <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
-                    <!-- <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d7236.292220024666!2d67.09531519999997!3d24.927092000000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m3!3m2!1d24.9420714!2d67.1715925!4m0!5e0!3m2!1sen!2s!4v1744364605865!5m2!1sen!2s"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                    </iframe> -->
+                  
                 </div>
             </div>
 
         </div>
         <div class="col-lg-3 col-sm-6">
             <div class="topHead p-2">
-                <div class="d-flex align-items-center fs-5">
-                    <img src="{{ asset('storage/turnIcon/depPic.png') }}" height="30px" class="pe-8"> FRA | HAM | MUC |
-                    DUS | STR
+                <div class="d-flex align-items-center fs-3">
+                    <img src="{{ asset('storage/turnIcon/depPic.png') }}" height="30px" class="pe-3">
+                    <div class="text-center mt-2">
+                        @foreach($airports as $airport)
+                            <a href="javascript:void(0)"
+                                class="airport-link text-black {{ request()->airport_id == $airport->id ? 'fw-bold text-primary' : '' }}"
+                                data-airport-id="{{ $airport->id }}">{{ $airport->iata_code }}</a>
+                            @if(!$loop->last) | @endif
+                        @endforeach
+                    </div>
                 </div>
             </div>
             <div class="midHead text-light BlueBg p-2 ps-18">
                 <!-- SATURDAY, APRIL 12 2025 -->
 
                 <!-- <div class="header-container fw-bold"> -->
-                <span class="text-danger headerDate"></span>
+                <span class="text-white headerDate"></span>
                 <span class="px-2 timeNow" id="timeNow"></span>
                 <!-- </div> -->
             </div>
             <div class="scrollingDiv scroll-y me-n3 h-lg-auto">
                 <div class="scheduleDiv">
                     <div class="ps-4 grayHead darkbluebgs text-light ">
-                        <div class="p-2 ps-20">
+                        <div class="p-2 ps-14">
                             DEPARTURES
                         </div>
                     </div>
@@ -1502,6 +1514,19 @@
             $(document).ready(function () {
                 anyChange();
 
+                // Set default airport ID to 337 (FRA) if no airport_id in URL
+                let urlAirportId = getQueryParam('airport_id');
+                if (!urlAirportId) {
+                    let currentUrl = window.location.href;
+                    let url = new URL(currentUrl);
+                    url.searchParams.set('airport_id', '337');
+                    window.history.replaceState(null, null, url);
+
+                    // Mark FRA as active
+                    $('.airport-link').removeClass('fw-bold text-primary');
+                    $('.airport-link[data-airport-id="337"]').addClass('fw-bold text-primary');
+                }
+
                 $('#btn_prev_date').off('click').on('click', function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
@@ -1605,6 +1630,35 @@
                     }
                 });
 
+                // Airport link click handler - moved inside document.ready
+                $(document).on('click', '.airport-link', function (e) {
+                    e.preventDefault();
+
+                    let airportId = $(this).data('airport-id');
+
+                    // Update URL with the selected airport ID
+                    let currentUrl = window.location.href;
+                    let url = new URL(currentUrl);
+                    url.searchParams.set('airport_id', airportId);
+                    window.history.replaceState(null, null, url);
+
+                    // Mark the clicked airport as active
+                    $('.airport-link').removeClass('fw-bold text-primary');
+                    $(this).addClass('fw-bold text-primary');
+
+                    // Reload flights with the selected airport
+                    if (loadFlightsInterval) {
+                        clearInterval(loadFlightsInterval);
+                        loadFlights(true);
+                    } else {
+                        loadFlights();
+                    }
+
+                    loadFlightsInterval = setInterval(function () {
+                        loadFlights(true);
+                    }, 5000);
+                });
+
             });
 
             function playSendMessageBeep() {
@@ -1665,13 +1719,20 @@
             function loadFlights(updateOnly = false) {
                 var date = $("#input_date").val();
                 var flight_id = getQueryParam('flight_id');
+                var airport_id = getQueryParam('airport_id');
+                console.log(airport_id);
+                // If no airport_id is set, default to FRA (337)
+                if (!airport_id) {
+                    airport_id = '337';
+                }
 
                 $.ajax({
-                    url: "{{ route('flight.comms.flightCommsDataNew') }}",
+                    url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
                     data: {
                         date: date,
                         flight_id: flight_id,
+                        airport_id: airport_id
                     },
                     success: function (data) {
                         if (updateOnly && depFlightsTable) {
@@ -1788,36 +1849,108 @@
                     },
                 });
             }
+
         </script>
     @endpush
     <script>
-
-        var greenIcon = L.icon({
-            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-            iconSize: [25, 41],
-            iconAnchor: [12, 41],
-            popupAnchor: [1, -34],
-            shadowSize: [41, 41]
-        });
-
-        var map = L.map('map').setView([0, 0], 2);
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 18,
-        }).addTo(map);
-
-        var flightData = @json($loginLocations);
-
-        flightData.forEach(function (point) {
-            if (point.lat && point.long) {
-                var marker = L.marker([point.lat, point.long], { icon: greenIcon }).addTo(map);
-                marker.bindPopup(`
-                    <strong>Registration:</strong> ${point.registration ?? 'N/A'}<br/>
-                    <strong>Last Updated:</strong> ${point.last_updated_date ?? 'N/A'}<br/>
-                    <strong>Event:</strong> ${point.event ?? 'Flight Position'}
-                `);
+        document.addEventListener('DOMContentLoaded', function() {
+            // Center coordinates (appears to be in Pakistan/India region based on image)
+            var centerLat = 34.5;
+            var centerLng = 74.5;
+            
+            // Initialize map centered on the specified coordinates
+            var map = L.map('map').setView([centerLat, centerLng], 6);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+            }).addTo(map);
+            
+            // Add range circles (100, 150, 200 miles)
+            var circleOptions = {
+                color: '#333',
+                fillColor: 'transparent',
+                fillOpacity: 0,
+                weight: 1
+            };
+            
+            // Add circles at 100, 150, and 200 miles
+            L.circle([centerLat, centerLng], {radius: 160934, ...circleOptions}).addTo(map); // 100 miles in meters
+            L.circle([centerLat, centerLng], {radius: 241401, ...circleOptions}).addTo(map); // 150 miles in meters
+            L.circle([centerLat, centerLng], {radius: 321869, ...circleOptions}).addTo(map); // 200 miles in meters
+            
+            // Center marker
+            L.circleMarker([centerLat, centerLng], {
+                color: '#fff',
+                fillColor: '#fff',
+                fillOpacity: 1,
+                radius: 5
+            }).addTo(map);
+            
+            // Create aircraft icon function
+            function createAircraftIcon(color) {
+                return L.divIcon({
+                    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="${color}">
+                          <path d="M12,2C12,2 9,6 9,8.5C9,10 9,11.5 9,11.5L3,15V17L9,16L9,21L7,22V24L12,23L17,24V22L15,21L15,16L21,17V15L15,11.5C15,11.5 15,10 15,8.5C15,6 12,2 12,2Z" />
+                        </svg>`,
+                    className: 'aircraft-icon',
+                    iconSize: [24, 24],
+                    iconAnchor: [12, 12]
+                });
             }
+            
+            // Aircraft icon colors
+            var purpleIcon = createAircraftIcon('#a64dff');
+            var blueIcon = createAircraftIcon('#4d79ff');
+            var cyanIcon = createAircraftIcon('#43d1f0');
+            
+            // Flight data - use existing data if available
+            var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
+            
+            // Add some sample flights to match the image if no data
+            if (!flightData.length) {
+                flightData = [
+                    {lat: 34.7, long: 74.8, registration: 'ABC123', event: 'En Route'},
+                    {lat: 33.9, long: 73.2, registration: 'DEF456', event: 'En Route'},
+                    {lat: 35.1, long: 75.8, registration: 'GHI789', event: 'En Route'},
+                    // Add more sample points as needed
+                ];
+            }
+            
+            // Place aircraft icons on the map
+            flightData.forEach(function(point, index) {
+                if (point.lat && point.long) {
+                    // Alternate between different colored icons
+                    var icon;
+                    switch (index % 3) {
+                        case 0: icon = purpleIcon; break;
+                        case 1: icon = blueIcon; break;
+                        default: icon = cyanIcon;
+                    }
+                    
+                    // Create aircraft marker with rotation
+                    var marker = L.marker([point.lat, point.long], { 
+                        icon: icon,
+                        rotationAngle: Math.floor(Math.random() * 360) // Random rotation for demo
+                    }).addTo(map);
+                    
+                    // Popup content
+                    marker.bindPopup(`
+                        <strong>Registration:</strong> ${point.registration ?? 'N/A'}<br/>
+                        <strong>Last Updated:</strong> ${point.last_updated_date ?? 'N/A'}<br/>
+                        <strong>Event:</strong> ${point.event ?? 'Flight Position'}
+                    `);
+                }
+            });
+            
+            // Add CSS for aircraft icons
+            var style = document.createElement('style');
+            style.textContent = `
+                .aircraft-icon {
+                    background: transparent;
+                    border: none;
+                }
+            `;
+            document.head.appendChild(style);
         });
     </script>
 
