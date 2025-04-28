@@ -2,6 +2,7 @@
     .flatpickr-calendar {
         width: 300px !important;
     }
+
     .flatpickr-calendar.hasTime.noCalendar {
         width: 80px !important;
     }
@@ -10,23 +11,23 @@
     aria-labelledby="CreateConditionMultipleLabel" aria-hidden="true">
     <div class="modal-dialog" role="document" style="display: table;">
         <div class="modal-content bg-light" style="width: 1200px;">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add Duty
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div id="dynamicRowsMultiple">
-                        <div class="row data-row">
-                            <div class="row px-3">
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Airports <span style="color: red">*</span></label>
-                                    <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Add Duty
+                </h5>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="dynamicRowsMultiple">
+                    <div class="row data-row">
+                        <div class="row px-3">
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Airports <span style="color: red">*</span></label>
+                                <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
                                     onchange="loadEmployees(this.value)">
                                     <option value="" selected disabled>Select Airport</option>
                                     @foreach ($handling_airlines as $airport)
@@ -36,107 +37,123 @@
                                         </option>
                                     @endforeach
                                 </select>
-                                </div>
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Flights</label>
-                                    <select name="flight[]" id="flight" autocomplete="off" data-control="select2" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option value="" selected>SELECT</option>
-                                        @foreach ($flights as $flight)
-                                            <option value="{{ $flight->id }}">
-                                                {{ $flight->flight_info }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Staff <span style="color: red">*</span></label>
-                                    <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"  data-control="select2" class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50" data-placeholder="Select Staff">
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Flights</label>
+                                <select name="flight[]" id="flight" autocomplete="off" data-control="select2"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    <option value="" selected>SELECT</option>
+                                    @foreach ($flights as $flight)
+                                        <option value="{{ $flight->id }}">
+                                            {{ $flight->flight_info }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Staff <span style="color: red">*</span></label>
+                                <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"
+                                    data-control="select2"
+                                    class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    data-placeholder="Select Staff">
                                     <option value="" selected disabled></option>
-                                    </select>
-                                </div>
-                                <div class="col-sm-2 mt-3">
-                                    <div class="d-flex justify-content-between">
-                                        <label class="mb-0 ps-2">Condition <span style="color: red">*</span></label>
-                                        <div class="d-flex align-items-center mt-n2">
-                                            <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
-                                                data-bs-target="#CreateConditionMultiple">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
-
-                                        </div>
-                                    </div>
-                                    <div class="input-group d-flex">
-
-                                        <select name="condition_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                            <option>SELECT</option>
-                                            @foreach ($conditions as $condition)
-                                                <option value="{{ $condition->id }}">
-                                                    {{ $condition->name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <div class="d-flex justify-content-between">
+                                    <label class="mb-0 ps-2">Condition <span style="color: red">*</span></label>
+                                    <div class="d-flex align-items-center mt-n2">
+                                        <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
+                                            data-bs-target="#CreateConditionMultiple">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
 
                                     </div>
                                 </div>
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">SLA</label>
-                                    <select autocomplete="off" name="sla_id[]" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option value="">SELECT</option>
-                                        @foreach ($sla as $data)
-                                            <option value="{{ $data->id }}">{{ $data->abbr }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">RMKS</label>
-                                    <input required="" type="text" name="remarks[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="" id="name">
-                                </div>
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Airline</label>
-                                    <select class="input rounded h-25px" id="airline" name="airline_id">
-                                        <option value="" selected disabled>Select Airline</option>
-                                        @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
-                                                data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
-                                                {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                                <div class="input-group d-flex">
 
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Date <span style="color: red">*</span></label>
-                                    <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                </div>
-                                <div class="col-sm-2 mt-3">
-                                    <label class="mb-0 ps-2">Shift</label>
-                                    <select name="shift_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
-                                        <option value="" data-start="" data-end="">SELECT</option>
-                                        @foreach ($shifts as $shift)
-                                            <option value="{{ $shift->id }}" data-start="{{ $shift->start_time }}"
-                                                data-end="{{ $shift->end_time }}">
-                                                {{ $shift->shift_name }}
+                                    <select name="condition_id[]" autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                        <option>SELECT</option>
+                                        @foreach ($conditions as $condition)
+                                            <option value="{{ $condition->id }}">
+                                                {{ $condition->name }}
                                             </option>
                                         @endforeach
                                     </select>
 
                                 </div>
-                                <div class="col-sm-1 mt-3">
-                                    <label class="mb-0 ps-2">Start <span style="color: red">*</span></label>
-                                    <input required="" type="text" name="time_in[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField" value="">
-                                </div>
-                                <div class="col-sm-1 mt-3">
-                                    <label class="mb-0 ps-2">End <span style="color: red">*</span></label>
-                                    <input required="" type="text" name="time_out[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField" value="">
-                                </div>
-                                <div class="col-sm-4 mt-5 px-0">
-                                    <button type="button" class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow ms-0" style="float: right">Add
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">SLA</label>
+                                <select autocomplete="off" name="sla_id[]"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    <option value="">SELECT</option>
+                                    @foreach ($sla as $data)
+                                        <option value="{{ $data->id }}">{{ $data->abbr }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">RMKS</label>
+                                <input required="" type="text" name="remarks[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    value="" id="name">
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Airline</label>
+                                <select class="input rounded h-25px" id="airline" name="airline_id">
+                                    <option value="" selected disabled>Select Airline</option>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Date <span style="color: red">*</span></label>
+                                <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Shift</label>
+                                <select name="shift_id[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
+                                    <option value="" data-start="" data-end="">SELECT</option>
+                                    @foreach ($shifts as $shift)
+                                        <option value="{{ $shift->id }}" data-start="{{ $shift->start_time }}"
+                                            data-end="{{ $shift->end_time }}">
+                                            {{ $shift->shift_name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+
+                            </div>
+                            <div class="col-sm-1 mt-3">
+                                <label class="mb-0 ps-2">Start <span style="color: red">*</span></label>
+                                <input required="" type="text" name="time_in[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField"
+                                    value="">
+                            </div>
+                            <div class="col-sm-1 mt-3">
+                                <label class="mb-0 ps-2">End <span style="color: red">*</span></label>
+                                <input required="" type="text" name="time_out[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField"
+                                    value="">
+                            </div>
+                            <div class="col-sm-4 mt-5 px-0">
+                                <button type="button"
+                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow ms-0"
+                                    style="float: right">Add
                                     <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -451,22 +468,25 @@
 
                 var hiddenFieldsContainer = $('#hiddenFieldsContainer');
 
-                function addRowToHiddenFields(staffId, staffName, conditionId, conditionName, slaId,
+                function addRowToHiddenFields(uniqueId, staffId, staffName, conditionId, conditionName,
+                    slaId,
                     slaName, remarks, airlineId, airlineName, year, month, dateFormatted, shiftId,
                     shiftName, time_in, time_out, notAvailableTime = null, flightId) {
                     var rowHtml = `
-                        <input type="hidden" name="employee_id[]" value="${staffId}">
-                        <input type="hidden" name="flight_id[]" value="${flightId}">
-                        <input type="hidden" name="condition_id[]" value="${conditionId}">
-                        <input type="hidden" name="sla_id[]" value="${slaId}">
-                        <input type="hidden" name="remarks[]" value="${remarks}">
-                        <input type="hidden" name="airline_id[]" value="${airlineId}">
-                        <input type="hidden" name="dates[]" value="${dateFormatted}">
-                        <input type="hidden" name="shift_id[]" value="${shiftId}">
-                        <input type="hidden" name="time_in[]" value="${time_in}">
-                        <input type="hidden" name="time_out[]" value="${time_out}">
-                        ${notAvailableTime ? `<input type="hidden" name="not_available_time[]" value="${notAvailableTime}">` : ''}
-                    `;
+        <div class="hidden-row" data-id="${uniqueId}">
+            <input type="hidden" name="employee_id[]" value="${staffId}">
+            <input type="hidden" name="flight_id[]" value="${flightId}">
+            <input type="hidden" name="condition_id[]" value="${conditionId}">
+            <input type="hidden" name="sla_id[]" value="${slaId}">
+            <input type="hidden" name="remarks[]" value="${remarks}">
+            <input type="hidden" name="airline_id[]" value="${airlineId}">
+            <input type="hidden" name="dates[]" value="${dateFormatted}">
+            <input type="hidden" name="shift_id[]" value="${shiftId}">
+            <input type="hidden" name="time_in[]" value="${time_in}">
+            <input type="hidden" name="time_out[]" value="${time_out}">
+            ${notAvailableTime ? `<input type="hidden" name="not_available_time[]" value="${notAvailableTime}">` : ''}
+        </div>
+    `;
                     hiddenFieldsContainer.append(rowHtml);
                 }
 
@@ -549,21 +569,24 @@
                         }
 
 
+                        var uniqueId = Date.now() + Math.floor(Math.random() *
+                            1000); // generate random unique ID
+
                         var previewRow = `
-                                    <tr>
-                                        <td>${staffName}</td>
-                                        <td>${flightName}</td>
-                                        <td>${conditionName}</td>
-                                        <td>${slaName}</td>
-                                        <td>${remarks}</td>
-                                        <td>${airlineName}</td>
-                                        <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
-                                        <td>${shiftName}</td>
-                                        <td><input class="timePickerStart form-control" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
-                                        <td><input class="timePickerEnd form-control" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
-                                        <td><button type="button" class="bg-transparent border-0 removeRowPreview">Remove</button></td>
-                                    </tr>
-                                `;
+    <tr data-id="${uniqueId}">
+        <td>${staffName}</td>
+        <td>${flightName}</td>
+        <td>${conditionName}</td>
+        <td>${slaName}</td>
+        <td>${remarks}</td>
+        <td>${airlineName}</td>
+        <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
+        <td>${shiftName}</td>
+        <td><input class="timePickerStart form-control" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+        <td><input class="timePickerEnd form-control" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+        <td><button type="button" class="bg-transparent border-0 removeRowPreview">Remove</button></td>
+    </tr>
+`;
 
                         $('#previewTable tbody').append(previewRow);
                         $('.timePickerStart').flatpickr({
@@ -592,9 +615,11 @@
 
 
 
-                        addRowToHiddenFields(staffId, staffName, conditionId, conditionName,
+                        addRowToHiddenFields(uniqueId, staffId, staffName, conditionId,
+                            conditionName,
                             slaId, slaName, remarks, airlineId, airlineName, year,
-                            month, dateFormatted, shiftId, shiftName, time_in, time_out,
+                            month,
+                            dateFormatted, shiftId, shiftName, time_in, time_out,
                             notAvailableTime, flightId);
                     });
 
@@ -605,26 +630,34 @@
                 });
 
                 $(document).on('click', '.removeRowPreview', function() {
-                    $(this).closest('tr').remove();
-                    if ($('#previewTable tbody tr').length === 0) {
-                        $('#previewSection').hide();
-                        $('#previewSubmit').hide();
-                    }
-                });
+                    var row = $(this).closest('tr');
+                    var uniqueId = row.data('id');
 
+                    // remove the preview table row
+                    row.remove();
 
-
-
-
-
-                $(document).on('click', '.removeRowPreview', function() {
-                    $(this).closest('tr').remove();
+                    // also remove the hidden fields matching the same id
+                    $('#hiddenFieldsContainer').find(`.hidden-row[data-id="${uniqueId}"]`).remove();
 
                     if ($('#previewTable tbody tr').length === 0) {
                         $('#previewSection').hide();
                         $('#previewSubmit').hide();
                     }
                 });
+
+
+
+
+
+
+                // $(document).on('click', '.removeRowPreview', function() {
+                //     $(this).closest('tr').remove();
+
+                //     if ($('#previewTable tbody tr').length === 0) {
+                //         $('#previewSection').hide();
+                //         $('#previewSubmit').hide();
+                //     }
+                // });
             });
 
             $(document).on('change', '#dynamicRowsMultiple .shiftDropdown', function() {
@@ -654,28 +687,32 @@
                     type: 'POST',
                     data: formData,
                     success: function(response) {
-                        console.log(response);
-
                         if (response && response.id && response.name) {
                             var newConditionId = response.id;
                             var newConditionName = response.name;
 
-
+                            // Hide the CreateConditionMultiple modal
                             $('#CreateConditionMultiple').modal('hide');
 
+                            // After the CreateConditionMultiple modal is hidden, show the officeDutiesModal again
+                            $('#CreateConditionMultiple').on('hidden.bs.modal', function() {
+                                $('#officeDutiesModal').modal('show');
+                                // Unbind this event so it doesn't trigger again accidentally
+                                $(this).off('hidden.bs.modal');
+                            });
+
+                            // Show flash message
                             $('#flash-message-container').html(response.flasher);
 
-                            // toastr.success(response.message);
-
-
+                            // Reset form
                             $('#conditionFormMultiple')[0].reset();
 
-
+                            // Add new condition to select options
                             $('select[name="condition_id[]"]').append('<option value="' +
                                 newConditionId + '">' + newConditionName + '</option>');
 
-
-                            $('select[name="condition_id[]"]').last().val(newConditionId);
+                            // Optionally select the newly added one immediately
+                            $('select[name="condition_id[]"]').val(newConditionId);
                         } else {
                             toastr.error(
                                 'Error: Could not add the new condition. Invalid response.');
@@ -724,6 +761,7 @@
 
                     // Update the employees dropdown
                     let employeeDropdown = $('select[name="employee_id[]"]');
+                    console.log(employeeDropdown);
                     employeeDropdown.empty(); // Clear the dropdown
                     employeeDropdown.append('<option>SELECT</option>'); // Add default option
 

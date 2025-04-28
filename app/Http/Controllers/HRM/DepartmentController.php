@@ -272,7 +272,14 @@ class DepartmentController extends Controller
             'message' => 'Condition Successfully updated!'
         ]);
     }
+    public function Conditiondestroy($id)
+    {
+        $item = Condition::findOrFail($id);
+        $item->delete();
+        session()->flash('success', 'Condition successfully deleted!');
 
+        return response()->json(['status' => true, 'message' => 'Deleted successfully!']);
+    }
 
     public function HRSetting(Request $request){
         $departments = Department::get();

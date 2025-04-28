@@ -13,10 +13,10 @@
             }
 
             /* .tableStandard td,
-                #tabgeneral td,
-                .airlineDetailsTable td {
-                    text-align: center;
-                } */
+                    #tabgeneral td,
+                    .airlineDetailsTable td {
+                        text-align: center;
+                    } */
 
             .select2-results__option {
                 font-size: 12px
@@ -70,7 +70,8 @@
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
                             role="tab" aria-selected="false" href="javascript:void(0);"
-                            data-airport-id="{{ $handling_airline->id }}" onclick="loadEmployees({{ $handling_airline->id }})">
+                            data-airport-id="{{ $handling_airline->id }}"
+                            onclick="loadEmployees({{ $handling_airline->id }})">
                             {{ $handling_airline->iata_code }}
                             <span class="underline"></span>
                         </a>
@@ -212,8 +213,8 @@
                                             <div class="col-sm-12 d-flex my-5">
                                                 <label class="w-175px">Condition Name</label>
                                                 <div class="input-group">
-                                                    <input required="" name="condition_name" id="condition_name" type="text"
-                                                        autocomplete="off" class="input rounded">
+                                                    <input required="" name="condition_name" id="condition_name"
+                                                        type="text" autocomplete="off" class="input rounded">
                                                 </div>
                                             </div>
                                         </div>
@@ -749,11 +750,13 @@
                             title: 'Actions',
                             render: function(data, type, row) {
                                 return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}">Edit</button>
-                                        <button class="deleteBtn rounded-end w-45px h-25px">Delete</button></div>`;
+                                        <button class="deleteBtn rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
                     ]
                 });
+
+
 
                 $('#submitCondition').on('click', function(e) {
                     e.preventDefault();
@@ -799,21 +802,35 @@
 
 
                 // Handle edit button click
-                // $('.editBtn').on('click', function() {
-                //     var conditionId = $(this).data('id');
-                //     var conditionName = $(this).data('name');
+                $(document).on('click', '.editBtn', function() {
+                    var conditionId = $(this).data('id');
+                    var conditionName = $(this).data('name');
+                    // Populate modal with existing data
+                    $('#condition_id').val(conditionId);
+                    $('#condition_name').val(conditionName);
 
-                //     // Populate modal with existing data
-                //     $('#condition_id').val(conditionId);
-                //     $('#condition_name').val(conditionName);
+                    // Change modal title
+                    $('#modalTitle').text('Edit Condition');
 
-                //     // Change modal title
-                //     $('#modalTitle').text('Edit Condition');
+                    // Show the modal
+                    $('#CreateCondition').modal('show');
+                });
 
-                //     // Show the modal
-                //     $('#CreateCondition').modal('show');
-                // });
+                                // Handle edit button click
+                  $(document).on('click', '.deleteBtn', function() {
+                    var conditionId = $(this).data('id');
+                    var conditionName = $(this).data('name');
+                    console.log(conditionId)
+                    // Populate modal with existing data
+                    // $('#condition_id').val(conditionId);
+                    // $('#condition_name').val(conditionName);
 
+                    // // Change modal title
+                    // $('#modalTitle').text('Edit Condition');
+
+                    // // Show the modal
+                    // $('#CreateCondition').modal('show');
+                });
                 // // Handle add button click
                 // $('.addBtn').on('click', function() {
                 //     // Reset modal for adding a new condition
