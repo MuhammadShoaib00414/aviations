@@ -770,6 +770,7 @@
 
 var isLineItem = null;
 function extractSidebarData(htmlStringOrElement) {
+
     let doc;
     
     if (typeof htmlStringOrElement === 'string') {
@@ -1258,7 +1259,7 @@ $(document).ready(function() {
                             department_id: $("#group_id").val(),
                             date: $(".dateFilter").val(),
                             // selectedIds: selectedIds,
-                            ...selectedPayload,
+                            ...fromItemPayLoad,
                             test: "line-to-member"
                         };
 
