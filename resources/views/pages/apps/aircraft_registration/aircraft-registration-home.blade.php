@@ -1177,6 +1177,10 @@
                             }
                         },
                         {
+                            "data": 'aircraft_name',
+                            "class": "text-center",
+                        },
+                        {
                             data: 'iata'
                         },
                         {
@@ -2226,6 +2230,10 @@
                             "render": function(data, type, row) {
                                 return data ? data : "-";
                             }
+                        },
+                        {
+                            "data": 'aircraft_name',
+                            "class": "text-center",
                         },
                         {
                             "data": "type_iata_code",

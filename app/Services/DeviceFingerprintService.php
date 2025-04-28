@@ -23,7 +23,7 @@ class DeviceFingerprintService
             $this->getStableBrowserSignature(),
             $this->getStablePlatformSignature(),
             $this->getDeviceType(),
-            $request->header('User-Agent'), // Full user agent
+            $request->header('User-Agent'),
             $request->header('Accept-Language'), // Language preferences
             // $this->getScreenResolution($request), // If available via JS
             // $this->getTimezoneOffset(), // If available via JS

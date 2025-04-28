@@ -104,6 +104,34 @@
 
 @push('scripts')
 <script>
+               $(document).on('submit', '#updateAirportForm', function(e) {
+                e.preventDefault(); // Prevent default form submission
+
+                var url = $(this).attr('action');
+                var form_data = $(this).serialize();
+
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: form_data,
+                    success: function(response) {
+                        // window.location.reload();
+
+                        if (response.success) {
+                            $("#editAirportModal").modal('hide');
+                            $('#updateAirportForm')[0].reset();
+                            $('#flash-message-container').html(response.flasher);
+                            // allAirportTable.ajax.reload();
+                        }
+                        window.location.href = "/admin/airports";
+
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                        $('#flash-message-container').html(response.flasher);
+                    }
+                });
+            })
 
     $(document).ready(function(){
         $(document).on('change','#ahaSwitch',function(){
@@ -199,6 +227,8 @@
             }
         });
     });
+
+
 </script>
 @endpush
 </x-default-layout>

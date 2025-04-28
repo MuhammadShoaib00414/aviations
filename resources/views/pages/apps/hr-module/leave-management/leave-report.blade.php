@@ -126,6 +126,7 @@
                                         <option value="weekly">Weekly</option>
                                         <option value="quarterly">Quarterly</option>
                                         <option value="daily">Daily</option>
+                                        <option value="yearly">Yearly</option>
                                     </select>
                                 </div>
                             </div>
@@ -180,6 +181,13 @@
                                     </select>
 
                                 </div>
+                            </div>
+                            <div class="col-lg-2 mt-4  ">
+                                <label class="ms-2 mb-0">Status</label>
+                                <select class="input rounded h-25px" id="status" name="status">
+                                    <option value="approved">Approved</option>
+                                    <option value="approved-pending">Approved & Pending</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -473,6 +481,36 @@
 
                 // Initialize Radio Filter
 
+                $(".subNav").on("click", function() {
+                    let id = $(this).attr("href");
+                    let table = $(`${id} .data-table`).find("table");
+                    let tableID = table.attr("id");
+
+                    if ($.fn.DataTable.isDataTable(`#${tableID}`)) {
+                        $(`#${tableID}`).DataTable().destroy();
+
+                        $(`#${tableID}`).DataTable({
+                            serverSide: false,
+                            processing: true,
+                            searching: true,
+                            paging: true,
+                            pageLength: 500,
+                            // autoWidth: false,
+                            lengthMenu: [
+                                [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"],
+                            ],
+                            dom: 'lfrtip',
+                            fixedHeader: true,
+                            scrollX: true,
+                            order: [
+                                [0, 'asc']
+                            ]
+                        })
+                    }
+
+                })
+
 
 
 
@@ -553,7 +591,7 @@
 
                 // Tab Click Function Here
 
-                
+
 
 
 
@@ -584,6 +622,16 @@
                     });
                 }
 
+                function initializeTooltips() {
+                    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el) {
+                        const tooltipInstance = bootstrap.Tooltip.getInstance(el);
+                        if (tooltipInstance) {
+                            tooltipInstance.dispose();
+                        }
+                        new bootstrap.Tooltip(el);
+                    });
+                }
+
                 const $scrollBody = $('.dataTables_scrollBody');
                 enableHorizontalScrollOnDrag($scrollBody);
 
@@ -595,6 +643,7 @@
                         fromDate: $('#fromDate').val(),
                         department: $("#department").val(),
                         station: $("#airport").val(),
+                        status: $("#status").val(),
                         toDate: $('#toDate').val(),
                         year: $('#yearSelect').val(),
                         months: $('#monthSelect').val(),
@@ -633,6 +682,9 @@
                                 ],
                                 dom: 'lfrtip',
                                 fixedHeader: true,
+                                fixedColumns: {
+                                    leftColumns: 5,
+                                },
                                 scrollX: true,
                                 order: [
                                     [0, 'asc']
@@ -641,6 +693,12 @@
 
                             const $scrollBody = $('.dataTables_scrollBody');
                             enableHorizontalScrollOnDrag($scrollBody);
+
+                            setTimeout(initializeTooltips, 1000);
+                            $('#tableContainer').on('draw.dt', '#LeaveTable', function() {
+                                initializeTooltips();
+                            });
+
 
                         },
                         error: function(xhr) {
@@ -660,7 +718,8 @@
                         toDate: $('#toDate').val(),
                         year: $('#yearSelect').val(),
                         months: $('#monthSelect').val(),
-                        period: $('#periodSelectexport').val()
+                        period: $('#periodSelectexport').val(),
+                        status: $("#status").val(),
                     };
 
                     $('#LeaveSummaryTableContainer').html('');
@@ -673,7 +732,6 @@
 
                             $('#LeaveSummaryTableContainer').html('');
                             $('#LeaveSummaryTableContainer').html(response['table']);
-                            console.log(response);
 
                             if ($.fn.DataTable.isDataTable('#LeaveSummaryTable')) {
                                 $('#LeaveSummaryTable').DataTable().destroy();
@@ -694,6 +752,9 @@
                                 ],
                                 dom: 'lfrtip',
                                 fixedHeader: true,
+                                fixedColumns: {
+                                    leftColumns: 2,
+                                },
                                 scrollX: true,
                                 order: [
                                     [0, 'asc']
@@ -725,6 +786,7 @@
                         station: $("#airport").val(),
                         fromDate: $('#fromDate').val(),
                         toDate: $('#toDate').val(),
+                        status: $("#status").val(),
                         SelectedMonth: month,
                         SelectedYear: year,
                         period: $('#periodSelectexport').val(),
@@ -759,6 +821,9 @@
                                 ],
                                 dom: 'lfrtip',
                                 fixedHeader: true,
+                                fixedColumns: {
+                                    leftColumns: 5,
+                                },
                                 scrollX: true,
                                 order: [
                                     [0, 'asc']
@@ -827,7 +892,9 @@
                         return;
                     }
 
-                    LoadLeaveSummaryTable();
+                    if (period !== "yearly") {
+                        LoadLeaveSummaryTable();
+                    }
 
 
                     if ($.fn.DataTable.isDataTable('#LeaveTable')) {
@@ -835,6 +902,7 @@
                     }
 
                     $('#tableContainer').html('');
+
 
 
                     if (period !== 'daily' && period !== 'quarterly') {

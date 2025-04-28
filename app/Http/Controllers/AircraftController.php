@@ -51,6 +51,10 @@ class AircraftController extends Controller
                     return $row->id;
                 })
 
+                ->addColumn('aircraft_name', function ($row) {
+                    return $row->aircraft_type->name ?? '-';
+                })
+
                 ->editColumn('iata', function ($row){
                     if ($row->aircraft_type) {
                         return $row->aircraft_type->iata_name;
@@ -69,14 +73,14 @@ class AircraftController extends Controller
                     $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
                     $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
 
-                    return $icao . '
-                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-                            <i class="fas fa-plane-departure text-success"></i>
-                        </a>
-                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
-                            <i class="fas fa-tachometer-alt text-primary"></i>
-                        </a>
-                    ';
+                    return '<p class="w-35px mb-0 d-inline-flex"> '.$icao .'</p>
+                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                        <i class="fas fa-plane-departure text-success"></i>
+                    </a>
+                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                        <i class="fas fa-tachometer-alt text-primary"></i>
+                    </a>
+                ';
                 })
 
 
@@ -116,7 +120,7 @@ class AircraftController extends Controller
                 ->addColumn('body_type', function ($row) {
                     return $row->body_type ? $row->body_type : '';
                 })
-                ->rawColumns(['icao'])
+                ->rawColumns(['icao','aircraft_name'])
                 ->make(true);
         }
 
@@ -767,18 +771,18 @@ class AircraftController extends Controller
                 continue;  // Skip the header row
             }
 
-            $iata =  'AA';
+            $iata =  'VS';
 
            // Replace - with empty string  N-266JB to this N266JB
-//            $aircraft_name = $row['A'];
-//            $aircraft_reg = str_replace('-', '', $aircraft_name);
-//            $aircraft_reg = strtoupper($aircraft_reg);
+            $aircraft_name = $row['A'];
+            $aircraft_reg = str_replace('-', '', $aircraft_name);
+            $aircraft_reg = strtoupper($aircraft_reg);
 
 
 //            // convert  N266JB to this N-266JB
-            $aircraft_reg = $row['A']; // Example: "N266JB"
-            $aircraft_name = str_replace('-', '', $aircraft_reg);
-            $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
+//            $aircraft_reg = $row['A']; // Example: "N266JB"
+//            $aircraft_name = str_replace('-', '', $aircraft_reg);
+//            $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
 
 //            dd($aircraft_reg,$aircraft_name);
 
@@ -836,21 +840,14 @@ class AircraftController extends Controller
 
 
 
-            $aircraft_type_check = AircraftType::where('name', $aircraft_type)->first();
+            $aircraft_type_check = AircraftType::firstOrNew([
+                'name' => $aircraft_type
+            ]);
 
-            if ($aircraft_type_check) {
-                $aircraft_type_check->update([
-                    'name' => $aircraft_type,
-                    'aircraft_type_master_id' => $master_aircraft->id,
-                    'airline_id' => $airline_id,
-                ]);
-            } else {
-                $aircraft_type_check=  AircraftType::create([
-                    'name' => $aircraft_type,
-                    'airline_id' => $airline_id,
-                    'aircraft_type_master_id' => $master_aircraft->id,
-                ]);
-            }
+            $aircraft_type_check->airline_id = $airline_id;
+            $aircraft_type_check->aircraft_type_master_id = $master_aircraft->id;
+            $aircraft_type_check->save();
+
 
 
             // Aircraft Registration
@@ -858,16 +855,16 @@ class AircraftController extends Controller
 
 
             Aircraft::updateOrCreate(
-                ['name' => $aircraft_reg],
+                ['name' => $aircraft_name],
                 [
                     'prefix_id' => $air_prefix_reg,
-                    'name' => $aircraft_reg,
+                    'name' => $aircraft_name,
                     'iata_code' => $aircraft_reg,
                     'icao_code' => $aircraft_name,
                     'airline_id' => $airline_id,
                     'date_registered' => $date_registered,
                     'aircraft_type_id' => $aircraft_type_check->id,
-                    'mvt_name' => $aircraft_name,
+                    'mvt_name' => $aircraft_reg,
                     'config_a' => $config_a,
                     'config_c' => $config_c,
                     'config_w' => $config_w,

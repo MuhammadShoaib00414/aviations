@@ -33,6 +33,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\AircraftController;
 use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\HtpasswdController;
+use App\Http\Controllers\TempFileController;
 use App\Http\Controllers\AssetsInvController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DelayCodeController;
@@ -65,11 +66,11 @@ use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminDelayCodeController;
+
 use App\Http\Controllers\AirlineLibraryController;
 
+
 use App\Http\Controllers\AirlineSettingController;
-
-
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\Auth\TwoFactorController;
@@ -78,36 +79,37 @@ use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
-use App\Http\Controllers\Admin\AttendaceController;
 
+use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
-use App\Http\Controllers\Admin\TurnAroundController;
 
+use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
+
 use App\Http\Controllers\Admin\FlightStaffController;
-
 use App\Http\Controllers\Admin\FlightWatchController;
+
+
+use App\Http\Controllers\userdevicesaccessController;
+
 use App\Http\Controllers\Admin\OrganizationController;
-
-
 use App\Http\Controllers\ClientconfigrationController;
-
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
+
+
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\TrainingsAndOfficeController;
-
-
 use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
+
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
-
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\EmailNotificationFhrController;
@@ -305,6 +307,7 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 // });
 
 
+Route::post('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
 Route::get('get-frankfort-airport-data', function () {
 
@@ -374,7 +377,9 @@ Route::get('scrapper', function () {
 
 Route::get('/htpasswd-login', [HtpasswdController::class, 'showHtpasswdLogin'])->name('htpasswd-login');
 Route::post('/htpasswd-login', [HtpasswdController::class, 'htpasswdLogin']);
-
+Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
+Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
+Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
 Route::middleware(['authenticate.both'])->group(function () {
@@ -422,14 +427,22 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::post('/Safety', [SafetyController::class, 'store'])->name('safety.store');
     Route::put('/Safety-Update/{id}', [SafetyController::class, 'update'])->name('safety.update');
     Route::delete('/Safety-Delete', [SafetyController::class, 'destroy'])->name('safety.delete');
-    // Announcement Routes
+// Announcement Routes
 
-    Route::get('/announcement', [AnnouncementController::class, 'index'])->name('announcement.index');
-    Route::get('/Get-Position', [AnnouncementController::class, 'getPosition'])->name('announcement.getPosition');
-    Route::get('/Get-Announcement', [AnnouncementController::class, 'getAnnouncementData'])->name('announcement.getAnnouncementData');
-    Route::post('/announcement', [AnnouncementController::class, 'store'])->name('announcement.store');
-    Route::put('/announcement-update/{id}', [AnnouncementController::class, 'update'])->name('announcement.update');
-    Route::delete('/announcement-delete', [AnnouncementController::class, 'destroy'])->name('announcement.delete');
+    Route::get('/announcement',[AnnouncementController::class,'index'])->name('announcement.index');
+    Route::get('/Get-Position',[AnnouncementController::class,'getPosition'])->name('announcement.getPosition');
+    Route::get('/Get-Announcement',[AnnouncementController::class,'getAnnouncementData'])->name('announcement.getAnnouncementData');
+    Route::post('/announcement',[AnnouncementController::class,'store'])->name('announcement.store');
+    Route::post('/announcement-update/{id}',[AnnouncementController::class,'update'])->name('announcement.update');
+    Route::delete('/announcement-delete',[AnnouncementController::class,'destroy'])->name('announcement.delete');
+    Route::delete('/attachment-delete',[AnnouncementController::class,'AttachmentDelete'])->name('attachment.delete');
+    Route::post('/attachment-update',[AnnouncementController::class,'AttachmentUpdate'])->name('attachment.update');
+
+    Route::get("/Announcement-Dasboard",[AnnouncementController::class,'AnnouncementDashboard'])->name("announcement.dashboard");
+    Route::get("/Announcement-detail/{id}",[AnnouncementController::class,'AnnouncementDetail'])->name("announcement.detail");
+ //  Temp File Routes
+    Route::post('/TempFile',[TempFileController::class, 'store'])->name('temp.store');
+    Route::delete('/TempFileDelete',[TempFileController::class, 'delete'])->name('tempfile.delete');
     // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
     // Route::view('/choose-panel', 'pages.dashboards.choose_panel')->middleware(['auth', 'verified']);
     Route::get('/choose-panel', function () {
@@ -535,9 +548,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         // });
 
 
-        Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
-        Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
-        Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
+
         Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
@@ -674,9 +685,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/upload', [ClientconfigrationController::class, 'create'])->name('upload.form');
         Route::post('/upload', [ClientconfigrationController::class, 'store'])->name('upload.save');
-        Route::post('/client/config/update-country', [ClientconfigrationController::class, 'updateCountry'])->name('client.config.update.country');
-        Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
-        Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
+        // Route::post('/client/config/update-country', [ClientconfigrationController::class, 'updateCountry'])->name('client.config.update.country');
+        // Route::post('/client/config/update-company', [ClientconfigrationController::class, 'updateCompany'])->name('client.config.update.company');
+        // Route::post('/client/config/update-sound', [ClientconfigrationController::class, 'CompanySound'])->name('client.config.update.Sound');
+        Route::post('/client/config/update-all', [ClientconfigrationController::class, 'updateAllClientConfig'])->name('client.config.update.all');
 
         Route::get('/organisation-hierarchy', [hierarchyController::class, 'hierarchy'])
             ->name('employee.hierarchy');
@@ -1415,7 +1427,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
-            Route::view('/Announcement-Dasboard', 'pages.apps.announcement.dashboard');
+            // Route::view('/Announcement-Dasboard', 'pages.apps.announcement.dashboard');
             Route::view('Announcement-detail', 'pages.apps.announcement.detail');
             Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
             // Route::view('/OPS-report', 'pages.apps.occ.ops-report');

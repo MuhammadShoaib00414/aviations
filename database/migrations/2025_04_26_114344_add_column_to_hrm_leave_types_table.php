@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('notification_sounds', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::table('hrm_leave_types', function (Blueprint $table) {
+            $table->string("color")->after("days");
         });
     }
 
@@ -22,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('notification_sounds');
+        Schema::table('hrm_leave_types', function (Blueprint $table) {
+            //
+        });
     }
 };

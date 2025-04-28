@@ -103,8 +103,11 @@ class DashboardController extends Controller
 
             }
         }
+        $todayDate = Carbon::today()->toDateString();
 
         $announcements = Announcement::where('status', 'active')
+        ->whereDate("announcement_date", "<=", $todayDate)
+        ->whereDate("end_date", ">=", $todayDate)
         ->where(function ($query) use ($employee) {
             $query->whereJsonContains('departments_id', (string) $employee->department_id)
                   ->orWhereJsonContains('position_id', (string) $employee->designation_id);
