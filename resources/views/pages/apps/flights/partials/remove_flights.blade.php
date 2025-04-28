@@ -307,6 +307,15 @@
                         class: 'text-nowrap py-1'
                     },
                 ],
+                drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(1, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     initComplete: function() {
                         const $tableWrapper = $('#kt_table_remove_flights').closest(
                             '.dataTables_wrapper');
