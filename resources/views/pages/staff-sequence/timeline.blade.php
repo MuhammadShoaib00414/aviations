@@ -801,7 +801,7 @@ function extractSidebarData(htmlStringOrElement) {
         payload = { "employee_id": targetItem.getAttribute("data-id") || null };
     }
 
-    console.log("targetItem", doc, targetItem, payload);
+    console.log("targetItem", doc, targetItem, payload, htmlStringOrElement);
 
     return {
         "airport_id": jQuery('#airport').val(),
@@ -1028,7 +1028,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
 }
 
 
-
+var payloadFromDnD = {};
 function handleDragAndDropSidebar(selector, callBack = () => { console.log("API Call") }) {
 
 let isDraggingSidebar = false;
@@ -1041,6 +1041,7 @@ let MOVED_CAN_CALL_API_SIDEBAR = false;
 
 let initialTopSidebar = null;
 let positionUpdateIntervalSidebar = null;
+
 
 function updateElementPositionSidebar(clientY) {
     if (activeElementSidebar) {
@@ -1094,6 +1095,7 @@ function sidebarMouseMove(e) {
     }
 }
 
+
 // ⚡ mouseup for sidebar only
 function sidebarMouseUp(e) {
     if (!isDraggingSidebar || !activeElementSidebar) return;
@@ -1103,6 +1105,7 @@ function sidebarMouseUp(e) {
     activeElementSidebar.style.cursor = "grab";
     lastTopValueSidebar = activeElementSidebar.offsetTop;
     let elementToUpdate = activeElementSidebar;
+    let droppedElementId = null;
 
     elementToUpdate.style.opacity = 0.2;
     elementToUpdate.style.zIndex = "-1";
@@ -1116,10 +1119,16 @@ function sidebarMouseUp(e) {
 
         if (hasId) {
             employee_id = hasId;
+            payloadFromDnD = { line_id: hasId }
         } else {
             hasChild = droppedOnElement.querySelector(".item-employee");
+            console.log("hasChild", hasChild)
             if (hasChild) {
                 employee_id = hasChild.getAttribute("data-id");
+                payloadFromDnD = { employee_id: employee_id }
+            } else {
+                let line_id = hasChild.getAttribute("data-id");
+                payloadFromDnD = { line_id: line_id }
             }
         }
     }
@@ -1138,6 +1147,14 @@ function sidebarMouseUp(e) {
             return;
         }
 
+        console.log("payloadFrom", payloadFromDnD)
+
+        // let fromItemPayLoad = {
+        //     isLineItem: 'isLineItem',
+        //     employee_id: 'dataId',
+        //     line_id: selectedIds[(selectedIds?.length - 1)],
+        // }
+
         if (MOVED_CAN_CALL_API_SIDEBAR) return; // lock system
         MOVED_CAN_CALL_API_SIDEBAR = true;
 
@@ -1146,8 +1163,9 @@ function sidebarMouseUp(e) {
             department_id: $("#group_id").val(),
             date: $(".dateFilter").val(),
             employee_id: employee_id,
+            ...payloadFromDnD,
             ...extractSidebarData(elementToUpdate),
-            test: "drag-and-drop"
+            test: "drag-and-drop-1"
         };
 
         $.ajax({
