@@ -52,30 +52,30 @@ class FlightCommController extends Controller
 
     public function toggleFavorite(Request $request, $flightId)
     {
-        $user = auth()->user();
-
-        // $flight = Flight::findOrFail($flightId);
-        $exists = FavoriteFlight::where('user_id', $user->id)
+        $userId = auth()->id();
+    
+        $favorite = FavoriteFlight::where('user_id', $userId)
             ->where('flight_id', $flightId)
-            ->exists();
-        if ($exists) {
-            FavoriteFlight::where('user_id', $user->id)
-                ->where('flight_id', $flightId)
-                ->delete();
+            ->first();
+    
+        if ($favorite) {
+            $favorite->delete();
             $status = 'removed';
-            Flasher::addSuccess('Favorite removed successfully.');
+            $message = 'Favorite removed successfully.';
         } else {
-            FavoriteFlight::create([
-                'user_id' => $user->id,
-                'flight_id' => $flightId,
-            ]);
+            FavoriteFlight::updateOrCreate(
+                ['user_id' => $userId, 'flight_id' => $flightId],
+                []
+            );
             $status = 'added';
-            Flasher::addSuccess('Favorite added successfully.');
+            $message = 'Favorite added successfully.';
         }
-
+    
+        Flasher::addSuccess($message);
+    
         return response()->json([
             'flasher' => Flasher::render(),
-            'message' => "Favorite {$status} successfully.",
+            'message' => $message,
             'status' => $status
         ]);
     }
