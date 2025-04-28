@@ -1282,7 +1282,7 @@ $(document).ready(function() {
                         };
 
                         $.ajax({
-                            url: '/assign-employeeLineDrag',
+                            url: "{{url('api/assign-employeeLineDrag')}}",,
                             method: 'POST',
                             data: pastePayload,
                             success: function(response) {
