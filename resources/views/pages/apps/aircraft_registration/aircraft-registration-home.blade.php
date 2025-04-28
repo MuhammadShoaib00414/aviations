@@ -1178,7 +1178,7 @@
                         },
                         {
                             "data": 'aircraft_name',
-                            "class": "text-center",
+                            "class": "text-start",
                         },
                         {
                             data: 'iata'

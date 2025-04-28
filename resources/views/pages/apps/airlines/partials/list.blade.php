@@ -155,7 +155,7 @@
                                 id="iata_form_label">IATA Form</label>
                         </div>
                         <div class="col" id="callsign_col">
-                            <label class="h-25px text-center BlueBg text-white py-1 mb-0 d-block min-w-100px"
+                            <label class="h-25px text-center BlueBg text-white py-1 mb-0 d-block min-w-125px"
                                 id="callsign_label">Callsign</label>
                         </div>
                     </div>
@@ -174,7 +174,7 @@
                         </div>
                         <div class="col" id="callsign_col_input">
                             <input type="text"
-                                class="input rounded-0 text-center bg-light py-1 mt-n2 h-25px min-w-100px"
+                                class="input rounded-0 text-center bg-light py-1 mt-n2 h-25px min-w-125px"
                                 name="callsign" id="callsign_data" value="{{ $airline_code->callsign }}"
                                 oninput="adjustWidth()">
                         </div>

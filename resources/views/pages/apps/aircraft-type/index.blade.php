@@ -354,8 +354,8 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button class="submitButton submitButton-green w-100px" id="actionBtn"
-                            onclick="Aircrafttype_save()">Save</button>
+                        <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1" id="actionBtn"
+                            onclick="Aircrafttype_save()">Save <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>
