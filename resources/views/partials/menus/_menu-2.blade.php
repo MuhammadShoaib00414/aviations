@@ -34,13 +34,13 @@
     </form>
 </div>
 <!--end::Dropdown-->
-@php
+{{-- @php
     $macAddress = exec('getmac');
     $macAddress = explode(' ',trim($macAddress))[0];
     $uuid = (string) Str::uuid();
     $os = php_uname();
     echo  "Operating System: $uuid";
-@endphp
+@endphp --}}
 <script>
     window.initialNotifications = @json(session('new_notifications', []));
 </script>
