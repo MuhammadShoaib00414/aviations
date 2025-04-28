@@ -1036,7 +1036,7 @@ class FlightCommController extends Controller
         );
     }
 
-    public function check_in_save(Request $request)
+    public function check_in_save(Request $request, FlightChatNotifier $notifier)
     {
         //                return $request->all();
 
@@ -2473,6 +2473,9 @@ class FlightCommController extends Controller
                 }
             }
         }
+
+        $notifier->notify($chat);
+
         return response()->json(['flight_id' => $flight_id]);
     }
 
@@ -2495,7 +2498,6 @@ class FlightCommController extends Controller
         //         'created_at' => formatTimestamps($item['created_at'])
         //     ];
         // }
-        $notifier->notify($chats);
 
         return view('pages.apps.flight-comms.chat-body', compact('chats'));
     }
@@ -2527,9 +2529,7 @@ class FlightCommController extends Controller
         return response()->json(['message' => 'Chat sent successfully']);
     }
 
-
-
-    public function attach_send(Request $request)
+    public function attach_send(Request $request,FlightChatNotifier $notifier)
     {
 
         if ($request->hasFile('file')) {
@@ -2553,6 +2553,8 @@ class FlightCommController extends Controller
             $chat->type = $request->type;
             $chat->message = $request->message_attach;
             $chat->save();
+
+            $notifier->notify($chat);
         }
         return response()->json(['message' => 'Chat sent successfully',]);
     }
@@ -2631,7 +2633,7 @@ class FlightCommController extends Controller
         return response()->json(['status' => 'success']);
     }
 
-    public function arr_save(Request $request)
+    public function arr_save(Request $request,FlightChatNotifier $notifier)
     {
 
         $flight_id = $request->flight_id;
@@ -2762,10 +2764,12 @@ class FlightCommController extends Controller
                 }
             }
         }
+        $notifier->notify($chat);
+
         return response()->json(['status' => 'success']);
     }
 
-    public function dsr_save(Request $request)
+    public function dsr_save(Request $request,FlightChatNotifier $notifier)
     {
         $flight_id = $request->flight_id;
 
@@ -2919,10 +2923,12 @@ class FlightCommController extends Controller
                 }
             }
         }
+        $notifier->notify($chat);
+
         return response()->json(['status' => 'success']);
     }
 
-    public function fhr_save(Request $request)
+    public function fhr_save(Request $request,FlightChatNotifier $notifier)
     {
 
         $group = "";
@@ -2994,10 +3000,12 @@ class FlightCommController extends Controller
                 }
             }
         }
+        $notifier->notify($chat);
+
         return response()->json(['status' => 'success']);
     }
 
-    public function occ_save(Request $request)
+    public function occ_save(Request $request,FlightChatNotifier $notifier)
     {
 
         $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
@@ -3129,11 +3137,12 @@ class FlightCommController extends Controller
         //            Chat::insert($data);
         //        }
 
+        $notifier->notify($chat);
 
         return response()->json($flight_id);
     }
 
-    public function pts_save(Request $request)
+    public function pts_save(Request $request,FlightChatNotifier $notifier)
     {
 
         $flight_id = $request->flight_id;
@@ -3926,6 +3935,8 @@ class FlightCommController extends Controller
                 }
             }
         }
+
+        $notifier->notify($chat);
 
         return response()->json($flight_id);
     }
