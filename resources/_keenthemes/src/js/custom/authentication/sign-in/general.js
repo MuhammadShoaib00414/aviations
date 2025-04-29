@@ -68,7 +68,10 @@ var KTSigninGeneral = function () {
                                 if (redirectUrl) {
                                     location.href = redirectUrl;
                                 }
-                            } else {
+                            }else if (response.data.reply == 4) {
+                                const modal = new bootstrap.Modal(document.getElementById('unapprovedDeviceModal'));
+                                modal.show();
+                            }else {
                                 Swal.fire({
                                     text: response.data.msg,
                                     icon: "error",

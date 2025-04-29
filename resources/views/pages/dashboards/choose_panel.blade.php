@@ -212,7 +212,7 @@
                         <span class="text-muted">Your device is currently <strong class="text-dark">inactive</strong>. Please contact administrator for assistance.</span>
                     </div>
                     <div class="d-flex gap-3 justify-content-center">
-                        <button type="button" class="btn btn-outline-secondary px-4 rounded-pill flex-grow-1" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-gradient-purple px-4 rounded-pill flex-grow-1" data-bs-dismiss="modal">
                             <i class="bi bi-headset me-2"></i>Contact Support
                         </button>
                         <button type="button" onclick="logout()" class="btn btn-gradient-purple px-4 rounded-pill shadow-sm flex-grow-1"  data-bs-dismiss="modal">
@@ -270,10 +270,6 @@
         });
     });
 </script>
-
-
-
-
 @endif
 @endpush
 

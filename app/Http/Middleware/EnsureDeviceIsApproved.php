@@ -19,14 +19,19 @@ class EnsureDeviceIsApproved
 
         // Check if user has approved device (adjust as needed)
         // $deviceApproved = UserDevice::where('user_id',$user->id)->where('device_fingerprint', session('fingerprint'))->where('device_approved', true)->exists();
+        // $deviceApproved = UserDevice::where('user_id', $user->id)
+        //     ->where('device_fingerprint', session('fingerprint'))
+        //     ->where('device_approved', true)
+        //     // ->where('device_status', 'Active')
+        //     ->exists();
         $deviceApproved = UserDevice::where('user_id', $user->id)
-        ->where('device_fingerprint', session('fingerprint'))
-        ->where('device_approved', true)
-        ->where('device_status', 'Active')
-        ->exists();
-    
+            ->where('device_fingerprint', session('fingerprint'))
+            ->where('device_approved', true)
+            ->latest()
+            ->first();
+
         // Allow /choose-panel page if device is NOT approved
-        if (!$deviceApproved && $request->is('choose-panel')) {
+        if (!$deviceApproved && $request->is('choose-panel') && $deviceApproved->device_status == 'Inactive') {
             return $next($request);
         }
 
@@ -35,9 +40,29 @@ class EnsureDeviceIsApproved
             return $next($request);
         }
 
-        // ❌ Not approved and trying to access other pages → Logout
         Auth::logout();
         return redirect()->route('login')->withErrors(['device' => 'Unauthorized device.']);
     }
-}
+    // public function handle($request, Closure $next)
+    // {
+    //     $user = Auth::user();
 
+    //     if (!$user) {
+    //         return $next($request);
+    //     }
+
+    //     $deviceApproved = UserDevice::where('user_id', $user->id)
+    //         ->where('device_fingerprint', session('fingerprint'))
+    //         ->where('device_approved', true)
+    //         ->where('device_status', 'Active')
+    //         ->exists();
+
+    //     // ❌ Remove redirect or logout — just tag request
+    //     if (!$deviceApproved) {
+    //         // You can share this with views or responses
+    //         $request->merge(['device_unapproved' => true]);
+    //     }
+
+    //     return $next($request);
+    // }
+}
