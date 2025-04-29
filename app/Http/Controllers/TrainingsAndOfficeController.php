@@ -1,18 +1,19 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;
-use App\Models\Admin\Airport;
+use App\Models\HRM\Shift;
+use App\Models\HRM\Roster;
+use App\Models\HRM\Airline;
 use App\Models\Admin\Flight;
 use App\Models\HRM\Employee;
-use App\Models\HRM\Roster;
-use App\Models\HRM\RosterService;
-use App\Models\HRM\RosterServiceClient;
-use Illuminate\Support\Facades\DB;
-use App\Models\HRM\Shift;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airport;
 use App\Models\HRM\Condition;
-use App\Models\HRM\Airline;
+use App\Models\HRM\RosterService;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use App\Models\HRM\RosterServiceClient;
 
 class TrainingsAndOfficeController extends Controller
 {
@@ -23,12 +24,14 @@ class TrainingsAndOfficeController extends Controller
      {
       
         $conditions = Condition::all();
-        $flights = Flight::select('id','flight_info')->get();
-    
+        $flights = Cache::remember('flight_list', 60, function () {
+            return Flight::with('airline')->get(['id', 'flight_info', 'airline_id']);
+        });
         $employees = Employee::with(['user.airport'])->get();
         $shifts = Shift::all();
-        $airlines = Airline::all();
-       
+        $airlines = Cache::remember('airline_list', 3600, function () {
+            return Airline::select('id', 'name', 'iata', 'icao')->get();
+        });       
         $sla = DB::table('services')->select('abbr', 'id')->get();
         $handling_airlines = Airport::where('handling_airport', 1)->get();
         $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
