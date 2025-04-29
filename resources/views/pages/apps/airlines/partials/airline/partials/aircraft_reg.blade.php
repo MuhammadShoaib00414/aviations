@@ -8,6 +8,10 @@
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
 
+    @php
+        $symbols = getCabinSymbolsByAirline($id);
+    @endphp
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -116,8 +120,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
                         <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
-                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
-                        </th>
+                        <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap" >Configuration</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config
                         </th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Body Type</th>
@@ -143,10 +146,15 @@
                         <th class="text-center align-middle px-5 text-nowrap">Name</th>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                        <th class="text-center align-middle px-5 text-nowrap">F</th>
-                        <th class="text-center align-middle px-5 text-nowrap">C</th>
-                        <th class="text-center align-middle px-5 text-nowrap">W</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Y</th>
+                        @forelse($symbols as $symbol)
+                            <th class="text-center align-middle px-5 text-nowrap">{{ $symbol }}</th>
+                        @empty
+                            <th class="text-center align-middle px-5 text-nowrap">-</th>
+                        @endforelse
+{{--                        <th class="text-center align-middle px-5 text-nowrap">F</th>--}}
+{{--                        <th class="text-center align-middle px-5 text-nowrap">C</th>--}}
+{{--                        <th class="text-center align-middle px-5 text-nowrap">W</th>--}}
+{{--                        <th class="text-center align-middle px-5 text-nowrap">Y</th>--}}
                     </tr>
                     </thead>
                 </table>
@@ -204,8 +212,7 @@
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner
                             Operator
                         </th>
-                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Configuration
-                        </th>
+                        <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap" >Configuration</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
@@ -229,10 +236,11 @@
                         <th class="text-center align-middle px-5 text-nowrap">Name</th>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
                         <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                        <th class="text-center align-middle px-5 text-nowrap">F</th>
-                        <th class="text-center align-middle px-5 text-nowrap">C</th>
-                        <th class="text-center align-middle px-5 text-nowrap">W</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Y</th>
+                        @forelse($symbols as $symbol)
+                            <th class="text-center align-middle px-5 text-nowrap">{{ $symbol }}</th>
+                        @empty
+                            <th class="text-center align-middle px-5 text-nowrap">-</th>
+                        @endforelse
                     </tr>
                     </thead>
                 </table>
@@ -1244,34 +1252,24 @@
                         {
                             data: 'airline_icao'
                         },
-                        {
-                            data: "config_a",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            data: "config_c",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            data: "config_w",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            data: "config_y",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
+
+                        @foreach($symbols as $symbol)
+                            {
+                                data: 'config_{{ $symbol }}',
+                                name: 'config_{{ $symbol }}',
+                                className: 'text-center'
+                            },
+                        @endforeach
+
+                        @if (count($symbols) === 0)
+                            {
+                                data: 'config_placeholder',
+                                name: 'config_placeholder',
+                                defaultContent: '-',
+                                className: 'text-center'
+                            },
+                        @endif
+
                         {
                             data: "flexi_config",
                             class: "text-nowrap px-5",
@@ -1735,34 +1733,22 @@
                             }
                         },
 
-                        {
-                            data: "config_a",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            data: "config_c",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            data: "config_w",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            data: "config_y",
-                            class: 'text-nowrap px-5',
-                            "render": function (data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
+                        @foreach($symbols as $symbol)
+                            {
+                                data: 'config_{{ $symbol }}',
+                                name: 'config_{{ $symbol }}',
+                                className: 'text-center'
+                            },
+                        @endforeach
+
+                        @if (count($symbols) === 0)
+                            {
+                                data: 'config_placeholder',
+                                name: 'config_placeholder',
+                                defaultContent: '-',
+                                className: 'text-center'
+                            },
+                        @endif
                         {
                             data: "flexi_config",
                             class: "text-nowrap px-5",

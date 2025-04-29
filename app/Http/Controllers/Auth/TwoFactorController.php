@@ -82,7 +82,7 @@ class TwoFactorController extends Controller
                     session()->put('notifications_read', $unreadCount);
 
                 } else {
-                    $reply  =   1;
+                    $reply  =   4;
                 }
             } else {
                 UserDevice::create([
@@ -100,8 +100,10 @@ class TwoFactorController extends Controller
                     'is_desktop' => $fingerprintdata['platform_data']['is_desktop'],
 
                     'device_approved' => false,
-                    
                 ]);
+                $reply  =   4;
+                $msg    = 'This device is not approved.';
+
             }
             session(['fingerprint' => $fingerprint]);
 
@@ -110,7 +112,6 @@ class TwoFactorController extends Controller
         } else {
             $msg    =   "Invalid login credentials.";
         }
-
         $response   =   [
             "reply" =>  $reply,
             "msg"   =>  $msg,

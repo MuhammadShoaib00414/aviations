@@ -277,7 +277,109 @@
 
     {{--if Not Service Assign    --}}
 
-    No Employee Assigned
+        @php
+
+            $sla_services = \App\Models\Admin\AirlineSlaService::whereIn('airline_sla_id', $slas->pluck('id'))->get()->keyBy('airline_sla_id');
+
+            $staff_list = \App\Models\HRM\StaffAirlineSla::whereIn('airline_id', $slas->pluck('airline_id'))
+                ->whereIn('service_id', $slas->pluck('service_id'))
+                ->whereIn('airport_id', $slas->pluck('airport_id'))
+                ->get();
+
+            $employee_ids = $staff_list->pluck('staff_id')->unique();
+            $employees = \App\Models\HRM\Employee::whereIn('id', $employee_ids)
+                ->select('id', 'first_name', 'last_name')
+                ->get()
+                ->keyBy('id');
+        @endphp
+
+        @foreach($slas as $sla)
+            @php
+                $sla_service = $sla_services[$sla->id] ?? null;
+                if(!$sla_service) continue; // If no SLA service, skip
+
+                // Find staff IDs for this SLA
+                $staff_ids = $staff_list->where('airline_id', $sla->airline_id)
+                    ->where('service_id', $sla->service_id)
+                    ->where('airport_id', $sla->airport_id)
+                    ->pluck('staff_id')
+                    ->unique();
+
+                // Find employee objects
+                $staff_employees = $employees->only($staff_ids->toArray());
+
+                if($staff_employees->isEmpty()) continue; // No employees, skip service
+
+                // Staff requirements
+                $staff_reqs = 0;
+                $report_time = null;
+                $release_time = null;
+
+                if($sla_service->turnaround_service == 1){
+                    $staff_reqs = $sla_service->turn_staff_req;
+                    $report_time = $sla_service->turn_report_time;
+                    $release_time = $sla_service->turn_release_time;
+
+                } elseif($sla_service->departure_service == 1){
+                    $staff_reqs = $sla_service->dep_staff_req;
+                    $report_time = $sla_service->dep_report_time;
+                    $release_time = $sla_service->dep_release_time;
+                } elseif($sla_service->arrival_service == 1){
+                    $staff_reqs = $sla_service->arr_staff_req;
+                    $report_time = $sla_service->arr_report_time;
+                    $release_time = $sla_service->arr_release_time;
+                }
+
+
+            @endphp
+
+            <div class="col-sm-3 mt-2">
+
+                <div class="w-75 text-center mt-1">
+                    {{ dateTimeFormate($report_time, 'H:i') }} - {{ dateTimeFormate($release_time, 'H:i') }}
+                </div>
+
+                <div class="row justify-content-center mb-2">
+                    <div class="col-12 text-start">
+                        <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">
+                            {{ $sla_service->abbr }} - {{ $staff_reqs }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center mb-1">
+                    <div class="col-12 text-start">
+                        <div class="input-group align-items-style">
+                            <select class="staffEmployees form-select fs-8 h-25px input rounded add_employee_id"
+                                    name="add_employee_id[]"
+                                    data-control="select2"
+                                    data-placeholder="Select Employee"
+                                    data-allow-clear="true"
+                                    multiple>
+                                @foreach ($staff_employees as $employee)
+                                    <option value="{{ $employee->id }}">
+                                        {{ $employee->first_name ?? '' }} {{ $employee->last_name ?? '' }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 text-start">
+                        {{-- You can display additional things here if needed --}}
+                    </div>
+                </div>
+            </div>
+        @endforeach
+
+
+
+
+        {{--    No Service Assigned--}}
+
+{{--    No Employee Assigned--}}
 
 @endif
 
@@ -291,6 +393,18 @@
 
 <script>
     $(document).ready(function() {
+
+        $('.staffEmployees').multiselect({
+            columns: 1,
+            texts: {
+                placeholder: 'Select',
+                search: 'Search'
+            },
+            width: '100%',
+            search: true, // Enable search
+            selectAll: true // Enable "Select All" option
+        });
+
         $('.staff_employees').prop('disabled', true).multiselect('reload');
 
         $('.service-checkbox').on('change', function () {

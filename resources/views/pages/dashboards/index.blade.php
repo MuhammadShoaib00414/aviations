@@ -101,14 +101,13 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush  h-md-100">
             <!--begin::Header-->
-            <div class="card-header pt-5 px-5">
+            <div class="card-header pt-7 px-5">
                 <!--begin::Title-->
-                <h3 class="card-title align-items-start flex-column">
+                <h3 class="d-flex align-items-center justify-content-between w-100">
                     <span class="card-label fw-bold text-gray-900">Read & Sign</span>
-                    <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignCount"> </span>
                     <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignDateRange"> </span>
-
                 </h3>
+                <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignCount"> </span>
 
             </div>
             <!--end::Header-->
@@ -209,18 +208,37 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush h-md-100 mb-5 mb-xl-10">
             <!--begin::Header-->
-            <div class="card-header px-5 pt-0">
-                <h3 class="card-title align-items-start flex-column">
-                    <span class="card-label fw-bold text-gray-900">Total Searched Flights</span>
-                    <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
+            <div class="card-header px-5 pt-7">
+                <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
+                    <p class="card-label fw-bold text-gray-900">Total Flights</p>
+                    <p class="text-gray-500 mt-1 fw-semibold fs-6">01-Mar-2025 - 31-Mar-2025</p>
                 </h3>
+                <div class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
+                    <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
+                    <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
+                        <li class="nav-item-inner" role="presentation">
+                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
+                                class="active" tabindex="-1"> <button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
+                                </button>
+                            </a>
+                        </li>
+                        <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
+                            <a role="tab" aria-selected="true" href="#" data-bs-toggle="tab" class=""
+                                tabindex="-1"><button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                                </button>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
             <!--end::Header-->
             <!--begin::Body-->
             <div class="card-body pt-0 px-3">
 
                 <!-- Nav tabs -->
-                <ul class="nav d-flex justify-content-between mb-3 mx-1">
+                <ul class="nav d-flex justify-content-between mb-3 mx-2">
                     <!--begin::Item-->
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                         <!--begin::Link-->
@@ -267,7 +285,7 @@
                 <!-- Tab panes -->
                 <div class="tab-content">
                     <div class="tab-pane fade active show" id="fltDelayTab">
-                        <div class="row align-items-center mx-0 w-100">
+                        <div class="row align-items-center mx-2 w-100">
                             <!--begin::Col-->
                             <div class="col-6 px-0">
                                 <!--begin::Labels-->
@@ -520,21 +538,7 @@
                 <div class="card-header px-5 pt-0">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column">
-                        <!--begin::Info-->
-                        <div class="d-flex align-items-center">
-                            <!--begin::Currency-->
-                            <span class="fs-4 fw-semibold text-gray-400 me-1 align-self-start"></span>
-                            <!--end::Currency-->
-                            <!--begin::Amount-->
                             <span class="card-label fw-bold text-dark me-0">Today Tasks</span>
-                            <!--end::Amount-->
-                            <!--begin::Badge-->
-
-                            <!--end::Badge-->
-                        </div>
-                        <!--end::Info-->
-                        <!--begin::Subtitle-->
-                        <!--end::Subtitle-->
                     </div>
                     <!--end::Title-->
                 </div>

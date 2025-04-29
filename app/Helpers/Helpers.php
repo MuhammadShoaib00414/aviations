@@ -86,14 +86,14 @@ if (!function_exists('getCabinSymbolsByAirline')) {
                 $orderedSymbols[] = count($symbols) === 1
                     ? $symbols[0]
                     : implode('/', $symbols);
-            } else {
-                $orderedSymbols[] = '';
             }
         }
 
-        return $orderedSymbols;
+
+        return array_values(array_filter($orderedSymbols));
     }
 }
+
 
 function renderModuleRow($module)
 {
@@ -6868,7 +6868,7 @@ if (!function_exists('notifyFlightUpdates')) {
 
         foreach ($users as $employee) {
             $user = $employee->user;
-                \Log::info($user);
+                // \Log::info($user);
 
             if ($user && $user->id && $user->fcm_token) {
                 $message = $flight
@@ -7078,7 +7078,7 @@ if (!function_exists('updateFlight')) {
                             }
                             dispatch(new SendFlightUpdateNotification($flight_id, 'Flight std recived'))
                             ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
-                                
+
                             $history_data['std'] = $result['date'] . " " . $std;
                             $history_data['old_std'] = $flight->std;
                         }
@@ -9280,7 +9280,7 @@ if (!function_exists('pairingFlightNumbers')) {
             ->toArray();
 
 
-        /*$previousTime = null; 
+        /*$previousTime = null;
         $currentDate = Carbon::now()->format('Y-m-d');
         foreach ($h_airports as $key => $h_airport) {
             $fn = FlightNumber::select('*')
@@ -9304,7 +9304,7 @@ if (!function_exists('pairingFlightNumbers')) {
                     // ->where('flight_datetime', '<', Carbon::now()->subDays(2))
                     ->where('status', 'Active')
                     ->where('flight_datetime', '>', Carbon::now()->subDays(60))
-                    
+
                     ->where(function ($query) use ($h_airport) {
                         $query->where('departure_airport_id', $h_airport)
                               ->orWhere('arrival_airport_id', $h_airport);
@@ -9314,7 +9314,7 @@ if (!function_exists('pairingFlightNumbers')) {
                     ->first();
 
                 if (!empty($f)) {
-                    
+
 
                     $std = null;
                     $sta = null;
@@ -9338,10 +9338,10 @@ if (!function_exists('pairingFlightNumbers')) {
                     }
 
                     // If `std` and `sta` are not null, extract the time and concatenate with today's date
-                    
+
                     if (!empty($sta)) {
                         $staTime = Carbon::parse($sta)->format('H:i:s'); // Extract the time part
-                    
+
                         if ($previousTime && Carbon::parse($staTime)->lessThan(Carbon::parse($previousTime))) {
                             $currentDate = Carbon::parse($currentDate)->addDay()->format('Y-m-d');
                         }
@@ -9508,9 +9508,9 @@ if (!function_exists('pairingFlightNumbers')) {
 
                                     $records[$flight_number->id] = $flight_number;
                                     $records[$flight_numbers[$k]->id] = $flight_numbers[$k];
-                                    
+
                                     // Print pairing result with an additional line break after each pair
-                                    
+
 
                                     echo "{$c}===Flight: {$flight_number->id}==={$flight_number->flight_info}==Paired: NULL==" .
                                          "{$flight_number->departure_airport_id}=={$flight_number->arrival_airport_id}<br>";
@@ -9567,7 +9567,7 @@ if (!function_exists('pairingFlightNumbers')) {
                             $flight_number->paired_id   =   null;
                             $p                          =   $flight_number;
                             $records[$flight_number->id]       =   $flight_number;
-                            
+
                             for ($j = $i+1; $j < count($flight_numbers); $j++) {
                                 $nextFlightNumber = $flight_numbers[$j];
                                 if (array_key_exists($nextFlightNumber->id, $records)) {
@@ -9576,7 +9576,7 @@ if (!function_exists('pairingFlightNumbers')) {
 
                                 if (
                                     $nextFlightNumber->std > $p->sta
-                                    && $nextFlightNumber->departure_airport_id == $p->arrival_airport_id 
+                                    && $nextFlightNumber->departure_airport_id == $p->arrival_airport_id
 
                                     // && (in_array($p->arrival_airport_id,$h_airports) && in_array($nextFlightNumber->departure_airport_id,$h_airports))
 
@@ -9592,7 +9592,7 @@ if (!function_exists('pairingFlightNumbers')) {
 
                         }
 
-                        
+
                     }
                 }
             }
@@ -9883,7 +9883,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                 try {
                     foreach ($records as $flight) {
                         $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
-                        
+
                         FlightSequences::updateOrCreate(
                             ['flight_id' => $flight['id']], // Find by this key
                             [
@@ -9963,23 +9963,23 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                 spacesNew($startDate, $endDate);
 
                 DB::statement("
-                        DELETE FROM flight_sequences 
+                        DELETE FROM flight_sequences
                         WHERE id NOT IN (
-                            SELECT MAX(id) 
+                            SELECT MAX(id)
                             FROM (
-                                SELECT id 
+                                SELECT id
                                 FROM flight_sequences
                                 WHERE flight_date BETWEEN '$startDate' AND '$endDate'
                             ) AS fs
                             GROUP BY flight_id
                         )
                         AND flight_id IN (
-                            SELECT flight_id 
+                            SELECT flight_id
                             FROM (
-                                SELECT flight_id 
-                                FROM flight_sequences 
+                                SELECT flight_id
+                                FROM flight_sequences
                                 WHERE flight_date BETWEEN '$startDate' AND '$endDate'
-                                GROUP BY flight_id 
+                                GROUP BY flight_id
                                 HAVING COUNT(*) > 1
                             ) AS duplicates
                         )
@@ -10322,23 +10322,23 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                 spacesNew($startDate, $endDate);
 
                 DB::statement("
-                        DELETE FROM flight_sequences 
+                        DELETE FROM flight_sequences
                         WHERE id NOT IN (
-                            SELECT MAX(id) 
+                            SELECT MAX(id)
                             FROM (
-                                SELECT id 
+                                SELECT id
                                 FROM flight_sequences
                                 WHERE flight_date BETWEEN '$startDate' AND '$endDate'
                             ) AS fs
                             GROUP BY flight_id
                         )
                         AND flight_id IN (
-                            SELECT flight_id 
+                            SELECT flight_id
                             FROM (
-                                SELECT flight_id 
-                                FROM flight_sequences 
+                                SELECT flight_id
+                                FROM flight_sequences
                                 WHERE flight_date BETWEEN '$startDate' AND '$endDate'
-                                GROUP BY flight_id 
+                                GROUP BY flight_id
                                 HAVING COUNT(*) > 1
                             ) AS duplicates
                         )
@@ -10531,7 +10531,7 @@ if (!function_exists('spacesNew')) {
                             //     $filteredRecord->column = $col++;
                             //     $records[$filteredRecord->id] = $filteredRecord;
                             //     $p = $filteredRecord;
-                            // } 
+                            // }
                             // else {
                                 $nextFlight = $flights[$j];
                                 if (isset($records[$nextFlight->id])) {
@@ -10540,8 +10540,8 @@ if (!function_exists('spacesNew')) {
 
                                 if (
                                     $nextFlight->scheduled_departure_time > $p->scheduled_arrival_time &&
-                                    $nextFlight->aircraft_id > 0 
-                                    && $p->aircraft_id > 0 
+                                    $nextFlight->aircraft_id > 0
+                                    && $p->aircraft_id > 0
                                     && ($nextFlight->aircraft_id == $p->aircraft_id ||
                                      $nextFlight->departure_airport_id == $p->arrival_airport_id)
                                 ) {
@@ -10560,8 +10560,8 @@ if (!function_exists('spacesNew')) {
                                     }
                                 } elseif (
                                     $nextFlight->scheduled_departure_time > $p->scheduled_arrival_time &&
-                                    $nextFlight->aircraft_id == 0 
-                                    && $p->aircraft_id == 0 
+                                    $nextFlight->aircraft_id == 0
+                                    && $p->aircraft_id == 0
                                     && $nextFlight->departure_airport_id == $p->arrival_airport_id
                                 ) {
                                     $nextFlight->row = $row;
@@ -10577,7 +10577,7 @@ if (!function_exists('spacesNew')) {
                                         $records[$filteredRecord->id] = $filteredRecord;
                                         $p = $filteredRecord;
                                     }
-                                } 
+                                }
                             // }
 
                         }

@@ -1795,7 +1795,7 @@
                 }
                 loadFlightsInterval = setInterval(function() {
                     loadFlights(true);
-                }, 5000);
+                }, 60000);
             }
 
             function loadFlights(updateOnly = false) {
@@ -1917,7 +1917,7 @@
                         // get_attach(flight_id);
                         loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
-                        }, 5000);
+                        }, 60000);
 
                     },
                     error: function() {

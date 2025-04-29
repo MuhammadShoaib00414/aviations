@@ -1,6 +1,6 @@
-<div class="card card-flush   h-lg-100">
+<div class="card card-flush h-lg-100">
     <!--begin::Header-->
-    <div class="card-header pb-0 pt-5">
+    <div class="card-header px-5 pb-0 pt-5">
         <!--begin::Title-->
         <h3 class="card-title align-items-start flex-column">
             <span class="card-label fw-bold text-dark">On-Time Performance (OTP)</span>
@@ -10,7 +10,7 @@
     </div>
     <!--end::Header-->
     <!--begin::Body-->
-    <div class="card-body pt-0">
+    <div class="card-body ps-3 pe-5 pt-0">
         <div class="row">
             <div class="col px-0">
                 {{-- <h4 class="ps-12">Above 1 hr</h4> --}}

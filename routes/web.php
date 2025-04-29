@@ -445,23 +445,21 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::delete('/TempFileDelete',[TempFileController::class, 'delete'])->name('tempfile.delete');
     // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
     // Route::view('/choose-panel', 'pages.dashboards.choose_panel')->middleware(['auth', 'verified']);
-    Route::get('/choose-panel', function () {
-        $user = auth()->user();
 
-        $deviceApproved = UserDevice::where('user_id', $user->id)
-            ->where('device_fingerprint', session('fingerprint'))
-            ->where('device_approved', true)
-            ->exists();
-
-        return view('pages.dashboards.choose_panel', compact('deviceApproved'));
-    })->middleware(['auth', 'verified']);
     Route::post('/register-device', [DeviceController::class, 'requestRegistration'])->name('device.request')->middleware('auth');
 
     Route::middleware(['auth', 'verified', 'device.approved'])->group(function () {
         Route::post('/user/upload-audio', [AccountSettingController::class, 'uploadNotificationAudio'])->name('user.upload_audio');
         Route::get('/account-setting',[AccountSettingController::class, 'index'])->name('account.setting');
         Route::post('/account-sound',[AccountSettingController::class, 'usersound'])->name('account.setting.sound');
-
+        Route::get('/choose-panel', function () {
+            $user = auth()->user();
+            $deviceApproved = UserDevice::where('user_id', $user->id)
+                ->where('device_fingerprint', session('fingerprint'))
+                ->where('device_approved', true)
+                ->exists();
+            return view('pages.dashboards.choose_panel', compact('deviceApproved'));
+        });
 
         Route::post('/update-device-status', [DeviceController::class, 'updateStatus']);
         Route::delete('/devices/{id}', [DeviceController::class, 'destroy'])->name('devices.destroy');
