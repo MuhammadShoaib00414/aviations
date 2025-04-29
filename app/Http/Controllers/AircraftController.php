@@ -224,9 +224,20 @@ class AircraftController extends Controller
                     $aircraft->save();
 
                     if ($body_type !== null && $aircraft->aircraft_type_id) {
-                        AircraftType::where('id', $aircraft->aircraft_type_id)
-                            ->update(['body_type' => $body_type]);
+                        $aircraft_type = AircraftType::find($aircraft->aircraft_type_id);
+
+
+                        if ($aircraft_type) {
+                            $aircraft_type->body_type = $body_type;
+                            $aircraft_type->save();
+
+                            if ($aircraft_type->aircraft_type_master_id) {
+                                MasterAircraftType::where('id', $aircraft_type->aircraft_type_master_id)
+                                    ->update(['body_type' => $body_type]);
+                            }
+                        }
                     }
+
 
                 }
             }

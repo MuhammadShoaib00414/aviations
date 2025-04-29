@@ -1,7 +1,3 @@
-@php
-    $symbols = getCabinSymbolsByAirline($airline->id);
-//    dd($symbols);
-@endphp
 
 <div class="row mt-2">
     @can('Aircraft Type Create')
@@ -55,6 +51,7 @@
             <th rowspan="2" class="px-1 align-middle">Id</th>
             <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
             <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
+            <th rowspan="1" class="px-5 align-middle" colspan="{{ count($symbols) ?: 1 }}">Default Configuration</th>
             <th rowspan="2" class="px-5 align-middle">Body Type</th>
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
         </tr>
@@ -66,6 +63,14 @@
             <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+            @forelse($symbols as $symbol)
+                <th class="px-5 align-middle" nowrap="nowrap">{{ $symbol }}</th>
+            @empty
+                <th class="px-5 align-middle" nowrap="nowrap">-</th>
+            @endforelse
+{{--            <th class="px-5 align-middle" nowrap="nowrap">C</th>--}}
+{{--            <th class="px-5 align-middle" nowrap="nowrap">W</th>--}}
+{{--            <th class="px-5 align-middle" nowrap="nowrap">Y</th>--}}
 
 
         </tr>

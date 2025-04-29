@@ -25,6 +25,10 @@ class MasterAircraftTypeController extends Controller
             $data = MasterAircraftType::orderBy('id')->get();
 
             return DataTables::of($data)
+                ->addColumn('body_type', function ($row) {
+                    return $row->body_type ?? '-';
+                })
+
                 // Add permissions data to each row
                 ->addColumn('can_edit', function () use ($canEdit) {
                     return $canEdit;

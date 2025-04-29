@@ -23,6 +23,11 @@
     }
 
 </style>
+@php
+    $symbols = getCabinSymbolsByAirline($airline->id);
+//    dd(count($symbols));
+//    dd($symbols);
+@endphp
 <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist" style="border-bottom: none;">
     @can('Airline Detail A/c Type')
         <li class="nav-item-inner cursor-pointer" role="presentation">
@@ -95,6 +100,8 @@
 @push('scripts')
     <script>
 
+        {{--var symbols = @json($symbols);--}}
+
         // DataTables for Aircraft Type
         function loadAircraftTypes() {
 
@@ -157,6 +164,25 @@
                         data: 'airline_icao'
                     },
 
+                    @foreach($symbols as $symbol)
+                        {
+                            data: 'config_{{ $symbol }}',
+                            name: 'config_{{ $symbol }}',
+                            className: 'text-center'
+                        },
+                    @endforeach
+
+                    @if (count($symbols) === 0)
+                        {
+                            data: 'config_placeholder',
+                            name: 'config_placeholder',
+                            defaultContent: '-',
+                            className: 'text-center'
+                        },
+                    @endif
+
+
+
                     {
                         data : 'body_type',
                     },
@@ -175,6 +201,8 @@
             // });
             aicraftTable.fixedHeader.adjust();
         }
+
+
 
         // DataTables for Subfleet
         function loadAircraftSubfleet() {
