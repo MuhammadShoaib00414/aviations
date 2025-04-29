@@ -263,16 +263,28 @@ class DepartmentController extends Controller
             'name' => $request->input('condition_name'),
         ]);
 
-        // return response()->json(['message' => 'Condition updated successfully!']);
-        session()->flash('success', 'Condition successfully updated!');
-
+        Flasher::addSuccess("Condition update successfully!");
+        return response()->json([
+            'status' => true,
+            'flasher' =>  Flasher::render(),
+        ]);
         return response()->json([
             'id' => $condition->id,
             'name' => $condition->name,
             'message' => 'Condition Successfully updated!'
         ]);
     }
+    public function Conditiondestroy($id)
+    {
+        $item = Condition::findOrFail($id);
+        $item->delete();
 
+        Flasher::addSuccess("Condition deleted successfully!");
+        return response()->json([
+            'status' => true,
+            'flasher' =>  Flasher::render(),
+        ]);
+    }
 
     public function HRSetting(Request $request){
         $departments = Department::get();

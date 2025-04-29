@@ -2608,7 +2608,7 @@
 
 
                 function loadEquiptData(storedEuiptId) {
-                    $('#eqEditModalTitle').text('Update Equipment');
+                    $('#eqEditModalTitle').text('Save Changes');
                     const equipmentid = storedEuiptId;
 
                     $.get(`/equipment/${equipmentid}/edit`, function(data) {
@@ -2648,7 +2648,7 @@
 
                 $('#EquipnmentTable').on('click', '.editequipment', function() {
                     const equipmentid = $(this).data('id');
-                    $('#eqEditModalTitle').text('Update Equipment');
+                    $('#eqEditModalTitle').text('Save Changes');
                     sessionStorage.setItem('tempEquipId', $(this).data('id'));
 
                     $.get(`/equipment/${equipmentid}/edit`, function(data) {
@@ -2769,7 +2769,7 @@
                                 $("#Ename").val(equipmentType.name);
                                 $("#ActionMethod").val("edit");
                                 $("#equipmentTypeId").val(equipmentType.id);
-                                $("#btnSubmit").text("Update Equipment Type");
+                                $("#btnSubmit").text("Save Changes");
                                 $('#addEquipmentsNewType').modal('show');
                             }
                         },

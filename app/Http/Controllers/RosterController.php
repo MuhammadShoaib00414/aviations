@@ -1419,15 +1419,58 @@ class RosterController extends Controller
      */
     public function getEmployeesByAirport(Request $request)
     {
-        // Fetch employees where the airport_id matches the selected airport
-        $employees = Employee::with(['user.airport'])
-            ->whereHas('user', function ($query) use ($request) {
-                $query->where('airport_id', $request->airport_id);
-            })->get();
-
+        $employees = Employee::with([
+            'user' => function ($query) {
+                $query->select('id', 'name', 'airport_id')
+                      ->with(['airport' => function ($airportQuery) {
+                          $airportQuery->select('id', 'iata_code');
+                      }]);
+            }
+        ])
+        ->select('id', 'first_name', 'last_name', 'airport_id', 'user_id')
+        ->whereHas('user', function ($query) use ($request) {
+            $query->where('airport_id', $request->airport_id);
+        })
+        ->get();
+    
         return response()->json(['employees' => $employees]);
     }
-
+    // public function getEmployeesByAirport(Request $request)
+    // {
+    //     $employees = Employee::with([
+    //         'user' => function ($query) {
+    //             $query->select('id', 'name', 'airport_id')
+    //                 ->with(['airport' => function ($airportQuery) {
+    //                     $airportQuery->select('id', 'iata_code');
+    //                 }]);
+    //         }
+    //     ])
+    //     ->select('id', 'first_name', 'last_name', 'airport_id', 'user_id')
+    //     ->whereHas('user', function ($query) use ($request) {
+    //         $query->where('airport_id', $request->airport_id);
+    //     })
+    //     ->get()
+    //     ->map(function ($employee) {
+    //         return [
+    //             'id' => $employee->id,
+    //             'first_name' => $employee->first_name,
+    //             'last_name' => $employee->last_name,
+    //             'airport_id' => $employee->airport_id,
+    //             'user_id' => $employee->user_id,   // <-- Add this line
+    //             'user' => [
+    //                 'id' => $employee->user->id ?? null,
+    //                 'name' => $employee->user->name ?? null,
+    //                 'airport_id' => $employee->user->airport_id ?? null,
+    //                 'airport' => [
+    //                     'id' => $employee->user->airport->id ?? null,
+    //                     'iata_code' => $employee->user->airport->iata_code ?? null,
+    //                 ]
+    //             ],
+    //         ];
+    //     });
+    
+    //     return response()->json(['employees' => $employees]);
+    // }
     public function store(Request $request)
     {
         // dd($request->all());

@@ -49,6 +49,12 @@
                     transform: rotate(360deg);
                 }
             }
+
+            @if(request()->has('key'))
+            [data-kt-app-sidebar-fixed=true] .app-wrapper {
+                margin: 0 !important;
+            }
+            @endif
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -363,7 +369,7 @@
                 $('.copyToClipboard1').on('click', function() {
                     rosterTable.button('.buttons-copy').trigger();
                 });
-                // Initialize toastr 
+                // Initialize toastr
                 // Initialize datepicker
                 $('.datepicker').datetimepicker({
                     format: 'Y-m-d',

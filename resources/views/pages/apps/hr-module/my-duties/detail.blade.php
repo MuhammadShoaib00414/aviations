@@ -31,9 +31,13 @@
 
             .grid-container {
                 display: grid;
-                grid-template-columns: repeat(5, 1fr);
+                grid-template-columns: repeat(6, 1fr);
                 /* Default: <1100px */
-                gap: 5px;
+                gap: 18px;
+            }
+
+            .min-w-135px {
+                min-width: 135px;
             }
 
             @media (min-width: 1400px) {
@@ -42,16 +46,26 @@
                 }
 
                 .col-lg-2 {
-                    width: 13.3333%;
+                    width: 14.25%;
+                }
+
+                .min-w-140px {
+                    min-width: 140px;
                 }
             }
 
             .highlight-box {
-                background: #e2e2f7;
+                background: #ffe2d6;
                 border-radius: 5px;
                 transition: background 0.3s ease;
+                border: 3px solid red !important;
             }
 
+            .disabled-box {
+                opacity: 0.4;
+                pointer-events: none;
+                filter: grayscale(100%);
+            }
 
             .IconCircle {
                 border: 1px solid white;
@@ -74,17 +88,19 @@
                 border: 2px solid red;
             }
 
+            .unassign {
+                background: #f8e500;
+                border: 2px solid #f8e500;
+            }
+
             .dayOff {
                 background: rgb(240, 166, 64);
                 border: 2px solid rgb(255, 149, 0);
             }
 
-            .w-140px {
-                width: 140px;
-            }
+
 
             .card {
-                border-radius: 20px;
                 transition: 0.5s ease-out;
                 overflow: visible;
                 border: 2px solid transparent !important
@@ -101,12 +117,16 @@
                 left: 50%;
                 bottom: 0;
                 opacity: 0;
+                height: 20px;
+                line-height: 1;
                 transition: 0.3s ease-out;
             }
 
             .officeDuties .card-button {
                 background-color: #219ebc;
             }
+
+
 
             .markedDuties .card-button {
                 background-color: green;
@@ -384,46 +404,49 @@
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
-                    data-bs-toggle="tab" id="service_sla" href="#Last7Days" aria-selected="false" role="tab"
+                    data-bs-toggle="tab" id="service_sla" href="#FourWeeks" aria-selected="false" role="tab"
                     tabindex="-1">
-                    Last 4 weeks</button>
+                    Monthly Roster</button>
             </li>
-            {{-- <li class="nav-item-inner px-0" role="presentation">
+            <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
                     data-bs-toggle="tab" id="report_tab" href="#Last15Days" aria-selected="false" role="tab"
                     tabindex="-1">
-                    Last 15 Days
+                    Custom Range
                 </button>
-            </li> --}}
+            </li>
         </ul>
     </div>
 
     <div class="tab-content">
         <div class="tab-pane fade show active tableStandard" id="TodayData" role="tabpanel"
             aria-labelledby="flightsTab-tab">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">2025-04-24 Thurs</h5>
+                <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                        time
+                        03:00
+                    </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
+                        06:00</span></div>
+            </div>
             <div class="row mb-5">
-                <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">2025-04-24 Thursday</h5>
-                    <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
-                            time
-                            03:00
-                        </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
-                            06:00</span></div>
-                </div>
                 <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 h-95px text-light CKIN text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center w-115px">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+                    <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                        <div class="card-details h-100 d-grid">
+                            <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                <div class="d-flex">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                    <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                </div>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
                             </div>
-                            <p class="mb-0 text-nowrap text-center">BA 905</p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">
-                                13:40 - 16:50
-                            </p>
-                            <p class="mb-0 fs-8 text-nowrap text-center"></p>
+                            <div class="">
+                                <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                    PLN - 06:45-08:11
+                                </p>
+                            </div>
                         </div>
                         <button
                             class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -432,18 +455,21 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 h-95px text-light GATE text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center w-115px">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+                    <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                        <div class="card-details h-100 d-grid">
+                            <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                <div class="d-flex">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                    <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                </div>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
                             </div>
-                            <p class="mb-0 text-nowrap text-center">BA 905</p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">
-                                17:00 - 18:10
-                            </p>
-                            <p class="mb-0 fs-8 text-nowrap text-center"></p>
+                            <div class="">
+                                <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                    PLN - 10:00-11:01
+                                </p>
+                            </div>
                         </div>
                         <button
                             class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -452,14 +478,21 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 h-95px officeDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Office Duty</p>
-                            <p class="mb-0 text-nowrap text-center">British Airways</p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">
-                                19:00 - 19:50
-                            </p>
-                            <p class="mb-0 fs-8 text-nowrap text-center"></p>
+                    <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                        <div class="card-details h-100 d-grid">
+                            <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                <div class="d-flex">
+                                    <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                    <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                </div>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
+                            </div>
+                            <div class="">
+                                <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                    PLN - 19:00-20:30
+                                </p>
+                            </div>
                         </div>
                         <button
                             class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -468,33 +501,29 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 h-95px markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                            <p class="mb-0 text-nowrap text-center">British Airways</p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">
-                                20:12 - 21:30
-                            </p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">20:12 - 21:30
-                            </p>
+                    <div class="card position-relative p-0 h-55px rounded markedDuties">
+                        <div class="card-details h-100 d-grid">
+                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Support</p>
+                            <div class="">
+                                <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                    PLN - 20:00-21:07
+                                </p>
+                                <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">ACT - 20:10-21:17</p>
+                            </div>
                         </div>
-                        <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                        {{-- <button
+                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 h-95px ASVC text-light">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center w-115px">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+                    <div class="card position-relative p-0 h-55px rounded officeDuties">
+                        <div class="card-details h-100 d-grid">
+                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                            <div class="">
+                                <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                    PLN - 20:15-21:13
+                                </p>
                             </div>
-                            <p class="mb-0 text-nowrap text-center">British Airways</p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">
-                                21:40 - 22:10
-                            </p>
-                            <p class="mb-0 fs-8 text-nowrap text-center"></p>
                         </div>
                         <button
                             class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -503,22 +532,19 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-6 my-5">
-                    <div class="card position-relative p-0 h-95px markedDuties">
-                        <div class="card-details h-100 d-grid mt-n1">
-                            <div class="d-flex justify-content-between align-items-center w-115px">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                <p class="mb-0 text-title text-nowrap">T-1</p>
+                    <div class="card position-relative p-0 h-55px rounded officeDuties">
+                        <div class="card-details h-100 d-grid">
+                            <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty</p>
+                            <div class="">
+                                <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                    PLN - 20:30-21:28
+                                </p>
                             </div>
-                            <p class="mb-0 text-nowrap text-center">BA 905</p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">
-                                22:15 - 23:00
-                            </p>
-                            <p class="mb-0 fs-8 text-nowrap text-center">22:15 - 23:00
-                            </p>
                         </div>
                         <button
-                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                            class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                            data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                            Duty</button>
                     </div>
                 </div>
             </div>
@@ -536,6 +562,8 @@
                     <span
                         class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Day
                         Off</span>
+                    <span
+                        class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
                 </div>
                 <div class="col-sm-12 d-flex flex-wrap">
                     <span
@@ -582,47 +610,39 @@
                 </div>
             </div>
         </div>
-        <div class="tab-pane fade tableStandard" id="Last7Days" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="tab-pane fade tableStandard" id="FourWeeks" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="week">
                 <h4 class="ms-2 mb-0 mt-5">Week 14</h4>
                 <div class="grid-container">
 
 
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-21 Monday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    08:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:49</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster3" aria-expanded="false"
-                                aria-controls="collapse_roster3">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster3"
+                        aria-expanded="false" aria-controls="collapse_roster3">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-21 Mon</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                08:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:49</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                04.09hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            04.09hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-22 Tuesday</h5>
-                        <div class="row mb-5">
-                            <div class="col-lg-12 col-sm-2">
-                                <div class="card position-relative p-5 Leave h-25px">
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-22 Tues</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px Leave h-25px">
                                     <div class="card-details h-100 d-grid">
-                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-5 mb-0 mt-1">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Leave
                                         </p>
                                     </div>
@@ -630,125 +650,86 @@
                             </div>
                         </div>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-23 Wednesday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    07:45
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    22:18</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster2" aria-expanded="false"
-                                aria-controls="collapse_roster2">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster2"
+                        aria-expanded="false" aria-controls="collapse_roster2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-23 Wed</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                07:45
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                22:18</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                05.33hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            05.33hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-24 Thursday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    03:00
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2 mb-2">End
-                                    Time
-                                    06:00</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster" aria-expanded="false"
-                                aria-controls="collapse_roster">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster"
+                        aria-expanded="false" aria-controls="collapse_roster">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-24 Thurs</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                03:00
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2 mb-2">End
+                                Time
+                                06:00</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                30hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            30hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-25 Friday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    06:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    23:44</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster5" aria-expanded="false"
-                                aria-controls="collapse_roster5">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            06.59hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-26 Saturday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    16:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:16</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster4" aria-expanded="false"
-                                aria-controls="collapse_roster4">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            07.31hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-27 Sunday</h5>
-                        <div class="row mb-5">
-                            <div class="col-lg-12 col-sm-2">
-                                <div class="card position-relative p-5 dayOff h-25px">
+                    <div
+                        class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-25 Fri</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
                                     <div class="card-details h-100 d-grid">
-                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-5 mb-0 mt-1">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster4"
+                        aria-expanded="false" aria-controls="collapse_roster4">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-26 Sat</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                16:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:16</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                07.31hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-27 Sun</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Day
                                             Off
                                         </p>
@@ -762,39 +743,22 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">AI122</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:45 - 08:11
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:45-08:11
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">AI122</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    10:00 - 11:01
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 10:00 - 11:01
-                                </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -803,18 +767,21 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">AI122</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    19:00 - 20:30
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:00-11:01
+                                    </p>
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -823,28 +790,22 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Support</p>
-                                <p class="mb-0 text-nowrap text-center">Air India</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:00 - 21:07
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">Air India</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:15 - 21:13
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 19:00-20:30
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -853,14 +814,51 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                                <p class="mb-0 text-nowrap text-center">Air India</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:30 - 21:28
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Support</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:00-21:07
+                                    </p>
+
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:15-21:13
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:30-21:28
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -871,52 +869,63 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster2">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA128</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    07:45 - 08:59
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 07:45 - 08:59
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 07:45-08:59
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        07:45-08:59
+                                    </p>
+                                </div>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    09:45 - 10:41
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 09:45 - 10:41
-                                </p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Debrief</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 09:45-10:41
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        09:45-10:41
+                                    </p>
+                                </div>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA128</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:43
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:43
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -925,19 +934,21 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TKTG text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TKTG text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TKTG</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA128</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 14:54
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 14:00 - 14:54
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 14:00-14:54
+                                    </p>
+                                </div>
                             </div> <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                 data-bs-toggle="modal" data-bs-target="#inputTime">Mark
@@ -945,14 +956,15 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:45 - 16:32
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:45-16:32
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -961,33 +973,39 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:45 - 19:47
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 18:45 - 19:47
-                                </p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:45-19:47
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        18:45-19:47
+                                    </p>
+                                </div>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA844</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA844</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:30 - 22:18
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:30-22:18
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -998,49 +1016,15 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster3">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:15 - 09:25
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:30 - 09:55
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 08:30 - 09:55
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS307</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    11:15 - 12:36
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1049,34 +1033,39 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:05
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30-09:55
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS356</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:00 - 15:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1085,55 +1074,82 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:00 - 21:49
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 21:00 - 21:49
-                                </p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
                             </div>
                             <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00-21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster4">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SECS text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded SECS text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SECS</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:35
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:35
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    13:00 - 14:04
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1142,38 +1158,22 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS340</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 15:17
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 13:00-14:04
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS149</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:42
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1182,85 +1182,22 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS340</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS777</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:00 - 19:24
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:15 - 19:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    19:00 - 19:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:00 - 21:09
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 20:00 - 21:09
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 14:00-15:17
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS993</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:15 - 21:16
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1268,41 +1205,23 @@
                                 Duty</button>
                         </div>
                     </div>
-                </div>
-                <div class="row mb-5 collapse" id="collapse_roster5">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS149</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY275</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:42
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY555</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:45 - 09:58
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1311,85 +1230,98 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    10:15 - 11:08
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 10:15 - 11:08
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS777</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY463</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:15 - 17:34
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:37
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ASVC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:00 - 23:06
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:00-19:24
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:30 - 23:44
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:15-19:21
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 19:00-19:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Debrief</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:00-21:09
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        20:00-21:09
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS993</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:15-21:16
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1405,181 +1337,120 @@
                 <div class="grid-container">
 
 
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-14 Monday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    08:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:49</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster9" aria-expanded="false"
-                                aria-controls="collapse_roster9">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster9"
+                        aria-expanded="false" aria-controls="collapse_roster9">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-14 Mon</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                08:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:49</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                04.09hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            04.09hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-15 Tuesday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    06:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    23:44</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster12" aria-expanded="false"
-                                aria-controls="collapse_roster12">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster12"
+                        aria-expanded="false" aria-controls="collapse_roster12">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-15 Tues</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Total
+                                Hours
+                                04.09hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
-                            Hours
-                            04.09hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-16 Wednesday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    07:45
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    22:18</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster8" aria-expanded="false"
-                                aria-controls="collapse_roster8">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            05.33hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-17 Thursday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    03:00
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2 mb-2">End
-                                    Time
-                                    06:00</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster7" aria-expanded="false"
-                                aria-controls="collapse_roster7">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            30hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-18 Friday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    06:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    23:44</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster11" aria-expanded="false"
-                                aria-controls="collapse_roster11">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            06.59hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-19 Saturday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    16:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:16</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster10" aria-expanded="false"
-                                aria-controls="collapse_roster10">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            07.31hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-20 Sunday</h5>
-                        <div class="row mb-5">
-                            <div class="col-lg-12 col-sm-2">
-                                <div class="card position-relative p-5 dayOff h-25px">
+                    <div
+                        class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-16 Wed</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
                                     <div class="card-details h-100 d-grid">
-                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-5 mb-0 mt-1">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster7"
+                        aria-expanded="false" aria-controls="collapse_roster7">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-17 Thurs</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                03:00
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2 mb-2">End
+                                Time
+                                06:00</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                30hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster11"
+                        aria-expanded="false" aria-controls="collapse_roster11">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-18 Fri</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                06.59hr</span>
+                        </div>
+                    </div>
+                    <div
+                        class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-19 Sat</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-20 Sun</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Day
                                             Off
                                         </p>
@@ -1593,39 +1464,22 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster7">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">AI122</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:45 - 08:11
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:45-08:11
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">AI122</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    10:00 - 11:01
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 10:00 - 11:01
-                                </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1634,120 +1488,21 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">AI122</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    19:00 - 20:30
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Support</p>
-                                <p class="mb-0 text-nowrap text-center">Air India</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:00 - 21:07
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">Air India</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:15 - 21:13
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                                <p class="mb-0 text-nowrap text-center">Air India</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:30 - 21:28
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="row mb-5 collapse" id="collapse_roster8">
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:00-11:01
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    07:45 - 08:59
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 07:45 - 08:59
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    09:45 - 10:41
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 09:45 - 10:41
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
-                                </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:43
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1756,19 +1511,22 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TKTG text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 14:54
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 14:00 - 14:54
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 19:00-20:30
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1777,14 +1535,32 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:45 - 16:32
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Support</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:00-21:07
+                                    </p>
+
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:15-21:13
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1793,33 +1569,17 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:45 - 19:47
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 18:45 - 19:47
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:30-21:28
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA844</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:30 - 22:18
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1830,49 +1590,15 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster9">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:15 - 09:25
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:30 - 09:55
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 08:30 - 09:55
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS307</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    11:15 - 12:36
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1881,91 +1607,40 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:05
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS356</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:00 - 15:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:00 - 21:49
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 21:00 - 21:49
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="row mb-5 collapse" id="collapse_roster10">
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SECS text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:35
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    13:00 - 14:04
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1974,18 +1649,15 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS340</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 15:17
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -1994,38 +1666,22 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS149</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:42
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS777</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:00 - 19:24
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2034,107 +1690,42 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:15 - 19:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    19:00 - 19:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:00 - 21:09
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 20:00 - 21:09
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS993</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:15 - 21:16
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster11">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY275</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY275</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:21
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY555</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:45 - 09:58
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2143,85 +1734,123 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    10:15 - 11:08
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 10:15 - 11:08
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY555</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY463</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:15 - 17:34
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:37
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ASVC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:00 - 23:06
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:45-09:58
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:30 - 23:44
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:15-11:08
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        10:15 -
+                                        11:08
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY463</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:15-17:34
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:37
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ASVC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ASVC</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:00-23:06
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:30-23:44
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2232,49 +1861,15 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster12">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:15 - 09:25
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:30 - 09:55
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 08:30 - 09:55
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS307</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    11:15 - 12:36
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2283,34 +1878,40 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:05
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS356</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:00 - 15:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2319,18 +1920,62 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:00 - 21:49
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 21:00 - 21:49
-                                </p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
                             </div>
                             <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                 </div>
@@ -2341,165 +1986,120 @@
                 <div class="grid-container">
 
 
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-07 Monday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    08:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:49</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster13"
-                                aria-expanded="false" aria-controls="collapse_roster13">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster13"
+                        aria-expanded="false" aria-controls="collapse_roster13">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-07 Mon</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                08:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:49</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                04.09hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            04.09hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-08 Tuesday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    06:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    23:44</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster14"
-                                aria-expanded="false" aria-controls="collapse_roster14">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster14"
+                        aria-expanded="false" aria-controls="collapse_roster14">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-08 Tues</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Total
+                                Hours
+                                04.09hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
-                            Hours
-                            04.09hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-09 Wednesday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    07:45
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    22:18</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster18"
-                                aria-expanded="false" aria-controls="collapse_roster18">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            05.33hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-10 Thursday</h5>
-                        <div class="col-lg-12 col-sm-2">
-                            <div class="card position-relative p-5 Leave h-25px">
-                                <div class="card-details h-100 d-grid">
-                                    <p class="mb-2 text-title text-nowrap text-center fw-bold fs-5 mb-0 mt-1">
-                                        Leave
-                                    </p>
+                    <div
+                        class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-09 Wed</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-11 Friday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    06:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    23:44</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster16"
-                                aria-expanded="false" aria-controls="collapse_roster16">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            06.59hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-12 Saturday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    16:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:16</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster17"
-                                aria-expanded="false" aria-controls="collapse_roster17">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            07.31hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-20 Sunday</h5>
-                        <div class="row mb-5">
-                            <div class="col-lg-12 col-sm-2">
-                                <div class="card position-relative p-5 dayOff h-25px">
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-10 Thurs</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px Leave h-25px">
                                     <div class="card-details h-100 d-grid">
-                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-5 mb-0 mt-1">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Leave
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster16"
+                        aria-expanded="false" aria-controls="collapse_roster16">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-11 Fri</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                06.59hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster17"
+                        aria-expanded="false" aria-controls="collapse_roster17">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-12 Sat</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                16:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:16</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                07.31hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-13 Sun</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Day
                                             Off
                                         </p>
@@ -2509,179 +2109,17 @@
                         </div>
                     </div>
                 </div>
-                <div class="row mb-5 collapse" id="collapse_roster18">
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
-                                </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    07:45 - 08:59
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 07:45 - 08:59
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    09:45 - 10:41
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 09:45 - 10:41
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
-                                </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:43
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TKTG text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
-                                </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 14:54
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 14:00 - 14:54
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:45 - 16:32
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:45 - 19:47
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 18:45 - 19:47
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
-                                </div>
-                                <p class="mb-0 text-nowrap text-center">BA844</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:30 - 22:18
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                </div>
                 <div class="row mb-5 collapse" id="collapse_roster13">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:15 - 09:25
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:30 - 09:55
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 08:30 - 09:55
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS307</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    11:15 - 12:36
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2690,34 +2128,40 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:05
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS356</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:00 - 15:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2726,55 +2170,84 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:00 - 21:49
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 21:00 - 21:49
-                                </p>
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
                             </div>
                             <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster17">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SECS text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded SECS text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SECS</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:35
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:35
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    13:00 - 14:04
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2783,38 +2256,23 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS340</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 15:17
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 13:00-14:04
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS149</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:42
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2823,85 +2281,152 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS340</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS777</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:00 - 19:24
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:15 - 19:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    19:00 - 19:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:00 - 21:09
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 20:00 - 21:09
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 14:00-15:17
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS993</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:15 - 21:16
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS149</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:42
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS777</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:00-19:24
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:15-19:21
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 19:00-19:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Debrief</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:00-21:09
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        20:00 -
+                                        21:09
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS993</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:15-21:16
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2912,38 +2437,23 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster16">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY275</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY275</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:21
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY555</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:45 - 09:58
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -2952,85 +2462,127 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    10:15 - 11:08
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 10:15 - 11:08
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY555</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY463</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:15 - 17:34
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:37
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ASVC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:00 - 23:06
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:45-09:58
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:30 - 23:44
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:15-11:08
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        10:15 -
+                                        11:08
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY463</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:15-17:34
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:37
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ASVC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ASVC</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:00-23:06
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:30-23:44
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3041,49 +2593,16 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster14">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:15 - 09:25
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:30 - 09:55
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 08:30 - 09:55
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS307</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    11:15 - 12:36
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3092,34 +2611,41 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:05
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS356</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:00 - 15:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3128,190 +2654,193 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:00 - 21:49
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 21:00 - 21:49
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
                             </div>
                             <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                 </div>
                 <hr>
             </div>
-
             <div class="week">
                 <h4 class="ms-2 mb-0 mt-5">Week 11</h4>
                 <div class="grid-container">
 
 
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-03-31 Monday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    08:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:49</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster15"
-                                aria-expanded="false" aria-controls="collapse_roster15">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster15"
+                        aria-expanded="false" aria-controls="collapse_roster15">
+                        <h5 class="fs-7 text-nowrap text-center">2025-03-31 Mon</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                08:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:49</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                04.09hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            04.09hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-01 Tuesday</h5>
-                        <div class="col-lg-12 col-sm-2">
-                            <div class="card position-relative p-5 Leave h-25px">
-                                <div class="card-details h-100 d-grid">
-                                    <p class="mb-2 text-title text-nowrap text-center fw-bold fs-5 mb-0 mt-1">
-                                        Leave
-                                    </p>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-01 Tues</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px Leave h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Leave
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster20"
+                        aria-expanded="false" aria-controls="collapse_roster20">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-02 Wed</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                07:45
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                22:18</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                05.33hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster19"
+                        aria-expanded="false" aria-controls="collapse_roster19">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-03 Thurs</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Total
+                                Hours
+                                04.09hr</span>
+                        </div>
 
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-02 Wednesday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    07:45
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    22:18</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster20"
-                                aria-expanded="false" aria-controls="collapse_roster20">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster21"
+                        aria-expanded="false" aria-controls="collapse_roster21">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-04 Fri</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                06.59hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            05.33hr</span>
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-03 Thursday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    06:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    23:44</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster19"
-                                aria-expanded="false" aria-controls="collapse_roster19">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster22"
+                        aria-expanded="false" aria-controls="collapse_roster22">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-05 Sat</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                16:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:16</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                07.31hr</span>
                         </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Total
-                            Hours
-                            04.09hr</span>
-
                     </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-04 Friday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    06:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    23:44</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster21"
-                                aria-expanded="false" aria-controls="collapse_roster21">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            06.59hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-12 Saturday</h5>
-                        <div class="mt-2 ms-2 d-flex justify-content-between align-items-center">
-                            <div>
-                                <span
-                                    class="label-warning-PlnStaff rounded fs-8 text-light p-1 d-block w-125px mb-2">Start
-                                    Time
-                                    16:15
-                                </span><span
-                                    class="label-warning-ActStaff rounded fs-8 text-light p-1 d-inline-block w-125px mb-2">End
-                                    Time
-                                    21:16</span>
-                            </div><button class="collapse-toggle-btn border-0 bg-transparent ms-1"
-                                data-bs-toggle="collapse" data-bs-target="#collapse_roster22"
-                                aria-expanded="false" aria-controls="collapse_roster22">
-                                <svg id="collapseIcon" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    class="collapse-icon h-25px transition-arrow arrow-default">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span
-                            class="label-warning-slaStaff rounded fs-8 text-light p-1 d-inline-block ms-2 w-125px">Duty
-                            Hours
-                            07.31hr</span>
-                    </div>
-                    <div class="dateBox mt-5 py-2 px-1">
-                        <h5 class="ms-2 fs-7">2025-04-20 Sunday</h5>
-                        <div class="row mb-5">
-                            <div class="col-lg-12 col-sm-2">
-                                <div class="card position-relative p-5 dayOff h-25px">
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-06 Sun</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
                                     <div class="card-details h-100 d-grid">
-                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-5 mb-0 mt-1">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Day
                                             Off
                                         </p>
@@ -3323,52 +2852,67 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster20">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA128</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    07:45 - 08:59
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 07:45 - 08:59
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 07:45-08:59
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        07:45 -
+                                        08:59
+                                    </p>
+                                </div>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    09:45 - 10:41
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 09:45 - 10:41
-                                </p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Debrief</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 09:45-10:41
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        09:45 -
+                                        10:41
+                                    </p>
+                                </div>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA128</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:43
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:43
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3377,19 +2921,22 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TKTG text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TKTG</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TKTG text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TKTG</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA128</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA128</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 14:54
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 14:00 - 14:54
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 14:00-14:54
+                                    </p>
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3398,14 +2945,16 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:45 - 16:32
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:45-16:32
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3414,33 +2963,41 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">British Airways</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:45 - 19:47
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 18:45 - 19:47
-                                </p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:45-19:47
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        18:45 -
+                                        19:47
+                                    </p>
+                                </div>
                             </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">BA844</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">BA844</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:30 - 22:18
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:30-22:18
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3451,49 +3008,16 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster15">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:15 - 09:25
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:30 - 09:55
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 08:30 - 09:55
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS307</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    11:15 - 12:36
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3502,34 +3026,41 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:05
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS356</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:00 - 15:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3538,55 +3069,86 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:00 - 21:49
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 21:00 - 21:49
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
                             </div>
                             <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster22">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SECS text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SECS</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded SECS text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SECS</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:35
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:35
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS220</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    13:00 - 14:04
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3595,38 +3157,23 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS340</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    14:00 - 15:17
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 13:00-14:04
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS149</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:42
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3635,85 +3182,152 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px CKIN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">CKIN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS340</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS777</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:00 - 19:24
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Technical Duty</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    18:15 - 19:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    19:00 - 19:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Debrief</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:00 - 21:09
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 20:00 - 21:09
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 14:00-15:17
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS993</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    20:15 - 21:16
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS149</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:42
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS777</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:00-19:24
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:15-19:21
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 19:00-19:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Debrief</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:00-21:09
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        20:00 -
+                                        21:09
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS993</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:15-21:16
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3724,38 +3338,23 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster21">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px TRC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">TRC</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY275</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY275</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    06:15 - 07:21
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:21
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY555</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:45 - 09:58
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3764,85 +3363,127 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    10:15 - 11:08
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 10:15 - 11:08
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ADMN text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ADMN</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY555</p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY463</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:15 - 17:34
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">Vueling</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    16:45 - 17:37
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px ASVC text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">ASVC</p>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:00 - 23:06
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px SPVR text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> D </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">SPVR</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:45-09:58
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">VY737</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    22:30 - 23:44
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:15-11:08
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        10:15 -
+                                        11:08
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY463</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:15-17:34
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:37
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ASVC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ASVC</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:00-23:06
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:30-23:44
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3853,49 +3494,16 @@
                 </div>
                 <div class="row mb-5 collapse" id="collapse_roster19">
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:15 - 09:25
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    08:30 - 09:55
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 08:30 - 09:55
-                                </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px LOFO text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">LOFO</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS307</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    11:15 - 12:36
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3904,34 +3512,41 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px officeDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Coordination</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    12:15 - 13:05
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
-                            </div>
-                            <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
-                                Duty</button>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px GATE text-light">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <div class="d-flex justify-content-between align-items-center w-115px">
-                                    <span class="IconCircle bg-white h-20px w-20px pt-0"> A </span>
-                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">GATE</p>
-                                    <p class="mb-0 text-title text-nowrap">T-1</p>
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
                                 </div>
-                                <p class="mb-0 text-nowrap text-center">MS356</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    15:00 - 15:46
-                                </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> </p>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
                             </div>
                             <button
                                 class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
@@ -3940,18 +3555,64 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card position-relative p-0 h-95px markedDuties">
-                            <div class="card-details h-100 d-grid mt-n1">
-                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-4">Briefing</p>
-                                <p class="mb-0 text-nowrap text-center">EgyptAir</p>
-                                <p class="mb-0 fs-8 text-nowrap text-center">
-                                    21:00 - 21:49
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
                                 </p>
-                                <p class="mb-0 fs-8 text-nowrap text-center"> 21:00 - 21:49
-                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
                             </div>
                             <button
-                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button>
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
                         </div>
                     </div>
                 </div>
@@ -3970,6 +3631,8 @@
                     <span
                         class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Day
                         Off</span>
+                    <span
+                        class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
                 </div>
                 <div class="col-sm-12 d-flex flex-wrap">
                     <span
@@ -4018,136 +3681,1557 @@
         </div>
         <div class="tab-pane fade tableStandard" id="Last15Days" role="tabpanel"
             aria-labelledby="flightsTab-tab">
-        </div>
-        <div class="modal fade" id="inputTime" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-            aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content bg-light" style="width:%">
-                    <div class="modal-header darkbluebg text-white px-2 py-2">
-                        <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center">
-
-                            <div class="text-dark text-center rounded w-115px fs-8 ms-2 p-2 infoData h-25px editBtn d-flex justify-content-between align-items-center"
-                                style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                                <p class="mb-0 rounded-4 border border-dark" style="padding-left: 0.35rem;padding-right:0.35rem">
-                                    D
-                                </p>
-                                <p class="mb-0">
-                                    CKIN
-                                </p>
-                                <p class="mb-0">
-                                    T-1
-                                </p>
-                            </div>
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn"
-                            data-bs-dismiss="modal" aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
+            <div class="card my-2">
+                <div class="card-body py-3 px-5">
+                    <div class="row">
+                        <div class="col-lg-2 col-sm-6 mt-4">
+                            <label class=" fs-7 my-0 ms-2">From</label>
+                            <input class="datepicker input rounded h-25px">
+                        </div>
+                        <div class="col-lg-2 col-sm-6 mt-4">
+                            <label class="my-0 ms-2">To </label>
+                            <input class="datepicker input  rounded h-25px" id="input4">
+                        </div>
                     </div>
-
-                    <form id="myDuty">
-                        <meta name="csrf-token" content="{{ csrf_token() }}">
-                        <div class="modal-body py-2">
-                            <input type="hidden" name="" id="" value="">
-                            <input type="hidden" name="" id="" value="">
-                            <div class="row mt-3">
-                                <div class="col d-flex pe-0">
-                                    <label class="w-100px"></label>
-
-                                    <div class="input-group w-125px text-center">
-                                        <label class="w-125px d-flex justify-content-center"><span
-                                                class="label-warning-PlnStaff rounded text-light p-1 h-25px">PLN
-                                                Time</span></label>
+                </div>
+                <div class="card-footer p-3">
+                    <div class="col-sm-12 mt-1 ">
+                        <div class="d-flex justify-content-end pe-6">
+                            <button type="submit"
+                                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                                Reset
+                                <i class="fa-refresh  fa-solid"></i> </button>
+                            <button type="submit"
+                                class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                                Search <i class="fa-search  fa-solid"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="week">
+                <div class="grid-container">
+                    <div
+                        class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-14 Mon</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
                                     </div>
                                 </div>
-                                <div class="col-2 ps-5">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster12_2"
+                        aria-expanded="false" aria-controls="collapse_roster12_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-15 Tues</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Total
+                                Hours
+                                04.09hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster9_2"
+                        aria-expanded="false" aria-controls="collapse_roster9_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-16 Wed</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                08:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:49</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                04.09hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster7_2"
+                        aria-expanded="false" aria-controls="collapse_roster7_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-17 Thurs</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                03:00
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2 mb-2">End
+                                Time
+                                06:00</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                30hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster11_2"
+                        aria-expanded="false" aria-controls="collapse_roster11_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-18 Fri</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                06.59hr</span>
+                        </div>
+                    </div>
+                    <div
+                        class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-19 Sat</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
+                                    </div>
                                 </div>
-                                <div class="col d-flex justify-content-end"><label
-                                        class="w-125px d-flex justify-content-center"><span
-                                            class="label-warning-ActStaff rounded text-light p-1 h-25px">ACT
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-20 Sun</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Day
+                                            Off
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster7_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:45-08:11
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:00-11:01
+                                    </p>
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">AI122</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 19:00-20:30
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Support</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:00-21:07
+                                    </p>
+
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:15-21:13
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:30-21:28
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster9_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster11_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY275</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:21
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY555</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:45-09:58
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:15-11:08
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        10:15 -
+                                        11:08
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY463</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:15-17:34
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:37
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ASVC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ASVC</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:00-23:06
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:30-23:44
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster12_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+            <div class="week">
+                <div class="grid-container">
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster13_2"
+                        aria-expanded="false" aria-controls="collapse_roster13_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-07 Mon</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                08:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:49</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                04.09hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster14_2"
+                        aria-expanded="false" aria-controls="collapse_roster14_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-08 Tues</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Total
+                                Hours
+                                04.09hr</span>
+                        </div>
+                    </div>
+                    <div
+                        class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-09 Wed</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-10 Thurs</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px Leave h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Leave
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster16_2"
+                        aria-expanded="false" aria-controls="collapse_roster16_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-11 Fri</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                06:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                23:44</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                06.59hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon" data-bs-toggle="collapse" data-bs-target="#collapse_roster17_2"
+                        aria-expanded="false" aria-controls="collapse_roster17_2">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-12 Sat</h5>
+                        <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                            <span
+                                class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">Start
+                                Time
+                                16:15
+                            </span><span
+                                class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">End
+                                Time
+                                21:16</span>
+                            <span
+                                class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">Duty
+                                Period
+                                07.31hr</span>
+                        </div>
+                    </div>
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                        id="collapseIcon">
+                        <h5 class="fs-7 text-nowrap text-center">2025-04-13 Sun</h5>
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Day
+                                            Off
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster13_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster17_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded SECS text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SECS</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:35
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS220</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 13:00-14:04
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS340</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 14:00-15:17
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS149</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:42
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded CKIN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">CKIN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS777</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:00-19:24
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Technical Duty
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 18:15-19:21
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 19:00-19:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Debrief</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:00-21:09
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        20:00 -
+                                        21:09
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS993</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 20:15-21:16
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster16_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded TRC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">TRC</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY275</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 06:15-07:21
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY555</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:45-09:58
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 10:15-11:08
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        10:15 -
+                                        11:08
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ADMN text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ADMN</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY463</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:15-17:34
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 16:45-17:37
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded ASVC text-light">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">ASVC</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:00-23:06
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded SPVR text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">SPVR</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">VY737</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 22:30-23:44
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 collapse" id="collapse_roster14_2">
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:15-09:25
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 08:30-09:55
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        08:30 -
+                                        09:55
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded LOFO text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">LOFO</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS307</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 11:15-12:36
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded officeDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Coordination
+                                </p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 12:15-13:05
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded GATE text-light">
+                            <div class="card-details h-100 d-grid">
+                                <div
+                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                    <div class="d-flex">
+                                        <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                    </div>
+                                    <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">GATE</p>
+                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">MS356</p>
+                                </div>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 15:00-15:46
+                                    </p>
+
+                                </div>
+                            </div>
+                            <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime">Mark
+                                Duty</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 my-5">
+                        <div class="card position-relative p-0 h-55px rounded markedDuties">
+                            <div class="card-details h-100 d-grid">
+                                <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">Briefing</p>
+                                <div class="">
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        PLN - 21:00-21:49
+                                    </p>
+                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1"> ACT -
+                                        21:00 -
+                                        21:49
+                                    </p>
+                                </div>
+                            </div>
+                            {{-- <button
+                                class="card-button rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0">Marked</button> --}}
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="inputTime" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light" style="width:%">
+                <div class="modal-header darkbluebg text-white px-2 py-2">
+                    <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px">
+                        <div class="CKIN p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                            style="padding:0.5rem !important;">
+                            <span class="d-flex">
+                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                <span class="ms-1">T-1</span>
+                            </span>
+
+                            <span>CKIN-2</span>
+                        </div>
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form id="myDuty">
+                    <meta name="csrf-token" content="{{ csrf_token() }}">
+                    <div class="modal-body py-2">
+                        <input type="hidden" name="" id="" value="">
+                        <input type="hidden" name="" id="" value="">
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px"></label>
+
+                                <div class="input-group w-125px text-center">
+                                    <label class="w-125px d-flex justify-content-center"><span
+                                            class="label-warning-PlnStaff rounded text-light p-1 h-25px">PLN
                                             Time</span></label>
                                 </div>
                             </div>
-                            <div class="row mt-3">
-                                <div class="col d-flex pe-0">
-                                    <label class="w-100px">Start Time</label>
+                            <div class="col-2 ps-5">
+                            </div>
+                            <div class="col d-flex justify-content-end"><label
+                                    class="w-125px d-flex justify-content-center"><span
+                                        class="label-warning-ActStaff rounded text-light p-1 h-25px">ACT
+                                        Time</span></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px">Start Time</label>
 
-                                    <div class="input-group w-125px">
-                                        <input type="text" class="input rounded" readonly
-                                            value="2025-04-24 08:00:00">
-                                    </div>
+                                <div class="input-group w-125px">
+                                    <input type="text" class="input rounded" readonly
+                                        value="2025-04-24 08:00:00">
                                 </div>
-                                <div class="col-2 ps-9">
-                                    <button type="button" class="blueBtn rounded px-2" id="arrow-start">
-                                        Insert
-                                    </button>
-                                </div>
+                            </div>
+                            <div class="col-2 ps-9">
+                                <button type="button" class="blueBtn rounded px-2" id="arrow-start">
+                                    Insert
+                                </button>
+                            </div>
 
-                                <div class="col d-flex justify-content-end">
-                                    <div class="input-group w-125px">
-                                        <input type="text" autocomplete="off"
-                                            class="input rounded w-125px datetimepicker-input" value=""
-                                            disabled>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mt-3">
-                                <div class="col d-flex pe-0">
-                                    <label class="w-100px">Release Time</label>
-                                    <div class="input-group w-125px">
-                                        <input type="text" name="planned_end" class="input rounded"
-                                            value="2025-04-24 08:00:00" readonly>
-                                    </div>
-                                </div>
-                                <div class="col-2 ps-9">
-                                    <button type="button" class="blueBtn rounded px-2" id="arrow-end">
-                                        Insert
-                                    </button>
-                                </div>
-                                <div class="col d-flex justify-content-end">
-                                    <div class="input-group w-125px">
-                                        <input type="text" autocomplete="off"
-                                            class="input rounded w-125px datetimepicker-input" value=""
-                                            disabled>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="w-150px">
-                                <label class="serviceHeading">Break Time</label>
-                            </div>
-                            <div class="row mt-3">
-                                <div class="col d-flex pe-0">
-                                    <label class="w-100px">From</label>
-                                    <div class="input-group w-125px">
-                                        <input type="text" class="input rounded datetimepicker-input"
-                                            autocomplete="off">
-                                    </div>
-                                </div>
-                                <div class="col-2 ps-9 text-center">
-                                    To
-                                </div>
-                                <div class="col d-flex justify-content-end">
-                                    <div class="input-group w-125px">
-                                        <input type="text" autocomplete="off"
-                                            class="input rounded w-125px datetimepicker-input" value="">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mt-5">
-                                <div class="col-sm-12 d-flex">
-                                    <label class="w-125px">Remarks</label>
-                                    <div class="input-group ps-1">
-                                        <input type="text" autocomplete="off" class="input rounded"
-                                            value="">
-                                    </div>
+                            <div class="col d-flex justify-content-end">
+                                <div class="input-group w-125px">
+                                    <input type="text" autocomplete="off"
+                                        class="input rounded w-125px datetimepicker-input" value="" disabled>
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer pt-3">
-                            <button class="submitButton submitButton-green w-100px">Save Changes</button>
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px">Release Time</label>
+                                <div class="input-group w-125px">
+                                    <input type="text" name="planned_end" class="input rounded"
+                                        value="2025-04-24 08:00:00" readonly>
+                                </div>
+                            </div>
+                            <div class="col-2 ps-9">
+                                <button type="button" class="blueBtn rounded px-2" id="arrow-end">
+                                    Insert
+                                </button>
+                            </div>
+                            <div class="col d-flex justify-content-end">
+                                <div class="input-group w-125px">
+                                    <input type="text" autocomplete="off"
+                                        class="input rounded w-125px datetimepicker-input" value="" disabled>
+                                </div>
+                            </div>
                         </div>
-                    </form>
-                </div>
+                        <div class="w-150px">
+                            <label class="serviceHeading">Break Time</label>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px">From</label>
+                                <div class="input-group w-125px">
+                                    <input type="text" class="input rounded datetimepicker-input"
+                                        autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="col-2 ps-9 text-center">
+                                To
+                            </div>
+                            <div class="col d-flex justify-content-end">
+                                <div class="input-group w-125px">
+                                    <input type="text" autocomplete="off"
+                                        class="input rounded w-125px datetimepicker-input" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-5">
+                            <div class="col-sm-12 d-flex">
+                                <label class="w-125px">Remarks</label>
+                                <div class="input-group ps-1">
+                                    <input type="text" autocomplete="off" class="input rounded"
+                                        value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer pt-3">
+                        <button class="submitButton submitButton-green w-100px">Save Changes</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -4158,25 +5242,49 @@
             toggles.forEach(toggle => {
                 const targetSelector = toggle.getAttribute('data-bs-target');
                 const collapseEl = document.querySelector(targetSelector);
-                const icon = toggle.querySelector('.collapse-icon');
-                const dateBox = toggle.closest('.dateBox');
+                const dateBox = toggle;
 
-                if (collapseEl && icon && dateBox) {
+                if (collapseEl && dateBox) {
                     collapseEl.addEventListener('shown.bs.collapse', () => {
-                        icon.classList.remove('arrow-default');
-                        icon.classList.add('arrow-rotated');
-                        dateBox.classList.add('highlight-box');
+                        const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
+
+                        if (tabScope) {
+                            // Only affect boxes within the same tab
+                            const boxesInSameTab = tabScope.querySelectorAll(
+                                '.collapse-toggle-btn');
+
+                            boxesInSameTab.forEach(btn => {
+                                btn.classList.remove('highlight-box', 'disabled-box');
+                            });
+
+                            dateBox.classList.add('highlight-box');
+
+                            boxesInSameTab.forEach(btn => {
+                                if (btn !== dateBox) {
+                                    btn.classList.add('disabled-box');
+                                }
+                            });
+                        }
                     });
 
                     collapseEl.addEventListener('hidden.bs.collapse', () => {
-                        icon.classList.remove('arrow-rotated');
-                        icon.classList.add('arrow-default');
-                        dateBox.classList.remove('highlight-box');
+                        const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
+
+                        if (tabScope) {
+                            const boxesInSameTab = tabScope.querySelectorAll(
+                                '.collapse-toggle-btn');
+
+                            boxesInSameTab.forEach(btn => {
+                                btn.classList.remove('highlight-box', 'disabled-box');
+                            });
+                        }
                     });
                 }
             });
         });
     </script>
+
+
 
 
 </x-default-layout>

@@ -309,7 +309,6 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 
 Route::post('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
-
 Route::get('get-frankfort-airport-data', function () {
 
     //BA903
@@ -446,23 +445,21 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::delete('/TempFileDelete',[TempFileController::class, 'delete'])->name('tempfile.delete');
     // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
     // Route::view('/choose-panel', 'pages.dashboards.choose_panel')->middleware(['auth', 'verified']);
-    Route::get('/choose-panel', function () {
-        $user = auth()->user();
 
-        $deviceApproved = UserDevice::where('user_id', $user->id)
-            ->where('device_fingerprint', session('fingerprint'))
-            ->where('device_approved', true)
-            ->exists();
-
-        return view('pages.dashboards.choose_panel', compact('deviceApproved'));
-    })->middleware(['auth', 'verified']);
     Route::post('/register-device', [DeviceController::class, 'requestRegistration'])->name('device.request')->middleware('auth');
 
     Route::middleware(['auth', 'verified', 'device.approved'])->group(function () {
         Route::post('/user/upload-audio', [AccountSettingController::class, 'uploadNotificationAudio'])->name('user.upload_audio');
         Route::get('/account-setting',[AccountSettingController::class, 'index'])->name('account.setting');
         Route::post('/account-sound',[AccountSettingController::class, 'usersound'])->name('account.setting.sound');
-
+        Route::get('/choose-panel', function () {
+            $user = auth()->user();
+            $deviceApproved = UserDevice::where('user_id', $user->id)
+                ->where('device_fingerprint', session('fingerprint'))
+                ->where('device_approved', true)
+                ->exists();
+            return view('pages.dashboards.choose_panel', compact('deviceApproved'));
+        });
 
         Route::post('/update-device-status', [DeviceController::class, 'updateStatus']);
         Route::delete('/devices/{id}', [DeviceController::class, 'destroy'])->name('devices.destroy');
@@ -836,6 +833,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
 
             Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
+            Route::delete('/conditions-delete/{id}', [HRMDepartmentController::class, 'Conditiondestroy'])->name('delete.condition');
 
             // My Duties
             Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
@@ -1641,6 +1639,9 @@ Route::middleware(['authenticate.both'])->group(function () {
 
     Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
     Route::get('/flight-comms-data-new', [FlightCommController::class, 'flightCommsDataNew'])->name('flight.comms.flightCommsDataNew');
+
+    Route::get('/flight-comms-data-new-flight-position', [FlightCommController::class, 'flightCommsDataNewFlightPosotion'])->name('flight.comms.flightCommsDataNewflightposition');
+
 
     Route::post('/mark_chat_seen', [FlightCommController::class, 'mark_chat_seen'])->name('flight.comms.mark_chat_seen');
 

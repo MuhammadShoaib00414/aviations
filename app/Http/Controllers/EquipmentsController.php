@@ -2,23 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Department;
-use App\Models\Admin\EquipmentHours;
 use Exception;
+use App\Models\Employee;
+use App\Models\Position;
 use App\Models\Equipment;
 use Illuminate\Http\Request;
 use App\Models\EquipmentType;
-use App\Models\Employee;
-use App\Models\Position;
-use Illuminate\Support\Arr; // Import Arr helper
-
+use App\Models\Admin\Department;
 use App\Models\EquipmentAssignment;
-use App\Models\HRM\Employee as HRMEmployee;
 use Flasher\Laravel\Facade\Flasher;
-use Illuminate\Support\Facades\Auth;
+
 use Illuminate\Support\Facades\Log;
+use App\Models\Admin\EquipmentHours;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use App\Models\HRM\Employee as HRMEmployee;
+use Illuminate\Support\Arr; // Import Arr helper
 
 class EquipmentsController extends Controller
 {
@@ -469,36 +470,133 @@ class EquipmentsController extends Controller
         }
     }
 
+    // public function getAssignments(Request $request)
+    // {
+    //     $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
+    //         ->get()
+
+    //         ->map(function ($equipment) {
+
+    //             $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
+    //             //
+    //             // Check if $EquipmentsAssign exists
+    //             if ($EquipmentsAssign) {
+    //                 // Show department name
+    //                 $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
+    //                 $acc_department = $dep ? $dep->name : 'N/A';
+
+    //                 // Show position name
+    //                 $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
+    //                 $acc_position = $pos ? $pos->name : 'N/A';
+
+    //                 // Show employee name
+    //                 $emp = Employee::where('id', $EquipmentsAssign->acc_staff)->select('name')->first();
+    //                 $acc_staff = $emp ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]) . '" target="_blank">' . $emp->name . '</a>' : 'N/A';
+    //             } else {
+    //                 // Handle case where $EquipmentsAssign is null
+    //                 $acc_department = '';
+    //                 $acc_position = '';
+    //                 $acc_staff = '';
+    //             }
+
+
+    //             return [
+    //                 'id' => $equipment->id,
+    //                 'equipment_id' => $equipment->equipment_id,
+    //                 'equipment_type' => $equipment->equipmentType->name ?? 'N/A',
+    //                 'company_name' => $equipment->company_name ?? 'N/A',
+    //                 'equipment_name' => $equipment->equipment_name ?? 'N/A',
+    //                 'model' => $equipment->model ?? 'N/A',
+    //                 'serial_number' => $equipment->serial_number ?? 'N/A',
+    //                 'registration_number' => $equipment->registration_number ?? 'N/A',
+    //                 'qr_code' => $equipment->qr_code ?? 'N/A',
+    //                 'purchase_date' => $equipment->purchase_date ?? 'N/A',
+    //                 'warranty_date' => $equipment->warranty_date ?? 'N/A',
+    //                 'authorised_by' => $equipment->authorisedBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->authorisedBy->id)]) . '" target="_blank">' . $equipment->authorisedBy->name . '</a>' : 'N/A',
+    //                 'order_by' => $equipment->orderBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->orderBy->id)]) . '" target="_blank">' . $equipment->orderBy->name . '</a>' : 'N/A',
+    //                 'receive_by' => $equipment->receiveBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->receiveBy->id)]) . '" target="_blank">' . $equipment->receiveBy->name . '</a>' : 'N/A',
+    //                 'acc_department' => $acc_department,
+    //                 'acc_position' => $acc_position,
+    //                 'acc_attachment' => $EquipmentsAssign->acc_attachment ?? '',
+    //                 'acc_staff' => $acc_staff,
+    //                 'assignment_date' => $EquipmentsAssign->assignment_date ?? 'N/A',
+    //                 'asset_location' => $EquipmentsAssign->asset_location ?? 'N/A',
+    //                 'asset_locationid' => $EquipmentsAssign->asset_location->id ?? 'N/A',
+    //                 'department' => $EquipmentsAssign->department->name ?? 'N/A',
+    //                 'departmentid' => $EquipmentsAssign->department->id ?? 'N/A',
+    //                 'position' => $EquipmentsAssign->position->name ?? 'N/A',
+    //                 'positionid' => $EquipmentsAssign->position->id ?? 'N/A',
+    //                 'employee' => $EquipmentsAssign  ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($EquipmentsAssign->employee->id)]) . '" target="_blank">' . $EquipmentsAssign->employee->name . '</a>' : "",
+    //                 'employeeid' => $EquipmentsAssign->employee->id ?? null,
+    //                 'attachment' => $EquipmentsAssign->attachment ?? 'N/A',
+    //                 'year_of_manufacture' => $equipment->year_of_manufacture ?? 'N/A',
+    //                 'details' => $equipment->details ?? 'N/A',
+    //                 'fuel_type' => $equipment->fuel_type ?? 'N/A',
+    //                 'operational_use' => $equipment->operational_use ?? 'N/A',
+    //                 'purchase_cost' => $equipment->purchase_cost ?? 'N/A',
+    //                 'current_value' => $equipment->current_value ?? 'N/A',
+    //                 'asset_life_span' => $equipment->asset_life_span ?? 'N/A',
+    //                 'last_maintenance_date' => $equipment->asset_life_span ?? 'N/A',
+    //                 'maintenance_schedule' => $equipment->asset_life_span ?? 'N/A',
+    //                 'condition' => $equipment->asset_life_span ?? 'N/A',
+    //                 'tracking_number' => $equipment->asset_life_span ?? 'N/A',
+    //                 'operating_hours' => $equipment->asset_life_span ?? 'N/A',
+    //                 'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
+    //                 'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
+    //                 'equipment_status' => $equipment->equipment_status ?? 'N/A',
+
+    //             ];
+    //         });
+
+    //     return datatables()->of($equipments)
+    //         ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'acc_staff', 'employee'])
+    //         ->make(true);
+    // }
     public function getAssignments(Request $request)
     {
-        $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
+        $equipments = Equipment::with([
+                'authorisedBy', 
+                'orderBy', 
+                'receiveBy', 
+                'EquipmentsAssign.department', 
+                'EquipmentsAssign.position', 
+                'EquipmentsAssign.employee', 
+                'equipmentType'
+            ])
             ->get()
-
             ->map(function ($equipment) {
-
-                $EquipmentsAssign = $equipment->EquipmentsAssign; // Assuming this is a relationship returning one or many assignments
-                //
-                // Check if $EquipmentsAssign exists
-                if ($EquipmentsAssign) {
-                    // Show department name
-                    $dep = Department::where('id', $EquipmentsAssign->acc_department)->select('name')->first();
-                    $acc_department = $dep ? $dep->name : 'N/A';
-
-                    // Show position name
-                    $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
-                    $acc_position = $pos ? $pos->name : 'N/A';
-
-                    // Show employee name
-                    $emp = Employee::where('id', $EquipmentsAssign->acc_staff)->select('name')->first();
-                    $acc_staff = $emp ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]) . '" target="_blank">' . $emp->name . '</a>' : 'N/A';
-                } else {
-                    // Handle case where $EquipmentsAssign is null
-                    $acc_department = '';
-                    $acc_position = '';
-                    $acc_staff = '';
+                $assign = $equipment->EquipmentsAssign;
+                
+                // Handle department, position, and staff
+                $department = $assign->department->name ?? 'N/A';
+                $position = $assign->position->name ?? 'N/A';
+                
+                $staffLink = 'N/A';
+                if ($assign && $assign->employee) {
+                    $staffLink = '<a href="'.route('hr.profile.user', [
+                        'id' => Crypt::encrypt($assign->employee->id)
+                    ]).'" target="_blank">'.$assign->employee->name.'</a>';
                 }
-
-
+    
+                // Handle authorisedBy, orderBy, receiveBy links
+                $authLink = $equipment->authorisedBy 
+                    ? '<a href="'.route('hr.profile.user', [
+                        'id' => Crypt::encrypt($equipment->authorisedBy->id)
+                    ]).'" target="_blank">'.$equipment->authorisedBy->name.'</a>'
+                    : 'N/A';
+    
+                $orderLink = $equipment->orderBy 
+                    ? '<a href="'.route('hr.profile.user', [
+                        'id' => Crypt::encrypt($equipment->orderBy->id)
+                    ]).'" target="_blank">'.$equipment->orderBy->name.'</a>'
+                    : 'N/A';
+    
+                $receiveLink = $equipment->receiveBy 
+                    ? '<a href="'.route('hr.profile.user', [
+                        'id' => Crypt::encrypt($equipment->receiveBy->id)
+                    ]).'" target="_blank">'.$equipment->receiveBy->name.'</a>'
+                    : 'N/A';
+    
                 return [
                     'id' => $equipment->id,
                     'equipment_id' => $equipment->equipment_id,
@@ -511,23 +609,23 @@ class EquipmentsController extends Controller
                     'qr_code' => $equipment->qr_code ?? 'N/A',
                     'purchase_date' => $equipment->purchase_date ?? 'N/A',
                     'warranty_date' => $equipment->warranty_date ?? 'N/A',
-                    'authorised_by' => $equipment->authorisedBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->authorisedBy->id)]) . '" target="_blank">' . $equipment->authorisedBy->name . '</a>' : 'N/A',
-                    'order_by' => $equipment->orderBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->orderBy->id)]) . '" target="_blank">' . $equipment->orderBy->name . '</a>' : 'N/A',
-                    'receive_by' => $equipment->receiveBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($equipment->receiveBy->id)]) . '" target="_blank">' . $equipment->receiveBy->name . '</a>' : 'N/A',
-                    'acc_department' => $acc_department,
-                    'acc_position' => $acc_position,
-                    'acc_attachment' => $EquipmentsAssign->acc_attachment ?? '',
-                    'acc_staff' => $acc_staff,
-                    'assignment_date' => $EquipmentsAssign->assignment_date ?? 'N/A',
-                    'asset_location' => $EquipmentsAssign->asset_location ?? 'N/A',
-                    'asset_locationid' => $EquipmentsAssign->asset_location->id ?? 'N/A',
-                    'department' => $EquipmentsAssign->department->name ?? 'N/A',
-                    'departmentid' => $EquipmentsAssign->department->id ?? 'N/A',
-                    'position' => $EquipmentsAssign->position->name ?? 'N/A',
-                    'positionid' => $EquipmentsAssign->position->id ?? 'N/A',
-                    'employee' => $EquipmentsAssign  ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($EquipmentsAssign->employee->id)]) . '" target="_blank">' . $EquipmentsAssign->employee->name . '</a>' : "",
-                    'employeeid' => $EquipmentsAssign->employee->id ?? null,
-                    'attachment' => $EquipmentsAssign->attachment ?? 'N/A',
+                    'authorised_by' => $authLink,
+                    'order_by' => $orderLink,
+                    'receive_by' => $receiveLink,
+                    'acc_department' => $department,
+                    'acc_position' => $position,
+                    'acc_attachment' => $assign->acc_attachment ?? 'N/A',
+                    'acc_staff' => $staffLink,
+                    'assignment_date' => $assign->assignment_date ?? 'N/A',
+                    'asset_location' => $assign->asset_location ?? 'N/A',
+                    'asset_locationid' => $assign->asset_location->id ?? 'N/A',
+                    'department' => $department,
+                    'departmentid' => $assign->department->id ?? 'N/A',
+                    'position' => $position,
+                    'positionid' => $assign->position->id ?? 'N/A',
+                    'employee' => $staffLink,
+                    'employeeid' => $assign->employee->id ?? null,
+                    'attachment' => $assign->attachment ?? 'N/A',
                     'year_of_manufacture' => $equipment->year_of_manufacture ?? 'N/A',
                     'details' => $equipment->details ?? 'N/A',
                     'fuel_type' => $equipment->fuel_type ?? 'N/A',
@@ -535,23 +633,21 @@ class EquipmentsController extends Controller
                     'purchase_cost' => $equipment->purchase_cost ?? 'N/A',
                     'current_value' => $equipment->current_value ?? 'N/A',
                     'asset_life_span' => $equipment->asset_life_span ?? 'N/A',
-                    'last_maintenance_date' => $equipment->asset_life_span ?? 'N/A',
-                    'maintenance_schedule' => $equipment->asset_life_span ?? 'N/A',
-                    'condition' => $equipment->asset_life_span ?? 'N/A',
-                    'tracking_number' => $equipment->asset_life_span ?? 'N/A',
-                    'operating_hours' => $equipment->asset_life_span ?? 'N/A',
-                    'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
-                    'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
+                    'last_maintenance_date' => $equipment->last_maintenance_date ?? 'N/A',
+                    'maintenance_schedule' => $equipment->maintenance_schedule ?? 'N/A',
+                    'condition' => $equipment->condition ?? 'N/A',
+                    'tracking_number' => $equipment->tracking_number ?? 'N/A',
+                    'operating_hours' => $equipment->operating_hours ?? 'N/A',
+                    'mileage_usage' => $equipment->mileage_usage ?? 'N/A',
+                    'fuel_consumption' => $equipment->fuel_consumption ?? 'N/A',
                     'equipment_status' => $equipment->equipment_status ?? 'N/A',
-
                 ];
             });
-
+    
         return datatables()->of($equipments)
             ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'acc_staff', 'employee'])
             ->make(true);
     }
-
     public function equipmentupdateDocument(Request $request)
     {
         $validated = $request->validate([

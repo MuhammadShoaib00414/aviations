@@ -326,6 +326,52 @@
 </a>
 
 <script>
+    function toggleFavorite(elem) {
+    const flightId = elem.getAttribute('data-id');
+    const wasFavorite = elem.innerHTML.includes('bi-star-fill');
+    
+    // Immediate UI update (optimistic update)
+    elem.innerHTML = wasFavorite 
+        ? '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>'
+        : '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>';
+    
+    // Disable the button during request to prevent rapid clicks
+    elem.style.pointerEvents = 'none';
+    
+    fetch(`/flights/${flightId}/toggle-favorite`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+            'Accept': 'application/json',
+        },
+    })
+    .then(async res => {
+        if (!res.ok) {
+            const error = await res.json();
+            throw new Error(error.message || 'Failed to toggle favorite');
+        }
+        return res.json();
+    })
+    .then(data => {
+        $('#flash-message-container').html(data.flasher);
+        // Only update if server response differs from our optimistic update
+        if ((data.status === 'added' && wasFavorite) || (data.status === 'removed' && !wasFavorite)) {
+            elem.innerHTML = data.status === 'added'
+                ? '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>'
+                : '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        // Revert to original state if error occurs
+        elem.innerHTML = wasFavorite
+            ? '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>'
+            : '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>';
+    })
+    .finally(() => {
+        elem.style.pointerEvents = 'auto';
+    });
+}
     // function toggleFavorite(el) {
     //     const flightId = el.getAttribute('data-id');
     //     console.log(flightId);
@@ -346,28 +392,28 @@
         //     }
         // });
     // }
-    function toggleFavorite(elem) {
-    const flightId = elem.getAttribute('data-id');
-        console.log(flightId);
+//     function toggleFavorite(elem) {
+//     const flightId = elem.getAttribute('data-id');
+//         // console.log(flightId);
 
-    fetch(`/flights/${flightId}/toggle-favorite`, {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-        },
-    })
-    .then(res => res.json())
-    .then(data => {
-        $('#flash-message-container').html(data.flasher);
+//     fetch(`/flights/${flightId}/toggle-favorite`, {
+//         method: 'POST',
+//         headers: {
+//             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+//             'Accept': 'application/json',
+//             'Content-Type': 'application/json',
+//         },
+//     })
+//     .then(res => res.json())
+//     .then(data => {
+//         $('#flash-message-container').html(data.flasher);
 
-        if (data.status === 'added') {
-            elem.innerHTML = '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>';
-        } else {
-            elem.innerHTML = '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>';
-        }
-    })
-    .catch(error => console.error('Error:', error));
-}
+//         if (data.status === 'added') {
+//             elem.innerHTML = '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>';
+//         } else {
+//             elem.innerHTML = '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>';
+//         }
+//     })
+//     .catch(error => console.error('Error:', error));
+// }
 </script>

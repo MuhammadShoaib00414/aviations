@@ -6868,7 +6868,7 @@ if (!function_exists('notifyFlightUpdates')) {
 
         foreach ($users as $employee) {
             $user = $employee->user;
-                \Log::info($user);
+                // \Log::info($user);
 
             if ($user && $user->id && $user->fcm_token) {
                 $message = $flight

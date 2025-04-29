@@ -1,45 +1,37 @@
 <div class=" h-md-100" id="otp_by_airline">
     <div class="card card-flush h-md-100 mb-5 mb-xl-10 ">
-        <!--begin::Header-->
-        <div class="card-header ps-lg-5 pe-0 pt-0">
-            <h3 class="card-title align-items-start flex-column">
-                <div class="card-label fw-bold text-dark me-0 d-flex align-items-center">OTP By Airline
-                    {{-- <div
-                        class="d-inline-block text-start text-nowrap ToggleCell cursor-pointer"> <span
-                            class="ToggleText">Departure</span>
-                        <select class="form-control ToggleDropdown d-none">
-                            <option value="Arrival">Arrival</option>
-                            <option value="Departure">Departure</option>
-                        </select>
-                    </div> --}}
-                    <ul class="nav nav-tabs nav-line-tabs ps-xxl-5 ps-lg-1" role="tablist">
-                        <li class="nav-item-inner ms-xxl-3" role="presentation">
-                            <a role="tab" aria-selected="false" href="#departure-pane" data-bs-toggle="tab"
-                                class="active" tabindex="-1"> <button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
-                                </button>
-                            </a>
-                        </li>
-                        <li class="nav-item-inner ms-xxl-2 ms-lg-0" role="presentation">
-                            <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab"
-                                class="" tabindex="-1"><button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
-                                </button>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </h3>
-            <p class="text-muted fw-semibold mt-1">
-                {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
-            </p>
+        <div class="card-header px-5 pt-5">
+            <div class="d-flex justify-content-between w-100 align-items-center">
+                <h3 class="card-title card-label fw-bold text-dark ">OTP By Airline</h3>
+                <p class="text-muted fw-semibold mb-0">
+                    {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
+                </p>
+            </div>
+            <div class="card-label fw-bold text-dark me-0 d-flex align-items-center justify-content-end w-100">
+                <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
+                    <li class="nav-item-inner" role="presentation">
+                        <a role="tab" aria-selected="false" href="#departure-pane" data-bs-toggle="tab"
+                            class="active" tabindex="-1"> <button type="button"
+                                class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
+                            </button>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
+                        <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab" class=""
+                            tabindex="-1"><button type="button"
+                                class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                            </button>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
-        <div class="tab-content mt-2">
+        <div class="tab-content">
             <div class="tab-pane fade show active" id="departure-pane">
-
+                <span class="text-gray-400 mt-1 fw-semibold fs-6 ps-5">Total :
+                    {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights</span>
+                <hr class="my-2">
                 <div class="card-body px-xxl-5 px-lg-3 pt-1 max-height-scrool pb-3">
-                    <span class="text-gray-400 mt-1 fw-semibold fs-6">Total :
-                        {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights</span>
 
                     @foreach ($departureAirlineData as $airlineId => $data)
                         @php
@@ -55,7 +47,7 @@
                             </div>
 
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow' , 'above_60_min' => 'bg-pink'] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0
@@ -96,12 +88,10 @@
                 </div>
             </div>
             <div class="tab-pane fade" id="arrival-pane">
-
+                <span class="text-gray-400 mt-1 fw-semibold fs-6 ps-5">Total :
+                    {{ array_sum(array_column($arrivalAirlineData, 'total_flights')) }} Flights</span>
+                <hr class="my-2">
                 <div class="card-body px-xxl-5 px-lg-3 pt-1 max-height-scrool pb-3">
-                    <span class="text-gray-400 mt-1 fw-semibold fs-6">Total :
-                        {{ array_sum(array_column($arrivalAirlineData, 'total_flights')) }} Flights</span>
-                    {{--                    <p>Arrival content here...</p> --}}
-
                     @foreach ($arrivalAirlineData as $airlineId => $data)
                         @php
                             $airline = \App\Models\Admin\Airline::find($airlineId);
@@ -114,9 +104,8 @@
                                     {{ $data['total_flights'] }} Flights
                                 </span>
                             </div>
-
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange','within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink'] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0
@@ -147,19 +136,11 @@
                                     </div>
                                 @endforeach
                             </div>
-
-
                         </div>
-
                         <div class="separator separator-dashed my-3"></div>
-                        <!--end::Separator-->
                     @endforeach
                 </div>
-
             </div>
         </div>
-
-        <!--end::Body-->
     </div>
-    <!--end::Chart Widget 35-->
 </div>
