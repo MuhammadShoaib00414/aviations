@@ -1,10 +1,12 @@
 <div class="card card-flush">
     <!--begin::Header-->
-    <div class="card-header pt-5 px-5">
+    <div class="card-header pt-7 px-5">
         <!--begin::Title-->
-        <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bold text-dark me-0">OTP By Station</span>
-            <span class="text-gray-400 mt-1 fw-semibold fs-6" id="totalFlightsByStation"> </span>
+        <h3 class="d-flex align-items-start justify-content-between w-100">
+            <div>
+                <p class="card-label fw-bold text-dark me-0">OTP By Station</p>
+                <p class="text-gray-400 mt-1 fw-semibold fs-6" id="totalFlightsByStation"> </p>
+            </div>
             <span class="text-gray-500 mt-1 fw-semibold fs-7" id="flightDateRange"></span>
         </h3>
         <!--end::Title-->

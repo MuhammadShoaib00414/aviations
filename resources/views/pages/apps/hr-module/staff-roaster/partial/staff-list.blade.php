@@ -110,8 +110,8 @@
                                                     <span class="text-warning fw-bold">3</span>
                                                 </div>
                                             </div>
-                                            <div class="col-lg-7 col-sm-12">
-                                                <div class="d-flex flex-column align-items-center w-100">
+                                            <div class="col-lg-7 col-sm-12 d-flex justify-content-end">
+                                                <div class="d-flex flex-column align-items-center w-150px">
                                                     <div class="d-flex justify-content-between w-100">
                                                         <div class="h-40px fs-8">
                                                             Max Monthly:
@@ -186,7 +186,7 @@
                 alert('Please select a flight first.');
             }
         });
-        
+
         // Function to enable horizontal scrolling on drag
         function enableHorizontalScrollOnDrag($element) {
             let isDown = false;
@@ -213,7 +213,7 @@
         }
 
         $(document).ready(function() {
-            
+
             // Target the actual table inside the StaffListLoad div
             var StaffListLoad = $('#StaffListLoad table.tableStandard').DataTable({
     searching: true,

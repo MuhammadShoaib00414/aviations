@@ -6,7 +6,7 @@
                     <tbody>
                         <tr>
                             <td rowspan="4" class="mt-n2 m-0 p-0">
-                                <div class="d-flex justify-content-start align-items-center">
+                                <div class="d-flex justify-content-start">
                                     <div>
                                         <a style="font-size: 1.35rem;font-weight: bold;color: #032E66;margin-top:7px;margin-left:7px"
                                             href="#" id="flight-number">
@@ -16,35 +16,36 @@
                                             {{ $flight_details['flight']['call_sign'] }}
                                         </p>
                                     </div>
-                                    <a style="padding-left: 15px;font-size: 12px;" href="#" id="aircraft-reg">
+                                    <a style="padding-left: 15px;font-size: 13px;" href="#" id="aircraft-reg" class="mt-1">
                                         {{ $flight_details['aircraft']['name'] }} ({{ $flight_details['aircraftType']['icao'] }})
 
                                     </a>
                                 </div>
                             </td>
                             <td style="text-align: end;">
-                                <a class="flightCommBtn popupHbtn mx-1" target="_blank"
-                                    href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($flight_details['flight_datetime'])->format('d-M-Y') . '&flight_id=' . $flight_details['id'] . '&tab=' . $tab) }}"
-                                    style="color:black;padding:5px;border-radius:3px;background-color: lightgrey;font-size: 0.8rem;margin-left:45px">
-                                    <i class="fa-solid fa-plane-up" style="color: black"></i> Flight Comms
-                                </a>
-                                <a class="popupHbtn" target="_blank" href="#"
-                                    style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
-                                    Flight Tracker
-                                </a>
-                                <a class="mx-1 popupHbtn" target="_blank"
-                                    href="https://flightaware.com/live/flight/{{ $flight_details['flight']['flight_no_icao'] }}"
-                                    style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
-                                    Flight Aware
-                                </a>
+                                <div class="mt-n4">
+                                    <a class="flightCommBtn popupHbtn mx-1" target="_blank"
+                                        href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($flight_details['flight_datetime'])->format('d-M-Y') . '&flight_id=' . $flight_details['id'] . '&tab=' . $tab) }}"
+                                        style="color:black;padding:5px;border-radius:3px;background-color: lightgrey;font-size: 0.8rem;margin-left:45px">
+                                        <i class="fa-solid fa-plane-up" style="color: black"></i> Flight Comms
+                                    </a>
+                                    <a class="popupHbtn" target="_blank" href="#"
+                                        style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
+                                        Flight Tracker
+                                    </a>
+                                    <a class="mx-1 popupHbtn" target="_blank"
+                                        href="https://flightaware.com/live/flight/{{ $flight_details['flight']['flight_no_icao'] }}"
+                                        style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
+                                        Flight Aware
+                                    </a>
+                                    <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
 
-                                <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
+                                    <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a>
 
-                                <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a>
-
-                                <a href="javascript:void(0);" class="flightDataApiResponses"
-                                    data-id="{{ $flight_details['id'] }}"><i class="fa fa-eye" style="color:#032E66"
-                                        aria-hidden="true"></i></a>
+                                    <a href="javascript:void(0);" class="flightDataApiResponses"
+                                        data-id="{{ $flight_details['id'] }}"><i class="fa fa-eye" style="color:#032E66"
+                                            aria-hidden="true"></i></a>
+                                </div>
                             </td>
                             <td class="d-flex justify-content-end">
                                 <button type="button" class="close w-30px rounded-circle deleteBtn"
@@ -1337,7 +1338,7 @@
                                     @endif
                                 </tbody>
                             </table>
-                            <table class="table-responsive" style="width: 11%;margin-bottom:25px;">
+                            <table class="table-responsive" style="width: 11%;margin-bottom:17px;">
                                 <tbody>
                                     <tr>
                                         <th colspan="2" class="table-heading">FUEL INFO</th>
@@ -1441,14 +1442,14 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <table class="table-responsive" style="width: 11%;margin-bottom:25px;">
+                                <table class="table-responsive" style="width: 11%;">
                                     <tbody>
                                         <tr>
                                             <th colspan="2" class="table-heading">ROUTE</th>
                                         </tr>
                                     </tbody>
                                 </table>
-                                <table class="table-responsive" style="width: 88%;margin-bottom:25px;">
+                                <table class="table-responsive" style="width: 88%;border:0px !important">
                                     <tbody>
                                         <tr>
                                             <th colspan="8" class="table-heading text-danger">ROUTE</th>
