@@ -39,13 +39,13 @@
                                 </select>
                             </div>
                             <div class="col-sm-2 mt-3">
-                                <label class="mb-0 ps-2">Flights</label>
-                                <select name="flight[]" id="flight" autocomplete="off" data-control="select2"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                    <option value="" selected>SELECT</option>
-                                    @foreach ($flights as $flight)
-                                        <option value="{{ $flight->id }}">
-                                            {{ $flight->flight_info }}
+                                <label class="mb-0 ps-2">Airline</label>
+                                <select class="input rounded h-25px" id="airline" name="airline_id">
+                                    <option value="" selected disabled>Select Airline</option>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -107,18 +107,17 @@
                                     value="" id="name">
                             </div>
                             <div class="col-sm-2 mt-3">
-                                <label class="mb-0 ps-2">Airline</label>
-                                <select class="input rounded h-25px" id="airline" name="airline_id">
-                                    <option value="" selected disabled>Select Airline</option>
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
-                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
-                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                <label class="mb-0 ps-2">Flights</label>
+                                <select name="flight[]" id="flight" autocomplete="off" data-control="select2"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    <option value="" selected>SELECT</option>
+                                    @foreach ($flights as $flight)
+                                        <option value="{{ $flight->id }}">
+                                            {{ $flight->flight_info }}
                                         </option>
                                     @endforeach
                                 </select>
                             </div>
-
                             <div class="col-sm-2 mt-3">
                                 <label class="mb-0 ps-2">Date <span style="color: red">*</span></label>
                                 <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates"
@@ -240,6 +239,49 @@
 
 @push('scripts')
     <script>
+        $(document).ready(function() {
+            // Initialize select2 for both dropdowns
+            $('#airline').select2();
+            $('#flight').select2();
+
+            // Cache flights data on page load
+            const allFlights = {!! json_encode($flights->toArray()) !!};
+            const airlineFlightsMap = {!! json_encode($flights->groupBy('airline_id')->toArray()) !!};
+
+            // When airline selection changes
+            $('#airline').on('change', function() {
+                const selectedAirlineId = $(this).val();
+                const flightSelect = $('#flight');
+
+                // Clear current options
+                flightSelect.empty().append('<option value="" selected>SELECT</option>');
+
+                if (selectedAirlineId) {
+                    // Filter flights for selected airline
+                    const filteredFlights = airlineFlightsMap[selectedAirlineId] || [];
+
+                    // Add filtered flights to dropdown
+                    filteredFlights.forEach(flight => {
+                        flightSelect.append(
+                            `<option value="${flight.id}">${flight.flight_info}</option>`
+                        );
+                    });
+                } else {
+                    // Show all flights if no airline selected
+                    allFlights.forEach(flight => {
+                        flightSelect.append(
+                            `<option value="${flight.id}">${flight.flight_info}</option>`
+                        );
+                    });
+                }
+
+                // Trigger Select2 update
+                flightSelect.trigger('change');
+            });
+
+            // Trigger initial change in case an airline is pre-selected
+            $('#airline').trigger('change');
+        });
         $(document).ready(function() {
 
             $('#airline').select2({

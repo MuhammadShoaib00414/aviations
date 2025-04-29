@@ -13,10 +13,10 @@
             }
 
             /* .tableStandard td,
-                    #tabgeneral td,
-                    .airlineDetailsTable td {
-                        text-align: center;
-                    } */
+                            #tabgeneral td,
+                            .airlineDetailsTable td {
+                                text-align: center;
+                            } */
 
             .select2-results__option {
                 font-size: 12px
@@ -52,7 +52,9 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
-
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -112,7 +114,7 @@
                         style="float: right;">Create</button> --}}
                     @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
                     <div class="data-table table-responsive align-middle my-3">
-                        <table class="table align-middle w-100 tableStandard" id="rosterTable">
+                        <table class="table align-middle tableStandard" id="rosterTable">
                             <thead class="text-center">
                                 <tr>
                                     <th class="px-5">No</th>
@@ -202,8 +204,9 @@
                                                 height="35px">
                                             Add New Condition
                                         </h5>
-                                        <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                            data-bs-dismiss="modal" aria-label="Close">
+                                        <button type="button" class="close w-30px rounded-circle text-white"
+                                            style="background-color: red; border:1px red" data-bs-dismiss="modal"
+                                            aria-label="Close">
                                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                         </button>
                                     </div>
@@ -252,6 +255,13 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+                $('[data-bs-target="#CreateCondition"]').on('click', function() {
+                    $('#conditionForm')[0].reset();
+                    $('.modal-title').text('Add Condition');
+
+                });
+            });
+            $(document).ready(function() {
                 let isTableInitailized = false;
                 getEquipmentDetails();
                 $('a[href="#TrainingsandOfficeDuties"]').on('shown.bs.tab', function() {
@@ -280,11 +290,12 @@
                             [10, 25, 50, 100, 500, "All"]
                         ],
                         dom: 'lfrtip',
-                        fixedHeader: true,
                         fixedColumns: {
-                            leftColumns: 3
+                            leftColumns: 4
                         },
                         ajax: "{{ route('searchListReport') }}",
+                        fixedHeader: true,
+
                         columns: [{
                                 data: 'DT_RowIndex',
                                 name: 'DT_RowIndex',
@@ -750,7 +761,7 @@
                             title: 'Actions',
                             render: function(data, type, row) {
                                 return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}">Edit</button>
-                                        <button class="deleteBtn rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
+                                        <button class="deleteBtn conditiondlt rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
                     ]
@@ -781,9 +792,8 @@
                             // Hide the modal
                             $('#CreateCondition').modal('hide');
 
-                            $.get('/get-flash-message', function(flasherHtml) {
-                                $('#flash-message-container').html(flasherHtml);
-                            });
+                            $('#flash-message-container').html(response.flasher);
+
 
                             // Reset form after submission
                             $('#conditionForm')[0].reset();
@@ -810,17 +820,37 @@
                     $('#condition_name').val(conditionName);
 
                     // Change modal title
-                    $('#modalTitle').text('Edit Condition');
+                    $('.modal-title').text('Edit Condition');
 
                     // Show the modal
                     $('#CreateCondition').modal('show');
                 });
 
-                                // Handle edit button click
-                  $(document).on('click', '.deleteBtn', function() {
+                // Handle edit button click
+                $(document).on('click', '.conditiondlt', function() {
                     var conditionId = $(this).data('id');
-                    var conditionName = $(this).data('name');
                     console.log(conditionId)
+                    if (confirm('Are you sure you want to delete this item?')) {
+                        $.ajax({
+                            url: '/conditions-delete/' + conditionId,
+                            type: 'DELETE',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr(
+                                    'content')
+                            },
+                            success: function(response) {
+                                if (response.status) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    $('#conditionsTable').DataTable().ajax.reload();
+                                } else {
+                                    toastr.error(response.message || 'Something went wrong.');
+                                }
+                            },
+                            error: function(xhr) {
+                                toastr.error('Error while deleting.');
+                            }
+                        });
+                    }
                     // Populate modal with existing data
                     // $('#condition_id').val(conditionId);
                     // $('#condition_name').val(conditionName);
