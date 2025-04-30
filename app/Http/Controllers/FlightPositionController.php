@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
+use App\Models\Admin\Airport;
 use App\Models\FlightPosition;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -25,7 +26,8 @@ class FlightPositionController extends Controller
             // ->limit(10)
             ->get();
 
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today'));
+        $airports = Airport::where('handling_airport', 1)->get();
+        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today','airports'));
     }
 
 

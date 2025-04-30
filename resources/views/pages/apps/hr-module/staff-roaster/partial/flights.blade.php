@@ -107,7 +107,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
-                                <div class="w-100px fs-8 text-start">STA/PTA:</div>
+                                <div class="w-125px fs-8 text-start">STA/PTA:</div>
                                 <div class="d-flex py-1 rounded me-2  text-center w-75">
                                     <div class="darkbluebg text-light py-1 rounded me-2  text-center w-55px">
                                         {{ $service?->arrival_service == 1 ? 'STA' : 'STD' }}

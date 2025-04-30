@@ -2721,7 +2721,10 @@
 
             $.ajax({
                 type: 'GET',
+
                 url: '/flight-comm/addStaffData', // Adjust the URL as necessary
+                // url: '/api/staff-watch/add-new-form-popup?flight_id=54627&airport_id=337&airport_name=%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20FRA%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20EDDF%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20&airline_id=43&date=20-Apr-2025', // Adjust the URL as necessary
+
                 data: {
                     flight_id: flightId,
 

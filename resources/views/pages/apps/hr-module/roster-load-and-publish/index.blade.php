@@ -5,96 +5,10 @@
     @endsection
     @push('styles')
         <style>
-            .input:focus~label,
-            input:valid~label,
-            select:valid~label,
-            textarea:valid~label {
-                transform: translateY(0%) scale(0.8);
-            }
-
-            /* .tableStandard td,
-                                        #tabgeneral td,
-                                        .airlineDetailsTable td {
-                                            text-align: center;
-                                        } */
-
-            .select2-results__option {
-                font-size: 12px
-            }
-
-            .select2-container .select2-selection--single .select2-selection__rendered {
-                padding-left: 3px !important;
-            }
-
-            .ms-options-wrap {
-                display: flex;
-                justify-content: center
-            }
-
-            #tabreports .select2-container--bootstrap5 .select2-selection__clear {
-                right: 1rem !important;
-            }
-
-            .select2-container--bootstrap5 .select2-selection__clear {
-                display: block;
-                height: 0.7rem;
-                width: 0.7rem;
-                top: 60%;
-                right: 1rem;
-                position: absolute;
-                transform: translateY(-90%) !important;
-            }
-
-            .dtfh-floatingparent.dtfh-floatingparenthead {
-                top: 0px !important;
-            }
-
-            .tableStandard td {
-                padding: 3px 8px !important;
-            }
-            .custom-padding{
-                padding: 3px !important;
-                border-radius: 5px !important;
-            }
-            .gap-10{
-                gap: 10px !important;
-            }
-            
-            /* Pagination Styles */
-            .pagination {
-                display: flex;
-                list-style: none;
-                padding: 0;
-                margin: 0;
-            }
-            
-            .pagination li {
-                margin: 0 2px;
-            }
-            
-            .pagination li a, .pagination li span {
-                display: inline-block;
-                padding: 6px 12px;
-                border-radius: 4px;
-                background-color: #f5f8fa;
-                color: #3f4254;
-                text-decoration: none;
-                font-size: 0.9rem;
-            }
-            
-            .pagination li.active span {
-                background-color: #009ef7;
-                color: #ffffff;
-            }
-            
-            .pagination li.disabled span {
-                color: #b5b5c3;
-                pointer-events: none;
-            }
             button.swal2-cancel.btn.btn-light {
-    background: gray !important;
-}
-            
+                background: gray !important;
+            }
+
             /* Table loader styles */
             .table-loader-container {
                 position: absolute;
@@ -111,12 +25,12 @@
                 opacity: 0;
                 transition: opacity 0.3s, visibility 0.3s;
             }
-            
+
             .table-loader-container.show {
                 visibility: visible;
                 opacity: 1;
             }
-            
+
             .table-loader {
                 width: 50px;
                 height: 50px;
@@ -125,11 +39,22 @@
                 border-radius: 50%;
                 animation: spin 1s linear infinite;
             }
-            
+
             @keyframes spin {
-                0% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                }
             }
+
+            @if(request()->has('key'))
+            [data-kt-app-sidebar-fixed=true] .app-wrapper {
+                margin: 0 !important;
+            }
+            @endif
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -146,7 +71,7 @@
             </ul>
         </div>
     </div>
-    @if(!isset($selectedRoster))
+    @if (!isset($selectedRoster))
         <div class="card my-2">
             <div class="card-body py-3 px-5">
                 <form id="filterForm" method="GET" action="{{ url('roster-load-and-publish') }}">
@@ -157,8 +82,9 @@
                             <label class="mb-0 w-60px ms-2">Airport</label>
                             <select class="input rounded h-25px" name="airport_id">
                                 <option value="">All Airports</option>
-                                @foreach($airports as $airport)
-                                    <option value="{{ $airport->id }}" {{ request('airport_id') == $airport->id ? 'selected' : '' }}>
+                                @foreach ($airports as $airport)
+                                    <option value="{{ $airport->id }}"
+                                        {{ request('airport_id') == $airport->id ? 'selected' : '' }}>
                                         {{ $airport->iata_code }} | {{ $airport->name }}
                                     </option>
                                 @endforeach
@@ -168,39 +94,78 @@
                             <div>
                                 <label class="fs-7 my-0 ms-2">From</label>
                             </div>
-                            <input class="datepicker input rounded h-25px" name="from_date" value="{{ request('from_date') }}">
+                            <input class="datepicker input rounded h-25px" name="from_date"
+                                value="{{ request('from_date') }}">
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-4">
                             <label class="my-0 ms-2">To</label>
-                            <input class="datepicker input rounded h-25px" name="to_date" value="{{ request('to_date') }}" id="input4">
+                            <input class="datepicker input rounded h-25px" name="to_date"
+                                value="{{ request('to_date') }}" id="input4">
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-4">
                             <label class="my-0 ms-2">Status</label>
                             <select class="input rounded h-25px" name="status">
                                 <option value="">All</option>
                                 <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>Draft</option>
-                                <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Published</option>
+                                <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Published
+                                </option>
                             </select>
                         </div>
                     </div>
+            </div>
+            <div class="card-footer p-3">
+                <div class="col-sm-12 mt-1 ">
+                    <div class="d-flex justify-content-end pe-6">
+                        <button type="reset"
+                            class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                            Reset
+                            <i class="fa-refresh fa-solid"></i>
+                        </button>
+                        <button type="submit"
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                            Search <i class="fa-search fa-solid"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="card-footer p-3">
-                    <div class="col-sm-12 mt-1 ">
-                        <div class="d-flex justify-content-end pe-6">
-                            <button type="reset" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
-                                Reset
-                                <i class="fa-refresh fa-solid"></i>
-                            </button>
-                            <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
-                                Search <i class="fa-search fa-solid"></i>
-                            </button>
+            </div>
+            </form>
+        </div>
+        <div class="row mt-2">
+            <div class="col-12 mt-1 ">
+                <div class="d-flex justify-content-end exportBtns mt-1">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel1">Export to
+                                Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv1">Export to
+                                CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf1">Export to
+                                PDF</button>
                         </div>
                     </div>
                 </div>
-            </form>
+            </div>
         </div>
         <div class="table-responsive">
-            <table class="table dataTable no-footer mt-4 tableStandard">
+            <table class="table dataTable no-footer mt-4 tableStandard" id="rosterTable">
                 <thead>
                     <tr>
                         <th rowspan="2" class="text-center align-middle text-nowrap px-2 w-1">No</th>
@@ -220,10 +185,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @if(isset($formattedRosters) && count($formattedRosters) > 0)
-                        @foreach($formattedRosters as $index => $roster)
+                    @if (isset($formattedRosters) && count($formattedRosters) > 0)
+                        @foreach ($formattedRosters as $index => $roster)
                             <tr>
-                                <td>{{ ($formattedRosters->currentPage() - 1) * $formattedRosters->perPage() + $index + 1 }}</td>
+                                <td>{{ ($formattedRosters->currentPage() - 1) * $formattedRosters->perPage() + $index + 1 }}
+                                </td>
                                 <td>{{ $roster['roster_id'] }}</td>
                                 <td>{{ $roster['airport_code'] }}</td>
                                 <td>{{ $roster['from'] }}</td>
@@ -233,18 +199,20 @@
                                 <td>{{ $roster['published_by'] }}</td>
                                 <td>{{ $roster['published_date'] }}</td>
                                 <td class="text-center ">
-                                    <div class="btn-group btn-group-sm gap-10">
-                                        @if($roster['status'] == 0)
+                                    <div class="btn-group btn-group-sm">
+                                        @if ($roster['status'] == 0)
                                             <!-- Draft roster - show Publish button -->
                                             <button class="editBtn rounded publish-btn"
                                                 data-id="{{ $roster['encrypted_id'] }}">Publish</button>
-                                                <button class="submitButton-orange align-items-center custom-padding text-white">Draft</button>
+                                            <button
+                                                class="submitButton-orange w-60px align-items-center custom-padding text-white">Draft</button>
                                         @else
                                             <!-- Published roster - show View and Delete buttons -->
                                             <a href="{{ url('roster-load-and-publish?key=' . $roster['encrypted_id']) }}"
-                                                target="_blank" class="greenBtn rounded-start custom-padding">View</a>
-                                            
-                                            <button class="deleteBtn rounded-end custom-padding delete-btn" 
+                                                target="_blank"
+                                                class="greenBtn w-50px rounded-start custom-padding">View</a>
+
+                                            <button class="deleteBtn w-50px rounded-end custom-padding delete-btn"
                                                 data-id="{{ $roster['encrypted_id'] }}">Delete</button>
                                         @endif
                                     </div>
@@ -258,86 +226,150 @@
                     @endif
                 </tbody>
             </table>
-            
+
             <!-- Add loader overlay for table -->
             <div id="tableLoaderContainer" class="table-loader-container">
                 <div class="table-loader"></div>
             </div>
-            
-            <!-- Pagination -->
-            <div class="d-flex justify-content-between align-items-center mt-3">
-                <div>
-                    Showing {{ $formattedRosters->firstItem() ?? 0 }} to {{ $formattedRosters->lastItem() ?? 0 }} of {{ $formattedRosters->total() ?? 0 }} entries
-                </div>
-                <div>
-                    {{ $formattedRosters->appends(request()->except('page'))->links() }}
-                </div>
-            </div>
         </div>
     @endif
     <div class="container-fluid mt-5">
-        @if(isset($selectedRoster))
-                <div class="row mt-4 ps-4  d-none">
-                    <div class="col-lg-4 col-sm-6 d-flex">
-                        <label class="w-75px">Flights</label>
-                        <div class="input-group">
-                            <select id="flightSelect" class="input rounded h-25px">
+        @if (isset($selectedRoster))
+            <div class="row mt-4 ps-4  d-none">
+                <div class="col-lg-4 col-sm-6 d-flex">
+                    <label class="w-75px">Flights</label>
+                    <div class="input-group">
+                        <select id="flightSelect" class="input rounded h-25px">
+                            @php
+                                // Get airport IDs and their details
+                                $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
+                                $airportIds = $draftPublishedAirline->pluck('airport_id');
+                                $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
+                                $selectedRosterId =
+                                    isset($selectedRoster) && $selectedRoster ? $selectedRoster->id : null;
+                            @endphp
+                            <option value="" selected>Select</option>
+                            @foreach ($draftPublishedAirline as $key => $value)
                                 @php
-                                    // Get airport IDs and their details
-                                    $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
-                                    $airportIds = $draftPublishedAirline->pluck('airport_id');
-                                    $airports = DB::table('airports')
-                                        ->whereIn('id', $airportIds)
-                                        ->get()
-                                        ->keyBy('id');
-                                    $selectedRosterId = isset($selectedRoster) && $selectedRoster ? $selectedRoster->id : null;
+                                    $airport = $airports->get($value->airport_id);
+                                    $statusText = $value->status == 1 ? 'Published' : 'Draft';
+                                    $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
+                                    $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
+                                    $encryptedId = encrypt($value->id);
+                                    $currentDate = $value->published_on
+                                        ? \Carbon\Carbon::parse($value->published_on)->format('d/M/y')
+                                        : \Carbon\Carbon::now()->format('d/M/y');
+                                    // Check if the current value is the selected one
+                                    $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
                                 @endphp
-                                <option value="" selected>Select</option>
-                                @foreach ($draftPublishedAirline as $key => $value)
-                                                    @php
-                                                        $airport = $airports->get($value->airport_id);
-                                                        $statusText = $value->status == 1 ? 'Published' : 'Draft';
-                                                        $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
-                                                        $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
-                                                        $encryptedId = encrypt($value->id);
-                                                        $currentDate = $value->published_on
-                                                            ? \Carbon\Carbon::parse($value->published_on)->format('d/M/y')
-                                                            : \Carbon\Carbon::now()->format('d/M/y');
-                                                        // Check if the current value is the selected one
-                                                        $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
-                                                    @endphp
-                                                    <option value="{{ $encryptedId }}" {{ $isSelected }}>
-                                                        {{ $airport->iata_code }} | {{ $statusText }} on:
-                                                        {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
-                                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <div class="mt-n2" role="group" aria-label="Basic example">
-                            <button type="button" id="loadFlightsBtn" class="submitButton submitButton-yellow w-100px mt-1">Load
-                                Flights</button>
-                            @if (isset($selectedRoster) && $selectedRoster->status == 0)
-                                <button type="button" id="publishBtn"
-                                    class="submitButton submitButton-green w-100px mt-1">Publish</button>
-                            @endif
-                        </div>
+                                <option value="{{ $encryptedId }}" {{ $isSelected }}>
+                                    {{ $airport->iata_code }} | {{ $statusText }} on:
+                                    {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
+
+                <div class="col-lg-3 col-sm-6 d-flex">
+                    <div class="mt-n2" role="group" aria-label="Basic example">
+                        <button type="button" id="loadFlightsBtn"
+                            class="submitButton submitButton-yellow w-100px mt-1">Load
+                            Flights</button>
+                        @if (isset($selectedRoster) && $selectedRoster->status == 0)
+                            <button type="button" id="publishBtn"
+                                class="submitButton submitButton-green w-100px mt-1">Publish</button>
+                        @endif
+                    </div>
+                </div>
+            </div>
         @endif
 
         @if (request()->has('key'))
             @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
         @endif
     </div>
-  
+
     @push('scripts')
         <!-- Load SweetAlert and Toastr if not already included in the main layout -->
         <script>
-            $(document).ready(function () {
-                // Initialize toastr 
+            $(document).ready(function() {
+                var rosterTable = $('#rosterTable').DataTable({
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    fixedHeader: true,
+                    initComplete: function() {
+                        const $tableWrapper = $('#rosterTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Roster",
+                            filename: 'Roster_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Roster"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Roster",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    dom: 'lfrtip'
+
+                });
+                // Export to CSV
+                $('.exportCsv1').on('click', function() {
+                    rosterTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel1').on('click', function() {
+                    rosterTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf1').on('click', function() {
+                    rosterTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard1').on('click', function() {
+                    rosterTable.button('.buttons-copy').trigger();
+                });
+                // Initialize toastr
                 // Initialize datepicker
                 $('.datepicker').datetimepicker({
                     format: 'Y-m-d',
@@ -345,36 +377,25 @@
                     scrollMonth: false,
                     scrollInput: false
                 });
-                
+
                 // Handle form reset
                 $('button[type="reset"]').on('click', function(e) {
                     e.preventDefault();
                     $('#filterForm')[0].reset();
                     window.location.href = "{{ url('roster-load-and-publish') }}";
                 });
-                
+
                 // Show loading overlay when filter form is submitted
                 $('#filterForm').on('submit', function(e) {
                     $('#tableLoaderContainer').addClass('show');
                 });
-
-                // Show loading overlay when pagination links are clicked
-                $(document).on('click', '.pagination a', function(e) {
-                    $('#tableLoaderContainer').addClass('show');
-                    setTimeout(function() {
-                        if ($('#tableLoaderContainer').hasClass('show')) {
-                            $('#tableLoaderContainer').removeClass('show');
-                        }
-                    }, 5000); // Fallback to hide loader after 5 seconds if something goes wrong
-                });
-                
                 // Hide loader when page is fully loaded
                 $(window).on('load', function() {
                     $('#tableLoaderContainer').removeClass('show');
                 });
 
                 // Publish button click event from dropdown
-                $('#publishBtn').on('click', function () {
+                $('#publishBtn').on('click', function() {
                     var selectedOption = $('#flightSelect').val();
 
                     if (selectedOption) {
@@ -383,19 +404,19 @@
                         alert('Please select an option.');
                     }
                 });
-                
+
                 // Publish button click event from table
-                $(document).on('click', '.publish-btn', function () {
+                $(document).on('click', '.publish-btn', function() {
                     var rosterId = $(this).data('id');
                     showPublishConfirmation(rosterId);
                 });
-                
+
                 // Delete button click event
-                $(document).on('click', '.delete-btn', function () {
+                $(document).on('click', '.delete-btn', function() {
                     var rosterId = $(this).data('id');
                     showDeleteConfirmation(rosterId);
                 });
-                
+
                 // Function to show publish confirmation
                 function showPublishConfirmation(rosterId) {
                     Swal.fire({
@@ -416,7 +437,7 @@
                         }
                     });
                 }
-                
+
                 // Function to show delete confirmation
                 function showDeleteConfirmation(rosterId) {
                     Swal.fire({
@@ -451,7 +472,7 @@
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 $('#tableLoaderContainer').removeClass('show');
-                                setTimeout(function () {
+                                setTimeout(function() {
                                     window.location.href = "{{ url('roster-load-and-publish') }}";
                                 }, 3000);
                             } else {
@@ -466,7 +487,7 @@
                         }
                     });
                 }
-                
+
                 // Function to delete a roster
                 function deleteRoster(rosterId) {
                     $.ajax({
@@ -480,7 +501,7 @@
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 $('#tableLoaderContainer').removeClass('show');
-                                setTimeout(function () {
+                                setTimeout(function() {
                                     window.location.href = "{{ url('roster-load-and-publish') }}";
                                 }, 2000);
                             } else {

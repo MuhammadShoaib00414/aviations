@@ -51,7 +51,6 @@ class ScrapeFlightPosition extends Command
             ->whereNotNull('call_sign')
             ->get();
 
-
         foreach ($aircrafts as $call_sign) {
 
             dispatch(new \App\Jobs\ScrapFlightPositionJob($call_sign->call_sign))

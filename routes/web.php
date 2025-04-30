@@ -309,7 +309,6 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 
 Route::post('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
-
 Route::get('get-frankfort-airport-data', function () {
 
     //BA903
@@ -1640,6 +1639,9 @@ Route::middleware(['authenticate.both'])->group(function () {
 
     Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
     Route::get('/flight-comms-data-new', [FlightCommController::class, 'flightCommsDataNew'])->name('flight.comms.flightCommsDataNew');
+
+    Route::get('/flight-comms-data-new-flight-position', [FlightCommController::class, 'flightCommsDataNewFlightPosotion'])->name('flight.comms.flightCommsDataNewflightposition');
+
 
     Route::post('/mark_chat_seen', [FlightCommController::class, 'mark_chat_seen'])->name('flight.comms.mark_chat_seen');
 

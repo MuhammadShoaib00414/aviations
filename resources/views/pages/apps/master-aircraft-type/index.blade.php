@@ -62,6 +62,7 @@
                     <th class="px-5 align-middle">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Body Type</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
             </thead>
@@ -233,6 +234,9 @@
                         },
                         {
                             "data": "icao"
+                        },
+                        {
+                            "data": "body_type"
                         },
                         {
                             "data": null,
