@@ -904,7 +904,16 @@ class StaffWatchController extends Controller
                     $jsonData[] = [
                         'start_date'    => $start_datetime,
                         'end_date'      => $unassigned_end_datetime,
-                        "group"         => "<span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>",
+                        "group"         => "<span class='tooltip-wrapper' tabindex='0'>
+ <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
+                        <button class='tooltip-trigger'>i</button>
+    <span class='tooltip-content tooltip-top'>
+        Name: {$employee_name} <br/>
+        Depart ID: {$department_id} <br/>
+        Email: alex@gmail.com
+    </span>
+  </span>
+  ",
                         'className'     => "unassigned",
                         'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
@@ -2607,7 +2616,7 @@ class StaffWatchController extends Controller
         $endDate                = Carbon::parse($request->get('date'));
         $airport_id             = $request->get('airport_id');
         $row                    = $request->get('line_id');
-        $employee_id     = $request->get('employee_id');
+        $employee_id            = $request->get('employee_id');
 
         $lines = StaffSequence::where('is_active', 1)
                             ->where('airport_id', $airport_id)

@@ -626,6 +626,27 @@
                 $.contextMenu({
                     selector: '.context-menu-one',
                     callback: function (key, opt, e) {
+
+                        if (key === "copy") {
+
+                            let dataEleme = opt.$trigger
+                            let dataId = opt.$trigger.attr('data-staff_sequences');
+
+                            let alredyCopied = $(dataEleme).hasClass("copied");
+
+                            if(alredyCopied) {
+                                let newArr = selectedIds.filter(item => item !== dataId);
+                                selectedIds = newArr;
+                                $(dataEleme).removeClass("copied");
+                            } else {
+                                selectedIds.push(dataId);
+                                $(dataEleme).addClass("copied");
+                            }
+
+                            console.log("options", opt.$trigger, selectedIds)
+                        }
+
+                        
                         if (key === "swap") {
                             let staff_sequences_id = $(this).attr('data-staff_sequences');
                             let row = $(this).attr('id');
@@ -700,8 +721,9 @@
                         }
                     },
                     items: {
-                        "swap": {name: "Swap Row", icon: "add"},
-                        "add": {name: "Add New", icon: "paste"}
+                        "swap": { name: "Swap Row", icon: "add"},
+                        "add": { name: "Add New", icon: "paste"},
+                        "copy": { name: "Copy/Clear", icon: "copy"}
                     }
                 });
 
@@ -712,6 +734,59 @@
                 $.contextMenu({
                     selector: '.context-menu-two',
                     callback: function (key, opt, e) {
+
+                        let dataEleme = opt.$trigger;
+                        let dataId = opt.$trigger.attr('data-id');
+                        let alredyCopied = $(dataEleme).hasClass("copied");
+
+                        if (key === "cut") {
+                            selectedIds.push(dataId);
+                            $(".color-green").removeClass("copied");
+                            $(dataEleme).addClass("copied");
+                            
+                            selectedPayload = extractSidebarData(dataEleme[0]);
+                            console.log("Cut: element ID:", dataId, selectedIds, selectedPayload, dataEleme[0]);
+                        }
+
+                        if (key === "clear") {
+                            let newArr = selectedIds.filter(item => item !== dataId);
+                            selectedIds = newArr;
+                            $(dataEleme).removeClass("copied");
+                            console.log("Clear: element ID:", dataId, selectedIds);
+                        }
+                        
+                        if (key === "paste") {
+                            console.log("API called with IDs:", selectedIds);
+
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                employee_id: selectedIds[(selectedIds.length - 1)],
+                                line_id: dataId
+                            }
+                            
+                            let payload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...fromItemPayLoad,
+                                test: "member-to-line"
+                            };
+
+                            $.ajax({
+                            type: "POST",
+                            url: "{{url('api/assign-employeeLineDrag')}}",
+                            data: payload,
+                            success: function (response) {
+                                if (response.success) {
+                                    toastr.success("Success", "updated successfully.", 'Success');
+                                }
+                            },
+                            error: function (error) {
+                                console.error("Error:", error);
+                            }
+                        });
+                        }
+
                         if (key === "delete") {
                             let row = $(this).attr('data-id');
                             let date = $('.dateFilter').val();
@@ -746,7 +821,10 @@
                         }
                     },
                     items: {
-                        "delete": {name: "Delete Row", icon: "add"}
+                        "delete": {name: "Delete Row", icon: "add"},
+                        "cut": {name: "Cut", icon: "paste"},
+                        "clear": {name: "Clear", icon: "paste"},
+                        "paste": {name: "Paste", icon: "paste"}
                     }
                 });
 
@@ -758,6 +836,25 @@
                 $.contextMenu({
                     selector: '.context-menu-three',
                     callback: function (key, opt, e) {
+
+                        if (key === "copy") {
+                            let dataEleme = opt.$trigger
+                            let dataId = opt.$trigger.attr('data-staff_sequences');
+
+                            let alredyCopied = $(dataEleme).hasClass("copied");
+
+                            if(alredyCopied) {
+                                let newArr = selectedIds.filter(item => item !== dataId);
+                                selectedIds = newArr;
+                                $(dataEleme).removeClass("copied");
+                            } else {
+                                selectedIds.push(dataId);
+                                $(dataEleme).addClass("copied");
+                            }
+
+                            console.log("options", opt.$trigger, selectedIds)
+                        }
+
                         if (key === "assign-line") {
                             $("#viewModal").modal('show');
                             $('#loader').show()
@@ -845,8 +942,10 @@
 
                     },
                     items: {
-                        "assign-line": {name: "Assign Line", icon: "add"},
-                        "sla-detail": {name: "Details", icon: "add"}
+                        "assign-line": { name: "Assign Line", icon: "add"},
+                        "sla-detail": { name: "Details", icon: "add"},
+                        "copy": { name: "Copy/Clear", icon: "copy"},
+                        "paste": { name: "Paste", icon: "copy"}
                     }
                 });
 
