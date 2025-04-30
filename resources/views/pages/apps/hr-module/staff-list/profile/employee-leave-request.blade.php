@@ -348,45 +348,51 @@
                                     <!-- Info Row -->
                                     <div class="d-flex border-bottom pb-2">
                                         <p class="fw-semibold w-125px my-2">Employee</p>
-                                        <span
-                                            class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-100"
-                                            id="employee-name"></span>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-325px" id="employee-name"></span>
+                                    </div>
+                                    <div class="d-flex border-bottom pb-2">
+                                        <p class="fw-semibold w-125px my-2">Department</p>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-325px" id="employee-department"></span>
+                                    </div>
+                                    <div class="d-flex border-bottom pb-2">
+                                        <p class="fw-semibold w-125px my-2">Position</p>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-325px" id="employee-position"></span>
+                                    </div>
+                                    <div class="d-flex border-bottom pb-2">
+                                        <p class="fw-semibold w-125px my-2">Station</p>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-325px" id="employee-station"></span>
                                     </div>
                                     <div class="d-flex border-bottom pb-2">
                                         <p class="fw-semibold w-125px my-2">Leave Type</p>
-                                        <span
-                                            class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-100"
-                                            id="leave-type"></span>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-325px" id="leave-type"></span>
                                     </div>
                                     <div class="d-flex border-bottom pb-2">
-                                        <p class="fw-semibold w-125px my-2">Applied On</p>
-                                        <span
-                                            class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-100"
-                                            id="applied-on"></span>
-                                    </div>
-                                    <div class="d-flex border-bottom pb-2">
-                                        <p class="fw-semibold w-125px my-2">Start Date</p>
-                                        <span
-                                            class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-100"
-                                            id="start-date"></span>
-                                    </div>
-                                    <div class="d-flex border-bottom pb-2">
-                                        <p class="fw-semibold w-125px my-2">End Date</p>
-                                        <span
-                                            class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-100"
-                                            id="end-date"></span>
-                                    </div>
-                                    <div class="d-flex border-bottom pb-2">
-                                        <p class="fw-semibold w-125px my-2">Leave Reason</p>
-                                        <span
-                                            class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-100"
-                                            class="fw-semibold text-end" id="leave-reason"></span>
+                                        <p class="fw-semibold w-125px my-2">Date Applied</p>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-325px" id="applied-on"></span>
                                     </div>
                                     <div class="d-flex">
-                                        <p class="fw-semibold w-125px my-2">Status</p>
-                                        <span
-                                            class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-100"
-                                            id="leave-status"></span>
+                                        <div class="d-flex border-bottom pb-2">
+                                            <p class="fw-semibold w-125px my-2">Start Date</p>
+                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id="start-date"></span>
+                                        </div>
+                                        <div class="d-flex border-bottom pb-2">
+                                            <p class="fw-semibold w-95px my-2 ps-6">End Date</p>
+                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id="end-date"></span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex">
+                                        <div class="d-flex border-bottom pb-2">
+                                            <p class="fw-semibold w-125px my-2">No of Days</p>
+                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id=""></span>
+                                        </div>
+                                        <div class="d-flex border-bottom pb-2">
+                                            <p class="fw-semibold w-95px my-2 ps-6">Status</p>
+                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id="leave-status"></span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex">
+                                        <p class="fw-semibold w-125px my-2">Leave Reason</p>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-325px" class="fw-semibold text-end" id="leave-reason"></span>
                                     </div>
                                     <input type="hidden" id="leave-id" name="leave_id">
                                 </div>
@@ -1479,13 +1485,15 @@
                 method: 'GET',
                 success: function(data) {
                     $('#employee-name').text(data.employee.name || '');
-                    $('#leave-type').text(data.leavetype.title || '');
-                    $('#applied-on').text(formatDate(data.leave.applied_on));
-                    $('#start-date').text(formatDate(data.leave.start_date));
-                    $('#end-date').text(formatDate(data.leave.end_date));
-                    $('#leave-reason').text(data.leave.leave_reason || '');
-                    $('#leave-status').text(data.leave.status || '');
-                    $('#leave-id').val(data.leave.id);
+                            $('#employee-department').text(data.employee.department?.name || '');
+                            $('#employee-position').text(data.employee.devicedesignation?.name || '');
+                            $('#leave-type').text(data.leavetype.title || '');
+                            $('#applied-on').text(formatDate(data.leave.applied_on));
+                            $('#start-date').text(formatDate(data.leave.start_date));
+                            $('#end-date').text(formatDate(data.leave.end_date));
+                            $('#leave-reason').text(data.leave.leave_reason || '');
+                            $('#leave-status').text(data.leave.status || '');
+                            $('#leave-id').val(data.leave.id);
                 },
                 error: function(error) {
                     console.log(error);

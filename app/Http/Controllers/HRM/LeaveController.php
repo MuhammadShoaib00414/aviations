@@ -942,18 +942,18 @@ class LeaveController extends Controller
 
     public function getActionData($id)
     {
-
         $leave = LocalLeave::with('approvals', 'approvals.approver')->find($id);
 
-        $employee = Employee::find($leave->employee_id);
+        $employee = Employee::with(['department', 'devicedesignation'])->find($leave->employee_id);
         $leavetype = LeaveType::find($leave->leave_type_id);
-        // dd($employee);
+
         return response()->json([
             'employee' => $employee,
             'leavetype' => $leavetype,
             'leave' => $leave,
         ]);
     }
+
 
     public function changeAction(Request $request)
     {

@@ -378,7 +378,10 @@
                         url: '/leave/' + leaveId + '/get-action-data',
                         method: 'GET',
                         success: function(data) {
+                            console.log(data);
                             $('#employee-name').text(data.employee.name || '');
+                            $('#employee-department').text(data.employee.department?.name || '');
+                            $('#employee-position').text(data.employee.devicedesignation?.name || '');
                             $('#leave-type').text(data.leavetype.title || '');
                             $('#applied-on').text(formatDate(data.leave.applied_on));
                             $('#start-date').text(formatDate(data.leave.start_date));
