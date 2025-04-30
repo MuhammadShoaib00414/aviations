@@ -1840,6 +1840,35 @@ class StaffWatchController extends Controller
         return response()->json(['success' => true, 'message' => 'Services attached. ']);
     }
     
+    
+    public function sequenceServiceDrag(Request $request)
+    {
+        $request->validate([
+            'employee_id'        => 'required',
+            'staff_sequences'    => 'required|exists:staff_sequences,id',
+        ]);
+        $employee_id         = $request->get('employee_id');
+        $staff_sequences_id  = $request->get('staff_sequences');
+        $staffSequence       = StaffSequence::where('id', $staff_sequences_id)->first();
+        $airline_id          = $staffSequence->airline_id;
+        $airport_id          = $staffSequence->airport_id;
+        
+        $serviceMatch = Employee::where('id', $employee_id)
+                                ->where('is_active', 1)
+                                ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $staffSequence) {
+                                    $query->where('airport_id', $airport_id)
+                                        ->where('airline_id', $airline_id)
+                                        ->where('service_id', $staffSequence->slaService->airlineSla->service_id);
+                                })
+                                ->exists();
+        if ($serviceMatch) {
+            $staffSequence->update(['employee_id' => $employee_id, 'row' => 0]);
+            return response()->json(['success' => true, 'message' => 'Services attached. ']);
+        }else{
+            return response()->json(['success' => false, 'message' => 'Services Not attached']);
+        }
+    }
+    
 
     public function staffSequenceAutoAssign(Request $request)
     {

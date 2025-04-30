@@ -1026,7 +1026,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
 
                         MOVED_CAN_CALL_API && $.ajax({
                             type: "POST",
-                            url: "{{url('api/assign-sequenceLineDrag')}}",
+                            url: "{{url('api/assign-sequenceServiceDrag')}}",
                             data: payload,
                             success: function (response) {
                                 if (response.success) {
@@ -1035,12 +1035,14 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                                     var airlines    = jQuery('#airline').val();
                                     var airport     = jQuery('#airport').val();
                                     customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success", "Roster created successfully.", 'Success');
+                                    toastr.success("Success", "Service attached successfully.", 'Success');
+                                }
+                                 else {
+                                    toastr.error('Failed to update');
                                 }
                             },
                             error: function (error) {
-                                  toastr.error("Error", "Service Doesnot Match ", 'Error');
-                                //console.error("Error:", error);
+                                toastr.error("Error", "Service Doesnot Match ", 'Error');
                             }
                         });
                         
