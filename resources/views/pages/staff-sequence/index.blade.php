@@ -655,7 +655,7 @@
 
                             $.ajax({
                                 type: "POST",
-                                url: "{{url('api/assign-sequenceDrag')}}",
+                                url: "{{url('api/sequence-service-multi-assign')}}",
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
@@ -891,7 +891,7 @@
 
                             $.ajax({
                                 type: "POST",
-                                url: "{{url('api/assign-sequenceDrag')}}",
+                                url: "{{url('api/sequence-service-multi-assign')}}",
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
