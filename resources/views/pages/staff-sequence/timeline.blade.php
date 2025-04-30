@@ -813,17 +813,19 @@ function extractSidebarData(htmlStringOrElement) {
 
 
 
-function checkYAxisMatch(draggedElement) {
+function checkYAxisMatchSequence(draggedElement) {
     let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text");
     let draggedRect = draggedElement.getBoundingClientRect();
 
     let matched = false;
     let response = null;
+    
+    console.log(timelineTexts, draggedRect)
 
     timelineTexts.forEach(textElement => {
         let textRect = textElement.getBoundingClientRect();
         
-        console.log("textElement", draggedRect, textElement)
+        // console.log("textElement", draggedRect, textElement)
 
         if (
             (draggedRect.top) < textRect.bottom &&
@@ -851,180 +853,162 @@ function checkYAxisMatch(draggedElement) {
 
 
 function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
-    
+     
     let isDragging = false;
-    let activeElement = null;
-    let offsetY = 0;
-    let lastTopValue = 0;
-    let scrollSpeed = 10;
-    let scrollInterval = null;
-    let MOVED_CAN_CALL_API = false;
-    
-    let initialTop = null; // Store initial Y position
-    let positionUpdateInterval = null;
-    
+        let activeElement = null;
+        let offsetY = 0;
+        let lastTopValue = 0;
+        let scrollSpeed = 10;
+        let scrollInterval = null;
+        let MOVED_CAN_CALL_API = false;
+        
+        let initialTop = null; // Store initial Y position
+        let positionUpdateInterval = null; // 🔥 ADD THIS LINE
 
-    function updateElementPosition(clientY) {
-        if (activeElement) {
-            activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+        function updateElementPosition(clientY) {
+            if (activeElement) {
+                activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+            }
         }
-    }
 
-    
-    function startScrolling(speed) {
-        if (scrollInterval) return;
+        
+        function startScrolling(speed) {
+            if (scrollInterval) return;
 
-        scrollInterval = setInterval(() => {
-            window.scrollBy(0, speed);
-        }, 20);
+            scrollInterval = setInterval(() => {
+                window.scrollBy(0, speed);
+            }, 20);
 
-        // Keep updating the element's position while scrolling
-        if (!positionUpdateInterval) {
-            positionUpdateInterval = setInterval(() => {
-                if (activeElement) {
-                    updateElementPosition(activeElement.getBoundingClientRect().top);
-                }
-            }, 10);
+            // Keep updating the element's position while scrolling
+            if (!positionUpdateInterval) {
+                positionUpdateInterval = setInterval(() => {
+                    if (activeElement) {
+                        updateElementPosition(activeElement.getBoundingClientRect().top);
+                    }
+                }, 10);
+            }
         }
-    }
 
 
-    function stopScrolling() {
-        if (scrollInterval) {
-            clearInterval(scrollInterval);
-            scrollInterval = null;
+        function stopScrolling() {
+            if (scrollInterval) {
+                clearInterval(scrollInterval);
+                scrollInterval = null;
+            }
+            if (positionUpdateInterval) {
+                clearInterval(positionUpdateInterval);
+                positionUpdateInterval = null;
+            }
         }
-        if (positionUpdateInterval) {
-            clearInterval(positionUpdateInterval);
-            positionUpdateInterval = null;
-        }
-    }
 
 
-    document.querySelectorAll(selector).forEach(element => {
-        element.addEventListener("mousedown", (e) => {
-
-            if (event.button === 0) {
-
+        document.querySelectorAll(selector).forEach(element => {
+            element.addEventListener("mousedown", (e) => {
                 isDragging = true;
                 activeElement = element;
+               
                 offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
                 // offsetY = e.clientY - activeElement.offsetTop;
                 activeElement.style.cursor = "grabbing";
+
                 initialTop = activeElement.offsetTop;
-                console.log('Left mouse button clicked');
-
-            } 
-            // else if (event.button === 2) {
-            //     isDragging = false;
-            //     console.log('Right mouse button clicked');
-            // } else if (event.button === 1){
-            //     isDragging = false;
-            //     console.log('Middle mouse button clicked');
-            // }
-
+            });
         });
-    });
 
-    document.addEventListener("mousemove", (e) => {
-        if (!isDragging || !activeElement) return;
-        activeElement.style.opacity = 0.5;
-        // activeElement.style.top = (e.clientY - offsetY) + "px";
-        updateElementPosition(e.clientY); // Call separate function
-
+        document.addEventListener("mousemove", (e) => {
+            if (!isDragging || !activeElement) return;
+            activeElement.style.opacity = 0.5;
+            // activeElement.style.top = (e.clientY - offsetY) + "px";
+            updateElementPosition(e.clientY); // Call separate function
 
 
-        MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
-        if (MOVED_CAN_CALL_API) {
-            console.log("🚨 Called API!");
-        }
 
-        
-         // Auto-scroll logic
-        let DistanceBeforeScrolling = 50;
-        let mouseY = e.clientY;
+            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+            if (MOVED_CAN_CALL_API) {
+                console.log("🚨 Called API!");
+            }
 
-        if (mouseY <= DistanceBeforeScrolling) {
-            startScrolling(-scrollSpeed);
-        } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
-            startScrolling(scrollSpeed);
-        } else {
-            stopScrolling();
-        }
+            
+             // Auto-scroll logic
+            let DistanceBeforeScrolling = 50;
+            let mouseY = e.clientY;
 
-        
-    });
+            if (mouseY <= DistanceBeforeScrolling) {
+                startScrolling(-scrollSpeed);
+            } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+                startScrolling(scrollSpeed);
+            } else {
+                stopScrolling();
+            }
 
+            
+        });
 
-    document.addEventListener("mouseup", () => {
+        document.addEventListener("mouseup", () => {
+            
+            if (isDragging && activeElement) {
+                activeElement.style.cursor = "grab";
+                lastTopValue = activeElement.offsetTop;
+                let elementToUpdate = activeElement; 
 
-        if(!isDragging || !activeElement) return
-        // alert(isDragging);
-        
-        
-        if (isDragging && activeElement) {
-            activeElement.style.cursor = "grab";
-            lastTopValue = activeElement.offsetTop;
-            let elementToUpdate = activeElement; 
+                // console.log(`Last top value: ${lastTopValue}px`);
 
-            // console.log(`Last top value: ${lastTopValue}px`);
+                elementToUpdate.style.opacity = 0.2;
+                // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
+                setTimeout(() => {
+                    if (elementToUpdate) {
+                        elementToUpdate.style.top = `${lastTopValue}px`;
+                        elementToUpdate.style.opacity = 1;
+                        elementToUpdate.style.color = `white`;
+                        // console.log(elementToUpdate, "Style applied after 2 seconds!");
+                        
 
-            elementToUpdate.style.opacity = 0.2;
-            // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
-            setTimeout(() => {
-                if (elementToUpdate) {
-                    elementToUpdate.style.top = `${lastTopValue}px`;
-                    elementToUpdate.style.opacity = 1;
-                    elementToUpdate.style.color = `white`;
-                    console.log(elementToUpdate, "Style applied after 2 seconds!");
-                    
+                        
+                    // console.log("Checking intersection...");
 
-                    
-                console.log("Checking intersection...");
+                    let employee_id = checkYAxisMatchSequence(elementToUpdate);
+                    if (!employee_id) {
+                        console.warn("No matching employee found, skipping API request.");
+                        return;
+                    }
 
-                let employee_id = checkYAxisMatch && checkYAxisMatch(elementToUpdate);
-                if (!employee_id) {
-                    console.warn("No matching employee found, skipping API request.");
-                    return;
-                }
+                        let payload = {
+                            airport_id: $("#select2-data-airport").val(),
+                            department_id: $("#group_id").val(),
+                            //airline_id: $("#airline").val(),
+                            date: $(".dateFilter").val(),
+                            employee_id: employee_id,
+                            ...extractFlightData(elementToUpdate)
+                        };
 
-                    let payload = {
-                        airport_id: $("#airport").val(),
-                        department_id: $("#group_id").val(),
-                        //airline_id: $("#airline").val(),
-                        date: $(".dateFilter").val(),
-                        employee_id: employee_id,
-                        ...extractSidebarData(elementToUpdate),
-                    };
-
-                    MOVED_CAN_CALL_API && $.ajax({
-                        type: "POST",
-                        url: '{{ route('admin.assignEmployeeDrag') }}',
-                        data: payload,
-                        success: function (response) {
-                            if (response.success) {
-                                console.log("done")
-                                var inputDate   = $(".dateFilter").val();
-                                var airlines    = jQuery('#airline').val();
-                                var airport     = jQuery('#airport').val();
-                                customMethod(inputDate, airlines, airport);
-                                toastr.success("Success", "Roster created successfully.", 'Success');
+                        MOVED_CAN_CALL_API && $.ajax({
+                            type: "POST",
+                            url: '{{ route('admin.assignEmployeeDrag') }}',
+                            data: payload,
+                            success: function (response) {
+                                if (response.success) {
+                                    console.log("done")
+                                    var inputDate   = $(".dateFilter").val();
+                                    var airlines    = jQuery('#airline').val();
+                                    var airport     = jQuery('#airport').val();
+                                    customMethod(inputDate, airlines, airport);
+                                    toastr.success("Success", "Roster created successfully.", 'Success');
+                                }
+                            },
+                            error: function (error) {
+                                  toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                //console.error("Error:", error);
                             }
-                        },
-                        error: function (error) {
-                              toastr.error("Error", "Service Doesnot Match ", 'Error');
-                            //console.error("Error:", error);
-                        }
-                    });
-                    
-                }
-            }, 1000);
+                        });
+                        
+                    }
+                }, 1000);
 
-            activeElement = null;
-        }
-        isDragging = false;
-    });
-     
+                activeElement = null;
+            }
+            isDragging = false;
+        });
+         
 }
 
 

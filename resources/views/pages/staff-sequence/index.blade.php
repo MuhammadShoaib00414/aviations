@@ -723,7 +723,8 @@
                     items: {
                         "swap": { name: "Swap Row", icon: "add"},
                         "add": { name: "Add New", icon: "paste"},
-                        "copy": { name: "Copy/Clear", icon: "copy"}
+                        "copy": { name: "Copy", icon: "copy"},
+                        "clear": { name: "Clear", icon: "copy"}
                     }
                 });
 
@@ -837,23 +838,45 @@
                     selector: '.context-menu-three',
                     callback: function (key, opt, e) {
 
+                        let dataEleme = opt.$trigger
+                        let dataId = opt.$trigger.attr('data-staff_sequences');
+
                         if (key === "copy") {
-                            let dataEleme = opt.$trigger
-                            let dataId = opt.$trigger.attr('data-staff_sequences');
-
-                            let alredyCopied = $(dataEleme).hasClass("copied");
-
-                            if(alredyCopied) {
-                                let newArr = selectedIds.filter(item => item !== dataId);
-                                selectedIds = newArr;
-                                $(dataEleme).removeClass("copied");
-                            } else {
-                                selectedIds.push(dataId);
-                                $(dataEleme).addClass("copied");
-                            }
-
+                            selectedIds.push(dataId);
+                            $(dataEleme).addClass("copied");
                             console.log("options", opt.$trigger, selectedIds)
                         }
+
+                        if (key === "clear") {
+                            let newArr = selectedIds.filter(item => item !== dataId);
+                                selectedIds = newArr;
+                                $(dataEleme).removeClass("copied");
+                        }
+
+
+                        if (key === "paste") {
+
+                            let payload = {
+                                ids: selectedIds,
+                                assignTo: dataId
+                            }
+
+                            $.ajax({
+                                type: "POST",
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                data: payload,
+                                success: function (response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                    }
+                                },
+                                error: function (error) {
+                                    console.error("Error:", error);
+                                }
+                            });
+ 
+                        }
+
 
                         if (key === "assign-line") {
                             $("#viewModal").modal('show');
@@ -945,6 +968,7 @@
                         "assign-line": { name: "Assign Line", icon: "add"},
                         "sla-detail": { name: "Details", icon: "add"},
                         "copy": { name: "Copy/Clear", icon: "copy"},
+                        "clear": { name: "Clear", icon: "copy"},
                         "paste": { name: "Paste", icon: "copy"}
                     }
                 });
