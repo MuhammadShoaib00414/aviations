@@ -39,7 +39,18 @@ class FlightChatNotifier
             ->with(['user:id,name,fcm_token']) // Only specific fields from users
             ->get();
         // ->filter(fn($e) => $e->user && $e->user->id !== $senderId);
+        $flight = Flight::select('id', 'flight_info', 'scheduled_arrival_time')->find($flightId);
 
+        if ($flight) {
+            $formattedDate = \Carbon\Carbon::parse($flight->date)->format('d-M-Y');
+            $message = "$senderName sent a new message related to flight {$flight->flight_info}";
+        
+            $url = url('/flight-comms') . '?date=' . urlencode($formattedDate) . '&flight_id=' . $flightId;
+        } else {
+            $message = "$senderName sent a new message related to flight ID $flightId";
+            $url = url('/flight-comms') . '?flight_id=' . $flightId;
+        }
+        
         // dd($flightId,$senderId,$senderName,$rosterServiceIds,$employeeIds, $users);
 
         foreach ($users as $employee) {
@@ -62,7 +73,7 @@ class FlightChatNotifier
                     'user_id' => $user->id,
                     'title' => 'Flight Chat',
                     'notification' => $message,
-                    'url' => url('/flights/chats/' . $flightId),
+                    'url' => $url,
                     'document' => null,
                 ]);
             }

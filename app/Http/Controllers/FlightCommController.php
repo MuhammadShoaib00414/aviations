@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Auth;
 use Carbon\Carbon;
-use App\Models\HRM\StaffAirlineSla;
 use App\Models\Arr;
 use App\Models\Dsr;
 use App\Models\Fhr;
@@ -32,15 +31,17 @@ use App\Models\HRM\RosterService;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\FlightNumber;
 use Illuminate\Support\Facades\DB;
+use App\Models\HRM\StaffAirlineSla;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\FlightSchedule;
+use App\Services\FlightChatNotifier;
 use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\FlightSequences;
 use App\Models\Admin\AirlineSlaService;
 use App\Models\HRM\RosterServiceClient;
 use Yajra\DataTables\Facades\DataTables;
+use App\Jobs\SendFavoriteFlightNotification;
 use App\Http\Resources\FlightCommModalResource;
-use App\Services\FlightChatNotifier;
 
 class FlightCommController extends Controller
 {
@@ -71,7 +72,8 @@ class FlightCommController extends Controller
             $status = 'added';
             $message = 'Favorite added successfully.';
         }
-    
+        SendFavoriteFlightNotification::dispatch(auth()->user(),$flightId , $status);
+
         Flasher::addSuccess($message);
     
         return response()->json([

@@ -7076,18 +7076,18 @@ if (!function_exists('updateFlight')) {
                             } else if ($flight->created_by_email === 1) {
                                 $update_data['created_by_email'] = 13;
                             }
-                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight std recived'))
-                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
 
                             $history_data['std'] = $result['date'] . " " . $std;
                             $history_data['old_std'] = $flight->std;
                         }
                     } else {
-                        if (!empty($std)) {
+                        if (!empty($std) && $flight->$std !== $std) {
                             $update_data['std'] = $result['date'] . " " . $std;
 
                             $history_data['std'] = $result['date'] . " " . $std;
                             $history_data['old_std'] = $flight->std;
+                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight std recived'))
+                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
                     }
 
