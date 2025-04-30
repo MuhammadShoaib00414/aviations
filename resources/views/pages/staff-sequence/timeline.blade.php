@@ -812,9 +812,33 @@ function extractSidebarData(htmlStringOrElement) {
 
 
 
+function extractFlightDataSequence(htmlString) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
+    const flightItem = doc.querySelector('.fw-flight-item');
+    if (!flightItem) {
+        console.warn("No element with class '.fw-flight-item' found.");
+        return null;
+    }
+
+    return {
+        "service_id": flightItem.getAttribute("data-service_id") || null,
+        "sla_id": flightItem.getAttribute("data-sla_id") || null,
+        "airline_id": flightItem.getAttribute("data-airline_id") || null,
+        "data-department_id": flightItem.getAttribute("data-department_id") || null,
+        "departuretime": flightItem.getAttribute("data-departuretime") || null,
+        "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
+        "flight_id": flightItem.getAttribute("id") || null,
+        "type": flightItem.getAttribute("data-type") || null,
+        "airport_id": jQuery('#airport').val(),
+    };
+};
+
+
+
 
 function checkYAxisMatchSequence(draggedElement) {
-    let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text");
+    let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text .color-green");
     let draggedRect = draggedElement.getBoundingClientRect();
 
     let matched = false;
@@ -978,7 +1002,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                             //airline_id: $("#airline").val(),
                             date: $(".dateFilter").val(),
                             employee_id: employee_id,
-                            ...extractFlightData(elementToUpdate)
+                            ...extractFlightDataSequence(elementToUpdate)
                         };
 
                         MOVED_CAN_CALL_API && $.ajax({
