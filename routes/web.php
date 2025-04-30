@@ -1491,7 +1491,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
             Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
             // positions
-            Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions'])->middleware('can:Department Position');
+            Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions'])->name('department-postion-sep')->middleware('can:Department Position');
 
             Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
 
