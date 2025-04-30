@@ -422,14 +422,14 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::get('/search-list-report', [RosterController::class, 'searchListReport'])->name('searchListReport');
 
     // Safety Routes
-    Route::get('/Safety', [SafetyController::class, 'index'])->name('safety.index');
+    Route::get('/Safety', [SafetyController::class, 'index'])->name('admin.safety.index');
     Route::get('/GetSafetyData', [SafetyController::class, 'GetSafetyData'])->name('safety.getData');
     Route::post('/Safety', [SafetyController::class, 'store'])->name('safety.store');
     Route::put('/Safety-Update/{id}', [SafetyController::class, 'update'])->name('safety.update');
     Route::delete('/Safety-Delete', [SafetyController::class, 'destroy'])->name('safety.delete');
 // Announcement Routes
 
-    Route::get('/announcement',[AnnouncementController::class,'index'])->name('announcement.index');
+    Route::get('/announcement',[AnnouncementController::class,'index'])->name('admin.announcement.index');
     Route::get('/Get-Position',[AnnouncementController::class,'getPosition'])->name('announcement.getPosition');
     Route::get('/Get-Announcement',[AnnouncementController::class,'getAnnouncementData'])->name('announcement.getAnnouncementData');
     Route::post('/announcement',[AnnouncementController::class,'store'])->name('announcement.store');
@@ -838,8 +838,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             // My Duties
             Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
             Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
-            Route::view('/My-duties', 'pages.apps.hr-module.my-duties.detail');
-
+            Route::get('/My-duties', [StaffController::class, 'MyDutiesReport'])->name('my-duties-report');
+            Route::get('/custome-range-duties', [StaffController::class, 'CustomRangeDuties'])->name('customRangeDuties');
             // Upload Staff
             Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
             Route::post('hr/staff/upload', [StaffController::class, 'storeUploadStaff'])->name('staff.upload');
