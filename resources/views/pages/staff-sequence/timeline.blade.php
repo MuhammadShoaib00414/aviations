@@ -822,15 +822,8 @@ function extractFlightDataSequence(htmlString) {
     }
 
     return {
-        "service_id": flightItem.getAttribute("data-service_id") || null,
-        "sla_id": flightItem.getAttribute("data-sla_id") || null,
-        "airline_id": flightItem.getAttribute("data-airline_id") || null,
-        "data-department_id": flightItem.getAttribute("data-department_id") || null,
-        "departuretime": flightItem.getAttribute("data-departuretime") || null,
-        "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
-        "flight_id": flightItem.getAttribute("id") || null,
-        "type": flightItem.getAttribute("data-type") || null,
-        "airport_id": jQuery('#airport').val(),
+        "employee_id": flightItem.getAttribute("data-employee_id") || null,
+        "staff_sequences": flightItem.getAttribute("data-staff_sequences") || null,
     };
 };
 
@@ -1002,12 +995,13 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                             //airline_id: $("#airline").val(),
                             date: $(".dateFilter").val(),
                             employee_id: employee_id,
-                            ...extractFlightDataSequence(elementToUpdate)
+                            ...extractFlightDataSequence(elementToUpdate),
+                            test: "drag-and-drop-sequence"
                         };
 
                         MOVED_CAN_CALL_API && $.ajax({
                             type: "POST",
-                            url: '{{ route('admin.assignEmployeeDrag') }}',
+                            url: "{{url('api/assign-sequenceLineDrag')}}",
                             data: payload,
                             success: function (response) {
                                 if (response.success) {

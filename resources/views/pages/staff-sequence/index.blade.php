@@ -628,46 +628,43 @@
                     callback: function (key, opt, e) {
 
                         let dataEleme = opt.$trigger
-                        let dataId = opt.$trigger.attr('data-staff_sequences');
+                        let employeeId = opt.$trigger.attr('data-employee_id');
+                        let sequencesId = opt.$trigger.attr('data-staff_sequences');
 
 
                         if (key === "cut") {
-                            selectedIds.push(dataId);
+                            selectedIds.push(sequencesId);
                             $(dataEleme).addClass("copied");
                             console.log("options", opt.$trigger, selectedIds)
                         }
 
                         
                         if (key === "clear") {
-                            let newArr = selectedIds.filter(item => item !== dataId);
+                            let newArr = selectedIds.filter(item => item !== sequencesId);
                                 selectedIds = newArr;
                                 $(dataEleme).removeClass("copied");
                         }
 
+
                         if(key === "paste") {
-                            if (key === "paste") {
+                            let payload = {
+                                employee_id: employeeId,
+                                sequences_ids: selectedIds
+                            }
 
-                                let payload = {
-                                    ids: selectedIds,
-                                    assignTo: dataId
-                                }
-
-                                $.ajax({
-                                    type: "POST",
-                                    url: "{{url('api/assign-employeeLineDrag')}}",
-                                    data: payload,
-                                    success: function (response) {
-                                        if (response.success) {
-                                            toastr.success("Success", "Updated successfully.", 'Success');
-                                        }
-                                    },
-                                    error: function (error) {
-                                        console.error("Error:", error);
+                            $.ajax({
+                                type: "POST",
+                                url: "{{url('api/assign-sequenceDrag')}}",
+                                data: payload,
+                                success: function (response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "Updated successfully.", 'Success');
                                     }
-                                });
-
+                                },
+                                error: function (error) {
+                                    console.error("Error:", error);
                                 }
-
+                            });
                         }
 
                         
@@ -800,7 +797,7 @@
 
                             $.ajax({
                             type: "POST",
-                            url: "{{url('api/assign-sequenceLineDrag')}}",
+                            url: "{{url('api/assign-sequenceDrag')}}",
                             data: payload,
                             success: function (response) {
                                 if (response.success) {
@@ -864,16 +861,17 @@
                     callback: function (key, opt, e) {
 
                         let dataEleme = opt.$trigger
-                        let dataId = opt.$trigger.attr('data-staff_sequences');
+                        let employeeId = opt.$trigger.attr('data-employee_id');
+                        let sequencesId = opt.$trigger.attr('data-staff_sequences');
 
                         if (key === "cut") {
-                            selectedIds.push(dataId);
+                            selectedIds.push(sequencesId);
                             $(dataEleme).addClass("copied");
                             console.log("options", opt.$trigger, selectedIds)
                         }
 
                         if (key === "clear") {
-                            let newArr = selectedIds.filter(item => item !== dataId);
+                            let newArr = selectedIds.filter(item => item !== sequencesId);
                                 selectedIds = newArr;
                                 $(dataEleme).removeClass("copied");
                         }
@@ -882,13 +880,13 @@
                         if (key === "paste") {
 
                             let payload = {
-                                ids: selectedIds,
-                                assignTo: dataId
+                                employee_id: employeeId,
+                                sequences_ids: selectedIds
                             }
 
                             $.ajax({
                                 type: "POST",
-                                url: "{{url('api/assign-sequenceLineDrag')}}",
+                                url: "{{url('api/assign-sequenceDrag')}}",
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
