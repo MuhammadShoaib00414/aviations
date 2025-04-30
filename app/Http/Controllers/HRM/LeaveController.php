@@ -1833,13 +1833,13 @@ class LeaveController extends Controller
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -1859,7 +1859,7 @@ class LeaveController extends Controller
 
                 'action' => '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 <button type="button"
-                                    class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                    class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                     data-bs-toggle="modal"
                                     data-bs-target="#manageaction"
                                     data-id="' . $leave->id . '">
@@ -1923,13 +1923,13 @@ class LeaveController extends Controller
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -1948,7 +1948,7 @@ class LeaveController extends Controller
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => $isOverrideApprover
                     ? '<div class="btn-group btn-group-sx" role="group">
-                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                 data-bs-toggle="modal" data-bs-target="#manageaction"
                                 data-id="' . $leaveApproval->leave_id . '">Manage</button>
                         </div>'
@@ -2007,13 +2007,13 @@ class LeaveController extends Controller
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2117,13 +2117,13 @@ class LeaveController extends Controller
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="greenBtn text-light text-center rounded w-75px"
+                'status' => '<div class="greenBtn text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2143,7 +2143,7 @@ class LeaveController extends Controller
 
                 'action' => $isOverrideApprover ? '<div class="btn-group btn-group-sx" role="group">
                             <button type="button"
-                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                 data-bs-toggle="modal"
                                 data-bs-target="#manageaction"
                                 data-id="' . $leave->id . '">
@@ -2237,13 +2237,13 @@ class LeaveController extends Controller
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="bg-danger text-light text-center rounded w-75px"
+                'status' => '<div class="bg-danger text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2263,7 +2263,7 @@ class LeaveController extends Controller
 
                 'action' => $isOverrideApprover ? '<div class="btn-group btn-group-sx" role="group">
                             <button type="button"
-                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                 data-bs-toggle="modal"
                                 data-bs-target="#manageaction"
                                 data-id="' . $leave->id . '">
@@ -2320,9 +2320,9 @@ class LeaveController extends Controller
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leaveApproval->id . '">See Approval</div>',
+                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leaveApproval->id . '">See Approval</div>',
 
-                'status' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px"
+                'status' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2399,16 +2399,16 @@ class LeaveController extends Controller
             $status = $leaveApproval->status;
 
             if ($final_approver && $leaveApproval->level == 1 && $status == 'Approved') {
-                $statusBadge = '<div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                $statusBadge = '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
                             data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Pending</div>';
             } else {
                 $statusBadge = match ($status) {
-                    'Approved' => '<div class="greenBtn text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'Declined' => '<div class="bg-danger text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Approved' => '<div class="greenBtn text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Declined' => '<div class="bg-danger text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
                     'Cancelled' => '<div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'Pending' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Pending' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
                     'review-required' => '<div class="bg-info text-center text-light px-2 rounded text-nowrap" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Review Required</div>',
-                    default => '<div class="bg-secondary text-light text-center rounded w-75px">Unknown</div>',
+                    default => '<div class="bg-secondary text-light text-center rounded w-75px cursor-pointer">Unknown</div>',
                 };
             }
 
@@ -2439,7 +2439,7 @@ class LeaveController extends Controller
 
             $manageButton = $canManage
                 ? '<div class="btn-group btn-group-sx" role="group">
-                    <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                    <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                         data-bs-toggle="modal" data-bs-target="#manageaction"
                         data-id="' . $leave->id . '">Manage</button>
                     </div>'
@@ -2673,7 +2673,7 @@ class LeaveController extends Controller
             $button = "";
         }
 
-        
+
 
         $table = view('pages.apps.hr-module.leave-management.partials.leave-table', [
             'data' => [
@@ -2922,7 +2922,7 @@ class LeaveController extends Controller
                             $monthStartDate = Carbon::create($year, $monthNumber, 1)->startOfMonth();
                             $monthEndDate = $monthStartDate->copy()->endOfMonth();
 
-                            
+
                             $monthStartDate = $monthStartDate->greaterThan($start) ? $monthStartDate : $start;
                             $monthEndDate = $monthEndDate->lessThan($end) ? $monthEndDate : $end;
 
@@ -2930,16 +2930,16 @@ class LeaveController extends Controller
                                 $overlapStart = max($leaveStart, $monthStartDate);
                                 $overlapEnd = min($leaveEnd, $monthEndDate);
 
-                                
+
                                 if ($monthData === null) {
                                     $monthData = [
                                         'total_days' => 0,
                                         'leave_types' => [],
-                                        'unique_dates' => [] 
+                                        'unique_dates' => []
                                     ];
                                 }
 
-                                
+
                                 $currentDay = $overlapStart->copy();
                                 $uniqueDates = [];
 
@@ -2954,10 +2954,10 @@ class LeaveController extends Controller
 
                                 $actualDays = count($uniqueDates);
 
-                                
+
                                 $monthData['total_days'] += $actualDays;
 
-                                
+
                                 if (!isset($monthData['leave_types'][$leaveTypeId])) {
                                     $monthData['leave_types'][$leaveTypeId] = [
                                         'days' => 0,
@@ -2971,7 +2971,7 @@ class LeaveController extends Controller
                                     $uniqueDates
                                 );
 
-                                
+
                                 if (isset($leaveTypeStats[$leaveTypeId])) {
                                     $leaveTypeStats[$leaveTypeId]['used_days'] += $actualDays;
                                     $leaveTypeStats[$leaveTypeId]['remaining_days'] -= $actualDays;

@@ -225,7 +225,7 @@
 
                                                                                                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                                                                                                     <button type="button"
-                                                                                                                        class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                                                        class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                                                         data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                                                         data-id="{{ $leave->id }}">Manage</button>
                                                                                                                 </div>
@@ -296,7 +296,7 @@
 
                                                                                                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                                                                                                     <button type="button"
-                                                                                                                        class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                                                        class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                                                         data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                                                         data-id="{{ $leave->id }}">Manage</button>
                                                                                                                 </div>
@@ -586,7 +586,7 @@
                                                                     <td>
                                                                         @if($leave_override)
                                                                             <div class="btn-group btn-group-sx" role="group">
-                                                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                     data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                     data-id="{{ $leaveApproval->leave_id }}">Manage</button>
                                                                             </div>
@@ -902,7 +902,7 @@
 
                                                                                         @if($leave_override)
                                                                                             <div class="btn-group btn-group-sx" role="group">
-                                                                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                                     data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                                     data-id="{{ $leaveApproval->leave_id }}">Manage</button>
                                                                                             </div>
@@ -1119,7 +1119,7 @@
                                                                                         @endphp
                                                                                         @if($leave_override)
                                                                                             <div class="btn-group btn-group-sx" role="group">
-                                                                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                                     data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                                     data-id="{{ $leaveApproval->leave_id }}">Manage</button>
                                                                                             </div>
@@ -1636,7 +1636,7 @@
                                                                                                         $leaveApproval->status != 'Declined' && $leaveApproval->status != 'review-required'
                                                                                                     )
                                                                                                                         <div class="btn-group btn-group-sx" role="group">
-                                                                                                                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                                                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                                                                 data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                                                                 data-id="{{ $leave->id }}">Manage</button>
                                                                                                                         </div>
@@ -1648,7 +1648,7 @@
                                                                                                                         && $leaveApproval->status != 'Pending'
                                                                                                                     )
                                                                                                                                     <div class="btn-group btn-group-sx" role="group">
-                                                                                                                                        <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                                                                        <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                                                                             data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                                                                             data-id="{{ $leave->id }}">Manage</button>
                                                                                                                                     </div>
@@ -1657,7 +1657,7 @@
                                                                         @elseif ($leave_override)
                                                                             @if($leaveApproval->status != 'Cancelled')
                                                                                 <div class="btn-group btn-group-sx" role="group">
-                                                                                    <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                                                    <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                                                                         data-bs-toggle="modal" data-bs-target="#manageaction"
                                                                                         data-id="{{ $leave->id }}">Manage</button>
                                                                                 </div>
