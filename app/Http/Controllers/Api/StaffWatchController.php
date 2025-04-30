@@ -1869,6 +1869,47 @@ class StaffWatchController extends Controller
         }
     }
     
+    
+    public function sequenceServiceMultiAssign(Request $request)
+    {
+
+        $request->validate([
+            'employee_id'        => 'required',
+            'sequences_ids' => 'required',
+        ]);
+        $employee_id         = $request->get('employee_id');
+        $sequences_ids  = $request->get('sequences_ids');
+        $success=0;
+        $failer=0;
+        foreach ($sequences_ids as $sequences_id) {
+            $staffSequence       = StaffSequence::where('id', $sequences_id)->first();
+            $airline_id          = $staffSequence->airline_id;
+            $airport_id          = $staffSequence->airport_id;
+            
+            $serviceMatch = Employee::where('id', $employee_id)
+                                    ->where('is_active', 1)
+                                    ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $staffSequence) {
+                                        $query->where('airport_id', $airport_id)
+                                            ->where('airline_id', $airline_id)
+                                            ->where('service_id', $staffSequence->slaService->airlineSla->service_id);
+                                    })
+                                    ->exists();
+            if ($serviceMatch) {
+                $success = 1;
+                $staffSequence->update(['employee_id' => $employee_id, 'row' => 0]);
+            }else{
+                $failer=1;
+            }
+        }
+        if($success==1 && $failer == 0){
+            return response()->json(['success' => true, 'message' => 'Services attached. ']);
+        }elseif ($success == 1 && $failer == 1) {
+            return response()->json(['success' => true, 'message' => 'Some services attached and some are not. ']);
+        }elseif ($success == 0 && $failer == 1) {
+            return response()->json(['success' => false, 'message' => 'Services Not attached']);
+        }
+    }
+    
 
     public function staffSequenceAutoAssign(Request $request)
     {
