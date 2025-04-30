@@ -1815,7 +1815,7 @@ class StaffWatchController extends Controller
         $endDate                = Carbon::parse($request->get('date'));
         $airport_id             = $request->get('airport_id');
         $row                    = $request->get('line_id');
-        $employee_id     = $request->get('employee_id');
+        $employee_id            = $request->get('employee_id');
 
         $lines = StaffSequence::where('is_active', 1)
                             ->where('airport_id', $airport_id)
