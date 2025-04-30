@@ -868,10 +868,27 @@ function checkYAxisMatchSequence(draggedElement) {
 }
 
 
+function isRightClicked(element) {
+  if (!element) return;
+  
+  console.log("ele", element)
+
+    let isRightClick = null
+
+    if (event.button === 2) { // 2 = right-click
+      isRightClick = true;
+    } else {
+      isRightClick = false
+    }
+  
+  return isRightClick
+}
+
+
 
 function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
-     
-    let isDragging = false;
+    
+        let isDragging = false;
         let activeElement = null;
         let offsetY = 0;
         let lastTopValue = 0;
@@ -921,6 +938,13 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
 
         document.querySelectorAll(selector).forEach(element => {
             element.addEventListener("mousedown", (e) => {
+
+                let rightClick = isRightClicked(selector);
+                console.log("rightClick", rightClick)
+                if(rightClick) return
+
+
+
                 isDragging = true;
                 activeElement = element;
                
@@ -962,6 +986,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
         });
 
         document.addEventListener("mouseup", () => {
+
             
             if (isDragging && activeElement) {
                 activeElement.style.cursor = "grab";
@@ -994,8 +1019,8 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                             department_id: $("#group_id").val(),
                             //airline_id: $("#airline").val(),
                             date: $(".dateFilter").val(),
-                            employee_id: employee_id,
                             ...extractFlightDataSequence(elementToUpdate),
+                            employee_id: employee_id,
                             test: "drag-and-drop-sequence"
                         };
 
@@ -1020,7 +1045,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                         });
                         
                     }
-                }, 1000);
+                }, 2000);
 
                 activeElement = null;
             }
