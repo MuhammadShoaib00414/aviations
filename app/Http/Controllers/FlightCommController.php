@@ -52,30 +52,30 @@ class FlightCommController extends Controller
 
     public function toggleFavorite(Request $request, $flightId)
     {
-        $userId = auth()->id();
-    
-        $favorite = FavoriteFlight::where('user_id', $userId)
+        $user = auth()->user();
+
+        // $flight = Flight::findOrFail($flightId);
+        $exists = FavoriteFlight::where('user_id', $user->id)
             ->where('flight_id', $flightId)
-            ->first();
-    
-        if ($favorite) {
-            $favorite->delete();
+            ->exists();
+        if ($exists) {
+            FavoriteFlight::where('user_id', $user->id)
+                ->where('flight_id', $flightId)
+                ->delete();
             $status = 'removed';
-            $message = 'Favorite removed successfully.';
+            Flasher::addSuccess('Favorite removed successfully.');
         } else {
-            FavoriteFlight::updateOrCreate(
-                ['user_id' => $userId, 'flight_id' => $flightId],
-                []
-            );
+            FavoriteFlight::create([
+                'user_id' => $user->id,
+                'flight_id' => $flightId,
+            ]);
             $status = 'added';
-            $message = 'Favorite added successfully.';
+            Flasher::addSuccess('Favorite added successfully.');
         }
-    
-        Flasher::addSuccess($message);
-    
+
         return response()->json([
             'flasher' => Flasher::render(),
-            'message' => $message,
+            'message' => "Favorite {$status} successfully.",
             'status' => $status
         ]);
     }
@@ -136,6 +136,44 @@ class FlightCommController extends Controller
         //     }
         // }
         $userId = auth()->id();
+        $employeeId = Employee::where('user_id', $userId)->value('id');
+        
+        if ($employeeId) {
+            // Get flight IDs that exist in both roster_service_employee AND flights tables
+            $newFavoriteFlights = RosterServiceClient::where('employee_id', $employeeId)
+                ->whereExists(function ($query) {
+                    $query->select(DB::raw(1))
+                          ->from('flights')
+                          ->whereColumn('flights.id', 'roster_service_employee.flight_id');
+                })
+                ->whereNotExists(function ($query) use ($userId) {
+                    $query->select(DB::raw(1))
+                          ->from('favorite_flights')
+                          ->whereColumn('favorite_flights.flight_id', 'roster_service_employee.flight_id')
+                          ->where('favorite_flights.user_id', $userId);
+                })
+                ->distinct('flight_id')
+                ->pluck('flight_id');
+        
+            if ($newFavoriteFlights->isNotEmpty()) {
+                $data = $newFavoriteFlights->map(function ($flightId) use ($userId) {
+                    return [
+                        'user_id' => $userId,
+                        'flight_id' => $flightId,
+                        'created_at' => now(),
+                        'updated_at' => now()
+                    ];
+                })->toArray();
+        
+                // Insert in chunks to avoid issues
+                foreach (array_chunk($data, 100) as $chunk) {
+                    FavoriteFlight::insert($chunk);
+                }
+            }
+        }
+        
+        $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
+
         $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
         $query = Flight::with([
             'airline:id,picture',
@@ -255,30 +293,7 @@ class FlightCommController extends Controller
         ])
             ->where('created_at', '>=', Carbon::now()->subSeconds(5))
             ->count();
-            $employeeId = Employee::where('user_id', $userId)->value('id');
-        
-            if ($employeeId) {
-                $newFavoriteFlights = RosterServiceClient::where('employee_id', $employeeId)
-                    ->whereNotExists(function ($query) use ($userId) {
-                        $query->select(DB::raw(1))
-                              ->from('favorite_flights')
-                              ->whereColumn('favorite_flights.flight_id', 'roster_service_employee.flight_id')
-                              ->where('favorite_flights.user_id', $userId);
-                    })->distinct('flight_id')  // Add this line
-    
-                    ->pluck('flight_id');
-                        if ($newFavoriteFlights->isNotEmpty()) {
-                    $data = $newFavoriteFlights->map(function ($flightId) use ($userId) {
-                        return [
-                            'user_id' => $userId,
-                            'flight_id' => $flightId,
-                            'created_at' => now(),
-                            'updated_at' => now()
-                        ];
-                    })->toArray();
-                    FavoriteFlight::insert($data);
-                }
-            }
+
 
         return response()->json([
             'departure_flights' => $departure_flights,
