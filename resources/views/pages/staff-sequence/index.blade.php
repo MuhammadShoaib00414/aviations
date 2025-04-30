@@ -800,7 +800,7 @@
 
                             $.ajax({
                             type: "POST",
-                            url: "{{url('api/assign-employeeLineDrag')}}",
+                            url: "{{url('api/assign-sequenceLineDrag')}}",
                             data: payload,
                             success: function (response) {
                                 if (response.success) {
@@ -888,7 +888,7 @@
 
                             $.ajax({
                                 type: "POST",
-                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                url: "{{url('api/assign-sequenceLineDrag')}}",
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
