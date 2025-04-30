@@ -797,7 +797,7 @@
 
                             $.ajax({
                             type: "POST",
-                            url: "{{url('api/assign-sequenceDrag')}}",
+                            url: "{{url('api/assign-employeeLineDrag')}}",
                             data: payload,
                             success: function (response) {
                                 if (response.success) {
