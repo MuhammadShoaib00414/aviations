@@ -2097,7 +2097,8 @@ class StaffController extends Controller
         $departments = Department::get()->pluck('name', 'id');
         $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
         $employee = Employee::find($id);
-        $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
+        // $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
+        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $assets = Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
         // dd($assets );
         $userDetail = Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find($id);
