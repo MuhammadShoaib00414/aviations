@@ -3076,7 +3076,8 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         $employee = Employee::find($id);
 
-        $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
+        // $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
+        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
         $airlines = Airline::all();
 
