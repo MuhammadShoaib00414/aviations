@@ -1271,10 +1271,20 @@ $(document).ready(function() {
                             data: pastePayload,
                             success: function(response) {
                                 if (response.success) {
-                                    toastr.success('updated successfully!');
+                                    console.log("done");
+                                    let inputDate = $(".dateFilter").val();
+                                    let airlines = $("#airline").val();
+                                    let airport = $("#airport").val();
+                                    customMethod(inputDate, airlines, airport);
+                                    toastr.success("Success", "Roster created successfully.", 'Success');
                                 } else {
                                     toastr.error('Failed to update');
                                 }
+                                activeElementSidebar = null;
+                                MOVED_CAN_CALL_API_SIDEBAR = false;
+                                // if (response.success) {
+                                //     toastr.success('updated successfully!');
+                                // }
                             },
                             error: function(xhr) {
                                 console.log("err", xhr)
