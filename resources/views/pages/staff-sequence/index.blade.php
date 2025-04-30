@@ -633,6 +633,7 @@
 
 
                         if (key === "cut") {
+                            isSidebarItem = false;
                             selectedIds.push(sequencesId);
                             $(dataEleme).addClass("copied");
                             console.log("options", opt.$trigger, selectedIds)
@@ -763,6 +764,7 @@
                         let alredyCopied = $(dataEleme).hasClass("copied");
 
                         if (key === "cut") {
+                            isSidebarItem = true;
                             selectedIds.push(dataId);
                             $(".color-green").removeClass("copied");
                             $(dataEleme).addClass("copied");
@@ -796,18 +798,18 @@
                             };
 
                             $.ajax({
-                            type: "POST",
-                            url: "{{url('api/assign-employeeLineDrag')}}",
-                            data: payload,
-                            success: function (response) {
-                                if (response.success) {
-                                    toastr.success("Success", "updated successfully.", 'Success');
+                                type: "POST",
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                data: payload,
+                                success: function (response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "updated successfully.", 'Success');
+                                    }
+                                },
+                                error: function (error) {
+                                    console.error("Error:", error);
                                 }
-                            },
-                            error: function (error) {
-                                console.error("Error:", error);
-                            }
-                        });
+                            });
                         }
 
                         if (key === "delete") {
@@ -865,6 +867,9 @@
                         let sequencesId = opt.$trigger.attr('data-staff_sequences');
 
                         if (key === "cut") {
+                            
+                            isSidebarItem = false;
+
                             selectedIds.push(sequencesId);
                             $(dataEleme).addClass("copied");
                             console.log("options", opt.$trigger, selectedIds)

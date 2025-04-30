@@ -767,7 +767,7 @@
 
 
 
-
+var isSidebarItem = null;
 var isLineItem = null;
 function extractSidebarData(htmlStringOrElement) {
 
@@ -1275,6 +1275,7 @@ $(document).ready(function() {
                     let alredyCopied = $(dataEleme).hasClass("copied");
 
                     if (key === "cut") {
+                        isSidebarItem = true;
                         selectedIds.push(dataId);
                         $(".color-green").removeClass("copied");
                         $(dataEleme).addClass("copied");
@@ -1291,51 +1292,85 @@ $(document).ready(function() {
                     }
 
                     if (key === "paste") {
-                        console.log("Paste action ids", selectedIds);
+                        console.log("Paste action ids", selectedIds, 'isLineItem', isLineItem);
 
-                        let fromItemPayLoad = {
-                            isLineItem: isLineItem,
-                            employee_id: dataId,
-                            line_id: selectedIds[(selectedIds.length - 1)],
-                        }
+                        if(isSidebarItem === true) {
 
-                        let pastePayload = {
-                            airport_id: $("#airport").val(),
-                            department_id: $("#group_id").val(),
-                            date: $(".dateFilter").val(),
-                            // selectedIds: selectedIds,
-                            ...fromItemPayLoad,
-                            test: "line-to-member"
-                        };
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                employee_id: dataId,
+                                line_id: selectedIds[(selectedIds.length - 1)],
+                            }
 
-                        $.ajax({
-                            url: "{{url('api/assign-employeeLineDrag')}}",
-                            method: 'POST',
-                            data: pastePayload,
-                            success: function(response) {
-                                if (response.success) {
-                                    console.log("done");
-                                    let inputDate = $(".dateFilter").val();
-                                    let airlines = $("#airline").val();
-                                    let airport = $("#airport").val();
-                                    customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success", "Roster created successfully.", 'Success');
-                                } else {
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                // selectedIds: selectedIds,
+                                ...fromItemPayLoad,
+                                test: "line-to-member"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        console.log("done");
+                                        toastr.success("Success", "Updated created successfully.", 'Success');
+                                    } else {
+                                        toastr.error('Failed to update');
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
                                     toastr.error('Failed to update');
                                 }
-                                activeElementSidebar = null;
-                                MOVED_CAN_CALL_API_SIDEBAR = false;
-                                // if (response.success) {
-                                //     toastr.success('updated successfully!');
-                                // }
-                            },
-                            error: function(xhr) {
-                                console.log("err", xhr)
-                                toastr.error('Failed to update');
+                            });
+
+                        } else {
+                        let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                employee_id: dataId,
+                                sequences_ids: selectedIds,
                             }
-                        });
-                        
+
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...fromItemPayLoad,
+                                test: "line-to-member"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                    } else {
+                                        toastr.error('Failed to update');
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error('Failed to update');
+                                }
+                            });
+
+                        }
+
                     }
+
                 },
                 items: {
                     "cut": { name: "Cut", icon: "copy" },
