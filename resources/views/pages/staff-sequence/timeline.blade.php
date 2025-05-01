@@ -850,9 +850,10 @@ function checkYAxisMatchSequence(draggedElement) {
         ) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
-            console.log("Y-axis match found with:", textElement);
             let dataId = textElement.getAttribute("data-id"); 
+            console.log("Y-axis match found with:", textElement, dataId);
             response = dataId
+            return response
         } else {
             console.log("not matched")
         }
@@ -894,7 +895,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
         let lastTopValue = 0;
         let scrollSpeed = 10;
         let scrollInterval = null;
-        let MOVED_CAN_CALL_API = false;
+        let MOVED_CAN_CALL_API_MAINBAR = false;
         
         let initialTop = null; // Store initial Y position
         let positionUpdateInterval = null; // 🔥 ADD THIS LINE
@@ -964,8 +965,11 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
 
 
 
-            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
-            if (MOVED_CAN_CALL_API) {
+            // MOVED_CAN_CALL_API_MAINBAR = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+                
+            if (MOVED_CAN_CALL_API_MAINBAR) return; // lock system
+            MOVED_CAN_CALL_API_MAINBAR = true;
+            if (MOVED_CAN_CALL_API_MAINBAR) {
                 console.log("🚨 Called API!");
             }
 
@@ -1012,6 +1016,8 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                     if (!employee_id) {
                         console.warn("No matching employee found, skipping API request.");
                         return;
+                    } else {
+                        console.log("checkYAxisMatchSequence", employee_id, {MOVED_CAN_CALL_API_MAINBAR})
                     }
 
                         let payload = {
@@ -1024,7 +1030,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                             test: "drag-and-drop-sequence"
                         };
 
-                        MOVED_CAN_CALL_API && $.ajax({
+                        MOVED_CAN_CALL_API_MAINBAR && $.ajax({
                             type: "POST",
                             url: "{{url('api/assign-sequenceServiceDrag')}}",
                             data: payload,
@@ -1047,7 +1053,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                         });
                         
                     }
-                }, 2000);
+                }, 300);
 
                 activeElement = null;
             }
