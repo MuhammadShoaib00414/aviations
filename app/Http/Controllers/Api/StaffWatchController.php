@@ -1531,7 +1531,7 @@ class StaffWatchController extends Controller
                     ->where('airport_id', $airport_id)
                     ->update(['row' => $rowNumberold]);
             }
-
+return;
         $lineSets = StaffSequence::where('row', '!=', null)
             ->where('date', $date)
             ->where('others', 0)
