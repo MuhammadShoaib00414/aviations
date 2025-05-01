@@ -42,9 +42,13 @@
   transform: scale(0.7);
 }
 
+.show-tooltip .tooltip-content {
+    display: inline-block;
+}
 .tooltip-content {
-  visibility: hidden;
-  opacity: 0;
+  /* visibility: hidden; */
+  /* opacity: 0; */
+  display: none;
   position: absolute;
   padding: 8px 12px;
   background: #333;
@@ -58,12 +62,13 @@
   min-width: 100%;
 }
 
-/* 👉 IMPORTANT: hover to show tooltip */
+/* 👉 IMPORTANT: hover to show tooltip 
+
 .tooltip-wrapper .tooltip-trigger:hover + .tooltip-content {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
-}
+} */
 
 /* Tooltip positioning */
 .tooltip-top {
@@ -86,9 +91,21 @@
   transform: translateX(-50%);
   border-color: #333 transparent transparent transparent;
 }
-
-
 </style>
+
+<script>
+
+function handleTooltip() {
+        document.querySelectorAll('.tooltip-trigger').forEach(button => {
+            button.addEventListener('mouseup', function (e) {
+                e.stopPropagation(); // prevent drag conflict
+                const wrapper = this.closest('.tooltip-wrapper');
+                wrapper.classList.toggle('show-tooltip');
+            });
+        }); 
+};
+</script>
+
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mb-0">
         <div id="time_container" class="text-center">
@@ -595,8 +612,8 @@
                 }
                 $('#loader').hide();
                 handleDragAndDropSequenceBar(".timeline-event");
-
                 handleDragAndDropSidebar(".timeline-groups-text");
+                handleTooltip();
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -1113,7 +1130,14 @@ function stopScrollingSidebar() {
 
 // ⚡ mousemove for sidebar only
 function sidebarMouseMove(e) {
+
+    if (e.target.closest('.tooltip-trigger')) {
+        isDraggingSidebar = false
+        return;
+    } 
+
     if (!isDraggingSidebar || !activeElementSidebar) return;
+    console.log('e.target', e.target)
 
     activeElementSidebar.style.opacity = 0.5;
     updateElementPositionSidebar(e.clientY);
@@ -1133,6 +1157,13 @@ function sidebarMouseMove(e) {
 
 // ⚡ mouseup for sidebar only
 function sidebarMouseUp(e) {
+
+    // 💡 Ignore mouseup from tooltip-trigger
+    if (e.target.closest('.tooltip-trigger')) {
+        isDraggingSidebar = false
+        return
+    };
+
     if (!isDraggingSidebar || !activeElementSidebar) return;
 
     stopScrollingSidebar();
