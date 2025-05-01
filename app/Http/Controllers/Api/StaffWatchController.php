@@ -1523,18 +1523,25 @@ class StaffWatchController extends Controller
             ->get();
 
             foreach ($lineSets as $key => $lineSet) {
+                $rowNumberold= $lineSet->row+0;
+
+                DB::table('staff_sequences')
+                    ->where('row', $lineSet->row)
+                    ->where('date', $date)
+                    ->where('airport_id', $airport_id)
+                    ->update(['row' => $rowNumberold]);
+            }
+            foreach ($lineSets as $key => $lineSet) {
                 $rowNumber= $key + 1;
-                echo $rowNumber;
-                
-                echo'===';
-                echo $lineSet->row;
+
                 DB::table('staff_sequences')
                     ->where('row', $lineSet->row)
                     ->where('date', $date)
                     ->where('airport_id', $airport_id)
                     ->update(['row' => $rowNumber]);
-                    return;
             }
+            
+            return
         $rowNumber= $rowNumber+1;
         DB::table('staff_sequences')->where('left_out', 1)->where('date', $date)->where('airport_id', $airport_id)->update(['row' => $rowNumber]);
 
