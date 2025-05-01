@@ -1509,46 +1509,46 @@ class StaffWatchController extends Controller
         //$this->again($date, $airport_id, $rowCounter);
 
 
-        $lineSets = StaffSequence::where('row','!=',null)
-            ->where('date', $date)
-            ->where('others', 0)
-            ->where('left_out', 0)
-            ->where('airport_id', $airport_id)
-            // ->select('row')
-            // ->groupBy('row')
-            // ->orderBy('row')
-            ->select('row', DB::raw('MIN(sla_time_in) as min_time'))
-            ->groupBy('row')
-            ->orderBy('min_time') // <-- This orders rows by the earliest sla_time_in
-            ->get();
+        // $lineSets = StaffSequence::where('row','!=',null)
+        //     ->where('date', $date)
+        //     ->where('others', 0)
+        //     ->where('left_out', 0)
+        //     ->where('airport_id', $airport_id)
+        //     // ->select('row')
+        //     // ->groupBy('row')
+        //     // ->orderBy('row')
+        //     ->select('row', DB::raw('MIN(sla_time_in) as min_time'))
+        //     ->groupBy('row')
+        //     ->orderBy('min_time') // <-- This orders rows by the earliest sla_time_in
+        //     ->get();
 
-            foreach ($lineSets as $key => $lineSet) {
-                $rowNumber= $key + 1;
-                    DB::table('staff_sequences')
-                    ->where('row', $lineSet->row)
-                    ->where('date', $date)
-                    ->where('airport_id', $airport_id)
-                    ->update(['row' => $rowNumber]);
-            }
-        $rowNumber= $rowNumber+1;
-        DB::table('staff_sequences')->where('left_out', 1)->where('date', $date)->where('airport_id', $airport_id)->update(['row' => $rowNumber]);
+        //     foreach ($lineSets as $key => $lineSet) {
+        //         $rowNumber= $key + 1;
+        //             DB::table('staff_sequences')
+        //             ->where('row', $lineSet->row)
+        //             ->where('date', $date)
+        //             ->where('airport_id', $airport_id)
+        //             ->update(['row' => $rowNumber]);
+        //     }
+        // $rowNumber= $rowNumber+1;
+        // DB::table('staff_sequences')->where('left_out', 1)->where('date', $date)->where('airport_id', $airport_id)->update(['row' => $rowNumber]);
 
-        $secondlineSets = StaffSequence::where('row', '!=', null)
-            ->where('date', $date)
-            ->where('others', 1)
-            ->where('airport_id', $airport_id)
-            ->select('row')
-            ->groupBy('row')
-            ->get();
+        // $secondlineSets = StaffSequence::where('row', '!=', null)
+        //     ->where('date', $date)
+        //     ->where('others', 1)
+        //     ->where('airport_id', $airport_id)
+        //     ->select('row')
+        //     ->groupBy('row')
+        //     ->get();
 
-        foreach ($secondlineSets as $key => $secondlineSet) {
-            $rowNumber= $rowNumber+1;
-            DB::table('staff_sequences')
-                ->where('row', $secondlineSet->row)
-                ->where('date', $date)
-                ->where('airport_id', $airport_id)
-                ->update(['row' => $rowNumber]);
-        }
+        // foreach ($secondlineSets as $key => $secondlineSet) {
+        //     $rowNumber= $rowNumber+1;
+        //     DB::table('staff_sequences')
+        //         ->where('row', $secondlineSet->row)
+        //         ->where('date', $date)
+        //         ->where('airport_id', $airport_id)
+        //         ->update(['row' => $rowNumber]);
+        // }
 
     }
 
