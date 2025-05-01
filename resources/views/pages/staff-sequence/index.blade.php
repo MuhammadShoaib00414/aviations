@@ -627,23 +627,47 @@
                     selector: '.context-menu-one',
                     callback: function (key, opt, e) {
 
-                        if (key === "copy") {
+                        let dataEleme = opt.$trigger
+                        let employeeId = opt.$trigger.attr('data-employee_id');
+                        let sequencesId = opt.$trigger.attr('data-staff_sequences');
 
-                            let dataEleme = opt.$trigger
-                            let dataId = opt.$trigger.attr('data-staff_sequences');
 
-                            let alredyCopied = $(dataEleme).hasClass("copied");
+                        if (key === "cut") {
+                            isSidebarItem = false;
+                            selectedIds.push(sequencesId);
+                            $(dataEleme).addClass("copied");
+                            console.log("options", opt.$trigger, selectedIds)
+                        }
 
-                            if(alredyCopied) {
-                                let newArr = selectedIds.filter(item => item !== dataId);
+                        
+                        if (key === "clear") {
+                            let newArr = selectedIds.filter(item => item !== sequencesId);
                                 selectedIds = newArr;
                                 $(dataEleme).removeClass("copied");
-                            } else {
-                                selectedIds.push(dataId);
-                                $(dataEleme).addClass("copied");
+                        }
+
+
+                        if(key === "paste") {
+                            let payload = {
+                                employee_id: employeeId,
+                                sequences_ids: selectedIds
                             }
 
-                            console.log("options", opt.$trigger, selectedIds)
+                            $.ajax({
+                                type: "POST",
+                                url: "{{url('api/sequence-service-multi-assign')}}",
+                                data: payload,
+                                success: function (response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                    }
+                                    resetSequenceClipboard();
+                                },
+                                error: function (error) {
+                                    console.error("Error:", error);
+                                    resetSequenceClipboard();
+                                }
+                            });
                         }
 
                         
@@ -723,7 +747,9 @@
                     items: {
                         "swap": { name: "Swap Row", icon: "add"},
                         "add": { name: "Add New", icon: "paste"},
-                        "copy": { name: "Copy/Clear", icon: "copy"}
+                        "cut": { name: "Cut", icon: "copy"},
+                        "clear": { name: "Clear", icon: "copy"},
+                        "paste": { name: "Paste", icon: "copy"},
                     }
                 });
 
@@ -740,6 +766,7 @@
                         let alredyCopied = $(dataEleme).hasClass("copied");
 
                         if (key === "cut") {
+                            isSidebarItem = true;
                             selectedIds.push(dataId);
                             $(".color-green").removeClass("copied");
                             $(dataEleme).addClass("copied");
@@ -758,33 +785,82 @@
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds);
 
-                            let fromItemPayLoad = {
-                                isLineItem: isLineItem,
-                                employee_id: selectedIds[(selectedIds.length - 1)],
-                                line_id: dataId
+                            if(isSidebarItem === false ) {
+                                isLineItem = false;
                             }
-                            
-                            let payload = {
-                                airport_id: $("#airport").val(),
-                                department_id: $("#group_id").val(),
-                                date: $(".dateFilter").val(),
-                                ...fromItemPayLoad,
-                                test: "member-to-line"
-                            };
 
-                            $.ajax({
-                            type: "POST",
-                            url: "{{url('api/assign-employeeLineDrag')}}",
-                            data: payload,
-                            success: function (response) {
-                                if (response.success) {
-                                    toastr.success("Success", "updated successfully.", 'Success');
+                            if(isLineItem === true || isSidebarItem === true) {
+                                
+                                let fromItemPayLoad = {
+                                    isLineItem: isLineItem,
+                                    isSidebarItem: isSidebarItem,
+                                    employee_id: dataId,
+                                    line_id: selectedIds[(selectedIds.length - 1)]
                                 }
-                            },
-                            error: function (error) {
-                                console.error("Error:", error);
+                                
+                                let payload = {
+                                    airport_id: $("#airport").val(),
+                                    department_id: $("#group_id").val(),
+                                    date: $(".dateFilter").val(),
+                                    ...fromItemPayLoad,
+                                    test: "member-to-line"
+                                };
+
+                                $.ajax({
+                                    type: "POST",
+                                    url: "{{url('api/assign-employeeLineDrag')}}",
+                                    data: payload,
+                                    success: function (response) {
+                                        if (response.success) {
+                                            toastr.success("Success", "updated successfully.", 'Success');
+                                        }
+                                        resetSequenceClipboard();
+                                    },
+                                    error: function (error) {
+                                        console.error("Error:", error);
+                                        resetSequenceClipboard();
+                                    }
+                                });
+                                
+                            } else {
+                             let fromItemPayLoad = {
+                                    isLineItem: isLineItem,
+                                    isSidebarItem: isSidebarItem,
+                                    employee_id: dataId,
+                                    sequences_ids: selectedIds,
+                                }
+
+                                let pastePayload = {
+                                    airport_id: $("#airport").val(),
+                                    department_id: $("#group_id").val(),
+                                    date: $(".dateFilter").val(),
+                                    ...fromItemPayLoad,
+                                    test: "line-to-member"
+                                };
+
+                                $.ajax({
+                                    url: "{{url('api/sequence-service-multi-assign')}}",
+                                    method: 'POST',
+                                    data: pastePayload,
+                                    success: function(response) {
+                                        if (response.success) {
+                                            toastr.success("Success", "Updated successfully.", 'Success');
+                                        } else {
+                                            toastr.error('Failed to update');
+                                        }
+                                        activeElementSidebar = null;
+                                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                                        resetSequenceClipboard();
+                                    },
+                                    error: function(xhr) {
+                                        console.log("err", xhr)
+                                        toastr.error('Failed to update');
+                                        resetSequenceClipboard();
+                                    }
+                                });
+
                             }
-                        });
+
                         }
 
                         if (key === "delete") {
@@ -807,8 +883,10 @@
                                         customMethod(inputDate, airlines, airport);
                                         $('#loader').hide();
                                         toastr.success("Success", "Row Delete successfully.", 'Success');
+                                        resetSequenceClipboard();
                                     }else{
                                         toastr.error("Error", "Not Allowed To Delete.", 'Error');
+                                        resetSequenceClipboard();
 
                                     }
                                 },
@@ -816,6 +894,7 @@
                                     $('#loader').hide();
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    resetSequenceClipboard();
                                 }
                             });
                         }
@@ -837,23 +916,51 @@
                     selector: '.context-menu-three',
                     callback: function (key, opt, e) {
 
-                        if (key === "copy") {
-                            let dataEleme = opt.$trigger
-                            let dataId = opt.$trigger.attr('data-staff_sequences');
+                        let dataEleme = opt.$trigger
+                        let employeeId = opt.$trigger.attr('data-employee_id');
+                        let sequencesId = opt.$trigger.attr('data-staff_sequences');
 
-                            let alredyCopied = $(dataEleme).hasClass("copied");
+                        if (key === "cut") {
+                            
+                            isSidebarItem = false;
 
-                            if(alredyCopied) {
-                                let newArr = selectedIds.filter(item => item !== dataId);
-                                selectedIds = newArr;
-                                $(dataEleme).removeClass("copied");
-                            } else {
-                                selectedIds.push(dataId);
-                                $(dataEleme).addClass("copied");
-                            }
-
+                            selectedIds.push(sequencesId);
+                            $(dataEleme).addClass("copied");
                             console.log("options", opt.$trigger, selectedIds)
                         }
+
+                        if (key === "clear") {
+                            let newArr = selectedIds.filter(item => item !== sequencesId);
+                                selectedIds = newArr;
+                                $(dataEleme).removeClass("copied");
+                        }
+
+
+                        if (key === "paste") {
+
+                            let payload = {
+                                employee_id: employeeId,
+                                sequences_ids: selectedIds
+                            }
+
+                            $.ajax({
+                                type: "POST",
+                                url: "{{url('api/sequence-service-multi-assign')}}",
+                                data: payload,
+                                success: function (response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                    }
+                                    resetSequenceClipboard();
+                                },
+                                error: function (error) {
+                                    console.error("Error:", error);
+                                    resetSequenceClipboard();
+                                }
+                            });
+ 
+                        }
+
 
                         if (key === "assign-line") {
                             $("#viewModal").modal('show');
@@ -944,7 +1051,8 @@
                     items: {
                         "assign-line": { name: "Assign Line", icon: "add"},
                         "sla-detail": { name: "Details", icon: "add"},
-                        "copy": { name: "Copy/Clear", icon: "copy"},
+                        "cut": { name: "Cut", icon: "copy"},
+                        "clear": { name: "Clear", icon: "copy"},
                         "paste": { name: "Paste", icon: "copy"}
                     }
                 });

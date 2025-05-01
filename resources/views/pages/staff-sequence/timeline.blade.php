@@ -767,7 +767,7 @@
 
 
 
-
+var isSidebarItem = null;
 var isLineItem = null;
 function extractSidebarData(htmlStringOrElement) {
 
@@ -812,18 +812,37 @@ function extractSidebarData(htmlStringOrElement) {
 
 
 
+function extractFlightDataSequence(htmlString) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
+    const flightItem = doc.querySelector('.fw-flight-item');
+    if (!flightItem) {
+        console.warn("No element with class '.fw-flight-item' found.");
+        return null;
+    }
 
-function checkYAxisMatch(draggedElement) {
-    let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text");
+    return {
+        "employee_id": flightItem.getAttribute("data-employee_id") || null,
+        "staff_sequences": flightItem.getAttribute("data-staff_sequences") || null,
+    };
+};
+
+
+
+
+function checkYAxisMatchSequence(draggedElement) {
+    let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text .color-green");
     let draggedRect = draggedElement.getBoundingClientRect();
 
     let matched = false;
     let response = null;
+    
+    console.log(timelineTexts, draggedRect)
 
     timelineTexts.forEach(textElement => {
         let textRect = textElement.getBoundingClientRect();
         
-        console.log("textElement", draggedRect, textElement)
+        // console.log("textElement", draggedRect, textElement)
 
         if (
             (draggedRect.top) < textRect.bottom &&
@@ -831,9 +850,10 @@ function checkYAxisMatch(draggedElement) {
         ) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
-            console.log("Y-axis match found with:", textElement);
             let dataId = textElement.getAttribute("data-id"); 
+            console.log("Y-axis match found with:", textElement, dataId);
             response = dataId
+            return response
         } else {
             console.log("not matched")
         }
@@ -849,182 +869,197 @@ function checkYAxisMatch(draggedElement) {
 }
 
 
+function isRightClicked(element) {
+  if (!element) return;
+  
+  console.log("ele", element)
+
+    let isRightClick = null
+
+    if (event.button === 2) { // 2 = right-click
+      isRightClick = true;
+    } else {
+      isRightClick = false
+    }
+  
+  return isRightClick
+}
+
+
 
 function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
     
-    let isDragging = false;
-    let activeElement = null;
-    let offsetY = 0;
-    let lastTopValue = 0;
-    let scrollSpeed = 10;
-    let scrollInterval = null;
-    let MOVED_CAN_CALL_API = false;
-    
-    let initialTop = null; // Store initial Y position
-    let positionUpdateInterval = null;
-    
+        let isDragging = false;
+        let activeElement = null;
+        let offsetY = 0;
+        let lastTopValue = 0;
+        let scrollSpeed = 10;
+        let scrollInterval = null;
+        let MOVED_CAN_CALL_API_MAINBAR = false;
+        
+        let initialTop = null; // Store initial Y position
+        let positionUpdateInterval = null; // 🔥 ADD THIS LINE
 
-    function updateElementPosition(clientY) {
-        if (activeElement) {
-            activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+        function updateElementPosition(clientY) {
+            if (activeElement) {
+                activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+            }
         }
-    }
 
-    
-    function startScrolling(speed) {
-        if (scrollInterval) return;
+        
+        function startScrolling(speed) {
+            if (scrollInterval) return;
 
-        scrollInterval = setInterval(() => {
-            window.scrollBy(0, speed);
-        }, 20);
+            scrollInterval = setInterval(() => {
+                window.scrollBy(0, speed);
+            }, 20);
 
-        // Keep updating the element's position while scrolling
-        if (!positionUpdateInterval) {
-            positionUpdateInterval = setInterval(() => {
-                if (activeElement) {
-                    updateElementPosition(activeElement.getBoundingClientRect().top);
-                }
-            }, 10);
+            // Keep updating the element's position while scrolling
+            if (!positionUpdateInterval) {
+                positionUpdateInterval = setInterval(() => {
+                    if (activeElement) {
+                        updateElementPosition(activeElement.getBoundingClientRect().top);
+                    }
+                }, 10);
+            }
         }
-    }
 
 
-    function stopScrolling() {
-        if (scrollInterval) {
-            clearInterval(scrollInterval);
-            scrollInterval = null;
+        function stopScrolling() {
+            if (scrollInterval) {
+                clearInterval(scrollInterval);
+                scrollInterval = null;
+            }
+            if (positionUpdateInterval) {
+                clearInterval(positionUpdateInterval);
+                positionUpdateInterval = null;
+            }
         }
-        if (positionUpdateInterval) {
-            clearInterval(positionUpdateInterval);
-            positionUpdateInterval = null;
-        }
-    }
 
 
-    document.querySelectorAll(selector).forEach(element => {
-        element.addEventListener("mousedown", (e) => {
+        document.querySelectorAll(selector).forEach(element => {
+            element.addEventListener("mousedown", (e) => {
 
-            if (event.button === 0) {
+                let rightClick = isRightClicked(selector);
+                console.log("rightClick", rightClick)
+                if(rightClick) return
+
+
 
                 isDragging = true;
                 activeElement = element;
+               
                 offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
                 // offsetY = e.clientY - activeElement.offsetTop;
                 activeElement.style.cursor = "grabbing";
+
                 initialTop = activeElement.offsetTop;
-                console.log('Left mouse button clicked');
-
-            } 
-            // else if (event.button === 2) {
-            //     isDragging = false;
-            //     console.log('Right mouse button clicked');
-            // } else if (event.button === 1){
-            //     isDragging = false;
-            //     console.log('Middle mouse button clicked');
-            // }
-
+            });
         });
-    });
 
-    document.addEventListener("mousemove", (e) => {
-        if (!isDragging || !activeElement) return;
-        activeElement.style.opacity = 0.5;
-        // activeElement.style.top = (e.clientY - offsetY) + "px";
-        updateElementPosition(e.clientY); // Call separate function
-
+        document.addEventListener("mousemove", (e) => {
+            if (!isDragging || !activeElement) return;
+            activeElement.style.opacity = 0.5;
+            // activeElement.style.top = (e.clientY - offsetY) + "px";
+            updateElementPosition(e.clientY); // Call separate function
 
 
-        MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
-        if (MOVED_CAN_CALL_API) {
-            console.log("🚨 Called API!");
-        }
 
-        
-         // Auto-scroll logic
-        let DistanceBeforeScrolling = 50;
-        let mouseY = e.clientY;
+            // MOVED_CAN_CALL_API_MAINBAR = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+                
+            if (MOVED_CAN_CALL_API_MAINBAR) return; // lock system
+            MOVED_CAN_CALL_API_MAINBAR = true;
+            if (MOVED_CAN_CALL_API_MAINBAR) {
+                console.log("🚨 Called API!");
+            }
 
-        if (mouseY <= DistanceBeforeScrolling) {
-            startScrolling(-scrollSpeed);
-        } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
-            startScrolling(scrollSpeed);
-        } else {
-            stopScrolling();
-        }
+            
+             // Auto-scroll logic
+            let DistanceBeforeScrolling = 50;
+            let mouseY = e.clientY;
 
-        
-    });
+            if (mouseY <= DistanceBeforeScrolling) {
+                startScrolling(-scrollSpeed);
+            } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+                startScrolling(scrollSpeed);
+            } else {
+                stopScrolling();
+            }
 
+            
+        });
 
-    document.addEventListener("mouseup", () => {
+        document.addEventListener("mouseup", () => {
 
-        if(!isDragging || !activeElement) return
-        // alert(isDragging);
-        
-        
-        if (isDragging && activeElement) {
-            activeElement.style.cursor = "grab";
-            lastTopValue = activeElement.offsetTop;
-            let elementToUpdate = activeElement; 
+            
+            if (isDragging && activeElement) {
+                activeElement.style.cursor = "grab";
+                lastTopValue = activeElement.offsetTop;
+                let elementToUpdate = activeElement; 
 
-            // console.log(`Last top value: ${lastTopValue}px`);
+                // console.log(`Last top value: ${lastTopValue}px`);
 
-            elementToUpdate.style.opacity = 0.2;
-            // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
-            setTimeout(() => {
-                if (elementToUpdate) {
-                    elementToUpdate.style.top = `${lastTopValue}px`;
-                    elementToUpdate.style.opacity = 1;
-                    elementToUpdate.style.color = `white`;
-                    console.log(elementToUpdate, "Style applied after 2 seconds!");
-                    
+                elementToUpdate.style.opacity = 0.2;
+                // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
+                setTimeout(() => {
+                    if (elementToUpdate) {
+                        elementToUpdate.style.top = `${lastTopValue}px`;
+                        elementToUpdate.style.opacity = 1;
+                        elementToUpdate.style.color = `white`;
+                        // console.log(elementToUpdate, "Style applied after 2 seconds!");
+                        
 
-                    
-                console.log("Checking intersection...");
+                        
+                    // console.log("Checking intersection...");
 
-                let employee_id = checkYAxisMatch && checkYAxisMatch(elementToUpdate);
-                if (!employee_id) {
-                    console.warn("No matching employee found, skipping API request.");
-                    return;
-                }
+                    let employee_id = checkYAxisMatchSequence(elementToUpdate);
+                    if (!employee_id) {
+                        console.warn("No matching employee found, skipping API request.");
+                        return;
+                    } else {
+                        console.log("checkYAxisMatchSequence", employee_id, {MOVED_CAN_CALL_API_MAINBAR})
+                    }
 
-                    let payload = {
-                        airport_id: $("#airport").val(),
-                        department_id: $("#group_id").val(),
-                        //airline_id: $("#airline").val(),
-                        date: $(".dateFilter").val(),
-                        employee_id: employee_id,
-                        ...extractSidebarData(elementToUpdate),
-                    };
+                        let payload = {
+                            airport_id: $("#select2-data-airport").val(),
+                            department_id: $("#group_id").val(),
+                            //airline_id: $("#airline").val(),
+                            date: $(".dateFilter").val(),
+                            ...extractFlightDataSequence(elementToUpdate),
+                            employee_id: employee_id,
+                            test: "drag-and-drop-sequence"
+                        };
 
-                    MOVED_CAN_CALL_API && $.ajax({
-                        type: "POST",
-                        url: '{{ route('admin.assignEmployeeDrag') }}',
-                        data: payload,
-                        success: function (response) {
-                            if (response.success) {
-                                console.log("done")
-                                var inputDate   = $(".dateFilter").val();
-                                var airlines    = jQuery('#airline').val();
-                                var airport     = jQuery('#airport').val();
-                                customMethod(inputDate, airlines, airport);
-                                toastr.success("Success", "Roster created successfully.", 'Success');
+                        MOVED_CAN_CALL_API_MAINBAR && $.ajax({
+                            type: "POST",
+                            url: "{{url('api/assign-sequenceServiceDrag')}}",
+                            data: payload,
+                            success: function (response) {
+                                if (response.success) {
+                                    console.log("done")
+                                    var inputDate   = $(".dateFilter").val();
+                                    var airlines    = jQuery('#airline').val();
+                                    var airport     = jQuery('#airport').val();
+                                    customMethod(inputDate, airlines, airport);
+                                    toastr.success("Success", "Service attached successfully.", 'Success');
+                                }
+                                 else {
+                                    toastr.error('Failed to update');
+                                }
+                            },
+                            error: function (error) {
+                                toastr.error("Error", "Service Doesnot Match ", 'Error');
                             }
-                        },
-                        error: function (error) {
-                              toastr.error("Error", "Service Doesnot Match ", 'Error');
-                            //console.error("Error:", error);
-                        }
-                    });
-                    
-                }
-            }, 1000);
+                        });
+                        
+                    }
+                }, 300);
 
-            activeElement = null;
-        }
-        isDragging = false;
-    });
-     
+                activeElement = null;
+            }
+            isDragging = false;
+        });
+         
 }
 
 
@@ -1232,7 +1267,10 @@ document.querySelectorAll(selector).forEach(element => {
 
 var selectedIds = []
 var selectedPayload = []
-
+function resetSequenceClipboard () {
+    selectedIds = [];
+    console.log('%ccleared selectedIds', 'color: green; font-size: 20px');
+}
 
 
 $(document).ready(function() {
@@ -1248,6 +1286,7 @@ $(document).ready(function() {
                     let alredyCopied = $(dataEleme).hasClass("copied");
 
                     if (key === "cut") {
+                        isSidebarItem = true;
                         selectedIds.push(dataId);
                         $(".color-green").removeClass("copied");
                         $(dataEleme).addClass("copied");
@@ -1264,51 +1303,89 @@ $(document).ready(function() {
                     }
 
                     if (key === "paste") {
-                        console.log("Paste action ids", selectedIds);
+                        console.log("Paste action ids", selectedIds, 'isLineItem', isLineItem);
 
+                        if(isSidebarItem === true) {
+
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                employee_id: dataId,
+                                line_id: selectedIds[(selectedIds.length - 1)],
+                            }
+
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                // selectedIds: selectedIds,
+                                ...fromItemPayLoad,
+                                test: "line-to-member"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        console.log("done");
+                                        toastr.success("Success", "Updated created successfully.", 'Success');
+                                    } else {
+                                        toastr.error('Failed to update');
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetSequenceClipboard();
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error('Failed to update');
+                                    resetSequenceClipboard();
+                                }
+                            });
+
+                        } else {
                         let fromItemPayLoad = {
-                            isLineItem: isLineItem,
-                            employee_id: dataId,
-                            line_id: selectedIds[(selectedIds.length - 1)],
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                employee_id: dataId,
+                                sequences_ids: selectedIds,
+                            }
+
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...fromItemPayLoad,
+                                test: "line-to-member"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                    } else {
+                                        toastr.error('Failed to update');
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetSequenceClipboard();
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error('Failed to update');
+                                    resetSequenceClipboard();
+                                }
+                            });
+
                         }
 
-                        let pastePayload = {
-                            airport_id: $("#airport").val(),
-                            department_id: $("#group_id").val(),
-                            date: $(".dateFilter").val(),
-                            // selectedIds: selectedIds,
-                            ...fromItemPayLoad,
-                            test: "line-to-member"
-                        };
-
-                        $.ajax({
-                            url: "{{url('api/assign-employeeLineDrag')}}",
-                            method: 'POST',
-                            data: pastePayload,
-                            success: function(response) {
-                                if (response.success) {
-                                    console.log("done");
-                                    let inputDate = $(".dateFilter").val();
-                                    let airlines = $("#airline").val();
-                                    let airport = $("#airport").val();
-                                    customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success", "Roster created successfully.", 'Success');
-                                } else {
-                                    toastr.error('Failed to update');
-                                }
-                                activeElementSidebar = null;
-                                MOVED_CAN_CALL_API_SIDEBAR = false;
-                                // if (response.success) {
-                                //     toastr.success('updated successfully!');
-                                // }
-                            },
-                            error: function(xhr) {
-                                console.log("err", xhr)
-                                toastr.error('Failed to update');
-                            }
-                        });
-                        
                     }
+
                 },
                 items: {
                     "cut": { name: "Cut", icon: "copy" },
