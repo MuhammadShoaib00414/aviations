@@ -1531,6 +1531,19 @@ class StaffWatchController extends Controller
                     ->where('airport_id', $airport_id)
                     ->update(['row' => $rowNumberold]);
             }
+
+        $lineSets = StaffSequence::where('row', '!=', null)
+            ->where('date', $date)
+            ->where('others', 0)
+            ->where('left_out', 0)
+            ->where('airport_id', $airport_id)
+            // ->select('row')
+            // ->groupBy('row')
+            // ->orderBy('row')
+            ->select('row', DB::raw('MIN(sla_time_in) as min_time'))
+            ->groupBy('row')
+            ->orderBy('min_time') // <-- This orders rows by the earliest sla_time_in
+            ->get();
             foreach ($lineSets as $key => $lineSet) {
                 $rowNumber= $key + 1;
 
