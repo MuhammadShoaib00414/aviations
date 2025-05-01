@@ -1524,7 +1524,10 @@ class StaffWatchController extends Controller
 
             foreach ($lineSets as $key => $lineSet) {
                 $rowNumber= $key + 1;
-                echo $rowNumber;    
+                echo $rowNumber;
+                
+                echo'===';
+                echo $lineSet->row;
                 DB::table('staff_sequences')
                     ->where('row', $lineSet->row)
                     ->where('date', $date)
