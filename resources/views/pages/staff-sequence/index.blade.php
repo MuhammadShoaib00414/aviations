@@ -785,6 +785,10 @@
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds);
 
+                            if(isSidebarItem === false ) {
+                                isLineItem = false;
+                            }
+
                             if(isLineItem === true || isSidebarItem === true) {
                                 
                                 let fromItemPayLoad = {
