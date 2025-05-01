@@ -1533,8 +1533,8 @@ class StaffWatchController extends Controller
                     ->where('date', $date)
                     ->where('airport_id', $airport_id)
                     ->update(['row' => $rowNumber]);
+                    return;
             }
-            return
         $rowNumber= $rowNumber+1;
         DB::table('staff_sequences')->where('left_out', 1)->where('date', $date)->where('airport_id', $airport_id)->update(['row' => $rowNumber]);
 
