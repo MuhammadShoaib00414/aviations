@@ -660,6 +660,8 @@
                                 success: function (response) {
                                     if (response.success) {
                                         toastr.success("Success", "Updated successfully.", 'Success');
+                                    } else {
+                                        toastr.error(`${response.message}`);
                                     }
                                     resetSequenceClipboard();
                                 },
@@ -813,6 +815,8 @@
                                     success: function (response) {
                                         if (response.success) {
                                             toastr.success("Success", "updated successfully.", 'Success');
+                                        } else {
+                                            toastr.error(`${response.message}`);
                                         }
                                         resetSequenceClipboard();
                                     },
@@ -846,7 +850,7 @@
                                         if (response.success) {
                                             toastr.success("Success", "Updated successfully.", 'Success');
                                         } else {
-                                            toastr.error('Failed to update');
+                                            toastr.error(`${response.message}`);
                                         }
                                         activeElementSidebar = null;
                                         MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -854,7 +858,7 @@
                                     },
                                     error: function(xhr) {
                                         console.log("err", xhr)
-                                        toastr.error('Failed to update');
+                                        toastr.error(`${xhr.responseJSON.message}`);
                                         resetSequenceClipboard();
                                     }
                                 });
@@ -950,6 +954,8 @@
                                 success: function (response) {
                                     if (response.success) {
                                         toastr.success("Success", "Updated successfully.", 'Success');
+                                    } else {
+                                        toastr.error(`${response.message}`);
                                     }
                                     resetSequenceClipboard();
                                 },

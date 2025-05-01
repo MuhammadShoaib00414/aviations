@@ -1044,7 +1044,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                                     toastr.success("Success", "Service attached successfully.", 'Success');
                                 }
                                  else {
-                                    toastr.error('Failed to update');
+                                    toastr.error(`${response.message}`);
                                 }
                             },
                             error: function (error) {
@@ -1332,7 +1332,7 @@ $(document).ready(function() {
                                         console.log("done");
                                         toastr.success("Success", "Updated created successfully.", 'Success');
                                     } else {
-                                        toastr.error('Failed to update');
+                                        toastr.error(`${response.message}`);
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -1340,7 +1340,7 @@ $(document).ready(function() {
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
-                                    toastr.error('Failed to update');
+                                    toastr.error(`${xhr.responseJSON.message}`);
                                     resetSequenceClipboard();
                                 }
                             });
@@ -1369,7 +1369,7 @@ $(document).ready(function() {
                                     if (response.success) {
                                         toastr.success("Success", "Updated successfully.", 'Success');
                                     } else {
-                                        toastr.error('Failed to update');
+                                        toastr.error(`${response.message}`);
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -1377,7 +1377,7 @@ $(document).ready(function() {
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
-                                    toastr.error('Failed to update');
+                                    toastr.error(`${xhr.responseJSON.message}`);
                                     resetSequenceClipboard();
                                 }
                             });
