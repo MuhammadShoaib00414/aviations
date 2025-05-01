@@ -1523,7 +1523,7 @@ class StaffWatchController extends Controller
             ->get();
 
             foreach ($lineSets as $key => $lineSet) {
-                $rowNumberold= $lineSet->row+0;
+                $rowNumberold= $lineSet->row.'0';
 
                 DB::table('staff_sequences')
                     ->where('row', $lineSet->row)
