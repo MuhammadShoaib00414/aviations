@@ -80,7 +80,8 @@ class User extends Authenticatable
         'min_hours',
         'airport_id',
         'two_factor_code',
-        'two_factor_expires_at'
+        'two_factor_expires_at',
+        'fcm_token'
     ];
 
     /**
@@ -102,6 +103,26 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
     ];
+    
+    public function notificationSound()
+    {
+        return $this->belongsTo(NotificationSound::class);
+    }
+
+    public function devices()
+    {
+        return $this->hasMany(UserDevice::class);
+    }
+
+    public function favoriteFlights()
+    {
+        return $this->belongsToMany(\App\Models\Flight::class, 'favorite_flights')->withTimestamps();
+    }
+
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class, 'user_id', 'id');
+    }
     public function role()
     {
         return $this->hasOne(Role::class, 'name', 'type');
@@ -162,7 +183,4 @@ class User extends Authenticatable
 
         return date($settings['site_date_format'], strtotime($date));
     }
-
-
-
 }

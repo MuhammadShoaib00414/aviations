@@ -267,12 +267,14 @@
                     <th class="text-nowrap px-5 align-middle" colspan="4">Delay / Reason</th>
                     <th class="text-nowrap px-5 align-middle" colspan="6">PAX</th>
                     <th class="text-nowrap px-5 align-middle" colspan="2">UMNR</th>
+                    <th class="text-nowrap px-5 align-middle" colspan="2">MAAS</th>
+                    <th class="text-nowrap px-5 align-middle" colspan="2">VIP</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">No Of CKIN Counters</th>
                     <th class="text-nowrap px-5 align-middle" colspan="4">Cancelled</th>
                 <tr>
                     <th class="text-nowrap px-5 align-middle text-dark">DL Code</th>
                     <th class="text-nowrap px-5 align-middle text-dark">Minutes</th>
-                    <th class="text-nowrap px-5 align-middle">Total Delay MINs</th>
+                    <th class="text-nowrap px-0 align-middle">Total DL mins</th>
                     <th class="text-nowrap px-5 align-middle">Ind.Min</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
                     <th class="text-nowrap px-5 align-middle">INF</th>
@@ -282,9 +284,13 @@
                     <th class="text-nowrap px-5 align-middle">INF</th>
                     <th class="text-nowrap px-5 align-middle">IN</th>
                     <th class="text-nowrap px-5 align-middle">OUT</th>
+                    <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>
+                    <th class="text-nowrap px-5 align-middle">IN</th>
+                    <th class="text-nowrap px-5 align-middle">OUT</th>
                     <th class="text-nowrap px-5 align-middle">By</th>
                     <th class="text-nowrap px-5 align-middle">Date Time</th>
-                    <th class="text-nowrap px-5 align-middle">Received at</th>
+                    <th class="text-nowrap px-2 align-middle">Received at</th>
                     <th class="text-nowrap px-5 align-middle">Reason</th>
                 </tr>
                 </tr>
@@ -842,7 +848,14 @@
 
         function initializeDataTable() {
             dataTable = $('#BillingReportTable').DataTable({
-                dom: 'frtip', // Define the layout, but the buttons won't appear automatically
+                dom: 'frtip',
+                initComplete: function() {
+                    const $tableWrapper = $('#BillingReportTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                }, // Define the layout, but the buttons won't appear automatically
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Billing-Report",
@@ -921,7 +934,7 @@
                                 'No data available. Please adjust your filters.').show();
                             return []; // Return empty data
                         }
-                        $('#errorMessage').hide(); 
+                        $('#errorMessage').hide();
                         $('#tableContainer').show();
                         return json.data;
                     }
@@ -1077,6 +1090,22 @@
                         data: 'umnr_out_value',
                         name: 'UMNR_out'
                     }, // Baggage IN - PCs
+                    {
+                        data: 'Mass_value',
+                        name: 'MAAS'
+                    },
+                    {
+                        data: 'Mass_out_value',
+                        name: 'MAAS'
+                    },
+                    {
+                        data: 'VIP_value',
+                        name: 'VIP'
+                    },
+                    {
+                        data: 'VIP_out_value',
+                        name: 'VIP'
+                    },
                     {
                         data: 'No_Of_Ckin',
                         name: 'No_Of_Ckin'

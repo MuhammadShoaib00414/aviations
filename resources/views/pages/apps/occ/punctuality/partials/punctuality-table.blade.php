@@ -1,6 +1,6 @@
 <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
-<div class="data-table table-responsive  ">
-    <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+<div class="data-table table-responsive">
+    <table class="table dataTable no-footer mt-4 align-middle tableStandard">
         <thead>
         <tr>
             <th class="text-center align-middle text-nowrap px-5" colspan="2">Time</th>
@@ -9,45 +9,45 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-            <td>
-                <div class="colorBox w-60px h-20px bg-success"></div>
-            </td>
-            <td class="text-start">On-Time</td>
-            <td>12</td>
-            <td>52%</td>
-        </tr>
-        <tr>
-            <td>
-                <div class="colorBox w-60px h-20px bg-success bg-opacity-50"></div>
-            </td>
-            <td class="text-start">Within 15 mins</td>
-            <td>4</td>
-            <td>70%</td>
-        </tr>
-        <tr>
-            <td>
-                <div class="colorBox w-60px h-20px bg-danger bg-opacity-25"></div>
-            </td>
-            <td class="text-start">Within 30 mins</td>
-            <td>4</td>
-            <td>70%</td>
-        </tr>
-        <tr>
-            <td>
-                <div class="colorBox w-60px h-20px bg-danger bg-opacity-50"></div>
-            </td>
-            <td class="text-start">Within 60 mins</td>
-            <td>12</td>
-            <td>52%</td>
-        </tr>
-        <tr>
-            <td class="fw-bold text-start" colspan="2">
-                Total
-            </td>
-            <td>365</td>
-            <td>100%</td>
-        </tr>
+        @if(!empty($formattedData))
+
+                @php
+                    $colorMap = [
+                        'On-Time' => 'bg-success',
+                        'Within 15 mins' => 'bg-success bg-opacity-50',
+                        'Within 30 mins' => 'bg-danger bg-opacity-25',
+                        'Within 60 mins' => 'bg-danger bg-opacity-50',
+                        'Above 60 mins' => 'bg-danger bg-opacity-50'
+                    ];
+
+                    $totalCount = 0;
+                    $percentageCount = 0;
+                @endphp
+
+                @foreach ($formattedData as $row)
+                    @php
+                        $totalCount += $row['count'];
+                        $percentageCount += $row['percentage'];
+
+                    @endphp
+                    <tr>
+                        <td>
+                            <div
+                                class="colorBox w-60px h-20px {{ $colorMap[$row['time_category']] ?? 'bg-secondary' }}"></div>
+                        </td>
+                        <td class="text-start">{{ $row['time_category'] }}</td>
+                        <td>{{ $row['count'] }}</td>
+                        <td>{{ $row['percentage'] }}%</td>
+                    </tr>
+                @endforeach
+
+                        <tr>
+                            <td class="fw-bold text-start" colspan="2">Total</td>
+                            <td>{{ $totalCount }}</td>
+                            <td>{{$percentageCount}}%</td>
+                        </tr>
+
+            @endif
         </tbody>
     </table>
 </div>

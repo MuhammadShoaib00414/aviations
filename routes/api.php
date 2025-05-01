@@ -9,6 +9,8 @@ use App\Http\Controllers\Api\ScrapperController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\FlightPositionController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -19,6 +21,10 @@ use App\Http\Controllers\Admin\OrganizationController;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+Route::get('/sync-aircraft-data', [FlightPositionController::class, 'syncFromRemote']);
+
+Route::get('/sync-flight-position', [FlightPositionController::class, 'syncFlightPosition']);
+
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
@@ -32,7 +38,7 @@ Route::get('/staff-watch/get-airline-details', [StaffWatchController::class, 'ge
 Route::get('/staff-watch/get-employee-shift', [StaffWatchController::class, 'getEmployeeShift'])->name('getEmployeeShift');
 Route::get('/staff-watch/view-flight-details', [StaffWatchController::class, 'viewFlightDetails'])->name('viewFlightDetails');
 Route::get('/staff-watch/view-flight-staff-details', [StaffWatchController::class, 'viewFlightStaffDetails'])->name('viewFlightStaffDetails');
-Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
+Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup']);//->name('addNewFormPopup');
 Route::get('/staff-watch/ajax-get-range', [StaffWatchController::class, 'getTimelineData']);
 Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 
@@ -56,6 +62,9 @@ Route::post('/sequence-service-multi-assign', [StaffWatchController::class, 'seq
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
 Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
+Route::post('/flight-watch/flight-aware-job', [FlightWatchController::class, 'flightAwareJob'])->name('flightAwareJob');
+Route::post('/flight-watch/flight-rad-job', [FlightWatchController::class, 'flightRadarJob'])->name('flightRadarJob');
+Route::post('/flight-watch/flight-data-api-responses', [FlightWatchController::class, 'flightDataApiResponses'])->name('flightDataApiResponses');
 Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
 Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);

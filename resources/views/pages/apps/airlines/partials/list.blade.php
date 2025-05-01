@@ -9,8 +9,8 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
-
+{{--        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">--}}
+            <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.css" rel="stylesheet">
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -139,7 +139,7 @@
                             <input type="file" name="profile" id="secondFileInput" style="display: none;" />
                         </div>
                     </div>
-              
+
                 <div class="col-lg-6 col-sm-12">
                     <div class="row">
                         <div class="col">
@@ -155,7 +155,7 @@
                                 id="iata_form_label">IATA Form</label>
                         </div>
                         <div class="col" id="callsign_col">
-                            <label class="h-25px text-center BlueBg text-white py-1 mb-0 d-block min-w-100px"
+                            <label class="h-25px text-center BlueBg text-white py-1 mb-0 d-block min-w-125px"
                                 id="callsign_label">Callsign</label>
                         </div>
                     </div>
@@ -174,7 +174,7 @@
                         </div>
                         <div class="col" id="callsign_col_input">
                             <input type="text"
-                                class="input rounded-0 text-center bg-light py-1 mt-n2 h-25px min-w-100px"
+                                class="input rounded-0 text-center bg-light py-1 mt-n2 h-25px min-w-125px"
                                 name="callsign" id="callsign_data" value="{{ $airline_code->callsign }}"
                                 oninput="adjustWidth()">
                         </div>
@@ -184,7 +184,7 @@
                 <div class="col-lg-2 col-sm-6">
                     @can('Airline Setting')
                         @if ($mode === 'edit')
-                            <a href="{{ url('/airline_setting/' . $airline->id) }}"
+                            <a href="{{ url('/airline_setting/' . $airline->id) }}" target="_blank"
                                 class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
                                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-25px w-25px">
@@ -200,8 +200,7 @@
             </div>
 
             <div class="navigation mt-5 border-bottom-0">
-                <ul class="nav nav-tabs nav-line-tabs hidden-md-u justify-content-between" role="tablist">
-                    <div class="mx-0 d-flex">
+                <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                         @can('Airline Detail General')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
@@ -276,7 +275,7 @@
                         @can('Airline Detail Library')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 libraryTab"
-                                    href="{{ url('/airline-library/' . $airlineId) }}" aria-selected="false"
+                                    href="{{ url('/airline-library/' . $airlineId) }}" aria-selected="false" target="_blank"
                                     tabindex="-1">Library</a>
                             </li>
                         @endCan
@@ -288,8 +287,6 @@
                                     role="tab">Contact</a>
                             </li>
                         @endCan
-
-                    </div>
                 </ul>
 
             </div>
@@ -434,7 +431,9 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-        <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
+{{--        <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>--}}
+
+            <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.js"></script>
 
 
         <script>
@@ -538,10 +537,12 @@
                 function openModalWithCropper(imageSrc) {
                     imageToEdit.src = imageSrc;
                     $('#imageEditorModal').modal('show');
+
                     $('#imageEditorModal').on('shown.bs.modal', function() {
                         if (cropper) {
                             cropper.destroy();
                         }
+
                         cropper = new Cropper(imageToEdit, {
                             aspectRatio: NaN,
                             viewMode: 1,
@@ -555,6 +556,8 @@
                                 updatePreview();
                             }
                         });
+
+
 
                         attachButtonListeners();
                     });

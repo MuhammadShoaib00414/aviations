@@ -61,12 +61,17 @@ var KTSigninGeneral = function () {
                             // form.reset();
                             if (response.data.reply == 1) {
                                 window.location.href = '/choose-panel';
-                            } else if(response.data.reply == 2) {
+                            }else if (response.data.reply == 3) {
+                                window.location.href = response.data.redirect;
+                            }else if(response.data.reply == 2) {
                                 const redirectUrl = form.getAttribute('data-kt-redirect-url');
                                 if (redirectUrl) {
                                     location.href = redirectUrl;
                                 }
-                            } else {
+                            }else if (response.data.reply == 4) {
+                                const modal = new bootstrap.Modal(document.getElementById('unapprovedDeviceModal'));
+                                modal.show();
+                            }else {
                                 Swal.fire({
                                     text: response.data.msg,
                                     icon: "error",
@@ -77,24 +82,7 @@ var KTSigninGeneral = function () {
                                     }
                                 });
                             }
-                            // if (response.data == "dashboard") {
-                            //     window.location.href = '/dashboard';
-                            // } else if(response.data == "failed"){
-                            //     Swal.fire({
-                            //         text: "Validation failed.",
-                            //         icon: "error",
-                            //         buttonsStyling: false,
-                            //         confirmButtonText: "Ok, got it!",
-                            //         customClass: {
-                            //             confirmButton: "btn btn-primary"
-                            //         }
-                            //     });
-                            // } else {
-                            //     const redirectUrl = form.getAttribute('data-kt-redirect-url');
-                            //     if (redirectUrl) {
-                            //         location.href = redirectUrl;
-                            //     }
-                            // }
+
                         } else {
                             Swal.fire({
                                 text: "Sorry, the email or password is incorrect, please try again.",

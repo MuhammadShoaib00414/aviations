@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        License Approval
+        License/Approval
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
@@ -46,7 +46,7 @@
                     <button
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
-                        GSRM</button>
+                        {{$logo->company_name}}</button>
                 </li>
             @endcan
 
@@ -70,7 +70,7 @@
                         <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                Add New License Approval
+                                Add New License/Approval
                             </button>
                         </div>
                     @endcan
@@ -133,7 +133,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -194,7 +194,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -266,7 +266,7 @@
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive align-middle">
+            <div class="data-table">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airportTable">
                     <thead>
                         <tr>
@@ -294,7 +294,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -355,7 +355,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License Approval
+                            Add New License/Approval
                         </button>
                     </div>
                 @endcan
@@ -417,7 +417,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New License Approval
+                        Add New License/Approval
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -523,7 +523,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Edit License Approval
+                        Edit License/Approval
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -632,9 +632,9 @@
                 // Step 1: Open the "Airport" Tab First
                 const airportTabButton = document.querySelector('.nav-link.top-button[href="#tabairport"]');
                 if (airportTabButton && selectedAirport) {
-                    setTimeout(()=> {
+                    setTimeout(() => {
                         airportTabButton.click();
-                    },2000)
+                    }, 2000)
                 }
                 // Step 2: After Opening "Airport" Tab, Select the Correct IATA Tab
                 if (selectedAirport) {
@@ -650,8 +650,8 @@
             $(document).ready(function() {
                 $('#Airport_container').hide(); // Ensure it's hidden initially
                 $('#Airport_container2').hide(); // Ensure it's hidden initially
-$
-                $('#type',).change(function() {
+                $
+                $('#type', ).change(function() {
                     if ($(this).val() === 'airport') {
                         $('#Airport_container').addClass('d-flex').fadeIn();
                     } else {
@@ -660,8 +660,8 @@ $
                         });
                     }
                 });
-                
-                $('#edit_type',).change(function() {
+
+                $('#edit_type', ).change(function() {
                     if ($(this).val() === 'airport') {
                         $('#Airport_container2').addClass('d-flex').fadeIn();
                     } else {
@@ -696,6 +696,7 @@ $
                     templateSelection: formatAirportSelection,
                     closeOnSelect: false
                 });
+
                 function formatAirportOption(option) {
                     if (!option.id) {
                         return option.text;
@@ -877,6 +878,13 @@ $
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#licenceApprovalTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     fixedColumns: {
@@ -1016,6 +1024,13 @@ $
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]
                         ],
+                        initComplete: function() {
+                            const $tableWrapper = $('#airlineTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         dom: 'lfrtip',
                         buttons: [{
                                 extend: 'excelHtml5',
@@ -1163,6 +1178,18 @@ $
                     });
                 }
 
+                let isAirportTableInitialized = false;
+                $('body').on('shown.bs.tab', 'button[data-bs-toggle="tab"][href="#tabairport"]', function() {
+                    if (!isAirportTableInitialized) {
+                        isAirportTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#airportTable')) {
+                            $('#airportTable').DataTable().destroy();
+                        }
+                        console.log('initialize');
+                        loadAirportData('FRA');
+                    }
+                });
+
                 function loadAirportData(iataCode) {
                     $('#airportTable').DataTable().destroy();
                     // Show Airport Type Index
@@ -1170,8 +1197,16 @@ $
                         processing: true,
                         serverSide: false,
                         searching: true,
+                        scrollX: true,
                         enableExport: true,
                         paging: true,
+                        initComplete: function() {
+                            const $tableWrapper = $('#airportTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         buttons: [{
                                 extend: 'excelHtml5',
                                 title: () => "License-Approval",
@@ -1318,7 +1353,6 @@ $
                         // order: [[1, 'ASC']] // Initial sorting
                     });
                 }
-                loadAirportData('FRA');
 
                 // Handle tab click event
                 $('.subNav').on('click', function() {
@@ -1353,6 +1387,13 @@ $
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+                    initComplete: function() {
+                        const $tableWrapper = $('#otherTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "License-Approval",
@@ -1765,7 +1806,7 @@ $
                     });
                 });
 
-                // Edit License Approval
+                // Edit License/Approval
                 $(document).on('click', '.editLicense', function() {
                     var id = $(this).data('id');
                     $.ajax({
@@ -1892,7 +1933,7 @@ $
 
                 $(document).on('click', '.deleteLicense', function() {
                     var id = $(this).data('id');
-                    var result = confirm("Are you sure you want to delete this license approval?");
+                    var result = confirm("Are you sure you want to delete this license/approval?");
                     if (result) {
                         $.ajax({
                             url: '/license-approval/delete/' + id,

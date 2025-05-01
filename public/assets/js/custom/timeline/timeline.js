@@ -607,19 +607,19 @@ function startInterval() {
         clearInterval(intervalId);
     }
 
-    intervalId = setInterval(() => {
-        // $.ajax({
-        //     type: 'GET',
-        //     url: "/api/staff-watch/ajax-sequence-flag",
-        //     success: function(data) {
-        //         if(data == 1){
-        //             // var selectedDate = $('.dateFilter').val();
-        //             // customMethod(selectedDate);
-        //         }
-        //     }
-        // });
-                    customMethod();
-    }, 120000);// 3 minutes interval 120000
+    // intervalId = setInterval(() => {
+    //     // $.ajax({
+    //     //     type: 'GET',
+    //     //     url: "/api/staff-watch/ajax-sequence-flag",
+    //     //     success: function(data) {
+    //     //         if(data == 1){
+    //     //             // var selectedDate = $('.dateFilter').val();
+    //     //             // customMethod(selectedDate);
+    //     //         }
+    //     //     }
+    //     // });
+    //                 customMethod();
+    // }, 120000);// 3 minutes interval 120000
 }
 
 function updateTimeline () {
@@ -4222,6 +4222,7 @@ var clicking = false, clickingAndMove = false, doubleClicking = false;
  });*/
 
 $(document).on("click touchstart", ".timeline-event", function () {
+    return;
     var _this = $(this), flightHover = _this.find(".timeline-event-content>div");
     //flight_info_modal = $('#flight_info_modal');
 

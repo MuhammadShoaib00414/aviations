@@ -47,6 +47,10 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
                 'PAX_INF_in' => $item['pax_inf_actual'],
                 'UMNR_IN' => $item['umnr_out_value'],
                 'UMNR_OUT' => $item['umnr_value'],
+                'MAAS_IN' => $item['Mass_out_value'],
+                'MAAS_OUT' => $item['Mass_value'],            
+                'VIP_IN' => $item['VIP_out_value'],
+                'VIP_OUT' => $item['VIP_value'],
                 'CKIN Counters' => $item['No_Of_Ckin'],
                 'Cancelled By' => $item['cancel_by_name'],
                 'DateTime' => $item['cancellation_received_at'],
@@ -76,6 +80,8 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
                 'Delay / Reason', '', '', '', // Grouped header spanning 4 columns
                 'PAX', '', '', '', '', '', // Grouped header spanning 6 columns
                 'UMNR', '', // Grouped header spanning 2 columns
+                'MAAS', '', // Grouped header spanning 2 columns
+                'VIP', '', // Grouped header spanning 2 columns
                 'No Of CKIN Counters',
                 'Cancelled', '', '', '' // Grouped header spanning 4 columns
             ],
@@ -83,7 +89,7 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
                 '', '', '', '', '', '', '', '', '', '', '', '', '', 
                 'DL Code', 'Minutes', 'Total Delay MINs', 'Ind.Min', 
                 'IN', 'INF', 'TRA', 'INF', 'OUT', 'INF', 
-                'IN', 'OUT', 
+                'IN', 'OUT', 'IN', 'OUT', 'IN', 'OUT', 
                 '', 
                 'By', 'Date Time', 'Received at', 'Reason'
             ]
@@ -95,10 +101,12 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
         $sheet->mergeCells('N1:Q1'); 
         $sheet->mergeCells('R1:W1'); 
         $sheet->mergeCells('X1:Y1'); 
-        $sheet->mergeCells('Z1:AC1'); 
+        $sheet->mergeCells('Z1:AA1'); 
+        $sheet->mergeCells('AB1:AC1'); 
+        $sheet->mergeCells('AE1:AH1'); 
 
         
-        $mergedHeaders = ['N1:Q1', 'R1:W1', 'X1:Y1', 'Z1:AD1'];
+        $mergedHeaders = ['N1:Q1', 'R1:W1', 'X1:Y1', 'Z1:AH1'];
         foreach ($mergedHeaders as $range) {
             $sheet->getStyle($range)->applyFromArray([
                 'font' => [
@@ -112,6 +120,11 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
             ]);
         }
 
+        $sheet->getStyle('N3:N1000')->applyFromArray([
+            'font' => [
+                'color' => ['rgb' => 'FF0000'], // Set font color to red
+            ],
+        ]);
         
         $sheet->getStyle('A1:M1')->applyFromArray([
             'font' => [
@@ -124,7 +137,7 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
 
-        $sheet->getStyle('A2:AD2')->applyFromArray([
+        $sheet->getStyle('A2:AH2')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'size' => 11,
@@ -135,7 +148,7 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
        
-        $dataRange = 'A1:AD1000'; 
+        $dataRange = 'A1:AH1000'; 
         $sheet->getStyle($dataRange)->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -145,13 +158,7 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
 
-        $sheet->getStyle('N3:N1000')->applyFromArray([
-            'font' => [
-                'color' => ['rgb' => 'FF0000'], // Set font color to red
-            ],
-        ]);
-
-        $headingsRange = 'A2:AD2';
+        $headingsRange = 'A2:AH2';
         $sheet->getStyle($headingsRange)->applyFromArray([
             'borders' => [
                 'bottom' => [
@@ -161,10 +168,9 @@ class SingleAirlineSheet1 implements FromCollection, WithTitle, WithHeadings, Wi
             ],
         ]);
 
-
         $sheet->getStyle('J')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
         $sheet->getStyle('Q')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-
+        
         return [];
     }
 

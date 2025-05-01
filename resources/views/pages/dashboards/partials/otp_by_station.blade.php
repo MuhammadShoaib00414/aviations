@@ -1,10 +1,13 @@
 <div class="card card-flush">
     <!--begin::Header-->
-    <div class="card-header pt-5">
+    <div class="card-header pt-7 px-5">
         <!--begin::Title-->
-        <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bold text-dark me-0">OTP By Station</span>
-            <span class="text-gray-400 mt-1 fw-semibold fs-6" id="totalFlightsByStation"> </span>
+        <h3 class="d-flex align-items-start justify-content-between w-100">
+            <div>
+                <p class="card-label fw-bold text-dark me-0">OTP By Station</p>
+                <p class="text-gray-400 mt-1 fw-semibold fs-6" id="totalFlightsByStation"> </p>
+            </div>
+            <span class="text-gray-500 mt-1 fw-semibold fs-7" id="flightDateRange"></span>
         </h3>
         <!--end::Title-->
     </div>
@@ -14,26 +17,26 @@
 
         <div class="row">
             <div class="col px-0">
-                <h4 class="ps-9">On-Time</h4>
+                <h4 class="ps-5">On-Time</h4>
                 <div id="kt_charts_widget_38chart" class="h-150px w-325px">
                 </div>
 
             </div>
             <div class="col px-0">
-                <h4 class="ps-9">Within 30 min</h4>
+                <h4 class="ps-5">Within 30 min</h4>
                 <div id="kt_charts_widget_38chart_2" class="h-150px w-325px">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col px-0">
-                <h4 class="ps-9">Within 15 min</h4>
+                <h4 class="ps-5">Within 15 min</h4>
                 <div id="kt_charts_widget_38chart_1" class="h-150px w-325px">
                 </div>
 
             </div>
             <div class="col px-0">
-                <h4 class="ps-9">Above 1 hr</h4>
+                <h4 class="ps-5">Above 1 hr</h4>
                 <div id="kt_charts_widget_38chart_3" class="h-150px w-325px">
                 </div>
             </div>

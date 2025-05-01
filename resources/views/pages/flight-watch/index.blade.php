@@ -474,7 +474,11 @@
                         success: function(data) {
                             if (data.status == false) {
                                 if (data.error_code == "error_exception") {
-                                    toastr.error("", data.message, "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Error', data.message);
+                                    } else {
+                                        toastr.error("", data.message, "");
+                                    }
                                 } else {
                                     $("#error_" + data.error_code).html(data.message);
                                 }
@@ -483,7 +487,11 @@
                                 $("#pairedFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
                                 // my_method(flight_datetime)
-                                toastr.success("", data.message, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('success', 'Success',data.message);
+                                } else {
+                                    toastr.success("", data.message, "");
+                                }
                                 $(".pairedFlightSubmitBtn").removeAttr('disabled');
                                 $(".pairedFlightSubmitBtn").text('Submit');
                             }
@@ -492,7 +500,11 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr
                                 .responseJSON.message : "Failed to paired flights.";
-                            toastr.error("", errorMessage, "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', errorMessage);
+                            } else {
+                                toastr.error("", errorMessage, "");
+                            }
                             $(".pairedFlightSubmitBtn").removeAttr('disabled');
                             $(".pairedFlightSubmitBtn").text('Submit');
                         }
@@ -550,7 +562,11 @@
                         success: function(data) {
                             if (data.status == false) {
                                 if (data.error_code == "error_exception") {
-                                    toastr.error("", data.message, "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Error', data.message);
+                                    } else {
+                                        toastr.error("", data.message, "");
+                                    }
                                 } else {
                                     $("#error_" + data.error_code).html(data.message);
                                 }
@@ -559,7 +575,11 @@
                                 $("#pairedFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
                                 // my_method(flight_datetime)
-                                toastr.success("", data.message, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('success', 'Success', data.message);
+                                } else {
+                                    toastr.success("", data.message, "");
+                                }
                             }
                             $(".unPairedFlightSubmitBtn").removeAttr('disabled');
                             $(".unPairedFlightSubmitBtn").text('Submit');
@@ -568,7 +588,11 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr
                                 .responseJSON.message : "Failed to un-paired flights.";
-                            toastr.error("", errorMessage, "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', errorMessage);
+                            } else {
+                                toastr.error("", errorMessage, "");
+                            }
                             $(".unPairedFlightSubmitBtn").removeAttr('disabled');
                             $(".unPairedFlightSubmitBtn").text('Submit');
                         }
@@ -604,12 +628,20 @@
                             var merge_flight_id = $("#m_merge_flight_id_main").val()??'';
                             mergeFlightMessages(merge_flight_id);
                         } else {
-                            toastr.error("", "No flight found.", "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Failed', "No flight found.");
+                            } else {
+                                toastr.error("", "No flight found.", "");
+                            }
                         }
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to load Merge flight form ";
-                        toastr.error("", errorMessage, "");
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("", errorMessage, "");
+                        }
                     }
                 });
             });
@@ -658,7 +690,11 @@
                         success: function(data) {
                             if (data.status == false) {
                                 if (data.error_code == "error_exception") {
-                                    toastr.error("", data.message, "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Error', data.message);
+                                    } else {
+                                        toastr.error("", data.message, "");
+                                    }
                                 } else {
                                     $("#error_" + data.error_code).html(data.message);
                                 }
@@ -666,15 +702,22 @@
                                 $("#mergeFlightPopupModal").modal('hide');
                                 $("#mergeFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
-                                // my_method(flight_datetime)
-                                toastr.success("", data.message, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('success', 'Success', data.message);
+                                } else {
+                                    toastr.success("", data.message, "");
+                                }
                             }
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr
                                 .responseJSON.message : "Failed to merge flights.";
-                            toastr.error("", errorMessage, "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', errorMessage);
+                            } else {
+                                toastr.error("", errorMessage, "");
+                            }
                         }
                     });
                 }
@@ -704,7 +747,11 @@
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
-                        toastr.error("", errorMessage, "");
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("", errorMessage, "");
+                        }
                     }
                 });
             });
@@ -733,7 +780,11 @@
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
-                            toastr.error("", errorMessage, "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', errorMessage);
+                            } else {
+                                toastr.error("", errorMessage, "");
+                            }
                         }
                     });
                 }
@@ -951,7 +1002,11 @@
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
                             }
                         });
                     } else if(key === "cancel") {
@@ -995,7 +1050,11 @@
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
                             }
                         });
 
@@ -1021,7 +1080,11 @@
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
                             }
                         });
                     } else if(key === "edit") {
@@ -1045,12 +1108,20 @@
                                     });
                                     initDateTimePicker();
                                 } else {
-                                    toastr.error("", "No flight found.", "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Failed', "No flight found.");
+                                    } else {
+                                        toastr.error("", "No flight found.", "");
+                                    }
                                 }
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
                             }
                         });
                     } else if(key === "merge") {
@@ -1077,12 +1148,20 @@
                                     var merge_flight_id = $("#m_merge_flight_id_main").val()??'';
                                     mergeFlightMessages(merge_flight_id);
                                 } else {
-                                    toastr.error("", "No flight found.", "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Failed', "No flight found.");
+                                    } else {
+                                        toastr.error("", "No flight found.", "");
+                                    }
                                 }
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to load Merge flight form ";
-                                toastr.error("", errorMessage, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
                             }
                         });
                     } else if(key == "paired") {
@@ -1108,12 +1187,20 @@
                                         timepicker:false
                                     });
                                 } else {
-                                    toastr.error("", "No flight found.", "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Failed', "No flight found.");
+                                    } else {
+                                        toastr.error("", "No flight found.", "");
+                                    }
                                 }
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to load Merge flight form ";
-                                toastr.error("", errorMessage, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
                             }
                         });
                     }
@@ -1163,7 +1250,11 @@
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("", errorMessage, "");
+                        }
                     }
                 });
             })
@@ -1216,7 +1307,11 @@
                     success: function(data) {
                         if (data.status == false) {
                             if (data.error_code == "error_exception") {
-                                toastr.error("", data.message, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', data.message);
+                                } else {
+                                    toastr.error("", data.message, "");
+                                }
                             } else {
                                 $("#error_note_1").text(data.message);
                             }
@@ -1228,13 +1323,20 @@
                             jQuery('.flighInfoHtmlContent2').show();
 
                             customMethod(date)
-                            // my_method(date)
-                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('success', 'Success', data.message);
+                            } else {
+                                toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                            }
                         }
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to remove Flight ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
                     }
                 });
             });
@@ -1303,7 +1405,11 @@
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("", errorMessage, "");
+                        }
                     }
                 });
             });
@@ -1360,7 +1466,11 @@
                     success: function(data) {
                         if (data.status == false) {
                             if (data.error_code == "error_exception") {
-                                toastr.error("", data.message, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Error', data.message);
+                                } else {
+                                    toastr.error("", data.message, "");
+                                }
                             } else {
                                 $("#error_note_1").text(data.message);
                             }
@@ -1373,13 +1483,20 @@
                             $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
 
                             customMethod(date)
-                            // my_method(date)
-                            toastr.success("", data.message, MESSAGE_SUCCESS);
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('success', 'Success', data.message);
+                            } else {
+                                toastr.success("", data.message, MESSAGE_SUCCESS);
+                            }
                         }
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to cancel Flight ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
                     }
                 });
             });
@@ -1401,7 +1518,11 @@
                             user_email: "{{ auth()->user()->email }}"
                         },
                         success: function(data) {
-                            toastr.success("", "Manual  Entry Added !", "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('success', 'Success', "Manual  Entry Added !");
+                            } else {
+                                toastr.success("", "Manual  Entry Added !", "");
+                            }
                             var selected_date = $(".dateFilter").val();
                             // var startDate = timeline.start;
                             // var day = startDate.getDate();
@@ -1416,7 +1537,11 @@
                         }
                     });
                 } else {
-                    toastr.error("", "Please provide Message!", "");
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Failed', "Please provide Message!");
+                    } else {
+                        toastr.error("", "Please provide Message!", "");
+                    }
                 }
                 $(this).removeAttr('disabled');
                 $(this).html('Submit');
@@ -1497,7 +1622,11 @@
                         success: function(data) {
                             if (data.status == false) {
                                 if (data.error_code == "error_exception") {
-                                    toastr.error("", data.message, "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Failed', data.message);
+                                    } else {
+                                        toastr.error("", data.message, "");
+                                    }
                                 } else {
                                     $("#error_" + data.error_code).html(data.message);
                                 }
@@ -1505,15 +1634,22 @@
                                 $("#addNewFlightModalMain").modal('hide');
                                 $("#manualCreatedFormMain")[0].reset();
                                 customMethod(flight_datetime)
-                                // my_method(flight_datetime)
-                                toastr.success("", data.message, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('success', 'Success', data.message);
+                                } else {
+                                    toastr.success("", data.message, "");
+                                }
                             }
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr
                                 .responseJSON.message : "Failed to add Flight No ";
-                            toastr.error("", errorMessage, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Failed', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
                         }
                     });
                 }
@@ -1559,7 +1695,11 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr
                                 .responseJSON.message : "Failed to add Flight No ";
-                            toastr.error("", errorMessage, "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', errorMessage);
+                            } else {
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
                         }
                     });
                 }
@@ -1600,7 +1740,11 @@
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr
                                 .responseJSON.message : "Failed to update Flight No ";
-                            toastr.error("", errorMessage, "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Error', errorMessage);
+                            } else {
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
                         }
                     });
                 }
@@ -1670,7 +1814,11 @@
                         success: function(data) {
                             if (data.status == false) {
                                 if (data.error_code == "error_exception") {
-                                    toastr.error("", data.message, "");
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Failed', data.message);
+                                    } else {
+                                        toastr.error("", data.message, "");
+                                    }
                                 } else {
                                     $("#error_" + data.error_code).html(data.message);
                                 }
@@ -1678,15 +1826,22 @@
                                 $("#editFlightPopupFormModal").modal('hide');
                                 $("#editFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
-                                // my_method(flight_datetime)
-                                toastr.success("", data.message, "");
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('success', 'Success', data.message);
+                                } else {
+                                    toastr.success("", data.message, "");
+                                }
                             }
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
                                 xhr
                                 .responseJSON.message : "Failed to add Flight No ";
-                            toastr.error("", errorMessage, "");
+                            if (typeof renderFlasher === 'function') {
+                                renderFlasher('error', 'Failed', errorMessage);
+                            } else {
+                                toastr.error("", errorMessage, "");
+                            }
                         }
                     });
                 }

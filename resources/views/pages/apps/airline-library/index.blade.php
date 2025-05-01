@@ -2,7 +2,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
     @section('title')
-        Airline Settings
+        Airline Library Settings
     @endsection
 
     <div id="flash-message-container">
@@ -13,7 +13,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-175px">Airline Settings</a></li>
+                <li><a href="#" class="secondStep w-250px">Airline Library Settings</a></li>
             </ul>
         </div>
     </div>

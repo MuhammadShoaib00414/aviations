@@ -2,19 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
+use DB;
 use App\Models\Admin\Flight;
+use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
-use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Aircraft;
-use App\Models\Admin\AircraftType;
-use Illuminate\Support\Facades\Validator;
-use DB;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Carbon;
+use App\Models\Admin\AircraftType;
+use App\Models\Admin\FlightNumber;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 
 class FlightController extends Controller
 {
@@ -57,7 +58,8 @@ class FlightController extends Controller
             $this->applyDateFilters($query, $request);
 
             // Optimized ordering
-            $query->orderBy('scheduled_departure_time')
+            $query
+            ->orderBy('scheduled_departure_time')
                 ->select([
                     'id',
                     'airline_id',
@@ -107,7 +109,10 @@ class FlightController extends Controller
                 ->addColumn('eta', fn($row) => isset($row->eta) ? Carbon::parse($row->eta)->format('Y-m-d H:i') : '-')
                 ->addColumn('tdn', fn($row) => isset($row->tdn) ? Carbon::parse($row->tdn)->format('Y-m-d H:i') : '-')
                 ->addColumn('ata', fn($row) => isset($row->ata) ? Carbon::parse($row->ata)->format('Y-m-d H:i') : '-')
-                ->addColumn('flight', fn($row) => $row->flight_info)
+                ->addColumn('flight', function ($row) {
+                    $flight_number = $row->flight_info ?? '-';
+                    return '<a href="' . url('/flight-tracker-history/' . $row->id) . '" target="_blank">' . e($flight_number) . '</a>';
+                })               
                 ->addColumn('svc_type', fn($row) => '-')
                 ->addColumn('departure', fn($row) => optional($row->departureAirport)->iata_code ?? '-')
                 ->addColumn('arrival', fn($row) => optional($row->arrivalAirport)->iata_code ?? '-')
@@ -124,7 +129,7 @@ class FlightController extends Controller
                 ->addColumn('schedule', fn($row) => '-')
                 ->addColumn('created_by_user', fn($row) => optional($row->createdBy)->name ?? '-')
                 ->addColumn('created_at', fn($row) => $row->created_at ?? '-')
-                ->rawColumns(['sel', 'messages', 'actions'])
+                ->rawColumns(['sel', 'messages', 'flight' ,'actions'])
                 ->make(true);
         }
 
@@ -766,7 +771,15 @@ class FlightController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($msg, true, '');
+
+            // return ajax_form_response($msg, true, '');
+            Flasher::addSuccess("Flight update successfully.");
+
+            return response()->json([
+                'status' => true,
+                'message' => $msg,
+                'flasher' => Flasher::render(),
+            ]);
         } else {
             DB::rollback();
             return ajax_form_response($msg, false, 'error_exception');

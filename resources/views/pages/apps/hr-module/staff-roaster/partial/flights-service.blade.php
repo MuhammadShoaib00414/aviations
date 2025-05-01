@@ -129,9 +129,7 @@
                                                     <select name="service_{{ $service->id }}_users[]" multiple
                                                         class="input rounded multiselect h-20px" data-flight-id="{{ $flight->id }}"
                                                         data-service-id="{{ $service->id }}" data-airport-id="{{ $airportId }}"
-                                                       
-
-                                                         required>
+                                                        required>
                                                         <!-- AJAX will populate options here -->
                                                         
                                                     </select>
@@ -158,25 +156,14 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-
-        // @if(isset($departureCombinedData) && !$departureCombinedData->isEmpty())
-            //     let nextPageUrl = "{{ $departureFlights->nextPageUrl() }}"; // Get the next page URL from the paginated data
-        // @else
-            //     let nextPageUrl = $('#paginateData').val();
-        // @endif
-
-        // Infinite Scroll Handler
-        // window.onscroll = function () {
-        //     console.log('a', window.innerHeight + window.scrollY);
-        //     console.log('b', document.body.offsetHeight);
-        //     console.log('c', $('#paginateData').val());
-        //     var nextPageUrl = $('#paginateData').val();
-        //     if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
-        //         if (nextPageUrl) {
-        //             loadMoreFlights(nextPageUrl);
-        //         }
-        //     }
-        // };
+        $(document).ready(function() {
+            // Initialize all multiselect elements on page load
+            $('.multiselect').multiselect({
+                columns: 1,
+                search: true,
+                selectAll: true
+            });
+        });
 
         function loadMoreFlights(url) {
             console.log("Loading next flights from URL: ", url); // Check URL before the request is made
@@ -203,24 +190,24 @@
                 }
             });
         }
-
-
     </script>
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             // Get all select elements with the class 'service-employee-select'
             const serviceSelectElements = document.querySelectorAll('.service-employee-select');
-
+             console.log('serviceSelectElements', serviceSelectElements);
             // Iterate over each select element and populate the employee options
             serviceSelectElements.forEach(function (selectElement) {
                 const serviceId = selectElement.getAttribute('data-service-id'); // Get the service ID
+                console.log('serviceId', serviceId);
                 populateEmployeeOptions(selectElement, serviceId); // Call the function to append options
             });
         });
 
         // Function to append employee options to the select element
         function populateEmployeeOptions(selectElement, serviceId) {
+            console
             // Iterate over the employees data
             employeesData.forEach(function (employee) {
                 // Create an option element
@@ -385,10 +372,10 @@
                 let airportId = selectElement.data('airport-id');
                 let airline_ids = $('#airline_ids').val().split(','); // Fetch from hidden input field
 
-console.log('flightId', flightId);
-console.log('serviceId', serviceId);
-console.log('airportId', airportId);
-console.log('airline_ids', airline_ids);
+                console.log('flightId', flightId);
+                console.log('serviceId', serviceId);
+                console.log('airportId', airportId);
+                console.log('airline_ids', airline_ids);
 
                 // Check if options are already loaded
                 if (selectElement.children('option').length === 0) {
@@ -404,7 +391,11 @@ console.log('airline_ids', airline_ids);
                             airport_id: airportId,
                             airline_ids: airline_ids,
                         },
+                        beforeSend: function() {
+                            console.log('Sending AJAX request to fetch employees');
+                        },
                         success: function (response) {
+                            console.log('Received response:', response);
                             if (response.success) {
                                 let employees = response.employees;
                                 // Prepare an array for options

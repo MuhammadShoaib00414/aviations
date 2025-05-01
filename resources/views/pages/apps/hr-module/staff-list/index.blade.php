@@ -48,11 +48,6 @@
             display: flex;
             gap: 15px;
         }
-
-        .staffListTable a {
-            color: black
-        }
-
         .tableStandard td {
             padding: 3px 8px !important;
         }
@@ -144,13 +139,6 @@
 </x-default-layout>
 
 <script src="{{ asset('hrm/assets/js/plugins/simple-datatables.js') }}"></script>
-{{-- <script>
-    const dataTable = new simpleDatatables.DataTable("#kt_table_handling_airports");
-</script> --}}
-
-
-
-
 <script>
     $(document).ready(function() {
         // Handle the search functionality

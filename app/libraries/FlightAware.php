@@ -11,7 +11,7 @@ class FlightAware
 
     public function __construct()
     {
-        $this->apiKey   = 'GXculeq2YJThtdzyIfA5A7hSVNHFNdRk';
+        $this->apiKey   = config('settings.fa_api_calls.FA_KEY');
         $this->baseUrl  = 'https://aeroapi.flightaware.com/aeroapi/';
     }
 

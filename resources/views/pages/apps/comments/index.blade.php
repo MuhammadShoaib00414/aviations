@@ -2,16 +2,17 @@
     @section('title')
         Comments
     @endsection
-<style>
-.red-row {
-    background-color: red !important;
-    color: red !important;
-}
-.green-row {
-    background-color: green !important;
-    color: green !important;
-}
-</style>
+    <style>
+        .red-row {
+            background-color: red !important;
+            color: red !important;
+        }
+
+        .green-row {
+            background-color: green !important;
+            color: green !important;
+        }
+    </style>
 
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -100,52 +101,52 @@
         </div>
         <div class="col ">
             <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Export
-                    </button>
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                        </div>
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
     <!-- Device Data Table -->
     <div class="data-table table-responsive">
-<table class="table dataTable no-footer mt-4 tableStandard" id="commentsTable">
-    <thead>
-        <tr>
-            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-            <th class="text-center align-middle text-nowrap px-5">Module</th>
-            <th class="text-center align-middle text-nowrap px-5">Date</th>
-            <th class="text-center align-middle text-nowrap px-5 w-25">Comment</th>
-            <th class="text-center align-middle text-nowrap px-5">Resource</th>
-            <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-            <th class="text-center align-middle text-nowrap px-5">Document</th>
-            <th class="text-center align-middle text-nowrap px-5">Deadline</th>
-            <th class="text-center align-middle text-nowrap px-5">Done On</th>
-            <th class="text-center align-middle text-nowrap px-5">Status</th>
-            <th class="text-center align-middle text-nowrap px-5">Action</th>
-        </tr>
-    </thead>
-</table>
+        <table class="table dataTable no-footer mt-4 tableStandard" id="commentsTable">
+            <thead>
+                <tr>
+                    <th class="text-center align-middle text-nowrap px-5 ">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">Module</th>
+                    <th class="text-center align-middle text-nowrap px-5">Date</th>
+                    <th class="text-center align-middle text-nowrap px-5">Comment</th>
+                    <th class="text-center align-middle text-nowrap px-5">Resource</th>
+                    <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                    <th class="text-center align-middle text-nowrap px-5">Document</th>
+                    <th class="text-center align-middle text-nowrap px-5">Deadline</th>
+                    <th class="text-center align-middle text-nowrap px-5">Done On</th>
+                    <th class="text-center align-middle text-nowrap px-5">Status</th>
+                    <th class="text-center align-middle text-nowrap px-5">Action</th>
+                </tr>
+            </thead>
+        </table>
     </div>
     <div class="card mt-4 p-5">
         <h4>Documents View</h4>
@@ -159,7 +160,7 @@
                 </div>
                 <div class="modal-body">
                     <img id="documentImage" src="" alt="Document" class="img-fluid">
-                    <p id="documentComment" class="text-muted"></p> 
+                    <p id="documentComment" class="text-muted"></p>
                 </div>
                 <div class="modal-footer">
 
@@ -190,8 +191,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Modules</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                    class="input rounded" value="" name="modules">     
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="modules">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -325,7 +326,7 @@
                 const formData = new FormData(form);
 
                 const commentId = $('#commentId')
-            .val(); // Check for comment ID (to distinguish between create and update)
+                    .val(); // Check for comment ID (to distinguish between create and update)
                 const url = commentId ? `/comments-assign/${commentId}` : '/comments-assign';
                 const method = commentId ? 'POST' : 'POST'; // Always use POST, add _method for PUT
 
@@ -365,7 +366,7 @@
                             // Handle validation errors
                             if (errors.comment) {
                                 $('#commentError').text(errors.comment[
-                                0]); // Example error handling for 'comment'
+                                    0]); // Example error handling for 'comment'
                             }
                             Swal.fire({
                                 icon: 'error',
@@ -417,9 +418,9 @@
 
 
         $('#commentsTable').on('change', '.statusDropdown, .resourceDropdown, .assignedDropdown', function() {
-    const id = $(this).data('id');  // Get row ID
-    const fieldName = $(this).attr('name'); // Determine which field is being updated
-    const value = $(this).val();  // Get selected value
+            const id = $(this).data('id'); // Get row ID
+            const fieldName = $(this).attr('name'); // Determine which field is being updated
+            const value = $(this).val(); // Get selected value
 
             // Send AJAX request to update the status
             $.ajax({
@@ -578,7 +579,7 @@
                 ajax: function(data, callback) {
                     // Get filter values
                     var resource = $('#resourceFilter')
-                .val(); // Assuming you have an id for this filter
+                        .val(); // Assuming you have an id for this filter
                     var status = $('#statusFilter').val(); // Assuming you have an id for this filter
                     var fromDate = $('#fromDate').val(); // Assuming you have an id for this filter
                     var toDate = $('#toDate').val(); // Assuming you have an id for this filter
@@ -600,18 +601,18 @@
                         }
                     });
                 },
-                columns: [ {
-        data: null, // No direct data source
-        name: 'index',
-        render: function(data, type, row, meta) {
-            return meta.row + 1; // meta.row starts from 0, so add 1
-        }
-    },
-    {
+                columns: [{
+                        data: null, // No direct data source
+                        name: 'index',
+                        render: function(data, type, row, meta) {
+                            return meta.row + 1; // meta.row starts from 0, so add 1
+                        }
+                    },
+                    {
                         data: 'module',
                         name: 'module'
                     },
-    {
+                    {
                         data: 'date',
                         name: 'date'
                     },
@@ -619,10 +620,10 @@
                         data: 'comment',
                         name: 'comment',
                         render: function(data, type, row) {
-        return `<p class="text-wrap m-0"  style="white-space: normal; width:350px;">${data}</p>`;
-    },
+                            return `<p class="text-wrap m-0"  style="white-space: normal; width:350px;">${data}</p>`;
+                        },
                         // class: 'text-wrap',
-                       
+
                     },
                     {
                         data: 'resource_name',
@@ -646,11 +647,11 @@
         `;
                         },
                         defaultContent: ''
-                    },             
+                    },
                     {
                         data: 'assigned_by',
                         name: 'assigned_by',
-                        render: function (data, type, row) {
+                        render: function(data, type, row) {
                             return `
                             <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
                             <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
@@ -659,7 +660,7 @@
                             </select>
                             `;
                         }
-                    },    
+                    },
 
                     {
                         data: 'document',
@@ -701,7 +702,7 @@
         `;
                         },
                         defaultContent: ''
-                    }, 
+                    },
                     {
                         data: 'action',
                         name: 'action',
@@ -725,33 +726,42 @@
                     }
                 ],
                 createdRow: function(row, data, dataIndex) {
-            // Debugging: Log the deadline and status values
-            console.log('Deadline:', data.deadline, 'Status:', data.status);
+                    // Debugging: Log the deadline and status values
+                    console.log('Deadline:', data.deadline, 'Status:', data.status);
 
-            // Get the current date (without time)
-            var currentDate = new Date();
-            currentDate.setHours(0, 0, 0, 0); // Set time to midnight to ignore time differences
+                    // Get the current date (without time)
+                    var currentDate = new Date();
+                    currentDate.setHours(0, 0, 0, 0); // Set time to midnight to ignore time differences
 
-            // Parse the deadline date from the data
-            var deadlineDate = new Date(data.deadline);
-            deadlineDate.setHours(0, 0, 0, 0); // Set time to midnight to ignore time differences
+                    // Parse the deadline date from the data
+                    var deadlineDate = new Date(data.deadline);
+                    deadlineDate.setHours(0, 0, 0,
+                    0); // Set time to midnight to ignore time differences
 
-            // Debugging: Log the parsed dates
-            console.log('Current Date:', currentDate, 'Deadline Date:', deadlineDate);
+                    // Debugging: Log the parsed dates
+                    console.log('Current Date:', currentDate, 'Deadline Date:', deadlineDate);
 
-            // Check if the deadline is older than the current date and status is either "Pending" or "In process"
-            if (deadlineDate < currentDate && (data.status === 'Pending' || data.status === 'In process')) {
-                $(row).addClass('red-row');
-                // console.log('Row colored red:', row); 
-            }
-            if (data.status === 'Done') {
-             $(row).addClass('green-row');
-            }
+                    // Check if the deadline is older than the current date and status is either "Pending" or "In process"
+                    if (deadlineDate < currentDate && (data.status === 'Pending' || data.status ===
+                            'In process')) {
+                        $(row).addClass('red-row');
+                        // console.log('Row colored red:', row);
+                    }
+                    if (data.status === 'Done') {
+                        $(row).addClass('green-row');
+                    }
 
-        }
+                },
+                initComplete: function() {
+                    const $tableWrapper = $('#commentsTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                }
             });
-      // Export to CSV
-      $('.exportCsv').on('click', function() {
+            // Export to CSV
+            $('.exportCsv').on('click', function() {
                 Comments.button('.buttons-csv').trigger(); // Trigger CSV export
             });
 
@@ -863,7 +873,7 @@
                                 text: response.message,
                             });
                             $('#commentsTable').DataTable().ajax
-                        .reload(); // Reload the DataTable
+                                .reload(); // Reload the DataTable
                         },
                         error: function(xhr) {
                             alert('Error: Unable to delete the asset.');

@@ -104,6 +104,34 @@
 
 @push('scripts')
 <script>
+               $(document).on('submit', '#updateAirportForm', function(e) {
+                e.preventDefault(); // Prevent default form submission
+
+                var url = $(this).attr('action');
+                var form_data = $(this).serialize();
+
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: form_data,
+                    success: function(response) {
+                        // window.location.reload();
+
+                        if (response.success) {
+                            $("#editAirportModal").modal('hide');
+                            $('#updateAirportForm')[0].reset();
+                            $('#flash-message-container').html(response.flasher);
+                            // allAirportTable.ajax.reload();
+                        }
+                        window.location.href = "/admin/airports";
+
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                        $('#flash-message-container').html(response.flasher);
+                    }
+                });
+            })
 
     $(document).ready(function(){
         $(document).on('change','#ahaSwitch',function(){
@@ -185,7 +213,6 @@
             if($('.terminals3').length > 1){
                 $('.t-lable').closest('col-sm-12').addClass('d-flex');
                 $('.t-lable').removeClass('w-175px');
-                $('.t-lable').addClass('w-183px');
                 $('.removeTerminal3').css('display','block');
             }
         });
@@ -195,12 +222,13 @@
             $(this).closest('.row').remove();
             if($('.terminals3').length < 2){
                 $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');
-                $('.t-lable').removeClass('w-183px');
                 $('.t-lable').addClass('w-175px');
                 $('.removeTerminal3').css('display','none');
             }
         });
     });
+
+
 </script>
 @endpush
 </x-default-layout>

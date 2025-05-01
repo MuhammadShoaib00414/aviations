@@ -65,18 +65,26 @@
 		@include('partials/theme-mode/__menu')
 	</div>
     <div class="menu-item px-5 my-1">
-        <a href="#" class="menu-link px-5">Account Settings</a>
+        <a href="{{ route('account.setting')}}" class="menu-link px-5">Account Settings</a>
     </div>
     <div class="menu-item px-5">
-        <a class="button-ajax menu-link px-5" href="#" data-action="{{ route('logout') }}" data-method="post" data-csrf="{{ csrf_token() }}" data-reload="true">
+        <a class="button-ajax menu-link px-5" href="#" data-action="{{ route('logout') }}" data-method="post" data-csrf="{{ csrf_token() }}" data-reload="true" onclick="handleLogout()">
             Sign Out
         </a>
     </div>
 </div>
 
 
-
 <script>
+    function handleLogout() {
+      sessionStorage.removeItem('lastVisited');
+      localStorage.removeItem('fcmToken');
+      localStorage.removeItem('fcmTokenSent');
+    }
+    </script>
+<script>
+
+
     function timeIn() {
 
         $.ajax({

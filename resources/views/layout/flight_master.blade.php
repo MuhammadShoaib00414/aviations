@@ -85,6 +85,57 @@
     @endforeach
     @stack('scripts')
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script class="flasher-js">
+        (function() {
+            var rootScript = 'https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.js';
+
+            // ===== Reusable Flasher Renderer =====
+            window.renderFlasher = function(type, title, message) {
+                var options = {
+                    envelopes: [{
+                        notification: {
+                            type,
+                            title,
+                            message,
+                            options: []
+                        },
+                        handler: "flasher",
+                        priority: 0
+                    }],
+                    styles: ["https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.css"],
+                    options: {
+                        "theme.flasher": []
+                    }
+                };
+
+                // Reuse existing rendering logic
+                if (window.flasher) {
+                    flasher.render(options);
+                } else {
+                    loadFlasherAndRender(options);
+                }
+            };
+
+            // ===== Original Script Logic (Minimal Changes) =====
+            function loadFlasherAndRender(options) {
+                if (document.querySelector('script[src="' + rootScript + '"]')) return;
+
+                var tag = document.createElement('script');
+                tag.src = rootScript;
+                tag.onload = function() {
+                    flasher.render(options);
+                };
+                document.head.appendChild(tag);
+            }
+
+            // Initialize if this is the first flasher-js script
+            if (document.querySelectorAll('script.flasher-js').length === 1) {
+                document.addEventListener('flasher:render', function(event) {
+                    if (window.flasher) flasher.render(event.detail);
+                });
+            }
+        })();
+    </script>
     <script>
         document.addEventListener('livewire:load', () => {
             Livewire.on('success', (message) => {
@@ -121,6 +172,42 @@
                     left: ''
                 });
             });
+        });
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js"; 
+
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAatKMlcDzPVxWzvDsPGPWMLONohPk5T4I",
+            authDomain: "ams-test-4c4e1.firebaseapp.com",
+            databaseURL: "https://ams-test-4c4e1-default-rtdb.firebaseio.com",
+            projectId: "ams-test-4c4e1",
+            storageBucket: "ams-test-4c4e1.appspot.com", // ✅ corrected typo from ".firebasestorage.app"
+            messagingSenderId: "1094699819503",
+            appId: "1:1094699819503:web:f965a590613a67c266561a",
+            measurementId: "G-2F5V9CCL4N"
+        };
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app); // ✅ get Realtime DB instance
+
+        // Listen to latest_flight changes
+        const latestFlightRef = ref(database, 'latest_flight');
+        let isFirstLoad = true;
+        onValue(latestFlightRef, (snapshot) => {
+             if (isFirstLoad) {
+                isFirstLoad = false;
+                return; // Skip the first time
+            }
+            const flight = snapshot.val();
+            const today = new Date().toISOString().split('T')[0];
+
+            if ((flight.flight_datetime === today) && window.location.href.includes("flight-watch")) {
+                console.log('Latest flight:', flight);
+                customMethod();
+            }
         });
     </script>
     @livewireScripts

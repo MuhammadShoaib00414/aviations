@@ -15,7 +15,7 @@ class SettingsTemplateController extends Controller
         $templates = SettingsTemplate::with('role')->latest()->get();
         $logo = ClientConfiguration::first();
         return view('pages.apps.settings.index', [
-            'templates' => $templates, 'logo' => $logo
+            'templates' => $templates, 'logo' => $logo,
         ]);
     }
 

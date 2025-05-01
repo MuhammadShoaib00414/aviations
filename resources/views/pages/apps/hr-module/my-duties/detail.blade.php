@@ -1,0 +1,1412 @@
+<x-default-layout>
+    @section('title')
+        My Duties
+    @endsection
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/js/custom/staff-timeline/timeline.css') }}">
+        <style>
+            .officeDuties {
+                background: #8ecae6;
+                border: 2px solid #219ebc;
+            }
+
+            .transition-arrow {
+                transition: transform 0.3s ease;
+            }
+
+            .dateBox {
+                box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
+            }
+
+            .grid-container {
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                /* Default: <1100px */
+                gap: 18px;
+            }
+
+            .min-w-135px {
+                min-width: 135px;
+            }
+
+            @media (min-width: 1400px) {
+                .grid-container {
+                    grid-template-columns: repeat(7, 1fr);
+                }
+
+                .col-lg-2 {
+                    width: 14.25%;
+                }
+
+                .min-w-140px {
+                    min-width: 140px;
+                }
+            }
+
+            .highlight-box {
+                background: #ffe2d6;
+                border-radius: 5px;
+                transition: background 0.3s ease;
+                border: 3px solid red !important;
+            }
+
+            .disabled-box {
+                opacity: 0.4;
+                pointer-events: auto;
+                filter: grayscale(100%);
+            }
+
+            .IconCircle {
+                border: 1px solid white;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 14px;
+                height: 13px;
+                padding-top: 2px;
+            }
+
+            .markedDuties {
+                background: rgb(136, 234, 136);
+                border: 2px solid green;
+                color: black !important
+            }
+
+            .Leave {
+                background: rgb(231 127 127);
+                border: 2px solid red;
+            }
+
+            .unassign {
+                background: #f8e500;
+                border: 2px solid #f8e500;
+            }
+
+            .dayOff {
+                background: rgb(240, 166, 64);
+                border: 2px solid rgb(255, 149, 0);
+            }
+
+
+
+            .card {
+                transition: 0.5s ease-out;
+                overflow: visible;
+                border: 2px solid transparent !important
+            }
+
+            .card-details {
+                place-content: center;
+            }
+
+            .card-button {
+                transform: translate(-50%, 125%);
+                width: 60%;
+                color: #fff;
+                left: 50%;
+                bottom: 0;
+                opacity: 0;
+                height: 20px;
+                line-height: 1;
+                transition: 0.3s ease-out;
+            }
+
+            .officeDuties .card-button {
+                background-color: #219ebc;
+            }
+
+
+
+            .markedDuties .card-button {
+                background-color: green;
+                transform: translate(-50%, 50%);
+                opacity: 1;
+            }
+
+            .officeDuties:hover {
+                border-color: #219ebc !important;
+                box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
+            }
+
+            .card:hover .card-button {
+                transform: translate(-50%, 50%);
+                opacity: 1;
+            }
+
+            .GTMP:hover .card-button {
+                background: #e37400;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .GDOC:hover .card-button {
+                background: #1e9ab2;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .ACCS:hover .card-button {
+                background: #ff9e00;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .SPVR:hover .card-button {
+                background: #ffbb00;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .CKIN:hover .card-button {
+                background: #f2545b;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .GATE:hover .card-button {
+                background: #00bfa5;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .TKTG:hover .card-button {
+                background: #00bcd4;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .TRC:hover .card-button {
+                background: #3282b8;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .QHOST:hover .card-button {
+                background: #2962ff;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .TRC2:hover .card-button {
+                background: #2ab7ca;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .WOUT:hover .card-button {
+                background: #1e3a8a;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .LOFO:hover .card-button {
+                background: #4b0082;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .SECS:hover .card-button {
+                background: #ff9800 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .DOCC:hover .card-button {
+                background: #004d40;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .ASVC:hover .card-button {
+                background: #ff3d00;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .MAAS:hover .card-button {
+                background: #0047ab;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .ADMN:hover .card-button {
+                background: #ff5722;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .AUX:hover .card-button {
+                background: #cddc39;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .SECG:hover .card-button {
+                background: #f44336;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .CSD:hover .card-button {
+                background: #a0522d;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .FDOC:hover .card-button {
+                background: #673ab7;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .LDCL:hover .card-button {
+                background: #0d47a1;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .OCC:hover .card-button {
+                background: #8e24aa;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .GHBG:hover .card-button {
+                background: #00695c;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .GTMP:hover {
+                border-color: #e37400 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .GDOC:hover {
+                border-color: #1e9ab2 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .ACCS:hover {
+                border-color: #ff9e00 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .SPVR:hover {
+                border-color: #ffbb00 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .CKIN:hover {
+                border-color: #f2545b !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .GATE:hover {
+                border-color: #00bfa5 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .TKTG:hover {
+                border-color: #00bcd4 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .TRC:hover {
+                border-color: #3282b8 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .QHOST:hover {
+                border-color: #2962ff !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .TRC2:hover {
+                border-color: #2ab7ca !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .WOUT:hover {
+                border-color: #1e3a8a !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .LOFO:hover {
+                border-color: #4b0082 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .SECS:hover {
+                border-color: #ff9800 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .DOCC:hover {
+                border-color: #004d40 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .ASVC:hover {
+                border-color: #ff3d00 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .MAAS:hover {
+                border-color: #0047ab !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .ADMN:hover {
+                border-color: #ff5722 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .AUX:hover {
+                border-color: #cddc39 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .SECG:hover {
+                border-color: #f44336 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .CSD:hover {
+                border-color: #a0522d !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .FDOC:hover {
+                border-color: #673ab7 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .LDCL:hover {
+                border-color: #0d47a1 !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .OCC:hover {
+                border-color: #8e24aa !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .GHBG:hover {
+                border-color: #00695c !important;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+        </style>
+    @endpush
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="secondStep">My Duties</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="navigation my-1 ">
+        <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
+                    data-bs-toggle="tab" href="#TodayData" aria-selected="true" role="tab" tabindex="-1">
+                    Today</button>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                    data-bs-toggle="tab" id="service_sla" href="#FourWeeks" aria-selected="false" role="tab"
+                    tabindex="-1">
+                    Monthly Roster</button>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                    data-bs-toggle="tab" id="report_tab" href="#Last15Days" aria-selected="false" role="tab"
+                    tabindex="-1">
+                    Custom Range
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active tableStandard" id="TodayData" role="tabpanel"
+            aria-labelledby="flightsTab-tab">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">{{ \Carbon\Carbon::parse($todayDate)->format('Y-m-d l') ?? '-' }}
+                </h5>
+                <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                        time
+                        {{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}
+                    </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
+                        {{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}</span>
+                </div>
+            </div>
+            <div class="row mb-5">
+                @if ($isonLeave)
+                    <!-- Leave Card -->
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                                <div class="card position-relative p-3 rounded w-125px Leave h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Leave
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @elseif($EmployeeDayOff)
+                    <!-- Full Day Off Card -->
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Day Off
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @elseif($todayDuties->isNotEmpty())
+                    <!-- Timeline of Duties and Off Periods -->
+                    @foreach ($todayDuties as $duty)
+                        @php
+                            $roster_id = $duty->roster_id;
+                            $roster = \App\Models\HRM\Roster::where('id', $roster_id)->first();
+
+                            // Get Condition Data
+                            $condition_id = $duty->condition_id;
+                            $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
+                            if ($condition) {
+                                $condition_name = $condition->name;
+                            } else {
+                                $condition_name = '-';
+                            }
+                            $cardClass = '';
+                            $ActualTimeIn = $duty->actual_time_in;
+                            $ActualTimeOut = $duty->actual_time_out;
+
+                            $sla_id = $duty->sla_id;
+                            $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
+                            $service_abbr = $service ? $service->abbr : '-';
+
+                            $rosterService = $duty->rosterService;
+                            $slaService = $rosterService ? $rosterService->slaService : null;
+
+                            if ($slaService) {
+                                $cardClass = $slaService->abbr;
+                                $turnaround_service = $slaService->turnaround_service ?? null;
+                                $departure_service = $slaService->departure_service ?? null;
+                                $arrival_service = $slaService->arrival_service ?? null;
+                            }
+
+                            $flight = \App\Models\Admin\Flight::where('id', $duty->flight_id)->first();
+
+                            if ($flight) {
+                                $flight_info = $flight->flight_info;
+                                $departureAirport = \App\Models\HRM\Airport::where(
+                                    'id',
+                                    $flight->departure_airport_id,
+                                )->first();
+                                $arrivalAirport = \App\Models\HRM\Airport::where(
+                                    'id',
+                                    $flight->arrival_airport_id,
+                                )->first();
+
+                                // Show Airline which is assigned to the Flight
+                                $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                                $airline_icao_codes_str =
+                                    $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
+                            } else {
+                                $flight_info = '';
+                                $departureAirport = 'N/A';
+                                $arrivalAirport = 'N/A';
+                                $airline_icao_codes_str = '-';
+                            }
+
+                            if ($ActualTimeIn !== null && $ActualTimeOut !== null) {
+                                $cardClass = 'markedDuties';
+                            }
+                        @endphp
+                        <!-- Duty Card -->
+                        <div class="col-lg-2 col-sm-6 my-5">
+                            <div
+                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                <div class="card-details h-100 d-grid">
+                                    <div
+                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                        <div class="d-flex">
+                                            @if ($slaService && $slaService->turnaround_service == 1)
+                                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> T </span>
+                                            @elseif($slaService && $slaService->departure_service == 1)
+                                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                            @elseif ($slaService && $slaService->arrival_service == 1)
+                                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                            @endif
+                                            <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                        </div>
+                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
+                                            @if ($roster->type == 1)
+                                                {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
+                                            @elseif($roster->type == 2)
+                                                {{ $condition_name }}
+                                            @endif
+                                        </p>
+                                        <p
+                                            class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                            {{ $flight_info }}
+                                        </p>
+
+                                    </div>
+                                    <div class="">
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                            PLN -
+                                            {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
+                                        </p>
+                                        @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
+                                            <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                                A -
+                                                {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
+                                            </p>
+                                        @endif
+                                    </div>
+                                </div>
+                                @if ($ActualTimeIn == null && $ActualTimeOut == null)
+                                    <button
+                                        class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                        data-bs-toggle="modal" data-bs-target="#inputTime"
+                                        data-roster-id="{{ $duty->id }}"
+                                        @if ($roster->type == 1) data-service-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
+                                @elseif($roster->type == 2)
+                                    data-condition-name="{{ $condition_name }}"
+                                data-services-name="{{ $service_abbr }}" @endif
+                                        data-roster-type="{{ $roster->type }}"
+                                        data-planned-start="{{ $duty->time_in }}"
+                                        data-planned-end="{{ $duty->time_out }}">Mark
+                                        Duty</button>
+                                @endif
+
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <!-- Unassigned Card -->
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer">
+                        <div class="row h-75 align-items-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
+                                <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                    <div class="card-details h-100 d-grid">
+                                        <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                            Unassigned
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-sm-12 d-flex flex-wrap">
+                    <span
+                        class="w-150px officeDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Office
+                        Duties</span>
+                    <span
+                        class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
+                        Duties</span>
+                    <span
+                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Leave</span>
+                    <span
+                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Day
+                        Off</span>
+                    <span
+                        class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
+                </div>
+                <div class="col-sm-12 d-flex flex-wrap">
+                    <span
+                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ADMN</span>
+                    <span
+                        class="color_item flight_color w-65px CKIN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CKIN</span>
+                    <span
+                        class="color_item flight_color w-65px GATE h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">GATE</span>
+                    <span
+                        class="color_item flight_color w-65px TRC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TRC</span>
+                    <span
+                        class="color_item flight_color w-65px LOFO h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LOFO</span>
+                    <span
+                        class="color_item flight_color w-65px SPVR h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SPVR</span>
+                    <span
+                        class="color_item flight_color w-65px SECS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECS</span>
+                    <span
+                        class="color_item flight_color w-65px TKTG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TKTG</span>
+                    <span
+                        class="color_item flight_color w-65px TURN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TURN</span>
+                    <span
+                        class="color_item flight_color w-65px LDCL h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LDCL</span>
+                    <span
+                        class="color_item flight_color w-65px DOCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">DOCC</span>
+                    <span
+                        class="color_item flight_color w-65px AUX h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">AUX</span>
+                    <span
+                        class="color_item flight_color w-65px MAAS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">MAAS</span>
+                    <span
+                        class="color_item flight_color w-65px SECG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECG</span>
+                    <span
+                        class="color_item flight_color w-65px CSD h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CSD</span>
+                    <span
+                        class="color_item flight_color w-65px FDOC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">FDOC</span>
+                    <span
+                        class="color_item flight_color w-65px OCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">OCC</span>
+                    <span
+                        class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
+                    <span
+                        class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
+                    <span
+                        class="color_item flight_color w-65px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
+                        style="background-color: #3558be">OTHER</span>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade tableStandard" id="FourWeeks" role="tabpanel" aria-labelledby="flightsTab-tab">
+
+            @foreach ($weeksData as $week)
+                <div class="week">
+                    <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
+                    <div class="grid-container">
+                        @foreach ($week['days'] as $day)
+                            <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                                @if ($day['duties']->isNotEmpty()) id="collapseIcon" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" 
+                        aria-expanded="false" 
+                        aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" @endif>
+
+                                <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
+                                </h5>
+
+                                @if ($day['on_leave'])
+                                    <div class="row h-75 align-items-center">
+                                        <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                                            <div class="card position-relative p-3 rounded w-125px Leave h-25px">
+                                                <div class="card-details h-100 d-grid">
+                                                    <p
+                                                        class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                        Leave
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @elseif($day['is_day_off'])
+                                    <div class="row h-75 align-items-center">
+                                        <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                                            <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                                <div class="card-details h-100 d-grid">
+                                                    <p
+                                                        class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                        Day Off
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @elseif ($day['has_duties'])
+                                    <div class="mt-2 d-flex justify-content-center align-items-center flex-column">
+                                        <span
+                                            class="label-warning-PlnStaff rounded fs-8 text-light p-1 text-center d-block w-125px mb-2">
+                                            Start Time
+                                            {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '--:--' }}
+                                        </span>
+                                        <span
+                                            class="label-warning-ActStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px mb-2">
+                                            End Time
+                                            {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}
+                                        </span>
+                                        <span
+                                            class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">
+                                            Duty Period {{ $day['total_duty_hours'] ?? '0.00' }}hr
+                                        </span>
+                                    </div>
+                                @else
+                                    <div class="row h-75 align-items-center">
+                                        <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                                            <div class="card position-relative p-3 rounded w-125px unassign h-25px">
+                                                <div class="card-details h-100 d-grid">
+                                                    <p
+                                                        class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
+                                                        Unassigned
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+
+                    @foreach ($week['days'] as $dayIndex => $day)
+                        @if ($day['duties']->isNotEmpty())
+                            <div class="row mb-5 collapse"
+                                id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}">
+
+
+                                @foreach ($day['duties'] as $duty)
+                                    @php
+                                        $roster_id = $duty->roster_id;
+                                        $roster = \App\Models\HRM\Roster::where('id', $roster_id)->first();
+
+                                        // Get Condition Data
+                                        $condition_id = $duty->condition_id;
+                                        $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
+                                        if ($condition) {
+                                            $condition_name = $condition->name;
+                                        } else {
+                                            $condition_name = '-';
+                                        }
+
+                                        $cardClass = '';
+                                        $ActualTimeIn = $duty->actual_time_in;
+                                        $ActualTimeOut = $duty->actual_time_out;
+
+                                        $sla_id = $duty->sla_id;
+                                        $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
+                                        $service_abbr = $service ? $service->abbr : '-';
+
+                                        $rosterService = $duty->rosterService;
+                                        $slaService = $rosterService ? $rosterService->slaService : null;
+
+                                        if ($slaService) {
+                                            $cardClass = $slaService->abbr;
+                                            $turnaround_service = $slaService->turnaround_service ?? null;
+                                            $departure_service = $slaService->departure_service ?? null;
+                                            $arrival_service = $slaService->arrival_service ?? null;
+                                        }
+
+                                        $flight = \App\Models\Admin\Flight::where('id', $duty->flight_id)->first();
+
+                                        if ($flight) {
+                                            $flight_info = $flight->flight_info;
+                                            $departureAirport = \App\Models\HRM\Airport::where(
+                                                'id',
+                                                $flight->departure_airport_id,
+                                            )->first();
+                                            $arrivalAirport = \App\Models\HRM\Airport::where(
+                                                'id',
+                                                $flight->arrival_airport_id,
+                                            )->first();
+
+                                            // Show Airline which is assigned to the Flight
+                                            $airline = \App\Models\HRM\Airline::where(
+                                                'id',
+                                                $flight->airline_id,
+                                            )->first();
+                                            $airline_icao_codes_str =
+                                                $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
+                                        } else {
+                                            $flight_info = '';
+                                            $departureAirport = 'N/A';
+                                            $arrivalAirport = 'N/A';
+                                            $airline_icao_codes_str = '-';
+                                        }
+
+                                        if ($ActualTimeIn !== null && $ActualTimeOut !== null) {
+                                            $cardClass = 'markedDuties';
+                                        }
+                                    @endphp
+                                    <div class="col-lg-2 col-sm-6 my-5">
+                                        <div
+                                            class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                            <div class="card-details h-100 d-grid">
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
+                                                    <div class="d-flex">
+                                                        @if ($slaService && $slaService->turnaround_service == 1)
+                                                            <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
+                                                                T </span>
+                                                        @elseif($slaService && $slaService->departure_service == 1)
+                                                            <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
+                                                                D </span>
+                                                        @elseif ($slaService && $slaService->arrival_service == 1)
+                                                            <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
+                                                                A </span>
+                                                        @endif
+                                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7"></p>
+                                                    </div>
+                                                    <p
+                                                        class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
+                                                        @if ($roster->type == 1)
+                                                            {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
+                                                        @elseif($roster->type == 2)
+                                                            {{ $condition_name }}
+                                                        @endif
+
+                                                    </p>
+                                                    <p
+                                                        class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                                        {{ $flight_info }}
+                                                    </p>
+
+                                                </div>
+
+                                                <div class="">
+                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                                        PLN -
+                                                        {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
+                                                    </p>
+                                                    @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
+                                                        <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                                            A -
+                                                            {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
+                                                        </p>
+                                                    @endif
+                                                </div>
+                                            </div>
+
+                                            @if ($ActualTimeIn == null && $ActualTimeOut == null)
+                                                <button
+                                                    class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                                    data-bs-toggle="modal" data-bs-target="#inputTime"
+                                                    data-roster-id="{{ $duty->id }}"
+                                                    @if ($roster->type == 1) data-service-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                                    data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                                    data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                                    data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
+                                                    @elseif($roster->type == 2)
+                                                        data-condition-name="{{ $condition_name }}"
+                                                    data-services-name="{{ $service_abbr }}" @endif
+                                                    data-roster-type="{{ $roster->type }}"
+                                                    data-planned-start="{{ $duty->time_in }}"
+                                                    data-planned-end="{{ $duty->time_out }}">Mark
+                                                    Duty</button>
+                                            @endif
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    @endforeach
+
+                    <hr>
+                </div>
+            @endforeach
+
+            <div class="row">
+                <div class="col-sm-12 d-flex flex-wrap">
+                    <span
+                        class="w-150px officeDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Office
+                        Duties</span>
+                    <span
+                        class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
+                        Duties</span>
+                    <span
+                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Leave</span>
+                    <span
+                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Day
+                        Off</span>
+                    <span
+                        class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
+                </div>
+                <div class="col-sm-12 d-flex flex-wrap">
+                    <span
+                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ADMN</span>
+                    <span
+                        class="color_item flight_color w-65px CKIN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CKIN</span>
+                    <span
+                        class="color_item flight_color w-65px GATE h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">GATE</span>
+                    <span
+                        class="color_item flight_color w-65px TRC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TRC</span>
+                    <span
+                        class="color_item flight_color w-65px LOFO h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LOFO</span>
+                    <span
+                        class="color_item flight_color w-65px SPVR h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SPVR</span>
+                    <span
+                        class="color_item flight_color w-65px SECS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECS</span>
+                    <span
+                        class="color_item flight_color w-65px TKTG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TKTG</span>
+                    <span
+                        class="color_item flight_color w-65px TURN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TURN</span>
+                    <span
+                        class="color_item flight_color w-65px LDCL h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LDCL</span>
+                    <span
+                        class="color_item flight_color w-65px DOCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">DOCC</span>
+                    <span
+                        class="color_item flight_color w-65px AUX h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">AUX</span>
+                    <span
+                        class="color_item flight_color w-65px MAAS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">MAAS</span>
+                    <span
+                        class="color_item flight_color w-65px SECG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECG</span>
+                    <span
+                        class="color_item flight_color w-65px CSD h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CSD</span>
+                    <span
+                        class="color_item flight_color w-65px FDOC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">FDOC</span>
+                    <span
+                        class="color_item flight_color w-65px OCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">OCC</span>
+                    <span
+                        class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
+                    <span
+                        class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
+                    <span
+                        class="color_item flight_color w-65px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
+                        style="background-color: #3558be">OTHER</span>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade tableStandard" id="Last15Days" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <form method="get" id="FilterForm">
+                @csrf
+
+                <div class="card my-2">
+                    <div class="card-body py-3 px-5">
+                        <div class="row">
+                            <div class="col-lg-2 col-sm-6 mt-4">
+                                <label class=" fs-7 my-0 ms-2">From</label>
+                                <input class="datepicker input rounded h-25px" name="fromDate" id="fromDate">
+                            </div>
+                            <div class="col-lg-2 col-sm-6 mt-4">
+                                <label class="my-0 ms-2">To </label>
+                                <input class="datepicker input  rounded h-25px" name="toDate" id="toDate">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer p-3">
+                        <div class="col-sm-12 mt-1 ">
+                            <div class="d-flex justify-content-end pe-6">
+                                <button id="ResetButton" type="button"
+                                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
+                                    Reset
+                                    <i class="fa-refresh  fa-solid"></i> </button>
+                                <button type="submit"
+                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                                    Search <i class="fa-search  fa-solid"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div id="customDutiesContainer"></div>
+        </div>
+    </div>
+    <div class="modal fade" id="inputTime" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light" style="width:%">
+                <div class="modal-header darkbluebg text-white px-2 py-2">
+                    <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px">
+                        <div class="CKIN p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                            style="padding:0.5rem !important;">
+                            <span class="d-flex">
+                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                <span class="ms-1">T-1</span>
+                            </span>
+
+                            <span>CKIN-2</span>
+                        </div>
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form id="myDuty">
+                    <meta name="csrf-token" content="{{ csrf_token() }}">
+                    <div class="modal-body py-2">
+                        <input type="hidden" name="roster-id" id="roster-id" value="">
+                        <input type="hidden" name="time_in" id="time_in" value="">
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px"></label>
+
+                                <div class="input-group w-125px text-center">
+                                    <label class="w-125px d-flex justify-content-center"><span
+                                            class="label-warning-PlnStaff rounded text-light p-1 h-25px">PLN
+                                            Time</span></label>
+                                </div>
+                            </div>
+                            <div class="col-2 ps-5">
+                            </div>
+                            <div class="col d-flex justify-content-end"><label
+                                    class="w-125px d-flex justify-content-center"><span
+                                        class="label-warning-ActStaff rounded text-light p-1 h-25px">ACT
+                                        Time</span></label>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px">Start Time</label>
+
+                                <div class="input-group w-125px">
+                                    <input type="text" name="planned_start" class="input rounded" readonly
+                                        value="">
+                                </div>
+                            </div>
+                            <div class="col-2 ps-9">
+                                <button type="button" class="blueBtn rounded px-2" id="arrow-start">
+                                    Insert
+                                </button>
+                            </div>
+
+                            <div class="col d-flex justify-content-end">
+                                <div class="input-group w-125px">
+                                    <input type="text" autocomplete="off"
+                                        class="input rounded w-125px datetimepicker-input" name="actual_start"
+                                        id="actual-start" value="" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px">Release Time</label>
+                                <div class="input-group w-125px">
+                                    <input type="text" name="planned_end" class="input rounded" value=""
+                                        readonly>
+                                </div>
+                            </div>
+                            <div class="col-2 ps-9">
+                                <button type="button" class="blueBtn rounded px-2" id="arrow-end">
+                                    Insert
+                                </button>
+                            </div>
+                            <div class="col d-flex justify-content-end">
+                                <div class="input-group w-125px">
+                                    <input type="text" name="actual_end" id="actual-end" autocomplete="off"
+                                        class="input rounded w-125px datetimepicker-input" value="" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-150px">
+                            <label class="serviceHeading">Break Time</label>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col d-flex pe-0">
+                                <label class="w-100px">From</label>
+                                <div class="input-group w-125px">
+                                    <input type="text" name="from" id="from"
+                                        class="input rounded datetimepicker-input" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="col-2 ps-9 text-center">
+                                To
+                            </div>
+                            <div class="col d-flex justify-content-end">
+                                <div class="input-group w-125px">
+                                    <input type="text" name="to" id="to" autocomplete="off"
+                                        class="input rounded w-125px datetimepicker-input" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-5">
+                            <div class="col-sm-12 d-flex">
+                                <label class="w-125px">Remarks</label>
+                                <div class="input-group ps-1">
+                                    <input type="text" name="remark" id="remark" autocomplete="off"
+                                        class="input rounded" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer pt-3">
+                        <button class="submitButton storeRosterBtn submitButton-green w-100px">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @push('scripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const toggles = document.querySelectorAll('.collapse-toggle-btn');
+
+                toggles.forEach(toggle => {
+                    const targetSelector = toggle.getAttribute('data-bs-target');
+                    const collapseEl = document.querySelector(targetSelector);
+                    const dateBox = toggle;
+
+                    if (collapseEl && dateBox) {
+                        collapseEl.addEventListener('shown.bs.collapse', () => {
+                            const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
+
+                            if (tabScope) {
+                                // Only affect boxes within the same tab
+                                const boxesInSameTab = tabScope.querySelectorAll(
+                                    '.collapse-toggle-btn');
+
+                                boxesInSameTab.forEach(btn => {
+                                    btn.classList.remove('highlight-box', 'disabled-box');
+                                });
+
+                                dateBox.classList.add('highlight-box');
+
+                                boxesInSameTab.forEach(btn => {
+                                    if (btn !== dateBox) {
+                                        btn.classList.add('disabled-box');
+                                    }
+                                });
+                            }
+                        });
+
+                        collapseEl.addEventListener('hidden.bs.collapse', () => {
+                            const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
+
+                            if (tabScope) {
+                                const boxesInSameTab = tabScope.querySelectorAll(
+                                    '.collapse-toggle-btn');
+
+                                boxesInSameTab.forEach(btn => {
+                                    btn.classList.remove('highlight-box', 'disabled-box');
+                                });
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Custom Date Range Fetch Here
+            $(document).ready(function() {
+
+                handleCollapseToggles();
+                $(document).on('click', '.collapse-toggle-btn', function() {
+                    handleCollapseToggles();
+                });
+
+                function handleCollapseToggles() {
+                    $('.collapse-toggle-btn').each(function() {
+                        const $toggle = $(this);
+                        const targetSelector = $toggle.attr('data-bs-target');
+                        const $collapseEl = $(targetSelector);
+
+                        if ($collapseEl.length) {
+                            $collapseEl.off('shown.bs.collapse hidden.bs.collapse'); // Remove old listeners
+
+                            $collapseEl.on('shown.bs.collapse hidden.bs.collapse', function() {
+                                const $tabScope = $toggle.closest('.tab-pane');
+                                updateBoxStyles($tabScope);
+                            });
+                        }
+                    });
+                }
+
+                function updateBoxStyles($tabScope) {
+                    if (!$tabScope.length) return;
+
+                    const $boxes = $tabScope.find('.collapse-toggle-btn');
+                    const $activeBoxes = $boxes.filter(function() {
+                        const target = $(this).attr('data-bs-target');
+                        return $(target).hasClass('show');
+                    });
+
+                    $boxes.removeClass('highlight-box disabled-box');
+
+                    if ($activeBoxes.length > 0) {
+                        $activeBoxes.addClass('highlight-box');
+                        $boxes.not($activeBoxes).addClass('disabled-box');
+                    }
+                }
+
+
+
+                function initDateTimePicker(plannedStart, plannedEnd) {
+
+                    $(".datetimepicker-input").datetimepicker({
+                        format: 'Y-m-d H:i',
+                        step: 5,
+                        closeOnDateSelect: true,
+                        minDate: plannedStart ? new Date(plannedStart) : false,
+                        maxDate: plannedEnd ? new Date(plannedEnd) : false,
+                    });
+
+                }
+
+                document.getElementById('arrow-start').addEventListener('click', function() {
+                    var today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+                    var plannedStart = document.querySelector("input[name='planned_start']").value;
+                    var plannedEnd = document.querySelector("input[name='planned_end']").value;
+
+                    var plannedStartDate = plannedStart.split(' ')[0];
+
+                    // Compare today's date with the planned start date
+                    if (plannedStartDate <= today) {
+                        document.getElementById('actual-start').value = plannedStart;
+                        document.getElementById('actual-start').disabled = false;
+
+                        // Reinitialize DateTimePicker with the correct range
+                        initDateTimePicker(plannedStart, plannedEnd);
+                    } else {
+                        alert('Start time can only be set for today or earlier..');
+                    }
+                });
+
+
+                // Handle Release Time Arrow Button Click
+                document.getElementById('arrow-end').addEventListener('click', function() {
+                    var today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+                    var plannedStart = document.querySelector("input[name='planned_start']").value;
+                    var plannedEnd = document.querySelector("input[name='planned_end']").value;
+
+                    var plannedStartDate = plannedStart.split(' ')[0];
+
+                    // Compare today's date with the planned start date
+                    if (plannedStartDate <= today) {
+                        document.getElementById('actual-end').value = plannedEnd;
+                        document.getElementById('actual-end').disabled = false; // Enable the actual end field
+
+                        // Reinitialize DateTimePicker with the correct range
+                        initDateTimePicker(plannedStart, plannedEnd, '#from', '#to');
+                    } else {
+                        alert('Release time can only be set for today or earlier.');
+                    }
+
+                });
+
+                $(document).on('click', '.MarkedDutyButton', function() {
+                    // Get data from the clicked row
+                    let rosterId = $(this).data('roster-id');
+                    let serviceName = $(this).data('service-name');
+                    let flightInfo = $(this).data('flight-info');
+                    let departureAirport = $(this).data('departure-airport');
+                    let arrivalAirport = $(this).data('arrival-airport');
+                    let plannedStart = $(this).data('planned-start');
+                    let plannedEnd = $(this).data('planned-end');
+                    let conditionName = $(this).data('condition-name');
+                    let rosterType = $(this).data('roster-type');
+                    let servesName = $(this).data('services-name');
+
+
+                    $("#roster-id").val(rosterId);
+
+                    // Append data into modal title and planned time inputs
+                    if (rosterType == 1) {
+
+                        $("#inputTime .modal-title").html(`
+            ${flightInfo} (${departureAirport}-${arrivalAirport})
+            <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
+                ${serviceName}
+            </div>
+              `);
+                    } else {
+                        $("#inputTime .modal-title").html(`
+                ${conditionName}
+                <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
+                    ${servesName}
+                </div>
+                  `);
+                    }
+
+                    // Set Planned Start and End times
+                    $("input[name='planned_start']").val(plannedStart);
+                    $("input[name='planned_end']").val(plannedEnd);
+                    $("#timein").val(plannedStart);
+
+                    function initDateTimePicker(fromElement, toElement) {
+                        // Get the value of time_in and convert to a Date object
+                        const timeIn = document.getElementById('timein').value;
+
+                        const dateIn = timeIn ? new Date(timeIn) : null;
+
+                        // Initialize the DateTimePicker for "From" and "To"
+                        $(fromElement).datetimepicker({
+                            format: 'y-M-d H:i',
+                            step: 5,
+                            closeOnDateSelect: true,
+                            minDate: dateIn, // Set minimum date to time_in
+                            maxDate: dateIn // Set maximum date to time_in
+                        });
+
+                        $(toElement).datetimepicker({
+                            format: 'y-M-d H:i',
+                            step: 5,
+                            closeOnDateSelect: true,
+                            minDate: dateIn, // Set minimum date to time_in
+                            maxDate: dateIn // Set maximum date to time_in
+                        });
+                    }
+
+                    // Initialize DateTimePicker for "From" and "To" fields
+                    initDateTimePicker('#from', '#to');
+
+                });
+
+                document.querySelector('.storeRosterBtn').addEventListener('click', function(e) {
+                    e.preventDefault(); // Prevent the form from submitting normally
+                    // Get values from the modal fields
+                    var rosterId = document.getElementById('roster-id').value;
+                    var actualStart = document.getElementById('actual-start').value;
+                    var actualEnd = document.getElementById('actual-end').value;
+                    var remark = document.getElementById('remark').value;
+                    var from = document.getElementById('from').value;
+                    var to = document.getElementById('to').value;
+
+                    // actualStart = moment(actualStart, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+                    // actualEnd = moment(actualEnd, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+
+
+                    var formData = {
+                        roster_id: rosterId,
+                        actual_start: actualStart,
+                        actual_end: actualEnd,
+                        remark: remark,
+                        from: from,
+                        to: to,
+                    };
+
+                    // Example of sending the data via AJAX (you can customize the URL)
+                    $.ajax({
+                        url: '/hr/store-my-duties',
+                        type: 'POST',
+                        data: formData,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                                'content') // Include the CSRF token in the headers
+                        },
+
+                    });
+                    $('#inputTime').modal('hide');
+                    $('#myDuty').trigger('reset');
+                    location.reload();
+                });
+
+
+                $("#FilterForm").submit(function(event) {
+                    event.preventDefault();
+                    $("#customDutiesContainer").html("");
+
+
+                    let data = {
+                        fromDate: $("#fromDate").val(),
+                        toDate: $("#toDate").val(),
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    }
+
+                    $.ajax({
+                        url: "{{ route('hr.customRangeDuties') }}",
+                        type: "GET",
+                        data: data,
+                        dataType: "json",
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+
+                            if (response['status'] == true) {
+                                $("#customDutiesContainer").html(response['view']);
+                            } else {
+                                let errors = response['errors'];
+                                $("#BtnSubmit").prop("disabled", false);
+                                $.each(errors, function(key, value) {
+                                    let inputField = $(`[id=${key}]`);
+                                    inputField.addClass('is-invalid');
+
+                                });
+                            }
+
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+
+                        }
+                    })
+
+                })
+
+                $("#ResetButton").on("click", function() {
+
+                    $("#FilterForm")[0].reset();
+                    $("#fromDate").val('');
+                    $("#toDate").val('');
+                    $("#customDutiesContainer").html("");
+                })
+            })
+        </script>
+    @endpush
+
+</x-default-layout>

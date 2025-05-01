@@ -4,10 +4,6 @@
             width: 12px !important;
         }
 
-        .w-183px {
-            width: 183px !important;
-        }
-
         table.terminalsTable tr td {
             white-space: nowrap;
             padding: 8px;
@@ -147,6 +143,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_all_airports').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -309,31 +312,33 @@
                 });
             });
 
-            $(document).on('submit', '#updateAirportForm', function(e) {
-                e.preventDefault(); // Prevent default form submission
+            // $(document).on('submit', '#updateAirportForm', function(e) {
+            //     e.preventDefault(); // Prevent default form submission
 
-                var url = $(this).attr('action');
-                var form_data = $(this).serialize();
+            //     var url = $(this).attr('action');
+            //     var form_data = $(this).serialize();
 
-                $.ajax({
-                    url: url,
-                    type: 'POST',
-                    data: form_data,
-                    success: function(response) {
-                        if (response.success) {
-                            $("#editAirportModal").modal('hide');
-                            $('#updateAirportForm')[0].reset();
-                            $('#flash-message-container').html(response.flasher);
-                            allAirportTable.ajax.reload();
+            //     $.ajax({
+            //         url: url,
+            //         type: 'POST',
+            //         data: form_data,
+            //         success: function(response) {
+            //             // window.location.reload();
 
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error(error);
-                        $('#flash-message-container').html(response.flasher);
-                    }
-                });
-            })
+            //             if (response.success) {
+            //                 $("#editAirportModal").modal('hide');
+            //                 $('#updateAirportForm')[0].reset();
+            //                 $('#flash-message-container').html(response.flasher);
+            //                 allAirportTable.ajax.reload();
+
+            //             }
+            //         },
+            //         error: function(xhr, status, error) {
+            //             console.error(error);
+            //             $('#flash-message-container').html(response.flasher);
+            //         }
+            //     });
+            // })
 
             $(document).on('click', '.addMoreTerminal2', function() {
                 var row = $(this).closest('.modal-body').find('.newAirports2').last();
@@ -343,7 +348,6 @@
                 if ($('.terminals2').length > 1) {
                     $('.t-lable').closest('col-sm-12').addClass('d-flex');
                     $('.t-lable').removeClass('w-175px');
-                    $('.t-lable').addClass('w-183px');
                     $('.removeTerminal2').css('display', 'block');
                 }
             });
@@ -353,7 +357,6 @@
                 $(this).closest('.row').remove();
                 if ($('.terminals2').length < 2) {
                     $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');
-                    $('.t-lable').removeClass('w-183px');
                     $('.t-lable').addClass('w-175px');
                     $('.removeTerminal2').css('display', 'none');
                 }

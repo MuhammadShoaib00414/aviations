@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Admin\Flight;
+use App\Models\Admin\Airport;
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -30,7 +31,7 @@ class UpdateFlightSDTOneHourData extends Command
     {
         $currentDateTime = Carbon::now();
 
-        $thirtyMinutesNow = $currentDateTime->copy()->addMinutes(100);
+        $thirtyMinutesNow = $currentDateTime->copy()->addMinutes(60);
 
         $flight = Flight::select('id')->whereBetween('scheduled_departure_time', [$currentDateTime, $thirtyMinutesNow])
             ->where('sdt_one_hour',0)

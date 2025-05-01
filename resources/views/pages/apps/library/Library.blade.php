@@ -1,8 +1,15 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
         Library Settings
     @endsection
+    <style>
+        #kt_table_airline_library thead{
+            position: sticky !important;
+                top: 5.3rem;
+                z-index: 89;
+                left: 0;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
@@ -20,7 +27,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
-                    GSRM
+                    {{$logo->company_name}}
                 </a>
             </li>
         @endcan
@@ -214,31 +221,31 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                    Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                            </div>
                         </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
-                        </div>
-                    </div>
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive align-middle mt-1">
-                <table class="table align-middle tableStandard" id="kt_table_airline_library">
+            <div class="data-table">
+                <table class="table tableStandard" id="kt_table_airline_library" style="width: 100% !important">
                     <thead class="text-center">
                         <tr class="align-middle">
                             <th rowspan="1" class="px-5">No</th>
                             <th rowspan="1" class="px-5">Logo</th>
-                            <th rowspan="1" class="px-5">Airline</th>
                             <th rowspan="1" class="px-5">IATA</th>
                             <th rowspan="1" class="px-5">ICAO</th>
                             <th rowspan="1" class="px-5">No of Documents</th>
@@ -360,6 +367,9 @@
                 $('#parent_id').select2({
                     dropdownParent: $('#Create-Folder'),
                 });
+
+                // Tool Tip initialize
+                $('[data-bs-toggle="tooltip"]').tooltip();
             });
 
             document.querySelectorAll('.nav-link').forEach(function(link) {
@@ -761,6 +771,20 @@
                 formData.append('document', documentFile);
                 formData.append('library_id', library_id);
 
+                if (!documentFile) {
+                    alert('Please select a file first.');
+                    return;
+                }
+
+                const allowedType = 'application/pdf';
+                const allowedExt = /\.pdf$/i;
+
+                if (documentFile.type !== allowedType || !allowedExt.test(documentFile.name)) {
+                    alert('❌ Only PDF files are allowed.');
+                    $('#document').val(''); // reset input
+                    return;
+                }
+
                 $.ajax({
                     type: 'POST',
                     url: 'library/upload_document',
@@ -875,47 +899,46 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
-                buttons: [{
-                                extend: 'excelHtml5',
-                                title: () => "Airline-Library",
-                                filename: 'Airline-Library_' + new Date().toISOString()
-                                    .slice(0, 10),
-                                exportOptions: {
-                                    columns: ':visible' // Export only visible columns
-                                }
-                            },
-                            {
-                                extend: 'csvHtml5',
-                                text: 'CSV',
-                                title: () => "Airline-Library"
-                            },
-                            {
-                                extend: 'pdfHtml5',
-                                title: () => "Airline-Library",
-                                orientation: 'landscape',
-                                pageSize: 'A2',
-                                customize: (doc) => {
-                                    doc.pageMargins = [10, 10, 10,
-                                        10
-                                    ]; // Reduce margins
-                                    doc.content[1].layout = {
-                                        hLineWidth: () => 0.5,
-                                        vLineWidth: () => 0.1,
-                                        paddingLeft: () => 4,
-                                        paddingRight: () => 4
-                                    };
-                                }
-                            },
-                            {
-                                extend: 'copyHtml5', // Add Copy Button
-                                text: 'Copy to Clipboard', // Customize button text
-                                exportOptions: {
-                                    columns: ':visible' // Export only visible columns
-                                }
-                            }
-                        ],
                 dom: 'lfrtip',
-                fixedHeader: true,
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Airline-Library",
+                        filename: 'Airline-Library_' + new Date().toISOString()
+                            .slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Airline-Library"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Airline-Library",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10,
+                                10
+                            ]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                 ajax: {
                     url: "{{ route('admin.library.airlines') }}",
                     type: "GET",
@@ -933,11 +956,7 @@
                         name: 'logo',
                         class: 'text-nowrap'
                     },
-                    {
-                        data: 'name',
-                        name: 'Airline',
-                        class: 'text-nowrap text-start'
-                    },
+
                     {
                         data: 'iata',
                         name: 'IATA',
@@ -989,6 +1008,10 @@
             });
             $('#airlineSearchField').on('keyup', function() {
                 LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
+            });
+
+            $('#kt_table_airline_library').on('draw.dt', function () {
+                $('[data-bs-toggle="tooltip"]').tooltip();
             });
 
 

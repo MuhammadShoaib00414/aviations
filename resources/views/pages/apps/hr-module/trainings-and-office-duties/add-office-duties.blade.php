@@ -1,0 +1,820 @@
+<style>
+    .flatpickr-calendar {
+        width: 300px !important;
+    }
+
+    .flatpickr-calendar.hasTime.noCalendar {
+        width: 80px !important;
+    }
+</style>
+<div class="modal fade officeDutiesModal" id="officeDutiesModal" tabindex="-1" role="dialog"
+    aria-labelledby="CreateConditionMultipleLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document" style="display: table;">
+        <div class="modal-content bg-light" style="width: 1200px;">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Add Duty
+                </h5>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="dynamicRowsMultiple">
+                    <div class="row data-row">
+                        <div class="row px-3">
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Airports <span style="color: red">*</span></label>
+                                <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
+                                    onchange="loadEmployees(this.value)">
+                                    <option value="" selected disabled>Select Airport</option>
+                                    @foreach ($handling_airlines as $airport)
+                                        <option value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                                            data-icao="{{ $airport->icao_code }}">
+                                            {{ $airport->iata_code }}|{{ $airport->icao_code }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Airline</label>
+                                <select class="input rounded h-25px" id="airline" name="airline_id">
+                                    <option value="" selected disabled>Select Airline</option>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Staff <span style="color: red">*</span></label>
+                                <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"
+                                    data-control="select2"
+                                    class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    data-placeholder="Select Staff">
+                                    <option value="" selected disabled></option>
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <div class="d-flex justify-content-between">
+                                    <label class="mb-0 ps-2">Condition <span style="color: red">*</span></label>
+                                    <div class="d-flex align-items-center mt-n2">
+                                        <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
+                                            data-bs-target="#CreateConditionMultiple">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+
+                                    </div>
+                                </div>
+                                <div class="input-group d-flex">
+
+                                    <select name="condition_id[]" autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                        <option>SELECT</option>
+                                        @foreach ($conditions as $condition)
+                                            <option value="{{ $condition->id }}">
+                                                {{ $condition->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">SLA</label>
+                                <select autocomplete="off" name="sla_id[]"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    <option value="">SELECT</option>
+                                    @foreach ($sla as $data)
+                                        <option value="{{ $data->id }}">{{ $data->abbr }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">RMKS</label>
+                                <input required="" type="text" name="remarks[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    value="" id="name">
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Flights</label>
+                                <select name="flight[]" id="flight" autocomplete="off" data-control="select2"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    <option value="" selected>SELECT</option>
+                                    @foreach ($flights as $flight)
+                                        <option value="{{ $flight->id }}">
+                                            {{ $flight->flight_info }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Date <span style="color: red">*</span></label>
+                                <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                            </div>
+                            <div class="col-sm-2 mt-3">
+                                <label class="mb-0 ps-2">Shift</label>
+                                <select name="shift_id[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
+                                    <option value="" data-start="" data-end="">SELECT</option>
+                                    @foreach ($shifts as $shift)
+                                        <option value="{{ $shift->id }}" data-start="{{ $shift->start_time }}"
+                                            data-end="{{ $shift->end_time }}">
+                                            {{ $shift->shift_name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+
+                            </div>
+                            <div class="col-sm-1 mt-3">
+                                <label class="mb-0 ps-2">Start <span style="color: red">*</span></label>
+                                <input required="" type="text" name="time_in[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField"
+                                    value="">
+                            </div>
+                            <div class="col-sm-1 mt-3">
+                                <label class="mb-0 ps-2">End <span style="color: red">*</span></label>
+                                <input required="" type="text" name="time_out[]" autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField"
+                                    value="">
+                            </div>
+                            <div class="col-sm-4 mt-5 px-0">
+                                <button type="button"
+                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow ms-0"
+                                    style="float: right">Add
+                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{{ route('admin.staff-roster.store') }}" method="POST" id="rosterForm">
+                    @csrf
+                    <input type="hidden" name="airport_id" id="multipleAirportId" value="">
+
+                    <div id="dynamicRowsMultiple"></div>
+                    <div class="table-responsive mt-3" id="previewSection" style="display: none;">
+                        <table class="table mt-1 tableStandard" id="previewTable">
+                            <thead>
+                                <tr>
+                                    <th>Staff</th>
+                                    <th>Flight</th>
+                                    <th>Condition</th>
+                                    <th>SLA</th>
+                                    <th>Remarks</th>
+                                    <th>Airline</th>
+                                    <th>Date</th>
+                                    <th>Shift</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="hiddenFieldsContainer"></div>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center ms-0"
+                        id="previewSubmit" style="display: none !important;">Save <i
+                            class="fa-save fa-solid"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="CreateConditionMultiple" tabindex="-1" role="dialog"
+    aria-labelledby="CreateConditionMultipleLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <form method="POST" id="conditionFormMultiple">
+                @csrf
+                <input type="hidden" id="condition_id_multiple" name="condition_id_multiple">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add New Condition (Multiple)
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12 d-flex">
+                            <label class="w-200px">Condition Name</label>
+                            <input required="" name="condition_name_multiple" id="condition_name_multiple"
+                                type="text" class="input rounded">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="submitConditionMultiple"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            // Initialize select2 for both dropdowns
+            $('#airline').select2();
+            $('#flight').select2();
+
+            // Cache flights data on page load
+            const allFlights = {!! json_encode($flights->toArray()) !!};
+            const airlineFlightsMap = {!! json_encode($flights->groupBy('airline_id')->toArray()) !!};
+
+            // When airline selection changes
+            $('#airline').on('change', function() {
+                const selectedAirlineId = $(this).val();
+                const flightSelect = $('#flight');
+
+                // Clear current options
+                flightSelect.empty().append('<option value="" selected>SELECT</option>');
+
+                if (selectedAirlineId) {
+                    // Filter flights for selected airline
+                    const filteredFlights = airlineFlightsMap[selectedAirlineId] || [];
+
+                    // Add filtered flights to dropdown
+                    filteredFlights.forEach(flight => {
+                        flightSelect.append(
+                            `<option value="${flight.id}">${flight.flight_info}</option>`
+                        );
+                    });
+                } else {
+                    // Show all flights if no airline selected
+                    allFlights.forEach(flight => {
+                        flightSelect.append(
+                            `<option value="${flight.id}">${flight.flight_info}</option>`
+                        );
+                    });
+                }
+
+                // Trigger Select2 update
+                flightSelect.trigger('change');
+            });
+
+            // Trigger initial change in case an airline is pre-selected
+            $('#airline').trigger('change');
+        });
+        $(document).ready(function() {
+
+            $('#airline').select2({
+                dropdownParent: $("#officeDutiesModal"),
+                dropdownAutoWidth: true,
+                templateResult: formatOption, // Customize option appearance
+                templateSelection: formatSelection // Customize selected item
+            });
+
+            // Format options with minimized spacing
+            function formatOption(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+                const name = $(option.element).data('name');
+
+                return $(
+                    `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+                );
+            }
+
+
+            // Format the selected option
+            function formatSelection(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+                const name = $(option.element).data('name');
+
+                return `${iata} | ${icao} | ${name}`;
+            }
+        });
+
+        $(document).ready(function() {
+            $('#handling_airport').select2({
+                dropdownParent: $("#officeDutiesModal"),
+                dropdownAutoWidth: true,
+                templateResult: formatOption, // Customize option appearance
+                templateSelection: formatSelection // Customize selected item
+            });
+
+            // Format options with minimized spacing
+            function formatOption(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+
+                return $(
+                    `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                </div>`
+                );
+            }
+
+            // Format the selected option
+            function formatSelection(option) {
+                if (!option.id) return option.text; // For placeholder
+                const iata = $(option.element).data('iata');
+                const icao = $(option.element).data('icao');
+                return `${iata} | ${icao}`;
+            }
+        });
+
+        $(document).ready(function() {
+
+            $('.addOfficeDuties').on('click', function(e) {
+                $('select[data-control="select2"]').each(function() {
+                    $(this).select2({
+                        dropdownParent: $('.officeDutiesModal'),
+                        closeOnSelect: $(this).data('close-on-select') === true,
+                        placeholder: $(this).data('placeholder'),
+                        allowClear: $(this).data('allow-clear') === true
+                    });
+                });
+                $("#officeDutiesModal").modal('show');
+            })
+            flatpickr("#multiDatePicker", {
+                mode: "multiple",
+                dateFormat: "Y-m-d",
+            });
+
+            function initializePickers(row) {
+                row.find('.mutilinputdate').datetimepicker({
+                    format: 'Y-m-d',
+                    timepicker: false,
+                    datepicker: true,
+                    todayButton: true
+                });
+
+                row.find(".fromField").flatpickr({
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true
+                });
+                row.find(".toField").flatpickr({
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true
+                });
+            }
+
+            initializePickers($('.data-row:first'));
+            $(document).ready(function() {
+                $('#dateSelect').select2({
+                    placeholder: 'Select dates',
+                    multiple: true,
+                    width: 'resolve'
+                });
+
+                var currentYear = new Date().getFullYear();
+                var yearSelect = $('#yearSelect');
+
+                yearSelect.empty();
+
+                yearSelect.append($('<option>', {
+                    value: currentYear,
+                    text: currentYear
+                }));
+
+
+                for (var i = 1; i <= 6; i++) {
+                    yearSelect.append($('<option>', {
+                        value: currentYear + i,
+                        text: currentYear + i
+                    }));
+                }
+
+                yearSelect.val(currentYear);
+
+                $('#yearSelect').val(currentYear);
+
+
+                var notAvailableTimes = {};
+
+                $('#monthSelect').on('change', function() {
+                    var selectedMonth = $(this).val();
+                    var selectedYear = $('#yearSelect').val();
+                    var employeeId = $('#employeeSelect').val();
+
+                    if (selectedMonth && selectedYear && employeeId) {
+                        $.ajax({
+                            url: "{{ route('admin.get-employee-off-days') }}",
+                            type: 'GET',
+                            data: {
+                                employee_id: employeeId
+                            },
+                            success: function(response) {
+                                notAvailableTimes = response
+                                    .not_available_times;
+
+                                console.log('API Response:', response);
+                                console.log('Not Available Times:',
+                                    notAvailableTimes
+                                );
+                                updateDatePicker(response.off_days, response
+                                    .leave_days, response
+                                    .not_available_times);
+                            },
+                            error: function(xhr) {
+                                console.log('Error fetching data:',
+                                    xhr);
+                            }
+                        });
+                    } else {
+                        console.log('Employee ID or other required values missing.');
+                        $('#dateSelect').empty();
+                    }
+                });
+
+                function updateDatePicker(offDays, leaveDays) {
+                    $('#dateSelect').empty();
+
+                    const selectedMonth = $('#monthSelect').val();
+                    const selectedYear = $('#yearSelect').val();
+                    const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+
+                    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+                        'Oct', 'Nov', 'Dec'
+                    ];
+
+                    for (let i = 1; i <= daysInMonth; i++) {
+                        // Format day with leading zero if necessary
+                        const formattedDay = i < 10 ? '0' + i : i;
+
+                        // Construct the date in YYYY-MM-DD format
+                        const formattedDate = `${selectedYear}-${selectedMonth}-${formattedDay}`;
+
+                        // Get the weekday name for display
+                        const date = new Date(formattedDate);
+                        const dayOfWeek = date.toLocaleDateString('en-US', {
+                            weekday: 'long'
+                        });
+                        const displayDate =
+                            `${formattedDay} ${monthNames[selectedMonth - 1]}, ${dayOfWeek}`;
+
+                        // Check if the day is in the offDays or leaveDays array
+                        if (offDays.includes(dayOfWeek)) {
+                            $('#dateSelect').append(`<option disabled>${displayDate} - Day Off</option>`);
+                        } else if (leaveDays.includes(formattedDate)) {
+                            $('#dateSelect').append(`<option disabled>${displayDate} - Leave Day</option>`);
+                        } else {
+                            $('#dateSelect').append(
+                                `<option value="${formattedDay}">${displayDate}</option>`);
+                        }
+                    }
+
+                    // Reinitialize Select2
+                    $('#dateSelect').select2({
+                        placeholder: 'Select dates',
+                        multiple: true,
+                        width: 'resolve',
+                        closeOnSelect: false
+                    });
+                }
+
+
+                var hiddenFieldsContainer = $('#hiddenFieldsContainer');
+
+                function addRowToHiddenFields(uniqueId, staffId, staffName, conditionId, conditionName,
+                    slaId,
+                    slaName, remarks, airlineId, airlineName, year, month, dateFormatted, shiftId,
+                    shiftName, time_in, time_out, notAvailableTime = null, flightId) {
+                    var rowHtml = `
+        <div class="hidden-row" data-id="${uniqueId}">
+            <input type="hidden" name="employee_id[]" value="${staffId}">
+            <input type="hidden" name="flight_id[]" value="${flightId}">
+            <input type="hidden" name="condition_id[]" value="${conditionId}">
+            <input type="hidden" name="sla_id[]" value="${slaId}">
+            <input type="hidden" name="remarks[]" value="${remarks}">
+            <input type="hidden" name="airline_id[]" value="${airlineId}">
+            <input type="hidden" name="dates[]" value="${dateFormatted}">
+            <input type="hidden" name="shift_id[]" value="${shiftId}">
+            <input type="hidden" name="time_in[]" value="${time_in}">
+            <input type="hidden" name="time_out[]" value="${time_out}">
+            ${notAvailableTime ? `<input type="hidden" name="not_available_time[]" value="${notAvailableTime}">` : ''}
+        </div>
+    `;
+                    hiddenFieldsContainer.append(rowHtml);
+                }
+
+                $(document).on('click', '#dynamicRowsMultiple .addRow', function() {
+                    var staffSelect = $(this).closest('.data-row').find(
+                        'select[name="employee_id[]"]');
+                    var staffId = staffSelect.val();
+                    var staffName = staffSelect.find('option:selected').text();
+
+
+                    var flightSelect = $(this).closest('.data-row').find(
+                        'select[name="flight[]"]');
+                    var flightId = flightSelect.val();
+                    var flightName = flightSelect.find('option:selected').text();
+                    if (flightName == 'SELECT') {
+                        var flightName = '';
+                    }
+
+                    var conditionSelect = $(this).closest('.data-row').find(
+                        'select[name="condition_id[]"]');
+                    var conditionId = conditionSelect.val();
+                    var conditionName = conditionSelect.find('option:selected')
+                        .text();
+
+                    var slaSelect = $(this).closest('.data-row').find('select[name="sla_id[]"]');
+                    var slaId = slaSelect.val();
+                    var slaName = slaSelect.find('option:selected').text();
+                    if (slaName == 'SELECT') {
+                        var slaName = '';
+                    }
+                    var remarks = $(this).closest('.data-row').find('input[name="remarks[]"]')
+                        .val();
+
+                    var airlineSelect = $(this).closest('.data-row').find(
+                        'select[name="airline_id"]');
+                    var airlineId = airlineSelect.val();
+                    var airlineName = airlineSelect.find('option:selected').text();
+                    if (airlineName == 'SELECT') {
+                        var airlineName = '';
+                    }
+                    var selectedDates = $('#multiDatePicker').val();
+                    selectedDates = selectedDates.split(',');
+                    var shiftSelect = $(this).closest('.data-row').find(
+                        'select[name="shift_id[]"]');
+                    var shiftId = shiftSelect.val();
+                    var shiftName = shiftSelect.find('option:selected').text();
+                    if (shiftName == 'SELECT') {
+                        var shiftName = '';
+                    }
+                    var time_in = $(this).closest('.data-row').find('input[name="time_in[]"]')
+                        .val();
+                    var time_out = $(this).closest('.data-row').find('input[name="time_out[]"]')
+                        .val();
+
+
+                    selectedDates.forEach(function(date) {
+
+                        var formattedDate = new Date(date);
+
+                        // Extract year, month, and date
+                        var year = formattedDate.getFullYear();
+                        var month = formattedDate.getMonth() + 1; // Months are zero-indexed
+                        var day = formattedDate.getDate();
+
+                        var dayOfWeek = formattedDate.toLocaleDateString('en-US', {
+                            weekday: 'long'
+                        });
+                        var monthName = formattedDate.toLocaleDateString('en-US', {
+                            month: 'short'
+                        });
+                        var dateFormatted = `${date} ${monthName}, ${dayOfWeek}`;
+
+
+                        var notAvailableTime = null;
+                        if (notAvailableTimes[dayOfWeek] && notAvailableTimes[dayOfWeek]
+                            .length > 0) {
+                            notAvailableTime = notAvailableTimes[dayOfWeek].map(time => {
+                                return `${time.start} - ${time.end}`;
+                            }).join(', ');
+                        }
+
+
+                        var uniqueId = Date.now() + Math.floor(Math.random() *
+                            1000); // generate random unique ID
+
+                        var previewRow = `
+    <tr data-id="${uniqueId}">
+        <td>${staffName}</td>
+        <td>${flightName}</td>
+        <td>${conditionName}</td>
+        <td>${slaName}</td>
+        <td>${remarks}</td>
+        <td>${airlineName}</td>
+        <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
+        <td>${shiftName}</td>
+        <td><input class="timePickerStart form-control" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+        <td><input class="timePickerEnd form-control" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+        <td><button type="button" class="bg-transparent border-0 removeRowPreview">Remove</button></td>
+    </tr>
+`;
+
+                        $('#previewTable tbody').append(previewRow);
+                        $('.timePickerStart').flatpickr({
+                            enableTime: true,
+                            noCalendar: true,
+                            dateFormat: "H:i",
+                            time_24hr: true,
+                            onChange: function(selectedDates, dateStr, instance) {
+                                var row = $(instance.element).closest('tr');
+                                row.find('input[name="time_in[]"]').val(
+                                    dateStr);
+                            }
+                        });
+
+                        $('.timePickerEnd').flatpickr({
+                            enableTime: true,
+                            noCalendar: true,
+                            dateFormat: "H:i",
+                            time_24hr: true,
+                            onChange: function(selectedDates, dateStr, instance) {
+                                var row = $(instance.element).closest('tr');
+                                row.find('input[name="time_out[]"]').val(
+                                    dateStr);
+                            }
+                        });
+
+
+
+                        addRowToHiddenFields(uniqueId, staffId, staffName, conditionId,
+                            conditionName,
+                            slaId, slaName, remarks, airlineId, airlineName, year,
+                            month,
+                            dateFormatted, shiftId, shiftName, time_in, time_out,
+                            notAvailableTime, flightId);
+                    });
+
+                    $('#previewSection').show();
+                    $('#previewSubmit').show();
+
+                    $(this).closest('.data-row').find('select, input').val('');
+                });
+
+                $(document).on('click', '.removeRowPreview', function() {
+                    var row = $(this).closest('tr');
+                    var uniqueId = row.data('id');
+
+                    // remove the preview table row
+                    row.remove();
+
+                    // also remove the hidden fields matching the same id
+                    $('#hiddenFieldsContainer').find(`.hidden-row[data-id="${uniqueId}"]`).remove();
+
+                    if ($('#previewTable tbody tr').length === 0) {
+                        $('#previewSection').hide();
+                        $('#previewSubmit').hide();
+                    }
+                });
+
+
+
+
+
+
+                // $(document).on('click', '.removeRowPreview', function() {
+                //     $(this).closest('tr').remove();
+
+                //     if ($('#previewTable tbody tr').length === 0) {
+                //         $('#previewSection').hide();
+                //         $('#previewSubmit').hide();
+                //     }
+                // });
+            });
+
+            $(document).on('change', '#dynamicRowsMultiple .shiftDropdown', function() {
+                var selectedOption = $(this).find('option:selected');
+                var startTime = selectedOption.data('start');
+                var endTime = selectedOption.data('end');
+
+                var row = $(this).closest('.data-row');
+                row.find('.fromField').val(startTime);
+                row.find('.toField').val(endTime);
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+
+            $('#submitConditionMultiple').on('click', function(e) {
+                e.preventDefault();
+                var url = "{{ route('hr.condition.store') }}";
+                var formData = {
+                    '_token': $('input[name="_token"]').val(),
+                    'condition_name': $('#condition_name_multiple').val(),
+                    'source': 'modal'
+                };
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: formData,
+                    success: function(response) {
+                        if (response && response.id && response.name) {
+                            var newConditionId = response.id;
+                            var newConditionName = response.name;
+
+                            // Hide the CreateConditionMultiple modal
+                            $('#CreateConditionMultiple').modal('hide');
+
+                            // After the CreateConditionMultiple modal is hidden, show the officeDutiesModal again
+                            $('#CreateConditionMultiple').on('hidden.bs.modal', function() {
+                                $('#officeDutiesModal').modal('show');
+                                // Unbind this event so it doesn't trigger again accidentally
+                                $(this).off('hidden.bs.modal');
+                            });
+
+                            // Show flash message
+                            $('#flash-message-container').html(response.flasher);
+
+                            // Reset form
+                            $('#conditionFormMultiple')[0].reset();
+
+                            // Add new condition to select options
+                            $('select[name="condition_id[]"]').append('<option value="' +
+                                newConditionId + '">' + newConditionName + '</option>');
+
+                            // Optionally select the newly added one immediately
+                            $('select[name="condition_id[]"]').val(newConditionId);
+                        } else {
+                            toastr.error(
+                                'Error: Could not add the new condition. Invalid response.');
+                        }
+                    },
+                    error: function(xhr) {
+                        toastr.error('An error occurred while adding the condition.');
+                    }
+                });
+            });
+
+
+            $('.addBtn').on('click', function() {
+
+                $('#conditionForm')[0].reset();
+                $('#condition_id').val('');
+
+
+                $('#modalTitle').text('Add New Condition');
+
+
+                $('#CreateConditionMultiple').modal('show');
+            });
+        });
+
+        function loadEmployees(airportId) {
+            // Set the selected airport ID in the hidden input
+            $('#selectedAirportId').val(airportId);
+            $('#multipleAirportId').val(airportId);
+
+            // Remove active class from all tabs
+            $('.nav-link').removeClass('active');
+
+            // Add active class to the clicked tab
+            $('[data-airport-id="' + airportId + '"]').addClass('active');
+
+
+            // Make an AJAX request to fetch employees based on the selected airport
+            $.ajax({
+                url: '{{ route('admin.getEmployeesByAirport') }}', // Replace with your route
+                type: 'GET',
+                data: {
+                    airport_id: airportId
+                },
+                success: function(response) {
+
+                    // Update the employees dropdown
+                    let employeeDropdown = $('select[name="employee_id[]"]');
+                    console.log(employeeDropdown);
+                    employeeDropdown.empty(); // Clear the dropdown
+                    employeeDropdown.append('<option>SELECT</option>'); // Add default option
+
+                    $.each(response.employees, function(key, employee) {
+                        employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
+                            .airport.iata_code + '-' + employee.first_name + '-' + employee
+                            .last_name + '</option>');
+                    });
+
+                }
+            });
+        }
+    </script>
+@endpush

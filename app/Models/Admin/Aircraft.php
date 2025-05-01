@@ -52,6 +52,7 @@ class Aircraft extends Model
         'description',
         'created_by',
         'updated_by',
+        'date_registered',
     ];
 
     protected $dates = ['deleted_at'];

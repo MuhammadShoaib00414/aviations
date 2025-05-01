@@ -1,7 +1,10 @@
 <?php
 
 return [
-
+    'fa_api_calls' =>[
+        'limits'    =>  300,
+        'FA_KEY'    =>  env('FA_KEY'),
+    ],
     'KT_THEME_BOOTSTRAP' => [
         'default'   => \App\Core\Bootstrap\BootstrapDefault::class,
         'auth'      => \App\Core\Bootstrap\BootstrapAuth::class,

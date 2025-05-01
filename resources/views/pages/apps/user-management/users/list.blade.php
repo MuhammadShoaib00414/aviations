@@ -172,20 +172,22 @@
                         <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
                         <td class="align-middle text-nowrap px-5">
                             <span class="theme-avtar">
-                            <img id="blah" width="35" src="{{ $employee->profileImage }}" loading="lazy" />
+                                <img id="blah" width="35" src="{{ $employee->profileImage }}"
+                                    loading="lazy" />
                             </span>
                         </td>
                         <td class="align-middle text-nowrap px-5">
-                            <a href="{{ route('hr.profile.user', ['id' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" 
-                               target="_blank">
+                            <a href="{{ route('hr.profile.user', ['id' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
+                                target="_blank">
                                 {{ $employee->first_name }}
                             </a>
                         </td>
                         <td class="align-middle text-nowrap px-5">
-                            <a href="{{ route('hr.profile.user', ['id' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}" 
+                            <a href="{{ route('hr.profile.user', ['id' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
                                 target="_blank">
                                 {{ $employee->last_name }}
-                             </a></td>
+                            </a>
+                        </td>
                         <td class="align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
                         <td class="align-middle text-nowrap px-5">
                             @php
@@ -266,102 +268,111 @@
 
 
     @push('scripts')
-    <script>
-        $(document).ready(function() {
-            // Initialize DataTable
-            window.userTable = $('#userTable').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "User-Modules",
-                        filename: 'User-Modules_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
+        <script>
+            $(document).ready(function() {
+                // Initialize DataTable
+                window.userTable = $('#userTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+
+                    initComplete: function() {
+                        const $tableWrapper = $('#userTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "User-Modules"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "User-Modules",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
-                dom: 'lfrtip',
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3
-                }
-            });
-
-            // Export to CSV
-            $('.exportCsv').on('click', function() {
-                window.userTable.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
-
-            // Export to Excel
-            $('.exportExcel').on('click', function() {
-                window.userTable.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
-
-            // Export to PDF
-            $('.exportPdf').on('click', function() {
-                window.userTable.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
-
-            // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
-                window.userTable.button('.buttons-copy').trigger();
-            });
-
-            // Function to fetch permissions via AJAX
-            let debounceTimer;
-            function fetchPermissions(roleId, employeeId, row) {
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(() => {
-                    $.ajax({
-                        url: "{{ route('get-role-permissions') }}",
-                        method: "POST",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            role_id: roleId,
-                            employee_id: employeeId
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "User-Modules",
+                            filename: 'User-Modules_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
                         },
-                        success: function(response) {
-                            console.log(response); // Debug response
-                            if (response.success) {
-                                let permissionsHtml = "";
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "User-Modules"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "User-Modules",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3
+                    }
+                });
 
-                                response.permissionsByModule.forEach((module) => {
-                                    permissionsHtml += `
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    window.userTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    window.userTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    window.userTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    window.userTable.button('.buttons-copy').trigger();
+                });
+
+                // Function to fetch permissions via AJAX
+                let debounceTimer;
+
+                function fetchPermissions(roleId, employeeId, row) {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(() => {
+                        $.ajax({
+                            url: "{{ route('get-role-permissions') }}",
+                            method: "POST",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                role_id: roleId,
+                                employee_id: employeeId
+                            },
+                            success: function(response) {
+                                console.log(response); // Debug response
+                                if (response.success) {
+                                    let permissionsHtml = "";
+
+                                    response.permissionsByModule.forEach((module) => {
+                                        permissionsHtml += `
                                         <tr>
                                             <td rowspan="${module.row_span}" style="border-right: 1px solid lightgray !important;">
                                                 <input type="checkbox" value="${module.permission_id}"
@@ -374,13 +385,14 @@
                                             </td>
                                     `;
 
-                                    // Render submodules
-                                    module.children.forEach((subModule, subModuleIndex) => {
-                                        if (subModuleIndex > 0) {
-                                            permissionsHtml += `<tr>`;
-                                        }
+                                        // Render submodules
+                                        module.children.forEach((subModule,
+                                            subModuleIndex) => {
+                                                if (subModuleIndex > 0) {
+                                                    permissionsHtml += `<tr>`;
+                                                }
 
-                                        permissionsHtml += `
+                                                permissionsHtml += `
                                             <td rowspan="${subModule.row_span}" style="border: 1px solid lightgray !important;">
                                                 <input type="checkbox" value="${subModule.permission_id}"
                                                     name="permissions[]"
@@ -393,13 +405,15 @@
                                             </td>
                                         `;
 
-                                        // Render links
-                                        subModule.children.forEach((link, linkIndex) => {
-                                            if (linkIndex > 0) {
-                                                permissionsHtml += `<tr>`;
-                                            }
+                                                // Render links
+                                                subModule.children.forEach((link,
+                                                    linkIndex) => {
+                                                    if (linkIndex > 0) {
+                                                        permissionsHtml +=
+                                                            `<tr>`;
+                                                    }
 
-                                            permissionsHtml += `
+                                                    permissionsHtml += `
                                                 <td rowspan="${link.row_span}" style="border: 1px solid lightgray !important;">
                                                     <input type="checkbox" value="${link.permission_id}"
                                                         name="permissions[]"
@@ -413,13 +427,20 @@
                                                 </td>
                                             `;
 
-                                            // Render sublinks
-                                            link.children.forEach((subLink, subLinkIndex) => {
-                                                if (subLinkIndex > 0) {
-                                                    permissionsHtml += `<tr>`;
-                                                }
+                                                    // Render sublinks
+                                                    link.children.forEach((
+                                                        subLink,
+                                                        subLinkIndex
+                                                        ) => {
+                                                        if (subLinkIndex >
+                                                            0) {
+                                                            permissionsHtml
+                                                                +=
+                                                                `<tr>`;
+                                                        }
 
-                                                permissionsHtml += `
+                                                        permissionsHtml
+                                                            += `
                                                     <td style="border: 1px solid lightgray !important;">
                                                         <input type="checkbox" value="${subLink.permission_id}"
                                                             name="permissions[]"
@@ -435,9 +456,13 @@
                                                     <td style="border: 1px solid lightgray !important;">
                                                 `;
 
-                                                // Render permissions
-                                                subLink.children.forEach((permission) => {
-                                                    permissionsHtml += `
+                                                        // Render permissions
+                                                        subLink.children
+                                                            .forEach((
+                                                                permission
+                                                                ) => {
+                                                                permissionsHtml
+                                                                    += `
                                                         <input type="checkbox" value="${permission.permission_id}"
                                                             name="permissions[]"
                                                             id="permission-${permission.permission_id}"
@@ -449,178 +474,188 @@
                                                             ${response.role_has_permissions.includes(permission.permission_id) ? 'checked' : ''}>
                                                         <label for="permission-${permission.permission_id}">${permission.name}</label>
                                                     `;
+                                                            });
+
+                                                        permissionsHtml
+                                                            += `</td>`;
+                                                        if (subLinkIndex >
+                                                            0) {
+                                                            permissionsHtml
+                                                                +=
+                                                                `</tr>`;
+                                                        }
+                                                    });
+
+                                                    if (linkIndex > 0) {
+                                                        permissionsHtml +=
+                                                            `</tr>`;
+                                                    }
                                                 });
 
-                                                permissionsHtml += `</td>`;
-                                                if (subLinkIndex > 0) {
+                                                if (subModuleIndex > 0) {
                                                     permissionsHtml += `</tr>`;
                                                 }
                                             });
 
-                                            if (linkIndex > 0) {
-                                                permissionsHtml += `</tr>`;
-                                            }
-                                        });
-
-                                        if (subModuleIndex > 0) {
-                                            permissionsHtml += `</tr>`;
-                                        }
+                                        permissionsHtml += `</tr>`;
                                     });
 
-                                    permissionsHtml += `</tr>`;
-                                });
-
-                                row.child().find("tbody").html(permissionsHtml);
-                                addCheckboxHandlers();
-                                removeEmptyCheckboxes();
-                            } else {
-                                row.child().find("tbody").html('<tr><td colspan="7" class="text-center">Failed to load permissions.</td></tr>');
-                            }
-                        },
-                        error: function() {
-                            row.child().find("tbody").html('<tr><td colspan="7" class="text-center">An error occurred while fetching permissions.</td></tr>');
-                        }
-                    });
-                }, 300); // 300ms debounce time
-            }
-
-            // Function to handle checkbox interactions
-            function addCheckboxHandlers() {
-                $('.module-checkbox').on('change', function() {
-                    const moduleId = $(this).data('module-id');
-                    const isChecked = $(this).prop('checked');
-
-                    $(`input[data-module-parent="${moduleId}"]`).prop('checked', isChecked);
-                });
-
-                $('.submodule-checkbox').on('change', function() {
-                    const submoduleId = $(this).data('submodule-id');
-                    const moduleId = $(this).data('module-parent');
-                    const isChecked = $(this).prop('checked');
-
-                    $(`input[data-submodule-parent="${submoduleId}"]`).prop('checked', isChecked);
-
-                    updateParentModuleCheckbox(moduleId);
-                });
-
-                $('.link-checkbox').on('change', function() {
-                    const linkId = $(this).data('link-id');
-                    const moduleId = $(this).data('module-parent');
-                    const submoduleId = $(this).data('submodule-parent');
-                    const isChecked = $(this).prop('checked');
-
-                    $(`input[data-link-parent="${linkId}"]`).prop('checked', isChecked);
-
-                    updateParentSubmoduleCheckbox(submoduleId);
-                    updateParentModuleCheckbox(moduleId);
-                });
-
-                $('.sublink-checkbox').on('change', function() {
-                    const sublinkId = $(this).data('sublink-id');
-                    const moduleId = $(this).data('module-parent');
-                    const submoduleId = $(this).data('submodule-parent');
-                    const linkId = $(this).data('link-parent');
-                    const isChecked = $(this).prop('checked');
-
-                    $(`input[data-sublink-parent="${sublinkId}"]`).prop('checked', isChecked);
-
-                    updateParentLinkCheckbox(linkId);
-                    updateParentSubmoduleCheckbox(submoduleId);
-                    updateParentModuleCheckbox(moduleId);
-                });
-
-                $('.permission-checkbox').on('change', function() {
-                    const moduleId = $(this).data('module-parent');
-                    const submoduleId = $(this).data('submodule-parent');
-                    const linkId = $(this).data('link-parent');
-                    const sublinkId = $(this).data('sublink-parent');
-
-                    updateParentSublinkCheckbox(sublinkId);
-                    updateParentLinkCheckbox(linkId);
-                    updateParentSubmoduleCheckbox(submoduleId);
-                    updateParentModuleCheckbox(moduleId);
-                });
-            }
-
-            // Function to remove empty checkboxes
-            function removeEmptyCheckboxes() {
-                $('input[type="checkbox"]').each(function() {
-                    if (!$(this).val()) {
-                        $(this).closest('td').css('visibility', 'hidden'); // Hide the entire <td> containing the checkbox without removing space
-                    }
-                });
-            }
-
-            // Function to update parent module checkbox
-            function updateParentModuleCheckbox(moduleId) {
-                const $moduleCheckbox = $(`input[data-module-id="${moduleId}"]`);
-                const $submodules = $(`input.submodule-checkbox[data-module-parent="${moduleId}"]`);
-                const anyChecked = $submodules.filter(':checked').length > 0;
-                $moduleCheckbox.prop('checked', anyChecked);
-            }
-
-            // Function to update parent submodule checkbox
-            function updateParentSubmoduleCheckbox(submoduleId) {
-                const $children = $(`input[data-submodule-parent="${submoduleId}"]`);
-                const $submoduleCheckbox = $(`input[data-submodule-id="${submoduleId}"]`);
-                const anyChecked = $children.filter(':checked').length > 0;
-                $submoduleCheckbox.prop('checked', anyChecked);
-
-                const moduleId = $submoduleCheckbox.data('module-parent');
-                if (moduleId) {
-                    updateParentModuleCheckbox(moduleId);
-                }
-            }
-
-            // Function to update parent link checkbox
-            function updateParentLinkCheckbox(linkId) {
-                const $children = $(`input[data-link-parent="${linkId}"]`);
-                const $linkCheckbox = $(`input[data-link-id="${linkId}"]`);
-                const anyChecked = $children.filter(':checked').length > 0;
-                $linkCheckbox.prop('checked', anyChecked);
-
-                const submoduleId = $linkCheckbox.data('submodule-parent');
-                if (submoduleId) {
-                    updateParentSubmoduleCheckbox(submoduleId);
-                }
-            }
-
-            // Function to update parent sublink checkbox
-            function updateParentSublinkCheckbox(sublinkId) {
-                const $children = $(`input[data-sublink-parent="${sublinkId}"]`);
-                const $sublinkCheckbox = $(`input[data-sublink-id="${sublinkId}"]`);
-                const anyChecked = $children.filter(':checked').length > 0;
-                $sublinkCheckbox.prop('checked', anyChecked);
-
-                const linkId = $sublinkCheckbox.data('link-parent');
-                if (linkId) {
-                    updateParentLinkCheckbox(linkId);
-                }
-            }
-
-            // Event listener for row click to toggle permissions
-            $(document).on("click", ".toggleRow", function(e) {
-                if (!$(e.target).is("select, button, input, label")) {
-                    const tr = $(this).closest('tr');
-                    const row = userTable.row(tr);
-                    const employeeId = $(this).data("id");
-                    const selectedRole = $(this).find('select[name="privilege"]').val();
-
-                    console.log("Employee ID:", employeeId); // Debug employeeId
-                    console.log("Selected Role:", selectedRole); // Debug selectedRole
-
-                    if (row.child.isShown()) {
-                        row.child.hide();
-                        tr.removeClass('shown');
-                    } else if (selectedRole) {
-                        userTable.rows().every(function() {
-                            if (this.child.isShown()) {
-                                this.child.hide();
-                                $(this.node()).removeClass('shown');
+                                    row.child().find("tbody").html(permissionsHtml);
+                                    addCheckboxHandlers();
+                                    removeEmptyCheckboxes();
+                                } else {
+                                    row.child().find("tbody").html(
+                                        '<tr><td colspan="7" class="text-center">Failed to load permissions.</td></tr>'
+                                        );
+                                }
+                            },
+                            error: function() {
+                                row.child().find("tbody").html(
+                                    '<tr><td colspan="7" class="text-center">An error occurred while fetching permissions.</td></tr>'
+                                    );
                             }
                         });
+                    }, 300); // 300ms debounce time
+                }
 
-                        const permissionTable = `
+                // Function to handle checkbox interactions
+                function addCheckboxHandlers() {
+                    $('.module-checkbox').on('change', function() {
+                        const moduleId = $(this).data('module-id');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-module-parent="${moduleId}"]`).prop('checked', isChecked);
+                    });
+
+                    $('.submodule-checkbox').on('change', function() {
+                        const submoduleId = $(this).data('submodule-id');
+                        const moduleId = $(this).data('module-parent');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-submodule-parent="${submoduleId}"]`).prop('checked', isChecked);
+
+                        updateParentModuleCheckbox(moduleId);
+                    });
+
+                    $('.link-checkbox').on('change', function() {
+                        const linkId = $(this).data('link-id');
+                        const moduleId = $(this).data('module-parent');
+                        const submoduleId = $(this).data('submodule-parent');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-link-parent="${linkId}"]`).prop('checked', isChecked);
+
+                        updateParentSubmoduleCheckbox(submoduleId);
+                        updateParentModuleCheckbox(moduleId);
+                    });
+
+                    $('.sublink-checkbox').on('change', function() {
+                        const sublinkId = $(this).data('sublink-id');
+                        const moduleId = $(this).data('module-parent');
+                        const submoduleId = $(this).data('submodule-parent');
+                        const linkId = $(this).data('link-parent');
+                        const isChecked = $(this).prop('checked');
+
+                        $(`input[data-sublink-parent="${sublinkId}"]`).prop('checked', isChecked);
+
+                        updateParentLinkCheckbox(linkId);
+                        updateParentSubmoduleCheckbox(submoduleId);
+                        updateParentModuleCheckbox(moduleId);
+                    });
+
+                    $('.permission-checkbox').on('change', function() {
+                        const moduleId = $(this).data('module-parent');
+                        const submoduleId = $(this).data('submodule-parent');
+                        const linkId = $(this).data('link-parent');
+                        const sublinkId = $(this).data('sublink-parent');
+
+                        updateParentSublinkCheckbox(sublinkId);
+                        updateParentLinkCheckbox(linkId);
+                        updateParentSubmoduleCheckbox(submoduleId);
+                        updateParentModuleCheckbox(moduleId);
+                    });
+                }
+
+                // Function to remove empty checkboxes
+                function removeEmptyCheckboxes() {
+                    $('input[type="checkbox"]').each(function() {
+                        if (!$(this).val()) {
+                            $(this).closest('td').css('visibility',
+                            'hidden'); // Hide the entire <td> containing the checkbox without removing space
+                        }
+                    });
+                }
+
+                // Function to update parent module checkbox
+                function updateParentModuleCheckbox(moduleId) {
+                    const $moduleCheckbox = $(`input[data-module-id="${moduleId}"]`);
+                    const $submodules = $(`input.submodule-checkbox[data-module-parent="${moduleId}"]`);
+                    const anyChecked = $submodules.filter(':checked').length > 0;
+                    $moduleCheckbox.prop('checked', anyChecked);
+                }
+
+                // Function to update parent submodule checkbox
+                function updateParentSubmoduleCheckbox(submoduleId) {
+                    const $children = $(`input[data-submodule-parent="${submoduleId}"]`);
+                    const $submoduleCheckbox = $(`input[data-submodule-id="${submoduleId}"]`);
+                    const anyChecked = $children.filter(':checked').length > 0;
+                    $submoduleCheckbox.prop('checked', anyChecked);
+
+                    const moduleId = $submoduleCheckbox.data('module-parent');
+                    if (moduleId) {
+                        updateParentModuleCheckbox(moduleId);
+                    }
+                }
+
+                // Function to update parent link checkbox
+                function updateParentLinkCheckbox(linkId) {
+                    const $children = $(`input[data-link-parent="${linkId}"]`);
+                    const $linkCheckbox = $(`input[data-link-id="${linkId}"]`);
+                    const anyChecked = $children.filter(':checked').length > 0;
+                    $linkCheckbox.prop('checked', anyChecked);
+
+                    const submoduleId = $linkCheckbox.data('submodule-parent');
+                    if (submoduleId) {
+                        updateParentSubmoduleCheckbox(submoduleId);
+                    }
+                }
+
+                // Function to update parent sublink checkbox
+                function updateParentSublinkCheckbox(sublinkId) {
+                    const $children = $(`input[data-sublink-parent="${sublinkId}"]`);
+                    const $sublinkCheckbox = $(`input[data-sublink-id="${sublinkId}"]`);
+                    const anyChecked = $children.filter(':checked').length > 0;
+                    $sublinkCheckbox.prop('checked', anyChecked);
+
+                    const linkId = $sublinkCheckbox.data('link-parent');
+                    if (linkId) {
+                        updateParentLinkCheckbox(linkId);
+                    }
+                }
+
+                // Event listener for row click to toggle permissions
+                $(document).on("click", ".toggleRow", function(e) {
+                    if (!$(e.target).is("select, button, input, label")) {
+                        const tr = $(this).closest('tr');
+                        const row = userTable.row(tr);
+                        const employeeId = $(this).data("id");
+                        const selectedRole = $(this).find('select[name="privilege"]').val();
+
+                        console.log("Employee ID:", employeeId); // Debug employeeId
+                        console.log("Selected Role:", selectedRole); // Debug selectedRole
+
+                        if (row.child.isShown()) {
+                            row.child.hide();
+                            tr.removeClass('shown');
+                        } else if (selectedRole) {
+                            userTable.rows().every(function() {
+                                if (this.child.isShown()) {
+                                    this.child.hide();
+                                    $(this.node()).removeClass('shown');
+                                }
+                            });
+
+                            const permissionTable = `
                             <div class="data-table table-responsive align-top toggleTable">
                                 <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                     <thead>
@@ -639,110 +674,110 @@
                             </div>
                         `;
 
-                        row.child(permissionTable).show();
-                        tr.addClass('shown');
+                            row.child(permissionTable).show();
+                            tr.addClass('shown');
 
-                        // Fetch permissions via AJAX
-                        fetchPermissions(selectedRole, employeeId, row);
+                            // Fetch permissions via AJAX
+                            fetchPermissions(selectedRole, employeeId, row);
+                        }
                     }
-                }
-            });
+                });
 
-            // Event listener for user actions dropdown
-            $(document).on('change', '.user-actions-select', function() {
-                var employeeId = $(this).data('id');
-                var userId = $(this).data('user-id');
-                var selectedAction = $(this).val();
-                var selectElement = $(this);
+                // Event listener for user actions dropdown
+                $(document).on('change', '.user-actions-select', function() {
+                    var employeeId = $(this).data('id');
+                    var userId = $(this).data('user-id');
+                    var selectedAction = $(this).val();
+                    var selectElement = $(this);
 
-                if (selectedAction === 'View Logs') {
-                    window.location.href = '/user/' + userId + '/logs';
-                    return;
-                }
+                    if (selectedAction === 'View Logs') {
+                        window.location.href = '/user/' + userId + '/logs';
+                        return;
+                    }
 
-                if (selectedAction !== "") {
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: "Do you want to perform the '" + selectedAction + "' action?",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, do it!'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            $.ajax({
-                                url: '/handle-user-action/' + employeeId,
-                                type: 'POST',
-                                data: {
-                                    _token: '{{ csrf_token() }}',
-                                    employee_id: employeeId,
-                                    user_id: userId,
-                                    user_actions: selectedAction
-                                },
-                                success: function(response) {
-                                    if (response.success === true) {
-                                        location.reload();
-                                    } else {
+                    if (selectedAction !== "") {
+                        Swal.fire({
+                            title: 'Are you sure?',
+                            text: "Do you want to perform the '" + selectedAction + "' action?",
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Yes, do it!'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                $.ajax({
+                                    url: '/handle-user-action/' + employeeId,
+                                    type: 'POST',
+                                    data: {
+                                        _token: '{{ csrf_token() }}',
+                                        employee_id: employeeId,
+                                        user_id: userId,
+                                        user_actions: selectedAction
+                                    },
+                                    success: function(response) {
+                                        if (response.success === true) {
+                                            location.reload();
+                                        } else {
+                                            Swal.fire(
+                                                'Error!',
+                                                'Something went wrong. Please try again.',
+                                                'error'
+                                            );
+                                        }
+                                    },
+                                    error: function(error) {
+                                        console.error(error);
                                         Swal.fire(
                                             'Error!',
-                                            'Something went wrong. Please try again.',
+                                            'An unexpected error occurred.',
                                             'error'
                                         );
                                     }
-                                },
-                                error: function(error) {
-                                    console.error(error);
-                                    Swal.fire(
-                                        'Error!',
-                                        'An unexpected error occurred.',
-                                        'error'
-                                    );
-                                }
-                            });
-                        } else {
-                            selectElement.val(''); // Reset select value if cancelled
-                        }
+                                });
+                            } else {
+                                selectElement.val(''); // Reset select value if cancelled
+                            }
+                        });
+                    }
+                });
+
+                // Event listener for save button
+                $(document).on('click', '.save-btn', function() {
+                    let employeeId = $(this).data('id');
+                    let selectedRoleId = $('#privilege_' + employeeId).val();
+                    let userId = $(this).data('user-id');
+
+                    let selectedPermissions = [];
+                    $(this)
+                        .closest('tr')
+                        .next()
+                        .find('input[name="permissions[]"]:checked')
+                        .each(function() {
+                            selectedPermissions.push(parseInt($(this).val()));
+                        });
+
+                    $.ajax({
+                        url: '{{ url('/update-user-type') }}/' + employeeId,
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            privilege: selectedRoleId,
+                            permissions: selectedPermissions
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                location.reload();
+                            } else {
+                                alert('Failed to update the role.');
+                            }
+                        },
+                        error: function() {
+                            alert('An error occurred.');
+                        },
                     });
-                }
-            });
-
-            // Event listener for save button
-            $(document).on('click', '.save-btn', function() {
-                let employeeId = $(this).data('id');
-                let selectedRoleId = $('#privilege_' + employeeId).val();
-                let userId = $(this).data('user-id');
-
-                let selectedPermissions = [];
-                $(this)
-                    .closest('tr')
-                    .next()
-                    .find('input[name="permissions[]"]:checked')
-                    .each(function() {
-                        selectedPermissions.push(parseInt($(this).val()));
-                    });
-
-                $.ajax({
-                    url: '{{ url('/update-user-type') }}/' + employeeId,
-                    type: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        privilege: selectedRoleId,
-                        permissions: selectedPermissions
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            location.reload();
-                        } else {
-                            alert('Failed to update the role.');
-                        }
-                    },
-                    error: function() {
-                        alert('An error occurred.');
-                    },
                 });
             });
-        });
-    </script>
-@endpush
+        </script>
+    @endpush
 </x-default-layout>

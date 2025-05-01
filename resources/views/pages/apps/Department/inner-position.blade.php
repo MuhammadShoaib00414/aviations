@@ -129,10 +129,17 @@
                                     <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
                                         data-bs-target="#editPositionModal" data-id="{{ $position->id }}">Edit</button>
                                 @endcan
-                                @can('Department Position Delete')
+                                {{-- @can('Department Position Delete')
                                     <button type="button" class="deleteBtn deleteBtns rounded-end w-45px"
                                         data-id="{{ $position->id }}">Delete</button>
-                                @endcan
+                                @endcan --}}
+                                <form method="POST" action="{{ route('hr.department-positions.destroy', $position->id) }}"
+                                    onsubmit="return confirm('Are you sure you want to delete department {{ $position->name }}?');"
+                                    style="display:inline;">
+                                  @csrf
+                                  @method('DELETE')
+                                  <button type="submit" class="deleteBtn deleteBtns rounded-end w-45px">Delete</button>
+                              </form>
                             </div>
                         </td>
                     </tr>
@@ -197,10 +204,10 @@
                                     <div class="input-group w-75">
                                         <select class="input rounded h-25px" name="role_id">
                                             <option value="">Select a role</option>
-                                            @foreach ($filteredRoles as $val)
-                                                <option value="{{ $val->id }}"
-                                                    {{ $position->role_id == $val->id ? 'selected' : '' }}>
-                                                    {{ $val->name }}
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->id }}"
+                                                    {{ $role->id == $position->role_id ? 'selected' : '' }}>
+                                                    {{ $role->name }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -279,8 +286,8 @@
                                     <div class="input-group w-75">
                                         <select class="input rounded h-25px" name="role_id">
                                             <option value="" selected>Select a role</option>
-                                            @foreach ($filteredRoles as $val)
-                                                <option value="{{ $val->id }}">{{ $val->name }}</option>
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->id }}">{{ $role->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -306,7 +313,7 @@
                 </div>
             </div>
         </div>
-        <!-- Delete Confirmation Modal -->
+        {{-- <!-- Delete Confirmation Modal -->
         <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light">
@@ -333,7 +340,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
 </x-default-layout>
@@ -350,6 +357,13 @@
                 [10, 25, 50, 100, 500, -1],
                 [10, 25, 50, 100, 500, "All"]
             ],
+            initComplete: function() {
+                        const $tableWrapper = $('#example').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
             dom: 'lfrtip',
             fixedHeader: true,
             scrollX: true,

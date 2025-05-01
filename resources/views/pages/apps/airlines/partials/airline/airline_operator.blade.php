@@ -1,3 +1,8 @@
+<style>
+    .babar{
+        width: 120px !important
+    }
+</style>
 <div class="row mt-2">
     <div class="col-sm-12 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
@@ -43,7 +48,7 @@
                 </th>
                 <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA</th>
                 <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">ICAO</th>
-                <th class="text-center text-nowrap align-middle py-3 px-2 w-65px">IATA Form No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA Form No</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Country</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 1</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 2</th>
@@ -133,19 +138,13 @@
                         d.filter_status = $('[name="filter_status"]').val();
                     }
                 },
-                // initComplete: function(settings) {
-                //     var api = this.api();
-                    
-                //     // Check if table width is greater than its container
-                //     if (api.table().header().offsetWidth > api.table().container().offsetWidth) {
-                //         // Enable horizontal scrolling
-                //         api.table().context[0].oInit.scrollX = true;
-                //         api.draw();
-                //     }
-                // },
-                columnDefs: [
-                    { width: "120px", targets: "picture" } // Adjust width manually if needed
-                ],
+                initComplete: function() {
+                        const $tableWrapper = $('#kt_table_handling_airlines').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 columns: [{
                         data: null,
                         searchable: false,
@@ -154,7 +153,7 @@
                     },
                     {
                         data: 'picture',
-                        class: 'p-0',
+                        class: 'babar',
                         orderable: true,
                     },
                     {
@@ -191,6 +190,10 @@
                         orderable: false // Actions typically do not need sorting
                     }
                 ],
+                columnDefs: [{
+                    width: "120px",
+                    targets: 1
+                }],
                 order: [
                     [1, 'asc']
                 ],
@@ -208,7 +211,7 @@
                     });
                 }
             });
-        Operatortables.columns.adjust().draw(); 
+            Operatortables.columns.adjust().draw();
 
             // Export to CSV
             $('.exportCsv').on('click', function() {
@@ -230,11 +233,12 @@
                 Operatortables.button('.buttons-copy').trigger();
             });
             Operatortables.on('draw.dt', function() {
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl);
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                    '[data-bs-toggle="tooltip"]'));
+                var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
             });
-        });
 
             $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
                 const btn = $(e.currentTarget);
