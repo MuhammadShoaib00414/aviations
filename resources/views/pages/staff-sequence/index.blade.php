@@ -661,9 +661,11 @@
                                     if (response.success) {
                                         toastr.success("Success", "Updated successfully.", 'Success');
                                     }
+                                    resetSequenceClipboard();
                                 },
                                 error: function (error) {
                                     console.error("Error:", error);
+                                    resetSequenceClipboard();
                                 }
                             });
                         }
@@ -808,9 +810,11 @@
                                         if (response.success) {
                                             toastr.success("Success", "updated successfully.", 'Success');
                                         }
+                                        resetSequenceClipboard();
                                     },
                                     error: function (error) {
                                         console.error("Error:", error);
+                                        resetSequenceClipboard();
                                     }
                                 });
                                 
@@ -842,10 +846,12 @@
                                         }
                                         activeElementSidebar = null;
                                         MOVED_CAN_CALL_API_SIDEBAR = false;
+                                        resetSequenceClipboard();
                                     },
                                     error: function(xhr) {
                                         console.log("err", xhr)
                                         toastr.error('Failed to update');
+                                        resetSequenceClipboard();
                                     }
                                 });
 
@@ -873,8 +879,10 @@
                                         customMethod(inputDate, airlines, airport);
                                         $('#loader').hide();
                                         toastr.success("Success", "Row Delete successfully.", 'Success');
+                                        resetSequenceClipboard();
                                     }else{
                                         toastr.error("Error", "Not Allowed To Delete.", 'Error');
+                                        resetSequenceClipboard();
 
                                     }
                                 },
@@ -882,6 +890,7 @@
                                     $('#loader').hide();
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    resetSequenceClipboard();
                                 }
                             });
                         }
@@ -938,9 +947,11 @@
                                     if (response.success) {
                                         toastr.success("Success", "Updated successfully.", 'Success');
                                     }
+                                    resetSequenceClipboard();
                                 },
                                 error: function (error) {
                                     console.error("Error:", error);
+                                    resetSequenceClipboard();
                                 }
                             });
  

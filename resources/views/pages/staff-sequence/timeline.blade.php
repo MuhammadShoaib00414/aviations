@@ -1267,7 +1267,10 @@ document.querySelectorAll(selector).forEach(element => {
 
 var selectedIds = []
 var selectedPayload = []
-
+function resetSequenceClipboard () {
+    selectedIds = [];
+    console.log('%ccleared selectedIds', 'color: green; font-size: 20px');
+}
 
 
 $(document).ready(function() {
@@ -1333,10 +1336,12 @@ $(document).ready(function() {
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetSequenceClipboard();
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
                                     toastr.error('Failed to update');
+                                    resetSequenceClipboard();
                                 }
                             });
 
@@ -1368,10 +1373,12 @@ $(document).ready(function() {
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetSequenceClipboard();
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
                                     toastr.error('Failed to update');
+                                    resetSequenceClipboard();
                                 }
                             });
 
