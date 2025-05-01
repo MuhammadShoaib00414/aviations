@@ -55,6 +55,7 @@
                 pointer-events: auto;
                 filter: grayscale(100%);
             }
+
             .IconCircle {
                 border: 1px solid white;
                 border-radius: 50%;
@@ -1161,38 +1162,39 @@
                 });
 
                 function handleCollapseToggles() {
-    $('.collapse-toggle-btn').each(function () {
-        const $toggle = $(this);
-        const targetSelector = $toggle.attr('data-bs-target');
-        const $collapseEl = $(targetSelector);
+                    $('.collapse-toggle-btn').each(function() {
+                        const $toggle = $(this);
+                        const targetSelector = $toggle.attr('data-bs-target');
+                        const $collapseEl = $(targetSelector);
 
-        if ($collapseEl.length) {
-            $collapseEl.off('shown.bs.collapse hidden.bs.collapse'); // Remove old listeners
+                        if ($collapseEl.length) {
+                            $collapseEl.off('shown.bs.collapse hidden.bs.collapse'); // Remove old listeners
 
-            $collapseEl.on('shown.bs.collapse hidden.bs.collapse', function () {
-                updateBoxStyles($toggle.closest('.tab-pane'));
-            });
-        }
-    });
-}
+                            $collapseEl.on('shown.bs.collapse hidden.bs.collapse', function() {
+                                const $tabScope = $toggle.closest('.tab-pane');
+                                updateBoxStyles($tabScope);
+                            });
+                        }
+                    });
+                }
 
-function updateBoxStyles($tabScope) {
-    if (!$tabScope.length) return;
+                function updateBoxStyles($tabScope) {
+                    if (!$tabScope.length) return;
 
-    const $boxes = $tabScope.find('.collapse-toggle-btn');
-    const $activeBoxes = $boxes.filter(function () {
-        const target = $(this).attr('data-bs-target');
-        return $(target).hasClass('show');
-    });
+                    const $boxes = $tabScope.find('.collapse-toggle-btn');
+                    const $activeBoxes = $boxes.filter(function() {
+                        const target = $(this).attr('data-bs-target');
+                        return $(target).hasClass('show');
+                    });
 
-    $boxes.removeClass('highlight-box disabled-box');
+                    $boxes.removeClass('highlight-box disabled-box');
 
-    // Highlight all active boxes
-    $activeBoxes.addClass('highlight-box');
+                    if ($activeBoxes.length > 0) {
+                        $activeBoxes.addClass('highlight-box');
+                        $boxes.not($activeBoxes).addClass('disabled-box');
+                    }
+                }
 
-    // Fade others
-    $boxes.not($activeBoxes).addClass('disabled-box');
-}
 
 
                 function initDateTimePicker(plannedStart, plannedEnd) {
