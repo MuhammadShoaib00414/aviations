@@ -4057,7 +4057,7 @@ if (!function_exists('updateDLMsgs')) {
     {
         if (!empty($delay_data)) {
 
-            FlightDelays::updateOrCreate(
+            $flight_delay = FlightDelays::updateOrCreate(
                 [
                     'flight_id' => $delay_data['flight_id'],
                     'delay_code' => $delay_data['delay_code'],
