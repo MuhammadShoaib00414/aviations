@@ -1863,7 +1863,7 @@ links.Timeline.prototype.repaintGroups = function() {
 
         // create text label
         var label = document.createElement("DIV");
-        label.className = "timeline-groups-text";
+        label.className = "timeline-groups-text sidebarList";
         label.style.position = "absolute";
         if (options.groupsWidth === undefined) {
             label.style.whiteSpace = "nowrap";
