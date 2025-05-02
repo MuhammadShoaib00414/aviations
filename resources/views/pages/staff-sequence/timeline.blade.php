@@ -594,7 +594,7 @@ function handleTooltip() {
                     group_id: group_id
                 }
             };
-            $('#loader').show()
+            $('#loader').hide();
             request = $.ajax(requestData);
             request.done(function(data) {
                 if (typeof data.success !== "undefined") {
@@ -1047,6 +1047,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                             test: "drag-and-drop-sequence"
                         };
 
+                        $('#loader').hide();
                         MOVED_CAN_CALL_API_MAINBAR && $.ajax({
                             type: "POST",
                             url: "{{url('api/assign-sequenceServiceDrag')}}",
@@ -1058,14 +1059,17 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                                     var airlines    = jQuery('#airline').val();
                                     var airport     = jQuery('#airport').val();
                                     customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success", "Service attached successfully.", 'Success');
+                                    toastr.success("Success", `${response.message}`, 'Success');
+                                    $('#loader').hide();
                                 }
-                                 else {
+                                else {
                                     toastr.error(`${response.message}`);
+                                    $('#loader').hide();
                                 }
                             },
                             error: function (error) {
                                 toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                $('#loader').hide();
                             }
                         });
                         
@@ -1234,6 +1238,7 @@ function sidebarMouseUp(e) {
             test: "drag-and-drop-1"
         };
 
+        $('#loader').hide();
         $.ajax({
             type: "POST",
             url: "{{url('api/assign-employeeLineDrag')}}",
@@ -1245,7 +1250,8 @@ function sidebarMouseUp(e) {
                     let airlines = $("#airline").val();
                     let airport = $("#airport").val();
                     customMethod(inputDate, airlines, airport);
-                    toastr.success("Success", "Roster created successfully.", 'Success');
+                    toastr.success("Success", `${response.message}`, 'Success');
+                    $('#loader').hide();
                 }
                 activeElementSidebar = null;
                 MOVED_CAN_CALL_API_SIDEBAR = false;
@@ -1254,6 +1260,7 @@ function sidebarMouseUp(e) {
                 console.error("Error:", error);
                 activeElementSidebar = null;
                 MOVED_CAN_CALL_API_SIDEBAR = false;
+                $('#loader').hide();
             }
         });
     }, 300);
@@ -1334,6 +1341,7 @@ $(document).ready(function() {
                     }
 
                     if (key === "paste") {
+                        $('#loader').hide();
                         console.log("Paste action ids", selectedIds, 'isLineItem', isLineItem);
 
                         if(isSidebarItem === true) {
@@ -1361,18 +1369,20 @@ $(document).ready(function() {
                                 success: function(response) {
                                     if (response.success) {
                                         console.log("done");
-                                        toastr.success("Success", "Updated created successfully.", 'Success');
+                                        toastr.success("Success", `${response.message}`, 'Success');
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
                                     toastr.error(`${xhr.responseJSON.message}`);
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 }
                             });
 
@@ -1398,18 +1408,20 @@ $(document).ready(function() {
                                 data: pastePayload,
                                 success: function(response) {
                                     if (response.success) {
-                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                        toastr.success("Success", `${response.message}`, 'Success');
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
                                     activeElementSidebar = null;
                                     MOVED_CAN_CALL_API_SIDEBAR = false;
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 },
                                 error: function(xhr) {
                                     console.log("err", xhr)
                                     toastr.error(`${xhr.responseJSON.message}`);
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 }
                             });
 
