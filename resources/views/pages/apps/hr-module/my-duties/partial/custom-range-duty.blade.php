@@ -4,10 +4,10 @@
         <div class="grid-container">
             @foreach ($week['days'] as $day)
                 <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
-                    @if ($day['duties']->isNotEmpty()) id="collapseIcon" 
-                        data-bs-toggle="collapse" 
-                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" 
-                        aria-expanded="false" 
+                    @if ($day['duties']->isNotEmpty()) id="collapseIcon"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}"
+                        aria-expanded="false"
                         aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" @endif>
 
                     <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
@@ -25,7 +25,7 @@
                                 </div>
                             </div>
                         </div>
-                    @elseif($day['is_day_off'])
+                    @elseif($day['is_day_off'] && !$day['has_duties'])
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
                                 <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
@@ -107,7 +107,7 @@
                                 $arrival_service = $slaService->arrival_service ?? null;
                             }
 
-                            $flight = \App\Models\Admin\Flight::where("id" , $duty->flight_id)->first();
+                            $flight = \App\Models\Admin\Flight::where('id', $duty->flight_id)->first();
 
                             if ($flight) {
                                 $flight_info = $flight->flight_info;
@@ -137,22 +137,24 @@
                         @endphp
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div
-                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass. ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
-                                        <div class="d-flex">
+                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $roster->type == 2 ? 'px-3' : '' }}">
+                                        <div class="d-flex  {{ $roster->type == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
                                                     T </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                             @elseif($slaService && $slaService->departure_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
                                                     D </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                             @elseif ($slaService && $slaService->arrival_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
                                                     A </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                             @endif
-                                            <p class="mb-0 text-title text-nowrap ms-1 fs-7"></p>
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
                                             @if ($roster->type == 1)
@@ -161,19 +163,20 @@
                                                 {{ $condition_name }}
                                             @endif
                                         </p>
-                                        <p class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                        <p
+                                            class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}">
                                             {{ $flight_info }}
-                                        </p>                                        
+                                        </p>
                                     </div>
 
                                     <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-center">
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
                                         @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
                                             <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
-                                                A -
+                                                ACT -
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
                                             </p>
                                         @endif

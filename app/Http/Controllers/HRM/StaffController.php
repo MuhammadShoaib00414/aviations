@@ -4182,7 +4182,7 @@ class StaffController extends Controller
             ->with([
                 'rosterService.flight',
                 'rosterService.slaService'
-            ])->get();
+            ])->orderBy('time_in','asc')->get();
 
 
         $isonLeave = Leave::where('employee_id', $employee->id)
@@ -4234,7 +4234,7 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
-                    ->get();
+                    ->orderBy('time_in','asc')->get();
 
                 // Check leave for the day
                 $onLeave = Leave::where('employee_id', $employee->id)
@@ -4286,7 +4286,7 @@ class StaffController extends Controller
             'fromDate' => 'required|date',
              'toDate' => 'required|date|after_or_equal:from_date'
         ]);
-        
+
 
         if ($Validation->fails()) {
 
@@ -4301,7 +4301,7 @@ class StaffController extends Controller
 
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
-    
+
         $fromDate = Carbon::parse($request->fromDate)->startOfDay();
         $toDate = Carbon::parse($request->toDate)->endOfDay();
 
@@ -4330,7 +4330,7 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
-                    ->get();
+                    ->orderBy('time_in','asc')->get();
 
                 $onLeave = Leave::where('employee_id', $employee->id)
                     ->whereDate('start_date', '<=', $dateStr)

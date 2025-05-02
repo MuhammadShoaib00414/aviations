@@ -10,9 +10,6 @@
                 border: 2px solid #219ebc;
             }
 
-            .transition-arrow {
-                transition: transform 0.3s ease;
-            }
 
             .dateBox {
                 box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
@@ -46,7 +43,7 @@
             .highlight-box {
                 background: #ffe2d6;
                 border-radius: 5px;
-                transition: background 0.3s ease;
+                transition: background 0.2s ease;
                 border: 3px solid red !important;
             }
 
@@ -438,7 +435,7 @@
                             </div>
                         </div>
                     </div>
-                @elseif($EmployeeDayOff)
+                @elseif($EmployeeDayOff && !$todayDuties->isNotEmpty())
                     <!-- Full Day Off Card -->
                     <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
                         <div class="row h-75 align-items-center">
@@ -517,19 +514,21 @@
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div
-                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
-                                        <div class="d-flex">
+                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $roster->type == 2 ? 'px-3' : '' }}">
+                                        <div class="d-flex  {{ $roster->type == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> T </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                             @elseif($slaService && $slaService->departure_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                             @elseif ($slaService && $slaService->arrival_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                             @endif
-                                            <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
                                             @if ($roster->type == 1)
@@ -539,19 +538,19 @@
                                             @endif
                                         </p>
                                         <p
-                                            class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                            class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}">
                                             {{ $flight_info }}
                                         </p>
 
                                     </div>
                                     <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : '' }}">
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
                                         @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
                                             <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
-                                                A -
+                                                ACT -
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
                                             </p>
                                         @endif
@@ -687,7 +686,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                @elseif($day['is_day_off'])
+                                @elseif($day['is_day_off'] && !$day['has_duties'])
                                     <div class="row h-75 align-items-center">
                                         <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
                                             <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
@@ -809,19 +808,21 @@
                                             class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
-                                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
-                                                    <div class="d-flex">
+                                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $roster->type == 2 ? 'px-3' : '' }}">
+                                                    <div class="d-flex  {{ $roster->type == 2 ? 'd-none' : '' }}">
                                                         @if ($slaService && $slaService->turnaround_service == 1)
                                                             <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
                                                                 T </span>
+                                                            <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                                         @elseif($slaService && $slaService->departure_service == 1)
                                                             <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
                                                                 D </span>
+                                                            <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                                         @elseif ($slaService && $slaService->arrival_service == 1)
                                                             <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
                                                                 A </span>
+                                                            <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
                                                         @endif
-                                                        <p class="mb-0 text-title text-nowrap ms-1 fs-7"></p>
                                                     </div>
                                                     <p
                                                         class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
@@ -833,20 +834,20 @@
 
                                                     </p>
                                                     <p
-                                                        class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                                        class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}">
                                                         {{ $flight_info }}
                                                     </p>
 
                                                 </div>
 
                                                 <div class="">
-                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
+                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : '' }}">
                                                         PLN -
                                                         {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                                     </p>
                                                     @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
                                                         <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
-                                                            A -
+                                                            ACT -
                                                             {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
                                                         </p>
                                                     @endif
@@ -1099,7 +1100,7 @@
                     </div>
                     <div class="modal-footer pt-3">
                         <button
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
+                            class="submitButton storeRosterBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
                             Save
                             Change<i class="fa-save fa-solid"></i></button>
                     </div>
@@ -1109,95 +1110,134 @@
     </div>
     @push('scripts')
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                const toggles = document.querySelectorAll('.collapse-toggle-btn');
+            // document.addEventListener('DOMContentLoaded', function() {
+            //     const toggles = document.querySelectorAll('.collapse-toggle-btn');
 
-                toggles.forEach(toggle => {
-                    const targetSelector = toggle.getAttribute('data-bs-target');
-                    const collapseEl = document.querySelector(targetSelector);
-                    const dateBox = toggle;
+            //     toggles.forEach(toggle => {
+            //         const targetSelector = toggle.getAttribute('data-bs-target');
+            //         const collapseEl = document.querySelector(targetSelector);
+            //         const dateBox = toggle;
 
-                    if (collapseEl && dateBox) {
-                        collapseEl.addEventListener('shown.bs.collapse', () => {
-                            const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
+            //         if (collapseEl && dateBox) {
+            //             collapseEl.addEventListener('shown.bs.collapse', () => {
+            //                 const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
 
-                            if (tabScope) {
-                                // Only affect boxes within the same tab
-                                const boxesInSameTab = tabScope.querySelectorAll(
-                                    '.collapse-toggle-btn');
+            //                 if (tabScope) {
+            //                     // Only affect boxes within the same tab
+            //                     const boxesInSameTab = tabScope.querySelectorAll(
+            //                         '.collapse-toggle-btn');
 
-                                boxesInSameTab.forEach(btn => {
-                                    btn.classList.remove('highlight-box', 'disabled-box');
-                                });
+            //                     boxesInSameTab.forEach(btn => {
+            //                         btn.classList.remove('highlight-box', 'disabled-box');
+            //                     });
 
-                                dateBox.classList.add('highlight-box');
+            //                     dateBox.classList.add('highlight-box');
 
-                                boxesInSameTab.forEach(btn => {
-                                    if (btn !== dateBox) {
-                                        btn.classList.add('disabled-box');
-                                    }
-                                });
-                            }
-                        });
+            //                     boxesInSameTab.forEach(btn => {
+            //                         if (btn !== dateBox) {
+            //                             btn.classList.add('disabled-box');
+            //                         }
+            //                     });
+            //                 }
+            //             });
 
-                        collapseEl.addEventListener('hidden.bs.collapse', () => {
-                            const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
+            //             collapseEl.addEventListener('hidden.bs.collapse', () => {
+            //                 const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
 
-                            if (tabScope) {
-                                const boxesInSameTab = tabScope.querySelectorAll(
-                                    '.collapse-toggle-btn');
+            //                 if (tabScope) {
+            //                     const boxesInSameTab = tabScope.querySelectorAll(
+            //                         '.collapse-toggle-btn');
 
-                                boxesInSameTab.forEach(btn => {
-                                    btn.classList.remove('highlight-box', 'disabled-box');
-                                });
-                            }
-                        });
-                    }
-                });
-            });
+            //                     boxesInSameTab.forEach(btn => {
+            //                         btn.classList.remove('highlight-box', 'disabled-box');
+            //                     });
+            //                 }
+            //             });
+            //         }
+            //     });
+            // });
 
             // Custom Date Range Fetch Here
             $(document).ready(function() {
+                let updateTimer = null;
 
-                handleCollapseToggles();
-                $(document).on('click', '.collapse-toggle-btn', function() {
-                    handleCollapseToggles();
+                $('.collapse').on('shown.bs.collapse hidden.bs.collapse', function() {
+                    if (updateTimer) cancelAnimationFrame(updateTimer);
+
+                    updateTimer = requestAnimationFrame(() => {
+                        updateBoxStyles();
+                    });
                 });
 
-                function handleCollapseToggles() {
-                    $('.collapse-toggle-btn').each(function() {
-                        const $toggle = $(this);
-                        const targetSelector = $toggle.attr('data-bs-target');
-                        const $collapseEl = $(targetSelector);
-
-                        if ($collapseEl.length) {
-                            $collapseEl.off('shown.bs.collapse hidden.bs.collapse'); // Remove old listeners
-
-                            $collapseEl.on('shown.bs.collapse hidden.bs.collapse', function() {
-                                const $tabScope = $toggle.closest('.tab-pane');
-                                updateBoxStyles($tabScope);
-                            });
-                        }
-                    });
-                }
-
-                function updateBoxStyles($tabScope) {
-                    if (!$tabScope.length) return;
-
-                    const $boxes = $tabScope.find('.collapse-toggle-btn');
-                    const $activeBoxes = $boxes.filter(function() {
-                        const target = $(this).attr('data-bs-target');
-                        return $(target).hasClass('show');
-                    });
+                function updateBoxStyles() {
+                    const $boxes = $('.collapse-toggle-btn');
+                    let anyOpen = false;
 
                     $boxes.removeClass('highlight-box disabled-box');
 
-                    if ($activeBoxes.length > 0) {
-                        $activeBoxes.addClass('highlight-box');
-                        $boxes.not($activeBoxes).addClass('disabled-box');
+                    $boxes.each(function() {
+                        const $btn = $(this);
+                        const targetSelector = $btn.attr('data-bs-target');
+                        const $target = $(targetSelector);
+
+                        if ($target.hasClass('show')) {
+                            $btn.addClass('highlight-box');
+                            anyOpen = true;
+                        }
+                    });
+
+                    if (anyOpen) {
+                        $boxes.not('.highlight-box').addClass('disabled-box');
                     }
                 }
 
+                $("#FilterForm").submit(function(event) {
+                    event.preventDefault();
+                    $("#customDutiesContainer").html("");
+
+
+                    let data = {
+                        fromDate: $("#fromDate").val(),
+                        toDate: $("#toDate").val(),
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    }
+
+                    $.ajax({
+                        url: "{{ route('hr.customRangeDuties') }}",
+                        type: "GET",
+                        data: data,
+                        dataType: "json",
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+
+                            if (response['status'] == true) {
+                                $("#customDutiesContainer").html(response['view']);
+                            } else {
+                                let errors = response['errors'];
+                                $("#BtnSubmit").prop("disabled", false);
+                                $.each(errors, function(key, value) {
+                                    let inputField = $(`[id=${key}]`);
+                                    inputField.addClass('is-invalid');
+
+                                });
+                            }
+
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+
+                        }
+                    })
+
+                })
+
+                $("#ResetButton").on("click", function() {
+
+                    $("#FilterForm")[0].reset();
+                    $("#fromDate").val('');
+                    $("#toDate").val('');
+                    $("#customDutiesContainer").html("");
+                })
 
 
                 function initDateTimePicker(plannedStart, plannedEnd) {
@@ -1273,18 +1313,18 @@
                     if (rosterType == 1) {
 
                         $("#inputTime .modal-title").html(`
-            ${flightInfo} (${departureAirport}-${arrivalAirport})
-            <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                ${serviceName}
-            </div>
-              `);
+                        ${flightInfo} (${departureAirport}-${arrivalAirport})
+                        <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
+                            ${serviceName}
+                        </div>
+                        `);
                     } else {
                         $("#inputTime .modal-title").html(`
-                ${conditionName}
-                <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                    ${servesName}
-                </div>
-                  `);
+                            ${conditionName}
+                            <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
+                                ${servesName}
+                            </div>
+                            `);
                     }
 
                     // Set Planned Start and End times
@@ -1331,8 +1371,7 @@
                     var from = document.getElementById('from').value;
                     var to = document.getElementById('to').value;
 
-                    // actualStart = moment(actualStart, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
-                    // actualEnd = moment(actualEnd, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+
 
 
                     var formData = {
@@ -1357,57 +1396,10 @@
                     });
                     $('#inputTime').modal('hide');
                     $('#myDuty').trigger('reset');
-                    location.reload();
+                    location.reload(true);
                 });
 
 
-                $("#FilterForm").submit(function(event) {
-                    event.preventDefault();
-                    $("#customDutiesContainer").html("");
-
-
-                    let data = {
-                        fromDate: $("#fromDate").val(),
-                        toDate: $("#toDate").val(),
-                        _token: $('meta[name="csrf-token"]').attr('content'),
-                    }
-
-                    $.ajax({
-                        url: "{{ route('hr.customRangeDuties') }}",
-                        type: "GET",
-                        data: data,
-                        dataType: "json",
-                        success: function(response) {
-                            $('#flash-message-container').html(response.flasher);
-
-                            if (response['status'] == true) {
-                                $("#customDutiesContainer").html(response['view']);
-                            } else {
-                                let errors = response['errors'];
-                                $("#BtnSubmit").prop("disabled", false);
-                                $.each(errors, function(key, value) {
-                                    let inputField = $(`[id=${key}]`);
-                                    inputField.addClass('is-invalid');
-
-                                });
-                            }
-
-                        },
-                        error: function(xhr) {
-                            console.error(xhr.responseText);
-
-                        }
-                    })
-
-                })
-
-                $("#ResetButton").on("click", function() {
-
-                    $("#FilterForm")[0].reset();
-                    $("#fromDate").val('');
-                    $("#toDate").val('');
-                    $("#customDutiesContainer").html("");
-                })
             })
         </script>
     @endpush
