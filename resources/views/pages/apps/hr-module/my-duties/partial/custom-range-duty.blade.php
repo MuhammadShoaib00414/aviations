@@ -137,7 +137,7 @@
                         @endphp
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div
-                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass. ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
@@ -161,17 +161,18 @@
                                                 {{ $condition_name }}
                                             @endif
                                         </p>
-                                        <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">
-                                            {{ $flight_info }}</p>
+                                        <p class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                            {{ $flight_info }}
+                                        </p>                                        
                                     </div>
 
                                     <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
                                         @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
-                                            <p class="mb-0 fs-8 text-nowrap rounded text-center mt-n2">
+                                            <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
                                                 A -
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
                                             </p>
