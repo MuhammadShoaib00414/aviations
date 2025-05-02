@@ -1,3 +1,6 @@
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
 <form id="queryDataForm">
     <div class="card my-2">
         <div class="card-body py-3 px-5">
@@ -181,8 +184,7 @@
 
 
 
-<div class="modal fade" id="EditQuery" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+<div class="modal fade" id="EditQuery" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -574,32 +576,34 @@
                             {
                                 data: null,
                                 render: function(data, type, row) {
-                                let buttons = '';
+                                    let buttons = '';
 
-                                @can('Query Edit')
-                                    buttons += `<button class="editBtn editQueryModel rounded-start w-45px h-25px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
-                                @endcan
+                                    @can('Query Edit')
+                                        buttons +=
+                                            `<button class="editBtn editQueryModel rounded-start w-45px h-25px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
+                                    @endcan
 
-                                @can('Query Delete')
-                                    buttons += `<button class="deleteBtn delQueryData rounded-end w-45px h-25px" data-id="${row.id}">Delete</button>`;
-                                @endcan
+                                    @can('Query Delete')
+                                        buttons +=
+                                            `<button class="deleteBtn delQueryData rounded-end w-45px h-25px" data-id="${row.id}">Delete</button>`;
+                                    @endcan
 
-                                return `<div class="btn-group btn-group-sm">${buttons}</div>`;
-                            }
+                                    return `<div class="btn-group btn-group-sm">${buttons}</div>`;
+                                }
                             }
                         ],
                         drawCallback: function() {
                             // Event listeners for dynamically added elements
-                            $('.editBtn').on('click', function() {
-                                const id = $(this).data('id');
-                                prefillEditModal(id);
-                            });
+                            // $('.editBtn').on('click', function() {
+                            //     const id = $(this).data('id');
+                            //     prefillEditModal(id);
+                            // });
 
-                            $('.deleteBtn').on('click', function() {
-                                const id = $(this).data('id');
-                                console.log('Delete button clicked for ID:', id);
-                                // Add delete logic here if needed
-                            });
+                            // $('.deleteBtn').on('click', function() {
+                            //     const id = $(this).data('id');
+                            //     console.log('Delete button clicked for ID:', id);
+                            //     // Add delete logic here if needed
+                            // });
                         }
                     });
                 },
@@ -637,6 +641,7 @@
                 url: `/query/${id}/edit`, // Endpoint to fetch data
                 method: 'GET',
                 success: function(data) {
+                    // $('#EditQuery').modal('show'); // Open the modal
 
                     $('#query_id').val(data.id);
                     $('#staff_id').val(data.staff);
@@ -670,8 +675,12 @@
                     $('#start_time').val(data.start);
                     $('#end_time').val(data.end);
 
-
-                    $('#EditQuery').modal('show'); // Open the modal
+                    const modalElement = document.getElementById('EditQuery');
+                    const modalInstance = new bootstrap.Modal(modalElement, {
+                        backdrop: 'static', // or true/false
+                        keyboard: true
+                    });
+                    modalInstance.show();
                 },
                 error: function() {
                     alert('Failed to load data. Please try again.');
@@ -706,8 +715,13 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
-                    $('#EditQuery').modal('hide');
-                    toastr.success(response.message);
+                    $('#flash-message-container').html(response.flasher);
+
+                    const modalInstance = bootstrap.Modal.getInstance(document.getElementById(
+                        'EditQuery'));
+                    modalInstance.hide();
+                    $('.modal-backdrop').remove();
+                    $('body').removeClass('modal-open');
                     $("#searchBtn").click();
                 },
                 error: function() {
@@ -730,8 +744,7 @@
                             'content') // CSRF token for security
                     },
                     success: function(response) {
-                        // Reload DataTable and show a success message
-                        toastr.success(response.message);
+                        $('#flash-message-container').html(response.flasher);
                         $("#searchBtn").click();
                     },
                     error: function() {

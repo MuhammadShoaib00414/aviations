@@ -582,7 +582,11 @@ class RosterController extends Controller
         $rosterServiceClient->time_in = $request->start;
         $rosterServiceClient->time_out = $request->end;
         $rosterServiceClient->save();
-        return response()->json(['message' => 'Data updated successfully.']);
+        Flasher::addSuccess("Data updated successfully!");
+        return response()->json([
+            'status' => true,
+            'flasher' =>  Flasher::render(),
+        ]);
     }
 
     public function deleteQueryData($id)
@@ -590,8 +594,12 @@ class RosterController extends Controller
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
         $rosterServiceClient->delete();
         
-
-        return response()->json(['message' => 'Data deleted successfully.']);
+        Flasher::addSuccess("Data deleted successfully!");
+        return response()->json([
+            'status' => true,
+            'flasher' =>  Flasher::render(),
+        ]);
+        // return response()->json(['message' => 'Data deleted successfully.']);
     }
 
 
