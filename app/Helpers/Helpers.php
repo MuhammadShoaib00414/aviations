@@ -10,6 +10,7 @@ use Carbon\CarbonPeriod;
 use Carbon\CarbonTimeZone;
 use Illuminate\Support\Str;
 use App\Models\Admin\Flight;
+use App\Models\AirlineCabin;
 use App\Models\Notification;
 use App\Models\StaffAirport;
 use App\Models\Admin\Airline;
@@ -18,6 +19,8 @@ use App\libraries\FlightAware;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\IMAPMsgs;
 use App\Models\Admin\Messages;
+use App\Models\AirlineSetting;
+use App\Models\FavoriteFlight;
 use App\Models\Admin\DelayCode;
 use App\Models\FlightSectorLdm;
 use Illuminate\Auth\Access\Gate;
@@ -53,8 +56,6 @@ use Symfony\Component\DomCrawler\Crawler;
 use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
 use GuzzleHttp\Exception\RequestException;
-use App\Models\AirlineSetting;
-use App\Models\AirlineCabin;
 
 if (!function_exists('getCabinSymbolsByAirline')) {
     function getCabinSymbolsByAirline($airline_id)
@@ -6699,25 +6700,25 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                     }
 
                     //New
-                        if (!empty($flight_data) && !empty($flight_data['estimated_out'])) {
-                            $etd = Carbon::parse($flight_data['estimated_out'])->toDateTimeString();
-                            $update_data['etd'] = $etd;
+                    if (!empty($flight_data) && !empty($flight_data['estimated_out'])) {
+                        $etd = Carbon::parse($flight_data['estimated_out'])->toDateTimeString();
+                        $update_data['etd'] = $etd;
 
-                            $history_data['etd'] = $etd;
-                            $history_data['old_etd'] = $flight_q->etd;
-                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight etd recived'))
+                        $history_data['etd'] = $etd;
+                        $history_data['old_etd'] = $flight_q->etd;
+                        dispatch(new SendFlightUpdateNotification($flight_id, 'Flight etd recived'))
                             ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
-                        }
+                    }
 
-                        if (!empty($flight_data) && !empty($flight_data['estimated_in'])) {
-                            $eta = Carbon::parse($flight_data['estimated_in'])->toDateTimeString();
+                    if (!empty($flight_data) && !empty($flight_data['estimated_in'])) {
+                        $eta = Carbon::parse($flight_data['estimated_in'])->toDateTimeString();
 
-                            $update_data['eta'] = $eta;
-                            $history_data['eta'] = $eta;
-                            $history_data['old_eta'] = $flight_q->eta;
-                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight eta recived'))
+                        $update_data['eta'] = $eta;
+                        $history_data['eta'] = $eta;
+                        $history_data['old_eta'] = $flight_q->eta;
+                        dispatch(new SendFlightUpdateNotification($flight_id, 'Flight eta recived'))
                             ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
-                        }
+                    }
                     //New
 
                     if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
@@ -6745,7 +6746,7 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                                 $history_data['scheduled_departure_time'] = $abn;
                                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                                 dispatch(new SendFlightUpdateNotification($flight_id, 'Flight abn recived'))
-                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
+                                    ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                             }
 
                             if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
@@ -6758,7 +6759,7 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                                 $history_data['scheduled_arrival_time'] = $tdn;
                                 $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
                                 dispatch(new SendFlightUpdateNotification($flight_id, 'Flight tdn recived'))
-                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
+                                    ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                             }
                         }
                     } else {
@@ -6772,7 +6773,7 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                             $history_data['scheduled_departure_time'] = $abn;
                             $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             dispatch(new SendFlightUpdateNotification($flight_id, 'Flight abn recived'))
-                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
+                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
 
                         if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
@@ -6785,7 +6786,7 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                             $history_data['scheduled_arrival_time'] = $tdn;
                             $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
                             dispatch(new SendFlightUpdateNotification($flight_id, 'Flight tdn recived'))
-                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
+                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
                     }
 
@@ -6905,26 +6906,74 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
 
 
 
+// if (!function_exists('notifyFlightUpdates')) {
+//     function notifyFlightUpdates($flightId,$updateMessage)
+//     {
+//         // $senderName = optional(User::find($senderId))->name ?? 'Someone';
+
+//         // Get all employees assigned to this flight directly from RosterServiceClient
+//         $employeeIds = RosterServiceClient::where('flight_id', $flightId)
+//             ->pluck('employee_id');
+
+//         $users = Employee::whereIn('id', $employeeIds)
+//             ->select('id', 'user_id')
+//             ->with(['user:id,name,fcm_token'])
+//             ->get();
+
+//         $flight = Flight::select('id', 'flight_info')->find($flightId);
+//         $firebaseService = app(FirebaseService::class);
+
+//         foreach ($users as $employee) {
+//             $user = $employee->user;
+//                 // \Log::info($user);
+
+//             if ($user && $user->id && $user->fcm_token) {
+//                 $message = $flight
+//                     ? "$updateMessage (Flight: {$flight->flight_info})"
+//                     : "$updateMessage (Flight ID: $flightId)";
+//                 $firebaseService->sendNotification('Flight Update', $message, $user->fcm_token);
+
+//                 Notification::create([
+//                     'user_id' => $user->id,
+//                     'title' => 'Flight Update',
+//                     'notification' => $message,
+//                     'url' => url('/flights/timeline/' . $flightId),
+//                     'document' => null,
+//                 ]);
+//             }
+//         }
+//     }
+// }
 if (!function_exists('notifyFlightUpdates')) {
-    function notifyFlightUpdates($flightId,$updateMessage)
+    function notifyFlightUpdates($flightId, $updateMessage)
     {
         // $senderName = optional(User::find($senderId))->name ?? 'Someone';
 
         // Get all employees assigned to this flight directly from RosterServiceClient
         $employeeIds = RosterServiceClient::where('flight_id', $flightId)
             ->pluck('employee_id');
-
-        $users = Employee::whereIn('id', $employeeIds)
-            ->select('id', 'user_id')
-            ->with(['user:id,name,fcm_token'])
-            ->get();
-
+        $users = collect();
+        if ($employeeIds->isNotEmpty()) {
+            // Get users via employees from roster
+            $users = Employee::whereIn('id', $employeeIds)
+                ->with('user:id,name,fcm_token')
+                ->get()
+                ->pluck('user') 
+                ->filter(); 
+        } else {
+            // Get users via favorite flights
+            $users = FavoriteFlight::where('flight_id', $flightId)
+                ->with('user:id,name,fcm_token')
+                ->get()
+                ->pluck('user')
+                ->filter(); 
+        }
         $flight = Flight::select('id', 'flight_info')->find($flightId);
         $firebaseService = app(FirebaseService::class);
 
-        foreach ($users as $employee) {
-            $user = $employee->user;
-                // \Log::info($user);
+        foreach ($users as $user) {
+            // $user = $employee->user;
+            // \Log::info($user);
 
             if ($user && $user->id && $user->fcm_token) {
                 $message = $flight
@@ -6943,7 +6992,6 @@ if (!function_exists('notifyFlightUpdates')) {
         }
     }
 }
-
 if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
@@ -6951,7 +6999,8 @@ if (!function_exists('updateFlight')) {
         $date   = $flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
         $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
-
+        dispatch(new SendFlightUpdateNotification($flight_id, 'Flight std recived'))
+            ->onQueue('flight-notificaton-updates');
         try {
             $client = new Client();
             $userAgents = [
@@ -7143,9 +7192,10 @@ if (!function_exists('updateFlight')) {
                             $history_data['std'] = $result['date'] . " " . $std;
                             $history_data['old_std'] = $flight->std;
                             dispatch(new SendFlightUpdateNotification($flight_id, 'Flight std recived'))
-                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
+                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
                     }
+
 
                     if (!empty($abn) && $abn != "—" && ($flight->abn === "" || $flight->abn === null)) {
                         $abn = $result['date'] . " " . $abn;

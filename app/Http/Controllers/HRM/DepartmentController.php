@@ -227,13 +227,15 @@ class DepartmentController extends Controller
     {
         $request->validate([
             'condition_name' => 'required|string|max:255',
+            'condition_abbr' => 'required|string|max:255',
         ]);
         $condition = Condition::create([
             'name' => $request->input('condition_name'),
+            'abbr' => $request->input('condition_abbr'),
             'user_name' => auth()->user()->name,
         ]);
 
-        session()->flash('success', 'Condition successfully added!');
+        // session()->flash('success', 'Condition successfully added!');
 
         Flasher::addSuccess('Condition successfully added!');
 
@@ -247,7 +249,7 @@ class DepartmentController extends Controller
     }
     public function getConditionsData()
     {
-        $conditions = Condition::select('id', 'name')->get();
+        $conditions = Condition::select('id', 'name','abbr')->get();
         return response()->json(['data' => $conditions]);
     }
 
@@ -256,17 +258,21 @@ class DepartmentController extends Controller
     {
         $request->validate([
             'condition_name' => 'required|string|max:255',
+            'condition_abbr' => 'required|string|max:255',
         ]);
 
         $condition = Condition::findOrFail($id);
         $condition->update([
             'name' => $request->input('condition_name'),
+            'abbr' => $request->input('condition_abbr'),
         ]);
 
         Flasher::addSuccess("Condition update successfully!");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),
+            'id' => $condition->id,
+            'name' => $condition->name,
         ]);
         return response()->json([
             'id' => $condition->id,

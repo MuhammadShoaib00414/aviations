@@ -73,7 +73,7 @@ class TwoFactorController extends Controller
                     $controller = app(\App\Http\Controllers\NotificationController::class);
                     $response = $controller->getUserNotifications(); // this returns a JsonResponse
                     
-                    $notifications = $response->getData(); // this gives you the decoded data object
+                    $notifications = $response->getData();
                     
                     // dd($notifications);
                     // $notifications = Notification::where('user_id', auth()->id())
