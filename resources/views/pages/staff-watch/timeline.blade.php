@@ -617,7 +617,7 @@
         });
 
         
-function extractFlightData (htmlString) {
+function extractFlightData(htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
     const flightItem = doc.querySelector('.fw-flight-item');
@@ -692,6 +692,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         let MOVED_CAN_CALL_API = false;
         
         let initialTop = null; // Store initial Y position
+        let positionUpdateInterval = null; // 🔥 ADD THIS LINE
 
         function updateElementPosition(clientY) {
             if (activeElement) {
@@ -730,7 +731,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         }
 
 
-        document.querySelectorAll(".timeline-event").forEach(element => {
+        document.querySelectorAll(selector).forEach(element => {
             element.addEventListener("mousedown", (e) => {
                 isDragging = true;
                 activeElement = element;

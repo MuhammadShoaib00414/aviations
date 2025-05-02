@@ -7,7 +7,7 @@
                         <tr>
                             <td rowspan="4" class="mt-n2 m-0 p-0">
                                 <div class="d-flex justify-content-start">
-                                    <div>
+                                    <div class="h-45px">
                                         <a style="font-size: 1.35rem;font-weight: bold;color: #032E66;margin-top:7px;margin-left:7px"
                                             href="#" id="flight-number">
                                             {{ $flight_details['flight']['flight_info'] }}
@@ -16,7 +16,7 @@
                                             {{ $flight_details['flight']['call_sign'] }}
                                         </p>
                                     </div>
-                                    <a style="padding-left: 15px;font-size: 13px;" href="#" id="aircraft-reg" class="mt-1">
+                                    <a style="padding-left:7px;font-size: 13px;margin-top:0.4rem" href="#" id="aircraft-reg">
                                         {{ $flight_details['aircraft']['name'] }} ({{ $flight_details['aircraftType']['icao'] }})
 
                                     </a>

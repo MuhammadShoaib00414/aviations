@@ -15,6 +15,8 @@ class StaffSequence extends Model
     protected $fillable = [
         'id',
         'date',
+        'employee_id',
+        'row',
         'sla_time_in',
         'sla_time_out',
         'remark',

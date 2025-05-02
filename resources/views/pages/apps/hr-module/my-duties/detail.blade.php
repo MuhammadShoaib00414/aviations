@@ -14,17 +14,6 @@
                 transition: transform 0.3s ease;
             }
 
-            .arrow-default {
-                transform: rotate(0deg);
-                /* ↓ down */
-            }
-
-            .arrow-rotated {
-                transform: rotate(90deg);
-                /* ← left */
-                stroke: red
-            }
-
             .dateBox {
                 box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
             }
@@ -63,7 +52,7 @@
 
             .disabled-box {
                 opacity: 0.4;
-                pointer-events: none;
+                pointer-events: auto;
                 filter: grayscale(100%);
             }
 
@@ -81,6 +70,7 @@
             .markedDuties {
                 background: rgb(136, 234, 136);
                 border: 2px solid green;
+                color: black !important
             }
 
             .Leave {
@@ -496,8 +486,7 @@
                                 $arrival_service = $slaService->arrival_service ?? null;
                             }
 
-                            $flight = \App\Models\Admin\Flight::where("id" , $duty->flight_id)->first();
-
+                            $flight = \App\Models\Admin\Flight::where('id', $duty->flight_id)->first();
 
                             if ($flight) {
                                 $flight_info = $flight->flight_info;
@@ -528,7 +517,7 @@
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div
-                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }} text-light">
+                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
@@ -544,13 +533,16 @@
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
                                             @if ($roster->type == 1)
-                                            {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
+                                                {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
                                             @elseif($roster->type == 2)
-                                            {{ $condition_name }}
+                                                {{ $condition_name }}
                                             @endif
                                         </p>
-                                        <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">
-                                            {{ $flight_info }}</p>
+                                        <p
+                                            class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                            {{ $flight_info }}
+                                        </p>
+
                                     </div>
                                     <div class="">
                                         <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
@@ -558,7 +550,7 @@
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
                                         @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
-                                            <p class="mb-0 fs-8 text-nowrap rounded text-center mt-n2">
+                                            <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
                                                 A -
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
                                             </p>
@@ -781,8 +773,7 @@
                                             $arrival_service = $slaService->arrival_service ?? null;
                                         }
 
-                                        $flight = \App\Models\Admin\Flight::where("id" , $duty->flight_id)->first();
-
+                                        $flight = \App\Models\Admin\Flight::where('id', $duty->flight_id)->first();
 
                                         if ($flight) {
                                             $flight_info = $flight->flight_info;
@@ -815,7 +806,7 @@
                                     @endphp
                                     <div class="col-lg-2 col-sm-6 my-5">
                                         <div
-                                            class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                            class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
                                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px">
@@ -841,17 +832,20 @@
                                                         @endif
 
                                                     </p>
-                                                    <p class="mb-0 text-nowrap text-center fs-7 w-60px h-20px">
-                                                        {{ $flight_info }}</p>
+                                                    <p
+                                                        class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                                        {{ $flight_info }}
+                                                    </p>
+
                                                 </div>
 
                                                 <div class="">
-                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center">
+                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
                                                         PLN -
                                                         {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                                     </p>
                                                     @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
-                                                        <p class="mb-0 fs-8 text-nowrap rounded text-center mt-n2">
+                                                        <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
                                                             A -
                                                             {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
                                                         </p>
@@ -1172,36 +1166,36 @@
                         const $toggle = $(this);
                         const targetSelector = $toggle.attr('data-bs-target');
                         const $collapseEl = $(targetSelector);
-                        const $dateBox = $toggle;
 
-                        if ($collapseEl.length && $dateBox.length) {
-                            $collapseEl.on('shown.bs.collapse', function() {
-                                const $tabScope = $dateBox.closest(
-                                    '.tab-pane'); // Adjust selector as needed
+                        if ($collapseEl.length) {
+                            $collapseEl.off('shown.bs.collapse hidden.bs.collapse'); // Remove old listeners
 
-                                if ($tabScope.length) {
-                                    // Only affect boxes within the same tab
-                                    const $boxesInSameTab = $tabScope.find('.collapse-toggle-btn');
-
-                                    $boxesInSameTab.removeClass('highlight-box disabled-box');
-                                    $dateBox.addClass('highlight-box');
-
-                                    $boxesInSameTab.not($dateBox).addClass('disabled-box');
-                                }
-                            });
-
-                            $collapseEl.on('hidden.bs.collapse', function() {
-                                const $tabScope = $dateBox.closest(
-                                    '.tab-pane'); // Adjust selector as needed
-
-                                if ($tabScope.length) {
-                                    const $boxesInSameTab = $tabScope.find('.collapse-toggle-btn');
-                                    $boxesInSameTab.removeClass('highlight-box disabled-box');
-                                }
+                            $collapseEl.on('shown.bs.collapse hidden.bs.collapse', function() {
+                                const $tabScope = $toggle.closest('.tab-pane');
+                                updateBoxStyles($tabScope);
                             });
                         }
                     });
                 }
+
+                function updateBoxStyles($tabScope) {
+                    if (!$tabScope.length) return;
+
+                    const $boxes = $tabScope.find('.collapse-toggle-btn');
+                    const $activeBoxes = $boxes.filter(function() {
+                        const target = $(this).attr('data-bs-target');
+                        return $(target).hasClass('show');
+                    });
+
+                    $boxes.removeClass('highlight-box disabled-box');
+
+                    if ($activeBoxes.length > 0) {
+                        $activeBoxes.addClass('highlight-box');
+                        $boxes.not($activeBoxes).addClass('disabled-box');
+                    }
+                }
+
+
 
                 function initDateTimePicker(plannedStart, plannedEnd) {
 
@@ -1383,19 +1377,18 @@
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
 
-                            if(response['status'] == true){
-                                 $("#customDutiesContainer").html(response['view']);
-                            }
-                            else{
+                            if (response['status'] == true) {
+                                $("#customDutiesContainer").html(response['view']);
+                            } else {
                                 let errors = response['errors'];
                                 $("#BtnSubmit").prop("disabled", false);
                                 $.each(errors, function(key, value) {
                                     let inputField = $(`[id=${key}]`);
                                     inputField.addClass('is-invalid');
-                                    
+
                                 });
                             }
-                           
+
                         },
                         error: function(xhr) {
                             console.error(xhr.responseText);
