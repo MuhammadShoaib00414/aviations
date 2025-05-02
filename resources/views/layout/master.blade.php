@@ -228,7 +228,7 @@
             if (window.location.pathname === '/login') return;
 
             let timer;
-            const INACTIVITY_LIMIT = 0.5 * 60 * 1000; // 30 mins
+            const INACTIVITY_LIMIT = 60 * 60 * 1000; // 30 mins
 
             const modal = document.getElementById('inactivityModal');
             const loginBtn = document.getElementById('loginAgain');
@@ -376,29 +376,6 @@
         // inactivityTime();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@0.7.28/src/ua-parser.min.js"></script>
-    <script>
-        const parser = new UAParser();
-        const result = parser.getResult();
-        console.log(result);
-        const fullDeviceInfo = {
-            browser: parser.getResult().browser,
-            os: parser.getResult().os,
-            engine: parser.getResult().engine,
-            device: parser.getResult().device,
-            cpu: parser.getResult().cpu,
-            screen: {
-                width: screen.width,
-                height: screen.height
-            },
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-            language: navigator.language,
-            platform: navigator.platform
-        };
-        console.log(fullDeviceInfo);
-
-        // send result.device, result.browser, result.os to your backend
-    </script>
-
     {{-- <script type="module">
         import {
             initializeApp
