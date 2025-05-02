@@ -44,10 +44,6 @@
                 position: absolute;
                 transform: translateY(-90%) !important;
             }
-
-            .dtfh-floatingparent.dtfh-floatingparenthead {
-                top: 0px !important;
-            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -135,6 +131,7 @@
                                     <th class="px-5 text-nowrap">RMKS</th>
                                     <th class="px-5 text-nowrap">Created at</th>
                                     <th class="px-5 text-nowrap">Updated by</th>
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -265,8 +262,9 @@
                     $('#conditionForm')[0].reset();
                     $('.conditionname').text('Add Condition');
 
-                });
-            });
+
+            //     });
+            // });
             $(document).ready(function() {
                 let isTableInitailized = false;
                 getEquipmentDetails();
@@ -291,6 +289,7 @@
                         paging: true,
                         scrollX: true,
                         pageLength: 500,
+                        fixedHeader: true,
                         lengthMenu: [
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]
@@ -299,8 +298,14 @@
                         fixedColumns: {
                             leftColumns: 4
                         },
+                        initComplete: function() {
+                            const $tableWrapper = $('#rosterTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         ajax: "{{ route('searchListReport') }}",
-                        fixedHeader: true,
 
                         columns: [{
                                 data: 'DT_RowIndex',

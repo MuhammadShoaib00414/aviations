@@ -55,11 +55,11 @@ class FlightCommController extends Controller
  public function toggleFavorite(Request $request, $flightId)
     {
         $userId = auth()->id();
-    
+
         $favorite = FavoriteFlight::where('user_id', $userId)
             ->where('flight_id', $flightId)
             ->first();
-    
+
         if ($favorite) {
             $favorite->delete();
             $status = 'removed';
@@ -75,7 +75,7 @@ class FlightCommController extends Controller
         SendFavoriteFlightNotification::dispatch(auth()->user(),$flightId , $status);
 
         Flasher::addSuccess($message);
-    
+
         return response()->json([
             'flasher' => Flasher::render(),
             'message' => $message,
@@ -342,7 +342,7 @@ class FlightCommController extends Controller
         // }
         $userId = auth()->id();
         $employeeId = Employee::where('user_id', $userId)->value('id');
-        
+
         if ($employeeId) {
             // Get flight IDs that exist in both roster_service_employee AND flights tables
             $newFavoriteFlights = RosterServiceClient::where('employee_id', $employeeId)
@@ -359,7 +359,7 @@ class FlightCommController extends Controller
                 })
                 ->distinct('flight_id')
                 ->pluck('flight_id');
-        
+
             if ($newFavoriteFlights->isNotEmpty()) {
                 $data = $newFavoriteFlights->map(function ($flightId) use ($userId) {
                     return [
@@ -369,14 +369,14 @@ class FlightCommController extends Controller
                         'updated_at' => now()
                     ];
                 })->toArray();
-        
+
                 // Insert in chunks to avoid issues
                 foreach (array_chunk($data, 100) as $chunk) {
                     FavoriteFlight::insert($chunk);
                 }
             }
         }
-        
+
         $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
 
         $favFlightIds = FavoriteFlight::where('user_id', $userId)->pluck('flight_id')->toArray();
@@ -744,6 +744,7 @@ class FlightCommController extends Controller
             ->first();
 
 
+
         $flight_details = FlightCommModalResource::make($flightSchedules)->toArray($request);
         $flight_messages = Messages::where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
 
@@ -768,6 +769,9 @@ class FlightCommController extends Controller
         $airlines = Airline::all();
         $airports = Airport::where('handling_airport', 1)->get();
 
+
+
+
         //Show Last TRC Data
         $lastTrc = TRC::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
@@ -779,6 +783,15 @@ class FlightCommController extends Controller
 
         //Show Last ARR Data
         $lastArr = ARR::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
+
+        //Get Flight Airport
+        $flight_airport = $flightSchedules->departure_airport_id;
+        $airport_name  = Airport::where('id',  $flightSchedules->departure_airport_id)->select('icao_code','iata_code')->first();
+        $airportIataIcao = $airport_name->iata_code ."|". $airport_name->icao_code;
+        $flight_airline_id = $flightSchedules->airline_id;
+
+
+
 
 
         $handling_airport = "";
@@ -852,7 +865,11 @@ class FlightCommController extends Controller
                 'flightNbr',
                 'airlines',
                 'airports',
-                'lastTrc'
+                'lastTrc',
+                'flight_airport',
+                'airportIataIcao',
+                'flight_airline_id',
+
             )
         );
     }

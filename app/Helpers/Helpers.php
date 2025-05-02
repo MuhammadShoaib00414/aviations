@@ -2401,6 +2401,24 @@ if (!function_exists('PRLHandler')) {
     }
 }
 
+if (!function_exists("convertTimezone")) {
+    function convertTimezone($dateTime, $fromTimezone, $toTimezone, $format = 'Y-m-d H:i:s')
+    {
+        try {
+            // Create DateTime object with the source timezone
+            $date = new DateTime($dateTime, new DateTimeZone($fromTimezone));
+
+            // Convert to destination timezone
+            $date->setTimezone(new DateTimeZone($toTimezone));
+
+            // Return formatted date-time
+            return $date->format($format);
+        } catch (Exception $e) {
+            return "Error: " . $e->getMessage();
+        }
+    }
+}
+
 if (!function_exists('PALHandler')) {
     function PALHandler($parsedMessage, $message, $raw_msg): bool
     {
@@ -2436,6 +2454,7 @@ if (!function_exists('PALHandler')) {
 
         $received_time = Carbon::parse($message->received_datetime)->format('H:i:s');
         $flightDateTime = Carbon::parse($flightDate)->setTimeFromTimeString($received_time)->format('Y-m-d H:i:s');
+        
         $flight_info_new = trim($airline_iata . ' ' . ltrim(substr($flight_number, $charCount), 0));
         $flight_info_new_nospace = trim($airline_iata . ltrim(substr($flight_number, $charCount), 0));
 
@@ -2521,19 +2540,29 @@ if (!function_exists('PALHandler')) {
         if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
-                $destination_airport_timezone = Airport::select('id', 'timezone')->where('id', $destination_airport_id)->first();
-                $destination_airport_timezone = $destination_airport_timezone->timezone ?? 0;
-                if ($destination_airport_timezone > 0) {
-                    $flight_std = $flight_std->addHours($destination_airport_timezone);
-                } else if ($destination_airport_timezone < 0) {
-                    $flight_std = $flight_std->subHours($destination_airport_timezone);
+                $destination_airport_timezone = Airport::select('id', 'tz_database_time_zone')->where('id', $destination_airport_id)->first();
+
+                $destination_airport_timezone = $destination_airport_timezone->tz_database_time_zone ?? "";
+                if (!empty($destination_airport_timezone)) {
+                    $toTimezone = 'UTC';
+                    $flight_std = convertTimezone($flight_std, $destination_airport_timezone, $toTimezone);
+                    $flight_std = Carbon::parse($flight_std);
                 }
+                // if ($destination_airport_timezone > 0) {
+                //     $flight_std = $flight_std->addHours($destination_airport_timezone);
+                // } else if ($destination_airport_timezone < 0) {
+                //     $flight_std = $flight_std->subHours($destination_airport_timezone);
+                // }
             }
+
 
             $currentflightDate = Carbon::parse($flightDate);
             if ($flight_std && !$flight_std->isSameDay($currentflightDate)) {
-                $flightDay = $flightDay - 1;
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
+                $flightDay = Carbon::parse($flightDate)->format('d');
+                
+
+                $flightDateTime = $flightDate;
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
                     ->where('flight_day', $flightDay)
                     ->whereDate('flight_datetime', $flightDate)
@@ -2554,7 +2583,7 @@ if (!function_exists('PALHandler')) {
                     ->first();
             }
         }
-
+        
         if ($flight_exist) {
             if ($final_destination_airport_id) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;
@@ -2743,19 +2772,32 @@ if (!function_exists('CALHandler')) {
         if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
-                $destination_airport_timezone = Airport::select('id', 'timezone')->where('id', $destination_airport_id)->first();
-                $destination_airport_timezone = $destination_airport_timezone->timezone ?? 0;
-                if ($destination_airport_timezone > 0) {
-                    $flight_std = $flight_std->addHours($destination_airport_timezone);
-                } else if ($destination_airport_timezone < 0) {
-                    $flight_std = $flight_std->subHours($destination_airport_timezone);
+                $destination_airport_timezone = Airport::select('id', 'timezone','tz_database_time_zone')->where('id', $destination_airport_id)->first();
+                
+                $destination_airport_timezone = $destination_airport_timezone->tz_database_time_zone ?? "";
+                if (!empty($destination_airport_timezone)) {
+                    $toTimezone = 'UTC';
+                    $flight_std = convertTimezone($flight_std, $destination_airport_timezone, $toTimezone);
+                    $flight_std = Carbon::parse($flight_std);
                 }
+
+                // $destination_airport_timezone = $destination_airport_timezone->timezone ?? 0;
+                // if ($destination_airport_timezone > 0) {
+                //     $flight_std = $flight_std->addHours($destination_airport_timezone);
+                // } else if ($destination_airport_timezone < 0) {
+                //     $flight_std = $flight_std->subHours($destination_airport_timezone);
+                // }
             }
 
             $currentflightDate = Carbon::parse($flightDate);
             if ($flight_std && !$flight_std->isSameDay($currentflightDate)) {
-                $flightDay = $flightDay - 1;
+                // $flightDay = $flightDay - 1;
+                // $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
+                
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
+                $flightDay = Carbon::parse($flightDate)->format('d');
+                $flightDateTime = $flightDate;
+
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
                     ->where('flight_day', $flightDay)
                     ->whereDate('flight_datetime', $flightDate)
@@ -4164,7 +4206,9 @@ if (!function_exists('check_msg_available')) {
 if (!function_exists('registerAircraft')) {
     function registerAircraft($aircraftRegistration, $airline_id)
     {
-
+        if (!preg_match('/^[a-zA-Z]/', $aircraftRegistration) || strlen($aircraftRegistration) > 5) {
+            return "";
+        }
         # aircraft insertion
         $existingAircraft = Aircraft::where('mvt_name', $aircraftRegistration)->first();
         if (!$existingAircraft) {
