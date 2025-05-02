@@ -41,7 +41,7 @@
             }
 
             .highlight-box {
-                background: #ffe2d6;
+                /* background: #ff00005e; */
                 border-radius: 5px;
                 transition: background 0.2s ease;
                 border: 3px solid red !important;
@@ -557,21 +557,23 @@
                                     </div>
                                 </div>
                                 @if ($ActualTimeIn == null && $ActualTimeOut == null)
-                                    <button
-                                        class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                        data-bs-toggle="modal" data-bs-target="#inputTime"
-                                        data-roster-id="{{ $duty->id }}"
-                                        @if ($roster->type == 1) data-service-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                <button
+                                class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                data-bs-toggle="modal" data-bs-target="#inputTime"
+                                data-roster-id="{{ $duty->id }}"
+                                @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                 data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                 data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
                                 data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
                                 @elseif($roster->type == 2)
                                     data-condition-name="{{ $condition_name }}"
-                                data-services-name="{{ $service_abbr }}" @endif
-                                        data-roster-type="{{ $roster->type }}"
-                                        data-planned-start="{{ $duty->time_in }}"
-                                        data-planned-end="{{ $duty->time_out }}">Mark
-                                        Duty</button>
+                                data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
+                                data-roster-type="{{ $roster->type }}"
+                                data-planned-start="{{ $duty->time_in }}"
+                                data-roster="{{ $roster }}"
+                                data-service="{{ $slaService }}"
+                                data-planned-end="{{ $duty->time_out }}">Mark
+                                Duty</button>
                                 @endif
 
                             </div>
@@ -855,21 +857,23 @@
                                             </div>
 
                                             @if ($ActualTimeIn == null && $ActualTimeOut == null)
-                                                <button
-                                                    class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                                    data-bs-toggle="modal" data-bs-target="#inputTime"
-                                                    data-roster-id="{{ $duty->id }}"
-                                                    @if ($roster->type == 1) data-service-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
-                                                    data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
-                                                    data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
-                                                    data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
-                                                    @elseif($roster->type == 2)
-                                                        data-condition-name="{{ $condition_name }}"
-                                                    data-services-name="{{ $service_abbr }}" @endif
-                                                    data-roster-type="{{ $roster->type }}"
-                                                    data-planned-start="{{ $duty->time_in }}"
-                                                    data-planned-end="{{ $duty->time_out }}">Mark
-                                                    Duty</button>
+                                            <button
+                                            class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                            data-bs-toggle="modal" data-bs-target="#inputTime"
+                                            data-roster-id="{{ $duty->id }}"
+                                            @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                            data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                            data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                            data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
+                                            @elseif($roster->type == 2)
+                                                data-condition-name="{{ $condition_name }}"
+                                            data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
+                                            data-roster-type="{{ $roster->type }}"
+                                            data-planned-start="{{ $duty->time_in }}"
+                                            data-roster="{{ $roster }}"
+                                            data-service="{{ $slaService }}"
+                                            data-planned-end="{{ $duty->time_out }}">Mark
+                                            Duty</button>
                                             @endif
                                         </div>
                                     </div>
@@ -985,15 +989,7 @@
             <div class="modal-content bg-light" style="width:%">
                 <div class="modal-header darkbluebg text-white px-2 py-2">
                     <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px">
-                        <div class="CKIN p-2 text-white text-center rounded d-flex justify-content-between w-150px"
-                            style="padding:0.5rem !important;">
-                            <span class="d-flex">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
-                                <span class="ms-1">T-1</span>
-                            </span>
-
-                            <span>CKIN-2</span>
-                        </div>
+                        
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -1110,52 +1106,6 @@
     </div>
     @push('scripts')
         <script>
-            // document.addEventListener('DOMContentLoaded', function() {
-            //     const toggles = document.querySelectorAll('.collapse-toggle-btn');
-
-            //     toggles.forEach(toggle => {
-            //         const targetSelector = toggle.getAttribute('data-bs-target');
-            //         const collapseEl = document.querySelector(targetSelector);
-            //         const dateBox = toggle;
-
-            //         if (collapseEl && dateBox) {
-            //             collapseEl.addEventListener('shown.bs.collapse', () => {
-            //                 const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
-
-            //                 if (tabScope) {
-            //                     // Only affect boxes within the same tab
-            //                     const boxesInSameTab = tabScope.querySelectorAll(
-            //                         '.collapse-toggle-btn');
-
-            //                     boxesInSameTab.forEach(btn => {
-            //                         btn.classList.remove('highlight-box', 'disabled-box');
-            //                     });
-
-            //                     dateBox.classList.add('highlight-box');
-
-            //                     boxesInSameTab.forEach(btn => {
-            //                         if (btn !== dateBox) {
-            //                             btn.classList.add('disabled-box');
-            //                         }
-            //                     });
-            //                 }
-            //             });
-
-            //             collapseEl.addEventListener('hidden.bs.collapse', () => {
-            //                 const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
-
-            //                 if (tabScope) {
-            //                     const boxesInSameTab = tabScope.querySelectorAll(
-            //                         '.collapse-toggle-btn');
-
-            //                     boxesInSameTab.forEach(btn => {
-            //                         btn.classList.remove('highlight-box', 'disabled-box');
-            //                     });
-            //                 }
-            //             });
-            //         }
-            //     });
-            // });
 
             // Custom Date Range Fetch Here
             $(document).ready(function() {
@@ -1305,27 +1255,52 @@
                     let conditionName = $(this).data('condition-name');
                     let rosterType = $(this).data('roster-type');
                     let servesName = $(this).data('services-name');
+                    let roster = $(this).data('roster');
+                    let serviceData = $(this).data('service');
+
 
 
                     $("#roster-id").val(rosterId);
+                    var ModalTitle = ""
+                    let flightTypeData = ""
 
-                    // Append data into modal title and planned time inputs
-                    if (rosterType == 1) {
-
-                        $("#inputTime .modal-title").html(`
-                        ${flightInfo} (${departureAirport}-${arrivalAirport})
-                        <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                            ${serviceName}
-                        </div>
-                        `);
-                    } else {
-                        $("#inputTime .modal-title").html(`
-                            ${conditionName}
-                            <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                                ${servesName}
-                            </div>
-                            `);
+                    if (serviceData && serviceData.turnaround_service == 1) {
+                        flightTypeData = "T"
                     }
+                    else if(serviceData && serviceData.departure_service == 1) {
+                        flightTypeData = "D"
+
+                    }
+                    else if(serviceData && serviceData.arrival_service == 1) {
+                        flightTypeData = "A"
+
+                    }
+                    
+                    if(roster.type == 1){
+
+                        ModalTitle = `<div class="${servesName} p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                            style="padding:0.5rem !important;">
+                            <span class="d-flex">
+                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">${flightTypeData}</span>
+                                <span class="ms-1">T-1</span>
+                            </span>
+
+                            <span>${servesName}</span>
+                        </div>`
+                    }
+                    else if(roster.type == 2){
+
+                        ModalTitle = `<div class="officeDuties p-2 text-center text-dark rounded d-flex justify-content-center w-150px"
+                            style="padding:0.5rem !important;">
+                            
+
+                            <span>${conditionName}</span>
+                        </div>`
+                    }
+
+                    $(".modal-title").html(ModalTitle)
+                    // Append data into modal title and planned time inputs
+                    
 
                     // Set Planned Start and End times
                     $("input[name='planned_start']").val(plannedStart);
