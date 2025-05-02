@@ -123,22 +123,23 @@
     <script type="module">
         import {
             initializeApp
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getMessaging,
             getToken,
             onMessage
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging.js";
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-messaging.js";
 
         // Firebase Configuration
         const firebaseConfig = {
-            apiKey: "AIzaSyA6nyamlB7Nu6AdoVdfnpxRQjayuohOTpI",
-            authDomain: "ams1-a8312.firebaseapp.com",
-            projectId: "ams1-a8312",
-            storageBucket: "ams1-a8312.firebasestorage.app",
-            messagingSenderId: "677566375356",
-            appId: "1:677566375356:web:f68410a01a0ae08059b7b9",
-            measurementId: "G-8V7NZ7KZQY"
+            apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
+            authDomain: "gsrm-44069.firebaseapp.com",
+            databaseURL: "https://gsrm-44069-default-rtdb.firebaseio.com",
+            projectId: "gsrm-44069",
+            storageBucket: "gsrm-44069.firebasestorage.app",
+            messagingSenderId: "773569883624",
+            appId: "1:773569883624:web:9450d280d2f7185b21085d",
+            measurementId: "G-9SFBEQ9XC4"
         };
         const app = initializeApp(firebaseConfig);
         const messaging = getMessaging(app);
@@ -156,13 +157,13 @@
                 // }
 
                 const token = await getToken(messaging, {
-                    vapidKey: "BOhZfnUqgl3aJKb_iHmtLhGP0i_aBP3A1T7TFf8M2lAQOqqMTbf-0RegTrV9QxLlpCTyVwy0DVBo8Nm8q-C-11E"
+                    vapidKey: "BJDg3jY2oKIm0iH7MEsdQBhOy1_t00UHQERflPq485CH6XY6OdEDy182CQ3oQct4XZJlo7UVCNATPJzkRS2HMgk"
                 });
 
                 if (token) {
                     // Check if token is already saved (prevent duplicate API calls)
                     const lastSavedToken = localStorage.getItem('fcmToken');
-                    // console.log(token);
+                    console.log(token);
                     if (lastSavedToken === token) {
                         return;
                     }

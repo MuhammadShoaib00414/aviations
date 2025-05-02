@@ -180,14 +180,14 @@
 
         // Firebase config
         const firebaseConfig = {
-            apiKey: "AIzaSyAatKMlcDzPVxWzvDsPGPWMLONohPk5T4I",
-            authDomain: "ams-test-4c4e1.firebaseapp.com",
-            databaseURL: "https://ams-test-4c4e1-default-rtdb.firebaseio.com",
-            projectId: "ams-test-4c4e1",
-            storageBucket: "ams-test-4c4e1.appspot.com", // ✅ corrected typo from ".firebasestorage.app"
-            messagingSenderId: "1094699819503",
-            appId: "1:1094699819503:web:f965a590613a67c266561a",
-            measurementId: "G-2F5V9CCL4N"
+            apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
+            authDomain: "gsrm-44069.firebaseapp.com",
+            databaseURL: "https://gsrm-44069-default-rtdb.firebaseio.com",
+            projectId: "gsrm-44069",
+            storageBucket: "gsrm-44069.firebasestorage.app",
+            messagingSenderId: "773569883624",
+            appId: "1:773569883624:web:9450d280d2f7185b21085d",
+            measurementId: "G-9SFBEQ9XC4"
         };
         // Initialize Firebase
         const app = initializeApp(firebaseConfig);
@@ -203,7 +203,6 @@
             }
             const flight = snapshot.val();
             const today = new Date().toISOString().split('T')[0];
-
             if ((flight.flight_datetime === today) && window.location.href.includes("flight-watch")) {
                 console.log('Latest flight:', flight);
                 customMethod();
