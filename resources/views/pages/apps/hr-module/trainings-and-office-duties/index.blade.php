@@ -5,26 +5,6 @@
     @endsection
     @push('styles')
         <style>
-            .input:focus~label,
-            input:valid~label,
-            select:valid~label,
-            textarea:valid~label {
-                transform: translateY(0%) scale(0.8);
-            }
-
-            /* .tableStandard td,
-                            #tabgeneral td,
-                            .airlineDetailsTable td {
-                                text-align: center;
-                            } */
-
-            .select2-results__option {
-                font-size: 12px
-            }
-
-            .select2-container .select2-selection--single .select2-selection__rendered {
-                padding-left: 3px !important;
-            }
 
             .ms-options-wrap {
                 display: flex;
@@ -43,10 +23,6 @@
                 right: 1rem;
                 position: absolute;
                 transform: translateY(-90%) !important;
-            }
-
-            .dtfh-floatingparent.dtfh-floatingparenthead {
-                top: 0px !important;
             }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -118,23 +94,23 @@
                             <thead class="text-center">
                                 <tr>
                                     <th class="px-5">No</th>
-                                    <th class="px-5" nowrap="nowrap">Staff No</th>
-                                    <th class="px-5" nowrap="nowrap">First Name</th>
-                                    <th class="px-5" nowrap="nowrap">Last Name</th>
-                                    <th class="px-5" nowrap="nowrap">Position</th>
-                                    <th class="px-5" nowrap="nowrap">Cost Center</th>
-                                    <th class="px-5 text-nowrap">Company</th>
-                                    <th class="px-5 text-nowrap">Base</th>
-                                    <th class="px-5 text-nowrap">Condition</th>
-                                    <th class="px-5 text-nowrap">Airline</th>
-                                    <th class="px-5 text-nowrap">Shift</th>
-                                    <th class="px-5 text-nowrap">From</th>
-                                    <th class="px-5 text-nowrap">To</th>
-                                    <th class="px-5 text-nowrap">Actual Time In</th>
-                                    <th class="px-5 text-nowrap">Acutal Time Out</th>
-                                    <th class="px-5 text-nowrap">RMKS</th>
-                                    <th class="px-5 text-nowrap">Created at</th>
-                                    <th class="px-5 text-nowrap">Updated by</th>
+                                    <th class="px-5 align-middle text-nowrap">Staff No</th>
+                                    <th class="px-5 align-middle text-nowrap">First Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Last Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Position</th>
+                                    <th class="px-5 align-middle text-nowrap">Cost Center</th>
+                                    <th class="px-5 align-middle text-nowrap">Company</th>
+                                    <th class="px-5 align-middle text-nowrap">Base</th>
+                                    <th class="px-5 align-middle text-nowrap">Condition</th>
+                                    <th class="px-5 align-middle text-nowrap">Airline</th>
+                                    <th class="px-5 align-middle text-nowrap">Shift</th>
+                                    <th class="px-5 align-middle text-nowrap">From</th>
+                                    <th class="px-5 align-middle text-nowrap">To</th>
+                                    <th class="px-5 align-middle text-nowrap">Actual Time In</th>
+                                    <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
+                                    <th class="px-5 align-middle text-nowrap">RMKS</th>
+                                    <th class="px-5 align-middle text-nowrap">Created at</th>
+                                    <th class="px-5 align-middle text-nowrap">Updated by</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -254,13 +230,13 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
-            $(document).ready(function() {
-                $('[data-bs-target="#CreateCondition"]').on('click', function() {
-                    $('#conditionForm')[0].reset();
-                    $('.modal-title').text('Add Condition');
+            // $(document).ready(function() {
+            //     $('[data-bs-target="#CreateCondition"]').on('click', function() {
+            //         $('#conditionForm')[0].reset();
+            //         $('.modal-title').text('Add Condition');
 
-                });
-            });
+            //     });
+            // });
             $(document).ready(function() {
                 let isTableInitailized = false;
                 getEquipmentDetails();
@@ -285,6 +261,7 @@
                         paging: true,
                         scrollX: true,
                         pageLength: 500,
+                        fixedHeader: true,
                         lengthMenu: [
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]
@@ -293,8 +270,14 @@
                         fixedColumns: {
                             leftColumns: 4
                         },
+                        initComplete: function() {
+                            const $tableWrapper = $('#rosterTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         ajax: "{{ route('searchListReport') }}",
-                        fixedHeader: true,
 
                         columns: [{
                                 data: 'DT_RowIndex',

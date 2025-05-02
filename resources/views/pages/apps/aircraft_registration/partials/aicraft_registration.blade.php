@@ -45,10 +45,10 @@
 
             <div class="col-lg-8 col-sm-6 mt-2">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="submitButton mt-0 submitButton-red me-3 bulk-delete-btn" >
+                    <button type="button" class="submitButton mt-0 submitButton-red me-3 bulk-delete-btn w-95px" >
                         Delete
                     </button>
-                    <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-125px"
+                    <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-95px"
                         id="bulk-change-btn">
                         Bulk Change
                     </button>

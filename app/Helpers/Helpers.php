@@ -6705,6 +6705,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
 
                             $history_data['etd'] = $etd;
                             $history_data['old_etd'] = $flight_q->etd;
+                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight etd recived'))
+                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
 
                         if (!empty($flight_data) && !empty($flight_data['estimated_in'])) {
@@ -6713,6 +6715,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                             $update_data['eta'] = $eta;
                             $history_data['eta'] = $eta;
                             $history_data['old_eta'] = $flight_q->eta;
+                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight eta recived'))
+                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
                     //New
 
@@ -6740,6 +6744,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                                 $history_data['old_abn'] = $flight_q->abn;
                                 $history_data['scheduled_departure_time'] = $abn;
                                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
+                                dispatch(new SendFlightUpdateNotification($flight_id, 'Flight abn recived'))
+                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                             }
 
                             if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
@@ -6751,6 +6757,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                                 $history_data['old_tdn'] = $flight_q->tdn;
                                 $history_data['scheduled_arrival_time'] = $tdn;
                                 $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
+                                dispatch(new SendFlightUpdateNotification($flight_id, 'Flight tdn recived'))
+                                ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                             }
                         }
                     } else {
@@ -6763,6 +6771,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                             $history_data['old_abn'] = $flight_q->abn;
                             $history_data['scheduled_departure_time'] = $abn;
                             $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
+                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight abn recived'))
+                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
 
                         if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
@@ -6774,6 +6784,8 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                             $history_data['old_tdn'] = $flight_q->tdn;
                             $history_data['scheduled_arrival_time'] = $tdn;
                             $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
+                            dispatch(new SendFlightUpdateNotification($flight_id, 'Flight tdn recived'))
+                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                         }
                     }
 
@@ -7144,6 +7156,8 @@ if (!function_exists('updateFlight')) {
                         $history_data['old_abn'] = $flight->abn;
                         $history_data['scheduled_departure_time'] = $abn;
                         $history_data['old_scheduled_departure_time'] = $flight->scheduled_departure_time;
+                        dispatch(new SendFlightUpdateNotification($flight_id, 'Flight abn recived'))
+                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                     }
 
                     if ($call_function == "UpdateMissingData") {
@@ -7171,6 +7185,8 @@ if (!function_exists('updateFlight')) {
                         $history_data['old_tdn'] = $flight->tdn;
                         $history_data['scheduled_arrival_time'] = $tdn;
                         $history_data['old_scheduled_arrival_time'] = $flight->scheduled_arrival_time;
+                        dispatch(new SendFlightUpdateNotification($flight_id, 'Flight tdn recived'))
+                            ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                     }
 
                     $aircraft = "";
