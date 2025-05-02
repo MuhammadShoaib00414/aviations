@@ -648,6 +648,8 @@
 
 
                         if(key === "paste") {
+                            $('#loader').show();
+
                             let payload = {
                                 employee_id: employeeId,
                                 sequences_ids: selectedIds
@@ -659,15 +661,17 @@
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
-                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                        toastr.success("Success", `${response.message}`, 'Success');
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 },
                                 error: function (error) {
                                     console.error("Error:", error);
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 }
                             });
                         }
@@ -786,6 +790,7 @@
                         
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds);
+                            $('#loader').show();
 
                             if(isSidebarItem === false ) {
                                 isLineItem = false;
@@ -814,15 +819,17 @@
                                     data: payload,
                                     success: function (response) {
                                         if (response.success) {
-                                            toastr.success("Success", "updated successfully.", 'Success');
+                                            toastr.success("Success", `${response.message}`, 'Success');
                                         } else {
                                             toastr.error(`${response.message}`);
                                         }
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     },
                                     error: function (error) {
                                         console.error("Error:", error);
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     }
                                 });
                                 
@@ -848,18 +855,20 @@
                                     data: pastePayload,
                                     success: function(response) {
                                         if (response.success) {
-                                            toastr.success("Success", "Updated successfully.", 'Success');
+                                            toastr.success("Success", `${response.message}`, 'Success');
                                         } else {
                                             toastr.error(`${response.message}`);
                                         }
                                         activeElementSidebar = null;
                                         MOVED_CAN_CALL_API_SIDEBAR = false;
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     },
                                     error: function(xhr) {
                                         console.log("err", xhr)
                                         toastr.error(`${xhr.responseJSON.message}`);
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     }
                                 });
 
@@ -941,6 +950,7 @@
 
 
                         if (key === "paste") {
+                            $('#loader').show();
 
                             let payload = {
                                 employee_id: employeeId,
@@ -953,15 +963,17 @@
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
-                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                        toastr.success("Success", `${response.message}`, 'Success');
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 },
                                 error: function (error) {
                                     console.error("Error:", error);
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 }
                             });
  
