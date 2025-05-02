@@ -648,7 +648,7 @@
 
 
                         if(key === "paste") {
-                            $('#loader').show();
+                            $('#loader').hide();
 
                             let payload = {
                                 employee_id: employeeId,
@@ -790,7 +790,7 @@
                         
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds);
-                            $('#loader').show();
+                            $('#loader').hide();
 
                             if(isSidebarItem === false ) {
                                 isLineItem = false;
@@ -950,7 +950,7 @@
 
 
                         if (key === "paste") {
-                            $('#loader').show();
+                            $('#loader').hide();
 
                             let payload = {
                                 employee_id: employeeId,

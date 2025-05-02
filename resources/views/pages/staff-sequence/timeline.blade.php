@@ -594,7 +594,7 @@ function handleTooltip() {
                     group_id: group_id
                 }
             };
-            $('#loader').show()
+            $('#loader').hide();
             request = $.ajax(requestData);
             request.done(function(data) {
                 if (typeof data.success !== "undefined") {
@@ -1047,7 +1047,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                             test: "drag-and-drop-sequence"
                         };
 
-                        $('#loader').show();
+                        $('#loader').hide();
                         MOVED_CAN_CALL_API_MAINBAR && $.ajax({
                             type: "POST",
                             url: "{{url('api/assign-sequenceServiceDrag')}}",
@@ -1238,7 +1238,7 @@ function sidebarMouseUp(e) {
             test: "drag-and-drop-1"
         };
 
-        $('#loader').show();
+        $('#loader').hide();
         $.ajax({
             type: "POST",
             url: "{{url('api/assign-employeeLineDrag')}}",
@@ -1341,7 +1341,7 @@ $(document).ready(function() {
                     }
 
                     if (key === "paste") {
-                        $('#loader').show();
+                        $('#loader').hide();
                         console.log("Paste action ids", selectedIds, 'isLineItem', isLineItem);
 
                         if(isSidebarItem === true) {
