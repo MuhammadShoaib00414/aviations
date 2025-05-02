@@ -527,7 +527,14 @@
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns: 4,
+                        leftColumns: 2,
+                    },
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_library').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     },
                     buttons: [{
                             extend: 'excelHtml5',
@@ -679,7 +686,7 @@
                             @can('Attach')
                                 render: function(data, type, row, meta) {
                                     if (data === null) {
-                                        return '<button class="blueBtn rounded" data-id="' + row.id +
+                                        return '<button class="blueBtn h-25px rounded" data-id="' + row.id +
                                             '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                     } else {
                                         var viewUrl =
@@ -690,10 +697,10 @@
 
                                         return '<div class="btn-group" role="group">' +
                                             '<a href="' + viewUrl +
-                                            '" target="_blank" class="rounded-start greenBtn px-2">View</a>' +
-                                            '<button class="downloadBtn blueBtn px-2" data-document="' +
+                                            '" target="_blank" class="rounded-start greenBtn px-2 w-65px h-25px" style="line-height:2">View</a>' +
+                                            '<button class="downloadBtn blueBtn px-2 w-65px h-25px" data-document="' +
                                             downloadUrl + '">Download</button>' +
-                                            '<button type="button" class="rounded-end deleteBtn" data-id="' +
+                                            '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
                                             ')">Delete</button>' +
                                             '</div>';
