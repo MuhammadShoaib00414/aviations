@@ -517,7 +517,7 @@
                                 class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $roster->type == 2 ? 'px-3' : '' }}">
+                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n4' }} {{ $roster->type == 2 ? 'px-1' : '' }}">
                                         <div class="d-flex  {{ $roster->type == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> T </span>
@@ -544,7 +544,7 @@
 
                                     </div>
                                     <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : '' }}">
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
@@ -808,7 +808,7 @@
                                             class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
-                                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $roster->type == 2 ? 'px-3' : '' }}">
+                                                    class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n4' }} {{ $roster->type == 2 ? 'px-1' : '' }}">
                                                     <div class="d-flex  {{ $roster->type == 2 ? 'd-none' : '' }}">
                                                         @if ($slaService && $slaService->turnaround_service == 1)
                                                             <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
@@ -841,7 +841,7 @@
                                                 </div>
 
                                                 <div class="">
-                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : '' }}">
+                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
                                                         PLN -
                                                         {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                                     </p>
@@ -1035,7 +1035,7 @@
                             </div>
                             <div class="col-2 ps-9">
                                 <button type="button" class="blueBtn rounded px-2" id="arrow-start">
-                                    Insert
+                                    Upsert
                                 </button>
                             </div>
 
@@ -1057,7 +1057,7 @@
                             </div>
                             <div class="col-2 ps-9">
                                 <button type="button" class="blueBtn rounded px-2" id="arrow-end">
-                                    Insert
+                                    Upsert
                                 </button>
                             </div>
                             <div class="col d-flex justify-content-end">
