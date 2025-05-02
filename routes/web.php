@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\AssetsController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\FlightController;
+use App\Http\Controllers\helpercontroller;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\RosterController;
 use App\Http\Controllers\SafetyController;
@@ -65,11 +66,11 @@ use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
+
 use App\Http\Controllers\AdminDelayCodeController;
 
+
 use App\Http\Controllers\AirlineLibraryController;
-
-
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
@@ -78,36 +79,36 @@ use App\Http\Controllers\autoDeploymentController;
 use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
-use App\Http\Controllers\SystemSecurityController;
 
+use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
-use App\Http\Controllers\LicenseApprovalController;
 
+use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
-use App\Http\Controllers\SettingsTemplateController;
 
+use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
+
+
 use App\Http\Controllers\Admin\FlightWatchController;
 
-
 use App\Http\Controllers\userdevicesaccessController;
-
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
+
+
 use App\Http\Controllers\Occ\MonthlyStaticsController;
-
-
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\TrainingsAndOfficeController;
 use App\Http\Controllers\Admin\FlightTrackerController;
-use App\Http\Controllers\Admin\OtherOperatorController;
 
+use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
@@ -306,6 +307,7 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 //     // echo "</pre>";
 // });
 
+Route::get('/updateflightsdata/{flightid}',[helpercontroller::class,'updateFlightInfo']);
 
 Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
