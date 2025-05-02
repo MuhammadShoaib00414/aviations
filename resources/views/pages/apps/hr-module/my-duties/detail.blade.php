@@ -665,10 +665,10 @@
                     <div class="grid-container">
                         @foreach ($week['days'] as $day)
                             <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
-                                @if ($day['duties']->isNotEmpty()) id="collapseIcon" 
-                        data-bs-toggle="collapse" 
-                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" 
-                        aria-expanded="false" 
+                                @if ($day['duties']->isNotEmpty()) id="collapseIcon"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}"
+                        aria-expanded="false"
                         aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" @endif>
 
                                 <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
@@ -1098,7 +1098,10 @@
                         </div>
                     </div>
                     <div class="modal-footer pt-3">
-                        <button class="submitButton storeRosterBtn submitButton-green w-100px">Save Changes</button>
+                        <button
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
+                            Save
+                            Change<i class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>
