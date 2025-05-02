@@ -307,7 +307,7 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 // });
 
 
-Route::post('/force-approve-devices', [userdevicesaccessController::class, 'index']);
+Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
 Route::get('get-frankfort-airport-data', function () {
 

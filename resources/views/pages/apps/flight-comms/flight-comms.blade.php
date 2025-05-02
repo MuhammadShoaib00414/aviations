@@ -8,6 +8,7 @@
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+        <link rel="stylesheet" href="{{ asset('assets/js/custom/staff-timeline/timeline.css') }}">
 
         <style>
             .fweight500 {
@@ -1917,7 +1918,7 @@
                         // get_attach(flight_id);
                         loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
-                        }, 60000);
+                        }, 10000);
 
                     },
                     error: function() {
