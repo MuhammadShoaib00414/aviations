@@ -201,7 +201,7 @@
             <div class="table-responsive">
                 <table class="table mt-4 align-middle tableStandard"
                        id="kt_table_other_operator">
-                    <thead class="text-center">
+                    <thead class="text-center h-25px">
                     <tr>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAllOperator"> Sel</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>

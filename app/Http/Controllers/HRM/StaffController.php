@@ -4064,7 +4064,9 @@ class StaffController extends Controller
             if (!empty($request->from) && !empty($request->to)) {
                 $break = new StaffBreak();
                 $break->roster_service_employee_id = $rosterEmployee->id;
-                $break->date = now();
+                $break->employee_id = $rosterEmployee->employee_id;
+                $break->date = Carbon::parse($request->from)->format('Y-m-d');
+                // $break->date = now();
                 $break->from = $request->from;
                 $break->to = $request->to;
                 $break->save();
@@ -4359,7 +4361,9 @@ class StaffController extends Controller
             ->with([
                 'rosterService.flight',
                 'rosterService.slaService'
-            ])->orderBy('time_in','asc')->get();
+            ])
+            ->orderBy('time_in', 'asc')
+            ->get();
 
 
         $isonLeave = Leave::where('employee_id', $employee->id)
@@ -4388,6 +4392,9 @@ class StaffController extends Controller
 
         $weeksData = [];
 
+        // dd(RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->from,RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->to);
+
+
         // Get data for each week
         for ($i = 0; $i < 4; $i++) {
             $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
@@ -4411,7 +4418,32 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
-                    ->orderBy('time_in','asc')->get();
+                    ->get();
+
+
+                $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
+
+
+
+
 
                 // Check leave for the day
                 $onLeave = Leave::where('employee_id', $employee->id)
@@ -4437,6 +4469,9 @@ class StaffController extends Controller
                 $weekData['days'][] = [
                     'date' => $dateStr,
                     'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
+                    'dd' => $totalBreakMinutes,
                     'duties' => $duties,
                     'on_leave' => $onLeave,
                     'StartTime' => $StartTime,
@@ -4447,10 +4482,9 @@ class StaffController extends Controller
                 ];
             }
 
+
             $weeksData[] = $weekData;
         }
-
-        // dd($weeksData);
 
         return view('pages.apps.hr-module.my-duties.detail', compact("todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData"));
     }
@@ -4459,7 +4493,7 @@ class StaffController extends Controller
     {
 
 
-        $Validation = Validator::make($request->all(),[
+        $Validation = Validator::make($request->all(), [
             'fromDate' => 'required|date',
             'toDate' => 'required|date|after_or_equal:fromDate'
         ]);
@@ -4511,7 +4545,27 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
-                    ->orderBy('time_in','asc')->get();
+                    ->get();
+
+                    $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
 
                 $onLeave = Leave::where('employee_id', $employee->id)
                     ->whereDate('start_date', '<=', $dateStr)
@@ -4536,6 +4590,8 @@ class StaffController extends Controller
                 $weekData['days'][] = [
                     'date' => $dateStr,
                     'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
                     'duties' => $duties,
                     'on_leave' => $onLeave,
                     'StartTime' => $StartTime,
