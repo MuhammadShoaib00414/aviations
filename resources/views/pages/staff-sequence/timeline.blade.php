@@ -783,7 +783,7 @@ function handleTooltip() {
 
 
 
-
+var isLineServiceBox = null;
 var isSidebarItem = null;
 var isLineItem = null;
 function extractSidebarData(htmlStringOrElement) {

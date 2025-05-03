@@ -630,9 +630,14 @@
                         let dataEleme = opt.$trigger
                         let employeeId = opt.$trigger.attr('data-employee_id');
                         let sequencesId = opt.$trigger.attr('data-staff_sequences');
+                        let isLineService = opt.$trigger.attr('associate') === "item-line";
 
 
                         if (key === "cut") {
+                            
+                            if (isLineService) { isLineServiceBox = true; }
+                            else { isLineServiceBox = false; }
+
                             isSidebarItem = false;
                             selectedIds.push(sequencesId);
                             $(dataEleme).addClass("copied");
@@ -791,10 +796,56 @@
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds);
                             $('#loader').hide();
-
-                            if(isSidebarItem === false ) {
+                            if(isSidebarItem === false || isLineServiceBox === true) {
                                 isLineItem = false;
                             }
+
+                            
+                            if(isLineServiceBox) {
+                        
+                                let fromItemPayLoad = {
+                                    isLineItem: isLineItem,
+                                    isSidebarItem: isSidebarItem,
+                                    employee_id: dataId,
+                                    sequences_ids: selectedIds,
+                                }
+
+                                let pastePayload = {
+                                    airport_id: $("#airport").val(),
+                                    department_id: $("#group_id").val(),
+                                    date: $(".dateFilter").val(),
+                                    ...fromItemPayLoad,
+                                    test: "line-to-line"
+                                };
+
+                                $.ajax({
+                                    url: "{{url('api/sequence-service-multi-assign')}}",
+                                    method: 'POST',
+                                    data: pastePayload,
+                                    success: function(response) {
+                                        if (response.success) {
+                                            toastr.success("Success", `${response.message}`, 'Success');
+                                        } else {
+                                            toastr.error(`${response.message}`);
+                                        }
+                                        activeElementSidebar = null;
+                                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr) {
+                                        console.log("err", xhr)
+                                        toastr.error(`${xhr.responseJSON.message}`);
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    }
+                                });
+                                
+                                return
+                                // do nothing
+                            }
+
+
 
                             if(isLineItem === true || isSidebarItem === true) {
                                 
@@ -834,7 +885,8 @@
                                 });
                                 
                             } else {
-                             let fromItemPayLoad = {
+                                // cut from services box and paste on sidebar
+                                let fromItemPayLoad = {
                                     isLineItem: isLineItem,
                                     isSidebarItem: isSidebarItem,
                                     employee_id: dataId,
