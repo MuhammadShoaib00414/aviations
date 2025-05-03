@@ -13,10 +13,10 @@
             }
 
             /* .tableStandard td,
-                                        #tabgeneral td,
-                                        .airlineDetailsTable td {
-                                            text-align: center;
-                                        } */
+                                                #tabgeneral td,
+                                                .airlineDetailsTable td {
+                                                    text-align: center;
+                                                } */
 
             .select2-results__option {
                 font-size: 12px
@@ -258,6 +258,18 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+                $('.addOfficeDuties').on('click', function() {
+                    const modal = $('#officeDutiesModal');
+
+                    // Clear all input fields (excluding CSRF token if inside the modal)
+                    modal.find('input:not([type="hidden"])').val('');
+
+                    // Reset all select fields
+                    modal.find('select').val('').trigger('change');
+
+                });
+            });
+            $(document).ready(function() {
                 $('[data-bs-target="#CreateCondition"]').on('click', function() {
                     $('#conditionForm')[0].reset();
                     $('.conditionname').text('Add Condition');
@@ -297,18 +309,18 @@
                             leftColumns: 4
                         },
                         initComplete: function() {
-                            const $tableWrapper = $('#rosterTable').closest(
-                                '.dataTables_wrapper');
-                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                .first(); // Use first to avoid multiple matches
+                            const $tableWrapper = $('#rosterTable').closest('.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody').first();
                             enableHorizontalScrollOnDrag($scrollBody);
                         },
                         ajax: "{{ route('searchListReport') }}",
-
+                        order: [
+                            [2, 'asc']
+                        ],
                         columns: [{
                                 data: 'DT_RowIndex',
                                 name: 'DT_RowIndex',
-                                orderable: false,
+                                orderable: false, // Disable sorting for the first column
                                 searchable: false
                             },
                             {
@@ -347,7 +359,6 @@
                                 data: 'airline',
                                 name: 'airline'
                             },
-
                             {
                                 data: 'shift',
                                 name: 'shift'
@@ -380,9 +391,18 @@
                                 data: 'updated_at',
                                 name: 'updated_at'
                             }
-                        ]
+                        ],
+                        drawCallback: function(settings) {
+                            // Force renumbering after every draw (sorting, pagination, etc.)
+                            var api = this.api();
+                            api.column(0, {
+                                page: 'current'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
                     });
-                };
+                }
 
             });
         </script>
@@ -755,6 +775,9 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
+                    order: [
+                            [1, 'asc']
+                        ],
                     columns: [{
                             data: null,
                             title: 'No',
@@ -783,7 +806,16 @@
                                         <button class="deleteBtn conditiondlt rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
-                    ]
+                    ],
+                    drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                 });
 
 

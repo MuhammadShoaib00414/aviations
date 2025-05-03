@@ -56,6 +56,22 @@ class LeaveController extends Controller
         return view('pages.apps.hr-module.leave-management.index', compact('airports'));
     }
 
+    public function getUserLeaveDates($user_id)
+    {
+        $leaves = Leave::where('employee_id', $user_id)->get(['start_date', 'end_date']);
+    
+        $dates = [];
+    
+        foreach ($leaves as $leave) {
+            $period = Carbon::parse($leave->start_date)->toPeriod($leave->end_date);
+    
+            foreach ($period as $date) {
+                $dates[] = $date->format('Y-m-d');
+            }
+        }
+    
+        return response()->json(array_unique($dates));
+    }
 
     public function entitlementData(Request $request)
     {

@@ -227,7 +227,7 @@ class DepartmentController extends Controller
     {
         $request->validate([
             'condition_name' => 'required|string|max:255',
-            'condition_abbr' => 'required|string|max:255',
+            // 'condition_abbr' => 'required|string|max:255',
         ]);
         $condition = Condition::create([
             'name' => $request->input('condition_name'),
@@ -258,7 +258,7 @@ class DepartmentController extends Controller
     {
         $request->validate([
             'condition_name' => 'required|string|max:255',
-            'condition_abbr' => 'required|string|max:255',
+            // 'condition_abbr' => 'required|string|max:255',
         ]);
 
         $condition = Condition::findOrFail($id);
