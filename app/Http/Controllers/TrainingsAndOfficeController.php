@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use App\Models\HRM\RosterServiceClient;
 
+use function Laravel\Prompts\select;
+
 class TrainingsAndOfficeController extends Controller
 {
     /**
@@ -25,45 +27,64 @@ class TrainingsAndOfficeController extends Controller
     {
 
         $conditions = Condition::all();
-        $flights = Cache::remember('flight_list', 60, function () {
-            return Flight::with('airline')->get(['id', 'flight_info', 'airline_id']);
-        });
-        $employees = Employee::with(['user.airport'])->get();
+        // $flights = Cache::remember('flight_list', 60, function () {
+        //     return Flight::with('airline')->get(['id', 'flight_info', 'airline_id']);
+        // });
+        $flights = Flight::select(DB::raw('MAX(id) as id'), 'flight_info', 'airline_id')
+            ->groupBy('flight_info', 'airline_id')
+            ->with('airline')
+            ->get();
+        // $employees = Employee::with(['user.airport'])->limit(1)->get();
+
+        $employees = Employee::select('id', 'first_name', 'last_name','user_id') // always include 'id' for relationships
+            ->with(['user' => function ($q) {
+                $q->select('id', 'name', 'airport_id'); // include 'airport_id' for the airport relation
+            }, 'user.airport' => function ($q) {
+                $q->select('id','icao_code','iata_code'); // or any other airport fields you need
+            }])
+            ->get();
         $shifts = Shift::all();
-        $airlines = Cache::remember('airline_list', 3600, function () {
-            return Airline::select('id', 'name', 'iata', 'icao')->get();
-        });
+        // dd($employees);
+
+        // $airlines = Cache::remember('airline_list', 3600, function () {
+        //     return Airline::select('id', 'name', 'iata', 'icao')->get();
+        // });
+        $airlines = Airline::select('id', 'name', 'iata', 'icao')->get();
+
         $sla = DB::table('services')->select('abbr', 'id')->get();
+
         $handling_airlines = Airport::where('handling_airport', 1)
             ->select('id', 'iata_code', 'icao_code')
             ->get();
-        $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
-            ->whereHas('roster', function ($query) {
-                $query->where('status', 1);
-            })->get();
-        $listData = RosterServiceClient::with(['shift', 'airline'])->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
-            ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
-            ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
-            ->select(
-                'hrm_employees.first_name',
-                'hrm_employees.last_name',
-                'hrm_employees.company as company',
-                'hrm_employees.staff_no as staff_no',
-                'conditions.name as condition_name',
-                'roster_service_employee.time_in as time_in',
-                'roster_service_employee.time_out as time_out',
-                'roster_service_employee.actual_time_in as actual_time_in',
-                'roster_service_employee.actual_time_out as actual_time_out',
-                'roster_service_employee.remark as remark',
-                'roster_service_employee.created_at as created_at',
-                'roster_service_employee.updated_at as updated_at',
-                'positions.name as position_name',
-                'roster_service_employee.shift_id',
-                'roster_service_employee.airline_id'
+        // $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
+        //     ->whereHas('roster', function ($query) {
+        //         $query->where('status', 1);
+        //     })->get();
+        // dd($QueryTabData);
 
-            )->where('roster_service_employee.roster_type_id', 2)->get();
+        // $listData = RosterServiceClient::with(['shift', 'airline'])->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+        //     ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+        //     ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+        //     ->select(
+        //         'hrm_employees.first_name',
+        //         'hrm_employees.last_name',
+        //         'hrm_employees.company as company',
+        //         'hrm_employees.staff_no as staff_no',
+        //         'conditions.name as condition_name',
+        //         'roster_service_employee.time_in as time_in',
+        //         'roster_service_employee.time_out as time_out',
+        //         'roster_service_employee.actual_time_in as actual_time_in',
+        //         'roster_service_employee.actual_time_out as actual_time_out',
+        //         'roster_service_employee.remark as remark',
+        //         'roster_service_employee.created_at as created_at',
+        //         'roster_service_employee.updated_at as updated_at',
+        //         'positions.name as position_name',
+        //         'roster_service_employee.shift_id',
+        //         'roster_service_employee.airline_id'
 
-        return view('pages.apps.hr-module.trainings-and-office-duties.index', compact('handling_airlines', 'flights', 'employees', 'shifts', 'conditions', 'airlines', 'sla', 'QueryTabData', 'listData'));
+        //     )->where('roster_service_employee.roster_type_id', 2)->limit(500)->get();
+
+        return view('pages.apps.hr-module.trainings-and-office-duties.index', compact('handling_airlines', 'flights', 'employees', 'shifts', 'conditions', 'airlines', 'sla'));
     }
 
     /**

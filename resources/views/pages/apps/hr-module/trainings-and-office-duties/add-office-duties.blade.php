@@ -225,6 +225,11 @@
                             <input required="" name="condition_name_multiple" id="condition_name_multiple"
                                 type="text" class="input rounded">
                         </div>
+                        <div class="col-12 d-flex">
+                            <label class="w-200px">Condition Abbr</label>
+                            <input required="" name="condition_abbr_multiple" id="condition_abbr_multiple"
+                                type="text" class="input rounded">
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -461,6 +466,38 @@
                     }
                 });
 
+                $('#employeeSelect').on('change', function() {
+                    let userId = $(this).val();
+
+                    $.ajax({
+                        url: `/user-leaves/${userId}`,
+                        method: 'GET',
+                        success: function(leaveDates) {
+                            console.log(leaveDates);
+                            highlightDatesInFlatpickr(leaveDates);
+                        }
+                    });
+                });
+
+                let flatpickrInstance;
+
+                function highlightDatesInFlatpickr(leaveDates) {
+                    if (flatpickrInstance) flatpickrInstance.destroy(); // reset previous instance
+
+                    flatpickrInstance = flatpickr("#multiDatePicker", {
+                        mode: "multiple",
+                        dateFormat: "Y-m-d",
+                        onDayCreate: function(dObj, dStr, fp, dayElem) {
+                            const dateStr = dayElem.dateObj.toISOString().split('T')[0];
+                            if (leaveDates.includes(dateStr)) {
+                                dayElem.style.backgroundColor = '#f44336'; // red background
+                                dayElem.style.color = 'white';
+                                dayElem.title = 'On Leave';
+                            }
+                        }
+                    });
+                }
+
                 function updateDatePicker(offDays, leaveDays) {
                     $('#dateSelect').empty();
 
@@ -668,7 +705,7 @@
                     $('#previewSection').show();
                     $('#previewSubmit').show();
 
-                    $(this).closest('.data-row').find('select, input').val('');
+                    // $(this).closest('.data-row').find('select, input').val('');
                 });
 
                 $(document).on('click', '.removeRowPreview', function() {
@@ -722,8 +759,10 @@
                 var formData = {
                     '_token': $('input[name="_token"]').val(),
                     'condition_name': $('#condition_name_multiple').val(),
+                    'condition_abbr': $('#condition_abbr_multiple').val(),
                     'source': 'modal'
                 };
+                console.log(formData);
                 $.ajax({
                     url: url,
                     type: 'POST',
@@ -765,6 +804,7 @@
                     }
                 });
             });
+
 
 
             $('.addBtn').on('click', function() {
