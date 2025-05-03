@@ -1236,46 +1236,46 @@ function sidebarMouseUp(e) {
         if (MOVED_CAN_CALL_API_SIDEBAR) return; // lock system
         MOVED_CAN_CALL_API_SIDEBAR = true;
 
-        if(isLineServiceBox) {
-                let payload = {
-                    airport_id: $("#airport").val(),
-                    department_id: $("#group_id").val(),
-                    date: $(".dateFilter").val(),
-                    line_id_assign_to: employee_id,
-                    ...payloadFromDnD,
-                    ...extractSidebarData(elementToUpdate),
-                    isLineServiceBox: isLineServiceBox,
-                    test: "line-to-line-drag-and-drop"
-                };
+        // if(isLineServiceBox) {
+        //         let payload = {
+        //             airport_id: $("#airport").val(),
+        //             department_id: $("#group_id").val(),
+        //             date: $(".dateFilter").val(),
+        //             line_id_assign_to: employee_id,
+        //             ...payloadFromDnD,
+        //             ...extractSidebarData(elementToUpdate),
+        //             isLineServiceBox: isLineServiceBox,
+        //             test: "line-to-line-drag-and-drop"
+        //         };
 
-                $('#loader').hide();
-                $.ajax({
-                    type: "POST",
-                    url: "{{url('api/assign-employeeLineDrag-line')}}",
-                    data: payload,
-                    success: function (response) {
-                        if (response.success) {
-                            console.log("done");
-                            let inputDate = $(".dateFilter").val();
-                            let airlines = $("#airline").val();
-                            let airport = $("#airport").val();
-                            customMethod(inputDate, airlines, airport);
-                            toastr.success("Success", `${response.message}`, 'Success');
-                            $('#loader').hide();
-                        }
-                        activeElementSidebar = null;
-                        MOVED_CAN_CALL_API_SIDEBAR = false;
-                    },
-                    error: function (error) {
-                        console.error("Error:", error);
-                        activeElementSidebar = null;
-                        MOVED_CAN_CALL_API_SIDEBAR = false;
-                        $('#loader').hide();
-                    }
-                });
+        //         $('#loader').hide();
+        //         $.ajax({
+        //             type: "POST",
+        //             url: "{{url('api/assign-employeeLineDrag-line')}}",
+        //             data: payload,
+        //             success: function (response) {
+        //                 if (response.success) {
+        //                     console.log("done");
+        //                     let inputDate = $(".dateFilter").val();
+        //                     let airlines = $("#airline").val();
+        //                     let airport = $("#airport").val();
+        //                     customMethod(inputDate, airlines, airport);
+        //                     toastr.success("Success", `${response.message}`, 'Success');
+        //                     $('#loader').hide();
+        //                 }
+        //                 activeElementSidebar = null;
+        //                 MOVED_CAN_CALL_API_SIDEBAR = false;
+        //             },
+        //             error: function (error) {
+        //                 console.error("Error:", error);
+        //                 activeElementSidebar = null;
+        //                 MOVED_CAN_CALL_API_SIDEBAR = false;
+        //                 $('#loader').hide();
+        //             }
+        //         });
 
             
-        } else {
+        // } else {
             let payload = {
                 airport_id: $("#airport").val(),
                 department_id: $("#group_id").val(),
@@ -1313,7 +1313,7 @@ function sidebarMouseUp(e) {
                 }
             });
             
-        }
+        // }
 
 
     }, 300);
