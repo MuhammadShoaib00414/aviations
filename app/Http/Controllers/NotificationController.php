@@ -44,15 +44,14 @@ class NotificationController extends Controller
     public function getUserNotifications()
     {
         $notifications = Notification::where('user_id', auth()->id())
+            ->whereNull('read_at')  // Better than ->where('read_at', null)
             ->latest()
-            ->take(20) // Limit the number of notifications
             ->get();
-
-            session()->put('new_notifications', $notifications);
-
+    
+        session()->put('new_notifications', $notifications);
+    
         return response()->json($notifications);
     }
-
     public function getUnreadNotificationCount()
     {
         // session()->forget('notifications_read');
@@ -80,8 +79,8 @@ class NotificationController extends Controller
     public function markAsRead($id)
     {
         $notification = Notification::where('user_id', auth()->id()) // Ensure it's for the logged-in user
-        ->where('id', $id)
-        ->firstOrFail();  // Find notification safely
+            ->where('id', $id)
+            ->firstOrFail();  // Find notification safely
 
         $notification->update(['read_at' => now()]); // Mark as read
         return response()->json(['success' => true]);

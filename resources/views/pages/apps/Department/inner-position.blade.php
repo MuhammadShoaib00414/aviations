@@ -129,10 +129,17 @@
                                     <button type="button" class="editBtn rounded-start w-45px" data-bs-toggle="modal"
                                         data-bs-target="#editPositionModal" data-id="{{ $position->id }}">Edit</button>
                                 @endcan
-                                @can('Department Position Delete')
+                                {{-- @can('Department Position Delete')
                                     <button type="button" class="deleteBtn deleteBtns rounded-end w-45px"
                                         data-id="{{ $position->id }}">Delete</button>
-                                @endcan
+                                @endcan --}}
+                                <form method="POST" action="{{ route('hr.department-positions.destroy', $position->id) }}"
+                                    onsubmit="return confirm('Are you sure you want to delete department {{ $position->name }}?');"
+                                    style="display:inline;">
+                                  @csrf
+                                  @method('DELETE')
+                                  <button type="submit" class="deleteBtn deleteBtns rounded-end w-45px">Delete</button>
+                              </form>
                             </div>
                         </td>
                     </tr>
@@ -306,7 +313,7 @@
                 </div>
             </div>
         </div>
-        <!-- Delete Confirmation Modal -->
+        {{-- <!-- Delete Confirmation Modal -->
         <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light">
@@ -333,7 +340,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
 </x-default-layout>

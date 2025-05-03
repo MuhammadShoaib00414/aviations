@@ -61,6 +61,7 @@
     </div>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="{{ asset('assets/js/custom/autologout/autologout.js')}}"></script>
     <script class="flasher-js">
         (function() {
             var rootScript = 'https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.js';
@@ -123,22 +124,23 @@
     <script type="module">
         import {
             initializeApp
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getMessaging,
             getToken,
             onMessage
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging.js";
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-messaging.js";
 
         // Firebase Configuration
         const firebaseConfig = {
-            apiKey: "AIzaSyA6nyamlB7Nu6AdoVdfnpxRQjayuohOTpI",
-            authDomain: "ams1-a8312.firebaseapp.com",
-            projectId: "ams1-a8312",
-            storageBucket: "ams1-a8312.firebasestorage.app",
-            messagingSenderId: "677566375356",
-            appId: "1:677566375356:web:f68410a01a0ae08059b7b9",
-            measurementId: "G-8V7NZ7KZQY"
+            apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
+            authDomain: "gsrm-44069.firebaseapp.com",
+            databaseURL: "https://gsrm-44069-default-rtdb.firebaseio.com",
+            projectId: "gsrm-44069",
+            storageBucket: "gsrm-44069.firebasestorage.app",
+            messagingSenderId: "773569883624",
+            appId: "1:773569883624:web:9450d280d2f7185b21085d",
+            measurementId: "G-9SFBEQ9XC4"
         };
         const app = initializeApp(firebaseConfig);
         const messaging = getMessaging(app);
@@ -156,13 +158,13 @@
                 // }
 
                 const token = await getToken(messaging, {
-                    vapidKey: "BOhZfnUqgl3aJKb_iHmtLhGP0i_aBP3A1T7TFf8M2lAQOqqMTbf-0RegTrV9QxLlpCTyVwy0DVBo8Nm8q-C-11E"
+                    vapidKey: "BJDg3jY2oKIm0iH7MEsdQBhOy1_t00UHQERflPq485CH6XY6OdEDy182CQ3oQct4XZJlo7UVCNATPJzkRS2HMgk"
                 });
 
                 if (token) {
                     // Check if token is already saved (prevent duplicate API calls)
                     const lastSavedToken = localStorage.getItem('fcmToken');
-                    // console.log(token);
+                    console.log(token);
                     if (lastSavedToken === token) {
                         return;
                     }
@@ -224,84 +226,14 @@
         });
     </script>
     <script>
-        let inactivityTime = function() {
-            if (window.location.pathname === '/login') return;
-
-            let timer;
-            const INACTIVITY_LIMIT = 30 * 60 * 1000; // 30 mins
-
-            const modal = document.getElementById('inactivityModal');
-            const loginBtn = document.getElementById('loginAgain');
-            const channel = new BroadcastChannel('inactivity_channel');
-
-            function showModal() {
-                modal.style.display = 'flex';
-                clearTimeout(timer);
-                localStorage.setItem('inactivityExpired', 'true');
-            }
-
-            function logout() {
-                sessionStorage.setItem('lastVisited', window.location.pathname);
-                localStorage.removeItem('inactivityExpired');
-
-                fetch("{{ route('autoLogout') }}", {
-                    method: "POST",
-                    headers: {
-                        "X-CSRF-TOKEN": '{{ csrf_token() }}',
-                        "Accept": "application/json",
-                        "Content-Type": "application/json"
-                    },
-                }).then(() => {
-                    window.location.href = "{{ route('login') }}";
-                });
-            }
-
-            function resetTimer() {
-                clearTimeout(timer);
-                localStorage.removeItem('inactivityExpired');
-                timer = setTimeout(showModal, INACTIVITY_LIMIT);
-                localStorage.setItem('lastActivity', Date.now());
-            }
-
-            // On page load, check if modal should reappear
-            window.onload = function() {
-                if (localStorage.getItem('inactivityExpired') === 'true') {
-                    showModal();
-                } else {
-                    resetTimer();
-                }
-            };
-
-            // Cross-tab sync
-            window.addEventListener('storage', function(e) {
-                if (e.key === 'lastActivity') {
-                    resetTimer();
-                }
-            });
-
-            channel.onmessage = (event) => {
-                if (event.data === 'activity') {
-                    resetTimer();
-                }
-            };
-
-            function reportActivity() {
-                if (localStorage.getItem('inactivityExpired') === 'true')
-                    return; // Don't reset if modal is already showing
-                localStorage.setItem('lastActivity', Date.now());
-                channel.postMessage('activity');
-                resetTimer();
-            }
-
-            loginBtn.addEventListener('click', logout);
-
-            // User events
-            ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
-                document.addEventListener(event, reportActivity);
-            });
+        window.appRoutes = {
+            autoLogout: "{{ route('autoLogout') }}",
+            login: "{{ route('login') }}",
+            csrfToken: "{{ csrf_token() }}"
         };
-
-        inactivityTime();
+    </script>
+    <script>
+       
         //     let inactivityTime = function () {
         //     if (window.location.pathname === '/login') return;
 
@@ -376,29 +308,6 @@
         // inactivityTime();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@0.7.28/src/ua-parser.min.js"></script>
-    <script>
-        const parser = new UAParser();
-        const result = parser.getResult();
-        console.log(result);
-        const fullDeviceInfo = {
-            browser: parser.getResult().browser,
-            os: parser.getResult().os,
-            engine: parser.getResult().engine,
-            device: parser.getResult().device,
-            cpu: parser.getResult().cpu,
-            screen: {
-                width: screen.width,
-                height: screen.height
-            },
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-            language: navigator.language,
-            platform: navigator.platform
-        };
-        console.log(fullDeviceInfo);
-
-        // send result.device, result.browser, result.os to your backend
-    </script>
-
     {{-- <script type="module">
         import {
             initializeApp

@@ -52,149 +52,32 @@
             <ul class="history-slider ps-0 slick-initialized slick-slider">
                 <div class="slick-list draggable">
                     <div class="slick-track row">
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-04-19</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/1.jpg') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold"> New Ground Crew Safety Protocols Introduced
-                                        </h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
-                                                class="text-light fw-semibold"><span>
-                                                    Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
+                        @if (!empty($announcements))
+                            @foreach ($announcements as $key => $announcement)
+                                <div class="col-lg-3 col-sm-6 mt-10 px-10">
+                                    <div class="home-his-box">
+                                        <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">
+                                            {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('Y-m-d') }}
+                                        </h4>
+                                        <div class="homeshistory position-relative h-225px"
+                                            style="background:url({{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}) no-repeat">
+                                            <div class="overlay-area"></div>
+                                            <div class="label-box h-100 w-100 text-start text-light position-absolute">
+                                                <h3 class="text-light fs-3 fw-bold">{{ ucwords($announcement->title) }}
+                                                </h3>
+                                                <div class="pra mt-3">
+                                                    <a href="{{ route('announcement.detail',\Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
+                                                        target="_blank" class="text-light fw-semibold"><span>
+                                                            Learn More
+                                                        </span> <i class="learn_more_icon"></i></a>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-04-17</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/2.jpeg') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold"> Military Aircraft Handling Briefing Update
-                                        </h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
-                                                class="text-light fw-semibold"><span>
-                                                    Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-04-02</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/3.jpg') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold">Emergency Evacuation Drill Scheduled</h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
-                                                class="text-light fw-semibold"><span>
-                                                    Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-03-15</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/4.jpg') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold">Aerial Training Operations Underway</h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank"
-                                                class="text-light fw-semibold"><span>
-                                                    Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-03-11</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/5.png') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold">Urban Air Mobility Strategy Discussion</h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
-                                                tabindex="0"><span> Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-03-01</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/6.png') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold">New Cargo Packaging Regulations</h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
-                                                tabindex="0"><span> Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-01-25</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/7.webp') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold">Aircraft Maintenance Training Program</h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
-                                                tabindex="0"><span> Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 mt-10 px-10">
-                            <div class="home-his-box">
-                                <h4 class="heading-semibold text-muted fs-3 text-center fw-bold">2025-01-22</h4>
-                                <div class="homeshistory position-relative h-225px"
-                                    style="background:url({{ asset('storage/uploads/sample/announcement/8.jpg') }}) no-repeat">
-                                    <div class="overlay-area"></div>
-                                    <div class="label-box h-100 w-100 text-start text-light position-absolute">
-                                        <h3 class="text-light fs-3 fw-bold">New Aircraft Component Sourcing Policy</h3>
-                                        <div class="pra mt-3">
-                                            <a href="{{ url('Announcement-detail') }}" target="_blank" class="text-light fw-semibold"
-                                                tabindex="0"><span>
-                                                    Learn More
-                                                </span> <i class="learn_more_icon"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                            @endforeach
+
+                        @endif
                     </div>
                 </div>
             </ul>

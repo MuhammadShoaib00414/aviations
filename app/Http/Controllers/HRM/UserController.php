@@ -312,8 +312,6 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-       dd($request->all());
-
         $employee = Employee::where('email', $request->email)->first();
         $employee->airport_id = $request->airports_id;
         $employee->save();
@@ -396,7 +394,7 @@ class UserController extends Controller
 
             $user = User::find($employee->user_id);
             $user->update([
-                'airport_id' => $request->airports_id,
+                'airport_id' => $request->airports_id ?? null,
                 'type' => $request->position_role
             ]);
             return redirect($previousUrl)->with('success', 'Profile successfully updated.');

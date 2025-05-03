@@ -6419,6 +6419,13 @@ class FlightWatchController extends Controller
         dispatch(new \App\Jobs\ProcessFlightAwareJob($request->id))->onQueue('call-flight-aware-api');
     }
 
+    public function flightRadarJob(Request $request)
+    {
+        dispatch(new \App\Jobs\ProcessFlightRadarJob($request->id))->onQueue('call-flight-rad-api');
+    }
+
+    
+
     public function flightDataApiResponses(Request $request)
     {
         $records = \App\Models\Admin\FlightDataApiResponse::where('flight_id',$request->flightId)->orderBy('id','DESC')->get();

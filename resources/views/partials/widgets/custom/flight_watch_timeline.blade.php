@@ -2240,11 +2240,40 @@
                     method: 'POST',
                     data: {id:id},
                     success: function(response) {
-                        console.log(response);
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('success', 'Success', "A request has been generated to fetch data from AF.");
+                        } else {
+                            toastr.success("", "A request has been generated to fetch data from AF.", "");
+                        }
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                             .responseJSON.message : "Failed flightAwareJob ";
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('error', 'Error', errorMessage);
+                        } else {
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    }
+                });
+            });
+
+            $(document).on('click','.flightRJob',function(){
+                let id = $(this).attr('data-id');
+                $.ajax({
+                    url: "{{ url('/api/flight-watch/flight-rad-job') }}",
+                    method: 'POST',
+                    data: {id:id},
+                    success: function(response) {
+                        if (typeof renderFlasher === 'function') {
+                            renderFlasher('success', 'Success', "A request has been generated to fetch data from RF.");
+                        } else {
+                            toastr.success("", "A request has been generated to fetch data from RF.", "");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed flightRJob ";
                         if (typeof renderFlasher === 'function') {
                             renderFlasher('error', 'Error', errorMessage);
                         } else {
@@ -2278,19 +2307,6 @@
                 }).catch(error => {
                     console.error("There has been a problem with your fetch operation:", error);
                 });
-                {{-- $.ajax({
-                    url: "{{ url('/api/flight-watch/flight-data-api-responses') }}",
-                    method: 'POST',
-                    data: {id:id},
-                    success: function(response) {
-                        console.log(response);
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed flightAwareJob ";
-                        toastr.error("", errorMessage, MESSAGE_ERROR);
-                    }
-                }); --}}
             });
 
             $(document).on("click","#backFlightModal",function(){

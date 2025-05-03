@@ -86,124 +86,131 @@
             </div>
         </div>
     </div>
-        <div class="row mt-2">
-            <div class="col mt-1">
-                <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Export
-                    </button>
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                        </div>
+    <div class="row mt-2">
+        <div class="col mt-1">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="data-table table-responsive">
-            <table class="table dataTable no-footer mt-4 tableStandard" id="InventoryTable">
-                <thead>
-                    <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
-                        <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
-                        <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                        <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
-                        <th class="text-center align-middle text-nowrap px-5">Brand</th>
-                        <th class="text-center align-middle text-nowrap px-5">Model</th>
-                        <th class="text-center align-middle text-nowrap px-5">Serial_Number</th>
-                        <th class="text-center align-middle text-nowrap px-5">Details</th>
-                        <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                        <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
-                        <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
-                        <th class="text-center align-middle text-nowrap px-5">Condition </th>
-                        <th class="text-center align-middle text-nowrap px-5">Current Location </th>
-                        <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
-                        <th class="text-center align-middle text-nowrap px-5">Order By </th>
-                        <th class="text-center align-middle text-nowrap px-5">Recieve By</th>
-                        <th class="text-center align-middle text-nowrap px-5">Position</th>
-                        <th class="text-center align-middle text-nowrap px-5">Accountability</th>
-                        <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
-                        <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                        <th class="text-center align-middle text-nowrap px-5">Employee Assigned to</th>
-                        <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
-                        <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
-                        <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                        {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
-                    </tr>
-                </thead>
-                <tbody>
+    </div>
+    <div class="data-table table-responsive">
+        <table class="table dataTable no-footer mt-4 tableStandard" id="InventoryTable">
+            <thead>
+                <tr>
+                    <th class="text-center align-middle text-nowrap px-5">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
+                    <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
+                    <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
+                    <th class="text-center align-middle text-nowrap px-5">Brand</th>
+                    <th class="text-center align-middle text-nowrap px-5">Model</th>
+                    <th class="text-center align-middle text-nowrap px-5">Serial_Number</th>
+                    <th class="text-center align-middle text-nowrap px-5">Details</th>
+                    <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
+                    <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
+                    <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
+                    <th class="text-center align-middle text-nowrap px-5">Condition </th>
+                    <th class="text-center align-middle text-nowrap px-5">Current Location </th>
+                    <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
+                    <th class="text-center align-middle text-nowrap px-5">Order By </th>
+                    <th class="text-center align-middle text-nowrap px-5">Recieve By</th>
+                    <th class="text-center align-middle text-nowrap px-5">Position</th>
+                    <th class="text-center align-middle text-nowrap px-5">Accountability</th>
+                    <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
+                    <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                    <th class="text-center align-middle text-nowrap px-5">Employee Assigned to</th>
+                    <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
+                    <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
+                    <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
+                    {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
+                </tr>
+            </thead>
+            <tbody>
 
-                </tbody>
-            </table>
-        </div>
+            </tbody>
+        </table>
+    </div>
 </x-default-layout>
 <script>
     $(document).ready(function() {
         // Initialize DataTable and assign it to the `table` variable
         let table = $('#InventoryTable').DataTable({
             processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                dom: 'lfrtip',
-                buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Asset-Inventory",
-                        filename: 'Asset-Inventory_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Asset-Inventory"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Asset-Inventory",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [
+                [10, 25, 50, 100, 500, -1],
+                [10, 25, 50, 100, 500, "All"]
+            ],
+            initComplete: function() {
+                const $tableWrapper = $('#InventoryTable').closest(
+                    '.dataTables_wrapper');
+                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                enableHorizontalScrollOnDrag($scrollBody);
+            },
+            dom: 'lfrtip',
+            buttons: [{
+                    extend: 'excelHtml5',
+                    title: () => "Asset-Inventory",
+                    filename: 'Asset-Inventory_' + new Date().toISOString().slice(0, 10),
+                    exportOptions: {
+                        columns: ':visible' // Export only visible columns
                     }
-                ],
-                fixedHeader: true,
-                scrollX: true, // Enable horizontal scrolling
+                },
+                {
+                    extend: 'csvHtml5',
+                    text: 'CSV',
+                    title: () => "Asset-Inventory"
+                },
+                {
+                    extend: 'pdfHtml5',
+                    title: () => "Asset-Inventory",
+                    orientation: 'landscape',
+                    pageSize: 'A2',
+                    customize: (doc) => {
+                        doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                        doc.content[1].layout = {
+                            hLineWidth: () => 0.5,
+                            vLineWidth: () => 0.1,
+                            paddingLeft: () => 4,
+                            paddingRight: () => 4
+                        };
+                    }
+                },
+                {
+                    extend: 'copyHtml5', // Add Copy Button
+                    text: 'Copy to Clipboard', // Customize button text
+                    exportOptions: {
+                        columns: ':visible' // Export only visible columns
+                    }
+                }
+            ],
+            fixedHeader: true,
+            scrollX: true, // Enable horizontal scrolling
             ajax: {
                 url: '{{ route('asset.inventory.data') }}',
                 data: function(d) {

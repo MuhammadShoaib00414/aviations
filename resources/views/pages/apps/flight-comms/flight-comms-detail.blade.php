@@ -1,3 +1,4 @@
+
 @php
     $time_label = '';
     $date_time = '';
@@ -124,6 +125,11 @@
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
+            <input type="hidden" id="flight_airport_id"  value="{{$flight_airport}}">
+            <input type="hidden" id="airportIataIcao"  value="{{$airportIataIcao}}">
+            <input type="hidden" id="flight_airline_id"  value="{{$flight_airline_id}}">
+
+
             <div class="col-lg-9 ps-5">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
@@ -1523,7 +1529,16 @@
                     </button>
                 </div>
 
+                    <select  id="airport" style="display: none;">
+                        <option value="{{$flight_airport}}" selected ></option>
+                    </select>
+
+                    <input type="hidden" id="sendChat" value="1">
+
                 <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
+
+
+
 
                 </div>
 
@@ -2718,40 +2733,96 @@
         // Click On Staff Tab
         $(document).on('click', '#staffTab', function() {
             var flightId = getQueryParam('flight_id');
+            var urlParams = new URLSearchParams(window.location.search);
+            var date = urlParams.get('date');
+            var airport_id = $('#flight_airport_id').val();
+            var airline_id = $('#flight_airline_id').val();
+            var airport_name = $('#airportIataIcao').val();
 
             $.ajax({
-                type: 'GET',
-                url: '/flight-comm/addStaffData', // Adjust the URL as necessary
+                url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                method: 'GET',
                 data: {
-                    flight_id: flightId,
-
+                    'flight_id': flight_id,
+                    'airport_id': airport_id,
+                    'airport_name': airport_name,
+                    'airline_id': airline_id,
+                    'date': date
                 },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-
-                success: function(response) {
-                    $("#addNewStaffFormBody").html(response); // Populate the modal body
-                    $("#addNewStaffModalMain").modal('show'); // Show the modal
-
-                    initDateTimePicker();
-
-                    $('.staff_employees').multiselect({
-                        columns: 1,
-                        texts: {
-                            placeholder: 'Select',
-                            search: 'Search'
-                        },
-                        width: '100%',
-                        search: true, // Enable search
-                        selectAll: true // Enable "Select All" option
+                success: function (data) {
+                    // Handle success
+                    $('#loader').hide();
+                    $("#addNewStaffFormBody").html(data);
+                    $("#addNewStaffModalMain").modal('show');
+                    $('select[data-control="select2"]').each(function () {
+                        $(this).select2({
+                            dropdownParent: $('.addNewStaffModalMain'),
+                            closeOnSelect: $(this).data('close-on-select') === true,
+                            placeholder: $(this).data('placeholder'),
+                            allowClear: $(this).data('allow-clear') === true
+                        });
                     });
+                    $('.dmyDatepicker').datetimepicker({
+                        format: 'd-M-Y',
+                        timepicker: false
+                    });
+                    initDateTimePicker();
                 },
-                error: function(xhr, status, error) {
-                    alert("Failed to fetch staff data. Please try again.");
+                error: function (xhr, status, error) {
+                    $('#loader').hide();
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
-
             });
+
+            {{--$.ajax({--}}
+            {{--    type: 'GET',--}}
+            {{--    url: "{{url('api/staff-watch/add-new-form-popup')}}",--}}
+
+            {{--    data: {--}}
+            {{--        flight_id: flightId,--}}
+            {{--        date : date,--}}
+            {{--        airport_id : airport_id,--}}
+            {{--        airline_id : airline_id,--}}
+            {{--        airport_name : airport_name,--}}
+
+            {{--    },--}}
+
+
+            {{--    success: function(response) {--}}
+            {{--        $("#addNewStaffFormBody").html(response); // Populate the modal body--}}
+            {{--        $("#addNewStaffModalMain").modal('show'); // Show the modal--}}
+            {{--        $('select[data-control="select2"]').each(function () {--}}
+            {{--            $(this).select2({--}}
+            {{--                dropdownParent: $('.addNewStaffModalMain'),--}}
+            {{--                closeOnSelect: $(this).data('close-on-select') === true,--}}
+            {{--                placeholder: $(this).data('placeholder'),--}}
+            {{--                allowClear: $(this).data('allow-clear') === true--}}
+            {{--            });--}}
+            {{--        });--}}
+            {{--        $('.dmyDatepicker').datetimepicker({--}}
+            {{--            format: 'd-M-Y',--}}
+            {{--            timepicker: false--}}
+            {{--        });--}}
+
+            {{--        initDateTimePicker();--}}
+
+            {{--        // $('.staff_employees').multiselect({--}}
+            {{--        //     columns: 1,--}}
+            {{--        //     texts: {--}}
+            {{--        //         placeholder: 'Select',--}}
+            {{--        //         search: 'Search'--}}
+            {{--        //     },--}}
+            {{--        //     width: '100%',--}}
+            {{--        //     search: true, // Enable search--}}
+            {{--        //     selectAll: true // Enable "Select All" option--}}
+            {{--        // });--}}
+            {{--    },--}}
+            {{--    error: function(xhr, status, error) {--}}
+            {{--        alert("Failed to fetch staff data. Please try again.");--}}
+            {{--    }--}}
+
+            {{--});--}}
 
         });
 
@@ -2871,6 +2942,49 @@
     document.querySelectorAll('.std-input, .spcl-input, .f-input, .c-input, .w-input, .y-input, .inf-input')
         .forEach(input => input.addEventListener('input', calculateCateringTotal));
     // End Zone Seating Total Calculation
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Function to copy time
+        function copyTime(sourceClass, targetClass, _this) {
+            var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
+            var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
+            if (sourceElement && targetElement) {
+                var sourceValue = sourceElement.value;
+                if (sourceValue) {
+                    targetElement.value = sourceValue;
+                    console.log(`${targetClass} value set to: ${sourceValue}`);
+                } else {
+                    console.log(`${sourceClass} is empty, nothing to copy`);
+                }
+            } else {
+                console.log(`Source or target element not found`);
+            }
+        }
+
+        // Event delegation for cloning and newly added elements
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('copy_sla_start_time')) {
+                // Copy SLA Start Time to PLN Start Time
+                copyTime('start_time_sla', 'start_time_pln', e.target);
+            }
+
+            if (e.target.classList.contains('copy_sla_release_time')) {
+                // Copy SLA Release Time to PLN Release Time
+                copyTime('release_time_sla', 'release_time_pln', e.target);
+            }
+
+            if (e.target.classList.contains('copy_act_start_time')) {
+                // Copy PLN Start Time to ACT Start Time
+                copyTime('start_time_pln', 'start_time_act', e.target);
+            }
+
+            if (e.target.classList.contains('copy_act_release_time')) {
+                // Copy PLN Release Time to ACT Release Time
+                copyTime('release_time_pln', 'release_time_act', e.target);
+            }
+        });
+    });
 </script>
 
 <style>

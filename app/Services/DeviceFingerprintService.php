@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,25 +19,16 @@ class DeviceFingerprintService
     public function createFingerprint(Request $request)
     {
         $components = [
-            // $request->ip(),
             $this->normalizeEmail($userEmail ?? Auth::user()->email ?? ''),
-            $this->getStableBrowserSignature(),
-            $this->getStablePlatformSignature(),
             $this->getDeviceType(),
-            $request->header('User-Agent'),
-            $request->header('Accept-Language'), // Language preferences
-            // $this->getScreenResolution($request), // If available via JS
-            // $this->getTimezoneOffset(), // If available via JS
-            // $this->getWebGLRenderer(), // If available via JS
-            $request->header('HTTP2-Settings', 'none'),
-            // TLS/SSL fingerprint (requires HTTPS)
-            $request->header('SSL_CIPHER', 'none'),
+            json_encode($this->getDeviceDetails()),
             config('app.key')
         ];
 
         return [
             'fingerprint' => hash('sha256', implode('|', $components)),
-            'platform_data' => $this->getPlatformDetails()
+            'platform_data' => $this->getPlatformDetails(),
+            'device'=>$this->getDeviceDetails(),
         ];
     }
 
@@ -60,22 +52,21 @@ class DeviceFingerprintService
         ];
     }
 
-    protected function getStableBrowserSignature()
-    {
-        $signatureParts = [
-            $this->agent->browser(),
-            $this->getMajorVersion($this->agent->version($this->agent->browser()))
-        ];
+    // protected function getStableBrowserSignature()
+    // {
+    //     $signatureParts = [
+    //         $this->agent->browser(),
+    //         $this->getMajorVersion($this->agent->version($this->agent->browser()))
+    //     ];
 
-        return implode('|', $signatureParts);
-    }
+    //     return implode('|', $signatureParts);
+    // }
 
-    protected function getStablePlatformSignature()
-    {
-        return $this->getSimplifiedPlatform() . '|' . 
-               $this->getMajorVersion($this->agent->version($this->agent->platform()));
-    }
-
+    // protected function getStablePlatformSignature()
+    // {
+    //     return $this->getSimplifiedPlatform() . '|' . 
+    //            $this->getMajorVersion($this->agent->version($this->agent->platform()));
+    // }
     protected function getSimplifiedPlatform()
     {
         $platform = strtolower($this->agent->platform());
@@ -107,14 +98,20 @@ class DeviceFingerprintService
         return 'desktop';
     }
 
-    protected function getMajorVersion($version)
-    {
-        if (!empty($version) && preg_match('/^(\d+)/', $version, $matches)) {
-            return $matches[1];
-        }
-        return 'unknown';
+    protected function getDeviceDetails(){
+        $macAddress = exec('getmac');
+        $macAddress = explode(' ',trim($macAddress))[0];
+        // $uuid = (string) Str::uuid();
+        $os = php_uname();
+        return [
+            'macAddress' => $macAddress,
+            // 'uuid' => $uuid,
+            'os' => $os,
+        ];
     }
 }
+
+
 // class DeviceFingerprintService
 // {
 

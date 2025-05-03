@@ -436,6 +436,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_library').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
@@ -583,7 +590,7 @@
                             class: 'text-nowrap text-center',
                             render: function(data, type, row, meta) {
                                 if (data === null) {
-                                    return '<button class="rounded blueBtn w-55px" data-id="' +
+                                    return '<button class="rounded blueBtn w-55px h-25px" data-id="' +
                                         row.id +
                                         '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                 } else {
@@ -597,10 +604,10 @@
 
                                     return '<div class="btn-group" role="group">' +
                                         '<a href="' + viewUrl +
-                                        '" target="_blank" class="rounded-start greenBtn w-60px" style="line-height:2">View</a>' +
+                                        '" target="_blank" class="rounded-start greenBtn w-65px h-25px" style="line-height:2">View</a>' +
                                         '<a href="' + downloadUrl +
-                                        '" class=" blueBtn w-60px" style="line-height:2" download>Download</a>' +
-                                        '<button type="button" class="rounded-end deleteBtn w-60px" data-id="' +
+                                        '" class=" blueBtn w-65px h-25px" style="line-height:2" download>Download</a>' +
+                                        '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +
                                         '</div>';

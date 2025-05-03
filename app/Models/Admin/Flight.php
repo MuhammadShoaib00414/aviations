@@ -172,6 +172,19 @@ class Flight extends Model
         'atd_email_send',
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::created(function ($flight) {
+            app(\App\Services\FlightCreateUpdateService::class)->updateFlight($flight);
+        });
+
+        static::updated(function ($flight) {
+            app(\App\Services\FlightCreateUpdateService::class)->updateFlight($flight);
+        });
+    }
+
     public function Pts()
     {
         return $this->hasOne(Pts::class, 'flight_id', 'id');

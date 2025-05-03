@@ -2,19 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
+use DB;
 use App\Models\Admin\Flight;
+use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
-use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Aircraft;
-use App\Models\Admin\AircraftType;
-use Illuminate\Support\Facades\Validator;
-use DB;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Carbon;
+use App\Models\Admin\AircraftType;
+use App\Models\Admin\FlightNumber;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 
 class FlightController extends Controller
 {
@@ -57,7 +58,8 @@ class FlightController extends Controller
             $this->applyDateFilters($query, $request);
 
             // Optimized ordering
-            $query->orderBy('scheduled_departure_time')
+            $query
+            ->orderBy('scheduled_departure_time')
                 ->select([
                     'id',
                     'airline_id',
@@ -769,7 +771,15 @@ class FlightController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($msg, true, '');
+
+            // return ajax_form_response($msg, true, '');
+            Flasher::addSuccess("Flight update successfully.");
+
+            return response()->json([
+                'status' => true,
+                'message' => $msg,
+                'flasher' => Flasher::render(),
+            ]);
         } else {
             DB::rollback();
             return ajax_form_response($msg, false, 'error_exception');

@@ -70,11 +70,16 @@ class TwoFactorController extends Controller
                         $reply  =   3;
                     }
                     session()->put('lastVisited', $lastVisited);
-        
-                    $notifications = Notification::where('user_id', auth()->id())
-                        ->latest()
-                        ->take(20) // Limit the number of notifications
-                        ->get();
+                    $controller = app(\App\Http\Controllers\NotificationController::class);
+                    $response = $controller->getUserNotifications(); // this returns a JsonResponse
+                    
+                    $notifications = $response->getData();
+                    
+                    // dd($notifications);
+                    // $notifications = Notification::where('user_id', auth()->id())
+                    //     ->latest()
+                    //     ->take(20) // Limit the number of notifications
+                    //     ->get();
                     session()->put('new_notifications', $notifications);
                     $unreadCount = Notification::where('user_id', auth()->id())
                         ->whereNull('read_at') // Only count unread notifications
@@ -82,7 +87,7 @@ class TwoFactorController extends Controller
                     session()->put('notifications_read', $unreadCount);
 
                 } else {
-                    $reply  =   1;
+                    $reply  =   4;
                 }
             } else {
                 UserDevice::create([
@@ -100,8 +105,10 @@ class TwoFactorController extends Controller
                     'is_desktop' => $fingerprintdata['platform_data']['is_desktop'],
 
                     'device_approved' => false,
-                    
                 ]);
+                $reply  =   4;
+                $msg    = 'This device is not approved.';
+
             }
             session(['fingerprint' => $fingerprint]);
 
@@ -110,7 +117,6 @@ class TwoFactorController extends Controller
         } else {
             $msg    =   "Invalid login credentials.";
         }
-
         $response   =   [
             "reply" =>  $reply,
             "msg"   =>  $msg,

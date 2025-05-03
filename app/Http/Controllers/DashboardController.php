@@ -6,10 +6,12 @@ use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Safety;
 use App\Models\HRM\Leave;
+use Illuminate\Support\Str;
 use App\Models\Admin\Flight;
 use App\Models\Announcement;
 use App\Models\HRM\Employee;
 use Illuminate\Http\Request;
+use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\HRM\LeaveType;
 use App\Models\PublicHoliday;
@@ -17,7 +19,6 @@ use App\Models\HRM\Attendance;
 use App\Models\SettingsTemplate;
 use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\AttachLicense;
-use App\Models\Admin\Airline;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\StaffAttendance;
 use Spatie\Permission\Models\Role as ModelsRole;
@@ -35,7 +36,7 @@ class DashboardController extends Controller
             $cutoffDate = Carbon::now()->addDays(30);
 
 
-//            $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
+    //            $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
         $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)
             ->whereDate('date', '>=', $today)
             ->orderBy('date', 'asc') // Optional: upcoming holidays first
@@ -103,8 +104,11 @@ class DashboardController extends Controller
 
             }
         }
+        $todayDate = Carbon::today()->toDateString();
 
         $announcements = Announcement::where('status', 'active')
+        ->whereDate("announcement_date", "<=", $todayDate)
+        ->whereDate("end_date", ">=", $todayDate)
         ->where(function ($query) use ($employee) {
             $query->whereJsonContains('departments_id', (string) $employee->department_id)
                   ->orWhereJsonContains('position_id', (string) $employee->designation_id);

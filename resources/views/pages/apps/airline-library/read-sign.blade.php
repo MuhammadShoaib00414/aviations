@@ -103,6 +103,13 @@
                 fixedColumns: {
                     leftColumns:3,
                 },
+                initComplete: function() {
+                        const $tableWrapper = $('#kt_table_read_and_sign_library_filter').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 ajax: {
                     url: "{{ route('admin.airline.readSign', ['airlineId' => $airline->id]) }}",
                     type: "GET",

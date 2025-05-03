@@ -1,41 +1,46 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;
-use App\Models\Admin\Airport;
+
+use App\Models\HRM\Shift;
+use App\Models\HRM\Roster;
+use App\Models\HRM\Airline;
 use App\Models\Admin\Flight;
 use App\Models\HRM\Employee;
-use App\Models\HRM\Roster;
-use App\Models\HRM\RosterService;
-use App\Models\HRM\RosterServiceClient;
-use Illuminate\Support\Facades\DB;
-use App\Models\HRM\Shift;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airport;
 use App\Models\HRM\Condition;
-use App\Models\HRM\Airline;
+use App\Models\HRM\RosterService;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use App\Models\HRM\RosterServiceClient;
 
 class TrainingsAndOfficeController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-     public function index(Request $request)
-     {
-      
+    public function index(Request $request)
+    {
+
         $conditions = Condition::all();
-        $flights = Flight::select('id','flight_info')->get();
-    
+        $flights = Cache::remember('flight_list', 60, function () {
+            return Flight::with('airline')->get(['id', 'flight_info', 'airline_id']);
+        });
         $employees = Employee::with(['user.airport'])->get();
         $shifts = Shift::all();
-        $airlines = Airline::all();
-       
+        $airlines = Cache::remember('airline_list', 3600, function () {
+            return Airline::select('id', 'name', 'iata', 'icao')->get();
+        });
         $sla = DB::table('services')->select('abbr', 'id')->get();
-        $handling_airlines = Airport::where('handling_airport', 1)->get();
+        $handling_airlines = Airport::where('handling_airport', 1)
+            ->select('id', 'iata_code', 'icao_code')
+            ->get();
         $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
             ->whereHas('roster', function ($query) {
                 $query->where('status', 1);
-            })
-            ->get();
+            })->get();
         $listData = RosterServiceClient::with(['shift', 'airline'])->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
             ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
@@ -57,10 +62,10 @@ class TrainingsAndOfficeController extends Controller
                 'roster_service_employee.airline_id'
 
             )->where('roster_service_employee.roster_type_id', 2)->get();
-          
-         return view('pages.apps.hr-module.trainings-and-office-duties.index', compact('handling_airlines', 'flights', 'employees', 'shifts', 'conditions', 'airlines', 'sla', 'QueryTabData', 'listData'));
-     }
-  
+
+        return view('pages.apps.hr-module.trainings-and-office-duties.index', compact('handling_airlines', 'flights', 'employees', 'shifts', 'conditions', 'airlines', 'sla', 'QueryTabData', 'listData'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */

@@ -10,7 +10,7 @@
     </div>
     <!--end::Header-->
     <!--begin::Body-->
-    <div class="card-body pt-0 px-3 max-height-scrool">
+    <div class="card-body pt-0 px-5 max-height-scrool">
         <table class="table p-2 border-0">
             <thead>
             <th class="fw-bold text-center px-2 pt-0">
