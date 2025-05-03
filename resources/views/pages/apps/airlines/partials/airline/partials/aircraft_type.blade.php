@@ -46,7 +46,7 @@
 
 <div class="data-table table-responsive align-middle">
     <table class="table mt-4 align-middle" id="kt_table_handling_aircraft">
-        <thead class="text-center">
+        <thead class="text-center h-25px">
         <tr>
             <th rowspan="2" class="px-1 align-middle">Id</th>
             <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>

@@ -50,6 +50,15 @@
                                 {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}
                             </span>
                             <span
+                                class="breakTime text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2">
+                                Break Time
+                                @if ($day['breakHours'] == 0.0)
+                                {{ ($day['breakMinutes'] == 0) ? '-' : $day['breakMinutes'] ."m" }}
+                                @else
+                                    {{ number_format($day['breakHours'], 2) }}h {{ $day['breakMinutes'] }}m
+                                @endif
+                            </span>
+                            <span
                                 class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">
                                 Duty Period {{ $day['total_duty_hours'] ?? '0.00' }}hr
                             </span>
@@ -75,7 +84,16 @@
             @if ($day['duties']->isNotEmpty())
                 <div class="row mb-5 collapse" id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}">
 
-
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d l') ?? '-' }}
+                        </h5>
+                        <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                                time
+                                {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
+                            </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
+                                {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
+                        </div>
+                    </div>
                     @foreach ($day['duties'] as $duty)
                         @php
                             $roster_id = $duty->roster_id;
