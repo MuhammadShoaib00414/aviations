@@ -61,6 +61,7 @@
     </div>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="{{ asset('assets/js/custom/autologout/autologout.js')}}"></script>
     <script class="flasher-js">
         (function() {
             var rootScript = 'https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.js';
@@ -225,84 +226,14 @@
         });
     </script>
     <script>
-        let inactivityTime = function() {
-            if (window.location.pathname === '/login') return;
-
-            let timer;
-            const INACTIVITY_LIMIT = 60 * 60 * 1000; // 30 mins
-
-            const modal = document.getElementById('inactivityModal');
-            const loginBtn = document.getElementById('loginAgain');
-            const channel = new BroadcastChannel('inactivity_channel');
-
-            function showModal() {
-                modal.style.display = 'flex';
-                clearTimeout(timer);
-                localStorage.setItem('inactivityExpired', 'true');
-            }
-
-            function logout() {
-                sessionStorage.setItem('lastVisited', window.location.pathname);
-                localStorage.removeItem('inactivityExpired');
-
-                fetch("{{ route('autoLogout') }}", {
-                    method: "POST",
-                    headers: {
-                        "X-CSRF-TOKEN": '{{ csrf_token() }}',
-                        "Accept": "application/json",
-                        "Content-Type": "application/json"
-                    },
-                }).then(() => {
-                    window.location.href = "{{ route('login') }}";
-                });
-            }
-
-            function resetTimer() {
-                clearTimeout(timer);
-                localStorage.removeItem('inactivityExpired');
-                timer = setTimeout(showModal, INACTIVITY_LIMIT);
-                localStorage.setItem('lastActivity', Date.now());
-            }
-
-            // On page load, check if modal should reappear
-            window.onload = function() {
-                if (localStorage.getItem('inactivityExpired') === 'true') {
-                    showModal();
-                } else {
-                    resetTimer();
-                }
-            };
-
-            // Cross-tab sync
-            window.addEventListener('storage', function(e) {
-                if (e.key === 'lastActivity') {
-                    resetTimer();
-                }
-            });
-
-            channel.onmessage = (event) => {
-                if (event.data === 'activity') {
-                    resetTimer();
-                }
-            };
-
-            function reportActivity() {
-                if (localStorage.getItem('inactivityExpired') === 'true')
-                    return; // Don't reset if modal is already showing
-                localStorage.setItem('lastActivity', Date.now());
-                channel.postMessage('activity');
-                resetTimer();
-            }
-
-            loginBtn.addEventListener('click', logout);
-
-            // User events
-            ['mousemove', 'keypress', 'click', 'scroll'].forEach((event) => {
-                document.addEventListener(event, reportActivity);
-            });
+        window.appRoutes = {
+            autoLogout: "{{ route('autoLogout') }}",
+            login: "{{ route('login') }}",
+            csrfToken: "{{ csrf_token() }}"
         };
-
-        inactivityTime();
+    </script>
+    <script>
+       
         //     let inactivityTime = function () {
         //     if (window.location.pathname === '/login') return;
 
