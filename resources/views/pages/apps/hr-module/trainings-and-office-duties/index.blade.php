@@ -261,10 +261,8 @@
                 $('[data-bs-target="#CreateCondition"]').on('click', function() {
                     $('#conditionForm')[0].reset();
                     $('.conditionname').text('Add Condition');
-
-
-            //     });
-            // });
+                });
+            });
             $(document).ready(function() {
                 let isTableInitailized = false;
                 getEquipmentDetails();
