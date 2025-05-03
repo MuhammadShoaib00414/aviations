@@ -800,7 +800,7 @@
                                 isLineItem = false;
                             }
 
-                            
+                            /*
                             if(isLineServiceBox) {
                         
                                 let fromItemPayLoad = {
@@ -844,6 +844,7 @@
                                 return
                                 // do nothing
                             }
+                                */
 
 
 
