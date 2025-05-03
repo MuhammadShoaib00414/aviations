@@ -806,7 +806,7 @@
                                 let fromItemPayLoad = {
                                     isLineItem: isLineItem,
                                     isSidebarItem: isSidebarItem,
-                                    employee_id: dataId,
+                                    line_id: dataId,
                                     sequences_ids: selectedIds,
                                 }
 
@@ -819,7 +819,7 @@
                                 };
 
                                 $.ajax({
-                                    url: "{{url('api/sequence-service-multi-assign')}}",
+                                    url: "{{url('api/sequence-service-multi-assign-line')}}",
                                     method: 'POST',
                                     data: pastePayload,
                                     success: function(response) {

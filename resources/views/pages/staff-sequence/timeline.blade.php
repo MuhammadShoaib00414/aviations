@@ -207,11 +207,12 @@ function handleTooltip() {
     
     <div class="d-flex justify-content-between align-items-center w-100">
 
-        <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
+        <!-- <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
     Reset <i class="fa-solid fa-copy ms-2"></i>
-  </button>   
+  </button>    -->
+            <div></div>
             
-        <select id="timeline_range" name="timeline_range"
+            <select id="timeline_range" name="timeline_range"
                 class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
                 <option value="16">16 Hours View</option>
@@ -435,10 +436,10 @@ function handleTooltip() {
                 }
             });
 
-            jQuery('#resetCopy').on('click', function() {
-                selectedIds = [];
-                console.log("selectedIds", selectedIds)
-            })    
+            // jQuery('#resetCopy').on('click', function() {
+            //     selectedIds = [];
+            //     console.log("selectedIds", selectedIds)
+            // })    
             
             jQuery('#resetDraff').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -1176,7 +1177,7 @@ function sidebarMouseUp(e) {
     lastTopValueSidebar = activeElementSidebar.offsetTop;
     let elementToUpdate = activeElementSidebar;
     let droppedElementId = null;
-
+    
     elementToUpdate.style.opacity = 0.2;
     elementToUpdate.style.zIndex = "-1";
 
@@ -1186,6 +1187,13 @@ function sidebarMouseUp(e) {
 
     if (droppedOnElement) {
         let hasId = droppedOnElement.getAttribute("data-id");
+        
+            if (droppedOnElement.classList.contains("item-line") && elementToUpdate.querySelector('.item-line')) {
+                isLineServiceBox = true
+            } else {
+                isLineServiceBox = false
+            }
+            console.log("droped element isLineServiceBox:", isLineServiceBox, elementToUpdate.querySelector('.item-line'))
 
         if (hasId) {
             employee_id = hasId;
@@ -1228,41 +1236,86 @@ function sidebarMouseUp(e) {
         if (MOVED_CAN_CALL_API_SIDEBAR) return; // lock system
         MOVED_CAN_CALL_API_SIDEBAR = true;
 
-        let payload = {
-            airport_id: $("#airport").val(),
-            department_id: $("#group_id").val(),
-            date: $(".dateFilter").val(),
-            employee_id: employee_id,
-            ...payloadFromDnD,
-            ...extractSidebarData(elementToUpdate),
-            test: "drag-and-drop-1"
-        };
+        if(isLineServiceBox) {
+                let payload = {
+                    airport_id: $("#airport").val(),
+                    department_id: $("#group_id").val(),
+                    date: $(".dateFilter").val(),
+                    line_id_assign_to: employee_id,
+                    ...payloadFromDnD,
+                    ...extractSidebarData(elementToUpdate),
+                    isLineServiceBox: isLineServiceBox,
+                    test: "line-to-line-drag-and-drop"
+                };
 
-        $('#loader').hide();
-        $.ajax({
-            type: "POST",
-            url: "{{url('api/assign-employeeLineDrag')}}",
-            data: payload,
-            success: function (response) {
-                if (response.success) {
-                    console.log("done");
-                    let inputDate = $(".dateFilter").val();
-                    let airlines = $("#airline").val();
-                    let airport = $("#airport").val();
-                    customMethod(inputDate, airlines, airport);
-                    toastr.success("Success", `${response.message}`, 'Success');
+                $('#loader').hide();
+                $.ajax({
+                    type: "POST",
+                    url: "{{url('api/assign-employeeLineDrag-line')}}",
+                    data: payload,
+                    success: function (response) {
+                        if (response.success) {
+                            console.log("done");
+                            let inputDate = $(".dateFilter").val();
+                            let airlines = $("#airline").val();
+                            let airport = $("#airport").val();
+                            customMethod(inputDate, airlines, airport);
+                            toastr.success("Success", `${response.message}`, 'Success');
+                            $('#loader').hide();
+                        }
+                        activeElementSidebar = null;
+                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                    },
+                    error: function (error) {
+                        console.error("Error:", error);
+                        activeElementSidebar = null;
+                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                        $('#loader').hide();
+                    }
+                });
+
+            
+        } else {
+            let payload = {
+                airport_id: $("#airport").val(),
+                department_id: $("#group_id").val(),
+                date: $(".dateFilter").val(),
+                employee_id: employee_id,
+                ...payloadFromDnD,
+                ...extractSidebarData(elementToUpdate),
+                isLineServiceBox: isLineServiceBox,
+                test: "drag-and-drop-sidebar"
+            };
+
+            $('#loader').hide();
+            $.ajax({
+                type: "POST",
+                url: "{{url('api/assign-employeeLineDrag')}}",
+                data: payload,
+                success: function (response) {
+                    if (response.success) {
+                        console.log("done");
+                        let inputDate = $(".dateFilter").val();
+                        let airlines = $("#airline").val();
+                        let airport = $("#airport").val();
+                        customMethod(inputDate, airlines, airport);
+                        toastr.success("Success", `${response.message}`, 'Success');
+                        $('#loader').hide();
+                    }
+                    activeElementSidebar = null;
+                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                },
+                error: function (error) {
+                    console.error("Error:", error);
+                    activeElementSidebar = null;
+                    MOVED_CAN_CALL_API_SIDEBAR = false;
                     $('#loader').hide();
                 }
-                activeElementSidebar = null;
-                MOVED_CAN_CALL_API_SIDEBAR = false;
-            },
-            error: function (error) {
-                console.error("Error:", error);
-                activeElementSidebar = null;
-                MOVED_CAN_CALL_API_SIDEBAR = false;
-                $('#loader').hide();
-            }
-        });
+            });
+            
+        }
+
+
     }, 300);
 }
 
@@ -1305,8 +1358,14 @@ document.querySelectorAll(selector).forEach(element => {
 
 var selectedIds = []
 var selectedPayload = []
-function resetSequenceClipboard () {
+function resetSequenceClipboard (reload = true) {
     selectedIds = [];
+    
+    if (reload) {
+        // window.location.reload();
+        $("#btn_go_to_date").click();
+    }
+
     console.log('%ccleared selectedIds', 'color: green; font-size: 20px');
 }
 
