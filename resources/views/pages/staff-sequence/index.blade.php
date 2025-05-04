@@ -800,7 +800,7 @@
                                 isLineItem = false;
                             }
 
-                            /*
+                            
                             if(isLineServiceBox) {
                         
                                 let fromItemPayLoad = {
@@ -815,7 +815,7 @@
                                     department_id: $("#group_id").val(),
                                     date: $(".dateFilter").val(),
                                     ...fromItemPayLoad,
-                                    test: "line-to-line"
+                                    test: "box-to-line"
                                 };
 
                                 $.ajax({
@@ -844,7 +844,6 @@
                                 return
                                 // do nothing
                             }
-                                */
 
 
 
@@ -862,7 +861,7 @@
                                     department_id: $("#group_id").val(),
                                     date: $(".dateFilter").val(),
                                     ...fromItemPayLoad,
-                                    test: "member-to-line"
+                                    test: "member-to-line (sidebar only)"
                                 };
 
                                 $.ajax({
@@ -890,6 +889,7 @@
                                 let fromItemPayLoad = {
                                     isLineItem: isLineItem,
                                     isSidebarItem: isSidebarItem,
+                                    isLineServiceBox: isLineServiceBox,
                                     employee_id: dataId,
                                     sequences_ids: selectedIds,
                                 }
@@ -899,7 +899,7 @@
                                     department_id: $("#group_id").val(),
                                     date: $(".dateFilter").val(),
                                     ...fromItemPayLoad,
-                                    test: "line-to-member"
+                                    test: "line-to-member 1"
                                 };
 
                                 $.ajax({
@@ -985,9 +985,13 @@
                         let dataEleme = opt.$trigger
                         let employeeId = opt.$trigger.attr('data-employee_id');
                         let sequencesId = opt.$trigger.attr('data-staff_sequences');
+                        
+                        let isServiceBox = opt.$trigger.attr('associate') === "item-line";
+                        if(isServiceBox) { isLineServiceBox = true; }
+                        else { isLineServiceBox = false; }
 
                         if (key === "cut") {
-                            
+
                             isSidebarItem = false;
 
                             selectedIds.push(sequencesId);

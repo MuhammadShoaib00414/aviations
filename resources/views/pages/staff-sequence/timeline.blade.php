@@ -785,8 +785,11 @@ function handleTooltip() {
 
 
 var isLineServiceBox = null;
+var isServiceBoxLineToLineDragAndDrop = null;
 var isSidebarItem = null;
 var isLineItem = null;
+
+
 function extractSidebarData(htmlStringOrElement) {
 
     let doc;
@@ -848,14 +851,15 @@ function extractFlightDataSequence(htmlString) {
 
 
 
-function checkYAxisMatchSequence(draggedElement) {
+function checkYAxisMatchSequence(draggedElement, dropOnItemType) {
     let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text .color-green");
     let draggedRect = draggedElement.getBoundingClientRect();
 
     let matched = false;
     let response = null;
+    let itemType = null;
     
-    console.log(timelineTexts, draggedRect)
+    // console.log(timelineTexts, draggedRect)
 
     timelineTexts.forEach(textElement => {
         let textRect = textElement.getBoundingClientRect();
@@ -869,6 +873,7 @@ function checkYAxisMatchSequence(draggedElement) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
             let dataId = textElement.getAttribute("data-id"); 
+            itemType = textElement.classList.contains("item-line");
             console.log("Y-axis match found with:", textElement, dataId);
             response = dataId
             return response
@@ -882,6 +887,8 @@ function checkYAxisMatchSequence(draggedElement) {
     } else {
         console.log("No Y-axis match detected.");
     }
+
+    if(dropOnItemType) return [response, itemType]
 
     return response
 }
@@ -981,8 +988,6 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
             // activeElement.style.top = (e.clientY - offsetY) + "px";
             updateElementPosition(e.clientY); // Call separate function
 
-
-
             // MOVED_CAN_CALL_API_MAINBAR = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
                 
             if (MOVED_CAN_CALL_API_MAINBAR) return; // lock system
@@ -1009,6 +1014,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
 
         document.addEventListener("mouseup", () => {
 
+            console.log("handleDragAndDropSequenceBar", "mousemove")
             
             if (isDragging && activeElement) {
                 activeElement.style.cursor = "grab";
@@ -1024,55 +1030,109 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                         elementToUpdate.style.top = `${lastTopValue}px`;
                         elementToUpdate.style.opacity = 1;
                         elementToUpdate.style.color = `white`;
-                        // console.log(elementToUpdate, "Style applied after 2 seconds!");
                         
 
+                        let [employee_id, dropOnItemType] = checkYAxisMatchSequence(elementToUpdate, true);
+                        let isLineItemDrag = !!elementToUpdate?.querySelector('.timeline-event [associate="item-line"]');
+
+                        console.log("activeElement", employee_id, elementToUpdate, isLineItemDrag, dropOnItemType);
+
+                        if (!employee_id) {
+                            console.warn("No matching employee found, skipping API request.");
+                            return;
+                        } else {
+                            console.log("checkYAxisMatchSequence", employee_id, {MOVED_CAN_CALL_API_MAINBAR})
+                        }
+
+
+                        isLineItem = false;
+                        isSidebarItem = false;
+                        isServiceBoxLineToLineDragAndDrop = dropOnItemType && isLineItemDrag;
                         
-                    // console.log("Checking intersection...");
+                        let fromItemPayLoad = {
+                            isLineItem: isLineItem,
+                            isSidebarItem: isSidebarItem,
+                            isLineServiceBox: isLineServiceBox,
+                            isServiceBoxLineToLineDragAndDrop: isServiceBoxLineToLineDragAndDrop
+                        }
 
-                    let employee_id = checkYAxisMatchSequence(elementToUpdate);
-                    if (!employee_id) {
-                        console.warn("No matching employee found, skipping API request.");
-                        return;
-                    } else {
-                        console.log("checkYAxisMatchSequence", employee_id, {MOVED_CAN_CALL_API_MAINBAR})
-                    }
+                        if(isServiceBoxLineToLineDragAndDrop) {
+                            let payload = {
+                                airport_id: $("#select2-data-airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...extractFlightDataSequence(elementToUpdate),
+                                employee_id: employee_id,
+                                ...fromItemPayLoad,
+                                test: "drag-and-drop-sequence (line to line)"
+                            };
 
-                        let payload = {
-                            airport_id: $("#select2-data-airport").val(),
-                            department_id: $("#group_id").val(),
-                            //airline_id: $("#airline").val(),
-                            date: $(".dateFilter").val(),
-                            ...extractFlightDataSequence(elementToUpdate),
-                            employee_id: employee_id,
-                            test: "drag-and-drop-sequence"
-                        };
-
-                        $('#loader').hide();
-                        MOVED_CAN_CALL_API_MAINBAR && $.ajax({
-                            type: "POST",
-                            url: "{{url('api/assign-sequenceServiceDrag')}}",
-                            data: payload,
-                            success: function (response) {
-                                if (response.success) {
-                                    console.log("done")
-                                    var inputDate   = $(".dateFilter").val();
-                                    var airlines    = jQuery('#airline').val();
-                                    var airport     = jQuery('#airport').val();
-                                    customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success", `${response.message}`, 'Success');
+                            $('#loader').hide();
+                            MOVED_CAN_CALL_API_MAINBAR && $.ajax({
+                                type: "POST",
+                                url: "{{url('api/assign-sequenceServiceDrag-line')}}",
+                                data: payload,
+                                success: function (response) {
+                                    if (response.success) {
+                                        console.log("done")
+                                        var inputDate   = $(".dateFilter").val();
+                                        var airlines    = jQuery('#airline').val();
+                                        var airport     = jQuery('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        $('#loader').hide();
+                                    }
+                                    else {
+                                        toastr.error(`${response.message}`);
+                                        $('#loader').hide();
+                                    }
+                                },
+                                error: function (error) {
+                                    toastr.error("Error", "Service Doesnot Match ", 'Error');
                                     $('#loader').hide();
                                 }
-                                else {
-                                    toastr.error(`${response.message}`);
+                            });
+                            return
+                        }
+                        
+                        if(!isServiceBoxLineToLineDragAndDrop) {
+                            let payload = {
+                                airport_id: $("#select2-data-airport").val(),
+                                department_id: $("#group_id").val(),
+                                //airline_id: $("#airline").val(),
+                                date: $(".dateFilter").val(),
+                                ...extractFlightDataSequence(elementToUpdate),
+                                employee_id: employee_id,
+                                ...fromItemPayLoad,
+                                test: "drag-and-drop-sequence (any to any)"
+                            };
+
+                            $('#loader').hide();
+                            MOVED_CAN_CALL_API_MAINBAR && $.ajax({
+                                type: "POST",
+                                url: "{{url('api/assign-sequenceServiceDrag')}}",
+                                data: payload,
+                                success: function (response) {
+                                    if (response.success) {
+                                        console.log("done")
+                                        var inputDate   = $(".dateFilter").val();
+                                        var airlines    = jQuery('#airline').val();
+                                        var airport     = jQuery('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        $('#loader').hide();
+                                    }
+                                    else {
+                                        toastr.error(`${response.message}`);
+                                        $('#loader').hide();
+                                    }
+                                },
+                                error: function (error) {
+                                    toastr.error("Error", "Service Doesnot Match ", 'Error');
                                     $('#loader').hide();
                                 }
-                            },
-                            error: function (error) {
-                                toastr.error("Error", "Service Doesnot Match ", 'Error');
-                                $('#loader').hide();
-                            }
-                        });
+                            });
+                        }
                         
                     }
                 }, 300);
@@ -1193,7 +1253,7 @@ function sidebarMouseUp(e) {
             } else {
                 isLineServiceBox = false
             }
-            console.log("droped element isLineServiceBox:", isLineServiceBox, elementToUpdate.querySelector('.item-line'))
+            console.log("droped element isLineServiceBox:", isLineServiceBox, elementToUpdate?.querySelector('.item-line'))
 
         if (hasId) {
             employee_id = hasId;
@@ -1408,6 +1468,7 @@ $(document).ready(function() {
                             let fromItemPayLoad = {
                                 isLineItem: isLineItem,
                                 isSidebarItem: isSidebarItem,
+                                isLineServiceBox: isLineServiceBox,
                                 employee_id: dataId,
                                 line_id: selectedIds[(selectedIds.length - 1)],
                             }
@@ -1418,7 +1479,7 @@ $(document).ready(function() {
                                 date: $(".dateFilter").val(),
                                 // selectedIds: selectedIds,
                                 ...fromItemPayLoad,
-                                test: "line-to-member"
+                                test: "line-to-member 3 (sidebar only)"
                             };
 
                             $.ajax({
@@ -1449,6 +1510,7 @@ $(document).ready(function() {
                         let fromItemPayLoad = {
                                 isLineItem: isLineItem,
                                 isSidebarItem: isSidebarItem,
+                                isLineServiceBox: isLineServiceBox,
                                 employee_id: dataId,
                                 sequences_ids: selectedIds,
                             }
@@ -1458,7 +1520,7 @@ $(document).ready(function() {
                                 department_id: $("#group_id").val(),
                                 date: $(".dateFilter").val(),
                                 ...fromItemPayLoad,
-                                test: "line-to-member"
+                                test: "line-to-member 4 (grid to sidebar)"
                             };
 
                             $.ajax({
