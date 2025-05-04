@@ -1713,12 +1713,14 @@ if (!function_exists('MVTHandler')) {
                     $flight_exist->airline_id = $airline_id ?? 0;
                 }
 
-                if ($aircraft->aircraft_type_id) {
-                    $flight_exist->aircraft_type_id = $aircraft->aircraft_type_id ?? null;
-                }
+                if (!empty($aircraft)) {
+                    if ($aircraft->aircraft_type_id) {
+                        $flight_exist->aircraft_type_id = $aircraft->aircraft_type_id ?? null;
+                    }
 
-                if ($aircraft->id) {
-                    $flight_exist->aircraft_id = $aircraft->id ?? 0;
+                    if ($aircraft->id) {
+                        $flight_exist->aircraft_id = $aircraft->id ?? 0;
+                    }
                 }
 
                 if ($departure_date) {
@@ -4206,7 +4208,7 @@ if (!function_exists('check_msg_available')) {
 if (!function_exists('registerAircraft')) {
     function registerAircraft($aircraftRegistration, $airline_id)
     {
-        if (!preg_match('/^[a-zA-Z]/', $aircraftRegistration) || strlen($aircraftRegistration) > 5) {
+        if (!preg_match('/^[a-zA-Z]/', $aircraftRegistration) || strlen($aircraftRegistration) > 6) {
             return "";
         }
         # aircraft insertion
