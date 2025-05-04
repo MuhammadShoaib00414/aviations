@@ -18,6 +18,7 @@ use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class ScrapFlightPositionJob implements ShouldQueue
 {
@@ -30,13 +31,16 @@ class ScrapFlightPositionJob implements ShouldQueue
         $this->call_sign = $call_sign;
     }
 
+    /**
+     * Take a screenshot and save it to storage
+     */
+
     public function handle()
     {
-
         // dd($this->call_sign);
         set_time_limit(0);
 
-        Log::info('Starting flight scrape for: ' . $this->call_sign);
+        Log::info('Starting aircraft scrape for: ' . $this->call_sign);
 
         $userAgents = [
             'Mozilla/5.0 ...',
@@ -45,27 +49,58 @@ class ScrapFlightPositionJob implements ShouldQueue
         ];
         $userAgent = $userAgents[array_rand($userAgents)];
 
-        $tempUserDataDir = '/tmp/chrome-user-data-' . uniqid();
+        // Create a unique directory path using system's temporary directory
+        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . rand(1000, 9999);
+
+        // Create the directory if it doesn't exist
+        if (!file_exists($tempUserDataDir)) {
+            mkdir($tempUserDataDir, 0755, true);
+        }
+
+        Log::info('Using temp directory: ' . $tempUserDataDir);
+
         $options = (new ChromeOptions)->addArguments([
-             '--headless',
+            // '--headless',
+            '--headless=new',
             '--disable-gpu',
             '--window-size=1920,1080',
             "--user-agent={$userAgent}",
-            "--user-data-dir={$tempUserDataDir}", // ← temporary unique path
+            "--user-data-dir={$tempUserDataDir}",
+            '--no-sandbox',
+            '--disable-dev-shm-usage',
         ]);
 
+        $capabilities = DesiredCapabilities::chrome();
+        $capabilities->setCapability('goog:chromeOptions', $options->toArray());
+        $capabilities->setCapability('w3c', true); // Add this line
+
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
-        $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+
+        // Verify ChromeDriver endpoint
+        $chromeDriverUrl = 'http://localhost:9515';
+        // $chromeDriverUrl = 'http://localhost:9515/wd/hub';
+        Log::info('Connecting to ChromeDriver at: ' . $chromeDriverUrl);
+
+        $driver = RemoteWebDriver::create($chromeDriverUrl, $capabilities);
         $browser = new Browser($driver);
+        $rand = rand(1000, 9999);
+
+        // Take initial screenshot
+        $this->takeScreenshot($driver, 'initial', $this->call_sign);
+
 
         try {
             $browser->visit('https://globe.adsbexchange.com');
+            $this->takeScreenshot($driver, 'page-loaded', $this->call_sign);
 
             for ($i = 0; $i < 8; $i++) {
                 $browser->waitFor('.ol-zoom-out', 5000)->press('.ol-zoom-out');
             }
+            $this->takeScreenshot($driver, 'zoomed-out', $this->call_sign);
 
             $browser->waitFor('#tabs', 5000)->press('#ui-id-3');
+            $this->takeScreenshot($driver, 'column-tab', $this->call_sign);
+
             $browser->waitFor('#column_registration_cb', 5000)->click('#column_registration_cb');
             $browser->waitFor('#column_squawk_cb', 5000)->click('#column_squawk_cb');
             $browser->waitFor('#column_vert_rate_cb', 5000)->click('#column_vert_rate_cb');
@@ -80,15 +115,17 @@ class ScrapFlightPositionJob implements ShouldQueue
 
             $browser->waitFor('#column_data_source_cb', 5000)->click('#column_data_source_cb');
             $browser->waitFor('#column_military_cb', 5000)->click('#column_military_cb');
-
-
+            $this->takeScreenshot($driver, 'columns-configured', $this->call_sign);
 
             $browser->waitFor('#tabs', 5000)->press('#ui-id-2');
             $browser->waitFor('#planesTable', 5000);
+            $this->takeScreenshot($driver, 'planes-table', $this->call_sign);
 
             $browser->type('#filters_callsign_input', $this->call_sign)
                 ->press('#filters_callsign button[type="submit"]');
-
+            $this->takeScreenshot($driver, 'filter-applied', $this->call_sign);
+            $browser->waitFor('#expand_sidebar_button', 5000)->press('#expand_sidebar_button');
+            $this->takeScreenshot($driver, 'expand_sidebar_button', $this->call_sign);
             $data = $browser->script("
                 return Array.from(document.querySelectorAll('#planesTable > tbody > tr')).map(row => {
                     const cols = row.querySelectorAll('td');
@@ -115,6 +152,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                     };
                 });
             ");
+            $this->takeScreenshot($driver, 'data-captured', $this->call_sign);
 
             $flight = Flight::where('call_sign', $this->call_sign)->first();
             $flight_id = $flight->id ?? 0;
@@ -144,12 +182,52 @@ class ScrapFlightPositionJob implements ShouldQueue
                     'last_updated_date' => now(),
                 ]);
             }
-
+            $this->takeScreenshot($driver, 'process-complete', $this->call_sign);
 
         } catch (\Exception $e) {
+            $this->takeScreenshot($driver, 'error-occurred', $this->call_sign);
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
-            // $browser->quit();
+            $browser->quit();
+
+            // Clean up the temporary directory
+            // if (file_exists($tempUserDataDir) && is_dir($tempUserDataDir)) {
+            //     $this->recursiveRemoveDir($tempUserDataDir);
+            //     Log::info('Cleaned up temp directory: ' . $tempUserDataDir);
+            // }
         }
+    }
+
+    protected function takeScreenshot($driver, $step, $icao)
+    {
+        $timestamp = date('His');
+        $rand = rand(100, 999);
+        $publicScreenshotPath = public_path("flight-position-screenshot/{$icao}-{$step}-{$timestamp}-{$rand}.png");
+
+        if (!file_exists(dirname($publicScreenshotPath))) {
+            mkdir(dirname($publicScreenshotPath), 0755, true);
+        }
+
+        $driver->takeScreenshot($publicScreenshotPath);
+        Log::info("Screenshot saved for step '{$step}': " . $publicScreenshotPath);
+    }
+
+    protected function recursiveRemoveDir($dir)
+    {
+        if (is_dir($dir)) {
+            $objects = scandir($dir);
+            foreach ($objects as $object) {
+                if ($object != "." && $object != "..") {
+                    if (is_dir($dir . DIRECTORY_SEPARATOR . $object)) {
+                        $this->recursiveRemoveDir($dir . DIRECTORY_SEPARATOR . $object);
+                    } else {
+                        unlink($dir . DIRECTORY_SEPARATOR . $object);
+                    }
+                }
+            }
+            rmdir($dir);
+            return true;
+        }
+        return false;
     }
 }

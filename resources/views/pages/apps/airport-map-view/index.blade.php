@@ -1227,7 +1227,8 @@
         <div class="col-lg-6 col-sm-6 px-lg-0">
             <div class="mainHead darkbluebgs text-center p-4 text-light">
                 <h2 class="text-light">
-                    Germany - Frankfurt am Main International Airport - FRA | EDDF
+                    {{ $airports->first()->name }} - {{ $airports->first()->iata_code }} | {{ $airports->first()->icao_code }}
+                  
                 </h2>
                 <p>weather updated 22m ago - more info</p>
                 <div class="row align-items-center">
@@ -1514,17 +1515,17 @@
             $(document).ready(function () {
                 anyChange();
 
-                // Set default airport ID to 337 (FRA) if no airport_id in URL
+                // Set default airport ID to 2738 (FRA) if no airport_id in URL
                 let urlAirportId = getQueryParam('airport_id');
                 if (!urlAirportId) {
                     let currentUrl = window.location.href;
                     let url = new URL(currentUrl);
-                    url.searchParams.set('airport_id', '337');
+                    url.searchParams.set('airport_id', '2738');
                     window.history.replaceState(null, null, url);
 
                     // Mark FRA as active
                     $('.airport-link').removeClass('fw-bold text-primary');
-                    $('.airport-link[data-airport-id="337"]').addClass('fw-bold text-primary');
+                    $('.airport-link[data-airport-id="2738"]').addClass('fw-bold text-primary');
                 }
 
                 $('#btn_prev_date').off('click').on('click', function () {
@@ -1721,9 +1722,9 @@
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
                 console.log(airport_id);
-                // If no airport_id is set, default to FRA (337)
+                // If no airport_id is set, default to FRA (2738)
                 if (!airport_id) {
-                    airport_id = '337';
+                    airport_id = '2738';
                 }
 
                 $.ajax({
@@ -1907,14 +1908,14 @@
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
             
             // Add some sample flights to match the image if no data
-            if (!flightData.length) {
-                flightData = [
-                    {lat: 34.7, long: 74.8, registration: 'ABC123', event: 'En Route'},
-                    {lat: 33.9, long: 73.2, registration: 'DEF456', event: 'En Route'},
-                    {lat: 35.1, long: 75.8, registration: 'GHI789', event: 'En Route'},
-                    // Add more sample points as needed
-                ];
-            }
+            // if (!flightData.length) {
+            //     flightData = [
+            //         {lat: 34.7, long: 74.8, registration: 'ABC123', event: 'En Route'},
+            //         {lat: 33.9, long: 73.2, registration: 'DEF456', event: 'En Route'},
+            //         {lat: 35.1, long: 75.8, registration: 'GHI789', event: 'En Route'},
+            //         // Add more sample points as needed
+            //     ];
+            // }
             
             // Place aircraft icons on the map
             flightData.forEach(function(point, index) {

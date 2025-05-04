@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\ScrapFlightPositionJob;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Aircraft;
@@ -38,28 +39,65 @@ class ScrapeFlightPosition extends Command
 
     public function handle()
     {
-
-
-
         set_time_limit(0);
-
+        // Empty screenshot directory first
+        $this->emptyScreenshotFolder();
+        
         $aircraftArg = $this->argument('flight');
+        $date = now()->toDateString(); // gets current date in 'YYYY-MM-DD' format
 
-        $aircrafts = DB::table('flights')->where('scheduled_departure_time', '<=', now())
-            ->where('scheduled_arrival_time', '>=', now())
-            // ->limit(2)
-            ->whereNotNull('call_sign')
+        $aircrafts = DB::table('flights')
+            ->where('scheduled_departure_time', 'like', "%$date%")
+            ->where('scheduled_arrival_time', 'like', "%$date%")
+            // ->limit(4)
             ->get();
 
-        foreach ($aircrafts as $call_sign) {
+        // $aircrafts = DB::table('flights')->where('scheduled_departure_time', '<=', now())
+        //     ->where('scheduled_arrival_time', '>=', now())
+        //     // ->limit(2)
+        //     ->whereNotNull('call_sign')
+        //     ->get();
 
-            dispatch(new \App\Jobs\ScrapFlightPositionJob($call_sign->call_sign))
+        foreach ($aircrafts as $aircraft) {
+            $rawCallSign = $aircraft->call_sign ?: $aircraft->flight_info;
+        
+            
+            $callSignParts = preg_split('/\s+/', trim($rawCallSign));
+            $airlineCode = $callSignParts[0];
+       
+            $this->info("Dispatching Flight Position scraping job for call sign: {$airlineCode}");
+        
+            dispatch(new ScrapFlightPositionJob($airlineCode))
                 ->onQueue('flight-position-scraping');
         }
+        
 
         $this->info("Dispatched Flights scraping jobs successfully.");
         return Command::SUCCESS;
     }
 
-
+    protected function emptyScreenshotFolder()
+    {
+        $screenshotDir = public_path("flight-position-screenshot");
+        
+        // Create the directory if it doesn't exist
+        if (!file_exists($screenshotDir)) {
+            mkdir($screenshotDir, 0755, true);
+            $this->info("Created screenshot directory: {$screenshotDir}");
+            return;
+        }
+        
+        // Delete existing screenshots
+        $files = glob("{$screenshotDir}/*");
+        $count = 0;
+        
+        foreach ($files as $file) {
+            if (is_file($file)) {
+                unlink($file);
+                $count++;
+            }
+        }
+        
+        $this->info("Cleared {$count} existing screenshots from: {$screenshotDir}");
+    }
 }

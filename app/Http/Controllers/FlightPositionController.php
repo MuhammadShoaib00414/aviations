@@ -84,6 +84,8 @@ class FlightPositionController extends Controller
         $aircrafts = Aircraft::all();
         $types = AircraftType::all();
         return response()->json([
+            'aircrafts_count' => count($aircrafts),
+            'aircrafts_types_count' => count($types),
             'aircrafts' => $aircrafts,
             'aircraft_types' => $types
         ]);
