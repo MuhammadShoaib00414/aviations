@@ -746,7 +746,7 @@ class FlightCommController extends Controller
 
 
         $flight_details = FlightCommModalResource::make($flightSchedules)->toArray($request);
-        $flight_messages = Messages::where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
+        $flight_messages = Messages::with('mergeMessage')->where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
 
         $flight_messages = collect($flight_messages->toArray());
 
