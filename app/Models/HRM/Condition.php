@@ -11,5 +11,6 @@ class Condition extends Model
     protected $fillable = [
         'name',
         'user_name',
+        'abbr'
     ];
 }

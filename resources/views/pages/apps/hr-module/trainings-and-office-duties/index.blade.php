@@ -13,10 +13,10 @@
             }
 
             /* .tableStandard td,
-                            #tabgeneral td,
-                            .airlineDetailsTable td {
-                                text-align: center;
-                            } */
+                                                #tabgeneral td,
+                                                .airlineDetailsTable td {
+                                                    text-align: center;
+                                                } */
 
             .select2-results__option {
                 font-size: 12px
@@ -43,10 +43,6 @@
                 right: 1rem;
                 position: absolute;
                 transform: translateY(-90%) !important;
-            }
-
-            .dtfh-floatingparent.dtfh-floatingparenthead {
-                top: 0px !important;
             }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -117,7 +113,7 @@
                         <table class="table align-middle tableStandard" id="rosterTable">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="px-5">No</th>
+                                    <th class="px-5" nowrap="nowrap">No</th>
                                     <th class="px-5" nowrap="nowrap">Staff No</th>
                                     <th class="px-5" nowrap="nowrap">First Name</th>
                                     <th class="px-5" nowrap="nowrap">Last Name</th>
@@ -135,6 +131,7 @@
                                     <th class="px-5 text-nowrap">RMKS</th>
                                     <th class="px-5 text-nowrap">Created at</th>
                                     <th class="px-5 text-nowrap">Updated by</th>
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -162,11 +159,12 @@
                                 <tr>
                                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                                     <th class="text-start align-middle text-nowrap px-5">Name</th>
+                                    <th class="text-start align-middle text-nowrap px-5">Abbr</th>
                                     <th class="text-center align-middle text-nowrap px-5 w-25">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($conditions as $condition)
+                                {{-- @foreach ($conditions as $condition)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td style="text-align: start !important">{{ $condition->name }}
@@ -183,7 +181,7 @@
                                             </div>
                                         </td>
                                     </tr>
-                                @endforeach
+                                @endforeach --}}
                             </tbody>
                         </table>
                     </div>
@@ -199,7 +197,7 @@
                                     <input type="hidden" id="condition_id" name="condition_id">
 
                                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                                        <h5 class="modal-title fs-6 text-white fw-bold">
+                                        <h5 class="modal-title fs-6 text-white fw-bold conditionname">
                                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
                                                 height="35px">
                                             Add New Condition
@@ -217,6 +215,11 @@
                                                 <label class="w-175px">Condition Name</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_name" id="condition_name"
+                                                        type="text" autocomplete="off" class="input rounded">
+                                                </div>
+                                                <label class="w-175px">Condition Abbr</label>
+                                                <div class="input-group">
+                                                    <input required="" name="condition_abbr" id="condition_abbr"
                                                         type="text" autocomplete="off" class="input rounded">
                                                 </div>
                                             </div>
@@ -255,10 +258,21 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+                $('.addOfficeDuties').on('click', function() {
+                    const modal = $('#officeDutiesModal');
+
+                    // Clear all input fields (excluding CSRF token if inside the modal)
+                    modal.find('input:not([type="hidden"])').val('');
+
+                    // Reset all select fields
+                    modal.find('select').val('').trigger('change');
+
+                });
+            });
+            $(document).ready(function() {
                 $('[data-bs-target="#CreateCondition"]').on('click', function() {
                     $('#conditionForm')[0].reset();
-                    $('.modal-title').text('Add Condition');
-
+                    $('.conditionname').text('Add Condition');
                 });
             });
             $(document).ready(function() {
@@ -285,6 +299,7 @@
                         paging: true,
                         scrollX: true,
                         pageLength: 500,
+                        fixedHeader: true,
                         lengthMenu: [
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]
@@ -293,13 +308,19 @@
                         fixedColumns: {
                             leftColumns: 4
                         },
+                        initComplete: function() {
+                            const $tableWrapper = $('#rosterTable').closest('.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody').first();
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         ajax: "{{ route('searchListReport') }}",
-                        fixedHeader: true,
-
+                        order: [
+                            [2, 'asc']
+                        ],
                         columns: [{
                                 data: 'DT_RowIndex',
                                 name: 'DT_RowIndex',
-                                orderable: false,
+                                orderable: false, // Disable sorting for the first column
                                 searchable: false
                             },
                             {
@@ -338,7 +359,6 @@
                                 data: 'airline',
                                 name: 'airline'
                             },
-
                             {
                                 data: 'shift',
                                 name: 'shift'
@@ -371,9 +391,18 @@
                                 data: 'updated_at',
                                 name: 'updated_at'
                             }
-                        ]
+                        ],
+                        drawCallback: function(settings) {
+                            // Force renumbering after every draw (sorting, pagination, etc.)
+                            var api = this.api();
+                            api.column(0, {
+                                page: 'current'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
                     });
-                };
+                }
 
             });
         </script>
@@ -746,9 +775,17 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     dom: 'lfrtip',
+                    order: [
+                            [1, 'asc']
+                        ],
                     columns: [{
-                            data: 'id',
-                            title: 'ID'
+                            data: null,
+                            title: 'No',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            },
+                            orderable: false,
+                            searchable: false
                         },
                         {
                             data: 'name',
@@ -756,15 +793,29 @@
                             class: 'text-start'
                         },
                         {
+                            data: 'abbr',
+                            title: 'abbr',
+                            class: 'text-start'
+                        },
+                        {
                             data: null,
                             class: 'text-center',
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}">Edit</button>
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
                                         <button class="deleteBtn conditiondlt rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
-                    ]
+                    ],
+                    drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                 });
 
 
@@ -780,7 +831,8 @@
                     // Get form data
                     var formData = {
                         '_token': $('input[name="_token"]').val(),
-                        'condition_name': $('#condition_name').val()
+                        'condition_name': $('#condition_name').val(),
+                        'condition_abbr': $('#condition_abbr').val(),
                     };
 
                     // AJAX request to submit form data
@@ -789,17 +841,16 @@
                         type: type,
                         data: formData,
                         success: function(response) {
-                            // Hide the modal
+                            var newConditionId = response.id;
+                            var newConditionName = response.name;
                             $('#CreateCondition').modal('hide');
-
                             $('#flash-message-container').html(response.flasher);
-
-
-                            // Reset form after submission
                             $('#conditionForm')[0].reset();
-                            $('#condition_id').val(''); // Clear the condition_id field
-
-                            // Reload the DataTable with new data
+                            $('#condition_id').val('');
+                            var select = $('select[name="condition_id[]"]');
+                            select.find('option[value="' + newConditionId + '"]').remove();
+                            select.append('<option value="' +
+                                newConditionId + '">' + newConditionName + '</option>');
                             conditionsTable.ajax.reload();
                         },
                         error: function(xhr, status, error) {
@@ -815,12 +866,14 @@
                 $(document).on('click', '.editBtn', function() {
                     var conditionId = $(this).data('id');
                     var conditionName = $(this).data('name');
+                    var conditionAbbr = $(this).data('abbr');
                     // Populate modal with existing data
                     $('#condition_id').val(conditionId);
                     $('#condition_name').val(conditionName);
+                    $('#condition_abbr').val(conditionAbbr);
 
                     // Change modal title
-                    $('.modal-title').text('Edit Condition');
+                    $('.conditionname').text('Edit Condition');
 
                     // Show the modal
                     $('#CreateCondition').modal('show');

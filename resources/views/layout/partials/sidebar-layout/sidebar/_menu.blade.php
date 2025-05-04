@@ -70,8 +70,9 @@
         request()->routeIs('assets') ||
         request()->routeIs('comments') ||
         request()->routeIs('flights.index') ||
-        request()->routeIs('admin-list')
-    ) && !request()->routeIs('admin.flight-tracker.flightTrackerHistory');
+        request()->routeIs('admin-list') ||
+        request()->is('Safety*')
+    ) && !request()->routeIs('admin.flight-tracker.flightTrackerHistory') &&  !request()->routeIs('admin.department-postion-sep');
 @endphp
         <div data-kt-menu-trigger="click"
             class="menu-item pt-1 menu-accordion pe-1 {{ $isActive ? 'here show' : '' }}">
@@ -429,8 +430,8 @@
                 }
                 @endphp
                 <div class="menu-item pt-1">
-                     <a class="menu-link border border-light pe-2 rounded-0"
-                     href="{{ url('announcement') }}" target="_blank">
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.announcement.index') ? 'active' : '' }}"
+                        href="{{ url('announcement') }}" target="_blank">
                      <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                      </span>
@@ -550,14 +551,14 @@
         }
         @endphp
         <div class="menu-item pt-1">
-                     <a class="menu-link border border-light pe-2 rounded-0"
-                     href="{{ url('Safety') }}" target="_blank">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Safety*') ? 'active' : '' }}"
+                href="{{ url('Safety') }}" target="_blank">
                      <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                      </span>
                      <span class="menu-title">Safety & Security</span>
-                     </a>
-                     </div>
+            </a>
+        </div>
         <div class="menu-item pt-1">
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('settings*') ? 'active' : '' }}"
                 href="{{url('settings')}}" target="_blank">
@@ -711,8 +712,15 @@ $hasPermission = $user->hasPermissionTo($module->name) ||
 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
 if($hasPermission){
 @endphp
+@php
+$isHrActive = (
+    request()->routeIs('hr.*') ||
+    request()->is('payroll-hours/report') ||
+    request()->routeIs('admin.department-postion-sep')
+);
+@endphp
 <div data-kt-menu-trigger="click"
-class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') || request()->is('payroll-hours/report') ? 'here show' : '' }}">
+class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
 
     <span class="menu-link border border-light pe-2 rounded-0">
         <span class="menu-icon">
@@ -1000,7 +1008,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') || reque
             @endphp
         <div class="menu-item pt-1">
 
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.departments.index') || request()->routeIs('hr.department-positions.index') || request()->routeIs('hr.leave-hierarchy.index') || request()->routeIs('hr.shift.index') ? 'active' : '' }}"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.departments.index') || request()->routeIs('hr.department-positions.index') || request()->routeIs('hr.leave-hierarchy.index') || request()->routeIs('hr.shift.index') || request()->routeIs('admin.department-postion-sep') ? 'active' : '' }}"
                 href="{{route('hr.departments.index')}}" target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>

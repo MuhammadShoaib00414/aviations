@@ -1917,7 +1917,7 @@
                         // get_attach(flight_id);
                         loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
-                        }, 60000);
+                        }, 10000);
 
                     },
                     error: function() {

@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\AssetsController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\FlightController;
+use App\Http\Controllers\helpercontroller;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\RosterController;
 use App\Http\Controllers\SafetyController;
@@ -65,11 +66,11 @@ use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
+
 use App\Http\Controllers\AdminDelayCodeController;
 
+
 use App\Http\Controllers\AirlineLibraryController;
-
-
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
 use App\Http\Controllers\Auth\SocialiteController;
@@ -78,36 +79,36 @@ use App\Http\Controllers\autoDeploymentController;
 use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
-use App\Http\Controllers\SystemSecurityController;
 
+use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\StaffReportController;
-use App\Http\Controllers\LicenseApprovalController;
 
+use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
-use App\Http\Controllers\SettingsTemplateController;
 
+use App\Http\Controllers\SettingsTemplateController;
 use App\Http\Controllers\Admin\FlightStaffController;
+
+
 use App\Http\Controllers\Admin\FlightWatchController;
 
-
 use App\Http\Controllers\userdevicesaccessController;
-
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
+
+
 use App\Http\Controllers\Occ\MonthlyStaticsController;
-
-
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\TrainingsAndOfficeController;
 use App\Http\Controllers\Admin\FlightTrackerController;
-use App\Http\Controllers\Admin\OtherOperatorController;
 
+use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
@@ -306,8 +307,9 @@ Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('read
 //     // echo "</pre>";
 // });
 
+Route::get('/updateflightsdata/{flightid}',[helpercontroller::class,'updateFlightInfo']);
 
-Route::post('/force-approve-devices', [userdevicesaccessController::class, 'index']);
+Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 
 Route::get('get-frankfort-airport-data', function () {
 
@@ -422,14 +424,14 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::get('/search-list-report', [RosterController::class, 'searchListReport'])->name('searchListReport');
 
     // Safety Routes
-    Route::get('/Safety', [SafetyController::class, 'index'])->name('safety.index');
+    Route::get('/Safety', [SafetyController::class, 'index'])->name('admin.safety.index');
     Route::get('/GetSafetyData', [SafetyController::class, 'GetSafetyData'])->name('safety.getData');
     Route::post('/Safety', [SafetyController::class, 'store'])->name('safety.store');
     Route::put('/Safety-Update/{id}', [SafetyController::class, 'update'])->name('safety.update');
     Route::delete('/Safety-Delete', [SafetyController::class, 'destroy'])->name('safety.delete');
 // Announcement Routes
 
-    Route::get('/announcement',[AnnouncementController::class,'index'])->name('announcement.index');
+    Route::get('/announcement',[AnnouncementController::class,'index'])->name('admin.announcement.index');
     Route::get('/Get-Position',[AnnouncementController::class,'getPosition'])->name('announcement.getPosition');
     Route::get('/Get-Announcement',[AnnouncementController::class,'getAnnouncementData'])->name('announcement.getAnnouncementData');
     Route::post('/announcement',[AnnouncementController::class,'store'])->name('announcement.store');
@@ -517,6 +519,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
         });
         // Leave Routes
+        Route::get('/user-leaves/{user_id}', [LeaveController::class, 'getUserLeaveDates']);
         Route::get('/Leave-Log', [LeaveController::class, 'LeaveReport'])->name('hrm.LeaveReport');
         Route::get('/Leave-Log-data', [LeaveController::class, 'LeaveReportData'])->name('hrm.LeaveReportData');
         Route::get('/Leave-Summary-data', [LeaveController::class, 'LeaveSummaryReportData'])->name('hrm.LeaveSummaryReportData');
@@ -838,8 +841,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             // My Duties
             Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
             Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
-            Route::view('/My-duties', 'pages.apps.hr-module.my-duties.detail');
-
+            Route::get('/My-duties', [StaffController::class, 'MyDutiesReport'])->name('my-duties-report');
+            Route::get('/custome-range-duties', [StaffController::class, 'CustomRangeDuties'])->name('customRangeDuties');
             // Upload Staff
             Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
             Route::post('hr/staff/upload', [StaffController::class, 'storeUploadStaff'])->name('staff.upload');
@@ -1491,7 +1494,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
             Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
             // positions
-            Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions'])->middleware('can:Department Position');
+            Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions'])->name('department-postion-sep')->middleware('can:Department Position');
 
             Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
 

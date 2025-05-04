@@ -66,6 +66,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
+use Illuminate\Support\Facades\Validator;
 
 class StaffController extends Controller
 {
@@ -2096,6 +2097,7 @@ class StaffController extends Controller
         $departments = Department::get()->pluck('name', 'id');
         $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
         $employee = Employee::find($id);
+        // $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $assets = Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
         // dd($assets );
@@ -3078,6 +3080,7 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         $employee = Employee::find($id);
 
+        // $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
         $airlines = Airline::all();
@@ -4061,7 +4064,9 @@ class StaffController extends Controller
             if (!empty($request->from) && !empty($request->to)) {
                 $break = new StaffBreak();
                 $break->roster_service_employee_id = $rosterEmployee->id;
-                $break->date = now();
+                $break->employee_id = $rosterEmployee->employee_id;
+                $break->date = Carbon::parse($request->from)->format('Y-m-d');
+                // $break->date = now();
                 $break->from = $request->from;
                 $break->to = $request->to;
                 $break->save();
@@ -4334,5 +4339,282 @@ class StaffController extends Controller
         Flasher::addSuccess('Employee Airline deleted successfully.');
         // , 'data' => $newData
         return response()->json(['success' => 'Employee Airline deleted successfully'], 200);
+    }
+
+
+    public function MyDutiesReport()
+    {
+
+        $user_id = Auth::user()->id;
+        $employee = Employee::where('user_id', $user_id)->first();
+        $todayDate = Carbon::now()->toDateString();
+        $todayDayName = Carbon::parse($todayDate)->format('l');
+
+
+        // Today Duties Fetch Here
+
+
+        $todayDuties = RosterServiceClient::query()
+            ->where('employee_id', $employee->id)
+            ->where('is_active', 1)
+            ->whereDate('date', $todayDate)
+            ->with([
+                'rosterService.flight',
+                'rosterService.slaService'
+            ])
+            ->orderBy('time_in', 'asc')
+            ->get();
+
+
+        $isonLeave = Leave::where('employee_id', $employee->id)
+            ->whereDate('start_date', '<=', $todayDate)
+            ->whereDate('end_date', '>=', $todayDate)
+            ->where('status', 'Approved')
+            ->exists();
+
+
+        $EmployeeDayOff = EmployeeOffDay::where('employee_id', $employee->id)
+            ->whereJsonContains('off_days', $todayDayName)
+            ->exists();
+
+
+
+
+
+
+        $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
+        $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ?? null;
+
+
+        // Last Four Week Duties Data Fetch Here
+
+        $today = Carbon::today();
+
+        $weeksData = [];
+
+        // dd(RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->from,RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->to);
+
+
+        // Get data for each week
+        for ($i = 0; $i < 4; $i++) {
+            $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
+            $weekEnd = $weekStart->copy()->endOfWeek();
+
+            $weekData = [
+                'week_number' => $weekStart->weekOfYear,
+                'start_date' => $weekStart->format('Y-m-d'),
+                'end_date' => $weekEnd->format('Y-m-d'),
+                'days' => []
+            ];
+
+            // Get data for each day of the week
+            for ($date = $weekStart->copy(); $date->lte($weekEnd); $date->addDay()) {
+                $dayName = $date->format('l');
+                $dateStr = $date->format('Y-m-d');
+
+                // Get duties for the day
+                $duties = RosterServiceClient::query()
+                    ->where('employee_id', $employee->id)
+                    ->where('is_active', 1)
+                    ->whereDate('date', $dateStr)
+                    ->with(['rosterService.flight', 'rosterService.slaService'])
+                    ->get();
+
+
+                $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
+
+
+
+
+
+                // Check leave for the day
+                $onLeave = Leave::where('employee_id', $employee->id)
+                    ->whereDate('start_date', '<=', $dateStr)
+                    ->whereDate('end_date', '>=', $dateStr)
+                    ->where('status', 'Approved')
+                    ->exists();
+
+                // Check not availability for the day
+                $WeekEmployeeDayOff = EmployeeOffDay::where('employee_id', $employee->id)
+                    ->whereJsonContains('off_days', $dayName)
+                    ->exists();
+
+
+                $totalHours = 0;
+                $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
+                $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $start = Carbon::parse($StartTime);
+                $end = Carbon::parse($EndTime);
+                $totalHours = $start->floatDiffInHours($end);
+
+
+                $weekData['days'][] = [
+                    'date' => $dateStr,
+                    'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
+                    'dd' => $totalBreakMinutes,
+                    'duties' => $duties,
+                    'on_leave' => $onLeave,
+                    'StartTime' => $StartTime,
+                    'EndTime' => $EndTime,
+                    'is_day_off' => $WeekEmployeeDayOff,
+                    'total_duty_hours' => number_format($totalHours, 2),
+                    'has_duties' => $duties->isNotEmpty()
+                ];
+            }
+
+
+            $weeksData[] = $weekData;
+        }
+
+        return view('pages.apps.hr-module.my-duties.detail', compact("todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData"));
+    }
+
+    public function CustomRangeDuties(Request $request)
+    {
+
+
+        $Validation = Validator::make($request->all(), [
+            'fromDate' => 'required|date',
+            'toDate' => 'required|date|after_or_equal:fromDate'
+        ]);
+
+
+        if ($Validation->fails()) {
+
+            $errors = $Validation->errors();
+            if (!empty($errors)) {
+                $firstFieldErrors = reset($errors);
+                $firstErrorMessage = reset($firstFieldErrors);
+                Flasher::addError($firstErrorMessage[0]);
+            }
+
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        $user_id = Auth::user()->id;
+        $employee = Employee::where('user_id', $user_id)->first();
+
+        $fromDate = Carbon::parse($request->fromDate)->startOfDay();
+        $toDate = Carbon::parse($request->toDate)->endOfDay();
+
+        $weeksData = [];
+
+        $currentWeekStart = $fromDate->copy()->startOfWeek();
+        $currentWeekEnd = $currentWeekStart->copy()->endOfWeek();
+
+        while ($currentWeekStart <= $toDate) {
+            $weekStart = $currentWeekStart->lt($fromDate) ? $fromDate->copy() : $currentWeekStart;
+            $weekEnd = $currentWeekEnd->gt($toDate) ? $toDate->copy() : $currentWeekEnd;
+
+            $weekData = [
+                'week_number' => $weekStart->weekOfYear,
+                'start_date' => $weekStart->format('Y-m-d'),
+                'end_date' => $weekEnd->format('Y-m-d'),
+                'days' => []
+            ];
+
+            for ($date = $weekStart->copy(); $date->lte($weekEnd); $date->addDay()) {
+                $dayName = $date->format('l');
+                $dateStr = $date->format('Y-m-d');
+
+                $duties = RosterServiceClient::query()
+                    ->where('employee_id', $employee->id)
+                    ->where('is_active', 1)
+                    ->whereDate('date', $dateStr)
+                    ->with(['rosterService.flight', 'rosterService.slaService'])
+                    ->get();
+
+                    $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
+
+                $onLeave = Leave::where('employee_id', $employee->id)
+                    ->whereDate('start_date', '<=', $dateStr)
+                    ->whereDate('end_date', '>=', $dateStr)
+                    ->where('status', 'Approved')
+                    ->exists();
+
+                $isDayOff = EmployeeOffDay::where('employee_id', $employee->id)
+                    ->whereJsonContains('off_days', $dayName)
+                    ->exists();
+
+                $totalHours = 0;
+                $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
+                $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+
+                if ($StartTime && $EndTime) {
+                    $start = Carbon::parse($StartTime);
+                    $end = Carbon::parse($EndTime);
+                    $totalHours = $start->floatDiffInHours($end);
+                }
+
+                $weekData['days'][] = [
+                    'date' => $dateStr,
+                    'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
+                    'duties' => $duties,
+                    'on_leave' => $onLeave,
+                    'StartTime' => $StartTime,
+                    'EndTime' => $EndTime,
+                    'is_day_off' => $isDayOff,
+                    'total_duty_hours' => number_format($totalHours, 2),
+                    'has_duties' => $duties->isNotEmpty()
+                ];
+            }
+
+            $weeksData[] = $weekData;
+
+            $currentWeekStart->addWeek();
+            $currentWeekEnd = $currentWeekStart->copy()->endOfWeek();
+        }
+
+
+        $view = view('pages.apps.hr-module.my-duties.partial.custom-range-duty', compact('weeksData'))->render();
+
+
+        return response()->json([
+            'status' => true,
+            'view' => $view,
+        ]);
     }
 }

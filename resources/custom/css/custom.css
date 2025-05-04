@@ -1370,3 +1370,6 @@ a.active .filterBtn {
     background-color: #3378b9 !important;
     color: white !important;
 }
+.btn.btn-primary.btn-sm.w-95px{
+    background-color: #00bec1;
+}

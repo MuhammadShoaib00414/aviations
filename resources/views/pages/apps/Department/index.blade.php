@@ -226,18 +226,22 @@
                                                             class="greenBtn h-25px w-65px">Positions</button>
                                                     </a>
                                                 @endcan
-
                                                 @can('Department Delete')
-                                                    <button type="button" class="deleteBtn h-25px rounded-end w-65px"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
+                                                    <form method="POST"
+                                                        action="{{ route('admin.departments.destroy', $department->id) }}"
+                                                        onsubmit="return confirm('Are you sure you want to delete department {{ $department->name }}?');"
+                                                        style="display:inline;">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="deleteBtn h-25px rounded-end w-65px">Delete</button>
+                                                    </form>
                                                 @endcan
 
                                             </div>
                                         </td>
 
 
-                                        <!-- Delete confirmation modal -->
+                                        {{-- <!-- Delete confirmation modal -->
 
                                         <div class="modal fade" id="confirmDelete{{ $department->id }}" tabindex="-1"
                                             role="dialog" aria-labelledby="confirmDeleteLabel{{ $department->id }}"
@@ -283,7 +287,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> --}}
 
                                         {{-- sub department add --}}
                                         <form
