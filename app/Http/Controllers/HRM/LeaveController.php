@@ -56,6 +56,7 @@ class LeaveController extends Controller
         return view('pages.apps.hr-module.leave-management.index', compact('airports'));
     }
 
+    
     public function getUserLeaveDates($user_id)
     {
         $leaves = Leave::where('employee_id', $user_id)->get(['start_date', 'end_date']);
@@ -69,8 +70,19 @@ class LeaveController extends Controller
                 $dates[] = $date->format('Y-m-d');
             }
         }
-    
-        return response()->json(array_unique($dates));
+        // Fetch off days (like Saturday, Sunday) from the DB
+        $offDays = DB::table('employee_off_days')
+        ->where('employee_id', $user_id)
+        ->value('off_days');
+
+    $offDays = $offDays ? json_decode($offDays) : [];
+
+
+
+    return response()->json([
+        'leaveDates' => array_unique($dates),
+        'offDays' => $offDays,
+    ]);
     }
 
     public function entitlementData(Request $request)
