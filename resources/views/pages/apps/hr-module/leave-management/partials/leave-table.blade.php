@@ -15,7 +15,7 @@
 
                 @foreach ($days as $day)
                     <th colspan="1" class="text-center align-middle text-nowrap px-2">
-                        {{ $day['day_name'] }}
+                        {{ \Carbon\Carbon::parse($day['date'])->format('D j') }}          
                     </th>
                 @endforeach
 
@@ -38,7 +38,7 @@
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
                 </th>
             </tr>
-            <tr>
+            <tr style="display: none;">
                 @foreach ($days as $day)
                     <th class="text-center align-middle text-nowrap px-2 w-40px">{{ $day['day'] }}</th>
                 @endforeach

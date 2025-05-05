@@ -76,7 +76,7 @@
                                     </div>
                                 </div>
                                 <div class="input-group d-flex">
-
+{{-- 
                                     <select name="condition_id[]" autocomplete="off"
                                         class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option>SELECT</option>
@@ -85,14 +85,20 @@
                                                 {{ $condition->name }}
                                             </option>
                                         @endforeach
-                                    </select>
-
+                                    </select> --}}
+                                    <select name="condition_id[]" autocomplete="off"
+                                    class="condition input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    <option value="">SELECT</option>
+                                    @foreach ($conditions as $condition)
+                                        <option value="{{ $condition->id }}">{{ $condition->name }}</option>
+                                    @endforeach
+                                </select>
                                 </div>
                             </div>
                             <div class="col-sm-2 mt-3">
                                 <label class="mb-0 ps-2">SLA</label>
                                 <select autocomplete="off" name="sla_id[]"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    class="sla input rounded h-25px border border-dark fs-8 border-opacity-50">
                                     <option value="">SELECT</option>
                                     @foreach ($sla as $data)
                                         <option value="{{ $data->id }}">{{ $data->abbr }}</option>
@@ -125,7 +131,7 @@
                             <div class="col-sm-2 mt-3">
                                 <label class="mb-0 ps-2">Shift</label>
                                 <select name="shift_id[]" autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
+                                    class="shift input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
                                     <option value="" data-start="" data-end="">SELECT</option>
                                     @foreach ($shifts as $shift)
                                         <option value="{{ $shift->id }}" data-start="{{ $shift->start_time }}"
@@ -240,7 +246,21 @@
 </div>
 
 @push('scripts')
-    <script>
+ <script>
+    $(document).ready(function() {
+        $('.condition').select2({
+            placeholder: "SELECT",
+            allowClear: true,
+        });
+        $('.sla').select2({
+            placeholder: "SELECT",
+            allowClear: true,
+        });
+        $('.shift').select2({
+            placeholder: "SELECT",
+            allowClear: true,
+        });
+    });
         $(document).ready(function() {
             // Initialize select2 for both dropdowns
             $('#airline').select2();

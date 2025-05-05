@@ -53,6 +53,7 @@
                             <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Leave Type') }}</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Days / Year') }}</th>
+                            <th class="text-center align-middle text-nowrap px-5">{{ __('Color') }}</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Action') }}</th>
                         </tr>
                     </thead>
@@ -65,6 +66,7 @@
                                 <td>{{ $i++ }}</td>
                                 <td>{{ $leavetype->title }}</td>
                                 <td>{{ $leavetype->days }}</td>
+                                <td><div  style="width:35px;height:35px;background-color: {{ $leavetype->color }};"></div></td>
                                 <td class="Action text-center">
                                     <span>
                                         <div class="btn-group btn-group-sx">
@@ -122,6 +124,12 @@
                                                                 placeholder="Enter Days / Year" min="0" required>
                                                         </div>
                                                     </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Color</label>
+                                                        <div class="input-group w-75">
+                                                             <input type="color" name="color" id="color" value="{{ $leavetype->color }}">
+                                                        </div>
+                                                    </div>
                                                 </div>
                                                 <div class="modal-footer px-0">
                                                     <button type="submit"
@@ -172,6 +180,12 @@
                                     <div class="input-group w-75">
                                         {{ Form::number('days', null, ['class' => 'input rounded', 'required' => 'required', 'placeholder' => __('Enter Days / Year'), 'min' => '0']) }}
 
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Color</label>
+                                    <div class="input-group w-75">
+                                         <input type="color" name="color" id="color">
                                     </div>
                                 </div>
 
