@@ -483,7 +483,7 @@
                             $condition_id = $duty->condition_id;
                             $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
                             if ($condition) {
-                                $condition_name = $condition->name;
+                                $condition_name = $condition->abbr;
                             } else {
                                 $condition_name = '-';
                             }
@@ -674,9 +674,6 @@
                         class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
                     <span
                         class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
-                    <span
-                        class="color_item flight_color w-65px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
-                        style="background-color: #3558be">OTHER</span>
                 </div>
             </div>
         </div>
@@ -808,7 +805,7 @@
                                         $condition_id = $duty->condition_id;
                                         $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
                                         if ($condition) {
-                                            $condition_name = $condition->name;
+                                            $condition_name = $condition->abbr;
                                         } else {
                                             $condition_name = '-';
                                         }
@@ -999,9 +996,6 @@
                         class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
                     <span
                         class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
-                    <span
-                        class="color_item flight_color w-65px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
-                        style="background-color: #3558be">OTHER</span>
                 </div>
             </div>
         </div>
@@ -1046,7 +1040,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light" style="width:%">
                 <div class="modal-header darkbluebg text-white px-2 py-2">
-                    <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px">
+                    <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px inputTimeTitle">
 
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
@@ -1087,9 +1081,9 @@
                                         value="">
                                 </div>
                             </div>
-                            <div class="col-2 ps-9">
-                                <button type="button" class="blueBtn rounded px-2" id="arrow-start">
-                                    Upsert
+                            <div class="col-2 ps-5">
+                                <button type="button" class="blueBtn rounded px-2 d-flex h-25px" id="arrow-start">
+                                   Upsert <i class="ki-arrow-right ki-outline fs-2"></i>
                                 </button>
                             </div>
 
@@ -1109,9 +1103,10 @@
                                         readonly>
                                 </div>
                             </div>
-                            <div class="col-2 ps-9">
-                                <button type="button" class="blueBtn rounded px-2" id="arrow-end">
-                                    Upsert
+                            <div class="col-2 ps-5">
+                                <button type="button" class="blueBtn rounded px-2 d-flex h-25px" id="arrow-end">
+                                  Upsert <i class="ki-arrow-right ki-outline fs-2"></i>
+
                                 </button>
                             </div>
                             <div class="col d-flex justify-content-end">
@@ -1628,7 +1623,7 @@
                         </div>`
                     } else if (roster.type == 2) {
 
-                        ModalTitle = `<div class="officeDuties p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                        ModalTitle = `<div class="officeDuties p-2 text-dark text-center rounded d-flex justify-content-between w-150px"
                             style="padding:0.5rem !important;">
 
 
@@ -1636,7 +1631,7 @@
                         </div>`
                     }
 
-                    $(".modal-title").html(ModalTitle)
+                    $(".inputTimeTitle").html(ModalTitle)
                     // Append data into modal title and planned time inputs
 
 
@@ -1680,9 +1675,6 @@
                     var rosterId = document.getElementById('roster-id').value;
                     var actualStart = document.getElementById('actual-start').value;
                     var actualEnd = document.getElementById('actual-end').value;
-                    var remark = document.getElementById('remark').value;
-                    var from = document.getElementById('from').value;
-                    var to = document.getElementById('to').value;
 
 
 
@@ -1691,9 +1683,6 @@
                         roster_id: rosterId,
                         actual_start: actualStart,
                         actual_end: actualEnd,
-                        remark: remark,
-                        from: from,
-                        to: to,
                     };
 
                     // Example of sending the data via AJAX (you can customize the URL)

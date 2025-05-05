@@ -118,7 +118,7 @@
                             $condition_id = $duty->condition_id;
                             $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
                             if ($condition) {
-                                $condition_name = $condition->name;
+                                $condition_name = $condition->abbr;
                             } else {
                                 $condition_name = '-';
                             }
