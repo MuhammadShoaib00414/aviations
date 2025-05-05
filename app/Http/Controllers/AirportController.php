@@ -190,7 +190,8 @@ class AirportController extends Controller
                 ->make();
         }
 
-        $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
+        // $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
+        $airports = Airport::where('handling_airport', 1)->get();
 
         return view('pages.apps.airport.index', compact('airports'));
     }
