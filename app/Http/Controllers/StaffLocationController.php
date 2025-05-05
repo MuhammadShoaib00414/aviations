@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Airport;
 use Illuminate\Http\Request;
+use App\Models\Admin\Airport;
+use Flasher\Laravel\Facade\Flasher;
 use Yajra\DataTables\Facades\DataTables;
 
 class StaffLocationController extends Controller
@@ -97,11 +98,34 @@ class StaffLocationController extends Controller
 
         return view('pages.apps.airport.index');
     }
+    public function store(Request $request)
+{
+    $request->validate([
+        'airport_id' => 'required|exists:airports,id',
+    ]);
+
+    $airport = Airport::findOrFail($request->airport_id);
+    $airport->staff_locations = 'Active'; 
+    $airport->save();
+
+    Flasher::addSuccess("Staff location added successfully!");
+
+    return response()->json([
+        'status' => true,
+        'flasher' => Flasher::render(), // Optional
+    ]);
+}
 
     public function update_airport_stafflocation($staff_locations, Airport $airport)
     {
         $airport->staff_locations = $staff_locations;
         $airport->save();
-        return response()->json(['status' => true, 'message' => 'Staff location remove successfully!']);
+
+        Flasher::addSuccess("Staff location remove successfully!");
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+        ]);
     }
 }
