@@ -27,16 +27,15 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#" class="w-200px">Trainings Office Duties</a></li>
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="w-250px secondStep">Trainings Office Duties</a></li>
             </ul>
         </div>
     </div>
 
     @can('Trainigs And Office Dutie')
         <div class="" id="TrainingsandOfficeDuties">
-            <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
+            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
                         data-bs-toggle="tab" href="#List" aria-selected="false" tabindex="-1" role="tab">List</a>
@@ -54,7 +53,7 @@
 
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 ms-6 px-lg-4 fw-medium ">
+                    <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Add New Duty
                     </button>
@@ -65,24 +64,24 @@
                         <table class="table align-middle tableStandard" id="rosterTable">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="px-5" nowrap="nowrap">No</th>
-                                    <th class="px-5" nowrap="nowrap">Staff No</th>
-                                    <th class="px-5" nowrap="nowrap">First Name</th>
-                                    <th class="px-5" nowrap="nowrap">Last Name</th>
-                                    <th class="px-5" nowrap="nowrap">Position</th>
-                                    <th class="px-5" nowrap="nowrap">Cost Center</th>
-                                    <th class="px-5 text-nowrap">Company</th>
-                                    <th class="px-5 text-nowrap">Base</th>
-                                    <th class="px-5 text-nowrap">Condition</th>
-                                    <th class="px-5 text-nowrap">Airline</th>
-                                    <th class="px-5 text-nowrap">Shift</th>
-                                    <th class="px-5 text-nowrap">From</th>
-                                    <th class="px-5 text-nowrap">To</th>
-                                    <th class="px-5 text-nowrap">Actual Time In</th>
-                                    <th class="px-5 text-nowrap">Acutal Time Out</th>
-                                    <th class="px-5 text-nowrap">RMKS</th>
-                                    <th class="px-5 text-nowrap">Created at</th>
-                                    <th class="px-5 text-nowrap">Updated at</th>
+                                    <th class="px-5 align-middle text-nowrap">No</th>
+                                    <th class="px-5 align-middle text-nowrap">Staff No</th>
+                                    <th class="px-5 align-middle text-nowrap">First Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Last Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Position</th>
+                                    <th class="px-5 align-middle text-nowrap">Cost Center</th>
+                                    <th class="px-5 align-middle text-nowrap">Company</th>
+                                    <th class="px-5 align-middle text-nowrap">Base</th>
+                                    <th class="px-5 align-middle text-nowrap">Condition</th>
+                                    <th class="px-5 align-middle text-nowrap">Airline</th>
+                                    <th class="px-5 align-middle text-nowrap">Shift</th>
+                                    <th class="px-5 align-middle text-nowrap">From</th>
+                                    <th class="px-5 align-middle text-nowrap">To</th>
+                                    <th class="px-5 align-middle text-nowrap">Actual Time In</th>
+                                    <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
+                                    <th class="px-5 align-middle text-nowrap">RMKS</th>
+                                    <th class="px-5 align-middle text-nowrap">Created at</th>
+                                    <th class="px-5 align-middle text-nowrap">Updated at</th>
 
                                 </tr>
                             </thead>
@@ -757,7 +756,7 @@
                             class: 'text-center',
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
                                         <button class="deleteBtn conditiondlt rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
@@ -818,7 +817,7 @@
 
 
                 // Handle edit button click
-                $(document).on('click', '.editBtn', function() {
+                $(document).on('click', '.editBtnCondition', function() {
                     var conditionId = $(this).data('id');
                     var conditionName = $(this).data('name');
                     var conditionAbbr = $(this).data('abbr');

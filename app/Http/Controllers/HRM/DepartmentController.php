@@ -70,7 +70,7 @@ class DepartmentController extends Controller
             $subDepartment->save();
         }
 
-        return redirect()->back()->with('success', 'Department added successfully!');
+        return redirect()->back()->with('success', 'Department added!');
     }
 
     public function show(Department $department)
@@ -132,7 +132,7 @@ class DepartmentController extends Controller
             Department::where('id', $id)->update(['sub_department' => 0]);
         }
 
-        return redirect()->back()->with('success', 'Department updated successfully!');
+        return redirect()->back()->with('success', 'Department updated!');
     }
 
     public function destroy($id)
@@ -140,7 +140,7 @@ class DepartmentController extends Controller
         $department = Department::findOrFail($id);
         $department->delete();
 
-        return redirect()->back()->with('success', 'Department deleted successfully!');
+        return redirect()->back()->with('success', 'Department deleted!');
     }
 
 
@@ -178,7 +178,7 @@ class DepartmentController extends Controller
             'user_name' => auth()->user()->name,
         ]);
         // Add success message to the flasher
-        Flasher::addSuccess('Shift created successfully!');
+        Flasher::addSuccess('Shift created!');
 
         return response()->json([
             'success' => true,
@@ -213,14 +213,14 @@ class DepartmentController extends Controller
             'end_time' => $request->end_time,
         ]);
 
-        return response()->json(['success' => 'Shift updated successfully!']);
+        return response()->json(['success' => 'Shift updated!']);
     }
 
     public function shift_destroy($id)
     {
         $shift = Shift::findOrFail($id);
         $shift->delete(); // Soft delete
-        return redirect()->back()->with('success', 'Shift deleted successfully.');
+        return redirect()->back()->with('success', 'Shift deleted.');
     }
 
     public function condition_store(Request $request)
@@ -237,14 +237,14 @@ class DepartmentController extends Controller
 
         // session()->flash('success', 'Condition successfully added!');
 
-        Flasher::addSuccess('Condition successfully added!');
+        Flasher::addSuccess('New Condition added!');
 
         return response()->json([
             'id' => $condition->id,
             'flasher' => Flasher::render(),
 
             'name' => $condition->name,
-            'message' => 'Condition successfully added!'
+            'message' => 'New Condition added!'
         ]);
     }
     public function getConditionsData()
@@ -267,7 +267,7 @@ class DepartmentController extends Controller
             'abbr' => $request->input('condition_abbr'),
         ]);
 
-        Flasher::addSuccess("Condition update successfully!");
+        Flasher::addSuccess("Condition updated!");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),
@@ -277,7 +277,7 @@ class DepartmentController extends Controller
         return response()->json([
             'id' => $condition->id,
             'name' => $condition->name,
-            'message' => 'Condition Successfully updated!'
+            'message' => 'Condition updated!'
         ]);
     }
     public function Conditiondestroy($id)
@@ -285,7 +285,7 @@ class DepartmentController extends Controller
         $item = Condition::findOrFail($id);
         $item->delete();
 
-        Flasher::addSuccess("Condition deleted successfully!");
+        Flasher::addSuccess("Condition deleted!");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),

@@ -24,7 +24,6 @@
             <div class="modal-body">
                 <div id="dynamicRowsMultiple">
                     <div class="row data-row">
-                        <div class="row px-3">
                             <div class="col-sm-2 mt-3">
                                 <label class="mb-0 ps-2">Airports <span style="color: red">*</span></label>
                                 <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
@@ -151,7 +150,7 @@
                             </div>
                             <div class="col-sm-4 mt-5 px-0">
                                 <button type="button"
-                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow ms-0"
+                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow me-3"
                                     style="float: right">Add
                                     <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
@@ -159,8 +158,6 @@
                                     </i>
                                 </button>
                             </div>
-
-                        </div>
                     </div>
                 </div>
 
@@ -211,7 +208,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Condition (Multiple)
+                        Add Condition
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -221,12 +218,12 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-12 d-flex">
-                            <label class="w-200px">Condition Name</label>
+                            <label class="w-200px">Name</label>
                             <input required="" name="condition_name_multiple" id="condition_name_multiple"
                                 type="text" class="input rounded">
                         </div>
-                        <div class="col-12 d-flex">
-                            <label class="w-200px">Condition Abbr</label>
+                        <div class="col-12 d-flex mt-4">
+                            <label class="w-200px">Abbr</label>
                             <input required="" name="condition_abbr_multiple" id="condition_abbr_multiple"
                                 type="text" class="input rounded">
                         </div>

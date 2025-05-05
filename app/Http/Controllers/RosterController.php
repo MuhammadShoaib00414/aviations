@@ -52,7 +52,7 @@ class RosterController extends Controller
             $roster->published_on = now();
             $roster->published_by = auth()->id(); // Record who published the roster
             $roster->save();
-            Flasher::addSuccess('Roster published successfully');
+            Flasher::addSuccess('Roster published');
 
             $response = [
                 'flasher' => Flasher::render(),
@@ -584,7 +584,7 @@ class RosterController extends Controller
         $rosterServiceClient->time_in = $request->start;
         $rosterServiceClient->time_out = $request->end;
         $rosterServiceClient->save();
-        Flasher::addSuccess("Data updated successfully!");
+        Flasher::addSuccess("Office Duty Updated!");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),
@@ -595,8 +595,8 @@ class RosterController extends Controller
     {
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
         $rosterServiceClient->delete();
-        
-        Flasher::addSuccess("Data deleted successfully!");
+
+        Flasher::addSuccess("Office Duty Deleted!");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),
@@ -834,7 +834,7 @@ class RosterController extends Controller
         }
 
         // \DB::commit();
-        session()->flash('success', 'Roster created successfully.');
+        session()->flash('success', 'Roster created.');
         return response()->json(['success' => true]);
         // } catch (\Exception $e) {
         //     \DB::rollBack();
@@ -975,7 +975,7 @@ class RosterController extends Controller
 
 
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Roster created. ']);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -1182,13 +1182,13 @@ class RosterController extends Controller
                 }
 
                 DB::commit();
-                return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+                return response()->json(['success' => true, 'message' => 'Roster created. ']);
             } else {
                 return response()->json([
                     'success' => false,
                     'message' => 'Service Doesnot Match ',
                 ], 500);
-                return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+                return response()->json(['success' => true, 'message' => 'Roster created. ']);
             }
         } catch (\Exception $e) {
             DB::rollBack();
@@ -1325,7 +1325,7 @@ class RosterController extends Controller
             }
 
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Roster created. ']);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -1484,7 +1484,7 @@ class RosterController extends Controller
                 }
             }
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Roster created. ']);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -1679,7 +1679,7 @@ class RosterController extends Controller
             ]);
         }
 
-        return redirect()->back()->with('success', 'Records saved successfully!');
+        return redirect()->back()->with('success', 'Office Duties Added!');
     }
     /**
      * Display the specified resource.
@@ -1998,7 +1998,7 @@ class RosterController extends Controller
 
             // Commit transaction
             \Illuminate\Support\Facades\DB::commit();
-            Flasher::addSuccess('Roster deleted successfully');
+            Flasher::addSuccess('Roster deleted');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
