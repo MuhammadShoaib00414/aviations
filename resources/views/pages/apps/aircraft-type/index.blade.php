@@ -511,9 +511,9 @@
                     // fixedHeader: {
                     //     header: true,
                     // },
-                    // scrollX: true,
-                    autoWidth: true,
-                    scrollCollapse: true,
+                    scrollX: true,
+                    // autoWidth: true,
+                    // scrollCollapse: true,
 
                     "columns": [{
                             data: null,

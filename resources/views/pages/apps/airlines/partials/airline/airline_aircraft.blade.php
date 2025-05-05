@@ -21,6 +21,14 @@
     .airline-option span.airline-option-icao {
         width: 27px;
     }
+    .dataTables_scrollHead {
+                background-color: #fff;
+                position: sticky !important;
+                top: 5.2rem;
+                z-index: 999;
+                left: 0;
+            }
+
 
 </style>
 @php
@@ -114,7 +122,7 @@
                 processing: true,
                 serverSide: false,
                 pageLength: 500,
-                fixedHeader: true,
+                // fixedHeader: true,
                 scrollX: true,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
@@ -124,13 +132,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                initComplete: function() {
-                    const $tableWrapper = $('#kt_table_handling_aircraft').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
+                // initComplete: function() {
+                //     const $tableWrapper = $('#kt_table_handling_aircraft').closest(
+                //         '.dataTables_wrapper');
+                //     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                //         .first(); // Use first to avoid multiple matches
+                //     enableHorizontalScrollOnDrag($scrollBody);
+                // },
                 ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
                 columns: [
                     {
@@ -199,7 +207,7 @@
             //     var searchText = $(this).val();
             //     aicraftTable.search(searchText).draw();
             // });
-            aicraftTable.fixedHeader.adjust();
+            // aicraftTable.fixedHeader.adjust();
         }
 
 
@@ -216,7 +224,7 @@
                 processing: true,
                 serverSide: false,
                 pageLength: 500,
-                fixedHeader: true,
+                // fixedHeader: true,
                 scrollX: true,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
@@ -226,13 +234,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                initComplete: function() {
-                    const $tableWrapper = $('#kt_table_handling_subfleet').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
+                // initComplete: function() {
+                //     const $tableWrapper = $('#kt_table_handling_subfleet').closest(
+                //         '.dataTables_wrapper');
+                //     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                //         .first(); // Use first to avoid multiple matches
+                //     enableHorizontalScrollOnDrag($scrollBody);
+                // },
                 ajax: "{{ route('admin.airport-subfleet.index', ['id' => $id]) }}",
                 columns: [{
                     data: 'DT_RowIndex',
@@ -313,7 +321,7 @@
                     [1, 'ASC']
                 ]
             });
-            subfleetTable.fixedHeader.adjust();
+            // subfleetTable.fixedHeader.adjust();
             /*$('[data-kt-docs-filter="search"]').on('keyup', function () {
                 var searchText = $(this).val();
                 subfleetTable.search(searchText).draw();

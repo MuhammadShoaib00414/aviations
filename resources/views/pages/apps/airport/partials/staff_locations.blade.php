@@ -1,3 +1,6 @@
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
 <div class="add-button  col-11  col-lg-2  text-md-start mt-2">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
         data-bs-target="#addStaffLocation">
@@ -13,8 +16,8 @@
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                class="input rounded py-2 w-250px ps-4" placeholder="Search ">
+            {{-- <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                class="input rounded py-2 w-250px ps-4" placeholder="Search "> --}}
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -109,6 +112,39 @@
 </div>
 @push('scripts')
     <script>
+        $(document).on('submit', '#create-modal-form', function(e) {
+            e.preventDefault();
+
+            const $form = $(this);
+            const url = $form.data('url');
+            const airportId = $('#airport_id').val();
+
+            if (!airportId) {
+                alert('Please select an airport.');
+                return;
+            }
+
+            $.ajax({
+                url: url,
+                method: 'POST',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                    airport_id: airportId
+                },
+                success: function(response) {
+                    if (response.status) {
+                        $('#addStaffLocation').modal('hide');
+                        $('#kt_table_handling_stafflocations').DataTable().ajax.reload(null, false);
+                        // Optional: Display success message
+                        $('#flash-message-container').html(response.flasher);
+                    }
+                },
+                error: function(xhr) {
+                    toastr.error("Failed to add staff location.");
+                    console.error(xhr.responseText);
+                }
+            });
+        });
         $(document).ready(function() {
             $('#airport_id').select2({
                 minimumResultsForSearch: Infinity, // Hides the search box
@@ -296,9 +332,8 @@
                         _method: 'POST'
                     },
                     success: function(response) {
-                        // Reload DataTable
+                        $('#flash-message-container').html(response.flasher);
                         $('#kt_table_handling_stafflocations').DataTable().ajax.reload(null, false);
-                        alert("Staff location removed successfully.");
                     },
                     error: function(xhr) {
                         alert("Something went wrong.");
