@@ -620,7 +620,7 @@
                 url: `/query/${id}/edit`, // Endpoint to fetch data
                 method: 'GET',
                 success: function(data) {
-                    // $('#EditQuery').modal('show'); // Open the modal
+                    $('#EditQuery').modal('show'); // Open the modal
 
                     $('#query_id').val(data.id);
                     $('#staff_id').val(data.staff);
@@ -654,12 +654,12 @@
                     $('#start_time').val(data.start);
                     $('#end_time').val(data.end);
 
-                    const modalElement = document.getElementById('EditQuery');
-                    const modalInstance = new bootstrap.Modal(modalElement, {
-                        backdrop: 'static', // or true/false
-                        keyboard: true
-                    });
-                    modalInstance.show();
+                    // const modalElement = document.getElementById('EditQuery');
+                    // const modalInstance = new bootstrap.Modal(modalElement, {
+                    //     backdrop: 'static', // or true/false
+                    //     keyboard: true
+                    // });
+                    // modalInstance.show();
                 },
                 error: function() {
                     alert('Failed to load data. Please try again.');
@@ -695,12 +695,13 @@
                 },
                 success: function(response) {
                     $('#flash-message-container').html(response.flasher);
+                    $('#EditQuery').modal('hide'); // Open the modal
 
-                    const modalInstance = bootstrap.Modal.getInstance(document.getElementById(
-                        'EditQuery'));
-                    modalInstance.hide();
-                    $('.modal-backdrop').remove();
-                    $('body').removeClass('modal-open');
+                    // const modalInstance = bootstrap.Modal.getInstance(document.getElementById(
+                    //     'EditQuery'));
+                    // modalInstance.hide();
+                    // $('.modal-backdrop').remove();
+                    // $('body').removeClass('modal-open');
                     $("#searchBtn").click();
                 },
                 error: function() {

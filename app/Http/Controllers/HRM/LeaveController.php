@@ -3192,7 +3192,6 @@ class LeaveController extends Controller
         return view('pages.apps.hr-module.leave-management.leave-report', compact('departments', 'handling'));
     }
 
-
     public function getMonthButtonsAndTheadData(Request $request)
     {
         $filterOption = $request->filterOption;
@@ -3252,6 +3251,7 @@ class LeaveController extends Controller
                     'periodType' => $period,
                     'leavesData' => $leaveData,
                     'leaveTypes' => $leaveTypes,
+                    'status' => $request->status,
                 ]
             ])->render();
 
@@ -3395,6 +3395,7 @@ class LeaveController extends Controller
                 'periodType' => $period,
                 'leavesData' => $leaveData,
                 'leaveTypes' => $leaveTypes,
+                'status' => $request->status,
             ]
         ])->render();
 
@@ -3420,6 +3421,7 @@ class LeaveController extends Controller
         ])
             ->whereHas('employee')
             ->whereHas('HRMleaveType');
+
 
         if ($request->filled('status')) {
             $status = Str::lower($request->status);
@@ -3457,6 +3459,7 @@ class LeaveController extends Controller
             $leaveTypeStats = [];
             $leaveStatuses = [];
             $totalBalance = 0;
+            $totalPendingLeaves = 0;
 
             foreach ($allLeaveTypes as $type) {
                 $leaveTypeStats[$type->id] = [
@@ -3567,6 +3570,8 @@ class LeaveController extends Controller
                     'type' => $leave->HRMleaveType->title
                 ];
 
+                
+
                 $leaveTypeId = $leave->HRMleaveType->id;
                 $leaveStart = Carbon::parse($leave->start_date);
                 $leaveEnd = Carbon::parse($leave->end_date);
@@ -3581,6 +3586,10 @@ class LeaveController extends Controller
                             if (isset($leaveTypeStats[$leaveTypeId])) {
                                 $leaveTypeStats[$leaveTypeId]['used_days']++;
                                 $leaveTypeStats[$leaveTypeId]['remaining_days']--;
+                            }
+
+                            if(strtolower($leave->status) == "pending"){
+                                $totalPendingLeaves++;
                             }
                         }
                     }
@@ -3622,6 +3631,10 @@ class LeaveController extends Controller
                             if (isset($leaveTypeStats[$leaveTypeId])) {
                                 $leaveTypeStats[$leaveTypeId]['used_days'] += count($leaveDatesInWeek);
                                 $leaveTypeStats[$leaveTypeId]['remaining_days'] -= count($leaveDatesInWeek);
+                            }
+
+                            if(strtolower($leave->status) == "pending"){
+                                $totalPendingLeaves += count($leaveDatesInWeek);
                             }
                         }
                     }
@@ -3690,6 +3703,10 @@ class LeaveController extends Controller
                                     $leaveTypeStats[$leaveTypeId]['used_days'] += $actualDays;
                                     $leaveTypeStats[$leaveTypeId]['remaining_days'] -= $actualDays;
                                 }
+
+                                if(strtolower($leave->status) == "pending"){
+                                    $totalPendingLeaves += $actualDays;
+                                }
                             }
                         }
                     }
@@ -3710,6 +3727,7 @@ class LeaveController extends Controller
                 'department' => $employee->department->name ?? 'N/A',
                 'position' => $employee->position->name ?? 'N/A',
                 'station' => $employee->airport->iata_code ?? 'N/A',
+                'totalPendingLeaves' => $totalPendingLeaves,
                 'leaveStatus' => $leaveStatuses,
                 'date_wise_leaves' => $dateWiseLeaves,
                 'leave_dates' => array_unique($leaveDates),
@@ -3918,12 +3936,15 @@ class LeaveController extends Controller
             ->whereHas('employee')
             ->whereHas('HRMleaveType');
 
+
+
         $filterOption = $request->filterOption;
         $period = $request->period;
         $months = $request->months ?? [];
         $years = $request->year ?? [];
         $fromDate = $request->fromDate;
         $toDate = $request->toDate;
+
 
         if ($request->filled('status')) {
             $status = Str::lower($request->status);
@@ -3937,6 +3958,7 @@ class LeaveController extends Controller
                 });
             }
         }
+
         // Common variables for both filter options
         $globalStart = null;
         $globalEnd = null;
@@ -3973,6 +3995,7 @@ class LeaveController extends Controller
             $globalEnd = Carbon::create(max($years), max($months), 1)->endOfMonth();
         }
 
+
         // Optional filters
         if ($request->department) {
             $leaves->whereHas('employee', function ($query) use ($request) {
@@ -4004,42 +4027,47 @@ class LeaveController extends Controller
             if ($effectiveEnd->lessThan($effectiveStart)) continue;
 
             $currentDate = $effectiveStart->copy();
-
             while ($currentDate->lte($effectiveEnd)) {
-                // Determine grouping key by period
-                switch ($period) {
-                    case 'daily':
-                        $key = $currentDate->format('Y_m_d');
-                        break;
-                    case 'monthly':
-                        $key = $currentDate->format('Y_m');
-                        break;
-                    case 'quarterly':
-                        $quarter = ceil($currentDate->month / 3);
-                        $key = $currentDate->year . '_Q' . $quarter;
-                        break;
-                    case 'weekly':
-                        $weekStart = $currentDate->copy()->startOfWeek()->format('Y_m_d');
-                        $weekEnd = $currentDate->copy()->endOfWeek()->format('Y_m_d');
-                        $key = $weekStart . '|' . $weekEnd;
-                        break;
+
+                if (in_array($currentDate->month, $months)) {
+                    // Determine grouping key by period
+                    switch ($period) {
+                        case 'daily':
+                            $key = $currentDate->format('Y_m_d');
+                            break;
+                        case 'monthly':
+                            $key = $currentDate->format('Y_m');
+                            break;
+                        case 'quarterly':
+                            $quarter = ceil($currentDate->month / 3);
+                            $key = $currentDate->year . '_Q' . $quarter;
+                            break;
+                        case 'weekly':
+                            $weekStart = $currentDate->copy()->startOfWeek()->format('Y_m_d');
+                            $weekEnd = $currentDate->copy()->endOfWeek()->format('Y_m_d');
+                            $key = $weekStart . '|' . $weekEnd;
+                            break;
+                    }
+
+                    $columnKeys[$key] = true;
+
+                    if (!isset($grouped[$type])) {
+                        $grouped[$type] = ['leave_type' => $type, 'total_leaves' => 0];
+                    }
+                    if (!isset($grouped[$type][$key])) {
+                        $grouped[$type][$key] = 0;
+                    }
+
+                    $grouped[$type][$key]++;
+                    $grouped[$type]['total_leaves']++;
                 }
 
-                $columnKeys[$key] = true;
-
-                if (!isset($grouped[$type])) {
-                    $grouped[$type] = ['leave_type' => $type, 'total_leaves' => 0];
-                }
-                if (!isset($grouped[$type][$key])) {
-                    $grouped[$type][$key] = 0;
-                }
-
-                $grouped[$type][$key]++;
-                $grouped[$type]['total_leaves']++;
 
                 $currentDate->addDay();
             }
         }
+
+
 
         // Generate all columns based on period and filter
         $allColumns = [];
@@ -4066,6 +4094,7 @@ class LeaveController extends Controller
                                 $allColumns[] = $weekKey;
                                 $current->addWeek();
                             }
+
                             break;
 
                         case 'monthly':
@@ -4153,8 +4182,8 @@ class LeaveController extends Controller
                 });
                 break;
         }
-
         // Ensure all columns exist in grouped data
+
         foreach ($grouped as &$row) {
             foreach ($allColumns as $col) {
                 if (!isset($row[$col])) {
@@ -4172,11 +4201,12 @@ class LeaveController extends Controller
             });
         }
 
+
+
         $data = [
             'columns' => array_merge(['Leave Type'], $allColumns, ['Total']),
             'data' => array_values($grouped),
         ];
-
 
         return $data;
     }
@@ -4603,3 +4633,4 @@ class LeaveController extends Controller
         }
     }
 }
+
