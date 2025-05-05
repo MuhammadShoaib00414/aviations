@@ -652,6 +652,7 @@
                     $('#shift_ids').select2();
 
                     $('#start_time').val(data.start);
+                    console.log(data.start);
                     $('#end_time').val(data.end);
 
                     // const modalElement = document.getElementById('EditQuery');

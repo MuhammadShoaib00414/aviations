@@ -561,8 +561,8 @@ class RosterController extends Controller
             'sla_ids' => $rosterServiceClient->sla_id,
             'airline_ids' => $rosterServiceClient->airline_id,
             'shift_ids' => $rosterServiceClient->shift_id,
-            'start' => $rosterServiceClient->time_in,
-            'end' => $rosterServiceClient->time_out,
+            'start' => \Carbon\Carbon::parse($rosterServiceClient->time_in)->format('Y-m-d H:i'),
+            'end' => \Carbon\Carbon::parse($rosterServiceClient->time_out)->format('Y-m-d H:i'),
             'conditions' => $conditions,
             'shifts' => $shifts,
             'airlines' => $airlines,
@@ -849,7 +849,7 @@ class RosterController extends Controller
     {
         DB::beginTransaction();
         try {
-//            dd($request->all());
+            //            dd($request->all());
             $validatedData = $request->validate([
                 'airport_id' => 'required|integer',
                 'date' => 'required|date',
@@ -968,9 +968,9 @@ class RosterController extends Controller
                 }
             }
 
-            if(isset($request->sendChat) && $request->sendChat == 1){
-              $chat  = $this->sendChat($request);
-//                dd($chat);
+            if (isset($request->sendChat) && $request->sendChat == 1) {
+                $chat  = $this->sendChat($request);
+                //                dd($chat);
             }
 
 
@@ -985,7 +985,8 @@ class RosterController extends Controller
         }
     }
 
-    public function sendChat($request) {
+    public function sendChat($request)
+    {
         if (!empty($request->services)) {
             $group = '';
             $group .= '<table class="table chat-table">
@@ -1494,7 +1495,7 @@ class RosterController extends Controller
         }
     }
 
-   /**
+    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -1510,16 +1511,16 @@ class RosterController extends Controller
         $employees = Employee::with([
             'user' => function ($query) {
                 $query->select('id', 'name', 'airport_id')
-                      ->with(['airport' => function ($airportQuery) {
-                          $airportQuery->select('id', 'iata_code');
-                      }]);
+                    ->with(['airport' => function ($airportQuery) {
+                        $airportQuery->select('id', 'iata_code');
+                    }]);
             }
         ])
-        ->select('id', 'first_name', 'last_name', 'airport_id', 'user_id')
-        ->whereHas('user', function ($query) use ($request) {
-            $query->where('airport_id', $request->airport_id);
-        })
-        ->get();
+            ->select('id', 'first_name', 'last_name', 'airport_id', 'user_id')
+            ->whereHas('user', function ($query) use ($request) {
+                $query->where('airport_id', $request->airport_id);
+            })
+            ->get();
 
         return response()->json(['employees' => $employees]);
     }
@@ -1844,7 +1845,8 @@ class RosterController extends Controller
         ]);
     }
 
-    public function RosterLoadAndPublish(Request $request){
+    public function RosterLoadAndPublish(Request $request)
+    {
 
         $rosterdata = RosterService::with('roster')->get();
 
@@ -1919,7 +1921,7 @@ class RosterController extends Controller
 
         // Format data for the table
         $formattedRosters = collect();
-        foreach($rosters as $roster) {
+        foreach ($rosters as $roster) {
             $airport = $roster->airport;
 
             // Format dates
