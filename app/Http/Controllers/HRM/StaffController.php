@@ -3147,15 +3147,15 @@ class StaffController extends Controller
 
         $logo = ClientConfiguration::first();
 
-        $staffserviceData = [
-            'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
-            'staffapproservices' => $data['staffapproservices'],
-            'employees_airports' => $data['employees_airports'],
-            'airlineData' => $data['airlineData'],
-            'services' => $data['services'],
-            'instance' => $data['instance'],
-            'userDetail' => $data['userDetail'],
-        ];
+//        $staffserviceData = [
+//            'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
+//            'staffapproservices' => $data['staffapproservices'],
+//            'employees_airports' => $data['employees_airports'],
+//            'airlineData' => $data['airlineData'],
+//            'services' => $data['services'],
+//            'instance' => $data['instance'],
+//            'userDetail' => $data['userDetail'],
+//        ];
 
 
 
@@ -3242,7 +3242,7 @@ class StaffController extends Controller
                     'licenseApprovals',
                     'edit_user_id'
                 ),
-                $staffserviceData,
+//                $staffserviceData,
 
             ));
         }
@@ -4238,84 +4238,84 @@ class StaffController extends Controller
     // }
     public function StaffServices(Request $request)
     {
-        $emp_id = $request->input('id');
-        $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
-        $services = Service::get();
+//        $emp_id = $request->input('id');
+//        $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+//        $services = Service::get();
 
-        $staffAssignments = StaffAirport::where('employee_id', $emp_id)->get();
-
-        $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
-        $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
-
-        $data = [];
-        foreach ($airlines as $airline) {
-            if (in_array($airline->id, $staffairlineIds)) {
-                $airportCount = 0;
-                $validAirportRows = [];
-                // Get the airports assigned to this airline and employee
-                $staffAirports = StaffAirport::where('employee_id', $emp_id)
-                    ->where('airline_id', $airline->id)
-                    ->get();
-
-                $airportIds = $staffAirports->pluck('airport_id')->toArray();
-                // Fetch only the airports assigned to this employee for this airline
-                $airports = Airport::whereIn('id', $airportIds)->where('handling_airport', 1)->get();
-
-                foreach ($airports as $airport) {
-                    $row = [
-                        'DT_RowIndex' => $airportCount + 1,
-                        'id' => null,
-                        'name' => null,
-                        'iata' => null,
-                        'icao' => null,
-                        'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
-                        'picture' => null,
-                        'rowspan' => 0,
-                        'airline_id' => $airline->id,
-                        'airport_id' => $airport->id
-                    ];
-
-                    $hasAssignedService = false;
-                    foreach ($services as $service) {
-                        $assigned = $airline->airlineSlas()
-                            ->where('service_id', $service->id)
-                            ->where('airport_id', $airport->id)
-                            ->exists();
-                        $row['service_' . $service->id] = $assigned ? true : false;
-
-                        if ($assigned) {
-                            $hasAssignedService = true;
-                        }
-                    }
-
-                    // Only add if the airport has a valid service assigned
-                    if ($hasAssignedService) {
-                        $validAirportRows[] = $row;
-                    }
-
-                    $airportCount++;
-                }
-
-                if (count($validAirportRows) > 0) {
-                    $validAirportRows[0]['id'] = $airline->id;
-                    $validAirportRows[0]['name'] = $airline->name;
-                    $validAirportRows[0]['iata'] = $airline->iata;
-                    $validAirportRows[0]['icao'] = $airline->icao;
-                    $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
-                    $validAirportRows[0]['rowspan'] = count($validAirportRows);
-
-                    $data = array_merge($data, $validAirportRows);
-                }
-            }
-        }
-
-
+//        $staffAssignments = StaffAirport::where('employee_id', $emp_id)->get();
+//
+//        $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
+//        $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
+//
+//        $data = [];
+//        foreach ($airlines as $airline) {
+//            if (in_array($airline->id, $staffairlineIds)) {
+//                $airportCount = 0;
+//                $validAirportRows = [];
+//                // Get the airports assigned to this airline and employee
+//                $staffAirports = StaffAirport::where('employee_id', $emp_id)
+//                    ->where('airline_id', $airline->id)
+//                    ->get();
+//
+//                $airportIds = $staffAirports->pluck('airport_id')->toArray();
+//                // Fetch only the airports assigned to this employee for this airline
+//                $airports = Airport::whereIn('id', $airportIds)->where('handling_airport', 1)->get();
+//
+//                foreach ($airports as $airport) {
+//                    $row = [
+//                        'DT_RowIndex' => $airportCount + 1,
+//                        'id' => null,
+//                        'name' => null,
+//                        'iata' => null,
+//                        'icao' => null,
+//                        'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
+//                        'picture' => null,
+//                        'rowspan' => 0,
+//                        'airline_id' => $airline->id,
+//                        'airport_id' => $airport->id
+//                    ];
+//
+//                    $hasAssignedService = false;
+//                    foreach ($services as $service) {
+//                        $assigned = $airline->airlineSlas()
+//                            ->where('service_id', $service->id)
+//                            ->where('airport_id', $airport->id)
+//                            ->exists();
+//                        $row['service_' . $service->id] = $assigned ? true : false;
+//
+//                        if ($assigned) {
+//                            $hasAssignedService = true;
+//                        }
+//                    }
+//
+//                    // Only add if the airport has a valid service assigned
+//                    if ($hasAssignedService) {
+//                        $validAirportRows[] = $row;
+//                    }
+//
+//                    $airportCount++;
+//                }
+//
+//                if (count($validAirportRows) > 0) {
+//                    $validAirportRows[0]['id'] = $airline->id;
+//                    $validAirportRows[0]['name'] = $airline->name;
+//                    $validAirportRows[0]['iata'] = $airline->iata;
+//                    $validAirportRows[0]['icao'] = $airline->icao;
+//                    $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+//                    $validAirportRows[0]['rowspan'] = count($validAirportRows);
+//
+//                    $data = array_merge($data, $validAirportRows);
+//                }
+//            }
+//        }
 
 
-        return response()->json([
-            'data' => $data,
-            'staffairports' => $staffairports // Pass staffairports here
-        ]);
+
+
+//        return response()->json([
+//            'data' => $data,
+//            'staffairports' => $staffairports // Pass staffairports here
+//        ]);
     }
 
     public function deleteEmployeeAirline(Request $request)
