@@ -383,7 +383,7 @@
                                     <div class="d-flex">
                                         <div class="d-flex border-bottom pb-2">
                                             <p class="fw-semibold w-125px my-2">No of Days</p>
-                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id=""></span>
+                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id="total-days"></span>
                                         </div>
                                         <div class="d-flex border-bottom pb-2">
                                             <p class="fw-semibold w-95px my-2 ps-6">Status</p>
@@ -419,7 +419,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="UserApprovalDetailsModel" tabindex="-1" role="dialog"
+    <div class="modal fade" id="userApprovalDetails" tabindex="-1" role="dialog"
         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
@@ -446,7 +446,7 @@
                                     <th class="align-middle px-5">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="leaveDetailTableBodyShow">
+                            <tbody id="empleaveDetailTableBodyShow">
 
                             </tbody>
                         </table>
@@ -457,7 +457,7 @@
         </div>
     </div>
     <!-- HTML code -->
-    <div class="modal fade" id="PendingLeavesDetailsModel" tabindex="-1" role="dialog"
+    <div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog"
         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
@@ -487,7 +487,7 @@
                                     <th class="align-middle px-5">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="leaveDetailsTable"></tbody>
+                            <tbody id="empleaveDetailsTableBody"></tbody>
                         </table>
                     </div>
                 </div>
@@ -495,6 +495,40 @@
         </div>
     </div>
 </div>
+
+
+<div class="modal fade" id="rejectLeaveModal" tabindex="-1" role="dialog" aria-labelledby="rejectLeaveModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-light" id="rejectLeaveModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Rejection
+                </h5>
+                <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>Are you sure you want to reject this leave request?</p>
+                <div class="form-group">
+                    <label for="rejectRemark">Enter Remark</label>
+                    <textarea class="input rounded" id="rejectRemark" name="remark" placeholder="Enter a reason for rejection"></textarea>
+                </div>
+                <div id="rejectRemarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="submitButton submitButton-green" id="confirmRejectBtn">Confirm</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
 <script>
     $(document).ready(function() {
         const loading = $('#loading');
@@ -558,7 +592,13 @@
         });
 
         $('#reject-btn').on('click', function() {
-            submitForm('Declined');
+            $('#rejectLeaveModal').modal('show');
+            // submitForm('Declined');
+        });
+
+        $('#rejectLeaveModal').on('show.bs.modal', function () {
+            $('#rejectRemark').val('');
+            $('#rejectRemarkError').hide();
         });
 
         $('#change-btn').on('click', function() {
@@ -573,6 +613,21 @@
             $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
             submitForm('review-required',
                 newLeaveReason); // Submit form with "review-required" status and the new remark
+        });
+
+
+        $('#confirmRejectBtn').on('click', function() {
+            const remark = $('#rejectRemark').val().trim();
+
+            if (remark === '') {
+                $('#rejectRemarkError').text('Please enter a remark.').show();
+                return;
+            } else {
+                $('#rejectRemarkError').hide();
+            }
+
+            submitForm('Declined', remark);
+            $('#rejectLeaveModal').modal('hide');
         });
     });
 
@@ -1319,7 +1374,7 @@
 
 
 
-        $('#UserApprovalDetailsModel').on('show.bs.modal', function(event) {
+        $('#userApprovalDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
@@ -1328,7 +1383,7 @@
                 url: '/hr/leave-management/user-details/' + leaveId,
                 method: 'GET',
                 success: function(response) {
-                    var tbody = $('#leaveDetailsTableBodyShow');
+                    var tbody = $('#empleaveDetailTableBodyShow');
                     tbody.empty(); // Clear existing rows
 
                     if (response.leaveDetails && response.leaveDetails.length > 0) {
@@ -1402,11 +1457,11 @@
         });
 
         // Pending Leave Details
-        $('#PendingLeavesDetailsModel').on('show.bs.modal', function(event) {
+        $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
-            var tbody = $('#leaveDetailsTableBody');
+            var tbody = $('#empleaveDetailsTableBody');
 
             // Show loading indicator
             tbody.html('<tr><td colspan="9" class="text-center">Loading...</td></tr>');
@@ -1496,6 +1551,8 @@
                             $('#leave-reason').text(data.leave.leave_reason || '');
                             $('#leave-status').text(data.leave.status || '');
                             $('#leave-id').val(data.leave.id);
+                            $('#total-days').text(data.total_days);
+                            $('#employee-station').text(data.employee_station || '');
                 },
                 error: function(error) {
                     console.log(error);

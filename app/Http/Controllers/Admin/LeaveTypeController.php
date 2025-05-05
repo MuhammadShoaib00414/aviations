@@ -195,7 +195,7 @@ class LeaveTypeController extends Controller
             })
             ->addColumn('notes', function ($row) {
                 return '<div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8" data-bs-toggle="modal"
-                data-bs-target="#userApprovalDetails" data-leave-id="' . $row->id . '">See Approval</div>';
+                data-bs-target="#userInfoApprovalDetails" data-leave-id="' . $row->id . '">See Approval</div>';
             })
             ->addColumn('status', function ($row) {
                 $leaveApproval = LeaveApproval::where('leave_id',$row->id)->first();
@@ -204,7 +204,7 @@ class LeaveTypeController extends Controller
                 $status = $row->status;
 
                 // Custom override for level 1
-                if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Pending') {
+                if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved') {
                     $status = 'Pending';
                 }
 
@@ -217,7 +217,7 @@ class LeaveTypeController extends Controller
                 };
 
                 if ($row->status === 'review-required') {
-                    return '<a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                    return '<a data-bs-toggle="modal" data-bs-target="#pendingInfoLeavesDetails"
                                 data-leave-id="' . $row->id . '"
                                 class="bg-info text-light text-center px-2 rounded text-nowrap"
                                 style="padding-top: 0.05rem; padding-bottom:0.05rem">
@@ -226,7 +226,7 @@ class LeaveTypeController extends Controller
                 }
 
                 return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
-                data-bs-target="#pendingLeavesDetails" data-leave-id="'.$row->id.'">'.$status.'</div>';
+                data-bs-target="#pendingInfoLeavesDetails" data-leave-id="'.$row->id.'">'.$status.'</div>';
             })
 
             ->addColumn('leave_type', function ($row) {
