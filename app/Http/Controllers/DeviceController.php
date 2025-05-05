@@ -94,9 +94,9 @@ class DeviceController extends Controller
 
                         case 'pending':
                             $btnGroup .= '
-                                <button class="blueBtn rounded-start h-20px registerBtn" data-id="' . $device->id . '">Register</button>
+                                <button class="blueBtn rounded-start w-55px h-20px registerBtn" data-id="' . $device->id . '">Register</button>
                                 <button class="greenBtn h-20px" data-bs-toggle="modal" data-bs-target="#temporaryRegisterDevice">Temporary Register</button>
-                                <button class="deleteBtn rounded-end h-20px rejectBtn" data-id="' . $device->id . '">Reject</button>
+                                <button class="deleteBtn rounded-end w-55px h-20px rejectBtn" data-id="' . $device->id . '">Reject</button>
                             ';
                             break;
 

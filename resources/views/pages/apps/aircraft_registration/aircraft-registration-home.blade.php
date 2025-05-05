@@ -1344,7 +1344,7 @@
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
                                         .id +
-                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                        '" class="greenBtn rounded-start">Show Flight</a>';
                                 }
 
                                 if (canEdit) {
@@ -1355,12 +1355,12 @@
 
                                 if (view) {
                                     action +=
-                                        '<button type="button" class="greenBtn w-50px">View</button>';
+                                        '<button type="button" class="blueBtn w-50px">View</button>';
                                 }
 
                                 if (canDelete) {
                                     action += '<button id="' + deleteBtnId +
-                                        '" class="deleteBtn delAircraftBtn rounded-end" data-id="' + row.id +
+                                        '" class="removeBtn delAircraftBtn rounded-end" data-id="' + row.id +
                                         '">Remove</button>';
                                 }
 
@@ -2405,7 +2405,7 @@
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
                                         .id +
-                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                        '" class="greenBtn rounded-start">Show Flight</a>';
                                 }
 
                                 if (canEdit) {
@@ -2416,7 +2416,7 @@
 
                                 if (view) {
                                     action +=
-                                        '<button type="button" class="greenBtn w-50px">View</button>';
+                                        '<button type="button" class="blueBtn w-50px">View</button>';
                                 }
 
                                 if (canDelete) {
