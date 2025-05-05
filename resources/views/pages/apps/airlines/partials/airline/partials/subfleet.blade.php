@@ -50,7 +50,7 @@
             <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
             <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
-            <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+            <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap" >Configuration</th>
             <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
             <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
             <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
@@ -63,10 +63,11 @@
             <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-            <th class="px-5 align-middle" nowrap="nowrap">F</th>
-            <th class="px-5 align-middle" nowrap="nowrap">C</th>
-            <th class="px-5 align-middle" nowrap="nowrap">W</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Y</th>
+            @forelse($symbols as $item)
+                <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
+            @empty
+                <th class="px-5 align-middle" nowrap="nowrap">-</th>
+            @endforelse
             <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
             <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
             <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>

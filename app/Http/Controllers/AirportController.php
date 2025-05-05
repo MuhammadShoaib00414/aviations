@@ -919,15 +919,14 @@ class AirportController extends Controller
             orderBy('id', 'DESC')->get();
 
             $symbols = getCabinSymbolsByAirline($id);
-            $symbolMap = [
-                'F' => 'config_a',
-                'J' => 'config_c',
-                'C' => 'config_c',
-                'J/C' => 'config_c',
-                'W' => 'config_w',
-                'Y' => 'config_y',
-                'M' => 'config_y',
+
+             $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
             ];
+
 
 
             $dataTables = DataTables::of($instance)
@@ -1005,22 +1004,18 @@ class AirportController extends Controller
             if (empty($symbols)) {
                 $dataTables->addColumn('config_placeholder', fn() => '-');
             } else {
-                foreach ($symbols as $symbol) {
-                    $columnKey = 'config_' . $symbol;
+                foreach ($symbols as $item) {
+                    $type = $item['type'];
+                    $columnKey = $typeMap[$type] ?? null;
 
-                    $dataTables->addColumn($columnKey, function ($row) use ($symbol, $symbolMap) {
-//                        dd($symbol, $symbolMap);
-
-                        $mapKey = $symbolMap[$symbol] ?? null;
-//
-
-
-                        // Access the attribute directly using getAttribute method
-                        return $mapKey && isset($row->$mapKey) ? $row->getAttribute($mapKey) : '-';
-
-                    });
+                    if ($columnKey) {
+                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                            return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+                        });
+                    }
                 }
             }
+
 
 
             return $dataTables
@@ -1029,6 +1024,8 @@ class AirportController extends Controller
 
 
         }
+
+
 
     }
 
@@ -1040,7 +1037,16 @@ class AirportController extends Controller
             $instance = AircraftType::where('airline_id', $id)
                 ->where('sub_fleet_id', '!=', null)->with('sub_fleet')->get();
 
-            return DataTables::of($instance)
+            $symbols = getCabinSymbolsByAirline($id);
+
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
+            ];
+
+            $dataTables =   DataTables::of($instance)
                 ->addIndexColumn()
                 ->editColumn('name', function ($row) {
                     return $row->name ?: '--';
@@ -1081,10 +1087,28 @@ class AirportController extends Controller
                 </div>
             </td>';
 
-                })
-                ->rawColumns(['id', 'actions'])
-                ->make();
+                });
 
+                if (empty($symbols)) {
+                    $dataTables->addColumn('config_placeholder', fn() => '-');
+                } else {
+                    foreach ($symbols as $item) {
+                        $type = $item['type'];
+                        $columnKey = $typeMap[$type] ?? null;
+
+                        if ($columnKey) {
+                            $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                                return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+                            });
+                        }
+                    }
+                }
+
+
+            return $dataTables
+                ->rawColumns(['id', 'action'])
+                ->make(true);
+                
         }
 
     }
@@ -1105,14 +1129,12 @@ class AirportController extends Controller
                 ->get();
 
             $symbols = getCabinSymbolsByAirline($id);
-            $symbolMap = [
-                'F' => 'config_a',
-                'J' => 'config_c',
-                'C' => 'config_c',
-                'J/C' => 'config_c',
-                'W' => 'config_w',
-                'Y' => 'config_y',
-                'M' => 'config_y',
+
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
             ];
 
             $dataTables = DataTables::of($instance)
@@ -1177,18 +1199,21 @@ class AirportController extends Controller
                 if (empty($symbols)) {
                     $dataTables->addColumn('config_placeholder', fn() => '-');
                 } else {
-                    foreach ($symbols as $symbol) {
-                        $columnKey = 'config_' . $symbol;
-                        $dataTables->addColumn($columnKey, function ($row) use ($symbol, $symbolMap) {
-                            $mapKey = $symbolMap[$symbol] ?? null;
-                            return $mapKey && isset($row->$mapKey) ? $row->getAttribute($mapKey) : '-';
-                        });
+                    foreach ($symbols as $item) {
+                        $type = $item['type'];
+                        $columnKey = $typeMap[$type] ?? null;
+
+                        if ($columnKey) {
+                            $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                                return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+                            });
+                        }
                     }
                 }
 
-            return $dataTables
-                ->rawColumns(['id', 'aircraft_name', 'icao', 'actions'])
-                ->make();
+                return $dataTables
+                    ->rawColumns(['id', 'aircraft_name', 'icao', 'actions'])
+                    ->make();
 
         }
     }
@@ -1204,14 +1229,12 @@ class AirportController extends Controller
                 where('type', 'operator')->get();
 
             $symbols = getCabinSymbolsByAirline($id);
-            $symbolMap = [
-                'F' => 'config_a',
-                'J' => 'config_c',
-                'C' => 'config_c',
-                'J/C' => 'config_c',
-                'W' => 'config_w',
-                'Y' => 'config_y',
-                'M' => 'config_y',
+//            dd($symbols);
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
             ];
 
             $dataTables =  DataTables::of($instance)
@@ -1265,12 +1288,15 @@ class AirportController extends Controller
                 if (empty($symbols)) {
                     $dataTables->addColumn('config_placeholder', fn() => '-');
                 } else {
-                    foreach ($symbols as $symbol) {
-                        $columnKey = 'config_' . $symbol;
-                        $dataTables->addColumn($columnKey, function ($row) use ($symbol, $symbolMap) {
-                            $mapKey = $symbolMap[$symbol] ?? null;
-                            return $mapKey && isset($row->$mapKey) ? $row->getAttribute($mapKey) : '-';
-                        });
+                    foreach ($symbols as $item) {
+                        $type = $item['type'];
+                        $columnKey = $typeMap[$type] ?? null;
+
+                        if ($columnKey) {
+                            $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                                return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+                            });
+                        }
                     }
                 }
 

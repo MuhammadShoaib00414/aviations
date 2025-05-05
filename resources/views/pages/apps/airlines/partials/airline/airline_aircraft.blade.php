@@ -25,6 +25,21 @@
 </style>
 @php
     $symbols = getCabinSymbolsByAirline($airline->id);
+    $typeMap = [
+        'First class' => 'config_a',
+        'Business class' => 'config_c',
+        'Premium economy' => 'config_w',
+        'Economy class' => 'config_y',
+    ];
+
+    $configColumns = [];
+
+    foreach ($symbols as $item) {
+        $type = $item['type'];
+        if (isset($typeMap[$type])) {
+            $configColumns[] = $typeMap[$type];
+        }
+    }
 //    dd(count($symbols));
 //    dd($symbols);
 @endphp
@@ -164,15 +179,15 @@
                         data: 'airline_icao'
                     },
 
-                    @foreach($symbols as $symbol)
+                    @foreach($configColumns as $configKey)
                         {
-                            data: 'config_{{ $symbol }}',
-                            name: 'config_{{ $symbol }}',
+                            data: '{{ $configKey }}',
+                            name: '{{ $configKey }}',
                             className: 'text-center'
                         },
-                    @endforeach
+                            @endforeach
 
-                    @if (count($symbols) === 0)
+                            @if (count($configColumns) === 0)
                         {
                             data: 'config_placeholder',
                             name: 'config_placeholder',
@@ -180,8 +195,6 @@
                             className: 'text-center'
                         },
                     @endif
-
-
 
                     {
                         data : 'body_type',
@@ -210,9 +223,6 @@
                 $('#kt_table_handling_subfleet').DataTable().destroy();
             }
             var subfleetTable = $('#kt_table_handling_subfleet').DataTable({
-                // processing: true,
-                // serverSide: true,
-                // pageLength: 500,
                 processing: true,
                 serverSide: false,
                 pageLength: 500,
@@ -262,18 +272,22 @@
                     {
                         data: 'sub_fleet'
                     },
-                    {
-                        "data": "config_a"
-                    },
-                    {
-                        "data": "config_c"
-                    },
-                    {
-                        "data": "config_w"
-                    },
-                    {
-                        "data": "config_y"
-                    },
+                    @foreach($configColumns as $configKey)
+                        {
+                            data: '{{ $configKey }}',
+                            name: '{{ $configKey }}',
+                            className: 'text-center'
+                        },
+                    @endforeach
+
+                    @if (count($configColumns) === 0)
+                        {
+                            data: 'config_placeholder',
+                            name: 'config_placeholder',
+                            defaultContent: '-',
+                            className: 'text-center'
+                        },
+                    @endif
                     {
                         "data": "min_ccm"
                     },
@@ -342,10 +356,6 @@
 
 
         });
-
-
-
-
 
 
 
