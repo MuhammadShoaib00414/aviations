@@ -1,36 +1,9 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
         Trainings And Office Duties
     @endsection
     @push('styles')
         <style>
-            .input:focus~label,
-            input:valid~label,
-            select:valid~label,
-            textarea:valid~label {
-                transform: translateY(0%) scale(0.8);
-            }
-
-            /* .tableStandard td,
-                                                #tabgeneral td,
-                                                .airlineDetailsTable td {
-                                                    text-align: center;
-                                                } */
-
-            .select2-results__option {
-                font-size: 12px
-            }
-
-            .select2-container .select2-selection--single .select2-selection__rendered {
-                padding-left: 3px !important;
-            }
-
-            .ms-options-wrap {
-                display: flex;
-                justify-content: center
-            }
-
             #tabreports .select2-container--bootstrap5 .select2-selection__clear {
                 right: 1rem !important;
             }
@@ -63,40 +36,19 @@
 
     @can('Trainigs And Office Dutie')
         <div class="" id="TrainingsandOfficeDuties">
-            <ul id="airlineTabList" class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                @foreach ($handling_airlines as $handling_airline)
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="javascript:void(0);"
-                            data-airport-id="{{ $handling_airline->id }}"
-                            onclick="loadEmployees({{ $handling_airline->id }})">
-                            {{ $handling_airline->iata_code }}
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
             <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative active"
-                        role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
-                        List
-                        <span class="underline"></span>
-                    </a>
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                        data-bs-toggle="tab" href="#List" aria-selected="false" tabindex="-1" role="tab">List</a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#Query" data-bs-toggle="tab">
-                        Query
-                        <span class="underline"></span>
-                    </a>
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#Query" aria-selected="false" tabindex="-1" role="tab">Query</a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#Conditions" data-bs-toggle="tab">
-                        Condition
-                        <span class="underline"></span>
-                    </a>
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#Conditions" aria-selected="false" tabindex="-1"
+                        role="tab">Condition</a>
                 </li>
             </ul>
 
@@ -130,7 +82,7 @@
                                     <th class="px-5 text-nowrap">Acutal Time Out</th>
                                     <th class="px-5 text-nowrap">RMKS</th>
                                     <th class="px-5 text-nowrap">Created at</th>
-                                    <th class="px-5 text-nowrap">Updated by</th>
+                                    <th class="px-5 text-nowrap">Updated at</th>
 
                                 </tr>
                             </thead>
@@ -191,32 +143,35 @@
                         aria-labelledby="conditionLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white px-2 py-0">
+                                    <div class="d-flex align-items-center">
+                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                            height="35px">
+                                        <h5 class="modal-title fs-6 text-white fw-bold conditionname">
+                                            Add New Condition
+                                        </h5>
+                                    </div>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                        data-bs-dismiss="modal" aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
                                 <form method="POST" id="conditionForm">
                                     @csrf
                                     <!-- Hidden input for condition ID (for edit) -->
                                     <input type="hidden" id="condition_id" name="condition_id">
 
-                                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                                        <h5 class="modal-title fs-6 text-white fw-bold conditionname">
-                                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                                height="35px">
-                                            Add New Condition
-                                        </h5>
-                                        <button type="button" class="close w-30px rounded-circle text-white"
-                                            style="background-color: red; border:1px red" data-bs-dismiss="modal"
-                                            aria-label="Close">
-                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                        </button>
-                                    </div>
 
                                     <div class="modal-body py-2">
                                         <div class="row">
-                                            <div class="col-sm-12 d-flex my-5">
+                                            <div class="col-sm-12 d-flex mt-5">
                                                 <label class="w-175px">Condition Name</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_name" id="condition_name"
                                                         type="text" autocomplete="off" class="input rounded">
                                                 </div>
+                                            </div>
+                                            <div class="col-sm-12 d-flex mt-5">
                                                 <label class="w-175px">Condition Abbr</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_abbr" id="condition_abbr"
@@ -226,7 +181,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="modal-footer pt-0">
+                                    <div class="modal-footer py-4">
                                         <button type="button" id="submitCondition"
                                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                                             <i class="fa-save fa-solid"></i></button>
@@ -776,8 +731,8 @@
                     ],
                     dom: 'lfrtip',
                     order: [
-                            [1, 'asc']
-                        ],
+                        [1, 'asc']
+                    ],
                     columns: [{
                             data: null,
                             title: 'No',

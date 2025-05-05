@@ -234,7 +234,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" id="submitConditionMultiple"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center float-end">Save<i
                             class="fa-save fa-solid"></i></button>
                 </div>
             </form>
@@ -661,9 +661,11 @@
         <td>${airlineName}</td>
         <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
         <td>${shiftName}</td>
-        <td><input class="timePickerStart form-control" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
-        <td><input class="timePickerEnd form-control" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
-        <td><button type="button" class="bg-transparent border-0 removeRowPreview">Remove</button></td>
+        <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+        <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+        <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+                                    <span class="d-none">x</span>
+                                </i></button></td>
     </tr>
 `;
 
