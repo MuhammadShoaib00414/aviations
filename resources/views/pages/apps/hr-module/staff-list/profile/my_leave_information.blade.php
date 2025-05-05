@@ -152,7 +152,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="userApprovalDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="userInfoApprovalDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
@@ -188,7 +188,7 @@
     </div>
 </div>
 <!-- HTML code -->
-<div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="pendingInfoLeavesDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
      aria-hidden="true" style="display: none">
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
@@ -477,7 +477,7 @@
     });
 
     $(document).ready(function() {
-        $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
+        $('#pendingInfoLeavesDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
@@ -548,7 +548,7 @@
     });
 
     $(document).ready(function() {
-        $('#userApprovalDetails').on('show.bs.modal', function(event) {
+        $('#userInfoApprovalDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
@@ -575,7 +575,7 @@
                                     'bg-info text-light px-2 text-center rounded text-nowrap';
                                 statusText =
                                     'Review Required'; // Show "Review Required" instead of "review-required"
-                            } else if (detail.status === 'Rejected') {
+                            } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
