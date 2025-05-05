@@ -22,12 +22,18 @@
                 @if (!empty($types))
                     @foreach ($types as $type)
                         <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
-                            style="background-color: {{ $type->color }} !important">Total
+                            style="background-color: {{ $type->color }} !important">
                             {{ ucwords($type->title) }}
                             Days
                         </th>
                     @endforeach
                 @endif
+                @if ($data['status'] == 'approved-pending')
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
+                        style="background-color: rgb(255, 0, 0) !important">Pending Leaves
+                    </th>
+                @endif
+
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
                 </th>
@@ -51,7 +57,8 @@
             @foreach ($leavesData as $leaveData)
                 <tr>
                     <td class="text-center">{{ $count }}</td>
-                    <td>{{ $leaveData['employee_name'] }}</td>
+                    <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
+                            target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
                     <td>{{ $leaveData['station'] }}</td>
@@ -75,7 +82,7 @@
                                     }
 
                                     if ($isPending) {
-                                        $leaveColor = 'orange';
+                                        $leaveColor = 'red';
                                     }
                                 @endphp
                                 <div class="w-35px h-25px" style="background-color: {{ $leaveColor }}"></div>
@@ -86,7 +93,9 @@
                     @foreach ($leaveData['leave_type_stats'] as $typeId => $stats)
                         <td class="text-center">{{ $stats['used_days'] }}</td>
                     @endforeach
-
+                    @if ($data['status'] == 'approved-pending')
+                        <td class="text-center">{{ $leaveData['totalPendingLeaves'] }}</td>
+                    @endif
                     <td class="text-center">{{ $leaveData['total_remaining_days'] }}</td>
                 </tr>
                 @php $count++; @endphp
@@ -118,11 +127,16 @@
                 @if (!empty($types))
                     @foreach ($types as $type)
                         <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
-                            style="background-color: {{ $type->color }} !important">Total
+                            style="background-color: {{ $type->color }} !important">
                             {{ ucwords($type->title) }}
                             Days
                         </th>
                     @endforeach
+                @endif
+                @if ($data['status'] == 'approved-pending')
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
+                        style="background-color: rgb(255, 0, 0) !important">Pending Leaves
+                    </th>
                 @endif
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
@@ -149,7 +163,8 @@
             @foreach ($leavesData as $leaveData)
                 <tr>
                     <td class="text-center">{{ $count }}</td>
-                    <td>{{ $leaveData['employee_name'] }}</td>
+                    <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
+                            target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
                     <td>{{ $leaveData['station'] }}</td>
@@ -195,7 +210,7 @@
                                         }
 
                                         if ($isPending) {
-                                            $leaveColor = 'orange';
+                                            $leaveColor = 'red';
                                         }
                                     @endphp
                                     <div data-bs-toggle="tooltip" data-bs-placement="top"
@@ -245,7 +260,7 @@
                                                 }
 
                                                 if ($isPending) {
-                                                    $leaveColor = 'orange';
+                                                    $leaveColor = 'red';
                                                 }
                                             @endphp
                                             <div data-bs-toggle="tooltip" data-bs-placement="top"
@@ -264,7 +279,9 @@
                     @foreach ($leaveData['leave_type_stats'] as $typeId => $stats)
                         <td class="text-center">{{ $stats['used_days'] }}</td>
                     @endforeach
-
+                    @if ($data['status'] == 'approved-pending')
+                        <td class="text-center">{{ $leaveData['totalPendingLeaves'] }}</td>
+                    @endif
                     <td class="text-center">{{ $leaveData['total_remaining_days'] }}</td>
                 </tr>
                 @php
@@ -297,11 +314,16 @@
                 @if (!empty($types))
                     @foreach ($types as $type)
                         <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
-                            style="background-color: {{ $type->color }} !important">Total
+                            style="background-color: {{ $type->color }} !important">
                             {{ ucwords($type->title) }}
                             Days
                         </th>
                     @endforeach
+                @endif
+                @if ($data['status'] == 'approved-pending')
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
+                        style="background-color: rgb(255, 0, 0) !important">Pending Leaves
+                    </th>
                 @endif
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
@@ -316,6 +338,7 @@
         <tbody>
             @php
                 $leavesData = $data['leavesData']['report_data'];
+                $status = $data['status'];
                 $leaveTypesArr = $data['leavesData']['leave_types'];
                 $count = 1;
             @endphp
@@ -323,7 +346,8 @@
             @foreach ($leavesData as $leaveData)
                 <tr>
                     <td class="text-center">{{ $count }}</td>
-                    <td>{{ $leaveData['employee_name'] }}</td>
+                    <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
+                            target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
                     <td>{{ $leaveData['station'] }}</td>
@@ -356,6 +380,9 @@
                         <td class="text-center">{{ $stats['used_days'] }}</td>
                     @endforeach
 
+                    @if ($status == 'approved-pending')
+                        <td class="text-center">{{ $leaveData['totalPendingLeaves'] }}</td>
+                    @endif
                     <td class="text-center">{{ $leaveData['total_remaining_days'] }}</td>
                 </tr>
                 @php

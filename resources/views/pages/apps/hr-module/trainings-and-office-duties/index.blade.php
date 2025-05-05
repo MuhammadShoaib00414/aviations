@@ -274,7 +274,7 @@
                         columns: [{
                                 data: 'DT_RowIndex',
                                 name: 'DT_RowIndex',
-                                orderable: false, // Disable sorting for the first column
+                                orderable: false,
                                 searchable: false
                             },
                             {
