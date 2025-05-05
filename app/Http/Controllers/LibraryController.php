@@ -96,10 +96,10 @@ class LibraryController extends Controller
 
                     $action = '';
 //                    if (auth()->user()->can('Library List Edit')) {
-                        $action = '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                        $action = '<button class="editBtn h-25px w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
 //                    }
 //                    if (auth()->user()->can('Library List Delete')) {
-                        $action .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                        $action .= '<button class="deleteBtn h-25px w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
 //                    }
                      return $action;
                 })

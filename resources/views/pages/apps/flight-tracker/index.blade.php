@@ -155,7 +155,7 @@
 
                     <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
-                            <label class=" fs-7 my-0 ms-9" for="start_date">From</label>
+                            <label class=" fs-7 mb-0 ms-9" for="start_date">From</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 me-2" type="radio">
@@ -165,7 +165,7 @@
                     </div>
 
                     <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
-                        <label class="my-0 ps-2" for="end_date">To </label>
+                        <label class="mb-0 ps-2" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
                             value="{{ $endDate ?? date('Y-m-d') }}">
                     </div>
@@ -173,7 +173,7 @@
             </div>
 
             <div class="card-footer p-3">
-                <div class="d-flex justify-content-end pe-4">
+                <div class="d-flex justify-content-end">
                     <button type="submit"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4"
                         fdprocessedid="vg8z6f">

@@ -4856,7 +4856,7 @@ class AirlineController extends Controller
                     }
 
                     if (auth()->user()->can('Airline View')) {
-                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn w-45px h-25px" style=" padding:1px 4px;line-height:2">View</a>';
+                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="blueBtn text-light w-45px h-25px" style=" padding:1px 4px;line-height:2">View</a>';
                     }
 
 
