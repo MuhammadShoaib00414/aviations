@@ -2215,7 +2215,7 @@
                                 if (row.employee && data && data !== 'N/A') {
                                     return `
                                       <div class="btn-group btn-group-sm" role="group">
-                                          <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                                          <button class="blueBtn w-45px viewDocument" data-url="${data}">View</button>
                                           <button class="editBtn w-45px editDocumentEq" data-id="${row.id}">Edit</button>
                                           <button class="deleteBtn w-45px deleteDocumentEQ" data-id="${row.id}">Delete</button>
                                       </div>`;
@@ -2255,7 +2255,7 @@
                                 if (row.employee && data && data !== 'N/A') {
                                     return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="greenBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
+                              <button class="blueBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
                               <button class="editBtn w-45px editDocumentEq" data-id="${row.id}">Edit</button>
                               <button class="deleteBtn w-45px deleteDocumentEQ rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
@@ -3520,7 +3520,7 @@
                                 if (row.department_acc && data && data !== 'N/A') {
                                     return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="greenBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
+                              <button class="blueBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
                               <button class="editBtn w-45px editDocument" data-id="${row.id}">Edit</button>
                               <button class="deleteBtn w-45px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
@@ -3566,7 +3566,7 @@
                                 if (row.employee && data && data !== 'N/A') {
                                     return `
             <div class="btn-group btn-group-sm" role="group">
-            <button class="greenBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
+            <button class="blueBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
             <button class="editBtn w-45px editDocumentE" data-id="${row.id}">Edit</button>
             <button class="deleteBtn w-45px deleteDocumentE rounded-end" data-id="${row.id}">Delete</button>
             </div>`;

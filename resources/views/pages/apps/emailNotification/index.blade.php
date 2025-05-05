@@ -367,6 +367,9 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
                     dom: 'lfrtip',
                     buttons: [{
                             extend: 'excelHtml5',

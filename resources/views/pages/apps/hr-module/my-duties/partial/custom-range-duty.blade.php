@@ -3,7 +3,7 @@
         <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
         <div class="grid-container">
             @foreach ($week['days'] as $day)
-                <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn h-150px cursor-pointer border border-3 border-light"
                     @if ($day['duties']->isNotEmpty()) id="collapseIcon"
                         data-bs-toggle="collapse"
                         data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}"
@@ -53,7 +53,7 @@
                                 class="breakTime text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2">
                                 Break Time
                                 @if ($day['breakHours'] == 0.0)
-                                {{ ($day['breakMinutes'] == 0) ? '-' : $day['breakMinutes'] ."m" }}
+                                    {{ $day['breakMinutes'] == 0 ? '-' : $day['breakMinutes'] . 'm' }}
                                 @else
                                     {{ number_format($day['breakHours'], 2) }}h {{ $day['breakMinutes'] }}m
                                 @endif
@@ -85,9 +85,24 @@
                 <div class="row mb-5 collapse" id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}">
 
                     <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d l') ?? '-' }}
+                        <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">
+                            {{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d l') ?? '-' }}
                         </h5>
-                        <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                        <div class="d-flex align-items-center mt-5 ms-2">
+                            <button type="button"
+                                class="submitButton BreakTimeBtn h-28px w-100px d-flex justify-content-between align-items-center me-3 my-0"
+                                data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
+                                data-employee="{{ $EmployeeId }}"
+                                data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
+                                data-end-time="{{ $day['EndTime'] !== null ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '-' }}">Add
+                                Break
+                                <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                            </button>
+                            <span class="label-warning-PlnStaff rounded fs-6 text-light p-1">
+                                Start
                                 time
                                 {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
                             </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
