@@ -140,7 +140,7 @@ class DepartmentController extends Controller
         $department = Department::findOrFail($id);
         $department->delete();
 
-        return redirect()->back()->with('success', 'Department deleted!');
+        return redirect()->back()->with('success', 'Department Deleted!');
     }
 
 
@@ -220,7 +220,7 @@ class DepartmentController extends Controller
     {
         $shift = Shift::findOrFail($id);
         $shift->delete(); // Soft delete
-        return redirect()->back()->with('success', 'Shift deleted.');
+        return redirect()->back()->with('success', 'Shift Deleted.');
     }
 
     public function condition_store(Request $request)
@@ -237,14 +237,14 @@ class DepartmentController extends Controller
 
         // session()->flash('success', 'Condition successfully added!');
 
-        Flasher::addSuccess('New Condition added!');
+        Flasher::addSuccess('New Condition Added!');
 
         return response()->json([
             'id' => $condition->id,
             'flasher' => Flasher::render(),
 
             'name' => $condition->name,
-            'message' => 'New Condition added!'
+            'message' => 'New Condition Added!'
         ]);
     }
     public function getConditionsData()
@@ -285,7 +285,7 @@ class DepartmentController extends Controller
         $item = Condition::findOrFail($id);
         $item->delete();
 
-        Flasher::addSuccess("Condition deleted!");
+        Flasher::addSuccess("Condition Deleted!");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),
