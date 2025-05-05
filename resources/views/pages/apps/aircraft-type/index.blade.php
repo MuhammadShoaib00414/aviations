@@ -511,9 +511,9 @@
                     // fixedHeader: {
                     //     header: true,
                     // },
-                    // scrollX: true,
-                    autoWidth: true,
-                    scrollCollapse: true,
+                    scrollX: true,
+                    // autoWidth: true,
+                    // scrollCollapse: true,
 
                     "columns": [{
                             data: null,
@@ -769,7 +769,6 @@
                         $('#mtow').val(response.mtow);
                         $('#landing_weight').val(response.landing_weight);
                         $("#modalLable").text("Edit Aircraft Type")
-                        $("#actionBtn").text("Save Changes");
 
                         $('#addAircraftTypeModal').modal('show');
                     },

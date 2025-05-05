@@ -24,7 +24,6 @@
             <div class="modal-body">
                 <div id="dynamicRowsMultiple">
                     <div class="row data-row">
-                        <div class="row px-3">
                             <div class="col-sm-2 mt-3">
                                 <label class="mb-0 ps-2">Airports <span style="color: red">*</span></label>
                                 <select class="input rounded h-25px" name="handling_airport" id="handling_airport"
@@ -77,7 +76,7 @@
                                     </div>
                                 </div>
                                 <div class="input-group d-flex">
-
+{{-- 
                                     <select name="condition_id[]" autocomplete="off"
                                         class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option>SELECT</option>
@@ -86,14 +85,20 @@
                                                 {{ $condition->name }}
                                             </option>
                                         @endforeach
-                                    </select>
-
+                                    </select> --}}
+                                    <select name="condition_id[]" autocomplete="off"
+                                    class="condition input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    <option value="">SELECT</option>
+                                    @foreach ($conditions as $condition)
+                                        <option value="{{ $condition->id }}">{{ $condition->name }}</option>
+                                    @endforeach
+                                </select>
                                 </div>
                             </div>
                             <div class="col-sm-2 mt-3">
                                 <label class="mb-0 ps-2">SLA</label>
                                 <select autocomplete="off" name="sla_id[]"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                    class="sla input rounded h-25px border border-dark fs-8 border-opacity-50">
                                     <option value="">SELECT</option>
                                     @foreach ($sla as $data)
                                         <option value="{{ $data->id }}">{{ $data->abbr }}</option>
@@ -126,7 +131,7 @@
                             <div class="col-sm-2 mt-3">
                                 <label class="mb-0 ps-2">Shift</label>
                                 <select name="shift_id[]" autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
+                                    class="shift input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
                                     <option value="" data-start="" data-end="">SELECT</option>
                                     @foreach ($shifts as $shift)
                                         <option value="{{ $shift->id }}" data-start="{{ $shift->start_time }}"
@@ -151,7 +156,7 @@
                             </div>
                             <div class="col-sm-4 mt-5 px-0">
                                 <button type="button"
-                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow ms-0"
+                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow me-3"
                                     style="float: right">Add
                                     <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
@@ -159,8 +164,6 @@
                                     </i>
                                 </button>
                             </div>
-
-                        </div>
                     </div>
                 </div>
 
@@ -211,7 +214,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Condition (Multiple)
+                        Add Condition
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -221,12 +224,12 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-12 d-flex">
-                            <label class="w-200px">Condition Name</label>
+                            <label class="w-200px">Name</label>
                             <input required="" name="condition_name_multiple" id="condition_name_multiple"
                                 type="text" class="input rounded">
                         </div>
-                        <div class="col-12 d-flex">
-                            <label class="w-200px">Condition Abbr</label>
+                        <div class="col-12 d-flex mt-4">
+                            <label class="w-200px">Abbr</label>
                             <input required="" name="condition_abbr_multiple" id="condition_abbr_multiple"
                                 type="text" class="input rounded">
                         </div>
@@ -234,7 +237,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" id="submitConditionMultiple"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center float-end">Save<i
                             class="fa-save fa-solid"></i></button>
                 </div>
             </form>
@@ -243,7 +246,21 @@
 </div>
 
 @push('scripts')
-    <script>
+ <script>
+    $(document).ready(function() {
+        $('.condition').select2({
+            placeholder: "SELECT",
+            allowClear: true,
+        });
+        $('.sla').select2({
+            placeholder: "SELECT",
+            allowClear: true,
+        });
+        $('.shift').select2({
+            placeholder: "SELECT",
+            allowClear: true,
+        });
+    });
         $(document).ready(function() {
             // Initialize select2 for both dropdowns
             $('#airline').select2();
@@ -447,10 +464,10 @@
                                 notAvailableTimes = response
                                     .not_available_times;
 
-                                console.log('API Response:', response);
-                                console.log('Not Available Times:',
-                                    notAvailableTimes
-                                );
+                                // console.log('API Response:', response);
+                                // console.log('Not Available Times:',
+                                //     notAvailableTimes
+                                // );
                                 updateDatePicker(response.off_days, response
                                     .leave_days, response
                                     .not_available_times);
@@ -472,27 +489,35 @@
                     $.ajax({
                         url: `/user-leaves/${userId}`,
                         method: 'GET',
-                        success: function(leaveDates) {
-                            console.log(leaveDates);
-                            highlightDatesInFlatpickr(leaveDates);
+                        success: function(data) {
+                            highlightDates(data.leaveDates, data.offDays);
+
                         }
                     });
                 });
-
                 let flatpickrInstance;
 
-                function highlightDatesInFlatpickr(leaveDates) {
-                    if (flatpickrInstance) flatpickrInstance.destroy(); // reset previous instance
+                function highlightDates(leaveDates, offDays) {
+                    if (flatpickrInstance) flatpickrInstance.destroy();
 
                     flatpickrInstance = flatpickr("#multiDatePicker", {
                         mode: "multiple",
                         dateFormat: "Y-m-d",
                         onDayCreate: function(dObj, dStr, fp, dayElem) {
-                            const dateStr = dayElem.dateObj.toISOString().split('T')[0];
+                            const date = dayElem.dateObj;
+                            const dateStr = date.toISOString().split('T')[0];
+                            const weekday = date.toLocaleDateString('en-US', {
+                                weekday: 'long'
+                            });
+
                             if (leaveDates.includes(dateStr)) {
-                                dayElem.style.backgroundColor = '#f44336'; // red background
+                                dayElem.style.backgroundColor = '#f44336'; // Red for leave
                                 dayElem.style.color = 'white';
                                 dayElem.title = 'On Leave';
+                            } else if (offDays.includes(weekday)) {
+                                dayElem.style.backgroundColor = '#2196F3'; // Blue for off-day
+                                dayElem.style.color = 'white';
+                                dayElem.title = 'Day Off';
                             }
                         }
                     });
@@ -661,9 +686,11 @@
         <td>${airlineName}</td>
         <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
         <td>${shiftName}</td>
-        <td><input class="timePickerStart form-control" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
-        <td><input class="timePickerEnd form-control" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
-        <td><button type="button" class="bg-transparent border-0 removeRowPreview">Remove</button></td>
+        <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+        <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+        <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+                                    <span class="d-none">x</span>
+                                </i></button></td>
     </tr>
 `;
 
@@ -762,7 +789,7 @@
                     'condition_abbr': $('#condition_abbr_multiple').val(),
                     'source': 'modal'
                 };
-                console.log(formData);
+                // console.log(formData);
                 $.ajax({
                     url: url,
                     type: 'POST',
@@ -825,12 +852,6 @@
             $('#selectedAirportId').val(airportId);
             $('#multipleAirportId').val(airportId);
 
-            // Remove active class from all tabs
-            $('.nav-link').removeClass('active');
-
-            // Add active class to the clicked tab
-            $('[data-airport-id="' + airportId + '"]').addClass('active');
-
 
             // Make an AJAX request to fetch employees based on the selected airport
             $.ajax({
@@ -843,7 +864,7 @@
 
                     // Update the employees dropdown
                     let employeeDropdown = $('select[name="employee_id[]"]');
-                    console.log(employeeDropdown);
+                    // console.log(employeeDropdown);
                     employeeDropdown.empty(); // Clear the dropdown
                     employeeDropdown.append('<option>SELECT</option>'); // Add default option
 

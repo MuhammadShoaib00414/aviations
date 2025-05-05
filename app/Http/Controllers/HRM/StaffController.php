@@ -4349,6 +4349,7 @@ class StaffController extends Controller
         $employee = Employee::where('user_id', $user_id)->first();
         $todayDate = Carbon::now()->toDateString();
         $todayDayName = Carbon::parse($todayDate)->format('l');
+        $EmployeeId = $employee->id;
 
 
         // Today Duties Fetch Here
@@ -4418,6 +4419,7 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
+                    ->orderBy('time_in', 'asc')
                     ->get();
 
 
@@ -4486,7 +4488,7 @@ class StaffController extends Controller
             $weeksData[] = $weekData;
         }
 
-        return view('pages.apps.hr-module.my-duties.detail', compact("todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData"));
+        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData"));
     }
 
     public function CustomRangeDuties(Request $request)
@@ -4516,7 +4518,7 @@ class StaffController extends Controller
 
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
-
+        $EmployeeId = $employee->id;
         $fromDate = Carbon::parse($request->fromDate)->startOfDay();
         $toDate = Carbon::parse($request->toDate)->endOfDay();
 
@@ -4545,9 +4547,10 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
+                    ->orderBy('time_in', 'asc')
                     ->get();
 
-                    $EmployeeBreaks = StaffBreak::query()
+                $EmployeeBreaks = StaffBreak::query()
                     ->where('employee_id', $employee->id)
                     ->whereDate('date', $dateStr)
                     ->get();
@@ -4609,12 +4612,106 @@ class StaffController extends Controller
         }
 
 
-        $view = view('pages.apps.hr-module.my-duties.partial.custom-range-duty', compact('weeksData'))->render();
+        $view = view('pages.apps.hr-module.my-duties.partial.custom-range-duty', compact('weeksData','EmployeeId'))->render();
 
 
         return response()->json([
             'status' => true,
             'view' => $view,
+        ]);
+    }
+    public function GetBreakTime(Request $request)
+    {
+
+        $date = $request->date;
+        $employeeId = $request->employeeId;
+
+        $EmployeeBreaks = StaffBreak::query()
+            ->where('employee_id', $employeeId)
+            ->whereDate('date', $date)
+            ->orderBy('from', 'asc')
+            ->get();
+
+        return response()->json([
+            "status" => true,
+            "data" => $EmployeeBreaks,
+        ]);
+    }
+    public function StoreBreakTime(Request $request)
+    {
+
+        $date = $request->break_date;
+        $employeeId = $request->employee_Id;
+        $breakTimes = $request->break_times;
+
+        // 1. Existing breaks fetch karo
+        $existingBreaks = StaffBreak::where('employee_id', $employeeId)
+            ->whereDate('date', $date)
+            ->get();
+
+        // Helper function to extract time (HH:MM) from datetime
+        $getTime = function ($datetime) {
+            return date('H:i', strtotime($datetime));
+        };
+
+        // 2. Validate new breaks
+        foreach ($breakTimes as $newBreak) {
+            $newStart = $getTime($newBreak['start_time']);
+            $newEnd = $getTime($newBreak['end_time']);
+
+            // 2.1. Check against existing breaks
+            foreach ($existingBreaks as $existing) {
+                $existingStart = $getTime($existing->from);
+                $existingEnd = $getTime($existing->to);
+
+                if (($newStart >= $existingStart && $newStart < $existingEnd) ||
+                    ($newEnd > $existingStart && $newEnd <= $existingEnd) ||
+                    ($newStart <= $existingStart && $newEnd >= $existingEnd)
+                ) {
+
+                    Flasher::addError("Time conflict with existing break ($existingStart - $existingEnd)");
+                    return response()->json([
+                        "status" => false,
+                        'flasher' => Flasher::render(),
+                    ]);
+                }
+            }
+
+            // 2.2. Check within same request breaks
+            foreach ($breakTimes as $otherBreak) {
+                if ($newBreak !== $otherBreak) {
+                    $otherStart = $getTime($otherBreak['start_time']);
+                    $otherEnd = $getTime($otherBreak['end_time']);
+
+                    if (($newStart >= $otherStart && $newStart < $otherEnd) ||
+                        ($newEnd > $otherStart && $newEnd <= $otherEnd) ||
+                        ($newStart <= $otherStart && $newEnd >= $otherEnd)
+                    ) {
+
+                        Flasher::addError("Multiple breaks cannot overlap ($newStart-$newEnd vs $otherStart-$otherEnd)");
+                        return response()->json([
+                            "status" => false,
+                            'flasher' => Flasher::render(),
+                        ]);
+                    }
+                }
+            }
+        }
+
+        // 3. Save all breaks if validation passes
+        foreach ($breakTimes as $break) {
+            StaffBreak::create([
+                'employee_id' => $employeeId,
+                'date' => $date,
+                'from' => $break['start_time'],
+                'to' => $break['end_time']
+            ]);
+        }
+
+        Flasher::addSuccess('All breaks added successfully!');
+        return response()->json([
+            "status" => true,
+            'flasher' => Flasher::render(),
         ]);
     }
 }

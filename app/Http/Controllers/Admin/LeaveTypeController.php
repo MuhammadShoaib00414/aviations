@@ -19,7 +19,7 @@ class LeaveTypeController extends Controller
     {
         if (\Auth::user()->can('Leave Type')) {
 
-//            $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
+            //            $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
             $leaveTypes = LeaveType::all();
 
             return view('pages.apps.leave-type.index', compact('leaveTypes'));
@@ -41,13 +41,47 @@ class LeaveTypeController extends Controller
     public function store(Request $request)
     {
 
-//        if (\Auth::user()->can('Create Leave Type')) {
+        //        if (\Auth::user()->can('Create Leave Type')) {
 
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'title' => 'required',
+                'days' => 'required|gt:0',
+                'color' => 'required'
+            ]
+        );
+
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
+
+            return redirect()->back()->with('error', $messages->first());
+        }
+
+        $leaveType             = new LeaveType();
+        $leaveType->title      = $request->title;
+        $leaveType->days       = $request->days;
+        $leaveType->color       = $request->color;
+        $leaveType->created_by = \Auth::id();
+        $leaveType->save();
+        return redirect()->back()->with('success', 'Leave type  successfully created.');
+        //        } else {
+        //            return redirect()->back()->with('error', __('Permission denied.'));
+        //        }
+    }
+
+
+
+    public function update(Request $request, LeaveType $leaveType)
+    {
+        //        if (\Auth::user()->can('Edit Leave Type')) {
+        if ($leaveType->created_by == \Auth::id()) {
             $validator = \Validator::make(
                 $request->all(),
                 [
                     'title' => 'required',
-                    'days' => 'required|gt:0',
+                    'days' => 'required',
+                    'color' => 'required'
                 ]
             );
 
@@ -57,48 +91,17 @@ class LeaveTypeController extends Controller
                 return redirect()->back()->with('error', $messages->first());
             }
 
-            $leaveType             = new LeaveType();
-            $leaveType->title      = $request->title;
-            $leaveType->days       = $request->days;
-            $leaveType->created_by = \Auth::id();
+            $leaveType->title = $request->title;
+            $leaveType->days  = $request->days;
+            $leaveType->color       = $request->color;
             $leaveType->save();
-            return redirect()->back()->with('success', 'Leave type  successfully created.');
-//        } else {
-//            return redirect()->back()->with('error', __('Permission denied.'));
-//        }
-    }
-
-
-
-    public function update(Request $request, LeaveType $leaveType)
-    {
-//        if (\Auth::user()->can('Edit Leave Type')) {
-            if ($leaveType->created_by == \Auth::id()) {
-                $validator = \Validator::make(
-                    $request->all(),
-                    [
-                        'title' => 'required',
-                        'days' => 'required',
-                    ]
-                );
-
-                if ($validator->fails()) {
-                    $messages = $validator->getMessageBag();
-
-                    return redirect()->back()->with('error', $messages->first());
-                }
-
-                $leaveType->title = $request->title;
-                $leaveType->days  = $request->days;
-                $leaveType->save();
-                return redirect()->back()->with('success', 'Leave Type successfully updated.');
-
-                 } else {
-                return redirect()->back()->with('error', __('Permission denied.'));
-            }
-//        } else {
-//            return redirect()->back()->with('error', __('Permission denied.'));
-//        }
+            return redirect()->back()->with('success', 'Leave Type successfully updated.');
+        } else {
+            return redirect()->back()->with('error', __('Permission denied.'));
+        }
+        //        } else {
+        //            return redirect()->back()->with('error', __('Permission denied.'));
+        //        }
     }
 
     public function destroy($id)
@@ -107,15 +110,14 @@ class LeaveTypeController extends Controller
         $leaveType = LeaveType::find($id);
         if (\Auth::user()->can('Delete Leave Type')) {
 
-                $leave     = Leave::where('leave_type_id', $id)->get();
-                // dd($leave);
-                if (count($leave) == 0) {
-                    $leaveType->delete();
-                } else {
-                    return redirect()->back()->with('error', 'This leave Type has leave. Please remove the leave from this leave Type.');
-                }
-                return redirect()->back()->with('success', 'Leave Type successfully deleted.');
-
+            $leave     = Leave::where('leave_type_id', $id)->get();
+            // dd($leave);
+            if (count($leave) == 0) {
+                $leaveType->delete();
+            } else {
+                return redirect()->back()->with('error', 'This leave Type has leave. Please remove the leave from this leave Type.');
+            }
+            return redirect()->back()->with('success', 'Leave Type successfully deleted.');
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -157,19 +159,18 @@ class LeaveTypeController extends Controller
             })
             ->rawColumns(['leave_reason'])
             ->make(true);
-
     }
 
     // Profile Leave Information
     public function getMyInformationData(Request $request)
     {
-//        dd($request->all());
+        //        dd($request->all());
 
         $user_id =  $request->staff_id;
 
         $allLeaveQuery = LocalLeave::query()
             ->leftJoin('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->where('hrm_leaves.employee_id',$user_id)
+            ->where('hrm_leaves.employee_id', $user_id)
             ->select('hrm_leaves.*')
             ->selectSub(
                 function ($query) {
@@ -185,7 +186,7 @@ class LeaveTypeController extends Controller
 
         $allLeave = $allLeaveQuery->get();
 
-//        dd($allLeave);
+        //        dd($allLeave);
 
         return DataTables::of($allLeave)
 
@@ -198,8 +199,8 @@ class LeaveTypeController extends Controller
                 data-bs-target="#userInfoApprovalDetails" data-leave-id="' . $row->id . '">See Approval</div>';
             })
             ->addColumn('status', function ($row) {
-                $leaveApproval = LeaveApproval::where('leave_id',$row->id)->first();
-//                dd($leaveApproval);
+                $leaveApproval = LeaveApproval::where('leave_id', $row->id)->first();
+                //                dd($leaveApproval);
 
                 $status = $row->status;
 
@@ -267,15 +268,15 @@ class LeaveTypeController extends Controller
                     $deleteBtn = '';
 
                     if ($row->status != 'Approved') {
-//                        if (auth()->user()->can('Edit Leave')) {
-                            $editBtn = '<button type="button" class="editBtn leaveEditBtn rounded-start" data-bs-toggle="modal"
+                        //                        if (auth()->user()->can('Edit Leave')) {
+                        $editBtn = '<button type="button" class="editBtn leaveEditBtn rounded-start" data-bs-toggle="modal"
                             data-bs-target="#editPositionModal" data-id="' . $row->id . '">Edit</button>';
-//                        }
+                        //                        }
 
-//                        if (auth()->user()->can('Delete Leave')) {
-                            $deleteBtn = '<button type="button" class="action-btn bg-danger align-items-center deleteBtn leaveDelBtn text-white rounded-end ps-1 pe-2"
+                        //                        if (auth()->user()->can('Delete Leave')) {
+                        $deleteBtn = '<button type="button" class="action-btn bg-danger align-items-center deleteBtn leaveDelBtn text-white rounded-end ps-1 pe-2"
                              data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="' . $row->id . '">Cancel</button>';
-//                        }
+                        //                        }
                     }
 
                     return '<div class="btn-group btn-group-sx">' . $editBtn . $deleteBtn . '</div>';

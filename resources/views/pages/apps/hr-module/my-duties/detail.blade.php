@@ -10,6 +10,9 @@
                 border: 2px solid #219ebc;
             }
 
+            .h-28px {
+                height: 28px !important;
+            }
 
             .dateBox {
                 box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
@@ -376,6 +379,9 @@
             }
         </style>
     @endpush
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -416,7 +422,19 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">{{ \Carbon\Carbon::parse($todayDate)->format('Y-m-d l') ?? '-' }}
                 </h5>
-                <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                <div class="mt-5 ms-2 d-flex align-items-center">
+                    <button type="button"
+                        class="submitButton BreakTimeBtn h-28px w-100px d-flex justify-content-between align-items-center me-3 my-0"
+                        data-date="{{ $todayDate }}" data-employee="{{ $EmployeeId }}"
+                        data-start-time="{{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}"
+                        data-end-time="{{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}">Add
+                        Break
+                        <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                    </button>
+                    <span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
                         time
                         {{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}
                     </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
@@ -426,7 +444,7 @@
             <div class="row mb-5">
                 @if ($isonLeave)
                     <!-- Leave Card -->
-                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn h-150px cursor-pointer" id="collapseIcon">
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
                                 <div class="card position-relative p-3 rounded w-125px Leave h-25px">
@@ -441,7 +459,7 @@
                     </div>
                 @elseif($EmployeeDayOff && !$todayDuties->isNotEmpty())
                     <!-- Full Day Off Card -->
-                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn h-150px cursor-pointer" id="collapseIcon">
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
                                 <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
@@ -465,7 +483,7 @@
                             $condition_id = $duty->condition_id;
                             $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
                             if ($condition) {
-                                $condition_name = $condition->name;
+                                $condition_name = $condition->abbr;
                             } else {
                                 $condition_name = '-';
                             }
@@ -585,7 +603,7 @@
                     @endforeach
                 @else
                     <!-- Unassigned Card -->
-                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer">
+                    <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn h-150px cursor-pointer">
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center ">
                                 <div class="card position-relative p-3 rounded w-125px unassign h-25px">
@@ -656,9 +674,6 @@
                         class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
                     <span
                         class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
-                    <span
-                        class="color_item flight_color w-65px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
-                        style="background-color: #3558be">OTHER</span>
                 </div>
             </div>
         </div>
@@ -669,7 +684,7 @@
                     <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
                     <div class="grid-container">
                         @foreach ($week['days'] as $day)
-                            <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                            <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn h-150px cursor-pointer border border-3 border-light"
                                 @if ($day['duties']->isNotEmpty()) id="collapseIcon"
                         data-bs-toggle="collapse"
                         data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}"
@@ -758,8 +773,21 @@
                                     <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">
                                         {{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d l') ?? '-' }}
                                     </h5>
-                                    <div class="mt-5 ms-2"><span
-                                            class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+
+                                    <div class="d-flex align-items-center mt-5 ms-2">
+                                        <button type="button"
+                                            class="submitButton BreakTimeBtn h-28px w-100px d-flex justify-content-between align-items-center me-3 my-0"
+                                            data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
+                                            data-employee="{{ $EmployeeId }}"
+                                            data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
+                                            data-end-time="{{ $day['EndTime'] !== null ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '-' }}">Add
+                                            Break
+                                            <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                        </button>
+                                        <span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
                                             time
                                             {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
                                         </span><span
@@ -777,7 +805,7 @@
                                         $condition_id = $duty->condition_id;
                                         $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
                                         if ($condition) {
-                                            $condition_name = $condition->name;
+                                            $condition_name = $condition->abbr;
                                         } else {
                                             $condition_name = '-';
                                         }
@@ -968,9 +996,6 @@
                         class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
                     <span
                         class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
-                    <span
-                        class="color_item flight_color w-65px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
-                        style="background-color: #3558be">OTHER</span>
                 </div>
             </div>
         </div>
@@ -1015,7 +1040,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light" style="width:%">
                 <div class="modal-header darkbluebg text-white px-2 py-2">
-                    <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px">
+                    <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px inputTimeTitle">
 
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
@@ -1056,9 +1081,9 @@
                                         value="">
                                 </div>
                             </div>
-                            <div class="col-2 ps-9">
-                                <button type="button" class="blueBtn rounded px-2" id="arrow-start">
-                                    Upsert
+                            <div class="col-2 ps-5">
+                                <button type="button" class="blueBtn rounded px-2 d-flex h-25px" id="arrow-start">
+                                   Upsert <i class="ki-arrow-right ki-outline fs-2"></i>
                                 </button>
                             </div>
 
@@ -1078,9 +1103,10 @@
                                         readonly>
                                 </div>
                             </div>
-                            <div class="col-2 ps-9">
-                                <button type="button" class="blueBtn rounded px-2" id="arrow-end">
-                                    Upsert
+                            <div class="col-2 ps-5">
+                                <button type="button" class="blueBtn rounded px-2 d-flex h-25px" id="arrow-end">
+                                  Upsert <i class="ki-arrow-right ki-outline fs-2"></i>
+
                                 </button>
                             </div>
                             <div class="col d-flex justify-content-end">
@@ -1090,42 +1116,107 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="w-150px">
-                            <label class="serviceHeading">Break Time</label>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col d-flex pe-0">
-                                <label class="w-100px">From</label>
-                                <div class="input-group w-125px">
-                                    <input type="text" name="from" id="from"
-                                        class="input rounded datetimepicker-input" autocomplete="off">
-                                </div>
-                            </div>
-                            <div class="col-2 ps-9 text-center">
-                                To
-                            </div>
-                            <div class="col d-flex justify-content-end">
-                                <div class="input-group w-125px">
-                                    <input type="text" name="to" id="to" autocomplete="off"
-                                        class="input rounded w-125px datetimepicker-input" value="">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-5">
-                            <div class="col-sm-12 d-flex">
-                                <label class="w-125px">Remarks</label>
-                                <div class="input-group ps-1">
-                                    <input type="text" name="remark" id="remark" autocomplete="off"
-                                        class="input rounded" value="">
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
                     <div class="modal-footer pt-3">
                         <button
                             class="submitButton storeRosterBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
                             Save
                             Change<i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addBreak" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <form method="POST" name="BreakStoreForm" id="BreakStoreForm">
+                    @csrf
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Add Break Time
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body py-2 pe-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="fs-6" id="BrealTimeDate">
+
+                            </h5>
+                            <div class="d-flex align-items-center justify-content-end pe-4">
+                                <span id="ModalStartTime"
+                                    class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                                    time
+
+                                </span><span id="ModalEndTime"
+                                    class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
+                                </span>
+                            </div>
+                        </div>
+                        {{-- <div class="w-150px">
+                            <label class="serviceHeading">Marked Breaks</label>
+                        </div> --}}
+                        <div id="BreakContainer">
+
+                        </div>
+
+                        <div class="w-150px">
+                            <label class="serviceHeading">Add Breaks</label>
+                        </div>
+                        <input type="hidden" name="employee_Id" id="employee_Id" value="">
+                        <input type="hidden" name="break_date" id="break_date" value="">
+                        <div class="row">
+                            <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <label class="w-70px">Start Time</label>
+                                <div class="input-group w-125px">
+                                    <input required type="text" name="break_times[0][start_time]" id="start_time"
+                                        class="input TimePicker rounded h-25px w-125px" value="">
+                                </div>
+                            </div>
+                            <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <label class="w-70px">End Time</label>
+                                <div class="input-group w-125px">
+                                    <input required type="text" name="break_times[0][end_time]" id="end_time"
+                                        class="input TimePicker rounded h-25px w-125px" value="">
+                                </div>
+                            </div>
+                            <div class="col-2 my-3">
+                                <div class="d-flex align-items-center">
+                                    <a class="AddBreakFieldButton  button me-1 border-0 bg-transparent">
+                                        <button type="button" class="button border-0 bg-transparent px-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                    </a>
+                                    <button type="button"
+                                        class="RemoveBreakFieldButton button border-0 bg-transparent px-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                            class="iconMinus">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-2 pe-4">
+                        <button type="submit"
+                            class="submitButton breakStoreBtn h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>
@@ -1213,6 +1304,178 @@
                         $boxes.not('.highlight-box').addClass('disabled-box');
                     }
                 }
+
+                let cloneCounter = 1;
+
+                $(document).on('click', '.AddBreakFieldButton', function() {
+                    cloneCounter++;
+
+
+                    const originalRow = $(this).closest('.row');
+                    const clonedRow = originalRow.clone();
+
+
+                    clonedRow.find('input[type="text"]').val('');
+
+
+                    clonedRow.find('[name="break_times[0][start_time]"]').attr('name',
+                        `break_times[${cloneCounter}][start_time]`);
+                    clonedRow.find('[name="break_times[0][end_time]"]').attr('name',
+                        `break_times[${cloneCounter}][end_time]`);
+
+
+                    originalRow.after(clonedRow);
+
+
+                    clonedRow.find('.TimePicker').datetimepicker({
+                        format: 'H:i',
+                        datepicker: false,
+                        timepicker: true,
+                        step: 5,
+                        allowTimes: [],
+                        startDate: false,
+                    });
+                });
+
+                $(document).on('click', '.RemoveBreakFieldButton', function() {
+
+                    if ($(this).closest('.row').index() > 1) {
+                        $(this).closest('.row').remove();
+
+                    }
+                });
+
+                $('.TimePicker').datetimepicker({
+                    format: 'H:i',
+                    datepicker: false,
+                    timepicker: true,
+                    step: 5,
+                    allowTimes: [],
+                    startDate: false,
+                });
+
+                function formatTime(time) {
+                    if (/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(time.from)) {
+                        return time.from;
+                    }
+
+
+                    try {
+                        const dateObj = new Date(time.from);
+                        if (!isNaN(dateObj.getTime())) {
+                            return dateObj.toTimeString().substring(0, 5);
+                        }
+                    } catch (e) {
+                        console.error("Date parsing error:", e);
+                    }
+
+
+                    return time;
+                }
+
+
+
+                $(document).on("click", ".BreakTimeBtn", function() {
+                    let date = $(this).data("date")
+                    let employeeId = $(this).data("employee")
+                    let StartTime = $(this).data("start-time")
+                    let EndTime = $(this).data("end-time")
+
+                    $("#BrealTimeDate").html(`${date}`)
+                    $("#ModalStartTime").html(`Start Time ${StartTime}`)
+                    $("#ModalEndTime").html(`End Time ${EndTime}`)
+                    $("#employee_Id").val(employeeId)
+                    $("#break_date").val(date)
+
+                    $.ajax({
+                        url: '{{ route('hr.GetBreakTime') }}',
+                        type: 'GET',
+                        data: {
+                            date: date,
+                            employeeId: employeeId,
+                            _token: $('meta[name="csrf-token"]').attr('content'),
+
+                        },
+                        dataType: 'json',
+                        success: function(response) {
+                            data = response["data"];
+                            let html = "";
+                            let Container = "";
+                            data.map(function(item) {
+                                html += `
+                                <div class="row">
+                                        <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                            <label class="w-70px">Start Time</label>
+                                            <div class="input-group w-125px">
+                                                <input required="" type="text" class="input rounded h-25px w-125px datetimepicker" disabled
+                                                    value="${formatTime(item.from)}">
+                                            </div>
+                                        </div>
+                                        <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                            <label class="w-70px">End Time</label>
+                                            <div class="input-group w-125px">
+                                                <input required="" type="text" class="input rounded h-25px w-125px datetimepicker" disabled
+                                                    value="${formatTime(item.to)}">
+                                            </div>
+                                        </div>
+                                        <div class="col-2 my-3">
+                                        </div>
+                                    </div>`
+                            })
+                            Container = `<div class="w-150px">
+                            <label class="serviceHeading">Marked Breaks</label>
+                        </div> ${html}`
+                            $("#BreakContainer").html("");
+                            if (data.length) {
+
+                                $("#BreakContainer").html(Container);
+                            }
+                            // $("#BreakContainer").html(html);
+                            $("#addBreak").modal('show')
+
+
+
+
+
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                        }
+                    })
+                })
+
+                $("#BreakStoreForm").submit(function(event) {
+                    event.preventDefault()
+                    var element = $(this);
+                    var formData = new FormData(element[0]);
+                    $(".breakStoreBtn").prop('disabled', true);
+
+                    $.ajax({
+                        url: '{{ route('hr.StoreBreakTime') }}',
+                        type: 'POST',
+                        data: formData,
+                        dataType: 'json',
+                        contentType: false,
+                        processData: false,
+                        cache: false,
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+                            $(".breakStoreBtn").prop('disabled', false);
+
+                            if (response['status'] == true) {
+                                $("#addBreak").modal('hide')
+                                element[0].reset()
+                                location.reload(true)
+
+
+                            }
+                        },
+                        error: function(xhr) {
+                            console.error(xhr.responseText);
+                        }
+                    })
+
+                })
 
                 $("#FilterForm").submit(function(event) {
                     event.preventDefault();
@@ -1360,7 +1623,7 @@
                         </div>`
                     } else if (roster.type == 2) {
 
-                        ModalTitle = `<div class="officeDuties p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                        ModalTitle = `<div class="officeDuties p-2 text-dark text-center rounded d-flex justify-content-between w-150px"
                             style="padding:0.5rem !important;">
 
 
@@ -1368,7 +1631,7 @@
                         </div>`
                     }
 
-                    $(".modal-title").html(ModalTitle)
+                    $(".inputTimeTitle").html(ModalTitle)
                     // Append data into modal title and planned time inputs
 
 
@@ -1412,9 +1675,6 @@
                     var rosterId = document.getElementById('roster-id').value;
                     var actualStart = document.getElementById('actual-start').value;
                     var actualEnd = document.getElementById('actual-end').value;
-                    var remark = document.getElementById('remark').value;
-                    var from = document.getElementById('from').value;
-                    var to = document.getElementById('to').value;
 
 
 
@@ -1423,9 +1683,6 @@
                         roster_id: rosterId,
                         actual_start: actualStart,
                         actual_end: actualEnd,
-                        remark: remark,
-                        from: from,
-                        to: to,
                     };
 
                     // Example of sending the data via AJAX (you can customize the URL)

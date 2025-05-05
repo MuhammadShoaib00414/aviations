@@ -519,6 +519,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
         });
         // Leave Routes
+        Route::get('/user-calendar-data/{user_id}', [LeaveController::class, 'getCalendarData']);
         Route::get('/user-leaves/{user_id}', [LeaveController::class, 'getUserLeaveDates']);
         Route::get('/Leave-Log', [LeaveController::class, 'LeaveReport'])->name('hrm.LeaveReport');
         Route::get('/Leave-Log-data', [LeaveController::class, 'LeaveReportData'])->name('hrm.LeaveReportData');
@@ -843,6 +844,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
             Route::get('/My-duties', [StaffController::class, 'MyDutiesReport'])->name('my-duties-report');
             Route::get('/custome-range-duties', [StaffController::class, 'CustomRangeDuties'])->name('customRangeDuties');
+            Route::get('/get-break-time', [StaffController::class, 'GetBreakTime'])->name('GetBreakTime');
+        Route::post('/store-break-time', [StaffController::class, 'StoreBreakTime'])->name('StoreBreakTime');
             // Upload Staff
             Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
             Route::post('hr/staff/upload', [StaffController::class, 'storeUploadStaff'])->name('staff.upload');
@@ -1049,6 +1052,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/airports/{status}/{airport}', [AirportController::class, 'update_airport_status'])->name('airport.update_airport_status');
             Route::resource('admin/staff-location', StaffLocationController::class);
             Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
+            Route::post('/staff-location/store', [StaffLocationController::class, 'store'])->name('admin.staff-location.store');
 
             Route::resource('/admin/airlines', AirlineController::class)->middleware('can:Airline');
             Route::resource('/otp-network', NetworkOTPController::class);
@@ -1439,7 +1443,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
 
             // Route::view('/Department','pages.apps.Department.index');
-          
+
             // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
             Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
             Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');

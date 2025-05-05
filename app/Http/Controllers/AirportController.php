@@ -160,20 +160,20 @@ class AirportController extends Controller
 
                     $actions .= '<div class="btn-group btn-group-sm" role="group">';
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn text-nowrap editAirportBtn w-45px">Edit</button>';
+                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn h-25px text-nowrap editAirportBtn w-65px">Edit</button>';
                     }
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="blueBtn text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
+                        $actions .= '<button type="button" class="blueBtn h-25px text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="greenBtn text-nowrap licenseApprovalBtn"
+                        $actions .= '<button type="button" class="greenBtn h-25px text-nowrap licenseApprovalBtn"
                                      data-id="' . $row->id . '"
                                      data-iata="' . $row->iata_code . '">Licenses Approvals</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Delete')) {
-                        $actions .= '<button type="button" class="deleteBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
+                        $actions .= '<button type="button" class="removeBtn h-25px removeHandlingAirport btn-disable text-nowrap rounded-end w-65px" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
                     }
 
                     // End the button group
@@ -190,7 +190,8 @@ class AirportController extends Controller
                 ->make();
         }
 
-        $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
+        // $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
+        $airports = Airport::where('handling_airport', 1)->get();
 
         return view('pages.apps.airport.index', compact('airports'));
     }
@@ -1108,7 +1109,7 @@ class AirportController extends Controller
             return $dataTables
                 ->rawColumns(['id', 'action'])
                 ->make(true);
-                
+
         }
 
     }
