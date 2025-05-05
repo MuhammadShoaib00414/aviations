@@ -1,4 +1,14 @@
-
+<style>
+.dataTables_scrollHead {
+    position: sticky !important;
+    top: 5.2rem !important;
+    z-index: 999 !important;
+    background-color: white !important;
+}
+.dataTables_wrapper {
+    overflow: visible !important;
+}
+</style>
 <div class="row mt-2">
     @can('Aircraft Type Create')
     <div class="add-button col-11 mt-1 col-lg-4 text-md-start">
@@ -44,9 +54,9 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle">
-    <table class="table mt-4 align-middle" id="kt_table_handling_aircraft">
-        <thead class="text-center h-25px">
+<div class="data-table   ">
+    <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="kt_table_handling_aircraft">
+        <thead class="text-center sticky-top-52" >
         <tr>
             <th rowspan="2" class="px-1 align-middle">Id</th>
             <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
