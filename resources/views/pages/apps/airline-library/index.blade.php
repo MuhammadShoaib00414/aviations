@@ -126,7 +126,7 @@
 
             <div class="data-table table-responsive  ">
                 <table class="table align-middle tableStandard" id="kt_table_library">
-                    <thead class="text-center">
+                    <thead class="text-center h-25px">
                         <tr class="align-middle">
 
                             <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
@@ -604,9 +604,9 @@
 
                                     return '<div class="btn-group" role="group">' +
                                         '<a href="' + viewUrl +
-                                        '" target="_blank" class="rounded-start greenBtn w-65px h-25px" style="line-height:2">View</a>' +
+                                        '" target="_blank" class="rounded-start blueBtn w-65px h-25px" style="line-height:2">View</a>' +
                                         '<a href="' + downloadUrl +
-                                        '" class=" blueBtn w-65px h-25px" style="line-height:2" download>Download</a>' +
+                                        '" class=" greenBtn w-65px h-25px" style="line-height:2" download>Download</a>' +
                                         '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +

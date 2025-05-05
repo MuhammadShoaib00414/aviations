@@ -3147,15 +3147,15 @@ class StaffController extends Controller
 
         $logo = ClientConfiguration::first();
 
-        $staffserviceData = [
-            'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
-            'staffapproservices' => $data['staffapproservices'],
-            'employees_airports' => $data['employees_airports'],
-            'airlineData' => $data['airlineData'],
-            'services' => $data['services'],
-            'instance' => $data['instance'],
-            'userDetail' => $data['userDetail'],
-        ];
+//        $staffserviceData = [
+//            'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
+//            'staffapproservices' => $data['staffapproservices'],
+//            'employees_airports' => $data['employees_airports'],
+//            'airlineData' => $data['airlineData'],
+//            'services' => $data['services'],
+//            'instance' => $data['instance'],
+//            'userDetail' => $data['userDetail'],
+//        ];
 
 
 
@@ -3242,7 +3242,7 @@ class StaffController extends Controller
                     'licenseApprovals',
                     'edit_user_id'
                 ),
-                $staffserviceData,
+//                $staffserviceData,
 
             ));
         }
@@ -4064,7 +4064,9 @@ class StaffController extends Controller
             if (!empty($request->from) && !empty($request->to)) {
                 $break = new StaffBreak();
                 $break->roster_service_employee_id = $rosterEmployee->id;
-                $break->date = now();
+                $break->employee_id = $rosterEmployee->employee_id;
+                $break->date = Carbon::parse($request->from)->format('Y-m-d');
+                // $break->date = now();
                 $break->from = $request->from;
                 $break->to = $request->to;
                 $break->save();
@@ -4236,84 +4238,84 @@ class StaffController extends Controller
     // }
     public function StaffServices(Request $request)
     {
-        $emp_id = $request->input('id');
-        $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
-        $services = Service::get();
+//        $emp_id = $request->input('id');
+//        $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+//        $services = Service::get();
 
-        $staffAssignments = StaffAirport::where('employee_id', $emp_id)->get();
-
-        $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
-        $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
-
-        $data = [];
-        foreach ($airlines as $airline) {
-            if (in_array($airline->id, $staffairlineIds)) {
-                $airportCount = 0;
-                $validAirportRows = [];
-                // Get the airports assigned to this airline and employee
-                $staffAirports = StaffAirport::where('employee_id', $emp_id)
-                    ->where('airline_id', $airline->id)
-                    ->get();
-
-                $airportIds = $staffAirports->pluck('airport_id')->toArray();
-                // Fetch only the airports assigned to this employee for this airline
-                $airports = Airport::whereIn('id', $airportIds)->where('handling_airport', 1)->get();
-
-                foreach ($airports as $airport) {
-                    $row = [
-                        'DT_RowIndex' => $airportCount + 1,
-                        'id' => null,
-                        'name' => null,
-                        'iata' => null,
-                        'icao' => null,
-                        'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
-                        'picture' => null,
-                        'rowspan' => 0,
-                        'airline_id' => $airline->id,
-                        'airport_id' => $airport->id
-                    ];
-
-                    $hasAssignedService = false;
-                    foreach ($services as $service) {
-                        $assigned = $airline->airlineSlas()
-                            ->where('service_id', $service->id)
-                            ->where('airport_id', $airport->id)
-                            ->exists();
-                        $row['service_' . $service->id] = $assigned ? true : false;
-
-                        if ($assigned) {
-                            $hasAssignedService = true;
-                        }
-                    }
-
-                    // Only add if the airport has a valid service assigned
-                    if ($hasAssignedService) {
-                        $validAirportRows[] = $row;
-                    }
-
-                    $airportCount++;
-                }
-
-                if (count($validAirportRows) > 0) {
-                    $validAirportRows[0]['id'] = $airline->id;
-                    $validAirportRows[0]['name'] = $airline->name;
-                    $validAirportRows[0]['iata'] = $airline->iata;
-                    $validAirportRows[0]['icao'] = $airline->icao;
-                    $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
-                    $validAirportRows[0]['rowspan'] = count($validAirportRows);
-
-                    $data = array_merge($data, $validAirportRows);
-                }
-            }
-        }
-
-
+//        $staffAssignments = StaffAirport::where('employee_id', $emp_id)->get();
+//
+//        $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
+//        $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
+//
+//        $data = [];
+//        foreach ($airlines as $airline) {
+//            if (in_array($airline->id, $staffairlineIds)) {
+//                $airportCount = 0;
+//                $validAirportRows = [];
+//                // Get the airports assigned to this airline and employee
+//                $staffAirports = StaffAirport::where('employee_id', $emp_id)
+//                    ->where('airline_id', $airline->id)
+//                    ->get();
+//
+//                $airportIds = $staffAirports->pluck('airport_id')->toArray();
+//                // Fetch only the airports assigned to this employee for this airline
+//                $airports = Airport::whereIn('id', $airportIds)->where('handling_airport', 1)->get();
+//
+//                foreach ($airports as $airport) {
+//                    $row = [
+//                        'DT_RowIndex' => $airportCount + 1,
+//                        'id' => null,
+//                        'name' => null,
+//                        'iata' => null,
+//                        'icao' => null,
+//                        'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
+//                        'picture' => null,
+//                        'rowspan' => 0,
+//                        'airline_id' => $airline->id,
+//                        'airport_id' => $airport->id
+//                    ];
+//
+//                    $hasAssignedService = false;
+//                    foreach ($services as $service) {
+//                        $assigned = $airline->airlineSlas()
+//                            ->where('service_id', $service->id)
+//                            ->where('airport_id', $airport->id)
+//                            ->exists();
+//                        $row['service_' . $service->id] = $assigned ? true : false;
+//
+//                        if ($assigned) {
+//                            $hasAssignedService = true;
+//                        }
+//                    }
+//
+//                    // Only add if the airport has a valid service assigned
+//                    if ($hasAssignedService) {
+//                        $validAirportRows[] = $row;
+//                    }
+//
+//                    $airportCount++;
+//                }
+//
+//                if (count($validAirportRows) > 0) {
+//                    $validAirportRows[0]['id'] = $airline->id;
+//                    $validAirportRows[0]['name'] = $airline->name;
+//                    $validAirportRows[0]['iata'] = $airline->iata;
+//                    $validAirportRows[0]['icao'] = $airline->icao;
+//                    $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+//                    $validAirportRows[0]['rowspan'] = count($validAirportRows);
+//
+//                    $data = array_merge($data, $validAirportRows);
+//                }
+//            }
+//        }
 
 
-        return response()->json([
-            'data' => $data,
-            'staffairports' => $staffairports // Pass staffairports here
-        ]);
+
+
+//        return response()->json([
+//            'data' => $data,
+//            'staffairports' => $staffairports // Pass staffairports here
+//        ]);
     }
 
     public function deleteEmployeeAirline(Request $request)
@@ -4359,7 +4361,9 @@ class StaffController extends Controller
             ->with([
                 'rosterService.flight',
                 'rosterService.slaService'
-            ])->orderBy('time_in','asc')->get();
+            ])
+            ->orderBy('time_in', 'asc')
+            ->get();
 
 
         $isonLeave = Leave::where('employee_id', $employee->id)
@@ -4388,6 +4392,9 @@ class StaffController extends Controller
 
         $weeksData = [];
 
+        // dd(RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->from,RosterServiceClient::where('id',4202)->with('StaffBreak')->first()->StaffBreak->to);
+
+
         // Get data for each week
         for ($i = 0; $i < 4; $i++) {
             $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
@@ -4411,7 +4418,32 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
-                    ->orderBy('time_in','asc')->get();
+                    ->get();
+
+
+                $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
+
+
+
+
 
                 // Check leave for the day
                 $onLeave = Leave::where('employee_id', $employee->id)
@@ -4437,6 +4469,9 @@ class StaffController extends Controller
                 $weekData['days'][] = [
                     'date' => $dateStr,
                     'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
+                    'dd' => $totalBreakMinutes,
                     'duties' => $duties,
                     'on_leave' => $onLeave,
                     'StartTime' => $StartTime,
@@ -4447,10 +4482,9 @@ class StaffController extends Controller
                 ];
             }
 
+
             $weeksData[] = $weekData;
         }
-
-        // dd($weeksData);
 
         return view('pages.apps.hr-module.my-duties.detail', compact("todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData"));
     }
@@ -4459,7 +4493,7 @@ class StaffController extends Controller
     {
 
 
-        $Validation = Validator::make($request->all(),[
+        $Validation = Validator::make($request->all(), [
             'fromDate' => 'required|date',
             'toDate' => 'required|date|after_or_equal:fromDate'
         ]);
@@ -4511,7 +4545,27 @@ class StaffController extends Controller
                     ->where('is_active', 1)
                     ->whereDate('date', $dateStr)
                     ->with(['rosterService.flight', 'rosterService.slaService'])
-                    ->orderBy('time_in','asc')->get();
+                    ->get();
+
+                    $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
 
                 $onLeave = Leave::where('employee_id', $employee->id)
                     ->whereDate('start_date', '<=', $dateStr)
@@ -4536,6 +4590,8 @@ class StaffController extends Controller
                 $weekData['days'][] = [
                     'date' => $dateStr,
                     'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
                     'duties' => $duties,
                     'on_leave' => $onLeave,
                     'StartTime' => $StartTime,

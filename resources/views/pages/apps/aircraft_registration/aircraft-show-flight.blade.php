@@ -1,5 +1,4 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
 
@@ -167,13 +166,6 @@
 
             </tbody>
         </table>
-        <div class="col-lg-12 col-md-12 col-12">
-            <nav aria-label="Page navigation">
-                <ul class="pagination justify-content-start mb-2">
-                    {{ $flights->links('pagination::bootstrap-5') }}
-                </ul>
-            </nav>
-        </div>
     </div>
 
 
@@ -190,6 +182,16 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                fixedColumns: {
+                    leftColumns: 3
+                },
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_aircraft').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 buttons: [{
                         extend: 'excelHtml5',

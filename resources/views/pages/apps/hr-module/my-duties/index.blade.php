@@ -32,7 +32,7 @@
             </div>
             <div class="col-sm-6 mt-1">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary w-95px btn-sm" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>

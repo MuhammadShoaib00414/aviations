@@ -883,7 +883,7 @@ class LeaveController extends Controller
 
                 $leave_approval = LeaveApproval::where('leave_id', $leave->id)->first();
                 $leave_approval->status = 'Cancelled';
-                $leave_approval->level = 1;
+                $leave_approval->level = 0;
                 $leave_approval->save();
 
                 $leaveLog = new LeaveLog();
@@ -983,9 +983,612 @@ class LeaveController extends Controller
     }
 
 
+//    public function changeAction(Request $request)
+//    {
+////        dd($request->all());
+//
+//        $leave = LocalLeave::find($request->leave_id);
+//
+//        dd($leave);
+//        $emp_id = $leave->employee_id;
+//        $start_date = $leave->start_date;
+//        $end_date = $leave->end_date;
+//
+//
+//        // Current Approval, Final Approver, and Override checks
+//        $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
+//            ->where('leave_approved_by', \Auth::user()->id)
+//            ->first();
+//        $final_approver = LeaveApproval::where('leave_id', $request->leave_id)
+//            ->where('final_approver', \Auth::user()->id)
+//            ->first();
+//
+//        $leave_override = LeaveApproval::where('leave_id', $request->leave_id)
+//            ->where('leave_override', \Auth::user()->id)
+//            ->first();
+//
+//        $getUserid = HRMEmployee::where('user_id', Auth::user()->id)->first();
+//
+//        // dd($currentApproval,$final_approver, $leave_override, $getUserid, $request->all() );
+//        // Handle change status to "review-required"
+//        if ($request->status && $request->status == 'review-required') {
+//
+//            $reviewRequired = new ReviewRequired();
+//            $reviewRequired->user_id = Auth::user()->id;
+//            $reviewRequired->leave_id = $request->leave_id;
+//            $reviewRequired->status = 'review-required';
+//            $reviewRequired->status_notes = Auth::user()->name . ' requested review';
+//
+//            // $reviewRequired->employee_id = $getUserid->id;
+//            $reviewRequired->save();
+//
+//            if ($currentApproval) {
+//
+//
+//                $currentApproval->level = 1;
+//                $currentApproval->status = 'review-required';
+//                $currentApproval->save();
+//                LeaveLog::create([
+//                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                    'leave_id' => $request->leave_id,
+//                    'status_notes' => Auth::user()->name . ' requested review',
+//                    'status' => $request->status,
+//                    'remark' => $request->remark,
+//                    'level' => 1,
+//                ]);
+//
+//                // Sending Notification and Saving Notification
+//                $user = auth()->user();
+//                $device_token = $user->fcm_token;
+//                $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//                $end_employee_details = User::where('id', $employee_detail->user_id)->first();
+//                $end_employee_fcm_token = $end_employee_details->fcm_token;
+//
+//                // For First Approval user
+//                $message = "You requested {$employee_detail->name} to change leave.";
+//                $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//                Notification::create([
+//                    'user_id' => auth()->id(),
+//                    'title' => 'Leave Management',
+//                    'notification' => $message,
+//                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                    'document' => null,
+//                ]);
+//                // For Aprroved Request user
+//                $message_enduser = "You have requested to change your leave.";
+//                $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
+//                Notification::create([
+//                    'user_id' => $end_employee_details->id,
+//                    'title' => 'Leave Management',
+//                    'notification' => $message_enduser,
+//                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+//                    'document' => null,
+//                ]);
+//            } elseif ($final_approver) {
+//
+//
+//
+//                $final_approver->level = 2;
+//                $final_approver->status = 'review-required';
+//                $final_approver->save();
+//                LeaveLog::create([
+//                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                    'leave_id' => $request->leave_id,
+//                    'status_notes' => Auth::user()->name . ' requested review',
+//                    'status' => $request->status,
+//                    'remark' => $request->remark,
+//                    'level' => 2,
+//                ]);
+//
+//                $end_employee_details = User::where('id', $employee_detail->user_id)->first();
+//                $end_employee_fcm_token = $end_employee_details->fcm_token;
+//
+//                // For First Approval user
+//                $message = "You requested {$employee_detail->name} to change leave.";
+//                $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//
+//                Notification::create([
+//                    'user_id' => auth()->id(),
+//                    'title' => 'Leave Management',
+//                    'notification' => $message,
+//                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                    'document' => null,
+//                ]);
+//                // For Aprroved Request user
+//                $message_enduser = "You have requested to change your leave.";
+//                $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
+//                Notification::create([
+//                    'user_id' => $end_employee_details->id,
+//                    'title' => 'Leave Management',
+//                    'notification' => $message_enduser,
+//                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+//                    'document' => null,
+//                ]);
+//            } elseif ($leave_override) {
+//
+//
+//                $leave_override->level = 3;
+//                // $leave_override->employee_id = Auth::user()->id;
+//                $leave_override->status = 'review-required';
+//                $leave_override->save();
+//                LeaveLog::craete([
+//                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                    'leave_id' => $request->leave_id,
+//                    'status_notes' => Auth::user()->name . ' requested review',
+//                    'status' => 'review-required',
+//                    'remark' => $request->remark,
+//                    'level' => 3,
+//                ]);
+//            }
+//
+//            // Sending Notification and Saving Notification
+//            $user = auth()->user();
+//            $device_token = $user->fcm_token;
+//            $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//            $end_employee_details = User::where('id', $employee_detail->user_id)->first();
+//            $end_employee_fcm_token = $end_employee_details->fcm_token;
+//
+//            // For First Approval user
+//            $message = "You requested {$employee_detail->name} to change leave.";
+//            $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//
+//            Notification::create([
+//                'user_id' => auth()->id(),
+//                'title' => 'Leave Management',
+//                'notification' => $message,
+//                'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                'document' => null,
+//            ]);
+//
+//            // For Aprroved Request user
+//            $message_enduser = "You have requested to change your leave.";
+//            $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
+//            Notification::create([
+//                'user_id' => $end_employee_details->id,
+//                'title' => 'Leave Management',
+//                'notification' => $message_enduser,
+//                'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+//                'document' => null,
+//            ]);
+//
+//            $leave->status = 'review-required';
+//            $leave->remark = $request->remark;
+//            $leave->save();
+//
+//            Flasher::addSuccess('Leave successfully updated!');
+//            return response()->json([
+//                'flasher' => Flasher::render(),
+//                'success' => true,
+//            ]);
+//
+//            //            return redirect()->back()->with('success', __('Leave successfully updated.'));
+//        }
+//        if ($request->status) {
+//
+//            // Handle approval or other status changes
+//            if ($request->status == 'Approved') {
+//
+//                if ($currentApproval) {
+//
+//
+//                    $currentApproval->status = $request->status;
+//                    $currentApproval->level = 1;
+//                    $currentApproval->save();
+//
+//                    LeaveLog::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'level' => 1,
+//                    ]);
+//                    ReviewRequired::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'level' => 1,
+//                    ]);
+//
+//                    // Sending Notification and Saving Notification
+//
+//                    // For Approval User
+//                    $user = auth()->user();
+//                    $device_token = $user->fcm_token;
+//                    $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $message = "You have approved {$employee_detail->name} leave.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//                    Notification::create([
+//                        'user_id' => auth()->id(),
+//                        'title' => 'Leave Management',
+//                        'notification' => $message,
+//                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                        'document' => null,
+//                    ]);
+//
+//                    // For Final Approval User
+//                    $Final_employee_detail = User::where('id', $currentApproval->final_approver)->first();
+//                    $employee_final_detail = HRMEmployee::where('user_id', $Final_employee_detail->id)->first();
+//                    $Final_device_token = $Final_employee_detail->fcm_token;
+//                    $Final_message = "{$user->name} has approved {$employee_detail->name}'s leave.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $Final_message, $Final_device_token);
+//
+//                    Notification::create([
+//                        'user_id' => $Final_employee_detail->id,
+//                        'title' => 'Leave Management',
+//                        'notification' => $Final_message,
+//                        'url' => url('/hr/profileview/' . encrypt($employee_final_detail->id)),
+//                        'document' => null,
+//                    ]);
+//
+//
+//
+//
+//
+//                    $dateRange = CarbonPeriod::create($start_date, $end_date);
+//
+//                    $existingHistory = DB::table('employee_service_transections')
+//                        ->where('employee_id', $emp_id)
+//                        ->whereDate('date', '>=', $start_date)
+//                        ->whereDate('date', '<=', $end_date)
+//                        ->first();
+//
+//                    if ($existingHistory) {
+//                        DB::table('employee_service_transections')
+//                            ->where('id', $existingHistory->id)  // Make sure to target the correct row
+//                            ->update([
+//                                'is_leave' => true,  // Mark as leave
+//                            ]);
+//                    } else {
+//                        foreach ($dateRange as $date) {
+//
+//                            $this->employeeServiceTransection->saveEmployeeHistory(
+//                                employee_id: $emp_id,
+//                                date: $date->toDateString(), // Insert each matching date individually
+//                                is_off: false, // Adjust as needed
+//                                is_leave: true, // Adjust as needed
+//                                is_not_available: false, // Mark as not available
+//                                is_partially_available: false, // Adjust based on your logic
+//                                partially_not_available: null
+//                            );
+//                        }
+//                    }
+//                } elseif ($final_approver) {
+//
+//
+//                    $final_approver->status = $request->status;
+//                    $final_approver->level = 2;
+//                    $final_approver->save();
+//                    LeaveLog::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'level' => 2,
+//                    ]);
+//                    ReviewRequired::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'level' => 2,
+//                    ]);
+//
+//                    // For Approval User
+//                    $user = auth()->user();
+//                    $device_token = $user->fcm_token;
+//                    $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $message = "You have approved {$employee_detail->name} leave.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//                    Notification::create([
+//                        'user_id' => auth()->id(),
+//                        'title' => 'Leave Management',
+//                        'notification' => $message,
+//                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                        'document' => null,
+//                    ]);
+//
+//                    // For Final Approval User
+//                    $Requested_final_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $Requested_employee_detail = User::where('id', $Requested_final_detail->user_id)->first();
+//                    $Final_device_token = $Requested_employee_detail->fcm_token;
+//                    $Final_message = "Your leave has been approved.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $Final_message, $Final_device_token);
+//
+//                    Notification::create([
+//                        'user_id' => $Requested_employee_detail->id,
+//                        'title' => 'Leave Management',
+//                        'notification' => $Final_message,
+//                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+//                        'document' => null,
+//                    ]);
+//
+//
+//
+//                    $dateRange = CarbonPeriod::create($start_date, $end_date);
+//
+//                    $existingHistory = DB::table('employee_service_transections')
+//                        ->where('employee_id', $emp_id)
+//                        ->whereDate('date', '>=', $start_date)
+//                        ->whereDate('date', '<=', $end_date)
+//                        ->first();
+//
+//                    if ($existingHistory) {
+//                        DB::table('employee_service_transections')
+//                            ->where('id', $existingHistory->id)  // Make sure to target the correct row
+//                            ->update([
+//                                'is_leave' => true,  // Mark as leave
+//                            ]);
+//                    } else {
+//                        foreach ($dateRange as $date) {
+//
+//                            $this->employeeServiceTransection->saveEmployeeHistory(
+//                                employee_id: $emp_id,
+//                                date: $date->toDateString(), // Insert each matching date individually
+//                                is_off: false, // Adjust as needed
+//                                is_leave: true, // Adjust as needed
+//                                is_not_available: false, // Mark as not available
+//                                is_partially_available: false, // Adjust based on your logic
+//                                partially_not_available: null
+//                            );
+//                        }
+//                    }
+//                } elseif ($leave_override) {
+//
+//                    $leave_override->status = $request->status;
+//                    $leave_override->level = 3;
+//                    $leave_override->save();
+//
+//                    // Create a new record in the ReviewRequired table
+//                    ReviewRequired::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'employee_id' => Auth::user()->id,
+//                        'level' => 3,
+//                    ]);
+//
+//                    LeaveLog::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'level' => 3,
+//                    ]);
+//
+//                    // For Approval User
+//                    $user = auth()->user();
+//                    $device_token = $user->fcm_token;
+//                    $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $message = "You have approved {$employee_detail->name} leave.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//                    Notification::create([
+//                        'user_id' => auth()->id(),
+//                        'title' => 'Leave Management',
+//                        'notification' => $message,
+//                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                        'document' => null,
+//                    ]);
+//
+//                    // For Final Approval User
+//                    $Requested_final_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $Requested_employee_detail = User::where('id', $Requested_final_detail->user_id)->first();
+//                    $Final_device_token = $Requested_employee_detail->fcm_token;
+//                    $Final_message = "Your leave has been approved.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $Final_message, $Final_device_token);
+//
+//                    Notification::create([
+//                        'user_id' => $Requested_employee_detail->id,
+//                        'title' => 'Leave Management',
+//                        'notification' => $Final_message,
+//                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+//                        'document' => null,
+//                    ]);
+//
+//                    $dateRange = CarbonPeriod::create($start_date, $end_date);
+//
+//                    $existingHistory = DB::table('employee_service_transections')
+//                        ->where('employee_id', $emp_id)
+//                        ->whereDate('date', '>=', $start_date)
+//                        ->whereDate('date', '<=', $end_date)
+//                        ->first();
+//
+//                    if ($existingHistory) {
+//                        DB::table('employee_service_transections')
+//                            ->where('id', $existingHistory->id)  // Make sure to target the correct row
+//                            ->update([
+//                                'is_leave' => true,  // Mark as leave
+//                            ]);
+//                    } else {
+//                        foreach ($dateRange as $date) {
+//
+//                            $this->employeeServiceTransection->saveEmployeeHistory(
+//                                employee_id: $emp_id,
+//                                date: $date->toDateString(), // Insert each matching date individually
+//                                is_off: false, // Adjust as needed
+//                                is_leave: true, // Adjust as needed
+//                                is_not_available: false, // Mark as not available
+//                                is_partially_available: false, // Adjust based on your logic
+//                                partially_not_available: null
+//                            );
+//                        }
+//                    }
+//                }
+//            } else {
+//
+//                if ($currentApproval) {
+//
+//                    $currentApproval->status = $request->status;
+//                    $currentApproval->level = 1;
+//                    $currentApproval->save();
+//                    LeaveLog::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' declined the leave',
+//                        'status' => $request->status,
+//                        'level' => 1,
+//                    ]);
+//                    ReviewRequired::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' declined the leave',
+//                        'status' => $request->status,
+//                        'level' => 1,
+//                    ]);
+//
+//                    // Sending Notification and Saving Notification
+//                    $user = auth()->user();
+//                    $device_token = $user->fcm_token;
+//                    $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $end_employee_details = User::where('id', $employee_detail->user_id)->first();
+//                    $end_employee_fcm_token = $end_employee_details->fcm_token;
+//
+//                    // For First Approval user
+//                    $message = "You have Declined {$employee_detail->name} leave.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//                    Notification::create([
+//                        'user_id' => auth()->id(),
+//                        'title' => 'Leave Management',
+//                        'notification' => $message,
+//                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                        'document' => null,
+//                    ]);
+//                    // For Aprroved Request user
+//                    $message_enduser = "Your leave has been declined.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
+//                    Notification::create([
+//                        'user_id' => $end_employee_details->id,
+//                        'title' => 'Leave Management',
+//                        'notification' => $message_enduser,
+//                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+//                        'document' => null,
+//                    ]);
+//                } elseif ($final_approver) {
+//
+//                    $final_approver->status = $request->status;
+//                    $final_approver->level = 2;
+//                    $final_approver->save();
+//                    $leave->status = $request->status;
+//                    $leave->save();
+//                    // $firstReview->status =  $request->status;
+//                    // $firstReview->save();
+//
+//                    ReviewRequired::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' declined the leave',
+//                        'status' => $request->status,
+//                        'employee_id' => Auth::user()->id,
+//                        'level' => 2,
+//                    ]);
+//
+//                    LeaveLog::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' declined the leave',
+//                        'status' => $request->status,
+//                        'level' => 2,
+//                    ]);
+//
+//                    // Sending Notification and Saving Notification
+//                    $user = auth()->user();
+//                    $device_token = $user->fcm_token;
+//                    $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $end_employee_details = User::where('id', $employee_detail->user_id)->first();
+//                    $end_employee_fcm_token = $end_employee_details->fcm_token;
+//
+//                    // For First Approval user
+//                    $message = "You have Declined {$employee_detail->name} leave.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//
+//                    Notification::create([
+//                        'user_id' => auth()->id(),
+//                        'title' => 'Leave Management',
+//                        'notification' => $message,
+//                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                        'document' => null,
+//                    ]);
+//                    // For Aprroved Request user
+//                    $message_enduser = "Your leave has been declined.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
+//
+//                    Notification::create([
+//                        'user_id' => $end_employee_details->id,
+//                        'title' => 'Leave Management',
+//                        'notification' => $message_enduser,
+//                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+//                        'document' => null,
+//                    ]);
+//                } elseif ($leave_override) {
+//
+//                    $leave_override->level = 3;
+//                    $leave_override->status = $request->status;
+//                    $leave_override->save();
+//
+//                    LeaveLog::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' declined the leave',
+//                        'status' => $request->status,
+//                        'level' => 3,
+//                    ]);
+//                    ReviewRequired::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' declined the leave',
+//                        'status' => $request->status,
+//                        'employee_id' => Auth::user()->id,
+//                        'level' => 3,
+//                    ]);
+//
+//                    // Sending Notification and Saving Notification
+//                    $user = auth()->user();
+//                    $device_token = $user->fcm_token;
+//                    $employee_detail = HRMEmployee::where('id', $emp_id)->first();
+//                    $end_employee_details = User::where('id', $employee_detail->user_id)->first();
+//                    $end_employee_fcm_token = $end_employee_details->fcm_token;
+//
+//                    // For First Approval user
+//                    $message = "You have Declined {$employee_detail->name} leave.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message, $device_token);
+//
+//                    Notification::create([
+//                        'user_id' => auth()->id(),
+//                        'title' => 'Leave Management',
+//                        'notification' => $message,
+//                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+//                        'document' => null,
+//                    ]);
+//                    // For Aprroved Request user
+//                    $message_enduser = "Your leave has been declined.";
+//                    $response = $this->firebaseService->sendNotification('Leave Management', $message_enduser, $end_employee_fcm_token);
+//                    Notification::create([
+//                        'user_id' => $end_employee_details->id,
+//                        'title' => 'Leave Management',
+//                        'notification' => $message_enduser,
+//                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+//                        'document' => null,
+//                    ]);
+//                }
+//            }
+//
+//            $leave->status = $request->status;
+//            $leave->save();
+//
+//            Flasher::addSuccess('Leave successfully updated!');
+//            return response()->json([
+//                'flasher' => Flasher::render(),
+//                'success' => true,
+//            ]);
+//
+//            //            return redirect()->back()->with('success', 'Leave successfully updated.');
+//        }
+//    }
+
     public function changeAction(Request $request)
     {
-
+//        dd($request->all());
 
         $leave = LocalLeave::find($request->leave_id);
         $emp_id = $leave->employee_id;
@@ -993,29 +1596,44 @@ class LeaveController extends Controller
         $end_date = $leave->end_date;
 
 
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id','name')->first();
+            $userId = $employee->user_id;
+            $userName = $employee->name;
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+            $userName = $user->name;
+        }
+
+//        dd($userId, $userName);
+
         // Current Approval, Final Approver, and Override checks
-        $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
+        $currentApproval = LeaveApproval::where('leave_id', $userId)
             ->where('leave_approved_by', \Auth::user()->id)
             ->first();
-        $final_approver = LeaveApproval::where('leave_id', $request->leave_id)
+        $final_approver = LeaveApproval::where('leave_id', $userId)
             ->where('final_approver', \Auth::user()->id)
             ->first();
 
-        $leave_override = LeaveApproval::where('leave_id', $request->leave_id)
+        $leave_override = LeaveApproval::where('leave_id', $userId)
             ->where('leave_override', \Auth::user()->id)
             ->first();
 
+
         $getUserid = HRMEmployee::where('user_id', Auth::user()->id)->first();
 
-        // dd($currentApproval,$final_approver, $leave_override, $getUserid, $request->all() );
+         dd($currentApproval,$final_approver, $leave_override, $getUserid, $request->all() );
         // Handle change status to "review-required"
         if ($request->status && $request->status == 'review-required') {
 
             $reviewRequired = new ReviewRequired();
-            $reviewRequired->user_id = Auth::user()->id;
+            $reviewRequired->user_id =$userId;
             $reviewRequired->leave_id = $request->leave_id;
             $reviewRequired->status = 'review-required';
-            $reviewRequired->status_notes = Auth::user()->name . ' requested review';
+            $reviewRequired->status_notes = $userName . ' requested review';
 
             // $reviewRequired->employee_id = $getUserid->id;
             $reviewRequired->save();
@@ -1027,9 +1645,9 @@ class LeaveController extends Controller
                 $currentApproval->status = 'review-required';
                 $currentApproval->save();
                 LeaveLog::create([
-                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                    'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => Auth::user()->name . ' requested review',
+                    'status_notes' => $userName . ' requested review',
                     'status' => $request->status,
                     'remark' => $request->remark,
                     'level' => 1,
@@ -1070,9 +1688,9 @@ class LeaveController extends Controller
                 $final_approver->status = 'review-required';
                 $final_approver->save();
                 LeaveLog::create([
-                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                    'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => Auth::user()->name . ' requested review',
+                    'status_notes' => $userName . ' requested review',
                     'status' => $request->status,
                     'remark' => $request->remark,
                     'level' => 2,
@@ -1110,9 +1728,9 @@ class LeaveController extends Controller
                 $leave_override->status = 'review-required';
                 $leave_override->save();
                 LeaveLog::craete([
-                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                    'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => Auth::user()->name . ' requested review',
+                    'status_notes' => $userName . ' requested review',
                     'status' => 'review-required',
                     'remark' => $request->remark,
                     'level' => 3,
@@ -1159,7 +1777,7 @@ class LeaveController extends Controller
                 'success' => true,
             ]);
 
-            //            return redirect()->back()->with('success', __('Leave successfully updated.'));
+//            return redirect()->back()->with('success', __('Leave successfully updated.'));
         }
         if ($request->status) {
 
@@ -1174,16 +1792,16 @@ class LeaveController extends Controller
                     $currentApproval->save();
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
                         'level' => 1,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
                         'level' => 1,
                     ]);
@@ -1258,16 +1876,16 @@ class LeaveController extends Controller
                     $final_approver->level = 2;
                     $final_approver->save();
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' =>$userName . ' approved the leave',
                         'status' => $request->status,
                         'level' => 2,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
                         'level' => 2,
                     ]);
@@ -1339,18 +1957,18 @@ class LeaveController extends Controller
 
                     // Create a new record in the ReviewRequired table
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
                         'employee_id' => Auth::user()->id,
                         'level' => 3,
                     ]);
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
                         'level' => 3,
                     ]);
@@ -1421,16 +2039,16 @@ class LeaveController extends Controller
                     $currentApproval->level = 1;
                     $currentApproval->save();
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
                         'level' => 1,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
                         'level' => 1,
                     ]);
@@ -1473,18 +2091,18 @@ class LeaveController extends Controller
                     // $firstReview->save();
 
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
-                        'employee_id' => Auth::user()->id,
+                        'employee_id' => $userId,
                         'level' => 2,
                     ]);
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
                         'level' => 2,
                     ]);
@@ -1525,18 +2143,18 @@ class LeaveController extends Controller
                     $leave_override->save();
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
                         'level' => 3,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
-                        'employee_id' => Auth::user()->id,
+                        'employee_id' => $userId,
                         'level' => 3,
                     ]);
 
@@ -1580,9 +2198,13 @@ class LeaveController extends Controller
                 'success' => true,
             ]);
 
-            //            return redirect()->back()->with('success', 'Leave successfully updated.');
+//            return redirect()->back()->with('success', 'Leave successfully updated.');
         }
     }
+
+
+
+
 
     public function jsoncount(Request $request)
     {
@@ -1782,8 +2404,15 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
 
         // Role checks
         $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
@@ -1854,7 +2483,9 @@ class LeaveController extends Controller
 
         // Map data for DataTables
         $data = $leaveApprovals->map(function ($leaveApproval, $index) {
+
             $leave = $leaveApproval->leave;
+
             $employee = $leave->employee->name;
 
             $station = $employee->airport->iata_code ?? '';
@@ -1908,8 +2539,16 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
         $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
 
 
@@ -1993,7 +2632,16 @@ class LeaveController extends Controller
     // InLine Leaves
     public function inLineLeaves(Request $request)
     {
-        $user = auth()->user();
+//        $user = auth()->user();
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+        }
 
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
@@ -2073,8 +2721,18 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+//        $user = auth()->user();
+//        $userId = $user->id;
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
 
         // Role checks
         $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
@@ -2192,8 +2850,18 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+//        $user = auth()->user();
+//        $userId = $user->id;
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
 
         // Role checks
         $final_approver = LeaveApproval::where('final_approver', $userId)->exists();
@@ -2311,7 +2979,15 @@ class LeaveController extends Controller
     {
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
-        $user = auth()->user();
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+        }
 
         $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
             $query->where('leave_approved_by', $user->id)
@@ -2375,8 +3051,18 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+//        $user = auth()->user();
+//        $userId = $user->id;
+
+        if($request->staff_id){
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        }else{
+            $user = auth()->user();
+            $userId = $user->id;
+        }
 
         // Check if user is involved in approvals
         $currentApproval = LeaveApproval::where('leave_approved_by', $userId)->exists();

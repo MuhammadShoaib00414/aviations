@@ -46,19 +46,19 @@
     <table class="table align-middle tableStandard" id="kt_table_handling_airports">
         <thead>
             <tr>
-                <th class="text-nowrap px-5">No.</th>
-                <th class="text-nowrap px-5">Name</th>
-                <th class="text-nowrap px-5">IATA</th>
-                <th class="text-nowrap px-5">ICAO</th>
-                <th class="text-nowrap px-5">City</th>
-                <th class="text-nowrap px-5">Country</th>
-                <th class="text-nowrap px-5">Time-zone</th>
-                <th class="text-nowrap px-5">Handling Airports</th>
-                <th class="text-nowrap px-5">Terminals</th>
-                <th class="text-nowrap px-5">Staff Locations</th>
-                <th class="text-nowrap px-5">Flight Watch</th>
-                <th class="text-nowrap px-5">Email Forwarding</th>
-                <th class="no_export" class="text-nowrap px-5">Actions</th>
+                <th class="text-nowrap px-5 align-middle">No.</th>
+                <th class="text-nowrap px-5 align-middle">Name</th>
+                <th class="text-nowrap px-5 align-middle">IATA</th>
+                <th class="text-nowrap px-5 align-middle">ICAO</th>
+                <th class="text-nowrap px-5 align-middle">City</th>
+                <th class="text-nowrap px-5 align-middle">Country</th>
+                <th class="text-nowrap px-5 align-middle">Time-zone</th>
+                <th class="text-nowrap px-5 align-middle">Handling Airports</th>
+                <th class="text-nowrap px-5 align-middle">Terminals</th>
+                <th class="text-nowrap px-5 align-middle">Staff Locations</th>
+                <th class="text-nowrap px-5 align-middle">Flight Watch</th>
+                <th class="text-nowrap px-5 align-middle">Email Forwarding</th>
+                <th class="no_export" class="text-nowrap px-5 align-middle">Actions</th>
             </tr>
         </thead>
         <tbody></tbody>

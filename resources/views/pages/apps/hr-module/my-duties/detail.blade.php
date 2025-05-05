@@ -10,6 +10,9 @@
                 border: 2px solid #219ebc;
             }
 
+            .h-28px {
+                height: 28px !important;
+            }
 
             .dateBox {
                 box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
@@ -41,10 +44,13 @@
             }
 
             .highlight-box {
-                background: #ffe2d6;
                 border-radius: 5px;
                 transition: background 0.2s ease;
                 border: 3px solid red !important;
+            }
+
+            .breakTime {
+                background-color: #2e43b5
             }
 
             .disabled-box {
@@ -57,6 +63,7 @@
                 border: 1px solid white;
                 border-radius: 50%;
                 display: flex;
+                color: black !important;
                 justify-content: center;
                 align-items: center;
                 width: 14px;
@@ -65,9 +72,9 @@
             }
 
             .markedDuties {
-                background: rgb(136, 234, 136);
-                border: 2px solid green;
-                color: black !important
+                background: rgb(94 150 222);
+                border: 2px solid rgb(0, 38, 128);
+                color: rgb(255, 255, 255) !important
             }
 
             .Leave {
@@ -412,7 +419,16 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">{{ \Carbon\Carbon::parse($todayDate)->format('Y-m-d l') ?? '-' }}
                 </h5>
-                <div class="mt-5 ms-2"><span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                <div class="mt-5 ms-2 d-flex align-items-center">
+                    <button type="button"
+                        class="submitButton h-28px w-100px d-flex justify-content-between align-items-center me-3 my-0"data-bs-toggle="modal"
+                        data-bs-target="#addBreak">Add
+                        Break
+                        <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                    </button> <span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
                         time
                         {{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}
                     </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
@@ -544,7 +560,8 @@
 
                                     </div>
                                     <div class="">
-                                        <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
+                                        <p
+                                            class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
@@ -561,15 +578,16 @@
                                         class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
-                                        @if ($roster->type == 1) data-service-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                        @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                 data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                 data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
                                 data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
                                 @elseif($roster->type == 2)
                                     data-condition-name="{{ $condition_name }}"
-                                data-services-name="{{ $service_abbr }}" @endif
+                                data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
                                         data-roster-type="{{ $roster->type }}"
-                                        data-planned-start="{{ $duty->time_in }}"
+                                        data-planned-start="{{ $duty->time_in }}" data-roster="{{ $roster }}"
+                                        data-service="{{ $slaService }}"
                                         data-planned-end="{{ $duty->time_out }}">Mark
                                         Duty</button>
                                 @endif
@@ -712,6 +730,16 @@
                                             {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}
                                         </span>
                                         <span
+                                            class="breakTime text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2">
+                                            Break Time
+                                            @if ($day['breakHours'] == 0.0)
+                                                {{ $day['breakMinutes'] == 0 ? '-' : $day['breakMinutes'] . 'm' }}
+                                            @else
+                                                {{ number_format($day['breakHours'], 2) }}h
+                                                {{ $day['breakMinutes'] }}m
+                                            @endif
+                                        </span>
+                                        <span
                                             class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">
                                             Duty Period {{ $day['total_duty_hours'] ?? '0.00' }}hr
                                         </span>
@@ -738,7 +766,19 @@
                         @if ($day['duties']->isNotEmpty())
                             <div class="row mb-5 collapse"
                                 id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}">
-
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">
+                                        {{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d l') ?? '-' }}
+                                    </h5>
+                                    <div class="mt-5 ms-2"><span
+                                            class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
+                                            time
+                                            {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
+                                        </span><span
+                                            class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
+                                            {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
+                                    </div>
+                                </div>
 
                                 @foreach ($day['duties'] as $duty)
                                     @php
@@ -841,7 +881,8 @@
                                                 </div>
 
                                                 <div class="">
-                                                    <p class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
+                                                    <p
+                                                        class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
                                                         PLN -
                                                         {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                                     </p>
@@ -859,15 +900,17 @@
                                                     class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                                     data-bs-toggle="modal" data-bs-target="#inputTime"
                                                     data-roster-id="{{ $duty->id }}"
-                                                    @if ($roster->type == 1) data-service-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
-                                                    data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
-                                                    data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
-                                                    data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
-                                                    @elseif($roster->type == 2)
-                                                        data-condition-name="{{ $condition_name }}"
-                                                    data-services-name="{{ $service_abbr }}" @endif
+                                                    @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                            data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                            data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                            data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
+                                            @elseif($roster->type == 2)
+                                                data-condition-name="{{ $condition_name }}"
+                                            data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
                                                     data-roster-type="{{ $roster->type }}"
                                                     data-planned-start="{{ $duty->time_in }}"
+                                                    data-roster="{{ $roster }}"
+                                                    data-service="{{ $slaService }}"
                                                     data-planned-end="{{ $duty->time_out }}">Mark
                                                     Duty</button>
                                             @endif
@@ -985,15 +1028,7 @@
             <div class="modal-content bg-light" style="width:%">
                 <div class="modal-header darkbluebg text-white px-2 py-2">
                     <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px">
-                        <div class="CKIN p-2 text-white text-center rounded d-flex justify-content-between w-150px"
-                            style="padding:0.5rem !important;">
-                            <span class="d-flex">
-                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
-                                <span class="ms-1">T-1</span>
-                            </span>
 
-                            <span>CKIN-2</span>
-                        </div>
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -1108,6 +1143,92 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="addBreak" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <form method="POST" action="{{ route('admin.airlines.store') }}">
+                    @csrf
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Add Break Time
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2 pe-2">
+                        <div class="w-150px">
+                            <label class="serviceHeading">Marked Breaks</label>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <label class="w-70px">Start Time</label>
+                                <div class="input-group w-125px">
+                                    <input required="" type="text" class="input rounded h-25px w-125px datetimepicker" disabled
+                                        value="20 Apr 2025 10:10">
+                                </div>
+                            </div>
+                            <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <label class="w-70px">End Time</label>
+                                <div class="input-group w-125px">
+                                    <input required="" type="text" class="input rounded h-25px w-125px datetimepicker" disabled
+                                        value="20 Apr 2025 11:10">
+                                </div>
+                            </div>
+                            <div class="col-2 my-3">
+                            </div>
+                        </div>
+                        <div class="w-150px">
+                            <label class="serviceHeading">Add Breaks</label>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <label class="w-70px">Start Time</label>
+                                <div class="input-group w-125px">
+                                    <input required="" type="text" class="input rounded h-25px w-125px datetimepicker"
+                                        value="">
+                                </div>
+                            </div>
+                            <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <label class="w-70px">End Time</label>
+                                <div class="input-group w-125px">
+                                    <input required="" type="text" class="input rounded h-25px w-125px datetimepicker"
+                                        value="">
+                                </div>
+                            </div>
+                            <div class="col-2 my-3">
+                                <div class="d-flex align-items-center">
+                                    <a class="button me-1 border-0 bg-transparent">
+                                        <button class="button border-0 bg-transparent px-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                        </button>
+                                    </a>
+                                    <button class="button border-0 bg-transparent px-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-2 pe-4">
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     @push('scripts')
         <script>
             // document.addEventListener('DOMContentLoaded', function() {
@@ -1161,7 +1282,7 @@
             $(document).ready(function() {
                 let updateTimer = null;
 
-                $('.collapse').on('shown.bs.collapse hidden.bs.collapse', function() {
+                $(document).on('shown.bs.collapse hidden.bs.collapse', ".collapse", function() {
                     if (updateTimer) cancelAnimationFrame(updateTimer);
 
                     updateTimer = requestAnimationFrame(() => {
@@ -1305,27 +1426,49 @@
                     let conditionName = $(this).data('condition-name');
                     let rosterType = $(this).data('roster-type');
                     let servesName = $(this).data('services-name');
+                    let roster = $(this).data('roster');
+                    let serviceData = $(this).data('service');
+
 
 
                     $("#roster-id").val(rosterId);
+                    var ModalTitle = ""
+                    let flightTypeData = ""
 
-                    // Append data into modal title and planned time inputs
-                    if (rosterType == 1) {
+                    if (serviceData && serviceData.turnaround_service == 1) {
+                        flightTypeData = "T"
+                    } else if (serviceData && serviceData.departure_service == 1) {
+                        flightTypeData = "D"
 
-                        $("#inputTime .modal-title").html(`
-                        ${flightInfo} (${departureAirport}-${arrivalAirport})
-                        <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                            ${serviceName}
-                        </div>
-                        `);
-                    } else {
-                        $("#inputTime .modal-title").html(`
-                            ${conditionName}
-                            <div class="text-dark text-center rounded w-75px fs-8 ms-2 infoData h-20px" style="background-color:#ffdd00 !important;padding-top:0.12rem">
-                                ${servesName}
-                            </div>
-                            `);
+                    } else if (serviceData && serviceData.arrival_service == 1) {
+                        flightTypeData = "A"
+
                     }
+
+                    if (roster.type == 1) {
+
+                        ModalTitle = `<div class="${servesName} p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                            style="padding:0.5rem !important;">
+                            <span class="d-flex">
+                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">${flightTypeData}</span>
+                                <span class="ms-1">T-1</span>
+                            </span>
+
+                            <span>${servesName}</span>
+                        </div>`
+                    } else if (roster.type == 2) {
+
+                        ModalTitle = `<div class="officeDuties p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                            style="padding:0.5rem !important;">
+
+
+                            <span>${conditionName}</span>
+                        </div>`
+                    }
+
+                    $(".modal-title").html(ModalTitle)
+                    // Append data into modal title and planned time inputs
+
 
                     // Set Planned Start and End times
                     $("input[name='planned_start']").val(plannedStart);
@@ -1392,11 +1535,15 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
                                 'content') // Include the CSRF token in the headers
                         },
+                        success: function(response) {
+                            $('#inputTime').modal('hide');
+                            $('#myDuty').trigger('reset');
+                            location.reload(true);
+                        }
 
                     });
-                    $('#inputTime').modal('hide');
-                    $('#myDuty').trigger('reset');
-                    location.reload(true);
+
+
                 });
 
 
