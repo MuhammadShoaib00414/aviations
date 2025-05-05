@@ -57,13 +57,51 @@ use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
 use GuzzleHttp\Exception\RequestException;
 
+//if (!function_exists('getCabinSymbolsByAirline')) {
+//    function getCabinSymbolsByAirline($airline_id)
+//    {
+//        $airline_set = AirlineSetting::where('airline_id', $airline_id)->select('id')->first();
+//
+//        if (!$airline_set) {
+//            return []; // agar setting nahi mili
+//        }
+//
+//        $airline_cabin = AirlineCabin::where('airline_setting_id', $airline_set->id)
+//            ->select('cabin_type', 'symbol')
+//            ->get();
+//
+//        $grouped = $airline_cabin->groupBy('cabin_type');
+//
+//        $cabinOrder = [
+//            'First class',
+//            'Business class',
+//            'Premium economy',
+//            'Economy class',
+//        ];
+//
+//        $orderedSymbols = [];
+//        foreach ($cabinOrder as $cabinType) {
+//            if (isset($grouped[$cabinType])) {
+//                $symbols = $grouped[$cabinType]->pluck('symbol')->unique()->values()->toArray();
+//
+//                $orderedSymbols[] = count($symbols) === 1
+//                    ? $symbols[0]
+//                    : implode('/', $symbols);
+//            }
+//        }
+//
+//
+//        return array_values(array_filter($orderedSymbols));
+//    }
+//}
+
 if (!function_exists('getCabinSymbolsByAirline')) {
     function getCabinSymbolsByAirline($airline_id)
     {
         $airline_set = AirlineSetting::where('airline_id', $airline_id)->select('id')->first();
 
         if (!$airline_set) {
-            return []; // agar setting nahi mili
+            return [];
         }
 
         $airline_cabin = AirlineCabin::where('airline_setting_id', $airline_set->id)
@@ -79,19 +117,21 @@ if (!function_exists('getCabinSymbolsByAirline')) {
             'Economy class',
         ];
 
-        $orderedSymbols = [];
+        $orderedCabins = [];
         foreach ($cabinOrder as $cabinType) {
             if (isset($grouped[$cabinType])) {
                 $symbols = $grouped[$cabinType]->pluck('symbol')->unique()->values()->toArray();
 
-                $orderedSymbols[] = count($symbols) === 1
-                    ? $symbols[0]
-                    : implode('/', $symbols);
+                $orderedCabins[] = [
+                    'type' => $cabinType,
+                    'symbol' => count($symbols) === 1
+                        ? $symbols[0]
+                        : implode('/', $symbols)
+                ];
             }
         }
 
-
-        return array_values(array_filter($orderedSymbols));
+        return $orderedCabins;
     }
 }
 

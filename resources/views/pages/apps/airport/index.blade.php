@@ -29,7 +29,7 @@
         @endcan
         @can('Staff Location')
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"data-bs-toggle="tab" href="#kt_tab_staff_locations" aria-selected="false" role="tab" tabindex="-1">Staff Locations</button>
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"data-bs-toggle="tab" href="#kt_tab_staff_locations" aria-selected="false" id="staffAirportTab" role="tab" tabindex="-1">Staff Locations</button>
         </li>
         @endcan
         @can('All Airport')

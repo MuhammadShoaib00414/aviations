@@ -163,6 +163,7 @@ class LeaveTypeController extends Controller
     // Profile Leave Information
     public function getMyInformationData(Request $request)
     {
+//        dd($request->all());
 
         $user_id =  $request->staff_id;
 
@@ -184,6 +185,8 @@ class LeaveTypeController extends Controller
 
         $allLeave = $allLeaveQuery->get();
 
+//        dd($allLeave);
+
         return DataTables::of($allLeave)
 
             ->addIndexColumn()
@@ -195,12 +198,13 @@ class LeaveTypeController extends Controller
                 data-bs-target="#userApprovalDetails" data-leave-id="' . $row->id . '">See Approval</div>';
             })
             ->addColumn('status', function ($row) {
-                $leaveApproval = LeaveApproval::where('leave_id',$row->id)->select('level')->first();
+                $leaveApproval = LeaveApproval::where('leave_id',$row->id)->first();
+//                dd($leaveApproval);
 
                 $status = $row->status;
 
                 // Custom override for level 1
-                if ($leaveApproval && $leaveApproval->level == 1) {
+                if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Pending') {
                     $status = 'Pending';
                 }
 

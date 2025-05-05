@@ -447,10 +447,10 @@
                                 notAvailableTimes = response
                                     .not_available_times;
 
-                                console.log('API Response:', response);
-                                console.log('Not Available Times:',
-                                    notAvailableTimes
-                                );
+                                // console.log('API Response:', response);
+                                // console.log('Not Available Times:',
+                                //     notAvailableTimes
+                                // );
                                 updateDatePicker(response.off_days, response
                                     .leave_days, response
                                     .not_available_times);
@@ -472,27 +472,35 @@
                     $.ajax({
                         url: `/user-leaves/${userId}`,
                         method: 'GET',
-                        success: function(leaveDates) {
-                            console.log(leaveDates);
-                            highlightDatesInFlatpickr(leaveDates);
+                        success: function(data) {
+                            highlightDates(data.leaveDates, data.offDays);
+
                         }
                     });
                 });
-
                 let flatpickrInstance;
 
-                function highlightDatesInFlatpickr(leaveDates) {
-                    if (flatpickrInstance) flatpickrInstance.destroy(); // reset previous instance
+                function highlightDates(leaveDates, offDays) {
+                    if (flatpickrInstance) flatpickrInstance.destroy();
 
                     flatpickrInstance = flatpickr("#multiDatePicker", {
                         mode: "multiple",
                         dateFormat: "Y-m-d",
                         onDayCreate: function(dObj, dStr, fp, dayElem) {
-                            const dateStr = dayElem.dateObj.toISOString().split('T')[0];
+                            const date = dayElem.dateObj;
+                            const dateStr = date.toISOString().split('T')[0];
+                            const weekday = date.toLocaleDateString('en-US', {
+                                weekday: 'long'
+                            });
+
                             if (leaveDates.includes(dateStr)) {
-                                dayElem.style.backgroundColor = '#f44336'; // red background
+                                dayElem.style.backgroundColor = '#f44336'; // Red for leave
                                 dayElem.style.color = 'white';
                                 dayElem.title = 'On Leave';
+                            } else if (offDays.includes(weekday)) {
+                                dayElem.style.backgroundColor = '#2196F3'; // Blue for off-day
+                                dayElem.style.color = 'white';
+                                dayElem.title = 'Day Off';
                             }
                         }
                     });
@@ -764,7 +772,7 @@
                     'condition_abbr': $('#condition_abbr_multiple').val(),
                     'source': 'modal'
                 };
-                console.log(formData);
+                // console.log(formData);
                 $.ajax({
                     url: url,
                     type: 'POST',
@@ -845,7 +853,7 @@
 
                     // Update the employees dropdown
                     let employeeDropdown = $('select[name="employee_id[]"]');
-                    console.log(employeeDropdown);
+                    // console.log(employeeDropdown);
                     employeeDropdown.empty(); // Clear the dropdown
                     employeeDropdown.append('<option>SELECT</option>'); // Add default option
 

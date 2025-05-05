@@ -526,6 +526,7 @@
                 url: '/leave/changeaction',
                 method: 'POST',
                 data: {
+                    staff_id: "{{ $edit_user_id }}",
                     leave_id: $('#leave-id').val(),
                     status: status,
                     remark: remark, // Include the remark in the AJAX request
@@ -1483,6 +1484,7 @@
             $.ajax({
                 url: '/leave/' + leaveId + '/get-action-data',
                 method: 'GET',
+
                 success: function(data) {
                     $('#employee-name').text(data.employee.name || '');
                             $('#employee-department').text(data.employee.department?.name || '');
