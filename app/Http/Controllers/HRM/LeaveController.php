@@ -1903,13 +1903,20 @@ class LeaveController extends Controller
         $data = $leaveApprovals->map(function ($leaveApproval, $index) {
 
             $leave = $leaveApproval->leave;
-
             $employee = $leave->employee->name;
-
             $station = $employee->airport->iata_code ?? '';
+            $status = $leaveApproval->status;
+
+            if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved') {
+                $status = 'Pending';
+            }
+
+
+
 
             return [
                 'DT_RowIndex' => $index + 1,
+
                 'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
@@ -1919,7 +1926,7 @@ class LeaveController extends Controller
                 'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
-                    . $leaveApproval->status . '
+                    . $status . '
                             </div>',
 
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
