@@ -36,9 +36,9 @@
         <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
 
             <a href="{{ route('admin.documents.show', $library->id) }}"
-               class="greenBtn text-center rounded-start w-75px">View</a>
+               class="blueBtn text-center rounded-start w-75px">View</a>
 
-            <button class="downloadBtn blueBtn  rounded-end w-75px"
+            <button class="downloadBtn greenBtn rounded-end w-75px"
                     data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
         </div>
         <div class="data-table table-responsive align-middle mt-1">

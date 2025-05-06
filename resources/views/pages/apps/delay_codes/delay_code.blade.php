@@ -731,6 +731,13 @@
                     createdRow: function(row, data, dataIndex) {
                         $('td:eq(1)', row).html(dataIndex + 1);
                     },
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_deley1').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {

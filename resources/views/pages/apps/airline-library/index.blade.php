@@ -2,7 +2,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
     @section('title')
-        Airline Settings
+        Airline Library Settings
     @endsection
 
     <div id="flash-message-container">
@@ -13,7 +13,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-175px">Airline Settings</a></li>
+                <li><a href="#" class="secondStep w-250px">Airline Library Settings</a></li>
             </ul>
         </div>
     </div>
@@ -126,7 +126,7 @@
 
             <div class="data-table table-responsive  ">
                 <table class="table align-middle tableStandard" id="kt_table_library">
-                    <thead class="text-center">
+                    <thead class="text-center h-25px">
                         <tr class="align-middle">
 
                             <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
@@ -436,6 +436,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_library').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
@@ -583,7 +590,7 @@
                             class: 'text-nowrap text-center',
                             render: function(data, type, row, meta) {
                                 if (data === null) {
-                                    return '<button class="rounded blueBtn w-55px" data-id="' +
+                                    return '<button class="rounded blueBtn w-55px h-25px" data-id="' +
                                         row.id +
                                         '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                 } else {
@@ -597,10 +604,10 @@
 
                                     return '<div class="btn-group" role="group">' +
                                         '<a href="' + viewUrl +
-                                        '" target="_blank" class="rounded-start greenBtn w-60px" style="line-height:2">View</a>' +
+                                        '" target="_blank" class="rounded-start blueBtn w-65px h-25px" style="line-height:2">View</a>' +
                                         '<a href="' + downloadUrl +
-                                        '" class=" blueBtn w-60px" style="line-height:2" download>Download</a>' +
-                                        '<button type="button" class="rounded-end deleteBtn w-60px" data-id="' +
+                                        '" class=" greenBtn w-65px h-25px" style="line-height:2" download>Download</a>' +
+                                        '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +
                                         '</div>';

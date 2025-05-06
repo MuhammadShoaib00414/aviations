@@ -47,7 +47,13 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 fixedHeader: true,
-                ajax: "{{ url('leave-entitlement-data') }}",
+                ajax: {
+                    url: "{{ url('leave-entitlement-data') }}",
+                    type: "GET",
+                    data: function (d) {
+                        d.staff_id = "{{ $edit_user_id }}";
+                    },
+                },
                 columns: [
                     { data: 'year', name: 'year' },
                     { data: 'entitlement', name: 'entitlement' },

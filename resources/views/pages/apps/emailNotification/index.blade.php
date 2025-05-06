@@ -107,19 +107,20 @@
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
 
-                            <label class="w-175px text-start mt-1">Diverted Flights</label>
-                            <div class="form-check ps-0 pe-10">
+                            <label class="w-175px text-start mt-1"></label>
+                            <label class="w-115px text-start mt-1">Diverted Flights</label>
+                            <div class="form-check ps-0 pe-15">
                                 <input name="diverted_flights" class="mt-2 border-0" type="checkbox" role="switch"
                                     id="divertedFlightsSwitch">
                             </div>
                             <label class="w-150px text-start mt-1">Auto Created
                                 Flights</label>
-                            <div class="form-check ps-0 pe-10">
+                            <div class="form-check ps-0 pe-15">
                                 <input name="auto_created_flights" class="mt-2 border-0" type="checkbox"
                                     role="switch" id="autoCreatedFlightsSwitch">
                             </div>
                             <label class="w-50px text-start mt-1">Disabled</label>
-                            <div class="form-check">
+                            <div class="form-check ps-8">
                                 <input name="disabled" class="mt-2 border-0" type="checkbox" role="switch"
                                     id="disabledSwitch">
                             </div>
@@ -207,19 +208,20 @@
                             </div>
                         </div>
                         <div class="col-sm-12 mt-2 d-flex">
-                            <label class="w-175px text-start mt-1">Diverted Flights</label>
-                            <div class="form-check ps-0 pe-10">
+                            <label class="w-175px text-start mt-1"></label>
+                            <label class="w-115px text-start mt-1">Diverted Flights</label>
+                            <div class="form-check ps-0 pe-15">
                                 <input name="editdiverted_flights" class="mt-2 border-0" type="checkbox"
                                     role="switch" id="editdivertedFlightsSwitch">
                             </div>
                             <label class="w-150px text-start mt-1">Auto Created
                                 Flights</label>
-                            <div class="form-check ps-0 pe-10">
+                            <div class="form-check ps-0 pe-15">
                                 <input name="editauto_created_flights" class="mt-2 border-0" type="checkbox"
                                     role="switch" id="editautoCreatedFlightsSwitch">
                             </div>
                             <label class="w-50px text-start mt-1">Disabled</label>
-                            <div class="form-check">
+                            <div class="form-check ps-8">
                                 <input name="editdisabled" class="mt-2 border-0" type="checkbox" role="switch"
                                     id="editdisabledSwitch">
                             </div>
@@ -321,9 +323,9 @@
                         auto_created_flights: $('#autoCreatedFlightsSwitch').prop('checked') ? 1 : 0,
                         details: $('textarea[name="details"]').val(),
                         disabled: $('#disabledSwitch').prop('checked') ? 1 : 0,
-                        cc: $('input[name="cc"]').val(), 
+                        cc: $('input[name="cc"]').val(),
                         bc: $('input[name="bc"]').val(),
-                        email_body: $('textarea[name="email_body"]').val(), 
+                        email_body: $('textarea[name="email_body"]').val(),
                         email_subject: $('input[name="email_subject"]').val(),
                     };
                     var url = "{{ route('admin.emailNotificationGroups.store') }}";
@@ -365,6 +367,9 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
                     dom: 'lfrtip',
                     buttons: [{
                             extend: 'excelHtml5',
@@ -424,6 +429,7 @@
                         {
                             data: 'diverted_flights',
                             name: 'diverted_flights',
+                            class: 'text-center',
                             render: function(data) {
                                 return data ?
                                     '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
@@ -433,6 +439,7 @@
                         {
                             data: 'auto_created_flights',
                             name: 'auto_created_flights',
+                            class: 'text-center',
                             render: function(data) {
                                 return data ?
                                     '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
@@ -442,6 +449,7 @@
                         {
                             data: 'disabled',
                             name: 'disabled',
+                            class: 'text-center',
                             render: function(data) {
                                 return data ?
                                     '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
@@ -483,6 +491,13 @@
                             }
                         }
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#emailGroupsTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {

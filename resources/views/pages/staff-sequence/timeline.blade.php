@@ -1,3 +1,94 @@
+<style>
+.timeline-groups-text {
+  -webkit-touch-callout: none;
+    -webkit-user-select: none;
+     -khtml-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+        }
+ 
+ .timeline-groups-text {
+    display: inline-block;
+    width: 100%;
+    padding: 2px 8px;
+}
+
+.timeline-groups-text .item-employee,
+.timeline-groups-text .color-green {
+    display: inline-block;
+    width: 100%;
+}
+
+
+
+.tooltip-wrapper {
+  display: flex;
+  position: relative;
+  height: 32px;
+  align-items: center;
+}
+
+.tooltip-trigger {
+  cursor: pointer;
+  outline: none;
+  margin-left: 10px;
+  min-width: 20px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  width: 20px;
+  height: 20px;
+  line-height: 10px;
+  transform: scale(0.7);
+}
+
+.tooltip-content {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  padding: 8px 12px;
+  background: #333;
+  color: #fff;
+  border-radius: 6px;
+  transition: opacity 0.3s ease;
+  white-space: normal;
+  font-size: 10px;
+  z-index: 1;
+  pointer-events: none;
+  min-width: 100%;
+}
+
+/* 👉 IMPORTANT: hover to show tooltip */
+.tooltip-wrapper .tooltip-trigger:hover + .tooltip-content {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Tooltip positioning */
+.tooltip-top {
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Arrow */
+.tooltip-content::after {
+  content: "";
+  position: absolute;
+  border-width: 5px;
+  border-style: solid;
+}
+
+.tooltip-top::after {
+  top: 100%;
+  left: 94%;
+  transform: translateX(-50%);
+  border-color: #333 transparent transparent transparent;
+}
+
+
+</style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mb-0">
         <div id="time_container" class="text-center">
@@ -32,6 +123,7 @@
                                 value="submit">Submit</button>
                         </div>
                     </form>
+
                 </div>
             </div>
             <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
@@ -59,7 +151,8 @@
                 </div> 
             </div> --}}
             <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
-                <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
+           
+            <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
                 <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i class="fa-save fa-solid"></i></button>
                 <button id="publishData" type="submit" class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i class="fa-save fa-solid"></i></button>
                 <button id="autoAssign" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Assign<i class="fa-save fa-solid"></i></button>
@@ -94,17 +187,26 @@
 
     </div>
     <div class="row align-items-center align-self-center">
-        <div class="col d-flex justify-content-center align-items-center">
-            <select id="timeline_range" name="timeline_range"
+    
+    <div class="d-flex justify-content-between align-items-center w-100">
+
+        <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
+    Reset <i class="fa-solid fa-copy ms-2"></i>
+  </button>   
+            
+        <select id="timeline_range" name="timeline_range"
                 class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
                 <option value="16">16 Hours View</option>
                 <option value="24" selected>24 Hours View</option>
             </select>
+
+            <div></div>
         </div>
     </div>
     {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
     <div id="timeline-container">
+        
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
@@ -315,7 +417,11 @@
                     });
                 }
             });
-            
+
+            jQuery('#resetCopy').on('click', function() {
+                selectedIds = [];
+                console.log("selectedIds", selectedIds)
+            })    
             
             jQuery('#resetDraff').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -488,6 +594,9 @@
 
                 }
                 $('#loader').hide();
+                handleDragAndDropSequenceBar(".timeline-event");
+
+                handleDragAndDropSidebar(".timeline-groups-text");
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -651,5 +760,648 @@
                 $(this).html('Submit');
             });
         });
-    </script>
+
+
+
+
+
+
+
+var isSidebarItem = null;
+var isLineItem = null;
+function extractSidebarData(htmlStringOrElement) {
+
+    let doc;
+    
+    if (typeof htmlStringOrElement === 'string') {
+        const parser = new DOMParser();
+        doc = parser.parseFromString(htmlStringOrElement, 'text/html');
+    } else if (htmlStringOrElement instanceof HTMLElement) {
+        doc = document.implementation.createHTMLDocument();
+        doc.body.appendChild(htmlStringOrElement.cloneNode(true));
+    } else {
+        console.warn("Invalid input provided.");
+        return null;
+    }
+
+    // Fix: Search only '.color-green' (no .timeline-groups-text)
+    const targetItem = doc.querySelector('.color-green');
+    
+    if (!targetItem) {
+        console.warn("No element with class '.color-green' found.");
+        return null;
+    }
+
+    isLineItem = targetItem.classList.contains('item-line');
+
+    let payload = {};
+    if (isLineItem) {
+        payload = { "line_id": targetItem.getAttribute("data-id") || null };
+    } else {
+        payload = { "employee_id": targetItem.getAttribute("data-id") || null };
+    }
+
+    console.log("targetItem", doc, targetItem, payload, htmlStringOrElement);
+
+    return {
+        "airport_id": jQuery('#airport').val(),
+        ...payload
+    };
+}
+
+
+
+
+function extractFlightDataSequence(htmlString) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
+    const flightItem = doc.querySelector('.fw-flight-item');
+    if (!flightItem) {
+        console.warn("No element with class '.fw-flight-item' found.");
+        return null;
+    }
+
+    return {
+        "employee_id": flightItem.getAttribute("data-employee_id") || null,
+        "staff_sequences": flightItem.getAttribute("data-staff_sequences") || null,
+    };
+};
+
+
+
+
+function checkYAxisMatchSequence(draggedElement) {
+    let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text .color-green");
+    let draggedRect = draggedElement.getBoundingClientRect();
+
+    let matched = false;
+    let response = null;
+    
+    console.log(timelineTexts, draggedRect)
+
+    timelineTexts.forEach(textElement => {
+        let textRect = textElement.getBoundingClientRect();
+        
+        // console.log("textElement", draggedRect, textElement)
+
+        if (
+            (draggedRect.top) < textRect.bottom &&
+            (draggedRect.bottom) > textRect.top
+        ) {
+            matched = true;
+            // textElement.style.backgroundColor = "green"; // Testing ke liye
+            let dataId = textElement.getAttribute("data-id"); 
+            console.log("Y-axis match found with:", textElement, dataId);
+            response = dataId
+            return response
+        } else {
+            console.log("not matched")
+        }
+    });
+
+    if (matched) {
+        console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
+    } else {
+        console.log("No Y-axis match detected.");
+    }
+
+    return response
+}
+
+
+function isRightClicked(element) {
+  if (!element) return;
+  
+  console.log("ele", element)
+
+    let isRightClick = null
+
+    if (event.button === 2) { // 2 = right-click
+      isRightClick = true;
+    } else {
+      isRightClick = false
+    }
+  
+  return isRightClick
+}
+
+
+
+function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
+    
+        let isDragging = false;
+        let activeElement = null;
+        let offsetY = 0;
+        let lastTopValue = 0;
+        let scrollSpeed = 10;
+        let scrollInterval = null;
+        let MOVED_CAN_CALL_API_MAINBAR = false;
+        
+        let initialTop = null; // Store initial Y position
+        let positionUpdateInterval = null; // 🔥 ADD THIS LINE
+
+        function updateElementPosition(clientY) {
+            if (activeElement) {
+                activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+            }
+        }
+
+        
+        function startScrolling(speed) {
+            if (scrollInterval) return;
+
+            scrollInterval = setInterval(() => {
+                window.scrollBy(0, speed);
+            }, 20);
+
+            // Keep updating the element's position while scrolling
+            if (!positionUpdateInterval) {
+                positionUpdateInterval = setInterval(() => {
+                    if (activeElement) {
+                        updateElementPosition(activeElement.getBoundingClientRect().top);
+                    }
+                }, 10);
+            }
+        }
+
+
+        function stopScrolling() {
+            if (scrollInterval) {
+                clearInterval(scrollInterval);
+                scrollInterval = null;
+            }
+            if (positionUpdateInterval) {
+                clearInterval(positionUpdateInterval);
+                positionUpdateInterval = null;
+            }
+        }
+
+
+        document.querySelectorAll(selector).forEach(element => {
+            element.addEventListener("mousedown", (e) => {
+
+                let rightClick = isRightClicked(selector);
+                console.log("rightClick", rightClick)
+                if(rightClick) return
+
+
+
+                isDragging = true;
+                activeElement = element;
+               
+                offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
+                // offsetY = e.clientY - activeElement.offsetTop;
+                activeElement.style.cursor = "grabbing";
+
+                initialTop = activeElement.offsetTop;
+            });
+        });
+
+        document.addEventListener("mousemove", (e) => {
+            if (!isDragging || !activeElement) return;
+            activeElement.style.opacity = 0.5;
+            // activeElement.style.top = (e.clientY - offsetY) + "px";
+            updateElementPosition(e.clientY); // Call separate function
+
+
+
+            // MOVED_CAN_CALL_API_MAINBAR = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+                
+            if (MOVED_CAN_CALL_API_MAINBAR) return; // lock system
+            MOVED_CAN_CALL_API_MAINBAR = true;
+            if (MOVED_CAN_CALL_API_MAINBAR) {
+                console.log("🚨 Called API!");
+            }
+
+            
+             // Auto-scroll logic
+            let DistanceBeforeScrolling = 50;
+            let mouseY = e.clientY;
+
+            if (mouseY <= DistanceBeforeScrolling) {
+                startScrolling(-scrollSpeed);
+            } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+                startScrolling(scrollSpeed);
+            } else {
+                stopScrolling();
+            }
+
+            
+        });
+
+        document.addEventListener("mouseup", () => {
+
+            
+            if (isDragging && activeElement) {
+                activeElement.style.cursor = "grab";
+                lastTopValue = activeElement.offsetTop;
+                let elementToUpdate = activeElement; 
+
+                // console.log(`Last top value: ${lastTopValue}px`);
+
+                elementToUpdate.style.opacity = 0.2;
+                // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
+                setTimeout(() => {
+                    if (elementToUpdate) {
+                        elementToUpdate.style.top = `${lastTopValue}px`;
+                        elementToUpdate.style.opacity = 1;
+                        elementToUpdate.style.color = `white`;
+                        // console.log(elementToUpdate, "Style applied after 2 seconds!");
+                        
+
+                        
+                    // console.log("Checking intersection...");
+
+                    let employee_id = checkYAxisMatchSequence(elementToUpdate);
+                    if (!employee_id) {
+                        console.warn("No matching employee found, skipping API request.");
+                        return;
+                    } else {
+                        console.log("checkYAxisMatchSequence", employee_id, {MOVED_CAN_CALL_API_MAINBAR})
+                    }
+
+                        let payload = {
+                            airport_id: $("#select2-data-airport").val(),
+                            department_id: $("#group_id").val(),
+                            //airline_id: $("#airline").val(),
+                            date: $(".dateFilter").val(),
+                            ...extractFlightDataSequence(elementToUpdate),
+                            employee_id: employee_id,
+                            test: "drag-and-drop-sequence"
+                        };
+
+                        MOVED_CAN_CALL_API_MAINBAR && $.ajax({
+                            type: "POST",
+                            url: "{{url('api/assign-sequenceServiceDrag')}}",
+                            data: payload,
+                            success: function (response) {
+                                if (response.success) {
+                                    console.log("done")
+                                    var inputDate   = $(".dateFilter").val();
+                                    var airlines    = jQuery('#airline').val();
+                                    var airport     = jQuery('#airport').val();
+                                    customMethod(inputDate, airlines, airport);
+                                    toastr.success("Success", "Service attached successfully.", 'Success');
+                                }
+                                 else {
+                                    toastr.error('Failed to update');
+                                }
+                            },
+                            error: function (error) {
+                                toastr.error("Error", "Service Doesnot Match ", 'Error');
+                            }
+                        });
+                        
+                    }
+                }, 300);
+
+                activeElement = null;
+            }
+            isDragging = false;
+        });
+         
+}
+
+
+var payloadFromDnD = {};
+function handleDragAndDropSidebar(selector, callBack = () => { console.log("API Call") }) {
+
+let isDraggingSidebar = false;
+let activeElementSidebar = null;
+let offsetYSidebar = 0;
+let lastTopValueSidebar = 0;
+let scrollSpeedSidebar = 10;
+let scrollIntervalSidebar = null;
+let MOVED_CAN_CALL_API_SIDEBAR = false;
+
+let initialTopSidebar = null;
+let positionUpdateIntervalSidebar = null;
+
+
+function updateElementPositionSidebar(clientY) {
+    if (activeElementSidebar) {
+        activeElementSidebar.style.top = (clientY + window.scrollY - offsetYSidebar) + "px";
+    }
+}
+
+function startScrollingSidebar(speed) {
+    if (scrollIntervalSidebar) return;
+
+    scrollIntervalSidebar = setInterval(() => {
+        window.scrollBy(0, speed);
+    }, 20);
+
+    if (!positionUpdateIntervalSidebar) {
+        positionUpdateIntervalSidebar = setInterval(() => {
+            if (activeElementSidebar) {
+                updateElementPositionSidebar(activeElementSidebar.getBoundingClientRect().top);
+            }
+        }, 10);
+    }
+}
+
+function stopScrollingSidebar() {
+    if (scrollIntervalSidebar) {
+        clearInterval(scrollIntervalSidebar);
+        scrollIntervalSidebar = null;
+    }
+    if (positionUpdateIntervalSidebar) {
+        clearInterval(positionUpdateIntervalSidebar);
+        positionUpdateIntervalSidebar = null;
+    }
+}
+
+// ⚡ mousemove for sidebar only
+function sidebarMouseMove(e) {
+    if (!isDraggingSidebar || !activeElementSidebar) return;
+
+    activeElementSidebar.style.opacity = 0.5;
+    updateElementPositionSidebar(e.clientY);
+
+    let DistanceBeforeScrolling = 50;
+    let mouseY = e.clientY;
+
+    if (mouseY <= DistanceBeforeScrolling) {
+        startScrollingSidebar(-scrollSpeedSidebar);
+    } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+        startScrollingSidebar(scrollSpeedSidebar);
+    } else {
+        stopScrollingSidebar();
+    }
+}
+
+
+// ⚡ mouseup for sidebar only
+function sidebarMouseUp(e) {
+    if (!isDraggingSidebar || !activeElementSidebar) return;
+
+    stopScrollingSidebar();
+    isDraggingSidebar = false;
+    activeElementSidebar.style.cursor = "grab";
+    lastTopValueSidebar = activeElementSidebar.offsetTop;
+    let elementToUpdate = activeElementSidebar;
+    let droppedElementId = null;
+
+    elementToUpdate.style.opacity = 0.2;
+    elementToUpdate.style.zIndex = "-1";
+
+    let employee_id = null;
+    let hasChild = null;
+    let droppedOnElement = document.elementFromPoint(e.clientX, e.clientY);
+
+    if (droppedOnElement) {
+        let hasId = droppedOnElement.getAttribute("data-id");
+
+        if (hasId) {
+            employee_id = hasId;
+            payloadFromDnD = { line_id: hasId }
+        } else {
+            hasChild = droppedOnElement.querySelector(".item-employee");
+            console.log("hasChild", hasChild)
+            if (hasChild) {
+                employee_id = hasChild.getAttribute("data-id");
+                payloadFromDnD = { employee_id: employee_id }
+            } else {
+                let line_id = hasChild.getAttribute("data-id");
+                payloadFromDnD = { line_id: line_id }
+            }
+        }
+    }
+
+    setTimeout(() => {
+        if (!elementToUpdate) return;
+
+        elementToUpdate.style.top = `${lastTopValueSidebar}px`;
+        elementToUpdate.style.opacity = 1;
+        elementToUpdate.style.zIndex = "1";
+        elementToUpdate.style.cssText = elementToUpdate.getAttribute("data-original-style");
+
+        if (!employee_id) {
+            console.warn("No matching employee found, skipping API request.");
+            activeElementSidebar = null;
+            return;
+        }
+
+        console.log("payloadFrom", payloadFromDnD)
+
+        // let fromItemPayLoad = {
+        //     isLineItem: 'isLineItem',
+        //     employee_id: 'dataId',
+        //     line_id: selectedIds[(selectedIds?.length - 1)],
+        // }
+
+        if (MOVED_CAN_CALL_API_SIDEBAR) return; // lock system
+        MOVED_CAN_CALL_API_SIDEBAR = true;
+
+        let payload = {
+            airport_id: $("#airport").val(),
+            department_id: $("#group_id").val(),
+            date: $(".dateFilter").val(),
+            employee_id: employee_id,
+            ...payloadFromDnD,
+            ...extractSidebarData(elementToUpdate),
+            test: "drag-and-drop-1"
+        };
+
+        $.ajax({
+            type: "POST",
+            url: "{{url('api/assign-employeeLineDrag')}}",
+            data: payload,
+            success: function (response) {
+                if (response.success) {
+                    console.log("done");
+                    let inputDate = $(".dateFilter").val();
+                    let airlines = $("#airline").val();
+                    let airport = $("#airport").val();
+                    customMethod(inputDate, airlines, airport);
+                    toastr.success("Success", "Roster created successfully.", 'Success');
+                }
+                activeElementSidebar = null;
+                MOVED_CAN_CALL_API_SIDEBAR = false;
+            },
+            error: function (error) {
+                console.error("Error:", error);
+                activeElementSidebar = null;
+                MOVED_CAN_CALL_API_SIDEBAR = false;
+            }
+        });
+    }, 300);
+}
+
+// ✅ only 1 time attach specific handlers for sidebar
+if (!window._sidebar_drag_listener_attached) {
+    window._sidebar_drag_listener_attached = true;
+    document.addEventListener("mousemove", sidebarMouseMove);
+    document.addEventListener("mouseup", sidebarMouseUp);
+}
+
+document.querySelectorAll(selector).forEach(element => {
+    if (element.querySelector(".color-green")) {
+        element.setAttribute("data-old_style", element.getAttribute("style") || "");
+
+        element.addEventListener("mousedown", function (e) {
+            if (e.button !== 0) return;
+            if (isDraggingSidebar) return;
+
+            isDraggingSidebar = true;
+            activeElementSidebar = element;
+            offsetYSidebar = e.clientY + window.scrollY - activeElementSidebar.offsetTop;
+            activeElementSidebar.style.cursor = "grabbing";
+            initialTopSidebar = activeElementSidebar.offsetTop;
+
+            MOVED_CAN_CALL_API_SIDEBAR = false;
+            element.setAttribute("data-original-style", element.style.cssText);
+        });
+
+    } else {
+        console.log("drag not allowed");
+    }
+});
+}
+
+
+
+
+
+
+
+var selectedIds = []
+var selectedPayload = []
+function resetSequenceClipboard () {
+    selectedIds = [];
+    console.log('%ccleared selectedIds', 'color: green; font-size: 20px');
+}
+
+
+$(document).ready(function() {
+
+            $.contextMenu({
+                selector: '.color-green',
+                callback: function(key, options) {
+                    
+                    console.log("clicked key", key);
+
+                    let dataEleme = options.$trigger
+                    let dataId = options.$trigger.attr('data-id');
+                    let alredyCopied = $(dataEleme).hasClass("copied");
+
+                    if (key === "cut") {
+                        isSidebarItem = true;
+                        selectedIds.push(dataId);
+                        $(".color-green").removeClass("copied");
+                        $(dataEleme).addClass("copied");
+                        
+                        selectedPayload = extractSidebarData(dataEleme[0]);
+                        console.log("Cut: element ID:", dataId, selectedIds, selectedPayload);
+                    }
+
+                    if (key === "clear") {
+                        let newArr = selectedIds.filter(item => item !== dataId);
+                        selectedIds = newArr;
+                        $(dataEleme).removeClass("copied");
+                        console.log("Clear: element ID:", dataId, selectedIds);
+                    }
+
+                    if (key === "paste") {
+                        console.log("Paste action ids", selectedIds, 'isLineItem', isLineItem);
+
+                        if(isSidebarItem === true) {
+
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                employee_id: dataId,
+                                line_id: selectedIds[(selectedIds.length - 1)],
+                            }
+
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                // selectedIds: selectedIds,
+                                ...fromItemPayLoad,
+                                test: "line-to-member"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        console.log("done");
+                                        toastr.success("Success", "Updated created successfully.", 'Success');
+                                    } else {
+                                        toastr.error('Failed to update');
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetSequenceClipboard();
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error('Failed to update');
+                                    resetSequenceClipboard();
+                                }
+                            });
+
+                        } else {
+                        let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                employee_id: dataId,
+                                sequences_ids: selectedIds,
+                            }
+
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...fromItemPayLoad,
+                                test: "line-to-member"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                    } else {
+                                        toastr.error('Failed to update');
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetSequenceClipboard();
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error('Failed to update');
+                                    resetSequenceClipboard();
+                                }
+                            });
+
+                        }
+
+                    }
+
+                },
+                items: {
+                    "cut": { name: "Cut", icon: "copy" },
+                    "clear": { name: "Clear", icon: "copy" },
+                    "paste": { name: "Paste", icon: "paste" }
+                }
+            });
+
+            // Optionally, prevent the default context menu from appearing
+            $('.color-green').on('contextmenu', function(e) {
+                e.preventDefault(); // Disable the default browser context menu
+            });
+        });
+
+
+</script>
+
+
 @endpush

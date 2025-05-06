@@ -45,7 +45,7 @@
 
                 <div class="col-sm-8 d-flex mt-4">
                     <label class=" w-125px">Remove All Flights</label>
-                    <div class="input-group ms-4 w-25px">
+                    <div class="input-group ms-5 w-25px">
                         <input type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
                             class="input rounded w-20px h-20px" value="">
                     </div>

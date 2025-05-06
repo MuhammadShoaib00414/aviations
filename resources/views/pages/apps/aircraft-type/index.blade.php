@@ -20,68 +20,41 @@
             }
 
             .dataTables_scrollHead {
-    background-color: #fff;
-    position: sticky !important;
-    top: 60px; /* Adjust this value to match your header height */
-    z-index: 999;
-    left: 0;
+                background-color: #fff;
+                position: sticky !important;
+                top: 5.2rem;
+                z-index: 89;
+                left: 0;
 
-}
+            }
+            .dataTables_scrollHead tr:first-child th:nth-of-type(2),
+            .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),
+            .dataTables_scrollBody td:nth-child(2),
+            .dataTables_scrollBody th:nth-child(2),
+            .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2),
+            .dataTables_scrollBody td:nth-of-type(3),
+            .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3),
+            .dataTables_scrollBody td:nth-of-type(4) {
+                position: sticky;
+                z-index: 1;
+            }
 
-/* Fix the first column */
-/* .dt-scroll-head th:first-child, */
+            .dataTables_scrollBody tr:nth-child(even) td {
+                background-color: inherit !important;
+            }
 
-/* .dataTables_scrollHead tr:first-child th:first-of-type,
-.dataTables_scrollBody td:first-child,
-.dataTables_scrollBody th:first-child 
-{
-    position: sticky !important;;
-    left: 0;
-    z-index: 1 !important; 
-} */
-
-/* Fix the second column if needed */
-
-.dataTables_scrollHead tr:first-child th:nth-of-type(2),
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),
-.dataTables_scrollBody td:nth-child(2),
-.dataTables_scrollBody th:nth-child(2) {
-    position: sticky;
-    left: 60px;
-    z-index: 1;
-}
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), /* IATA */
-.dataTables_scrollBody td:nth-of-type(3) {
-    position: sticky;
-    left: 260px; 
-    z-index: 1;
-}
-
-.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3), /* ICAO */
-.dataTables_scrollBody td:nth-of-type(4) {
-    position: sticky;
-    left: 330px;
-    z-index: 1;
-}
-
-/* Ensure alternating row colors remain in DataTable */
-.dataTables_scrollBody tr:nth-child(even) td {
-    background-color: inherit !important;
-}
-
-.dataTables_scrollBody tr:nth-child(odd) td {
-    background-color: inherit !important;
-}
-
-
-/* table.dataTable thead>tr>th.dt-orderable-asc span.dt-column-order, table.dataTable thead>tr>th.dt-orderable-desc span.dt-column-order{
-    width: 0px !important;
-} */
+            .dataTables_scrollBody tr:nth-child(odd) td {
+                background-color: inherit !important;
+            }
         </style>
     @endpush
     @section('title')
         Aircraft Type
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -97,7 +70,8 @@
             <div class="add-button col-11 col-lg-4 text-md-start">
 
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
-                    <span class="rounded me-1 text-white pb-1 px-2 greenBtn" style="padding-top: 0.15rem !important;">+</span>
+                    <span class="rounded me-1 text-white pb-1 px-2 greenBtn"
+                        style="padding-top: 0.15rem !important;">+</span>
                     Add Aircraft Type
                 </button>
             </div>
@@ -134,52 +108,23 @@
 
 
     <div class="data-table   ">
-        {{-- <div class="scroll-buttons">
-            <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollRight">
-                <i class="fas fa-chevron-right"></i>
-            </button>
-        </div> --}}
-
         <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
             <thead class="text-center">
                 <tr>
                     <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+                    <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
-                    {{--                    <th rowspan="2" class="px-5 align-middle" nowrap="2">Fleet Type</th> --}}
-                    <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
+                    <th rowspan="2" class="px-5 align-middle">Body Type</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
                 <tr>
                     <th class="px-5 align-middle" nowrap="nowrap">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Count</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">F</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">C</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">W</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Y</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Range</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
 
                 </tr>
             </thead>
@@ -409,8 +354,8 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button class="submitButton submitButton-green w-100px" id="actionBtn"
-                            onclick="Aircrafttype_save()">Save</button>
+                        <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1" id="actionBtn"
+                            onclick="Aircrafttype_save()">Save <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>
@@ -508,6 +453,7 @@
 
                 var canEdit = @json($canEdit);
                 var canDelete = @json($canDelete);
+                let rowCount = 1;
 
                 var ATtable = $('#aircraftTypeTable').DataTable({
                     "ajax": "{{ route('admin.aircraft-type.index') }}",
@@ -566,27 +512,30 @@
                     //     header: true,
                     // },
                     scrollX: true,
-                    autoWidth: true,
-                    scrollCollapse: true,
+                    // autoWidth: true,
+                    // scrollCollapse: true,
 
-                    "columns": [
-                        {
-                            "data": "DT_RowIndex",
-                            "orderable": false,
-
-                        },
-                        {
+                    "columns": [{
+                            data: null,
+                            name: 'serial',
+                            orderable: false,
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        }, {
                             "data": "name",
                             "class": "text-nowrap text-start",
                             "orderable": true,
                         },
                         {
-                            "data": "iata_name",
-                            "orderable": true,
+                            data: 'iata'
                         },
                         {
-                            "data": "icao",
-                            "orderable": true,
+                            data: 'icao'
+                        },
+
+                        {
+                            data: 'count'
                         },
                         {
                             "data": "airline",
@@ -602,78 +551,30 @@
                             "orderable": true,
                         },
                         {
-                            "data": "sub_fleet",
-                            "class": "text-nowrap text-start"
+                            data : 'body_type',
                         },
+
                         {
-                            "data": "config_a"
-                        },
-                        {
-                            "data": "config_c"
-                        },
-                        {
-                            "data": "config_w"
-                        },
-                        {
-                            "data": "config_y"
-                        },
-                        {
-                            "data": "min_ccm"
-                        },
-                        {
-                            "data": "policy_ccm"
-                        },
-                        {
-                            "data": "min_fcm"
-                        },
-                        {
-                            "data": "policy_fcm"
-                        },
-                        {
-                            "data": "crew"
-                        },
-                        {
-                            "data": "passenger"
-                        },
-                        {
-                            "data": "speed"
-                        },
-                        {
-                            "data": "ceiling"
-                        },
-                        {
-                            "data": "range"
-                        },
-                        {
-                            "data": "mtow"
-                        },
-                        {
-                            "data": "landing_weight"
-                        },
-                        {
-                            "data": null,
-                            "class": "text-nowrap",
-                            "orderable": false,
-                            "searchable": false,
-                            "render": function(data, type, row) {
-                                var buttons = '';
-                                if (canEdit) {
-                                    buttons += '<button id="editBtn_' + row.id +
-                                        '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' +
-                                        row.id + ')">Edit</button>';
-                                }
-                                if (canDelete) {
-                                    buttons += '<button id="deleteBtn_' + row.id +
-                                        '" class="w-45px rounded-end deleteBtn" data-id="' + row.id +
-                                        '">Delete</button>';
-                                }
-                                return buttons || '-'; // Return '-' if no buttons
-                            }
+                            "data":"action",
+                            "class":"text-center",
                         }
+
                     ],
+                    drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     initComplete: function() {
-                        // Adjust header alignment after table is fully loaded
-                        $(window).trigger('resize');
+                        const $tableWrapper = $('#aircraftTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);                        $(window).trigger('resize');
                         this.api().columns.adjust();
                     }
                 });
@@ -697,25 +598,7 @@
                     ATtable.button('.buttons-copy').trigger();
                 });
 
-                // ATtable.fixedHeader.adjust();
 
-                // $(window).on('resize', function() {
-                //     ATtable.columns.adjust();
-                //     ATtable.fixedHeader.adjust();
-                // });
-                // $(window).on('scroll', function() {
-                //     if (ATtable) {
-                //          ATtable.fixedHeader.adjust();
-
-                //         if (ATtable.fixedColumns) {
-                //             ATtable.columns.adjust();  // This is the correct way to adjust columns
-                //         }
-                //     }
-                // });
-                // $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-                //     var searchText = $(this).val();
-                //     ATtable.search(searchText).draw();
-                // });
 
                 $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                     if (confirm('Are you sure you want to delete this Aircraft type?')) {
@@ -730,9 +613,12 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                setTimeout(function() {
-                                    location.reload();
-                                }, 1000);
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    $('#aircraftTypeTable').DataTable().ajax.reload();
+                                }else{
+                                    alert('could not delete aircraft type');
+                                }
                             },
                             error: function(xhr, status, error) {
                                 console.error('Error deleting Aircraft type', error);
@@ -883,7 +769,6 @@
                         $('#mtow').val(response.mtow);
                         $('#landing_weight').val(response.landing_weight);
                         $("#modalLable").text("Edit Aircraft Type")
-                        $("#actionBtn").text("Save Changes");
 
                         $('#addAircraftTypeModal').modal('show');
                     },
@@ -955,19 +840,23 @@
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
                     success: function(response) {
-                        $("#aircraftTypeForm")[0].reset();
-                        $("#airline_id").val(null).trigger('change');
-                        $("#aircraft_type_master_id").val(null).trigger('change');
-                        $("#sub_fleet_id").val(null).trigger('change');
+                        if (response.success) {
 
+                            $('#flash-message-container').html(response.flasher);
+                            $('#addAircraftTypeModal').modal('hide');
 
-                        $(this).find('input').val('');
+                            $("#aircraftTypeForm")[0].reset();
+                            $("#airline_id").val(null).trigger('change');
+                            $("#aircraft_type_master_id").val(null).trigger('change');
+                            $("#sub_fleet_id").val(null).trigger('change');
 
-                        location.reload();
+                            $(this).find('input').val('');
+                            $('#aircraftTypeTable').DataTable().ajax.reload();
 
+                        }else{
+                            alert('could not save aircraft type');
+                        }
 
-                        $('#aircraftTypeTable').DataTable().ajax.reload();
-                        $('#addAircraftTypeModal').modal('hide');
                     }
                     // error: function(xhr, status, error) {
                     //     console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
@@ -985,16 +874,48 @@
                 var container = $('.data-table .table-responsive');
                 container.scrollLeft(container.scrollLeft() + 100);
             });
+
+            $(document).ready(function() {
+                // Wait until DataTable initializes
+                setTimeout(function() {
+                    function updateStickyColumns() {
+                        let idColumn = $('.dataTables_scrollHead tr:first-child th:first-of-type');
+                        let nameColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1)');
+                        let iataColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2)');
+                        let icaoColumn = $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3)');
+
+                        if (idColumn.length && nameColumn.length && iataColumn.length) {
+                            let idWidth = idColumn.outerWidth();
+
+                            let idLeft = idWidth + 'px';
+
+                            // Set dynamic left for the 2nd column
+                            $('.dataTables_scrollHead tr:first-child th:nth-of-type(2), ' +
+                                    '.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1), ' +
+                                    '.dataTables_scrollBody td:nth-child(2), ' +
+                                    '.dataTables_scrollBody th:nth-child(2)')
+                                .css('left', idLeft);
+
+                            let nameWidth = nameColumn.outerWidth();
+                            let iataWidth = iataColumn.outerWidth();
+
+                            // Set dynamic left for the 3rd column
+                            $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(2), ' +
+                                    '.dataTables_scrollBody td:nth-of-type(3)')
+                                .css('left', (idWidth + nameWidth) + 'px');
+
+                            // Set dynamic left for the 4th column
+                            $('.dataTables_scrollHead tr:nth-child(2) th:nth-of-type(3), ' +
+                                    '.dataTables_scrollBody td:nth-of-type(4)')
+                                .css('left', (idWidth + nameWidth + iataWidth) + 'px');
+                        }
+                    }
+
+                    // Run the update after DataTable initializes
+                    updateStickyColumns();
+                    $(window).resize(updateStickyColumns);
+                }, 5000); // Adjust delay if necessary
+            });
         </script>
     @endpush
 </x-default-layout>
-{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.min.css">
- <link rel="stylesheet" href="https://cdn.datatables.net/rowreorder/1.5.0/css/rowReorder.dataTables.min.css">
-
-  <script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/fixedheader/3.3.1/js/dataTables.fixedHeader.min.js"></script>
-<script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.min.js"></script>
-<script src="https://cdn.datatables.net/rowreorder/1.5.0/js/dataTables.rowReorder.min.js"></script> --}}

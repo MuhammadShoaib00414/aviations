@@ -400,7 +400,7 @@ table.dataTable thead tr > .dtfc-fixed-left {
     background: #7dd7ff !important;
     text-align: center !important;
     font-weight: 400 !important;
-    border: 1px solid #ddd !important;
+    border: 0px solid #ddd !important;
 }
 .tableStandard tr,
 .airlineDetailsTable tr {
@@ -1031,7 +1031,7 @@ table.table-responsive {
 }
 table.dataTable thead > tr > th.sorting {
     font-weight: 400;
-    border: 1px solid #ddd !important;
+    border: 0px solid #ddd !important;
     background: #7dd7ff !important;
 }
 .ms-options-wrap > button:focus,
@@ -1353,4 +1353,23 @@ div.dataTables_wrapper div.dataTables_filter label {
 }
 .nav-tabs .nav-link.subNav.active{
     background-color: transparent !important;
+}
+.dataTables_scrollBody {
+    overflow-x: auto;
+    overflow-y: hidden;
+    cursor: grab;
+    user-select: none;
+    white-space: nowrap;
+    padding-bottom: 10px;
+}
+
+.dataTables_scrollBody.dragging {
+    cursor: grabbing;
+}
+a.active .filterBtn {
+    background-color: #3378b9 !important;
+    color: white !important;
+}
+.btn.btn-primary.btn-sm.w-95px{
+    background-color: #00bec1;
 }

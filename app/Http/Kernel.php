@@ -70,5 +70,8 @@ class Kernel extends HttpKernel
         'permission' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
          'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
          'detect.vpn' => \App\Http\Middleware\DetectVPN::class,
+        'authenticate.both' => \App\Http\Middleware\HtpasswdMiddleware::class,
+        'device.approved' => \App\Http\Middleware\EnsureDeviceIsApproved::class,
+
     ];
 }

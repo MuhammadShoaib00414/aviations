@@ -8,7 +8,7 @@
     </li>
 
     @foreach ($departments as $id => $abbr)
-        <li class="nav-item-inner cursor-pointer ms-1" role="presentation">
+        <li class="nav-item-inner cursor-pointer ms-2" role="presentation">
             <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative filter-department"
                 role="tab" aria-selected="false" data-id="{{ $id }}">
                 {{ $abbr }}
@@ -140,6 +140,13 @@
                     [10, 25, 50, 100, -1],
                     [10, 25, 50, 100, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#departmentTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,

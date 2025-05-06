@@ -62,6 +62,7 @@
                     <th class="px-5 align-middle">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Body Type</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
             </thead>
@@ -150,12 +151,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
-                    <div class="d-flex">
-
-                        <button id="actionBtn" onclick="Aircrafttype_save()"
-                            class="submitButton submitButton-green w-100"></button>
-                    </div>
+                <div class="modal-footer py-4">
+                    <button id="actionBtn" onclick="Aircrafttype_save()"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -238,6 +236,9 @@
                             "data": "icao"
                         },
                         {
+                            "data": "body_type"
+                        },
+                        {
                             "data": null,
                             "class": "text-nowrap text-center",
                             "orderable": false,
@@ -318,7 +319,6 @@
                     $(this).find('input').val('');
                     $('#editAircraftTypeId').val('');
                     $("#modalLable").text("Add Master Aircraft Type");
-                    $("#actionBtn").text("Save");
                     $("#addMasterAircraftTypeModal").modal('show');
                 });
             });
@@ -341,8 +341,6 @@
                         $('#ccmMinInput').val(response.min_ccm);
                         $('#ccmPolicyInput').val(response.policy_ccm);
                         $("#modalLable").text("Edit Master Aircraft Type")
-                        $("#actionBtn").text("Save Changes");
-
                         $('#addMasterAircraftTypeModal').modal('show');
 
                     },

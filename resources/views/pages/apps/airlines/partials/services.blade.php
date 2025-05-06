@@ -94,8 +94,8 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Start Time
                         </th>
-                        <th nowrap="nowrap" class="px-5">Release Time</th>
-                        <th nowrap="nowrap"> &nbsp;Duration
+                        <th nowrap="nowrap" class="px-1">Release Time</th>
+                        <th nowrap="nowrap" class="px-5">Duration
                         </th>
                         <th nowrap="nowrap" class="px-5">Staff Req
                         </th>
@@ -103,8 +103,8 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Start Time
                         </th>
-                        <th nowrap="nowrap" class="px-5">Release Time</th>
-                        <th nowrap="nowrap"> &nbsp;Duration
+                        <th nowrap="nowrap" class="px-1">Release Time</th>
+                        <th nowrap="nowrap" class="px-5">Duration
                         </th>
                         <th nowrap="nowrap" class="px-5">Staff Req
                         </th>
@@ -112,8 +112,8 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Start Time
                         </th>
-                        <th nowrap="nowrap" class="px-5">Release Time</th>
-                        <th nowrap="nowrap"> &nbsp;Duration
+                        <th nowrap="nowrap" class="px-1">Release Time</th>
+                        <th nowrap="nowrap" class="px-5">Duration
                         </th>
                         <th nowrap="nowrap" class="px-5">
                             From</th>
@@ -133,7 +133,6 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <script>
         $(document).ready(function() {
-
             $('#service_sla').on('click', function() {
                 if ($.fn.DataTable.isDataTable('#kt_table_airline_service')) {
                     $('#kt_table_airline_service').DataTable().destroy();
@@ -148,7 +147,8 @@
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Airline Services",
-                            filename: 'Airline_Services_' + new Date().toISOString().slice(0, 10),
+                            filename: 'Airline_Services_' + new Date().toISOString().slice(0,
+                                10),
                             exportOptions: {
                                 columns: ':visible' // Export only visible columns
                             }
@@ -380,6 +380,13 @@
                             data: 'actions'
                         },
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#kt_table_airline_service').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
 
                 });
 

@@ -2,26 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Airline;
-use App\Models\Admin\LibraryLocation;
-use App\Models\Admin\ReadAndSign;
-use Flasher\Laravel\Facade\Flasher;
-use Illuminate\Http\Request;
-use App\Models\Admin\Library;
-use App\Models\Admin\LibraryClosure;
-use Yajra\DataTables\Facades\DataTables;
-use App\Models\Admin\Document;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use App\Models\Admin\Airport;
 use App\Models\User;
 use App\Models\HRM\Employee;
+use App\Models\Notification;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Admin\Library;
+use App\Models\Admin\Document;
+use App\Models\Admin\ReadAndSign;
+use App\Services\FirebaseService;
+use Illuminate\Support\Facades\DB;
+use App\Models\ClientConfiguration;
+use Flasher\Laravel\Facade\Flasher;
+use App\Models\Admin\LibraryClosure;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Admin\LibraryLocation;
+use Illuminate\Support\Facades\Storage;
+use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class LibraryController extends Controller
 {
+    protected $firebaseService;
 
+    public function __construct(FirebaseService $firebaseService)
+    {
+        $this->firebaseService = $firebaseService;
+    }
 
     public function index(Request $request)
     {
@@ -39,6 +47,7 @@ class LibraryController extends Controller
             ->get();
 
         $selectedFolderId = $request->get('folder_id');
+        $logo = ClientConfiguration::first();
 
         $librariesQuery = Library::with(['readAndSign.user', 'libraryLocations'])
             ->where('airline_id', null);
@@ -87,10 +96,10 @@ class LibraryController extends Controller
 
                     $action = '';
 //                    if (auth()->user()->can('Library List Edit')) {
-                        $action = '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                        $action = '<button class="editBtn h-25px w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
 //                    }
 //                    if (auth()->user()->can('Library List Delete')) {
-                        $action .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                        $action .= '<button class="deleteBtn h-25px w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
 //                    }
                      return $action;
                 })
@@ -98,7 +107,7 @@ class LibraryController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.library.Library', compact('folders', 'locations', 'libraries'));
+        return view('pages.apps.library.Library', compact('logo','folders', 'locations', 'libraries'));
     }
 
 
@@ -358,6 +367,8 @@ class LibraryController extends Controller
                 'employee_id' => 'nullable|array',
                 'id' => 'nullable|integer',
             ]);
+            $validatedData['location'] = array_filter($validatedData['location'], fn($id) => is_numeric($id));
+
 
             // Prepare the library data
             $libraryData = [
@@ -532,7 +543,9 @@ class LibraryController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
-            $data = Airline::with('country')->orderByDesc('picture')->get();
+
+            $data = Airline::with('country')->orderBy('name')->get();
+
 
 
             foreach ($data as $airline) {
@@ -551,28 +564,36 @@ class LibraryController extends Controller
                     return $airline->document_count;
                 })
                 ->addColumn('picture', function ($row) {
-                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    $route_url = route('admin.airline-list.index', ['id' => $row->id]);
+                    $image_path = ($row->picture)
+                        ? asset('storage/airline_img/' . $row->picture)
+                        : asset('storage/airline_img/no_logo.png');
+
+                    $route_url = url('airline-library-index', ['airlineId' => $row->id]);
+
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                            <a href="' . $route_url . '#libraryTab" onclick="redirectToPage(event, \'' . $route_url . '\')"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
-                        </div>';
+                                <a href="' . $route_url . '#libraryTab"
+                                   target="_blank"
+                                   data-bs-toggle="tooltip"
+                                   data-bs-placement="top"
+                                   title="' . e($row->name) . '">
+                                    <img src="' . $image_path . '" alt="' . e($row->name) . '"
+                                         style="max-width: 80px; max-height: 35px;" />
+                                </a>
+                            </div>';
                 })
 
-                ->editColumn('name', function ($row) {
-                    $route_url = route('admin.airline-list.index', ['id' => $row->id]);
-                    return '<a class="text-nowrap" href="' . $route_url . '#libraryTab">' . ($row->name ?: '--') . '</a>';
-                })
+
 
                 ->editColumn('icao', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a href="' . url('airline-library-index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a href="' . url('airline-library-index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->addColumn('last_updated', function ($airline) {
                     return $airline->last_updated ? $airline->last_updated : '--';
                 })
-                ->rawColumns(['picture', 'name', 'icao', 'iata'])
+                ->rawColumns(['picture',  'icao', 'iata'])
                 ->make(true);
         }
 
@@ -767,7 +788,9 @@ class LibraryController extends Controller
     public function openLibrary(){
         $folders = LibraryClosure::whereNull('airline_id')->get();
         $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
-        return view('pages.apps.library.OpenLibrary', compact('airlines','folders'));
+        $logo = ClientConfiguration::first();
+
+        return view('pages.apps.library.OpenLibrary', compact('logo','airlines','folders'));
     }
 
     // GSRM Document
@@ -946,6 +969,30 @@ class LibraryController extends Controller
 
             $readAndSign->save();
             $library->save();
+            $user = auth()->user();
+            $device_token = $user->fcm_token;
+            $response = $this->firebaseService->sendNotification('Library', 'You Have Viewed Document '.$library->name, $device_token);
+            $message ='You Have Viewed Document '.$library->name;
+            Notification::create([
+                'user_id' => $user->id,
+                'title' => 'Library',
+                'notification' => $message,
+                'url' => url('/airline-library-index/' . $library->airline_id),
+                'document' => null,
+            ]);
+
+            $assigned_user = User::where('name', $library->created_by_user)->first();
+            $device_token = $assigned_user->fcm_token;
+            $response = $this->firebaseService->sendNotification('Library', $user->name.' Have Viewed Document '.$library->name, $device_token);
+            $message ='You Have Viewed Document '.$library->name;
+            Notification::create([
+                'user_id' => $assigned_user->id,
+                'title' => 'Library',
+                'notification' => $message,
+                'url' => url('/airline-library-index/' . $library->airline_id),
+                'document' => null,
+            ]);
+
 
             Flasher::addSuccess('Document marked as viewed!');
 

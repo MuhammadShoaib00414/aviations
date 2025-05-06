@@ -42,7 +42,7 @@ class FlightScheduleController extends Controller
 
                     $airlineName = isset($row->Airline->name)?$row->Airline->name:'';
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                                <a href="' . route('occ.singleFlight', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $airlineName . '" style="max-width: 80px; max-height: 35px;"/></a>
+                                <a href="' . route('occ.singleFlight', ['id' => $row->id]) . '" target="_blank"><img src="' . $image_path . '" alt="' . $airlineName . '" style="max-width: 80px; max-height: 35px;"/></a>
                             </div>';
                 })
                 ->addColumn('iata', function ($row) {

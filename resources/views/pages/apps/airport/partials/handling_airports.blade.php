@@ -46,19 +46,19 @@
     <table class="table align-middle tableStandard" id="kt_table_handling_airports">
         <thead>
             <tr>
-                <th class="text-nowrap px-5">No.</th>
-                <th class="text-nowrap px-5">Name</th>
-                <th class="text-nowrap px-5">IATA</th>
-                <th class="text-nowrap px-5">ICAO</th>
-                <th class="text-nowrap px-5">City</th>
-                <th class="text-nowrap px-5">Country</th>
-                <th class="text-nowrap px-5">Time-zone</th>
-                <th class="text-nowrap px-5">Handling Airports</th>
-                <th class="text-nowrap px-5">Terminals</th>
-                <th class="text-nowrap px-5">Staff Locations</th>
-                <th class="text-nowrap px-5">Flight Watch</th>
-                <th class="text-nowrap px-5">Email Forwarding</th>
-                <th class="no_export" class="text-nowrap px-5">Actions</th>
+                <th class="text-nowrap px-5 align-middle">No.</th>
+                <th class="text-nowrap px-5 align-middle">Name</th>
+                <th class="text-nowrap px-5 align-middle">IATA</th>
+                <th class="text-nowrap px-5 align-middle">ICAO</th>
+                <th class="text-nowrap px-5 align-middle">City</th>
+                <th class="text-nowrap px-5 align-middle">Country</th>
+                <th class="text-nowrap px-5 align-middle">Time-zone</th>
+                <th class="text-nowrap px-5 align-middle">Handling Airports</th>
+                <th class="text-nowrap px-5 align-middle">Terminals</th>
+                <th class="text-nowrap px-5 align-middle">Staff Locations</th>
+                <th class="text-nowrap px-5 align-middle">Flight Watch</th>
+                <th class="text-nowrap px-5 align-middle">Email Forwarding</th>
+                <th class="no_export" class="text-nowrap px-5 align-middle">Actions</th>
             </tr>
         </thead>
         <tbody></tbody>
@@ -121,14 +121,14 @@
         </form>
     </div>
 </div>
-<div class="modal fade" id="editAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="editAirportsModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <div class="d-flex align-items-center">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="editAirportTitle">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="editAirportsTitle">
                         Add Airport Number
                     </h5>
                 </div>
@@ -137,8 +137,9 @@
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <form id="updateAirportForm" action="{{ route('admin.airport.updateAirport') }}">
-                <div class="modal-body py-2" id="editAirportFormBody">
+            <form id="updateAirportsForm" method="POST" action="{{ route('admin.airport.updateAirport') }}">
+                @csrf
+                <div class="modal-body py-2" id="editAirportsFormBody">
 
                 </div>
                 <div class="modal-footer pt-0">
@@ -167,6 +168,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_airports').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 buttons: [{
@@ -432,28 +440,28 @@
                 }
             });
             // document.querySelectorAll(".licenseApprovalBtn").forEach(button => {
-                $(document).on('click', '.licenseApprovalBtn', function() {
-                    let iataCode = this.getAttribute("data-iata");
-                    if (iataCode) {
-                        let redirectUrl =
-                            `/admin/licence-approval?selected_airport=${iataCode}`;
-                        window.open(redirectUrl, "_blank"); // Opens in a new tab
-                    }
+            $(document).on('click', '.licenseApprovalBtn', function() {
+                let iataCode = this.getAttribute("data-iata");
+                if (iataCode) {
+                    let redirectUrl =
+                        `/admin/licence-approval?selected_airport=${iataCode}`;
+                    window.open(redirectUrl, "_blank"); // Opens in a new tab
+                }
             });
-        
+
             $(document).on('click', '.editAirportBtn', function() {
                 var id = $(this).attr('data-id');
                 var title = $(this).attr('data-title');
                 var url = $(this).attr('href');
-                $('#editAirportTitle').text('Edit ' + title);
+                $('#editAirportsTitle').text('Edit ' + title);
                 $.ajax({
                     url: url,
                     success: function(response) {
-                        $("#editAirportFormBody").html(response);
+                        $("#editAirportsFormBody").html(response);
                         $('[data-control="select2"]').select2({
-                            dropdownParent: "#updateAirportForm"
+                            dropdownParent: "#updateAirportsForm"
                         })
-                        $('#editAirportModal').modal('show');
+                        $('#editAirportsModal').modal('show');
                         if ($('.terminals2').length > 1) {
                             $('.removeTerminal2').css('display', 'block');
                         }
@@ -467,6 +475,5 @@
             });
 
         })
-
     </script>
 @endpush

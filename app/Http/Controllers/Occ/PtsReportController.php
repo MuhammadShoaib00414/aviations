@@ -15,7 +15,7 @@ class PtsReportController extends Controller
 {
     public function index()
     {
-       
+
         $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
         $flightno = FlightNumber::select('id', 'flight_info')->get();
         $handling = airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
@@ -26,7 +26,7 @@ class PtsReportController extends Controller
             'airlines' => $airlines,
             'flightno' => $flightno,
             'itineraries' => $itineraries,
-        ]); 
+        ]);
     }
 
     public function getPtsData(Request $request)
@@ -49,7 +49,7 @@ class PtsReportController extends Controller
                 'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
             ])->whereIn('departure_airport_id', $handlingAirportIds)
             ->whereHas('Pts');
-        
+
 
         if ($request->has('type') && !empty($request->type)) {
             $depart = $request->type;
@@ -121,6 +121,8 @@ class PtsReportController extends Controller
 
         // Now map over the results
         $flightsData = $flights->get()->map(function ($flight) {
+            $flight_number = $flight->flight_info ?? '-';
+            $flight_link = '<a href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
             $convertToMinutes = function ($delay_time) {
                 if (preg_match('/^\d{4}$/', $delay_time)) {
                     $hours = (int)substr($delay_time, 0, 2);
@@ -183,7 +185,7 @@ class PtsReportController extends Controller
             return [
                 'flight_datetime'        => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('Y-m-d') : '',
                 'departure_airport_code' => $flight->departureAirport->iata_code ?? '',
-                'flight_info'            =>  $flight->flight_info,
+                'flight_info'            => $flight_link,
                 'arrival_airport_code'   => $flight->arrivalAirport->iata_code ?? '',
 
                 'std'                    => $flight->std

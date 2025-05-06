@@ -8,14 +8,14 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
             /*label {
-                        display: inline-block;
-                        max-width: 100%;
-                        margin-bottom: 5px;
-                        text-align: end;
-                        margin-top: 0.15rem;
-                        padding-right: 8px;
-                        font-weight: 500;
-                    }*/
+                                        display: inline-block;
+                                        max-width: 100%;
+                                        margin-bottom: 5px;
+                                        text-align: end;
+                                        margin-top: 0.15rem;
+                                        padding-right: 8px;
+                                        font-weight: 500;
+                                    }*/
 
             .highlighted-row {
                 background-color: #ffff00 !important;
@@ -82,11 +82,11 @@
     <div class="card my-2">
         <form action="{{ route('occ.flight-tracker.index') }}" id="searchForm">
             <div class="card-body py-3 px-5">
-                <div class="row justify-content-center">
+                <div class="row">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col col-md-3 mx-4 mt-4 ">
-                        <label class="mb-0 w-60px" for="airline_id">Airline</label>
+                    <div class="col-lg-2 col-sm-6 me-4 mt-4 ">
+                        <label class="mb-0 ms-2 w-60px" for="airline_id">Airline</label>
                         <select name="airline_id" multiple id="airline_id" class="multiselect">
                             @if (isset($airlines) && count($airlines) > 0)
                                 @foreach ($airlines as $airline)
@@ -99,8 +99,8 @@
                         </select>
                     </div>
 
-                    <div class="col mx-4 mt-4  ">
-                        <label class="mb-0 w-60px" for="airport_id">Airport</label>
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4  ">
+                        <label class="mb-0 ms-2 w-60px" for="airport_id">Airport</label>
                         <select name="airport_id" multiple id="airport_id" class="multiselect">
                             @if (isset($airports) && count($airports) > 0)
                                 @foreach ($airports as $airport)
@@ -112,9 +112,9 @@
                         </select>
                     </div>
 
-                    <div class="col mx-4 mt-4">
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4">
                         <div>
-                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-7" for="flight_no">Flight Number</label>
+                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-9" for="flight_no">Flight Number</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 me-2" type="radio">
@@ -126,9 +126,9 @@
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4 ">
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4 ">
                         <div>
-                            <label class=" fs-7 my-0 ms-7" for="start_date">From</label>
+                            <label class=" fs-7 my-0 ms-9" for="start_date">From</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -137,8 +137,8 @@
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4   ">
-                        <label class="my-0" for="end_date">To </label>
+                    <div class="col-lg-2 col-sm-6 mx-4 mt-4   ">
+                        <label class="my-0 ms-2" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
                             value="{{ date('Y-m-d') }}">
                     </div>
@@ -402,8 +402,9 @@
 
         </ul>
         @can('Single Airline Flight History View')
-            <span class="p-2">
-                <a class="submitButton submitButton-green mt-0 w-100px pt-3 ps-3" href="{{ url('Flight-History') }}">
+            <span class="p-2 pe-0">
+                <a class="submitButton submitButton-green me-0 mt-0 w-95px pt-3 px-2 text-center"
+                    href="{{ url('Flight-History') }}">
                     Flight History
                 </a>
             </span>
@@ -428,20 +429,17 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="copy" id="flight_arrival_copy">Copy to
-                                    clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="excel" id="flight_arrival_excel">Export as
-                                    Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="csv" id="flight_arrival_csv">Export as
-                                    CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="pdf" id="flight_arrival_pdf">Export as
-                                    PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                             </div>
                         </div>
                     </div>
@@ -505,20 +503,17 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="copy" id="flight_arrival_copy">Copy to
-                                    clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="excel" id="flight_arrival_excel">Export as
-                                    Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="csv" id="flight_arrival_csv">Export as
-                                    CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a class="menu-link px-3" data-kt-export="pdf" id="flight_arrival_pdf">Export as
-                                    PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
                             </div>
                         </div>
                     </div>
@@ -1488,6 +1483,49 @@
                                 fixedColumns: {
                                     leftColumns: 2,
                                 },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#all_flights').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                },
+                                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Flights",
+                        filename: 'Flights' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Flights"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Flights",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                                 processing: true,
                                 searching: true,
                                 paging: true,
@@ -1500,7 +1538,25 @@
                                 fixedHeader: true,
                                 columns: flightColumns
                             });
+                            // Export to CSV
+                            $('.exportCsv').on('click', function() {
+                                table_1.button('.buttons-csv').trigger(); // Trigger CSV export
+                            });
 
+                            // Export to Excel
+                            $('.exportExcel').on('click', function() {
+                                table_1.button('.buttons-excel').trigger(); // Trigger Excel export
+                            });
+
+                            // Export to PDF
+                            $('.exportPdf').on('click', function() {
+                                table_1.button('.buttons-pdf').trigger(); // Trigger PDF export
+                            });
+
+                            // Trigger Copy to Clipboard
+                            $('.copyToClipboard').on('click', function() {
+                                table_1.button('.buttons-copy').trigger();
+                            });
                             $('#searchFlights').on('keyup', function() {
                                 table_1.search($('#searchFlights').val()).draw();
                             });
@@ -1548,6 +1604,13 @@
                             fixedColumns: {
                                 leftColumns: 2,
                             },
+                            initComplete: function() {
+                                const $tableWrapper = $('#flightMessages').closest(
+                                    '.dataTables_wrapper');
+                                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                    .first(); // Use first to avoid multiple matches
+                                enableHorizontalScrollOnDrag($scrollBody);
+                            },
                             processing: true,
                             searching: true,
                             paging: true,
@@ -1556,6 +1619,42 @@
                                 [10, 25, 50, 100, 500, -1],
                                 [10, 25, 50, 100, 500, "All"]
                             ],
+                            buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Flight-Messages",
+                        filename: 'Flight-Messages_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Flight-Messages"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Flight-Messages",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                             dom: 'lfrtip',
                             fixedHeader: true,
                             columns: [{
@@ -1682,6 +1781,26 @@
                                 }
                             }
                         });
+
+            // Export to CSV
+            $('.exportCsv2').on('click', function() {
+                table.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcel2').on('click', function() {
+                table.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdf2').on('click', function() {
+                table.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard2').on('click', function() {
+                table.button('.buttons-copy').trigger();
+            });
                         $('#searchMessages').on('keyup', function() {
                             table.search($('#searchMessages').val()).draw();
                         });

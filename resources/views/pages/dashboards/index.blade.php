@@ -6,8 +6,15 @@
         {{ Breadcrumbs::render('dashboard') }}
     @endsection
     <style>
-        #kt_app_toolbar.app-toolbar.py-4{
+        #kt_app_toolbar.app-toolbar.py-4 {
             padding-left: 1.75rem;
+        }
+
+        .textWrap {
+            white-space: nowrap;
+            width: 95%;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
     </style>
     <script>
@@ -23,11 +30,11 @@
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
     <div class="card-toolbar justify-content-end d-flex px-8 pb-6">
-        <input class="border-0 bg-light fs-8 cursor-pointer" placeholder="Pick date rage" id="kt_daterangepicker_4"/>
+        <input class="border-0 bg-light fs-8 cursor-pointer" placeholder="Pick date rage" id="kt_daterangepicker_4" />
 
-        <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span
-                class="path2"></span><span class="path3"></span><span class="path4"></span><span
-                class="path5"></span><span class="path6"></span></i>
+        <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span class="path2"></span><span
+                class="path3"></span><span class="path4"></span><span class="path5"></span><span
+                class="path6"></span></i>
 
     </div>
     <div class="row g-5 g-xl-3 pb-10 ps-5">
@@ -56,161 +63,120 @@
 
                 <!--begin::Body-->
                 <div class="card-body px-5 py-1">
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Aircraft and airport employees are
-                            trained
-                            on security and safety issues, as well as crisis handling procedures.</a>
-                        <!--end::Section-->
+                    @foreach ($safetyAndSecurity as $item)
+                        <!--begin::Item-->
+                        <div class="d-flex flex-stack">
+                            <!--begin::Section-->
+                            <a href="#" class="text-dark fw-semibold fs-6 me-2">
+                                {{ $item->description }}
+                            </a>
+                            <!--end::Section-->
 
-                        <!--begin::Action-->
-                        <button type="button"
+                            <!--begin::Action-->
+                            <a href="{{ url('/Safety') }}" target="_blank"
                                 class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></button>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Aircrafts are equipped with emergency
-                            exit
-                            way and procedures for passengers.</a>
-                        <!--end::Section-->
-
-                        <!--begin::Action-->
-                        <button type="button"
-                                class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></button>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Non-passengers need to obtain a gate
-                            pass
-                            and face security checking to enter the secure area of the airport.</a>
-                        <!--end::Section-->
-
-                        <!--begin::Action-->
-                        <button type="button"
-                                class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></button>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-                </div>
-                <!--end: Card Body-->
-            </div>
-            <!--end::Table widget 14-->
-        </div>
-        <!--end::Col-->
-        <!--begin::Col-->
-        <div class="col-xl-4 mb-md-2 mb-xl-4" id="read_sign">
-            <!--begin::Card widget 17-->
-            <div class="card card-flush  h-md-100">
-                <!--begin::Header-->
-                <div class="card-header pt-5 px-5">
-                    <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-gray-900">Read & Sign</span>
-                        <span class="text-gray-500 mt-1 fw-semibold fs-6">{{ $read_and_sign_count }} Docs Pending</span>
-                    </h3>
-                    {{--                    <div class="card-toolbar bg-light d-flex px-1">--}}
-                    {{--                        <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4" />--}}
-
-                    {{--                        <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span--}}
-                    {{--                                class="path2"></span><span class="path3"></span><span class="path4"></span><span--}}
-                    {{--                                class="path5"></span><span class="path6"></span></i>--}}
-
-                    {{--                    </div>--}}
-                    <!--end::Toolbar-->
-                </div>
-                <!--end::Header-->
-                <!--begin::Body-->
-                <div class="card-body py-0 px-4 max-height-scrool" id="readAndSignContainer">
-
-                </div>
-
-                <!--end::Body-->
-            </div>
-            <!--end::Card widget 17-->
-        </div>
-        <!--end::Col-->
-        <!--begin::Col-->
-        <div class="col-xl-4 mb-md-2 mb-xl-4" id="license_approval">
-            <!--begin::Chart widget 24-->
-            <div class="card card-flush h-md-100">
-                <!--begin::Header-->
-                <div class="card-header pb-0 pt-0 px-5">
-                    <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark">License / Approval</span>
-                    </h3>
-                    <!--end::Title-->
-                </div>
-                <!--end::Header-->
-                <!--begin::Body-->
-                <div class="card-body pt-0 pb-0 max-height-scrool px-5">
-                    <!--begin::Header-->
-                    <div class="d-flex justify-content-between align-item-center">
-                        <!--begin::Section-->
-                        <a class="text-center text-dark fw-bold fs-6 me-2 w-200px">Title</a>
-                        {{-- <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a> --}}
-                        <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DEX</a>
-                        <!--end::Section-->
-                    </div>
-                    <!--end::Header-->
-
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    @if ($licenceAproval && $licenceAproval->isNotEmpty())
-                        @foreach ($licenceAproval as $license)
-                            <!--begin::Item-->
-                            <div class="d-flex justify-content-between align-item-center">
-                                <a class="text-dark fw-bold fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
-                                {{-- <a
-                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
-                                <a
-                                    class="text-dark fw-bold fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
-                            </div>
-                            <!--end::Item-->
-
-                            <!--begin::Separator-->
-                            <div class="separator separator-dashed my-3"></div>
-                            <!--end::Separator-->
-                        @endforeach
-                    @else
-                        <!-- Display message if no records are available -->
-                        <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
+                                <i class="ki-duotone ki-exit-right-corner fs-2">
+                                    <span class="path1"></span><span class="path2"></span>
+                                </i>
+                            </a>
+                            <!--end::Action-->
                         </div>
-                    @endif
+                        <!--end::Item-->
+
+                        <!--begin::Separator-->
+                        <div class="separator separator-dashed my-3"></div>
+                        <!--end::Separator-->
+                    @endforeach
                 </div>
 
-                <!--end::Body-->
+                <!--end::Item-->
             </div>
-            <!--end::Chart widget 24-->
+            <!--end: Card Body-->
         </div>
-        <!--end::Col-->
+        <!--end::Table widget 14-->
     </div>
-    <!--end::Row-->
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-xl-4 mb-md-2 mb-xl-4" id="read_sign">
+        <!--begin::Card widget 17-->
+        <div class="card card-flush  h-md-100">
+            <!--begin::Header-->
+            <div class="card-header pt-7 px-5">
+                <!--begin::Title-->
+                <h3 class="d-flex align-items-center justify-content-between w-100">
+                    <span class="card-label fw-bold text-gray-900">Read & Sign</span>
+                    <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignDateRange"> </span>
+                </h3>
+                <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignCount"> </span>
+
+            </div>
+            <!--end::Header-->
+            <!--begin::Body-->
+            <div class="card-body py-0 px-4 max-height-scrool" id="readAndSignContainer">
+
+            </div>
+
+            <!--end::Body-->
+        </div>
+        <!--end::Card widget 17-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-xl-4 mb-md-2 mb-xl-4" id="license_approval">
+        <!--begin::Chart widget 24-->
+        <div class="card card-flush h-md-100">
+            <!--begin::Header-->
+            <div class="card-header pb-0 pt-0 px-5">
+                <!--begin::Title-->
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bold text-dark">License / Approval</span>
+                </h3>
+                <!--end::Title-->
+            </div>
+            <!--end::Header-->
+            <!--begin::Body-->
+            <div class="card-body pt-0 pb-0 max-height-scrool px-5">
+                <!--begin::Header-->
+                <div class="d-flex justify-content-between align-item-center">
+                    <!--begin::Section-->
+                    <a class="text-center text-dark fw-bold fs-6 me-2 w-200px">Title</a>
+                    {{-- <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a> --}}
+                    <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DEX</a>
+                    <!--end::Section-->
+                </div>
+                <!--end::Header-->
+
+                <!--begin::Separator-->
+                <div class="separator separator-dashed my-3"></div>
+                <!--end::Separator-->
+                @if ($licenceAproval && $licenceAproval->isNotEmpty())
+                    @foreach ($licenceAproval as $license)
+                        <!--begin::Item-->
+                        <div class="d-flex justify-content-between align-item-center">
+                            <a class="text-dark fw-bold fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
+                            {{-- <a
+                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
+                            <a
+                                class="text-dark fw-bold fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
+                        </div>
+                        <!--end::Item-->
+
+                        <!--begin::Separator-->
+                        <div class="separator separator-dashed my-3"></div>
+                        <!--end::Separator-->
+                    @endforeach
+                @else
+                    <!-- Display message if no records are available -->
+                    <div class="d-flex justify-content-center">
+                        <span class="text-dark fw-bold fs-6">No records available</span>
+                    </div>
+                @endif
+            </div>
+
+            <!--end::Body-->
+        </div>
+        <!--end::Chart widget 24-->
+    </div>
     <!--begin::Row-->
     <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
@@ -223,87 +189,7 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="attendence">
             <!--begin::List widget 26-->
-            <div class="card card-flush h-lg-100 h-100">
-                <!--begin::Header-->
-                <div class="card-header px-5 align-items-center">
-                    <!--begin::Title-->
-                    <h3 class="card-title text-gray-800 fw-bold">Attendence</h3>
 
-                </div>
-                <!--end::Header-->
-                <!--begin::Body-->
-                <div class="card-body pt-0 px-3 max-height-scrool">
-                    <table class="table p-2 border-0">
-                        <thead>
-                            <th class="fw-bold text-center px-2 pt-0">
-                                Date
-                            </th>
-                        <th class="fw-bold text-center px-2 pt-0">
-                            IN
-                        </th>
-                        <th class="fw-bold text-center px-2 pt-0">
-                            OUT
-                        </th>
-                        <th class="fw-bold text-center px-2 pt-0">
-                            Total
-                        </th>
-                        </thead>
-                        <tbody>
-                        @if ($attendances && $attendances->isNotEmpty())
-                            <!-- Loop through attendance records -->
-                            @foreach ($attendances as $attendance)
-
-                                @php
-                                    // Extract time from datetime (HH:MM format)
-                                    $timeIn = \Carbon\Carbon::parse($attendance->time_in)->format('H:i');
-                                    $timeOut = $attendance->time_out ? \Carbon\Carbon::parse($attendance->time_out)->format('H:i') : '--';
-
-                                    // Calculate the total time worked
-                                    if ($attendance->time_out) {
-                                        $timeInCarbon = \Carbon\Carbon::parse($attendance->time_in);
-                                        $timeOutCarbon = \Carbon\Carbon::parse($attendance->time_out);
-                                        $diffInMinutes = $timeOutCarbon->diffInMinutes($timeInCarbon);
-
-                                        $hours = floor($diffInMinutes / 60);
-                                        $minutes = $diffInMinutes % 60;
-                                        $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
-                                    } else {
-                                        $totalTime = '--'; // Display "--" if no checkout
-                                    }
-                                @endphp
-                                <tr>
-                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                        {{ $attendance->date }}
-                                    </td>
-                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                        {{ $timeIn }}
-                                    </td>
-                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                        {{ $timeOut }}
-                                    </td>
-                                    <td class="px-2 border-top border-dark border-opacity-25 text-center">
-                                        {{ $totalTime }}
-                                    </td>
-                                </tr>
-                                {{-- <tr>
-                                    <td>
-
-                                        <div class="separator separator-dashed my-3"></div>
-                                    </td>
-                                </tr> --}}
-                            @endforeach
-                        @else
-                            <!-- Display message if no records are available -->
-                            <div class="d-flex justify-content-center">
-                                <span class="text-dark fw-bold fs-6">No records available</span>
-                            </div>
-                        @endif
-                        </tbody>
-                    </table>
-                </div>
-
-                <!--end::Body-->
-            </div>
             <!--end::LIst widget 26-->
         </div>
         <!--end::Col-->
@@ -313,7 +199,7 @@
     <!--begin::Row-->
     <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="otpByAirline">
         <!--begin::Col-->
-{{--        @include('pages.dashboards.partials.otp_by_airline')--}}
+        {{--        @include('pages.dashboards.partials.otp_by_airline') --}}
         <!--end::Col-->
 
 
@@ -322,24 +208,43 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush h-md-100 mb-5 mb-xl-10">
             <!--begin::Header-->
-            <div class="card-header px-6 pt-0">
-                <h3 class="card-title align-items-start flex-column">
-                    <span class="card-label fw-bold text-gray-900">Total Searched Flights</span>
-                    <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
+            <div class="card-header px-5 pt-7">
+                <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
+                    <p class="card-label fw-bold text-gray-900">Total Flights</p>
+                    <p class="text-gray-500 mt-1 fw-semibold fs-6">01-Mar-2025 - 31-Mar-2025</p>
                 </h3>
+                <div class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
+                    <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
+                    <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
+                        <li class="nav-item-inner" role="presentation">
+                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
+                                class="active" tabindex="-1"> <button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
+                                </button>
+                            </a>
+                        </li>
+                        <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
+                            <a role="tab" aria-selected="true" href="#" data-bs-toggle="tab" class=""
+                                tabindex="-1"><button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                                </button>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
             <!--end::Header-->
             <!--begin::Body-->
             <div class="card-body pt-0 px-3">
 
                 <!-- Nav tabs -->
-                <ul class="nav d-flex justify-content-between mb-3 mx-1">
+                <ul class="nav d-flex justify-content-between mb-3 mx-2">
                     <!--begin::Item-->
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                         <!--begin::Link-->
                         <a class="nav-link btn flex-center  btn-color-gray-600 rounded-2 p-1 active"
-                           data-bs-toggle="tab" id="fltDelayTab1" href="#fltDelayTab" role="tab"
-                           aria-selected="true">
+                            data-bs-toggle="tab" id="fltDelayTab1" href="#fltDelayTab" role="tab"
+                            aria-selected="true">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
                                 <span class="card-label fw-bold text-dark">322/2736</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Flights Delay</span>
@@ -352,8 +257,8 @@
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                         <!--begin::Link-->
                         <a class="nav-link btn flex-center  btn-color-gray-600 rounded-2 p-1" data-bs-toggle="tab"
-                           id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
-                           aria-selected="false">
+                            id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
+                            aria-selected="false">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
                                 <span class="card-label fw-bold text-dark">23 min</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Average Delay Time</span>
@@ -366,8 +271,8 @@
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                         <!--begin::Link-->
                         <a class="nav-link btn flex-center text-center btn-color-gray-600 rounded-2 p-1"
-                           data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
-                           aria-selected="false" tabindex="-1">
+                            data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
+                            aria-selected="false" tabindex="-1">
                             <h3 class=" card-title align-items-start flex-column fs-6">
                                 <span class="card-label fw-bold text-dark">82.8%</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">On Schedule %</span>
@@ -380,7 +285,7 @@
                 <!-- Tab panes -->
                 <div class="tab-content">
                     <div class="tab-pane fade active show" id="fltDelayTab">
-                        <div class="row align-items-center mx-0 w-100">
+                        <div class="row align-items-center mx-2 w-100">
                             <!--begin::Col-->
                             <div class="col-6 px-0">
                                 <!--begin::Labels-->
@@ -389,7 +294,7 @@
                                     <div class="d-flex fs-6 fw-semibold align-items-center">
                                         <!--begin::Bullet-->
                                         <div class="bullet bg-green me-3"
-                                             style="border-radius: 3px;width: 12px;height: 12px"></div>
+                                            style="border-radius: 3px;width: 12px;height: 12px"></div>
                                         <!--end::Bullet-->
 
                                         <!--begin::Label-->
@@ -406,7 +311,7 @@
                                     <div class="d-flex fs-6 fw-semibold align-items-center my-4">
                                         <!--begin::Bullet-->
                                         <div class="bullet bg-blue me-3"
-                                             style="border-radius: 3px;width: 12px;height: 12px"></div>
+                                            style="border-radius: 3px;width: 12px;height: 12px"></div>
                                         <!--end::Bullet-->
 
                                         <!--begin::Label-->
@@ -423,7 +328,7 @@
                                     <div class="d-flex fs-6 fw-semibold align-items-center">
                                         <!--begin::Bullet-->
                                         <div class="bullet me-3"
-                                             style="border-radius: 3px;background-color: #E4E6EF;width: 12px;height: 12px">
+                                            style="border-radius: 3px;background-color: #E4E6EF;width: 12px;height: 12px">
                                         </div>
                                         <!--end::Bullet-->
 
@@ -445,7 +350,7 @@
                             <div class="col-6 d-flex justify-content-end ps-0 pe-10">
                                 <!--begin::Chart-->
                                 <div id="kt_card_widget_19_chart" class="min-h-auto h-150px w-150px"
-                                     data-kt-size="150" data-kt-line="25">
+                                    data-kt-size="150" data-kt-line="25">
                                 </div>
                                 <!--end::Chart-->
                             </div>
@@ -508,145 +413,122 @@
 
                 <!--begin::Body-->
                 <div class="card-body pt-0 max-height-scrool px-5">
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 w-30px">1.</a>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2 w-100px">01 JAN, 2024</a> --}}
-                        <div class="d-flex flex-column">
-                            <div class="d-flex">
-                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
-                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
-                                </span>
+                    @foreach ($announcements as $key => $announcement)
+                        <!--begin::Item-->
+                        <div class="d-flex align-items-center">
+                            <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
+                            <div class="w-40px ms-2">
+                                <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
+                                    height="40px">
                             </div>
-                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
-                                adipisicing elit.
-                            </a>
-                        </div>
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6  w-30px">2.</a>
-                        <div class="d-flex flex-column">
-                            <div class="d-flex">
-                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
-                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
-                                </span>
-                            </div>
-                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
-                                adipisicing elit.
-                            </a>
-                        </div>
+                            <div class="d-flex flex-column w-xxl-225px w-lg-200px ms-xxl-4 ms-lg-2">
+                                <div class="d-flex">
+                                    <a href="{{ route('announcement.detail',\Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
+                                    <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
+                                        {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
+                                    </span>
+                                </div>
 
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6  w-30px">3.</a>
-                        <div class="d-flex flex-column">
-                            <div class="d-flex">
-                                <a class="text-dark fw-bold fs-5 me-2 ">Title </a>
-                                <span class="text-gray-600 fw-semibold w-100 mt-1 pe-3 text-end">06:30
-                                </span>
+                                <a class="text-dark fw-semibold fs-6 me-2 textWrap">
+                                    {{ $announcement->announcement }}
+                                </a>
                             </div>
-                            <a class="text-dark fw-semibold fs-6 me-2 w-250px">Lorem, ipsum dolor sit amet consect
-                                adipisicing elit.
-                            </a>
                         </div>
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
+                        <!--end::Item-->
 
-                    <!--end::Item-->
+                        <!--begin::Separator-->
+                        <div class="separator separator-dashed my-3"></div>
+                        <!--end::Separator-->
+                    @endforeach
+                </div>
+                <div class="card-footer py-4">
+                    <div class="d-flex justify-content-center">
+                        <a href="{{ route('announcement.dashboard') }}" target="_blank">
+                            <button class="submitButton submitButton-info">View All</button>
+                        </a>
+                    </div>
                 </div>
                 <!--end::Body-->
+
+                <!--end::Item-->
             </div>
-
+            <!--end::Body-->
         </div>
-        <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 " id="quick_links">
-            <!--begin::Chart Widget 35-->
-            <div class="card card-flush  h-md-100 ">
-                <!--begin::Header-->
-                <div class="card-header px-5 pt-0">
-                    <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark me-0">Quick Links</span>
-                        {{-- <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span> --}}
-                    </h3>
-                    <!--end::Title-->
-                </div>
-                <!--end::Header-->
-                <div class="card-body px-5 py-1 max-height-scrool">
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="#" class="text-primary fw-semibold fs-6 me-2">Access Emails</a>
-                        <!--end::Section-->
-
-                        <!--begin::Action-->
-                        <button type="button"
-                                class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></button>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="#" class="text-primary fw-semibold fs-6 me-2">Instagram Followers</a>
-                        <!--end::Section-->
-
-                        <!--begin::Action-->
-                        <button type="button"
-                                class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></button>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="#" class="text-primary fw-semibold fs-6 me-2">Google Ads CPC</a>
-                        <!--end::Section-->
-
-                        <!--begin::Action-->
-                        <button type="button"
-                                class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></button>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-
-
-                </div>
-            </div>
-            <!--end::Chart Widget 35-->
-        </div>
-        <!--end::Col-->
 
     </div>
-    <!--end::Row-->
+    <!--begin::Col-->
+    <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 " id="quick_links">
+        <!--begin::Chart Widget 35-->
+        <div class="card card-flush  h-md-100 ">
+            <!--begin::Header-->
+            <div class="card-header px-5 pt-0">
+                <!--begin::Title-->
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bold text-dark me-0">Quick Links</span>
+                    {{-- <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span> --}}
+                </h3>
+                <!--end::Title-->
+            </div>
+            <!--end::Header-->
+            <div class="card-body px-5 py-1 max-height-scrool">
+                <!--begin::Item-->
+                <div class="d-flex flex-stack">
+                    <!--begin::Section-->
+                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Access Emails</a>
+                    <!--end::Section-->
+
+                    <!--begin::Action-->
+                    <button type="button"
+                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                class="path2"></span></i></button>
+                    <!--end::Action-->
+                </div>
+                <!--end::Item-->
+
+                <!--begin::Separator-->
+                <div class="separator separator-dashed my-3"></div>
+                <!--end::Separator-->
+
+                <!--begin::Item-->
+                <div class="d-flex flex-stack">
+                    <!--begin::Section-->
+                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Instagram Followers</a>
+                    <!--end::Section-->
+
+                    <!--begin::Action-->
+                    <button type="button"
+                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                class="path2"></span></i></button>
+                    <!--end::Action-->
+                </div>
+                <!--end::Item-->
+
+                <!--begin::Separator-->
+                <div class="separator separator-dashed my-3"></div>
+                <!--end::Separator-->
+
+                <!--begin::Item-->
+                <div class="d-flex flex-stack">
+                    <!--begin::Section-->
+                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Google Ads CPC</a>
+                    <!--end::Section-->
+
+                    <!--begin::Action-->
+                    <button type="button"
+                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                class="path2"></span></i></button>
+                    <!--end::Action-->
+                </div>
+                <!--end::Item-->
+
+
+            </div>
+        </div>
+        <!--end::Chart Widget 35-->
+    </div>
     <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_tasks">
@@ -656,21 +538,7 @@
                 <div class="card-header px-5 pt-0">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column">
-                        <!--begin::Info-->
-                        <div class="d-flex align-items-center">
-                            <!--begin::Currency-->
-                            <span class="fs-4 fw-semibold text-gray-400 me-1 align-self-start"></span>
-                            <!--end::Currency-->
-                            <!--begin::Amount-->
                             <span class="card-label fw-bold text-dark me-0">Today Tasks</span>
-                            <!--end::Amount-->
-                            <!--begin::Badge-->
-
-                            <!--end::Badge-->
-                        </div>
-                        <!--end::Info-->
-                        <!--begin::Subtitle-->
-                        <!--end::Subtitle-->
                     </div>
                     <!--end::Title-->
                 </div>
@@ -697,9 +565,9 @@
                             <a class="text-dark fw-bold fs-6 me-2 w-200px">Loading and unloading bags</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
+                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
                                     <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0"/>
+                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
                                 </svg>27 DEC 2023
                             </span>
                         </div>
@@ -717,9 +585,9 @@
                             <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers through security</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
+                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
                                     <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0"/>
+                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
                                 </svg>27 DEC 2023
                             </span>
                         </div>
@@ -737,9 +605,9 @@
                             <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers to departure gates</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
+                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
                                     <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0"/>
+                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
                                 </svg>27 DEC 2023
                             </span>
                         </div>
@@ -755,9 +623,9 @@
                             <a class="text-dark fw-bold fs-6 me-2 w-200px">Loading and unloading bags</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
+                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
                                     <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0"/>
+                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
                                 </svg>27 DEC 2023
                             </span>
                         </div>
@@ -782,9 +650,8 @@
                     <!--begin::Title-->
                     <h3 class="card-title text-gray-800 fw-bold">My Leaves</h3>
                     <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton"
-                            data-size="lg" data-bs-toggle="modal" data-bs-target="#applyLeave"
-                            data-bs-toggle="tooltip" data-bs-original-title="{{ __('Apply for Leave') }}"
-                            style="width: 10rem">
+                        data-size="lg" data-bs-toggle="modal" data-bs-target="#applyLeave" data-bs-toggle="tooltip"
+                        data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">
                         Apply For Leave
                     </button>
                     <!--end::Title-->
@@ -806,10 +673,10 @@
                         @foreach ($leaves as $leave)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
+                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
+                                    {{ $leave->leaveType?->title ?? ' ' }}</a>
                                 <a href="#"
-                                   class="text-dark text-center w-75px fw-semibold fs-6 me-2"> {{ $leave->leaveType?->title ?? ' ' }}</a>
-                                <a href="#"
-                                   class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days  ?? ''}}</a>
+                                    class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days ?? '' }}</a>
                                 <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
                                     @if ($leave->status == 'Approved')
                                         <td>{{ $leave->total_leave_days }}</td>
@@ -817,13 +684,13 @@
                                         <td>0</td>
                                     @endif
                                 </a>
-                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
+                                {{-- <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
                                     @if ($leave->status == 'Approved')
                                         {{ $leave->leaveType->days - $leave->total_leave_days }}
                                     @else
                                         {{ $leave->leaveType->days ?? 0 }}
                                     @endif
-                                </a>
+                                </a> --}}
 
                             </div>
                             <!--end::Item-->
@@ -874,8 +741,8 @@
                         <li class="nav-item p-0 ms-0 h-45px" role="presentation">
                             <!--begin::Date-->
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
-                               data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_1" aria-selected="false"
-                               tabindex="-1" role="tab">
+                                data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_1" aria-selected="false"
+                                tabindex="-1" role="tab">
                                 <span class="fs-7 fw-bold text-dark">Tu</span>
                                 <span class="fs-6 fw-bold text-dark">23</span>
                             </a>
@@ -886,8 +753,8 @@
                         <li class="nav-item p-0 ms-0 h-45px" role="presentation">
                             <!--begin::Date-->
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
-                               data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
-                               tabindex="-1" role="tab">
+                                data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
+                                tabindex="-1" role="tab">
                                 <span class="fs-7 fw-bold text-dark">Tu</span>
                                 <span class="fs-6 fw-bold text-dark">23</span>
                             </a>
@@ -898,8 +765,8 @@
                         <li class="nav-item p-0 ms-0 h-45px" role="presentation">
                             <!--begin::Date-->
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  active"
-                               data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_3" aria-selected="true"
-                               role="tab">
+                                data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_3" aria-selected="true"
+                                role="tab">
                                 <span class="fs-7 fw-bold text-dark">Su</span>
                                 <span class="fs-6 fw-bold text-dark">22</span>
                             </a>
@@ -910,8 +777,8 @@
                         <li class="nav-item p-0 ms-0 h-45px" role="presentation">
                             <!--begin::Date-->
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
-                               data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
-                               tabindex="-1" role="tab">
+                                data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
+                                tabindex="-1" role="tab">
                                 <span class="fs-7 fw-bold text-dark">Tu</span>
                                 <span class="fs-6 fw-bold text-dark">23</span>
                             </a>
@@ -922,8 +789,8 @@
                         <li class="nav-item p-0 ms-0 h-45px" role="presentation">
                             <!--begin::Date-->
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
-                               data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_5" aria-selected="false"
-                               tabindex="-1" role="tab">
+                                data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_5" aria-selected="false"
+                                tabindex="-1" role="tab">
                                 <span class="fs-7 fw-bold text-dark">Tu</span>
                                 <span class="fs-6 fw-bold text-dark">24</span>
                             </a>
@@ -942,7 +809,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-success"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-success"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -966,7 +833,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -975,7 +842,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -999,7 +866,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1008,7 +875,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1032,7 +899,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1045,7 +912,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1069,7 +936,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1078,7 +945,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1102,7 +969,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1111,7 +978,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-success"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-success"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1135,7 +1002,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1143,13 +1010,13 @@
                         <!--end::Tap pane-->
                         <!--begin::Tap pane-->
                         <div class="tab-pane fade show active" id="kt_timeline_widget_3_tab_content_3"
-                             role="tabpanel">
+                            role="tabpanel">
 
                             <!--begin::Wrapper-->
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-primary"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-primary"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1173,7 +1040,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1182,7 +1049,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1206,7 +1073,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1215,7 +1082,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1239,7 +1106,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1252,7 +1119,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1276,7 +1143,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1285,7 +1152,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1309,7 +1176,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1318,7 +1185,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-success"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-success"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1342,7 +1209,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1355,7 +1222,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-danger"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-danger"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1379,7 +1246,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1388,7 +1255,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-warning"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1412,7 +1279,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1421,7 +1288,7 @@
                             <div class="d-flex align-items-center mb-6">
                                 <!--begin::Bullet-->
                                 <span data-kt-element="bullet"
-                                      class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
+                                    class="bullet bullet-vertical d-flex align-items-center min-h-55px mh-100 me-4 bg-info"></span>
                                 <!--end::Bullet-->
 
                                 <!--begin::Info-->
@@ -1445,7 +1312,7 @@
 
                                 <!--begin::Action-->
                                 <a href="#" class="btn btn-sm btn-success px-2 py-2" data-bs-toggle="modal"
-                                   data-bs-target="#kt_modal_create_project">View</a>
+                                    data-bs-target="#kt_modal_create_project">View</a>
                                 <!--end::Action-->
                             </div>
                             <!--end::Wrapper-->
@@ -1458,10 +1325,10 @@
                     <!--begin::Action-->
                     <div class="float-end d-none">
                         <a href="#" class="btn btn-sm btn-light me-2" data-bs-toggle="modal"
-                           data-bs-target="#kt_modal_create_project">Add Lesson</a>
+                            data-bs-target="#kt_modal_create_project">Add Lesson</a>
 
                         <a href="#" class="btn btn-sm btn-danger" data-bs-toggle="modal"
-                           data-bs-target="#kt_modal_create_app">Call Sick for Today</a>
+                            data-bs-target="#kt_modal_create_app">Call Sick for Today</a>
                     </div>
                     <!--end::Action-->
                 </div>
@@ -1479,18 +1346,18 @@
 
         <!--end::Col-->
         <div class="modal fade" id="applyLeave" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-             aria-hidden="true">
+            aria-hidden="true">
             <div class="modal-dialog" role="document">
+
                 {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-ligh">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                 height="35px">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Apply for Leave
                         </h5>
                         <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn"
-                                data-bs-dismiss="modal"><span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
                     <div class="modal-body py-2">
@@ -1498,18 +1365,16 @@
                             <div class="col-lg-6 col-sm-6">
                                 <input type="hidden" name="employee_id" value="{{ $employee->id }}">
                                 <input type="hidden" name="designation_id"
-                                       value="{{ $userDetail->designation_id }}">
+                                    value="{{ $userDetail->designation_id }}">
                                 <div class="form-group">
                                     {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }}
                                     <select name="leave_type_id" id="leave_type_id"
-                                            class="input rounded h-25px select">
+                                        class="input rounded h-25px select">
                                         <option value="">{{ __('Select Leave Type') }}</option>
                                         @foreach ($leavetypes as $leave)
                                             <option value="{{ $leave->id }}">{{ $leave->title }} (<p
                                                     class="float-right pr-5">
-                                                    {{ $leave->days }}
-                                                </p>)
-                                            </option>
+                                                    {{ $leave->days }}</p>)</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1518,7 +1383,7 @@
                                 <div class="form-group mb-0">
                                     {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }}
                                     <input type="file" class="input rounded h-25px" id="profile"
-                                           name="profile"/>
+                                        name="profile" />
                                 </div>
                             </div>
                         </div>
@@ -1540,8 +1405,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
-                                    <input type="text" id="total_days_show" class="input rounded h-25px"
-                                           readonly>
+                                    <input type="text" id="total_days_show" class="input rounded h-25px" readonly>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -1553,10 +1417,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal">{{ __('Close') }}</button>
-                        <input type="submit" value="{{ __('Create') }}"
-                               class="submitButton submitButton-green">
+                        <input type="submit" value="{{ __('Apply') }}" class="submitButton submitButton-green">
                     </div>
                 </div>
                 {{ Form::close() }}
@@ -1620,7 +1481,7 @@
         </div>
         <!--end::Col-->
 
-        {{--card id ko search kr lena nechy id ha wahan change kr lena        --}}
+        {{-- card id ko search kr lena nechy id ha wahan change kr lena        --}}
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="OTP">
             <!--begin::Chart widget 24-->
             @include('pages.dashboards.partials.otp')
@@ -1629,53 +1490,54 @@
     </div>
 
 
-        {{-- Time In  Model--}}
-        <div class="modal fade" id="timeInModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content bg-light">
-                    <form id="timeInForm">
-                        @csrf
-                        <div class="modal-header darkbluebg text-white px-2 py-0">
-                            <h5 class="modal-title fs-6 text-white fw-bold">
-                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                                Clock In
-                            </h5>
+    {{-- Time In  Model --}}
+    <div class="modal fade" id="timeInModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <form id="timeInForm">
+                    @csrf
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Clock In
+                        </h5>
 
-                            <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                            </button>
-                        </div>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
 
-                        <div class="modal-body py-2">
-                            <div class="row">
-                                <input type="hidden" name="time_in" id="time_in"  value="{{ date('H:i') }}">
-                                <div class="col-sm-12 my-5">
-                                    <p class="text-start">You are not clocked in!</p>
-                                    <p class="text-start">Please clock in now.</p>
-                                </div>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <input type="hidden" name="time_in" id="time_in" value="{{ date('H:i') }}">
+                            <div class="col-sm-12 my-5">
+                                <p class="text-start">You are not clocked in!</p>
+                                <p class="text-start">Please clock in now.</p>
                             </div>
                         </div>
-                        <div class="modal-footer py-2">
-                            <button type="button" id="submitTimeIn" class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-90px">
-                                Clock In <i class="fa-clock fa-regular"></i>
-                            </button>
-                        </div>
-                    </form>
-                </div>
+                    </div>
+                    <div class="modal-footer py-2">
+                        <button type="button" id="submitTimeIn"
+                            class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-90px">
+                            Clock In <i class="fa-clock fa-regular"></i>
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
-        {{-- Time Out Model --}}
+    </div>
+    {{-- Time Out Model --}}
 
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.min.js"
-            integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
-            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-
-
         // cb(start, end);
         // Initialize the date range picker
         function cb(start, end) {
@@ -1684,6 +1546,7 @@
             fetchOTPByStation(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchOTPByAirline(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchOTP(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
+            fetchAttendance(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
         }
 
         let start = moment().subtract(6, "days");
@@ -1705,7 +1568,7 @@
 
         cb(start, end);
 
-        // AJAX function to fetch filtered records
+        // Read and Sign
         function fetchReadAndSignRecords(startDate, endDate) {
             $.ajax({
                 url: '/fetch-read-and-sign-records',
@@ -1714,15 +1577,18 @@
                     start_date: startDate,
                     end_date: endDate
                 },
-                success: function (response) {
-                    $("#readAndSignContainer").html(response); // Replace the card body with new records
+                success: function(response) {
+                    $("#readAndSignCount").text(response.read_and_sign_count + ' Docs Pending');
+                    $("#readAndSignContainer").html(response.html);
+                    $("#readAndSignDateRange").text(response.start_date + ' - ' + response.end_date);
                 },
-                error: function () {
+                error: function() {
                     alert("Failed to fetch records. Please try again.");
                 }
             });
         }
 
+        // OTP by Station
         function fetchOTPByStation(startDate, endDate) {
             $.ajax({
                 url: '/otp-by-station',
@@ -1731,17 +1597,21 @@
                     start_date: startDate,
                     end_date: endDate
                 },
-                success: function (response) {
-                    $("#totalFlightsByStation").text('Total : '+response.flight_count+' Flights')
+                success: function(response) {
+                    $("#totalFlightsByStation").text('Total : ' + response.flight_count + ' Flights')
+                    $("#flightDateRange").text(response.fromDate + ' - ' + response.toDate);
 
-                    loadStationGraph('kt_charts_widget_38chart','On-Time', '--bs-green',response.onTimeData);
-                    loadStationGraph('kt_charts_widget_38chart_2','Within 30 min', '--bs-orange',response.within30MinData);
-                    loadStationGraph('kt_charts_widget_38chart_1','Within 15 min', '--bs-blue',response.within15MinData);
-                    loadStationGraph('kt_charts_widget_38chart_3','Above 1 hr','--bs-pink',response.above60MinData);
+                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData);
+                    loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response
+                        .within30MinData);
+                    loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response
+                        .within15MinData);
+                    loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response
+                        .above60MinData);
                     // $("#otpByStation").html(response);
                     // jQuery('#otpByStation').html(response);
                 },
-                error: function () {
+                error: function() {
                     alert("Failed to fetch records. Please try again.");
                 }
             });
@@ -1757,8 +1627,8 @@
                     start_date: startDate,
                     end_date: endDate
                 },
-                success: function (response) {
-                    $("#totalFlightsByOTP").text('Total : '+response.flight_count+' Flights')
+                success: function(response) {
+                    $("#totalFlightsByOTP").text('Total : ' + response.flight_count + ' Flights')
 
                     // Load the graph with response data
                     loadOTPGraph([
@@ -1768,7 +1638,7 @@
                         response.above60MinSum
                     ]);
                 },
-                error: function () {
+                error: function() {
                     alert("Failed to fetch records. Please try again.");
                 }
             });
@@ -1777,8 +1647,7 @@
 
         var stationCharts = {};
 
-        function loadStationGraph(id,name,color,data)
-        {
+        function loadStationGraph(id, name, color, data) {
             var airportLabels = @json($airportLabels);
 
             if (stationCharts[id]) {
@@ -1829,7 +1698,7 @@
                         colors: [labelColor]
                     },
                     formatter: function(val) {
-                        return val;// + "H";
+                        return val; // + "H";
                     }
                 },
                 stroke: {
@@ -1900,8 +1769,8 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function (val) {
-                            return  + val
+                        formatter: function(val) {
+                            return +val
                         }
                     }
                 },
@@ -2012,7 +1881,7 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function (val) {
+                        formatter: function(val) {
                             return val + ' Flights';
                         }
                     }
@@ -2027,34 +1896,49 @@
         }
 
 
-
-
-
-
+        // Otp By Airline
         function fetchOTPByAirline(startDate, endDate) {
             $.ajax({
                 url: '/otp-by-airline',
-                    method: 'GET',
-                   data: {
+                method: 'GET',
+                data: {
                     start_date: startDate,
-                     end_date: endDate
+                    end_date: endDate
                 },
-                 success: function (response) {
+                success: function(response) {
 
                     jQuery('#otpByAirline').html(response);
-               },
-                 error: function () {
+                },
+                error: function() {
                     alert("Failed to fetch records. Please try again.");
                 }
-             });
+            });
+        }
+
+        // Fetch Attendance
+        function fetchAttendance(startDate, endDate) {
+            $.ajax({
+                url: 'fetch-attendance',
+                method: 'GET',
+                data: {
+                    start_date: startDate,
+                    end_date: endDate
+                },
+                success: function(response) {
+
+                    jQuery('#attendence').html(response);
+                },
+                error: function() {
+                    alert("Failed to fetch records. Please try again.");
+                }
+            });
         }
     </script>
 
     <script>
-
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl);
             });
         });
@@ -2063,15 +1947,15 @@
         const $droparea = $('.file-drop-area');
         const $delete = $('.item-delete');
 
-        $fileInput.on('dragenter focus click', function () {
+        $fileInput.on('dragenter focus click', function() {
             $droparea.addClass('is-active');
         });
 
-        $fileInput.on('dragleave blur drop', function () {
+        $fileInput.on('dragleave blur drop', function() {
             $droparea.removeClass('is-active');
         });
 
-        $fileInput.on('change', function () {
+        $fileInput.on('change', function() {
             let filesCount = $(this)[0].files.length;
             let $textContainer = $(this).prev();
 
@@ -2088,7 +1972,7 @@
             }
         });
 
-        $delete.on('click', function () {
+        $delete.on('click', function() {
             $('.file-input').val(null);
             $('.file-msg').text('or drop files here');
             $('.item-delete').css('display', 'none');
@@ -2110,7 +1994,7 @@
                 'My Leaves': 'my_leaves',
                 'Calender': 'calender',
                 'Upcoming Holidays': 'upcoming_holidays',
-                'On-Time Performance (OTP)':'OTP',
+                'On-Time Performance (OTP)': 'OTP',
 
 
             };
@@ -2148,18 +2032,15 @@
             $container.empty().append($row);
         });
     </script>
-
-
-
 </x-default-layout>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
 
         $.ajax({
             url: "{{ route('hr.timein.check') }}",
             type: "GET",
-            success: function (response) {
+            success: function(response) {
                 // if (!response.time_in_exists) {
                 //     $('#timeInModal').modal('show'); // Show modal only if Time In does NOT exist
                 // }
@@ -2170,14 +2051,14 @@
                     $('#timeInModal').modal('show'); // Show modal for time out
                 }
             },
-            error: function (xhr) {
+            error: function(xhr) {
                 console.error("Error checking Time In:", xhr.responseText);
             }
         });
 
 
 
-        $("#submitTimeIn").click(function (e) {
+        $("#submitTimeIn").click(function(e) {
             e.preventDefault();
 
             let timeIn = $("#time_in").val();
@@ -2194,18 +2075,18 @@
                         _token: "{{ csrf_token() }}",
                         time_in: timeIn
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             $('#flash-message-container').html(response.flasher);
                             $('#timeInModal').modal('hide'); // Close the modal
                             location.reload(); // Reload the page
-                        }else{
+                        } else {
                             $('#flash-message-container').html(response.flasher);
                             $('#timeInModal').modal('hide');
                             button.prop("disabled", false).text("Time In");
                         }
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         alert("Error: " + xhr.responseJSON.message);
                         button.prop("disabled", false).text("Time In");
                     }
@@ -2214,6 +2095,69 @@
                 alert("Please enter Time In.");
             }
         });
+    });
+</script>
+
+<script>
+    $(document).ready(function() {
+
+
+        // Trigger change for employee_id
+        setTimeout(() => {
+            var employee_id = $('#employee_id').val();
+            if (employee_id) {
+                $('#employee_id').trigger('change');
+            }
+        }, 100);
+
+        // Set current date for datepickers
+        var now = new Date();
+        var month = (now.getMonth() + 1);
+        var day = now.getDate();
+        if (month < 10) month = "0" + month;
+        if (day < 10) day = "0" + day;
+        var today = now.getFullYear() + '-' + month + '-' + day;
+        $('.current_date').val(today);
+
+        // Initialize datetimepicker
+        $('.datetimepicker-input').datetimepicker({
+            format: 'Y-m-d', // Format adjusted for the datetimepicker library
+            timepicker: false,
+            onSelectDate: function(current_date) {
+                if ($(this).attr('id') === "start_dates") {
+                    $("#end_dates").datetimepicker("option", "minDate", current_date);
+                    calculateTotalDays();
+                } else if ($(this).attr('id') === "end_dates") {
+                    calculateTotalDays();
+                }
+            }
+        });
+
+        $('#start_dates').val(today); // Set start date to today's date
+
+        // Calculate total days function
+        function calculateTotalDays() {
+            var startDate = $('#start_dates').val();
+            var endDate = $('#end_dates').val();
+
+            if (startDate && endDate) {
+                var start = new Date(startDate);
+                var end = new Date(endDate);
+
+                if (!isNaN(start) && !isNaN(end) && end >= start) {
+                    var timeDiff = end - start;
+                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
+                    $('#total_days_show').val(daysDiff);
+                } else {
+                    $('#total_days_show').val(''); // Reset if invalid dates
+                }
+            } else {
+                $('#total_days_show').val(''); // Reset if dates are not filled
+            }
+        }
+
+        // Trigger total days calculation when dates change
+        $('#start_dates, #end_dates').on('change', calculateTotalDays);
     });
 </script>
 <style>

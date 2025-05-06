@@ -17,6 +17,7 @@
     }
 </style>
 
+
 <div class="row">
     <div class="col-xl-12">
         <div class="row">
@@ -59,11 +60,8 @@
             document.body.removeChild(link);
         }
 
-        // Ensure this function is defined globally
-        function viewDocument(url, id) {
-            window.open(url, '_blank');
-            console.log("Viewed document ID:", id);
-        }
+
+
 
         $(document).ready(function() {
             let employeeId = "{{ $employee->id }}";
@@ -128,19 +126,19 @@
                             "render": function(data, type, row) {
                                 if (row.actions) {
                                     return `
-                <td style="border: 1px solid #ddd !important;" class="text-center">
-                    <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                        <button type="button" class="editBtn viewBtn rounded-start"
-                            onclick="viewDocument('/storage/attachment/${row.actions}', '${row.read_id}')">
-                            View
-                        </button>
-                        <button type="button" class="blueBtn rounded-end"
-                            onclick="downloadReadDocument('/storage/attachment/${row.actions}')">
-                            Download
-                        </button>
-                    </div>
-                </td>
-            `;
+                                        <td style="border: 1px solid #ddd !important;" class="text-center">
+                                            <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+                                                <button type="button" class="editBtn viewBtn rounded-start"
+                                                    onclick="viewDocument('/storage/attachment/${row.actions}', '${row.read_id}')">
+                                                    View
+                                                </button>
+                                                <button type="button" class="blueBtn rounded-end"
+                                                    onclick="downloadReadDocument('/storage/attachment/${row.actions}')">
+                                                    Download
+                                                </button>
+                                            </div>
+                                        </td>
+                                    `;
                                 } else {
                                     return `<td style="border: 1px solid #ddd !important;" class="text-center">No Document Available</td>`;
                                 }
@@ -196,6 +194,9 @@
 
 
 
+
+
+
             function bindConfirmButtonEvents() {
                 $('.confirmBtn').off('click').on('click', function() {
                     let row = $(this).closest('tr');
@@ -211,8 +212,16 @@
                                 read_id: readId,
                             },
                             success: function(response) {
-                                console.log("Updated successfully", response);
-                                $('#readandsign').DataTable().ajax.reload(null, false);
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    readAndSignTable.ajax.reload(null, false);
+                                    // $('#readandsign').DataTable().ajax.reload(null, false);
+                                } else {
+                                    alert('Remove failed. Please try again.');
+                                }
+
+                                // console.log("Updated successfully", response);
+                                // $('#readandsign').DataTable().ajax.reload(null, false);
                             },
                             error: function(xhr) {
                                 console.log("Error:", xhr.responseText);
@@ -226,6 +235,31 @@
             }
 
         });
+
+
+        function viewDocument(fileUrl, readId) {
+
+            $.ajax({
+                url: '/hr/read&sign-update-last-viewed',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    read_id: readId,
+                },
+                success: function(response) {
+                    window.open(fileUrl, '_blank');
+                    $('#readAndSignTable').DataTable().ajax.reload(null, false);
+
+                },
+                error: function(xhr) {
+                    console.log("Error:", xhr.responseText);
+                    alert("Something went wrong.");
+                }
+
+            });
+
+            // location.reload();
+        }
     </script>
     <script>
         var scrollSpy = new bootstrap.ScrollSpy(document.body, {
@@ -235,21 +269,7 @@
     </script>
     {{-- <script type="text/javascript">
         // View Document
-        function viewDocument(fileUrl, readId) {
 
-            window.open(fileUrl, '_blank');
-
-            $.ajax({
-                url: '/hr/read&sign-update-last-viewed',
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    read_id: readId,
-                },
-
-            });
-            location.reload();
-        }
 
         // Download document
         function downloadReadDocument(fileUrl) {

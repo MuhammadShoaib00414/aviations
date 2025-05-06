@@ -28,7 +28,8 @@
                                     data-icao="{{ $airline->icao }}"
                                     data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                     <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}</option>
+                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -508,6 +509,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#report_table').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
@@ -580,7 +588,14 @@
                                     orderable: true
                                 }
                             ],
-
+                            initComplete: function() {
+                                const $tableWrapper = $('#report_table').closest(
+                                    '.dataTables_wrapper');
+                                const $scrollBody = $tableWrapper.find(
+                                        '.dataTables_scrollBody')
+                                    .first(); // Use first to avoid multiple matches
+                                enableHorizontalScrollOnDrag($scrollBody);
+                            }
                         });
                     },
                     error: function(error) {

@@ -13,6 +13,7 @@
                 margin-top: 0.15rem;
                 font-weight: 500;
             }
+
             .input:focus~label,
             input:valid~label,
             select:valid~label,
@@ -154,7 +155,7 @@
 
                     <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
-                            <label class=" fs-7 my-0 ms-9" for="start_date">From</label>
+                            <label class=" fs-7 mb-0 ms-9" for="start_date">From</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 me-2" type="radio">
@@ -164,7 +165,7 @@
                     </div>
 
                     <div class="col-lg-2 col-sm-6 mt-4 ps-lg-7">
-                        <label class="my-0 ps-2" for="end_date">To </label>
+                        <label class="mb-0 ps-2" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
                             value="{{ $endDate ?? date('Y-m-d') }}">
                     </div>
@@ -172,7 +173,7 @@
             </div>
 
             <div class="card-footer p-3">
-                <div class="d-flex justify-content-end pe-4">
+                <div class="d-flex justify-content-end">
                     <button type="submit"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4"
                         fdprocessedid="vg8z6f">
@@ -784,16 +785,17 @@
                 loadFlights();
 
                 var flightColumns = [{
-                    "data": null,
-        "title": "Airline",
-        className: "p-2 text-center",
-        "render": function (data) {
-            var url = "/storage/airline_img/" + data.logo;
-            var airlineUrl = "/admin/airline-list?id=" + data.id + "&mode=edit"; // Adjust as needed
+                        "data": null,
+                        "title": "Airline",
+                        className: "p-2 text-center",
+                        "render": function(data) {
+                            var url = "/storage/airline_img/" + data.logo;
+                            var airlineUrl = "/admin/airline-list?id=" + data.id +
+                                "&mode=edit"; // Adjust as needed
 
-            return '<a target="_blank" href="' + airlineUrl + '">' +
-                   '<img class="w-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
-                   '</a>';
+                            return '<a target="_blank" href="' + airlineUrl + '">' +
+                                '<img class="w-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
+                                '</a>';
                         }
                     },
                     {
@@ -962,6 +964,13 @@
                                 fixedColumns: {
                                     leftColumns: 2,
                                 },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#departure_all').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                },
                                 buttons: [{
                                         extend: 'excelHtml5',
                                         title: () => "Flight-Tracker-Departure",
@@ -1044,6 +1053,13 @@
                                 enableExport: true,
                                 fixedColumns: {
                                     leftColumns: 2,
+                                },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#arrival_all').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
                                 },
                                 processing: true,
                                 searching: true,
@@ -1128,6 +1144,13 @@
                                 enableExport: true,
                                 fixedColumns: {
                                     leftColumns: 2,
+                                },
+                                initComplete: function() {
+                                    const $tableWrapper = $('#all_flights').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
                                 },
                                 processing: true,
                                 searching: true,
@@ -1246,6 +1269,13 @@
                             fixedColumns: {
                                 leftColumns: 2,
                             },
+                            initComplete: function() {
+                                    const $tableWrapper = $('#flightMessages').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                },
                             buttons: [{
                                     extend: 'excelHtml5',
                                     title: () => "Flight-Messages",

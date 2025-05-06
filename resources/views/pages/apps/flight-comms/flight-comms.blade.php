@@ -49,8 +49,8 @@
             }
 
             /*.tab-pane {
-                                        animation: slideIn 0.5s ease-in-out;
-                                    }*/
+                                                animation: slideIn 0.5s ease-in-out;
+                                            }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -189,7 +189,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                        min-width: 315px;*/
+                                                min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -287,14 +287,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                        content: "";
-                                        position: absolute;
-                                        width: 6px;
-                                        min-height: 46px;
-                                        background-color: #0040ff;
-                                        top: 0px;
-                                        left: 0px;
-                                    }*/
+                                                content: "";
+                                                position: absolute;
+                                                width: 6px;
+                                                min-height: 46px;
+                                                background-color: #0040ff;
+                                                top: 0px;
+                                                left: 0px;
+                                            }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -668,11 +668,6 @@
                 }
             }
 
-            a.active .filterBtn {
-                background-color: #3378b9 !important;
-                color: white !important;
-            }
-
             .align-items {
                 align-items: center !important;
             }
@@ -889,8 +884,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                        overflow-y: auto;
-                                    }*/
+                                                overflow-y: auto;
+                                            }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -939,9 +934,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                        font-weight:700!important;
-                                        color: rgb(12, 175, 85)!important;
-                                    }*/
+                                                font-weight:700!important;
+                                                color: rgb(12, 175, 85)!important;
+                                            }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1116,7 +1111,7 @@
     <audio id="sendMessageBeepSound" src=""></audio>
     <div class="container-fluid">
         <div class="row justify-content-between align-items-center mt-3 ps-2">
-            <div class="col-lg-2 col-sm-6">   @php
+            <div class="col-lg-2 col-sm-6"> @php
                 $logo = \App\Models\ClientConfiguration::first();
             @endphp
                 <a href="{{ route('dashboard') }}" class="d-flex">
@@ -1171,7 +1166,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="w-100 position-relative nav nav-tabs" style="border-bottom:none;">
+                        <div class="w-100 position-relative nav nav-tabs justify-content-between" style="border-bottom:none;">
                             <a role="tab" id="all_flights" aria-selected="false" href="#AllFlightTab"
                                 data-bs-toggle="tab">
                                 <button type="button"
@@ -1197,11 +1192,19 @@
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark">Cancelled</button>
                             </a>
 
+
                             <a href="{{ route('flight-watch') }}" target="_blank">
                                 <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                     Watch</button>
                             </a>
+                            <a role="tab" id="My_flights" aria-selected="false" href="#MyFlightTab" class="d-block w-100 "
+                                data-bs-toggle="tab">
+                                <button type="button"
+                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom w-100 mt-2 fs-8 text-center d-flex justify-content-center oceanBg filterBtn text-ligt">My
+                                    Flights</button>
+                            </a>
+
                         </div>
 
                     </div>
@@ -1239,6 +1242,40 @@
                             </div>
                         </div>
                         <!-- All Flights End -->
+
+                        <!-- My Flights Begin -->
+                        <div class="tab-pane bg-color-white w-100 myFlightTab" id="MyFlightTab">
+                            <form class="w-100 position-relative py-3 px-2" autocomplete="off">
+                                <input type="text" class="py-2 w-100 px-2 rounded" id="searchMYFlight"
+                                    name="search" value="" placeholder="Search">
+                            </form>
+                            <div class="card-body p-1 " id="kt_chat_contacts_body">
+                                <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
+                                    data-kt-scroll-activate="{default: false, lg: true}"
+                                    data-kt-scroll-max-height="auto"
+                                    data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
+                                    data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
+                                    data-kt-scroll-offset="5px">
+                                    <div class="card card-flush ms-1 me-2" id="checking">
+
+                                        <div class="header-container fw-bold">
+                                            <span class="text-danger headerDate"></span>
+                                            <span class="px-2 timeNow" id="timeNow"></span>
+                                        </div>
+
+                                        <div class="card-body p-0 pt-0">
+                                            <div class="timeline timeline-5">
+                                                <div class="timeline-items">
+                                                    <table id="myFlightTable"></table>
+                                                    <p class="total-flights-heading" id="my-total-flights"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- My Flights End -->
 
                         <!-- Arrival Flights Begin -->
                         <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
@@ -1369,6 +1406,7 @@
             var depFlightsTable;
             var arrFlightsTable;
             var allFlightsTable;
+            var my_flightsFlightsTable
             var cancelledFlightsTable;
 
             var depTotalRecords = 0;
@@ -1490,6 +1528,43 @@
             }
             //ALL
 
+            //MY
+            function initializeMyDataTable(data) {
+                my_flightsTotalRecords = data.length;
+                my_flightsFlightsTable = $('#myFlightTable').DataTable({
+                    processing: true,
+                    data: data,
+                    columns: [{
+                        data: 'timeline_item',
+                        name: 'timeline_item',
+                        orderable: false,
+                        searchable: true
+                    }],
+                    paging: false,
+                    info: false,
+                    searching: true,
+                    order: [],
+                    drawCallback: function(settings) {
+                        var api = this.api();
+                        var info = api.page.info();
+                        var filteredRecords = api.rows({
+                            filter: 'applied'
+                        }).data().length;
+                        var displayMessage = filteredRecords == my_flightsTotalRecords ?
+                            `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
+                            `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${my_flightsTotalRecords} total Flights)`;
+                        $('#my-total-flights').text(displayMessage);
+                    }
+                });
+
+                $('#my-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
+
+                $('#searchMYFlight').on('keyup', function() {
+                    searchMYFlight.search($(this).val()).draw();
+                });
+            }
+            //ALL
+
             //CANCELLED
             function initializeCencelledDataTable(data) {
                 cancelledTotalRecords = data.length;
@@ -1545,6 +1620,13 @@
                 allFlightsTable.rows.add(data.all_flights);
                 var searchAllFlight = $("#searchAllFlight").val();
                 allFlightsTable.search(searchAllFlight).draw();
+
+                my_flightsTotalRecords = data.my_flights.length;
+                my_flightsFlightsTable.clear();
+                my_flightsFlightsTable.rows.add(data.my_flights);
+                var searchMYFlight = $("#searchMYFlight").val();
+                my_flightsFlightsTable.search(searchMYFlight).draw();
+
 
                 cancelledTotalRecords = data.cancelled_flights.length;
                 cancelledFlightsTable.clear();
@@ -1713,7 +1795,7 @@
                 }
                 loadFlightsInterval = setInterval(function() {
                     loadFlights(true);
-                }, 5000);
+                }, 60000);
             }
 
             function loadFlights(updateOnly = false) {
@@ -1734,6 +1816,7 @@
                             initializeDeparureDataTable(data.departure_flights);
                             initializeArrivalDataTable(data.arrival_flights);
                             initializeAllDataTable(data.all_flights);
+                            initializeMyDataTable(data.my_flights);
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
                         if (data.newMessageAlert > 0) {
@@ -1834,7 +1917,7 @@
                         // get_attach(flight_id);
                         loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
-                        }, 5000);
+                        }, 10000);
 
                     },
                     error: function() {

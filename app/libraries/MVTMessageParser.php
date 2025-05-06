@@ -206,6 +206,23 @@ class MVTMessageParser
             } elseif (preg_match('/^AD(\d{4,6})/', $line, $matches)) {
                 $data['actual_departure']           = substr($matches[1], -4);
                 $data['actual_departure_day']       = strlen($matches[1]) == 6 ? substr($matches[1], 0, 2) : '';
+            } elseif (preg_match('/^(AI\d{4,6}\/\d{2})/', $line, $matches)) {
+                $data['flight_info'] = $matches[1] ?? null;
+                $data['msg_for'] = "AI";
+                
+                if (!empty($data['flight_info'])) {
+                    $flight_day = explode('/', $data['flight_info'])[1] ?? null;
+                    if ($flight_day) {
+                        $flight_date    = checkDayValidity($flight_day);
+                        if($flight_date) {
+                            $currentUtcDate = Carbon::now('UTC');
+                            if ($flight_date->gt($currentUtcDate)) {
+                                $flight_date->subMonth();
+                            }
+                        }
+                        $data['flight_date'] = ($flight_date) ? $flight_date->toDateString() : "";
+                    }
+                }
             }
 
         }

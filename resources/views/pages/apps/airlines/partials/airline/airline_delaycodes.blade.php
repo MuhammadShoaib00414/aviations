@@ -1,6 +1,6 @@
 <style>
-    .delay .select2{
-width: 91% !important;
+    .delay .select2 {
+        width: 91% !important;
     }
 </style>
 <div class="row">
@@ -88,7 +88,7 @@ width: 91% !important;
                 <th class="px-3 align-middle text-center" scope="col">No.</th>
                 <th class="px-3" scope="col">Group</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Group (Local)</th>
-                <th class="px-3" scope="col">Airline</th>
+                {{-- <th class="px-3" scope="col">Airline</th> --}}
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Email Notification Group</th>
@@ -362,10 +362,11 @@ width: 91% !important;
     <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
     <script>
         $(document).ready(function() {
-            $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown').select2({
-                dropdownAutoWidth: true,
-                width: '100%'
-            });
+            $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown')
+                .select2({
+                    dropdownAutoWidth: true,
+                    width: '100%'
+                });
             $('#editnewGroup').prop('disabled', true);
 
             $('#editdelayCodeGroupsDropdown').change(function() {
@@ -436,6 +437,13 @@ width: 91% !important;
                                     [10, 25, 50, 100, 500, -1],
                                     [10, 25, 50, 100, 500, "All"]
                                 ],
+                                initComplete: function() {
+                                    const $tableWrapper = $('#kt_table_deley1').closest(
+                                        '.dataTables_wrapper');
+                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                        .first(); // Use first to avoid multiple matches
+                                    enableHorizontalScrollOnDrag($scrollBody);
+                                },
                                 dom: 'lfrtip',
                                 buttons: [{
                                         extend: 'excelHtml5',
@@ -520,12 +528,12 @@ width: 91% !important;
                                         name: 'group_local',
                                         class: 'text-nowrap'
                                     },
-                                    {
-                                        data: 'airline',
-                                        name: 'airline',
-                                        class: 'text-nowrap',
-                                        defaultContent: '-'
-                                    },
+                                    // {
+                                    //     data: 'airline',
+                                    //     name: 'airline',
+                                    //     class: 'text-nowrap',
+                                    //     defaultContent: '-'
+                                    // },
                                     {
                                         data: 'numeric_code',
                                         name: 'numeric_code',

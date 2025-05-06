@@ -135,6 +135,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_cancel_flights').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -305,7 +312,16 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
-                ]
+                ],
+                drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(1, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {

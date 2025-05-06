@@ -29,20 +29,20 @@
 
     <thead>
         <tr>
-            <th colspan="5"></th>
-            <th style="font-size: 16px;"><strong>Flight Handling Report (FHR)</strong></th>
+            <th colspan="15" style="font-size: 16px; text-align:center;"><strong>Flight Handling Report (FHR)</strong>
+            </th>
         </tr>
         <tr></tr>
         <tr>
-            <th></th>
             <th colspan="3"></th>
-            <th>Flight No</th>
+            <th colspan="1" style="text-align: right">Flight No:</th>
             <td><strong>{{ $flight->flight_info }}</strong></td>
-            <th>Date</th>
-            <td><strong>{{ $flight->flight_datetime ? date('d M Y', strtotime($flight->flight_datetime)) : '' }}</strong>
+            <th colspan="2" style="text-align: right">Date:</th>
+            <td colspan="2">
+                <strong>{{ $flight->flight_datetime ? date('d M Y', strtotime($flight->flight_datetime)) : '' }}</strong>
             </td>
-            <th>Airport</th>
-            <td><strong>{{ $flight->departureAirport->iata_code ?? '' }}</strong></td>
+            <th colspan="2" style="text-align: right">Airport</th>
+            <td colspan="2"><strong>{{ $flight->departureAirport->iata_code ?? '' }}</strong></td>
         </tr>
     </thead>
     <tbody>
@@ -77,11 +77,11 @@
                 <th colspan="4" style="text-align: center;"><strong>Departure</strong></th>
             @endif
             <th></th>
-            <th colspan="1"></th>
+            <th colspan="2"></th>
             {{-- FLIGHT PAX CAPACITY DETAILS START --}}
             @if ($flight->capacity_f != null)
                 <td style="text-align: center;">
-                    F
+                    <strong>F</strong>
                 </td>
             @else
                 <td></td>
@@ -89,39 +89,40 @@
 
             @if ($flight->capacity_j != null)
                 <td style="text-align: center;">
-                    J
+                    <strong>J</strong>
                 </td>
             @elseif ($flight->capacity_c != null)
                 <td style="text-align: center;">
-                    C
+                    <strong>C</strong>
                 </td>
             @else
                 <td></td>
             @endif
-
-            @if ($flight->capacity_s != null)
-                <td style="text-align: center;">
-                    S
-                </td>
-            @elseif ($flight->capacity_w != null)
-                <td style="text-align: center;">
-                    W
-                </td>
-            @else
-                <td></td>
-            @endif
-
             @if ($flight->capacity_m != null)
-                <td style="text-align: center;">M</td>
+                <td style="text-align: center;"><strong>M</strong></td>
             @elseif($flight->capacity_y != null)
-                <td style="text-align: center;">Y</td>
+                <td style="text-align: center;"><strong>Y</strong></td>
             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                <td style="text-align: center;">Y</td>
+                <td style="text-align: center;"><strong>Y</strong></td>
             @else
                 <td>
 
                 </td>
             @endif
+
+            @if ($flight->capacity_s != null)
+                <td style="text-align: center;">
+                    <strong>S</strong>
+                </td>
+            @elseif ($flight->capacity_w != null)
+                <td style="text-align: center;">
+                    <strong>W</strong>
+                </td>
+            @else
+                <td></td>
+            @endif
+
+
 
             @if (
                 !empty($flight->capacity_f) ||
@@ -132,14 +133,14 @@
                     !empty($flight->capacity_m) ||
                     !empty($flight->capacity_y))
                 <td style="text-align: center;">
-                    Total
+                    <strong>Total</strong>
                 </td>
                 <td style="text-align: center;">
-                    INF
+                    <strong>INF</strong>
                 </td>
                 @if (!empty($flight->pax_jmp_actual))
                     <td style="text-align: center;">
-                        JMP
+                        <strong>JMP</strong>
                     </td>
                 @endif
             @endif
@@ -203,7 +204,7 @@
 
 
             {{-- CONFIGURATION DETAILS START --}}
-            <th colspan="1">Configuration</th>
+            <th colspan="2">Configuration</th>
 
             {{-- CAPACITY F --}}
             @if ($flight->capacity_f != null)
@@ -221,19 +222,6 @@
                 <td style="text-align: center;">{{ $flight_details['flight']['capacity_c'] }}</td>
             @endif
 
-            {{-- CAPACITY S --}}
-            @if ($flight->capacity_s != null)
-                <td style="text-align: center;">
-                    {{ $flight_details['flight']['capacity_s'] }}
-                </td>
-                {{-- CAPACITY W --}}
-            @elseif ($flight->capacity_w != null)
-                <td style="text-align: center;">
-                    {{ $flight_details['flight']['capacity_w'] }}
-                </td>
-            @else
-                <td></td>
-            @endif
 
             {{-- CAPACITY M --}}
             @if ($flight->capacity_m != null)
@@ -252,6 +240,19 @@
             @else
                 <td>
                 </td>
+            @endif
+            {{-- CAPACITY S --}}
+            @if ($flight->capacity_s != null)
+                <td style="text-align: center;">
+                    {{ $flight_details['flight']['capacity_s'] }}
+                </td>
+                {{-- CAPACITY W --}}
+            @elseif ($flight->capacity_w != null)
+                <td style="text-align: center;">
+                    {{ $flight_details['flight']['capacity_w'] }}
+                </td>
+            @else
+                <td></td>
             @endif
             <td style="text-align: center;">
                 {{ (int) ($flight_details['flight']['capacity_f'] ?? '0') +
@@ -284,7 +285,7 @@
 
             <td></td>
             {{-- BOOKED PAX START --}}
-            <td colspan="1">Booked Pax</td>
+            <td colspan="2">Booked Pax</td>
 
             {{-- CAPACITY F --}}
 
@@ -387,7 +388,7 @@
             <td></td>
 
             {{-- ACTUAL PAX START --}}
-            <td colspan="1">Actual Pax</td>
+            <td colspan="2">Actual Pax</td>
             @if (
                 !empty($flight->capacity_f) ||
                     !empty($flight->capacity_j) ||
@@ -503,7 +504,7 @@
                     $flight_datetime = date('Y-m-d', strtotime($flight_inbound->flight_datetime));
                     $sta = $flight_inbound->sta ? date('Y-m-d', strtotime($flight_inbound->sta)) : '';
                 @endphp
-                <td >SIBT | STA</td>
+                <td>SIBT | STA</td>
                 <td>
                     @if ($flight_datetime == $sta)
                         {{ $flight_inbound->sta ? date('H:i', strtotime($flight_inbound->sta)) : '' }}
@@ -515,7 +516,7 @@
 
             {{-- STD OUTBOUND FLIGHT --}}
             @if (!empty($outbound_pairing_flight))
-                <td>SOBT  | STD</td>
+                <td>SOBT | STD</td>
                 <td>
                     @php
                         $flight_outbound = \App\Models\Admin\Flight::find($outbound_pairing_flight->flight_id);
@@ -614,7 +615,7 @@
                     $flight_datetime = date('Y-m-d', strtotime($flight_inbound->flight_datetime));
                     $ata = $flight_inbound->ata ? date('Y-m-d', strtotime($flight_inbound->ata)) : '';
                 @endphp
-                <td>AIBT  | ATA</td>
+                <td>AIBT | ATA</td>
                 <td>
                     @if ($flight_datetime == $ata)
                         {{ $flight_inbound->ata ? date('H:i', strtotime($flight_inbound->ata)) : '' }}
@@ -630,7 +631,7 @@
                 @php
                     $flight_outbound = \App\Models\Admin\Flight::find($outbound_pairing_flight->flight_id);
                 @endphp
-                <td>ATOT  | ABN</td>
+                <td>ATOT | ABN</td>
                 <td style="color: red;">
                     {{ $flight_outbound->abn ? date('H:i', strtotime($flight_outbound->abn)) : '' }}
                 </td>
@@ -724,7 +725,7 @@
                 {{-- <td style="text-align: center;">PCS</td> --}}
                 <td style="text-align: center;">WT </td>
             @endif
-            <td style="text-align: center;"> Weight</td>
+            <td style="text-align: center;"> WT</td>
 
         </tr>
 
@@ -862,10 +863,15 @@
             {{-- STAFF NAME --}}
 
             @if (!empty($sortedStaffs) && isset($sortedStaffs[0]))
-                <td colspan="1">{{ $sortedStaffs[0]['abbr'] }}</td>
+                <td colspan="1" style="vertical-align:middle; white-space:normal; word-wrap:break-word;">
+                    {{ $sortedStaffs[0]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                <td colspan="1" style="text-align: center">{{ $sortedStaffs[0]['employee_count'] }}</td>
-                    <td colspan="5">{{ $sortedStaffs[0]['employees']->implode(' , ') }}</td>
+                    <td colspan="1"
+                        style="text-align: center; vertical-align:middle; white-space:normal; word-wrap:break-word; ">
+                        {{ $sortedStaffs[0]['employee_count'] }}</td>
+                    <td colspan="6" style="vertical-align:middle; white-space:normal; word-wrap:break-word;">
+                        {{ $sortedStaffs[0]['employees']->implode(' , ') }}
+                    </td>
                 @else
                     <td colspan="9">{{ $sortedStaffs[0]['employee_count'] }}</td>
                 @endif
@@ -906,8 +912,8 @@
             @if (!empty($sortedStaffs) && isset($sortedStaffs[1]))
                 <td colspan="1">{{ $sortedStaffs[1]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                <td colspan="1" style="text-align: center">{{ $sortedStaffs[1]['employee_count'] }}</td>
-                <td colspan="5">{{ $sortedStaffs[1]['employees']->implode(' , ') }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[1]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[1]['employees']->implode(' , ') }}</td>
                 @else
                     <td colspan="9">{{ $sortedStaffs[1]['employee_count'] }}</td>
                 @endif
@@ -955,7 +961,7 @@
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[3]))
                     <td colspan="1">{{ $sortedStaffs[3]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[3]['employee_count'] }}</td>
+                        <td colspan="1" style="text-align: center">{{ $sortedStaffs[3]['employee_count'] }}</td>
                         <td colspan="5">{{ $sortedStaffs[3]['employees']->implode(' , ') }}</td>
                     @else
                         <td colspan="5">{{ $sortedStaffs[3]['employee_count'] }}</td>
@@ -966,7 +972,7 @@
             @if (!empty($sortedStaffs) && isset($sortedStaffs[3]))
                 <td colspan="1">{{ $sortedStaffs[3]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
-                <td colspan="1" style="text-align: center">{{ $sortedStaffs[3]['employee_count'] }}</td>
+                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[3]['employee_count'] }}</td>
                     <td colspan="5">{{ $sortedStaffs[3]['employees']->implode(' , ') }}</td>
                 @else
                     <td colspan="5">{{ $sortedStaffs[3]['employee_count'] }}</td>
@@ -1014,7 +1020,7 @@
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[5]))
                     <td colspan="1">{{ $sortedStaffs[5]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[5]['employee_count'] }}</td>
+                        <td colspan="1" style="text-align: center">{{ $sortedStaffs[5]['employee_count'] }}</td>
                         <td colspan="5">{{ $sortedStaffs[5]['employees']->implode(' , ') }}</td>
                     @else
                         <td colspan="5">{{ $sortedStaffs[5]['employee_count'] }}</td>
@@ -1044,7 +1050,7 @@
                 @if (!empty($sortedStaffs) && isset($sortedStaffs[6]))
                     <td colspan="1">{{ $sortedStaffs[6]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[6]['employee_count'] }}</td>
+                        <td colspan="1" style="text-align: center">{{ $sortedStaffs[6]['employee_count'] }}</td>
                         <td colspan="5">{{ $sortedStaffs[6]['employees']->implode(' , ') }}</td>
                     @else
                         <td colspan="5">{{ $sortedStaffs[6]['employee_count'] }}</td>
@@ -1059,7 +1065,7 @@
                     <td></td>
                     <td colspan="1">{{ $sortedStaffs[6]['abbr'] }}</td>
                     @if (isset($staff_option) && $staff_option->field_name === 'name')
-                    <td colspan="1" style="text-align: center">{{ $sortedStaffs[6]['employee_count'] }}</td>
+                        <td colspan="1" style="text-align: center">{{ $sortedStaffs[6]['employee_count'] }}</td>
                         <td colspan="5">{{ $sortedStaffs[6]['employees']->implode(' , ') }}</td>
                     @else
                         <td colspan="5">{{ $sortedStaffs[6]['employee_count'] }}</td>
@@ -1673,21 +1679,21 @@
             <tr>
                 <td></td>
                 <td colspan="4" style="text-decoration: underline;">
-                    <strong ><label>{{ $record->name }}</label></strong>
+                    <strong><label>{{ $record->name }}</label></strong>
                 </td>
             </tr>
 
 
             @php
                 // Split text into chunks of approx 100 characters (adjust as needed)
-                $chunks = str_split($record->value, 155);
+                $chunks = str_split($record->value, 100);
             @endphp
 
             @foreach ($chunks as $chunk)
                 <tr>
                     <td></td>
                     <td colspan="12">
-                        <textarea style="width: 100%; height: auto; min-height: 50px; white-space: pre-wrap;">{{ $chunk }}</textarea>
+                        <textarea style="width: 100%; height: auto; min-height: 50px;white-space:normal; word-wrap:break-word;">{{ $chunk }}</textarea>
                     </td>
                 </tr>
             @endforeach

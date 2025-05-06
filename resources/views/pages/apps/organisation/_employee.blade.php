@@ -70,7 +70,7 @@
 
     <!-- Subordinates Section -->
     @if ($employee->subordinates->count() > 0)
-        <div class="subordinates space-y-4 ml-8 mt-4 hidden relative">
+        <div class="subordinates space-y-4 ml-8 mt-4 relative">
             @foreach ($employee->subordinates as $subordinate)
                 <hr
                     style="border: 2px solid #3B82F6;

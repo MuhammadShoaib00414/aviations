@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-    License Approvals
+    License/Approvals
     @endsection
     <style>
         .ck.ck-toolbar>.ck-toolbar__items>:not(.ck-toolbar__line-break) {
@@ -13,7 +13,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="#" aria-current="page" class="w-200px">Email Notification</a></li>
-                <li><a href="#" class="w-200px">License Approvals</a></li>
+                <li><a href="#" class="w-200px">License/Approvals</a></li>
             </ul>
         </div>
     </div>
@@ -137,7 +137,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="13" class="text-center">No license approvals found.</td>
+                    <td colspan="13" class="text-center">No license/approvals found.</td>
                 </tr>
                 @endforelse
             </tbody>
@@ -151,7 +151,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add License Approval
+                        Add License/Approval
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -267,7 +267,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Edit License Approval
+                        Edit License/Approval
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -384,7 +384,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Delete License Approval
+                        Delete License/Approval
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -395,7 +395,7 @@
                     @csrf
                     @method('DELETE')
                     <div class="modal-body py-2">
-                        <p>Are you sure you want to delete this license approval? This action cannot be undone.</p>
+                        <p>Are you sure you want to delete this license/approval? This action cannot be undone.</p>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>

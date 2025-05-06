@@ -155,7 +155,7 @@
                     <div class="col mx-4 mt-4">
                         <label class="mb-0 w-60px ms-2">Type</label>
                         <div class="input-group">
-                            <select class="input ms-2 rounded h-25px type" id="type" name="type">
+                            <select class="input rounded h-25px type" id="type" name="type">
                                 <option value="departure_airport_id"> Departure </option>
                                 <option value="arrival_airport_id"> Arrival </option>
                                 <option value="all"> All </option>
@@ -870,9 +870,11 @@
                             if (data.status == false) {
                                 toastr.error("Error", data.message, '');
                             } else {
+                                $('#flash-message-container').html(data.flasher);
+
                                 $("#editFlightModal").modal('hide');
                                 $("#edit_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                // toastr.success("Success", data.message, '');
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if (action_from == "Cancel") {
@@ -1180,7 +1182,9 @@
                             },
                             success: function(response) {
                                 if (response.success) {
-                                    alert("Flight restored successfully!");
+                                    $('#flash-message-container').html(response.flasher);
+
+                                    // alert("Flight restored successfully!");
                                     if (restore_from == "Live") {
                                         loadLiveFlights();
                                     } else if (restore_from == "Cancel") {

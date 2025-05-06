@@ -193,7 +193,7 @@
                 $(input).intlTelInput("destroy");
             }
 
-            var initialCountry = "de";
+            var initialCountry = "{{ strtolower($logo->country_code) }}";
             var iti = window.intlTelInput(input, {
                 initialCountry: initialCountry,
                 preferredCountries: ["de", "es"],

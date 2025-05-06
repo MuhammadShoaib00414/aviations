@@ -17,4 +17,29 @@
         </div>
     </div>
     @include('partials/_scrolltop')
+
+    
+    <script>
+    
+const currentUrl = window.location.href;
+const pathWasRewritten = localStorage.getItem("pathWasRewritten");
+
+if (!pathWasRewritten) {
+  localStorage.setItem("originalUrl", currentUrl);
+  localStorage.setItem("pathWasRewritten", "true");
+
+  history.pushState(null, "", "/");
+} else if (location.pathname === "/") {
+  const originalUrl = localStorage.getItem("originalUrl");
+
+  if (originalUrl && originalUrl !== window.location.href) {
+    localStorage.removeItem("originalUrl");
+    localStorage.removeItem("pathWasRewritten");
+
+    window.location.replace(originalUrl);
+  }
+}
+
+    </script>
+
 @endsection

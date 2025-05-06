@@ -44,5 +44,9 @@ public function leaveType()
         return $this->hasMany(LeaveApproval::class);
     }
 
+    public function HRMleaveType()
+    {
+        return $this->belongsTo('App\Models\HRM\LeaveType', 'leave_type_id', 'id');
 
+    }
 }

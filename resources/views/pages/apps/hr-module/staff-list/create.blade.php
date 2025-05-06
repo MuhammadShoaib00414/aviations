@@ -744,7 +744,8 @@
                 </div>
             </div>
             <div class="float-end">
-                <button type="submit" id="validateAndSubmitBtn" class="submitButton submitButton-green">{{ 'Save' }}</button>
+                <button type="submit" id="validateAndSubmitBtn"   class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                    class="fa-save fa-solid"></i></button>
             </div>
             </form>
         </div>
@@ -769,15 +770,58 @@
     });
 
     // Function to initialize intlTelInput for a given input element and hidden input
+    // function initializeIntlTelInput(inputElement, hiddenInputElement) {
+    //     let itiInstance = window.intlTelInput(inputElement, {
+    //         initialCountry: "de",
+    //         separateDialCode: true,
+    //         preferredCountries: ["DE", "ES"],
+    //         utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
+    //     });
+    //
+    //
+    //
+    //     inputElement.addEventListener("input", function() {
+    //         let hiddenInput = document.querySelector(hiddenInputElement);
+    //         hiddenInput.value = itiInstance.getNumber(intlTelInputUtils.numberFormat.E164);
+    //
+    //         // Check validity
+    //         checkPhoneNumberValidity(inputElement, itiInstance);
+    //     });
+    //
+    //     return itiInstance;
+    // }
+
     function initializeIntlTelInput(inputElement, hiddenInputElement) {
         let itiInstance = window.intlTelInput(inputElement, {
-            initialCountry: "de",
+            initialCountry: "{{ strtolower($logo->country_code) }}",
             separateDialCode: true,
             preferredCountries: ["DE", "ES"],
             utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
         });
 
+        // Function to update placeholder with example number format
+        function updatePlaceholder() {
+            let countryData = itiInstance.getSelectedCountryData();
+            if (countryData && intlTelInputUtils) {
+                let exampleNumber = intlTelInputUtils.getExampleNumber(
+                    countryData.iso2,
+                    intlTelInputUtils.numberFormat.NATIONAL
+                );
 
+                if (exampleNumber) {
+                    inputElement.placeholder = exampleNumber.replace(/[0-9]/g, 'X'); // Example: Replace numbers with X
+                }
+            }
+        }
+
+        // Set initial placeholder based on selected country
+        updatePlaceholder();
+
+        // Listen for country change event
+        inputElement.addEventListener("countrychange", function() {
+            updatePlaceholder();
+            inputElement.value = ""; // Reset input when country changes
+        });
 
         inputElement.addEventListener("input", function() {
             let hiddenInput = document.querySelector(hiddenInputElement);
@@ -789,6 +833,11 @@
 
         return itiInstance;
     }
+
+
+
+
+
 
     // Function to check if the phone number is valid and format it
     function checkPhoneNumberValidity(inputElement, itiInstance) {

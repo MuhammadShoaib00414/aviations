@@ -3,6 +3,9 @@
     @section('title')
         FHR
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -12,28 +15,15 @@
             </ul>
         </div>
     </div>
-    <div class="add-search row align-items-center mt-md-1">
-        <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
+    <div class="row mt-2 align-items-center">
+        <div class="add-button col-lg-3  text-md-start mt-1">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
                 data-bs-target="#createFhr" fdprocessedid="3g0xk">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Add New FHR
             </button>
         </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch"
-                    name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search "
-                    fdprocessedid="li852g">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 ">
+        <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
@@ -47,16 +37,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -77,10 +67,10 @@
                     <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
-                    <th>User</th>
-                    <th>Date</th>
-                    <th>User</th>
-                    <th>Date</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Date</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Date</th>
                 </tr>
                 </tr>
             </thead>
@@ -185,7 +175,7 @@
         <script>
             $(document).ready(function() {
                 $('#airline_id').select2({
-
+                    dropdownParent: $('#createFhr'),
                     dropdownAutoWidth: true,
                     templateResult: formatAirlineOption,
                     templateSelection: formatAirlineOption,
@@ -194,9 +184,6 @@
                 function formatAirlineOption(option) {
                     if (!option.id) {
                         return option.text;
-                    }
-                    if (option.text === "select all") {
-                        var $option = $('<div class="airline-option">Select All</div>');
                     } else {
                         var $option = $(
                             '<div class="airline-option">' +
@@ -241,7 +228,55 @@
                 // Initialize DataTable
                 var table = $('#fhr-table').DataTable({
                     processing: true,
-                    serverSide: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3,
+                    },
+                    buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Email-Notification-FHR",
+                        filename: 'Email-Notification-FHR_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Email-Notification-FHR"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Email-Notification-FHR",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                     ajax: "{{ route('admin.FHR.index') }}",
 
                     columns: [{
@@ -303,9 +338,41 @@
                             orderable: false,
                             searchable: false
                         },
-                    ]
+                    ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#fhr-table').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
+                });
+                table.on('draw.dt', function() {
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                        '[data-bs-toggle="tooltip"]'));
+                    var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                        return new bootstrap.Tooltip(tooltipTriggerEl);
+                    });
+                });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    table.button('.buttons-csv').trigger(); // Trigger CSV export
                 });
 
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    table.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    table.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    table.button('.buttons-copy').trigger();
+                });
                 // Search functionality
                 $('#handlingAirportSearch').on('keyup', function() {
                     table.search($(this).val()).draw();
@@ -328,7 +395,9 @@
                             if (response.success) {
                                 $('#createFhr').modal('hide');
                                 table.ajax.reload();
-                                toastr.success(response.message);
+                                $('#flash-message-container').html(response.flasher);
+
+                                // toastr.success(response.message);
                             }
                         },
                         error: function(xhr) {
@@ -375,6 +444,8 @@
                             console.log('Response received:', response);
 
                             if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+
                                 var fhr = response.data;
                                 $('#fhr_id').val(fhr.id);
                                 $('#fhr_name').val(fhr.name);
@@ -443,7 +514,7 @@
                             success: function(response) {
                                 if (response.success) {
                                     table.ajax.reload();
-                                    toastr.success(response.message);
+                                    $('#flash-message-container').html(response.flasher);
                                 }
                             },
                             error: function() {

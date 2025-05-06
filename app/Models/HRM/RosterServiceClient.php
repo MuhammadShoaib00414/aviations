@@ -6,11 +6,15 @@ use App\Models\Admin\Sla;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Flight;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class RosterServiceClient extends Model
 {
     use HasFactory;
+    use SoftDeletes;
     protected $table = 'roster_service_employee';
+    protected $dates = ['deleted_at'];
+
     protected $fillable = [
         'roster_id',
         'roster_service_id',

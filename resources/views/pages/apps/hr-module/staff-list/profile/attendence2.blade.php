@@ -296,6 +296,9 @@
                 scrollX: true,
                 ajax: {
                     url: '/attendance-data',
+                    data: function (d) {
+                        d.staff_id = "{{ $edit_user_id }}";
+                    },
                 },
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex', className: 'text-center', orderable: false, searchable: false },

@@ -148,6 +148,7 @@ class Flight extends Model
         'sdt_one_hour',
         'sdt_15_min',
         'fr_status',
+        'fr_sat_status',
         'note_1',
         'note_2',
         'status',
@@ -170,9 +171,23 @@ class Flight extends Model
         'c_next_week',
         'atd_email_send',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::created(function ($flight) {
+            app(\App\Services\FlightCreateUpdateService::class)->updateFlight($flight);
+        });
+
+        static::updated(function ($flight) {
+            app(\App\Services\FlightCreateUpdateService::class)->updateFlight($flight);
+        });
+    }
+
     public function Pts()
     {
-        return $this->hasOne(Pts::class, 'flight_id','id');
+        return $this->hasOne(Pts::class, 'flight_id', 'id');
     }
     public function hrm_emp()
     {
@@ -185,7 +200,7 @@ class Flight extends Model
     }
     public function flightSequence()
     {
-        return $this->hasOne(FlightSequences::class, 'flight_id','id');
+        return $this->hasOne(FlightSequences::class, 'flight_id', 'id');
     }
 
     public function departureAirport()
@@ -240,12 +255,12 @@ class Flight extends Model
 
     public function arr()
     {
-        return $this->hasOne(Arr::class, 'flight_id','id');
+        return $this->hasOne(Arr::class, 'flight_id', 'id');
     }
 
     public function trcs()
     {
-        return $this->hasOne(TRC::class, 'flight_id','id');
+        return $this->hasOne(TRC::class, 'flight_id', 'id');
     }
     public function airline(): BelongsTo
     {
@@ -289,6 +304,4 @@ class Flight extends Model
     {
         return $this->hasMany(RosterService::class, 'flight_id', 'id');
     }
-
-
 }

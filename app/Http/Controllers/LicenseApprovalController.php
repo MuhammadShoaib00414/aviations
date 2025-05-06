@@ -1,20 +1,22 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Admin\LicenseApproval;
 use App\Models\Position;
-use App\Models\Admin\Service;
-use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\Sla;
-use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Service;
+use App\Models\ClientConfiguration;
+use Flasher\Laravel\Facade\Flasher;
+use App\Models\Admin\AirlineLicense;
+use App\Models\Admin\LicenseApproval;
 
 class LicenseApprovalController extends Controller
 {
     public function index(Request $request)
     {
         $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $logo = ClientConfiguration::first();
 
         if ($request->ajax()) {
             $data = LicenseApproval::all();  // No need to eager load relationships here
@@ -32,7 +34,7 @@ class LicenseApprovalController extends Controller
                 })
                 ->addColumn('airport_name', function($row) {
                     $airportIds = $row->airport_ids; // Already an array, no need for json_decode()
-                
+
                     if (!empty($airportIds)) {
                         $airports = Airport::whereIn('id', $airportIds)->pluck('iata_code')->toArray();
                         return implode(', ', $airports);
@@ -53,7 +55,7 @@ class LicenseApprovalController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.license-approval.index' , compact('handling'));
+        return view('pages.apps.license-approval.index' , compact('handling','logo'));
     }
 
     public function getPositions() {
@@ -117,10 +119,10 @@ class LicenseApprovalController extends Controller
     public function update(Request $request, $id)
     {
 
-// dd($request->all());
-$airportIds = array_values(array_filter($request->airportids, function ($value) {
-    return $value !== "select-all";
-}));
+        // dd($request->all());
+        $airportIds = array_values(array_filter($request->airportids, function ($value) {
+            return $value !== "select-all";
+        }));
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
@@ -210,7 +212,7 @@ $airportIds = array_values(array_filter($request->airportids, function ($value) 
                     }
                 })
                 ->addColumn('airport_name', function ($row) use ($allowedAirportId) {
-                    $airportIds = $row->airport_ids; 
+                    $airportIds = $row->airport_ids;
                     if (!empty($airportIds)) {
                         $filteredIds = array_intersect($airportIds, [$allowedAirportId]);
                         if (!empty($filteredIds)) {

@@ -126,6 +126,7 @@
             if ($.fn.DataTable.isDataTable('#kt_table_live_flights')) {
                 $('#kt_table_live_flights').DataTable().destroy();
             }
+            let rowCount = 1;
 
             DataTables = $('#kt_table_live_flights').DataTable({
                 processing: true,
@@ -144,6 +145,14 @@
                 scrollX: true,
                 fixedColumns: {
                     leftColumns: 4,
+                },
+
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_live_flights').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
                 },
                 buttons: [{
                         extend: 'excelHtml5',
@@ -214,7 +223,6 @@
                     },
                     {
                         data: 'DT_RowIndex',
-                        class: 'py-1',
                         searchable: false,
                         sortable: false,
                         class: 'fw-bold'
@@ -319,7 +327,16 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
-                ]
+                ],
+                drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(1, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
             });
             // Export to CSV
             $('.exportCsv').on('click', function() {

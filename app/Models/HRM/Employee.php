@@ -73,7 +73,6 @@ class Employee extends Model
     ];
 
 
-
     public function positionhierarchy()
     {
         return $this->belongsTo(Position::class, 'designation_id');

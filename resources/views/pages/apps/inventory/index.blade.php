@@ -31,8 +31,8 @@
                     <select class="input rounded h-25px" id="filter-department">
                         <option value="">All</option>
                         @foreach ($department as $item)
-                        <option value="{{ $item->name }}">{{ $item->name }}</option>
-                    @endforeach
+                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                        @endforeach
                     </select>
                 </div>
 
@@ -41,8 +41,8 @@
                     <select class="input rounded h-25px" id="filter-asset-location">
                         <option value="">All</option>
                         @foreach ($handling as $item)
-                        <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
-                    @endforeach
+                            <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
+                        @endforeach
                     </select>
                 </div>
 
@@ -69,25 +69,25 @@
                 <div class="card-footer p-3 pe-0">
                     <div class="col-sm-12 mt-1">
                         <div class="d-flex justify-content-end">
-                            <button type="button" class="submitButton h-30px submitButton-orange w-95px me-4" id="reset-filters">
+                            <button type="button"
+                                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
+                                id="reset-filters">
                                 Reset
-                                <i class="fa fa-refresh"></i>
+                                <i class="text-light fa fa-refresh"></i>
                             </button>
-                            <button type="button" class="submitButton h-30px w-95px me-0" id="apply-filters">
-                                Search <i class="fa fa-search"></i>
+                            <button type="button"
+                                class="submitButton h-30px d-flex justify-content-between align-items-center ms-0 w-95px"
+                                id="apply-filters">
+                                Search <i class="text-light fa fa-search"></i>
                             </button>
                         </div>
                     </div>
                 </div>
-    </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col ms-0 searchCol ps-lg-8">
-            <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 pe-lg-7">
+    </div>
+    <div class="row mt-2">
+        <div class="col mt-1">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -101,16 +101,16 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
@@ -120,7 +120,7 @@
         <table class="table dataTable no-footer mt-4 tableStandard" id="InventoryTable">
             <thead>
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
                     <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
                     <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
@@ -154,83 +154,192 @@
     </div>
 </x-default-layout>
 <script>
-$(document).ready(function () {
-    // Initialize DataTable and assign it to the `table` variable
-    let table = $('#InventoryTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: {
-            url: '{{ route("asset.inventory.data") }}',
-            data: function (d) {
-                d.asset_type = $('#filter-asset-type').val();
-                d.department = $('#filter-department').val();
-                d.asset_location = $('#filter-asset-location').val();
-                d.asset_status = $('#filter-asset-status').val();
-                d.date_from = $('#filter-from').val();
-                d.date_to = $('#filter-to').val();
-            }
-        },        columns: [
-            { data: 'no', name: 'no', className: 'text-center align-middle' },
-            { data: 'asset_id', name: 'asset_id', className: 'text-center align-middle' },
-            { data: 'asset_type', name: 'asset_type', className: 'text-center align-middle' },
-            { data: 'asset_name', name: 'asset_name', className: 'text-center align-middle' },
-            { data: 'brand', name: 'brand', className: 'text-center align-middle' },
-            { data: 'model', name: 'model', className: 'text-center align-middle' },
-            { data: 'serial_number', name: 'serial_number', className: 'text-center align-middle' },
-            { data: 'details', name: 'details', className: 'text-center align-middle' },
-            { data: 'purchase_date', name: 'purchase_date', className: 'text-center align-middle' },
-            { data: 'warranty_expiry_date', name: 'warranty_expiry_date', className: 'text-center align-middle' },
-            { data: 'purchase_cost', name: 'purchase_cost', className: 'text-center align-middle' },
-            { data: 'condition', name: 'condition', className: 'text-center align-middle' },
-            { data: 'current_location', name: 'current_location', className: 'text-center align-middle' },
-            { data: 'authorised_by', name: 'authorised_by', className: 'text-center align-middle' },
-            { data: 'order_by', name: 'order_by', className: 'text-center align-middle' },
-            { data: 'receive_by', name: 'receive_by', className: 'text-center align-middle' },
-            { data: 'position', name: 'position', className: 'text-center align-middle' },
-            { data: 'accountability', name: 'accountability', className: 'text-center align-middle' },
-            { data: 'asset_status', name: 'asset_status', className: 'text-center align-middle' },
-            { data: 'assigned_by', name: 'assigned_by', className: 'text-center align-middle' },
-            { data: 'employee_assigned_to', name: 'employee_assigned_to', className: 'text-center align-middle' },
-            { data: 'assignment_date', name: 'assignment_date', className: 'text-center align-middle' },
-            { data: 'usage_purpose', name: 'usage_purpose', className: 'text-center align-middle' },
-            { data: 'asset_location', name: 'asset_location', className: 'text-center align-middle' },
-            // { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center align-middle' },
-        ]
+    $(document).ready(function() {
+        // Initialize DataTable and assign it to the `table` variable
+        let table = $('#InventoryTable').DataTable({
+            processing: true,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [
+                [10, 25, 50, 100, 500, -1],
+                [10, 25, 50, 100, 500, "All"]
+            ],
+            initComplete: function() {
+                const $tableWrapper = $('#InventoryTable').closest(
+                    '.dataTables_wrapper');
+                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                enableHorizontalScrollOnDrag($scrollBody);
+            },
+            dom: 'lfrtip',
+            buttons: [{
+                    extend: 'excelHtml5',
+                    title: () => "Asset-Inventory",
+                    filename: 'Asset-Inventory_' + new Date().toISOString().slice(0, 10),
+                    exportOptions: {
+                        columns: ':visible' // Export only visible columns
+                    }
+                },
+                {
+                    extend: 'csvHtml5',
+                    text: 'CSV',
+                    title: () => "Asset-Inventory"
+                },
+                {
+                    extend: 'pdfHtml5',
+                    title: () => "Asset-Inventory",
+                    orientation: 'landscape',
+                    pageSize: 'A2',
+                    customize: (doc) => {
+                        doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                        doc.content[1].layout = {
+                            hLineWidth: () => 0.5,
+                            vLineWidth: () => 0.1,
+                            paddingLeft: () => 4,
+                            paddingRight: () => 4
+                        };
+                    }
+                },
+                {
+                    extend: 'copyHtml5', // Add Copy Button
+                    text: 'Copy to Clipboard', // Customize button text
+                    exportOptions: {
+                        columns: ':visible' // Export only visible columns
+                    }
+                }
+            ],
+            fixedHeader: true,
+            scrollX: true, // Enable horizontal scrolling
+            ajax: {
+                url: '{{ route('asset.inventory.data') }}',
+                data: function(d) {
+                    d.asset_type = $('#filter-asset-type').val();
+                    d.department = $('#filter-department').val();
+                    d.asset_location = $('#filter-asset-location').val();
+                    d.asset_status = $('#filter-asset-status').val();
+                    d.date_from = $('#filter-from').val();
+                    d.date_to = $('#filter-to').val();
+                }
+            },
+            columns: [{
+                    data: 'no',
+                    name: 'no'
+                },
+                {
+                    data: 'asset_id',
+                    name: 'asset_id'
+                },
+                {
+                    data: 'asset_type',
+                    name: 'asset_type'
+                },
+                {
+                    data: 'asset_name',
+                    name: 'asset_name'
+                },
+                {
+                    data: 'brand',
+                    name: 'brand'
+                },
+                {
+                    data: 'model',
+                    name: 'model'
+                },
+                {
+                    data: 'serial_number',
+                    name: 'serial_number'
+                },
+                {
+                    data: 'details',
+                    name: 'details'
+                },
+                {
+                    data: 'purchase_date',
+                    name: 'purchase_date'
+                },
+                {
+                    data: 'warranty_expiry_date',
+                    name: 'warranty_expiry_date'
+                },
+                {
+                    data: 'purchase_cost',
+                    name: 'purchase_cost'
+                },
+                {
+                    data: 'condition',
+                    name: 'condition'
+                },
+                {
+                    data: 'current_location',
+                    name: 'current_location'
+                },
+                {
+                    data: 'authorised_by',
+                    name: 'authorised_by'
+                },
+                {
+                    data: 'order_by',
+                    name: 'order_by'
+                },
+                {
+                    data: 'receive_by',
+                    name: 'receive_by'
+                },
+                {
+                    data: 'position',
+                    name: 'position'
+                },
+                {
+                    data: 'accountability',
+                    name: 'accountability'
+                },
+                {
+                    data: 'asset_status',
+                    name: 'asset_status'
+                },
+                {
+                    data: 'assigned_by',
+                    name: 'assigned_by'
+                },
+                {
+                    data: 'employee_assigned_to',
+                    name: 'employee_assigned_to'
+                },
+                {
+                    data: 'assignment_date',
+                    name: 'assignment_date'
+                },
+                {
+                    data: 'usage_purpose',
+                    name: 'usage_purpose'
+                },
+                {
+                    data: 'asset_location',
+                    name: 'asset_location'
+                },
+                // { data: 'action', name: 'action', orderable: false, searchable: false },
+            ]
+        });
+
+        // Apply filters
+        $('#apply-filters').on('click', function() {
+            table.ajax.reload();
+        });
+
+        // Reset filters
+        $('#reset-filters').on('click', function() {
+            $('#filter-asset-type').val('');
+            $('#filter-department').val('');
+            $('#filter-asset-location').val('');
+            $('#filter-asset-status').val('');
+            $('#filter-from').val('');
+            $('#filter-to').val('');
+            table.ajax.reload();
+        });
+        $('#search-input').on('keyup', function() {
+            table.search(this.value).draw();
+        });
+
     });
-
-    // Apply filters
-    $('#apply-filters').on('click', function () {
-        table.ajax.reload();
-    });
-
-    // Reset filters
-    $('#reset-filters').on('click', function () {
-        $('#filter-asset-type').val('');
-        $('#filter-department').val('');
-        $('#filter-asset-location').val('');
-        $('#filter-asset-status').val('');
-        $('#filter-from').val('');
-        $('#filter-to').val('');
-        table.ajax.reload();
-    });
-    //  // Handle Edit button click
-    //  $('#InventoryTable').on('click', '.edit-btn', function () {
-    //     const id = $(this).data('id'); // Retrieve the ID from data-id attribute
-    //     alert(`Edit asset with ID: ${id}`);
-    //     // Add your edit logic here
-    // });
-
-    // // Handle Delete button click
-    // $('#InventoryTable').on('click', '.delete-btn', function () {
-    //     const id = $(this).data('id'); // Retrieve the ID from data-id attribute
-    //     if (confirm(`Are you sure you want to delete asset with ID: ${id}?`)) {
-    //         // Add your delete logic here
-    //         alert('Delete confirmed');
-    //     }
-    // });
-$('#search-input').on('keyup', function() {
-    table.search(this.value).draw();
-});
-
-});
 </script>
