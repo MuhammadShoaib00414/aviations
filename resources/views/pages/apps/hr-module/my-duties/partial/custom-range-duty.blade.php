@@ -2,20 +2,20 @@
     <div class="week">
         <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
         <div class="grid-container">
-            @foreach ($week['days'] as $day)
-                <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn h-150px cursor-pointer border border-3 border-light"
+            @foreach ($week['days'] as $dayIndex => $day)
+                <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
                     @if ($day['duties']->isNotEmpty()) id="collapseIcon"
                         data-bs-toggle="collapse"
-                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}"
+                        data-bs-target="#collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}"
                         aria-expanded="false"
-                        aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" @endif>
+                        aria-controls="collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}" @endif>
 
                     <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
                     </h5>
 
                     @if ($day['on_leave'])
                         <div class="row h-75 align-items-center">
-                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
                                 <div class="card position-relative p-3 rounded w-125px Leave h-25px">
                                     <div class="card-details h-100 d-grid">
                                         <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
@@ -27,7 +27,7 @@
                         </div>
                     @elseif($day['is_day_off'] && !$day['has_duties'])
                         <div class="row h-75 align-items-center">
-                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
                                 <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
                                     <div class="card-details h-100 d-grid">
                                         <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
@@ -50,12 +50,17 @@
                                 {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}
                             </span>
                             <span
-                                class="breakTime text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2">
+                                class="breakTime BreakTimeBtn text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2"
+                                data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
+                                data-employee="{{ $EmployeeId }}"
+                                data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
+                                data-end-time="{{ $day['EndTime'] !== null ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '-' }}">
                                 Break Time
                                 @if ($day['breakHours'] == 0.0)
                                     {{ $day['breakMinutes'] == 0 ? '-' : $day['breakMinutes'] . 'm' }}
                                 @else
-                                    {{ number_format($day['breakHours'], 2) }}h {{ $day['breakMinutes'] }}m
+                                    {{ number_format($day['breakHours'], 2) }}h
+                                    {{ $day['breakMinutes'] }}m
                                 @endif
                             </span>
                             <span
@@ -65,7 +70,7 @@
                         </div>
                     @else
                         <div class="row h-75 align-items-center">
-                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
+                            <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
                                 <div class="card position-relative p-3 rounded w-125px unassign h-25px">
                                     <div class="card-details h-100 d-grid">
                                         <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
@@ -82,7 +87,7 @@
 
         @foreach ($week['days'] as $dayIndex => $day)
             @if ($day['duties']->isNotEmpty())
-                <div class="row mb-5 collapse" id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}">
+                <div class="row mb-5 collapse" id="collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}">
 
                     <div class="d-flex justify-content-between align-items-center">
                         <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">
@@ -90,12 +95,12 @@
                         </h5>
                         <div class="d-flex align-items-center mt-5 ms-2">
                             <button type="button"
-                                class="submitButton BreakTimeBtn h-28px w-100px d-flex justify-content-between align-items-center me-3 my-0"
+                                class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0"
                                 data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
                                 data-employee="{{ $EmployeeId }}"
                                 data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
                                 data-end-time="{{ $day['EndTime'] !== null ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '-' }}">Add
-                                Break
+                                Break Time
                                 <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
@@ -173,33 +178,40 @@
                                 class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px mt-n1">
-                                        <div class="d-flex{{ $roster->type == 2 ? 'd-none' : '' }}">
+                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
+                                         {{-- {{ $cardClass == 'markedDuties' ? 'mt-1' : ' ' }}  --}}
+                                          {{ $roster->type == 2 ? 'px-1' : '' }}">
+                                        <div class="d-flex  {{ $roster->type == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
-                                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
-                                                    T </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                                <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
+                                                    style="margin-top: 3px"> T </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7" style="margin-top:2px">
+                                                    T-1</p>
                                             @elseif($slaService && $slaService->departure_service == 1)
-                                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
-                                                    D </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                                <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
+                                                    style="margin-top: 3px"> D </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7" style="margin-top:2px">
+                                                    T-1</p>
                                             @elseif ($slaService && $slaService->arrival_service == 1)
-                                                <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7">
-                                                    A </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                                <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
+                                                    style="margin-top: 3px"> A </span>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7" style="margin-top:2px">
+                                                    T-1</p>
                                             @endif
                                         </div>
-                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
+                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px"
+                                            style="margin-top:2px">
                                             @if ($roster->type == 1)
                                                 {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
                                             @elseif($roster->type == 2)
                                                 {{ $condition_name }}
                                             @endif
                                         </p>
-                                        <p
-                                            class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'w-60px h-20px' : '' }}">
+                                        <p class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}"
+                                            style="margin-top:2px">
                                             {{ $flight_info }}
                                         </p>
+
                                     </div>
 
                                     <div class="">
@@ -207,12 +219,13 @@
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
-                                        @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
-                                            <p class="mb-0 fs-7 text-nowrap rounded text-center mt-n1">
-                                                A -
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
+                                            ACT
+                                            @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
+                                                -
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
-                                            </p>
-                                        @endif
+                                            @endif
+                                        </p>
                                     </div>
                                 </div>
 

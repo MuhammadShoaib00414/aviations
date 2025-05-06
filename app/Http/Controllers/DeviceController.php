@@ -46,6 +46,7 @@ class DeviceController extends Controller
                 )->where('status', $status);
 
             return DataTables::of($query)
+            ->addIndexColumn()
                 ->addColumn('user_name', function ($device) {
                     return $device->user->name ?? 'N/A';
                 })

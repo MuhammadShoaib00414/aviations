@@ -97,6 +97,18 @@
                     </div>
                 </div>
                 <div class="col mt-3 px-2">
+                    <label class="ps-2 mb-0">Roster Type</label>
+                    <div class="input-group">
+                        <select name="roster_type_id[]" id="roster_type_id"
+                        class="input rounded h-25px"
+                        data-placeholder="Select Roster Type">
+                        <option value="all">All</option>
+                        <option value="2">Roster Duties</option>
+                        <option value="1">Operational Duties</option>
+                    </select>
+                    </div>
+                </div>
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Start Date</label>
                     <div class="input-group">
                         <input id="startTime" name="text" autocomplete="off"
@@ -269,6 +281,12 @@
 
 @push('scripts')
     <script>
+        $(document).ready(function() {
+        $('#roster_type_id').select2({
+            placeholder: "SELECT",
+            allowClear: true,
+        });
+    });
         $('#airline_field_id').select2({
             dropdownAutoWidth: true,
             templateResult: formatAirlineOption,
@@ -416,6 +434,7 @@
             const shift_field_id = $('#shift_field_id').val();
             const start = $('#startTime').val();
             const end = $('#endTime').val();
+            const roster_type_id = $('#roster_type_id').val();
 
             $.ajax({
                 url: '{{ url('querySearchReport') }}',
@@ -428,7 +447,8 @@
                     airline_id: airline_field_id,
                     shift_id: shift_field_id,
                     start: start,
-                    end: end
+                    end: end,
+                    roster_type_id:roster_type_id,
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
