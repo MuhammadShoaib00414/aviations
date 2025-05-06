@@ -396,6 +396,8 @@
                             $('#leave-reason').text(data.leave.leave_reason || '');
                             $('#leave-status').text(data.leave.status || '');
                             $('#leave-id').val(data.leave.id);
+                            $('#total-days').text(data.total_days);
+                            $('#employee-station').text(data.employee_station || '');
                         },
                         error: function(error) {
                             console.log(error);
@@ -468,7 +470,13 @@
                 });
 
                 $('#reject-btn').on('click', function() {
-                    submitForm('Declined');
+                    $('#rejectLeaveModal').modal('show');
+                    // submitForm('Declined');
+                });
+
+                $('#rejectLeaveModal').on('show.bs.modal', function () {
+                    $('#rejectRemark').val('');
+                    $('#rejectRemarkError').hide();
                 });
 
                 $('#change-btn').on('click', function() {
@@ -483,6 +491,20 @@
                     $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
                     submitForm('review-required',
                         newLeaveReason); // Submit form with "review-required" status and the new remark
+                });
+
+                $('#confirmRejectBtn').on('click', function() {
+                    const remark = $('#rejectRemark').val().trim();
+
+                    if (remark === '') {
+                        $('#rejectRemarkError').text('Please enter a remark.').show();
+                        return;
+                    } else {
+                        $('#rejectRemarkError').hide();
+                    }
+
+                    submitForm('Declined', remark);
+                    $('#rejectLeaveModal').modal('hide');
                 });
             });
         </script>
