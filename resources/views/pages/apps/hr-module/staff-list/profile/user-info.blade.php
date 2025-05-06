@@ -496,36 +496,36 @@ $('#designation_id').on('change', function() {
         getReportsto(designation_id);
     });
 
-    function getReportsto(did) {
-        $.ajax({
-            url: '{{ route('hr.getreportouser') }}',
-            type: 'GET',
-            data: {
-                "designation_id": did,
-                "_token": "{{ csrf_token() }}",
-            },
-            success: function(data) {
-                $('#report_id').empty();
-                $('#alternate_report_to').empty();
+    {{--function getReportsto(did) {--}}
+    {{--    $.ajax({--}}
+    {{--        url: '{{ route('hr.getreportouser') }}',--}}
+    {{--        type: 'GET',--}}
+    {{--        data: {--}}
+    {{--            "designation_id": did,--}}
+    {{--            "_token": "{{ csrf_token() }}",--}}
+    {{--        },--}}
+    {{--        success: function(data) {--}}
+    {{--            $('#report_id').empty();--}}
+    {{--            $('#alternate_report_to').empty();--}}
 
-                if (data.name_position) {
-                    $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' + data
-                        .name_position + '</option>');
-                } else {
-                    $('#report_id').append('<option  value=""  selected>' + 'N/A' + '</option>');
-                }
-                if (data.alternate_name_position) {
-                    $('#alternate_report_to').append('<option value="' + data.alternateReportToPositionId + '" selected>' + data
-                        .alternate_name_position + '</option>');
-                } else {
-                    $('#alternate_report_to').append('<option  value="" selected>' + 'N/A' + '</option>');
-                }
-            },
-            error: function(xhr, status, error) {
-                console.error('Error fetching report to users:', error);
-            }
-        });
-    }
+    {{--            if (data.name_position) {--}}
+    {{--                $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' + data--}}
+    {{--                    .name_position + '</option>');--}}
+    {{--            } else {--}}
+    {{--                $('#report_id').append('<option  value=""  selected>' + 'N/A' + '</option>');--}}
+    {{--            }--}}
+    {{--            if (data.alternate_name_position) {--}}
+    {{--                $('#alternate_report_to').append('<option value="' + data.alternateReportToPositionId + '" selected>' + data--}}
+    {{--                    .alternate_name_position + '</option>');--}}
+    {{--            } else {--}}
+    {{--                $('#alternate_report_to').append('<option  value="" selected>' + 'N/A' + '</option>');--}}
+    {{--            }--}}
+    {{--        },--}}
+    {{--        error: function(xhr, status, error) {--}}
+    {{--            console.error('Error fetching report to users:', error);--}}
+    {{--        }--}}
+    {{--    });--}}
+    {{--}--}}
     $(document).ready(function() {
         // Function to initialize intlTelInput for a given input element and hidden input
         function initializeIntlTelInput(inputElement, hiddenInputElement) {
