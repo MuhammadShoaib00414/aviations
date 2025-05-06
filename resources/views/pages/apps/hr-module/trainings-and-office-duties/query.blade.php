@@ -657,7 +657,6 @@
                     ).val(data.sla_ids).trigger('change');
                     $('#slas_id').select2();
 
-
                     $('#airlines_id').empty().append(
                         data.airlines.map(airline =>
                             `<option value="${airline.id}">${airline.iata} | ${airline.icao}</option>`
