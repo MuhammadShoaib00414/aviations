@@ -209,7 +209,7 @@
             </div>
         @endcan
         <div class="tab-pane fade" id="tabairline" role="tabpanel">
-            <div class="row my-2">
+            <div class="row mt-2">
                 <div class="col">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
