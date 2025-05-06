@@ -995,6 +995,7 @@ class LeaveController extends Controller
 
     public function changeAction(Request $request)
     {
+//        dd($request->all());
 
         $leave = LocalLeave::find($request->leave_id);
         $emp_id = $leave->employee_id;
@@ -1028,8 +1029,7 @@ class LeaveController extends Controller
 
         $getUserid = HRMEmployee::where('user_id', Auth::user()->id)->first();
 
-        // dd($currentApproval,$final_approver, $leave_override, $getUserid, $request->all() );
-        // Handle change status to "review-required"
+
         if ($request->status && $request->status == 'review-required') {
 
             $reviewRequired = new ReviewRequired();
@@ -1038,7 +1038,7 @@ class LeaveController extends Controller
             $reviewRequired->status = 'review-required';
             $reviewRequired->status_notes = $userName . ' requested review';
 
-            // $reviewRequired->employee_id = $getUserid->id;
+
             $reviewRequired->save();
 
             if ($currentApproval) {
@@ -1202,6 +1202,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
                     ReviewRequired::create([
@@ -1209,6 +1210,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
 
@@ -1286,6 +1288,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 2,
                     ]);
                     ReviewRequired::create([
@@ -1293,6 +1296,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 2,
                     ]);
 
@@ -1359,6 +1363,7 @@ class LeaveController extends Controller
 
                     $leave_override->status = $request->status;
                     $leave_override->level = 3;
+                    $leave->remark = $request->remark;
                     $leave_override->save();
 
                     // Create a new record in the ReviewRequired table
@@ -1367,6 +1372,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'employee_id' => $userId,
                         'level' => 3,
                     ]);
@@ -1376,6 +1382,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 3,
                     ]);
 
@@ -1449,6 +1456,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
                     ReviewRequired::create([
@@ -1456,10 +1464,11 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
 
-                    // Sending Notification and Saving Notification
+//                    // Sending Notification and Saving Notification
                     $user = auth()->user();
                     $device_token = $user->fcm_token;
                     $employee_detail = HRMEmployee::where('id', $emp_id)->first();
@@ -1501,6 +1510,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'employee_id' => $userId,
                         'level' => 2,
                     ]);
@@ -1510,6 +1520,7 @@ class LeaveController extends Controller
                         'leave_id' => $request->leave_id,
                         'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 2,
                     ]);
 
@@ -1596,6 +1607,7 @@ class LeaveController extends Controller
             }
 
             $leave->status = $request->status;
+            $leave->remark = $request->remark;
             $leave->save();
 
             Flasher::addSuccess('Leave successfully updated!');
@@ -1859,8 +1871,8 @@ class LeaveController extends Controller
                 $query->where('final_approver', $userId);
             })
                 ->where(function ($query) {
-                    $query->where('status', 'Approved')
-                        ->orWhere('status', 'Declined');
+                    $query->where('status', 'Approved');
+//                        ->orWhere('status', 'Declined');
                 })
                 ->where('level', 1)
                 ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
@@ -1891,13 +1903,20 @@ class LeaveController extends Controller
         $data = $leaveApprovals->map(function ($leaveApproval, $index) {
 
             $leave = $leaveApproval->leave;
-
             $employee = $leave->employee->name;
-
             $station = $employee->airport->iata_code ?? '';
+            $status = $leaveApproval->status;
+
+            if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved') {
+                $status = 'Pending';
+            }
+
+
+
 
             return [
                 'DT_RowIndex' => $index + 1,
+
                 'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
@@ -1907,7 +1926,7 @@ class LeaveController extends Controller
                 'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
-                    . $leaveApproval->status . '
+                    . $status . '
                             </div>',
 
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
@@ -2274,13 +2293,14 @@ class LeaveController extends Controller
         $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
 
 
+
         // Fetch appropriate leave approvals
         if ($final_approver) {
             $leaveApprovals = LeaveApproval::where(function ($query) use ($user) {
                 $query->where('final_approver', $user->id);
             })
                 ->where('status', 'Declined')
-                ->where('level', 2)
+                ->whereIn('level', [1, 2])
                 ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
                     $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
                         $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
@@ -2548,7 +2568,7 @@ class LeaveController extends Controller
                     $canManage = true;
                 }
             } elseif ($final_approver && $leaveApproval->level == 1) {
-                if (!in_array($status, ['Cancelled', 'review-required', 'Pending'])) {
+                if (!in_array($status, ['Cancelled', 'review-required', 'Pending','Declined'])) {
                     $canManage = true;
                 }
             } elseif ($isOverrideApprover) {

@@ -71,7 +71,7 @@
                                     <th class="px-5 align-middle text-nowrap">Position</th>
                                     <th class="px-5 align-middle text-nowrap">Cost Center</th>
                                     <th class="px-5 align-middle text-nowrap">Company</th>
-                                    <th class="px-5 align-middle text-nowrap">Base</th>
+                                    <th class="px-5 align-middle text-nowrap">Airport</th>
                                     <th class="px-5 align-middle text-nowrap">Condition</th>
                                     <th class="px-5 align-middle text-nowrap">Airline</th>
                                     <th class="px-5 align-middle text-nowrap">Shift</th>
