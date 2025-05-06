@@ -541,7 +541,6 @@ class RosterController extends Controller
                 'time_out' => $roster->time_out ? date('Y-M-d H:i', strtotime($roster->time_out)) : '-',
                 'actual_time_out' => $roster->actual_time_out ? date('Y-M-d H:i', strtotime($roster->actual_time_out)) : '-',
                 'id' => $roster->id,
-
             ];
         });
 

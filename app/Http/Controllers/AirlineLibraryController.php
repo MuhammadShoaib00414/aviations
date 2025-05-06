@@ -287,8 +287,6 @@ class AirlineLibraryController extends Controller
             }
 
 
-
-
             foreach ($employees as $employee) {
                 ReadAndSign::create([
                     'library_id' => $library->id,
