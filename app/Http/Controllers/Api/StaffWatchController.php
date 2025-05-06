@@ -906,7 +906,11 @@ class StaffWatchController extends Controller
                         'end_date'      => $unassigned_end_datetime,
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
  <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
-                        <button class='tooltip-trigger'>i</button>
+    
+    <a class='view-trigger' href='#'>
+       <i class='fa fa-user'></i>
+    </a>
+    <button class='tooltip-trigger'>i</button>
     <span class='tooltip-content tooltip-top'>
         Name: {$employee_name} <br/>
         Depart ID: {$department_id} <br/>
