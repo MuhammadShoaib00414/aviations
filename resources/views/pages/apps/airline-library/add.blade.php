@@ -123,7 +123,11 @@
                             @endforeach
                         </select>
                     </div>
-
+                    <label class=" w-350px">New Folder</label>
+                    <div class="input-group">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                            id="new_folder">
+                    </div>
                 </div>
 
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
