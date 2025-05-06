@@ -496,7 +496,7 @@ class RosterController extends Controller
             ->with(['getEmployee', 'airport', 'empCondition', 'shift', 'airline', 'service', 'sla'])
             ->when($request->roster_type_id, function ($q) use ($request) {
                 $typeIds = (array) $request->roster_type_id;
-            
+
                 if (!in_array('all', $typeIds)) {
                     return $q->whereIn('roster_type_id', $typeIds);
                 }
@@ -1688,7 +1688,7 @@ class RosterController extends Controller
             ]);
         }
 
-        return redirect()->back()->with('success', 'Office Duties Added!');
+        return redirect()->back()->with('success', 'Office Duties Added');
     }
     /**
      * Display the specified resource.

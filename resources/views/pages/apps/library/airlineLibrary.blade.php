@@ -624,7 +624,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
@@ -654,7 +654,7 @@
                                 response.read_sign_airline_documents.forEach(function(document,
                                     index) {
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
 
@@ -849,7 +849,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
 
@@ -924,7 +924,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
@@ -954,7 +954,7 @@
                                 response.read_sign_airline_documents.forEach(function(document,
                                     index) {
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
 
@@ -1027,7 +1027,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
@@ -1057,7 +1057,7 @@
                                 response.read_sign_airline_documents.forEach(function(document,
                                     index) {
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
 
@@ -1130,7 +1130,7 @@
                     {{--                var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null; --}}
 
                     {{--                var viewButton = --}}
-                    {{--                    `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`; --}}
+                    {{--                    `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`; --}}
                     {{--                var name = --}}
                     {{--                    `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`; --}}
                     {{--                tableContent += ` --}}
@@ -1162,7 +1162,7 @@
                     {{--                var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null; --}}
 
                     {{--                var viewButton = --}}
-                    {{--                    `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`; --}}
+                    {{--                    `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`; --}}
                     {{--                var name = --}}
                     {{--                    `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`; --}}
 
@@ -1240,7 +1240,7 @@
                                     null;
 
                                 var viewButton =
-                                    `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                    `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                 var name =
                                     `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
 

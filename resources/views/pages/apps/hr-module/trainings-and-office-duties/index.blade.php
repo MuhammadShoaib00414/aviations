@@ -53,14 +53,49 @@
 
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Add New Duty
-                    </button>
+                    <div class="row">
+                        <div class="col">
+                            <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                Add New Duty
+                            </button>
+                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-exit-up fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Export
+                                </button>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
+                                            Clipboard</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
                     {{-- <button type="button" class="addOfficeDuties btn btn-sm btn-primary"
                         style="float: right;">Create</button> --}}
                     @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
-                    <div class="data-table table-responsive align-middle my-3">
+                    <div class="data-table table-responsive align-middle">
                         <table class="table align-middle tableStandard" id="rosterTable">
                             <thead class="text-center">
                                 <tr>
@@ -96,22 +131,55 @@
                 </div>
 
                 <div class="tab-pane fade" id="Conditions">
-                    <div class="add-button col-11 col-lg-3 mt-2 text-md-start">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
-                            data-bs-target="#CreateCondition">
-                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New Condition
-                        </button>
-                    </div>
+                    <div class="row">
+                        <div class="add-button col-11 col-lg-3 mt-1 text-md-start">
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
+                                data-bs-target="#CreateCondition">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                Add New Condition
+                            </button>
+                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-exit-up fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Export
+                                </button>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                            Clipboard</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
+                                            Excel</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                                    </div>
+                                </div>
 
+                            </div>
+                        </div>
+                    </div>
                     <div class="data-table table-responsive">
                         <table class="table dataTable no-footer mt-2 tableStandard" id="conditionsTable">
-                            <thead>
+                            <thead class="h-40px">
                                 <tr>
                                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                                     <th class="text-start align-middle text-nowrap px-5">Name</th>
-                                    <th class="text-start align-middle text-nowrap px-5">Abbr</th>
-                                    <th class="text-center align-middle text-nowrap px-5 w-25">Action</th>
+                                    <th class="text-start align-middle text-nowrap px-5">ABBR</th>
+                                    <th class="text-end align-middle text-nowrap px-12 w-75"
+                                        style="text-align: end !important">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -171,7 +239,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-5">
-                                                <label class="w-175px">Abbr</label>
+                                                <label class="w-175px">ABBR</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_abbr" id="condition_abbr"
                                                         type="text" autocomplete="off" class="input rounded">
@@ -247,7 +315,7 @@
                     if ($.fn.DataTable.isDataTable('#rosterTable')) {
                         $('#rosterTable').DataTable().destroy();
                     }
-                    $('#rosterTable').DataTable({
+                    rosterTable = $('#rosterTable').DataTable({
                         processing: true,
                         searching: true,
                         paging: true,
@@ -270,6 +338,45 @@
                         ajax: "{{ route('searchListReport') }}",
                         order: [
                             [2, 'asc']
+                        ],
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Office-Duties",
+                                filename: 'Office-Duties_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "Office-Duties"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Office-Duties",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                        10
+                                    ]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
                         ],
                         columns: [{
                                 data: 'DT_RowIndex',
@@ -355,6 +462,25 @@
                                 cell.innerHTML = i + 1;
                             });
                         },
+                    });
+                    // Export to CSV
+                    $('.exportCsv3').on('click', function() {
+                        rosterTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                    });
+
+                    // Export to Excel
+                    $('.exportExcel3').on('click', function() {
+                        rosterTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                    });
+
+                    // Export to PDF
+                    $('.exportPdf3').on('click', function() {
+                        rosterTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                    });
+
+                    // Trigger Copy to Clipboard
+                    $('.copyToClipboard3').on('click', function() {
+                        rosterTable.button('.buttons-copy').trigger();
                     });
                 }
 
@@ -732,6 +858,45 @@
                     order: [
                         [1, 'asc']
                     ],
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Condition",
+                            filename: 'Condition_' + new Date().toISOString()
+                                .slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Condition"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Condition",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10,
+                                    10
+                                ]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     columns: [{
                             data: null,
                             title: 'No',
@@ -753,7 +918,7 @@
                         },
                         {
                             data: null,
-                            class: 'text-center',
+                            class: 'text-end',
                             title: 'Actions',
                             render: function(data, type, row) {
                                 return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
@@ -771,7 +936,25 @@
                         });
                     },
                 });
+                // Export to CSV
+                $('.exportCsv2').on('click', function() {
+                    conditionsTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel2').on('click', function() {
+                    conditionsTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf2').on('click', function() {
+                    conditionsTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard2').on('click', function() {
+                    conditionsTable.button('.buttons-copy').trigger();
+                });
 
 
                 $('#submitCondition').on('click', function(e) {

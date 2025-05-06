@@ -97,12 +97,12 @@
                     </div>
                 </div>
                 <div class="col mt-3 px-2">
-                    <label class="ps-2 mb-0 w-75px">Roster Type</label>
+                    <label class="ps-2 mb-0">Roster Type</label>
                     <div class="input-group">
                         <select name="roster_type_id[]" id="roster_type_id"
                         class="input rounded h-25px"
                         data-placeholder="Select Roster Type">
-                        <option value="all">All</option> 
+                        <option value="all">All</option>
                         <option value="2">Roster Duties</option>
                         <option value="1">Operational Duties</option>
                     </select>

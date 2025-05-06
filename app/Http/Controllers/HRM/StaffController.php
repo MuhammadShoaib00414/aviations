@@ -1357,9 +1357,9 @@ class StaffController extends Controller
             ];
             $resp = \App\Models\HRM\Utility::sendEmailTemplate('new_employee', [$user->id => $user->email], $uArr);
 
-            return redirect('/hr/staff')->with('success', __('Employee successfully created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+            return redirect('/hr/staff')->with('success', __('Employee created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         }
-        return redirect('/hr/staff')->with('success', __('Employee successfully created.'));
+        return redirect('/hr/staff')->with('success', __('Employee created.'));
         // return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
@@ -3354,7 +3354,7 @@ class StaffController extends Controller
         $readAndSign->signed_at = now();
         $readAndSign->save();
 
-        Flasher::addSuccess('Signed document successfully!');
+        Flasher::addSuccess('Document Signed');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -3417,7 +3417,7 @@ class StaffController extends Controller
         $attachLicense->dex = $request->dex_date;
         $attachLicense->save();
 
-        Flasher::addSuccess('DEX successfully updated!');
+        Flasher::addSuccess('DEX updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -3488,7 +3488,7 @@ class StaffController extends Controller
         $attachLicenseHistory->date = now();
         $attachLicenseHistory->save();
 
-        Flasher::addSuccess('License successfully attached!');
+        Flasher::addSuccess('License attached');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -3522,7 +3522,7 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            Flasher::addSuccess('Document successfully uploaded!');
+            Flasher::addSuccess('Document uploaded');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -3559,7 +3559,7 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            Flasher::addSuccess('Document successfully removed!');
+            Flasher::addSuccess('Document removed');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -3588,7 +3588,7 @@ class StaffController extends Controller
         //        $history->date = now();
         //        $history->save();
 
-        Flasher::addSuccess('License successfully deleted!');
+        Flasher::addSuccess('License deleted');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -4336,9 +4336,9 @@ class StaffController extends Controller
             ->where('staff_id', $user->id)
             ->delete();
 
-        Flasher::addSuccess('Employee Airline deleted successfully.');
+        Flasher::addSuccess('Employee Airline deleted.');
         // , 'data' => $newData
-        return response()->json(['success' => 'Employee Airline deleted successfully'], 200);
+        return response()->json(['success' => 'Employee Airline deleted'], 200);
     }
 
 
@@ -4708,7 +4708,7 @@ class StaffController extends Controller
             ]);
         }
 
-        Flasher::addSuccess('All breaks added successfully!');
+        Flasher::addSuccess('All breaks added');
         return response()->json([
             "status" => true,
             'flasher' => Flasher::render(),
