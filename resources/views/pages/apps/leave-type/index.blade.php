@@ -77,7 +77,7 @@
                                                 method="POST" class="d-inline"
                                                 onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
                                                 @csrf
-                                                @method('DELETE')
+                                                @method('GET')
                                                 <button type="submit" class="deleteBtn rounded-end">Delete</button>
                                             </form>
                                         </div>
@@ -106,7 +106,7 @@
                                             <form action="{{ route('hr.leave-type.update', $leavetype->id) }}"
                                                 method="POST">
                                                 @csrf
-                                                @method('PUT')
+
                                                 <div class="row">
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Name</label>

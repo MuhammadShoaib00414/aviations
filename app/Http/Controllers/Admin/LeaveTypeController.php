@@ -38,7 +38,7 @@ class LeaveTypeController extends Controller
         }
     }
 
-    public function store(Request $request)
+    public function storeLeaveType(Request $request)
     {
 
         //        if (\Auth::user()->can('Create Leave Type')) {
@@ -72,10 +72,10 @@ class LeaveTypeController extends Controller
 
 
 
-    public function update(Request $request, LeaveType $leaveType)
+    public function updateLeaveType(Request $request, $id)
     {
-        //        if (\Auth::user()->can('Edit Leave Type')) {
-        if ($leaveType->created_by == \Auth::id()) {
+
+
             $validator = \Validator::make(
                 $request->all(),
                 [
@@ -91,36 +91,30 @@ class LeaveTypeController extends Controller
                 return redirect()->back()->with('error', $messages->first());
             }
 
+            $leaveType = LeaveType::find($id);
+
+
             $leaveType->title = $request->title;
             $leaveType->days  = $request->days;
             $leaveType->color       = $request->color;
+            $leaveType->created_by = \Auth::id();
             $leaveType->save();
             return redirect()->back()->with('success', 'Leave Type successfully updated.');
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
-        //        } else {
-        //            return redirect()->back()->with('error', __('Permission denied.'));
-        //        }
+
     }
 
-    public function destroy($id)
+    public function deleteLeaveType($id)
     {
 
         $leaveType = LeaveType::find($id);
-        if (\Auth::user()->can('Delete Leave Type')) {
-
-            $leave     = Leave::where('leave_type_id', $id)->get();
-            // dd($leave);
-            if (count($leave) == 0) {
-                $leaveType->delete();
-            } else {
-                return redirect()->back()->with('error', 'This leave Type has leave. Please remove the leave from this leave Type.');
-            }
-            return redirect()->back()->with('success', 'Leave Type successfully deleted.');
+        $leave  = Leave::where('leave_type_id', $id)->get();
+        if (count($leave) == 0) {
+            $leaveType->delete();
         } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', 'This leave Type has leave. Please remove the leave from this leave Type.');
         }
+        return redirect()->back()->with('success', 'Leave Type successfully deleted.');
+
     }
 
     // Profile Leave Request
