@@ -492,7 +492,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'
@@ -617,7 +617,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'
@@ -731,7 +731,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'
@@ -848,7 +848,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'

@@ -1,6 +1,6 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-        <div class="col-sm-6 ps-lg-8 d-flex align-items-center">
+        <div class="col-sm-6 ps-lg-6 d-flex align-items-center">
             <input
                 class=" border border-1 border-black me-0 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox"
                 flight-for="Cancel" type="checkbox" id="selectCancelAllCheckbox" aria-label="Select All">
