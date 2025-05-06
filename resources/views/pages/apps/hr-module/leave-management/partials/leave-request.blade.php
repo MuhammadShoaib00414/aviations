@@ -17,9 +17,9 @@
                     </div>
                     <div class="col-lg-3 col-sm-6">
                         <div class="d-flex">
-                            <button type="submit" class="submitButton submitButton-green h-25px">Submit</button>
+                            <button type="submit" class="submitButton submitButton h-25px">Submit</button>
                             <button type="button" id="resetFilters"
-                                class="submitButton submitButton-red h-25px ms-2">Reset</button>
+                                class="submitButton submitButton-orange h-25px ms-2">Reset</button>
                         </div>
                     </div>
                 </div>
