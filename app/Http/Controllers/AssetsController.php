@@ -57,8 +57,7 @@ class AssetsController extends Controller
     {
         try {
             // Find the asset by ID
-            $asset = Asset::findOrFail($id);
-            // dd($asset);
+            $asset = Asset::with(['assignment'])->findOrFail($id);
             // Return the asset data as a JSON response
             return response()->json($asset);
         } catch (\Exception $e) {
@@ -111,7 +110,7 @@ class AssetsController extends Controller
     public function AssetTypeShow()
     {
         $assettype = AssetType::get();
-
+        
         $formattedassettype = $assettype->map(function ($assettype) {
             $CreatedByEmployee = HRMEmployee::where("user_id",$assettype->created_by)->first(["id","name"]);
             $UpdatedByEmployee = HRMEmployee::where("user_id",$assettype->updated_by)->first(["id","name"]);
@@ -886,10 +885,10 @@ class AssetsController extends Controller
 
     public function getUserProfileAssets(Request $request)
     {
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $user_id =  $request->staff_id;
-
-        $assets = AssetAssignment::where('employee_id', $user_id)
+        $assets = AssetAssignment::where('employee_id', $employee_id)
             ->with(['asset', 'asset.assetType'])
             ->get();
 
