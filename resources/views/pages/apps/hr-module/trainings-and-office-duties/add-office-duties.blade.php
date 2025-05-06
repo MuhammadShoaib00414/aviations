@@ -515,7 +515,7 @@
                                 dayElem.style.color = 'white';
                                 dayElem.title = 'On Leave';
                             } else if (offDays.includes(weekday)) {
-                                dayElem.style.backgroundColor = '#2196F3'; // Blue for off-day
+                                dayElem.style.backgroundColor = '#FF9800'; // Blue for off-day
                                 dayElem.style.color = 'white';
                                 dayElem.title = 'Day Off';
                             }

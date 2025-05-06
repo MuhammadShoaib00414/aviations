@@ -97,7 +97,7 @@ class DepartmentController extends Controller
 
     public function update(Request $request, $id)
     {
-//         dd($request->all());
+        //         dd($request->all());
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
@@ -123,7 +123,7 @@ class DepartmentController extends Controller
                     $subDepartment->save();
                 }
             }
-        }elseif ($request->sub_department == "0") {
+        } elseif ($request->sub_department == "0") {
             $subDepartment = $department->subDepartments()->first();
             if ($subDepartment) {
                 $subDepartment->delete();
@@ -231,7 +231,7 @@ class DepartmentController extends Controller
         ]);
         $condition = Condition::create([
             'name' => $request->input('condition_name'),
-            'abbr' => $request->input('condition_abbr'),
+            'abbr' => strtoupper($request->input('condition_abbr')),
             'user_name' => auth()->user()->name,
         ]);
 
@@ -249,7 +249,7 @@ class DepartmentController extends Controller
     }
     public function getConditionsData()
     {
-        $conditions = Condition::select('id', 'name','abbr')->get();
+        $conditions = Condition::select('id', 'name', 'abbr')->get();
         return response()->json(['data' => $conditions]);
     }
 
@@ -264,7 +264,7 @@ class DepartmentController extends Controller
         $condition = Condition::findOrFail($id);
         $condition->update([
             'name' => $request->input('condition_name'),
-            'abbr' => $request->input('condition_abbr'),
+            'abbr' => strtoupper($request->input('condition_abbr')),
         ]);
 
         Flasher::addSuccess("Condition updated!");
@@ -292,17 +292,18 @@ class DepartmentController extends Controller
         ]);
     }
 
-    public function HRSetting(Request $request){
+    public function HRSetting(Request $request)
+    {
         $departments = Department::get();
         $roles = ModelsRole::all();
 
-        return view('pages.apps.hr-module.setting.index', compact('departments','roles'));
+        return view('pages.apps.hr-module.setting.index', compact('departments', 'roles'));
     }
 
     public function departmentData(Request $request)
     {
         $departments = Department::get();
-//        dd($departments);
+        //        dd($departments);
 
 
         return DataTables::of($departments)

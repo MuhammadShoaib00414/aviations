@@ -26,36 +26,28 @@ class TrainingsAndOfficeController extends Controller
     public function index(Request $request)
     {
 
-        $conditions = Condition::all();
-        // $flights = Cache::remember('flight_list', 60, function () {
-        //     return Flight::with('airline')->get(['id', 'flight_info', 'airline_id']);
-        // });
+        $conditions = Condition::orderBy('name')->get();
         $flights = Flight::select(DB::raw('MAX(id) as id'), 'flight_info', 'airline_id')
             ->groupBy('flight_info', 'airline_id')
             ->with('airline')
+            ->orderBy('flight_info')
             ->get();
-        // $employees = Employee::with(['user.airport'])->limit(1)->get();
-
         $employees = Employee::select('id', 'first_name', 'last_name','user_id') // always include 'id' for relationships
             ->with(['user' => function ($q) {
                 $q->select('id', 'name', 'airport_id'); // include 'airport_id' for the airport relation
             }, 'user.airport' => function ($q) {
                 $q->select('id','icao_code','iata_code'); // or any other airport fields you need
-            }])
+            }])->orderBy('first_name')
             ->get();
-        $shifts = Shift::all();
-        // dd($employees);
+        $shifts = Shift::orderBy('shift_name')->get();
+        $airlines = Airline::select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
 
-        // $airlines = Cache::remember('airline_list', 3600, function () {
-        //     return Airline::select('id', 'name', 'iata', 'icao')->get();
-        // });
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->get();
-
-        $sla = DB::table('services')->select('abbr', 'id')->get();
+        $sla = DB::table('services')->select('abbr', 'id')->orderBy('abbr')->get();
 
         $handling_airlines = Airport::where('handling_airport', 1)
-            ->select('id', 'iata_code', 'icao_code')
-            ->get();
+        ->select('id', 'iata_code', 'icao_code')
+        ->orderBy('iata_code')
+        ->get();
         // $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
         //     ->whereHas('roster', function ($query) {
         //         $query->where('status', 1);
