@@ -195,7 +195,7 @@ class LeaveTypeController extends Controller
                 return \Auth::user()->type != 'employee' ? ($row->employees->name ?? '-') : '-';
             })
             ->addColumn('notes', function ($row) {
-                return '<div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8" data-bs-toggle="modal"
+                return '<div class="seeApproval text-center text-light rounded w-75px fs-8" data-bs-toggle="modal"
                 data-bs-target="#userInfoApprovalDetails" data-leave-id="' . $row->id . '">See Approval</div>';
             })
             ->addColumn('status', function ($row) {
@@ -210,10 +210,10 @@ class LeaveTypeController extends Controller
                 }
 
                 $class = match ($status) {
-                    'Pending' => 'label-warning-ActStaff',
+                    'Pending' => 'editBtn',
                     'Approved' => 'greenBtn',
-                    'Cancelled' => 'bg-dark bg-opacity-50',
-                    'Declined' => 'action-btn bg-danger',
+                    'Cancelled' => 'bg-danger',
+                    'Declined' => 'deleteBtn',
                     default => 'bg-secondary'
                 };
 
@@ -269,12 +269,12 @@ class LeaveTypeController extends Controller
 
                     if ($row->status != 'Approved') {
                         //                        if (auth()->user()->can('Edit Leave')) {
-                        $editBtn = '<button type="button" class="editBtn leaveEditBtn rounded-start" data-bs-toggle="modal"
+                        $editBtn = '<button type="button" class="editBtn leaveEditBtn w-55px text-center rounded-start" data-bs-toggle="modal"
                             data-bs-target="#editPositionModal" data-id="' . $row->id . '">Edit</button>';
                         //                        }
 
                         //                        if (auth()->user()->can('Delete Leave')) {
-                        $deleteBtn = '<button type="button" class="action-btn bg-danger align-items-center deleteBtn leaveDelBtn text-white rounded-end ps-1 pe-2"
+                        $deleteBtn = '<button type="button" class="action-btn deleteBtn align-items-center deleteBtn leaveDelBtn text-white w-55px text-center rounded-end ps-2"
                              data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="' . $row->id . '">Cancel</button>';
                         //                        }
                     }

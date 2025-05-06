@@ -145,7 +145,6 @@
                 <div id="remarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="submitButton submitButton-green" id="confirmDeleteBtn">Confirm</button>
             </div>
         </div>
@@ -253,6 +252,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                        const $tableWrapper = $('#leaveInformationTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 fixedColumns: {
@@ -499,16 +505,16 @@
                                 'greenBtn text-light text-center rounded w-75px';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
                                     'action-btn bg-info text-center text-light rounded w-115px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             }
@@ -569,21 +575,21 @@
 
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'review-required') {
                                 statusClass =
-                                    'bg-info text-light px-2 text-center rounded text-nowrap';
+                                    'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                 statusText =
                                     'Review Required'; // Show "Review Required" instead of "review-required"
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             }
                             else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             }
