@@ -1395,20 +1395,20 @@
 
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'review-required') {
                                 statusClass =
-                                    'bg-info text-light px-2 text-center rounded text-nowrap';
+                                    'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                 statusText =
                                     'Review Required'; // Show "Review Required" instead of "review-required"
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             }
@@ -1478,21 +1478,21 @@
                                 'greenBtn text-light text-center rounded w-75px';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
                                     'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Rejected') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             }
