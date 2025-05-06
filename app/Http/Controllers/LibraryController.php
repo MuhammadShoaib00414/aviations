@@ -223,7 +223,7 @@ class LibraryController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
+            ->where('handling_airport', 1)->orderBy('iata_code')
             ->get();
 
         $folders = LibraryClosure::whereNull('airline_id')
@@ -756,7 +756,7 @@ class LibraryController extends Controller
         $departmentId = $request->input('department_id');
         $positions = DB::table('positions')
             ->where('department_id', $departmentId)
-            ->select('id', 'name')
+            ->select('id', 'name')->orderBy('name')
             ->get();
 
         return response()->json($positions);

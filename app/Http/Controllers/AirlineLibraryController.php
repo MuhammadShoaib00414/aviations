@@ -134,7 +134,7 @@ class AirlineLibraryController extends Controller
     public function addAirlineLibrary($id)
     {
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
+            ->where('handling_airport', 1)->orderBy('iata_code')
             ->get();
 
         $folders = LibraryClosure::where('airline_id', $id)
@@ -143,15 +143,13 @@ class AirlineLibraryController extends Controller
 
         $airline = Airline::where('id', $id)->first();
 
-        return view(
-            'pages.apps.airline-library.add',
+        return view('pages.apps.airline-library.add',
             compact('locations', 'folders', 'airline')
         );
     }
 
     public function store(Request $request)
     {
-
         $time_limit = null;
         if ($request->input('time_limit') != null) {
             $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
@@ -166,6 +164,7 @@ class AirlineLibraryController extends Controller
             'name' => 'required|string',
             'abbr' => 'nullable|string',
             'folder_id' => 'required_without:new_folder|nullable|integer',
+            'new_folder' => 'required_without:folder_id|nullable|string',
             'type' => 'nullable|string',
             'issue_date' => 'required|date',
             'effective_date' => 'nullable|date',
@@ -195,7 +194,14 @@ class AirlineLibraryController extends Controller
 
         // Handle folder creation or selection
         $folderId = $validatedData['folder_id'];
-
+        if (!is_null($validatedData['new_folder'])) {
+            $folder = LibraryClosure::create([
+                'name' => $validatedData['new_folder'],
+                'parent_id' => $folderId,
+                'airline_id' => $request->airline_id
+            ]);
+            $folderId = $folder->id;
+        }
         $libraryData['folder_id'] = $folderId;
 
         // Create or update the library record
@@ -250,6 +256,7 @@ class AirlineLibraryController extends Controller
             LibraryLocation::create([
                 'library_id' => $library->id,
                 'location_id' => $locationId,
+                'airline_id' => $request->airline_id
             ]);
         }
 
@@ -320,9 +327,7 @@ class AirlineLibraryController extends Controller
             ->where('handling_airport', 1)
             ->get();
 
-        return view(
-            'pages.apps.airline-library.edit',
-            compact('library', 'folders', 'locations', 'employees', 'departments', 'positions', 'airline')
+        return view('pages.apps.airline-library.edit',compact('library', 'folders', 'locations', 'employees', 'departments', 'positions', 'airline')
         );
     }
 
