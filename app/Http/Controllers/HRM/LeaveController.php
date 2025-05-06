@@ -73,18 +73,17 @@ class LeaveController extends Controller
 
         // Fetch off days (like Saturday, Sunday) from the DB
         $offDays = DB::table('employee_off_days')
-        ->where('employee_id', $user_id)
-        ->value('off_days');
+            ->where('employee_id', $user_id)
+            ->value('off_days');
 
-    $offDays = $offDays ? json_decode($offDays) : [];
+        $offDays = $offDays ? json_decode($offDays) : [];
 
 
 
-    return response()->json([
-        'leaveDates' => array_unique($dates),
-        'offDays' => $offDays,
-    ]);
-
+        return response()->json([
+            'leaveDates' => array_unique($dates),
+            'offDays' => $offDays,
+        ]);
     }
 
     public function entitlementData(Request $request)
@@ -357,7 +356,7 @@ class LeaveController extends Controller
                             'user_id' => $employee->user_id,
                             'title' => 'Leave Management',
                             'notification' => $message,
-                            'url' => url('/hr/profileview/' . encrypt($employee->id)),
+                            'url' => url('/hr/leave-management') . '#tabLeaveRequest-pendingLeaves',
                             'document' => null,
                         ]);
                     }
@@ -373,7 +372,7 @@ class LeaveController extends Controller
                 'user_id' => auth()->id(),
                 'title' => 'Leave Management',
                 'notification' => 'You Have Applied Leave From ' . $request->start_dates . ' to ' . $request->end_dates,
-                'url' => url('/hr/profileview/' . encrypt($employee_id->id)),
+                'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#my_leave_information',
                 'document' => null,
             ]);
             return redirect()->back()->with('success', 'Leave successfully created.');
@@ -906,7 +905,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($employee_id->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_id->id)) . '#my_leave_information',
                     'document' => null,
                 ]);
 
@@ -921,7 +920,7 @@ class LeaveController extends Controller
                     'user_id' => $currentApproval->leave_approved_by,
                     'title' => 'Leave Management',
                     'notification' => $first_app_message,
-                    'url' => url('/hr/profileview/' . encrypt($first_employee_id->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-VoidLeaves',
                     'document' => null,
                 ]);
                 // Overrider Approval Notification
@@ -933,7 +932,7 @@ class LeaveController extends Controller
                     'user_id' => $currentApproval->leave_override,
                     'title' => 'Leave Management',
                     'notification' => $first_app_message,
-                    'url' => url('/hr/profileview/' . encrypt($last_employee_id->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-VoidLeaves',
                     'document' => null,
                 ]);
 
@@ -986,7 +985,7 @@ class LeaveController extends Controller
             'employee' => $employee,
             'leavetype' => $leavetype,
             'leave' => $leave,
-            'total_days'=> $leave->total_leave_days,
+            'total_days' => $leave->total_leave_days,
             'employee_station' => $iata_code,
 
         ]);
@@ -1002,12 +1001,12 @@ class LeaveController extends Controller
         $start_date = $leave->start_date;
         $end_date = $leave->end_date;
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
-            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id','name')->first();
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id', 'name')->first();
             $userId = $employee->user_id;
             $userName = $employee->name;
-        }else{
+        } else {
             $user = auth()->user();
             $userId = $user->id;
             $userName = $user->name;
@@ -1071,7 +1070,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-OverrideLeaves',
                     'document' => null,
                 ]);
                 // For Aprroved Request user
@@ -1081,7 +1080,7 @@ class LeaveController extends Controller
                     'user_id' => $end_employee_details->id,
                     'title' => 'Leave Management',
                     'notification' => $message_enduser,
-                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)) . '#my_leave_information',
                     'document' => null,
                 ]);
             } elseif ($final_approver) {
@@ -1099,7 +1098,10 @@ class LeaveController extends Controller
                     'remark' => $request->remark,
                     'level' => 2,
                 ]);
-
+                // Sending Notification and Saving Notification
+                $user = auth()->user();
+                $device_token = $user->fcm_token;
+                $employee_detail = HRMEmployee::where('id', $emp_id)->first();
                 $end_employee_details = User::where('id', $employee_detail->user_id)->first();
                 $end_employee_fcm_token = $end_employee_details->fcm_token;
 
@@ -1111,7 +1113,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-OverrideLeaves',
                     'document' => null,
                 ]);
                 // For Aprroved Request user
@@ -1121,7 +1123,7 @@ class LeaveController extends Controller
                     'user_id' => $end_employee_details->id,
                     'title' => 'Leave Management',
                     'notification' => $message_enduser,
-                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)) . '#my_leave_information',
                     'document' => null,
                 ]);
             } elseif ($leave_override) {
@@ -1156,7 +1158,7 @@ class LeaveController extends Controller
                 'user_id' => auth()->id(),
                 'title' => 'Leave Management',
                 'notification' => $message,
-                'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                'url' => url('/hr/leave-management') . '#tabLeaveRequest-OverrideLeaves',
                 'document' => null,
             ]);
 
@@ -1167,7 +1169,7 @@ class LeaveController extends Controller
                 'user_id' => $end_employee_details->id,
                 'title' => 'Leave Management',
                 'notification' => $message_enduser,
-                'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                'url' => url('/hr/profileview/' . encrypt($employee_detail->id)) . '#my_leave_information',
                 'document' => null,
             ]);
 
@@ -1181,7 +1183,7 @@ class LeaveController extends Controller
                 'success' => true,
             ]);
 
-//            return redirect()->back()->with('success', __('Leave successfully updated.'));
+            //            return redirect()->back()->with('success', __('Leave successfully updated.'));
         }
         if ($request->status) {
 
@@ -1222,7 +1224,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1237,7 +1239,7 @@ class LeaveController extends Controller
                         'user_id' => $Final_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($employee_final_detail->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-pendingLeaves',
                         'document' => null,
                     ]);
 
@@ -1304,7 +1306,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1319,7 +1321,7 @@ class LeaveController extends Controller
                         'user_id' => $Requested_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
 
@@ -1387,7 +1389,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1402,7 +1404,7 @@ class LeaveController extends Controller
                         'user_id' => $Requested_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
 
@@ -1471,7 +1473,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1481,7 +1483,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 } elseif ($final_approver) {
@@ -1526,7 +1528,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1537,7 +1539,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 } elseif ($leave_override) {
@@ -1577,7 +1579,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1587,7 +1589,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 }
@@ -1602,7 +1604,7 @@ class LeaveController extends Controller
                 'success' => true,
             ]);
 
-//            return redirect()->back()->with('success', 'Leave successfully updated.');
+            //            return redirect()->back()->with('success', 'Leave successfully updated.');
         }
     }
 
@@ -1808,11 +1810,11 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
             $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
             $userId = $employee->user_id;
-        }else{
+        } else {
             $user = auth()->user();
             $userId = $user->id;
         }
@@ -1943,12 +1945,12 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
             $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
             $userId = $employee->user_id;
             $user = User::where('id', $userId)->first();
-        }else{
+        } else {
             $user = auth()->user();
             $userId = $user->id;
         }
@@ -2036,14 +2038,14 @@ class LeaveController extends Controller
     // InLine Leaves
     public function inLineLeaves(Request $request)
     {
-//        $user = auth()->user();
+        //        $user = auth()->user();
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
             $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
             $userId = $employee->user_id;
             $user = User::where('id', $userId)->first();
-        }else{
+        } else {
             $user = auth()->user();
         }
 
@@ -2125,15 +2127,15 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-//        $user = auth()->user();
-//        $userId = $user->id;
+        //        $user = auth()->user();
+        //        $userId = $user->id;
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
             $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
             $userId = $employee->user_id;
             $user = User::where('id', $userId)->first();
-        }else{
+        } else {
             $user = auth()->user();
             $userId = $user->id;
         }
@@ -2254,15 +2256,15 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-//        $user = auth()->user();
-//        $userId = $user->id;
+        //        $user = auth()->user();
+        //        $userId = $user->id;
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
             $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
             $userId = $employee->user_id;
             $user = User::where('id', $userId)->first();
-        }else{
+        } else {
             $user = auth()->user();
             $userId = $user->id;
         }
@@ -2384,12 +2386,12 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
             $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
             $userId = $employee->user_id;
             $user = User::where('id', $userId)->first();
-        }else{
+        } else {
             $user = auth()->user();
         }
 
@@ -2455,15 +2457,15 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-//        $user = auth()->user();
-//        $userId = $user->id;
+        //        $user = auth()->user();
+        //        $userId = $user->id;
 
-        if($request->staff_id){
+        if ($request->staff_id) {
 
             $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
             $userId = $employee->user_id;
             $user = User::where('id', $userId)->first();
-        }else{
+        } else {
             $user = auth()->user();
             $userId = $user->id;
         }
@@ -2992,7 +2994,7 @@ class LeaveController extends Controller
                                 $leaveTypeStats[$leaveTypeId]['remaining_days']--;
                             }
 
-                            if(strtolower($leave->status) == "pending"){
+                            if (strtolower($leave->status) == "pending") {
                                 $totalPendingLeaves++;
                             }
                         }
@@ -3037,7 +3039,7 @@ class LeaveController extends Controller
                                 $leaveTypeStats[$leaveTypeId]['remaining_days'] -= count($leaveDatesInWeek);
                             }
 
-                            if(strtolower($leave->status) == "pending"){
+                            if (strtolower($leave->status) == "pending") {
                                 $totalPendingLeaves += count($leaveDatesInWeek);
                             }
                         }
@@ -3108,7 +3110,7 @@ class LeaveController extends Controller
                                     $leaveTypeStats[$leaveTypeId]['remaining_days'] -= $actualDays;
                                 }
 
-                                if(strtolower($leave->status) == "pending"){
+                                if (strtolower($leave->status) == "pending") {
                                     $totalPendingLeaves += $actualDays;
                                 }
                             }
@@ -4037,4 +4039,3 @@ class LeaveController extends Controller
         }
     }
 }
-
