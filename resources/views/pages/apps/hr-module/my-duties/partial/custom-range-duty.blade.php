@@ -2,13 +2,13 @@
     <div class="week">
         <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
         <div class="grid-container">
-            @foreach ($week['days'] as $day)
+            @foreach ($week['days'] as $dayIndex => $day)
                 <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
                     @if ($day['duties']->isNotEmpty()) id="collapseIcon"
                         data-bs-toggle="collapse"
-                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}"
+                        data-bs-target="#collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}"
                         aria-expanded="false"
-                        aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" @endif>
+                        aria-controls="collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}" @endif>
 
                     <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
                     </h5>
@@ -87,7 +87,7 @@
 
         @foreach ($week['days'] as $dayIndex => $day)
             @if ($day['duties']->isNotEmpty())
-                <div class="row mb-5 collapse" id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}">
+                <div class="row mb-5 collapse" id="collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}">
 
                     <div class="d-flex justify-content-between align-items-center">
                         <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">
