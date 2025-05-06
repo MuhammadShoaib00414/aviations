@@ -7,6 +7,88 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
+            .tree-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tree ul {
+      list-style: none;
+      padding-left: 1.5em;
+      position: relative;
+      margin: 0;
+    }
+
+    .tree ul::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0.7em;
+      width: 2px;
+      height: 100%;
+      background: #ccc;
+    }
+
+    .tree li {
+      position: relative;
+      margin: 0.5em 0;
+      padding-left: 1.2em;
+      display: flex;
+      align-items: center;
+    }
+
+    .tree li::before {
+      content: '';
+      position: absolute;
+      top: 1em;
+      left: 0;
+      width: 0.8em;
+      height: 2px;
+      background: #ccc;
+    }
+
+    .node {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 0.3em 0.6em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 100%;
+      gap: 0.4em;
+      cursor: move;
+    }
+
+    .tree input[type="text"] {
+      border: none;
+      background: transparent;
+      flex-grow: 1;
+      font-size: 0.95rem;
+    }
+
+    .tree input:focus {
+      outline: none;
+    }
+
+    .add-btn {
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 0.2em 0.5em;
+      font-size: 0.85rem;
+      transition: background 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: #43a047;
+    }
+
+    .drag-over {
+      border: 2px dashed #4caf50;
+    }
+
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -100,7 +182,7 @@
         </div>
         <!-- ------------services tab----------- -->
         <div class="tab-pane fade tableStandard" id="modulesMap" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row mt-2">
+            {{-- <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i  >
@@ -432,7 +514,61 @@
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </div> --}}
+            <div class="tree-container">
+                <ul class="tree" id="treeRoot">
+                  <li draggable="true">
+                    <div class="node">
+                      <input type="text" value="Giant planets" />
+                      <button class="add-btn">+</button>
+                    </div>
+                    <ul>
+                      <li draggable="true">
+                        <div class="node">
+                          <input type="text" value="Gas giants" />
+                          <button class="add-btn">+</button>
+                        </div>
+                        <ul>
+                          <li draggable="true">
+                            <div class="node">
+                              <input type="text" value="Jupiter" />
+                              <button class="add-btn">+</button>
+                            </div>
+                          </li>
+                          <li draggable="true">
+                            <div class="node">
+                              <input type="text" value="Saturn" />
+                              <button class="add-btn">+</button>
+                            </div>
+                          </li>
+                        </ul>
+                      </li>
+                      <li draggable="true">
+                        <div class="node">
+                          <input type="text" value="Ice giants" />
+                          <button class="add-btn">+</button>
+                        </div>
+                        <ul>
+                          <li draggable="true">
+                            <div class="node">
+                              <input type="text" value="Uranus" />
+                              <button class="add-btn">+</button>
+                            </div>
+                          </li>
+                          <li draggable="true">
+                            <div class="node">
+                              <input type="text" value="Neptune" />
+                              <button class="add-btn">+</button>
+                            </div>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+
+
         </div>
     </div>
     <div class="modal fade" id="addNewModule" tabindex="-1" role="dialog" aria-hidden="true">
@@ -732,6 +868,71 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+              // Add new node
+  document.querySelectorAll('.tree').forEach(tree => {
+    tree.addEventListener('click', function(e) {
+      if (e.target.classList.contains('add-btn')) {
+        const li = document.createElement('li');
+        li.setAttribute('draggable', 'true');
+        li.innerHTML = `
+          <div class="node">
+            <input type="text" value="New node" />
+            <button class="add-btn">+</button>
+          </div>
+        `;
+        let parentUl = e.target.closest('li').querySelector('ul');
+        if (!parentUl) {
+          parentUl = document.createElement('ul');
+          e.target.closest('li').appendChild(parentUl);
+        }
+        parentUl.appendChild(li);
+      }
+    });
+  });
+
+  // Drag and drop
+  let dragged;
+
+  document.addEventListener('dragstart', function(e) {
+    if (e.target.tagName === 'LI') {
+      dragged = e.target;
+      e.target.style.opacity = 0.5;
+    }
+  });
+
+  document.addEventListener('dragend', function(e) {
+    if (dragged) {
+      dragged.style.opacity = "";
+    }
+  });
+
+  document.addEventListener('dragover', function(e) {
+    if (e.target.tagName === 'LI') {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('dragenter', function(e) {
+    if (e.target.tagName === 'LI') {
+      e.target.classList.add('drag-over');
+    }
+  });
+
+  document.addEventListener('dragleave', function(e) {
+    if (e.target.tagName === 'LI') {
+      e.target.classList.remove('drag-over');
+    }
+  });
+
+  document.addEventListener('drop', function(e) {
+    if (e.target.tagName === 'LI') {
+      e.preventDefault();
+      e.target.classList.remove('drag-over');
+      if (dragged && dragged !== e.target) {
+        e.target.parentNode.insertBefore(dragged, e.target.nextSibling);
+      }
+    }
+  });
             $(document).ready(function () {
                 $('.multiselect').multiselect({
                     columns: 1,

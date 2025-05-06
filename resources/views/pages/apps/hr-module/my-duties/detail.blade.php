@@ -696,13 +696,13 @@
                 <div class="week">
                     <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
                     <div class="grid-container">
-                        @foreach ($week['days'] as $day)
+                        @foreach ($week['days'] as $dayIndex =>  $day)
                             <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
                                 @if ($day['duties']->isNotEmpty()) id="collapseIcon"
                         data-bs-toggle="collapse"
-                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}"
+                        data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}"
                         aria-expanded="false"
-                        aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $loop->index }}" @endif>
+                        aria-controls="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}" @endif>
 
                                 <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
                                 </h5>
@@ -1660,8 +1660,10 @@
 
 
                     // Set Planned Start and End times
-                    $("input[name='planned_start']").val(plannedStart);
-                    $("input[name='planned_end']").val(plannedEnd);
+                    var PlannedStartTime = plannedStart.replace(/:00$/, '');
+                    var PlannedEndTime = plannedEnd.replace(/:00$/, '');
+                    $("input[name='planned_start']").val(PlannedStartTime);
+                    $("input[name='planned_end']").val(PlannedEndTime);
                     $("#timein").val(plannedStart);
 
                     function initDateTimePicker(fromElement, toElement) {

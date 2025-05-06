@@ -4644,6 +4644,26 @@ class StaffController extends Controller
         $employeeId = $request->employee_Id;
         $breakTimes = $request->break_times;
 
+
+        $duty = RosterServiceClient::query()
+        ->where('employee_id', $employeeId)
+        ->where('is_active', 1)
+        ->whereDate('date', $date)
+        ->first();
+
+        if (!$duty) {
+            Flasher::addError("No active duty found for the selected date");
+            return response()->json([
+                "status" => false,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        $dutyStartTime = date('H:i', strtotime($duty->time_in));
+        $dutyEndTime = date('H:i', strtotime($duty->time_out));
+
+
+
         // 1. Existing breaks fetch karo
         $existingBreaks = StaffBreak::where('employee_id', $employeeId)
             ->whereDate('date', $date)
@@ -4658,6 +4678,14 @@ class StaffController extends Controller
         foreach ($breakTimes as $newBreak) {
             $newStart = $getTime($newBreak['start_time']);
             $newEnd = $getTime($newBreak['end_time']);
+
+            if ($newStart < $dutyStartTime || $newEnd > $dutyEndTime) {
+                Flasher::addError("Break time ($newStart - $newEnd) must be within duty time ($dutyStartTime - $dutyEndTime)");
+                return response()->json([
+                    "status" => false,
+                    'flasher' => Flasher::render(),
+                ]);
+            }
 
             // 2.1. Check against existing breaks
             foreach ($existingBreaks as $existing) {
@@ -4708,7 +4736,7 @@ class StaffController extends Controller
             ]);
         }
 
-        Flasher::addSuccess('All breaks added');
+        Flasher::addSuccess('All breaks added successfully!');
         return response()->json([
             "status" => true,
             'flasher' => Flasher::render(),
