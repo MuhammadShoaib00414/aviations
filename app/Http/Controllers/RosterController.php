@@ -493,7 +493,7 @@ class RosterController extends Controller
         $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : Carbon::now()->format('Y-m-d');
 
         $rosters = RosterServiceClient::query()
-            ->with(['getEmployee', 'airport', 'empCondition', 'shift', 'airline', 'service', 'sla'])
+            ->with(['getEmployee', 'airport', 'empCondition', 'shift', 'airline', 'service', 'sla','servicesairline'])
             ->when($request->roster_type_id, function ($q) use ($request) {
                 $typeIds = (array) $request->roster_type_id;
 
@@ -534,7 +534,7 @@ class RosterController extends Controller
                 'airline' => optional($roster->airline)->iata && optional($roster->airline)->icao
                     ? optional($roster->airline)->iata . ' | ' . optional($roster->airline)->icao
                     : '-',
-                'service' => $roster->sla->abbr ?? '-',
+                'service' => $roster->servicesairline->abbr ?? '-',
                 'note' => $roster->remark ?? '-',
                 'time_in' => $roster->time_in ? date('Y-M-d H:i', strtotime($roster->time_in)) : '-',
                 'actual_time_in' => $roster->actual_time_in ? date('Y-M-d H:i', strtotime($roster->actual_time_in)) : '-',
@@ -1664,6 +1664,12 @@ class RosterController extends Controller
             if ($flight_id === "null") {
                 $flight_id = null;
             }
+            $serviceId = $request->sla_id;
+            $sla = Sla::where('airport_id', $request->airport_id)
+                      ->where('service_id', $serviceId)
+                      ->first();
+                    //   dd($sla,$request->airport_id,$serviceId);
+            
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
                 'condition_id' => $request->condition_id[$index],
@@ -1673,9 +1679,9 @@ class RosterController extends Controller
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
                 'date' => $combinedDate->format('Y-m-d'),
-                //                'date' => $combinedDate->format('j-M-y'),
+                //'date' => $combinedDate->format('j-M-y'),
                 'remark' => $request->remarks[$index] ?? null,
-                'sla_id' => $sla,
+                'sla_id' => $sla->id ?? null,
                 'airport_id' => $request->airport_id,
                 'entry_time' => now(),
                 'user_id' => $userId,
