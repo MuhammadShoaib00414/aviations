@@ -103,7 +103,7 @@
 
                 </div>
                 <div class="col-sm-12 col-sm-6 d-flex mt-4">
-                    <label class=" w-150px">Folder</label>
+                    <label class=" w-300px">Folder</label>
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
                             name="folder_id">

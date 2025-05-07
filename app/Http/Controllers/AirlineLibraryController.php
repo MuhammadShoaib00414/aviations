@@ -87,7 +87,7 @@ class AirlineLibraryController extends Controller
 
 
             foreach ($data as $library) {
-                $library->read_and_sign = $library->is_signed ? '✔️' : '';
+                $library->read_and_sign = $library->is_signed ? '✔️' : '❌';
 
                 $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
                 $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
