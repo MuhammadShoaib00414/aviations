@@ -607,10 +607,10 @@
                             render: function(data, type, row, meta) {
                                 if (data !== null && data !== 'x') {
                                     // Return a tick mark if there's data (other than 'x')
-                                    return '<span class="text-success">&#10004;</span>'; // This will render a tick mark
+                                    return '✔️'; // This will render a tick mark
                                 } else {
                                     // Return a cross if there's no data or data is 'x'
-                                    return '<span class="text-danger">&#10008;</span>'; // This will render a cross
+                                    return '❌'; // This will render a cross
                                 }
                             }
                         },

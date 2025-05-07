@@ -37,11 +37,11 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
-                <label class="w-175px">Location</label>
+                <label class="w-125px">Location</label>
                 @php
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
                 @endphp
-                <div class="input-group">
+                <div class="input-group w-200px ms-5">
                     {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100 rounded">
                         @foreach ($locations as $location)
                         <option {{in_array($location->id, $selected_locations)?"selected":""}} value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>

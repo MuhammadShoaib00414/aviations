@@ -38,11 +38,11 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
-                <label class="w-175px">Location</label>
+                <label class="w-125px">Location</label>
                 @php
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
                 @endphp
-                <div class="input-group">
+                <div class="input-group w-200px ms-5">
                     {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100 rounded">
                         @foreach ($locations as $location)
                             <option {{in_array($location->id, $selected_locations)?"selected":""}} value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
@@ -85,9 +85,9 @@
             </div>
 
         </div>
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
-            <label class=" w-175px">Folder</label>
-            <div class="input-group">
+        <div class="col-lg-12 col-sm-6 d-flex mt-4">
+            <label class=" w-275px">Folder</label>
+            <div class="input-group w-200px">
                 <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
                     name="folder_id">
                     <option value="" selected>Select Folder</option>
@@ -115,7 +115,7 @@
                     @endforeach
                 </select>
             </div>
-            <label class=" w-350px">New Folder</label>
+            <label class=" w-300px ps-10">New Folder</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
                     id="new_folder">
