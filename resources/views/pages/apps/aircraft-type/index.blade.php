@@ -110,14 +110,14 @@
     <div class="data-table   ">
         <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
             <thead class="text-center">
-                <tr>
+                <tr class="h-25px">
                     <th rowspan="2" class="px-1 align-middle">Id</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                     <th rowspan="2" class="px-5 align-middle">Body Type</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
-                <tr>
+                <tr class="h-25px">
                     <th class="px-5 align-middle" nowrap="nowrap">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>

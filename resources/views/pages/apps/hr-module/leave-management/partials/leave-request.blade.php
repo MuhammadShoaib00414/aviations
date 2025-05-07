@@ -17,9 +17,9 @@
                     </div>
                     <div class="col-lg-3 col-sm-6">
                         <div class="d-flex">
-                            <button type="submit" class="submitButton submitButton-green h-25px">Submit</button>
+                            <button type="submit" class="submitButton submitButton h-25px">Submit</button>
                             <button type="button" id="resetFilters"
-                                class="submitButton submitButton-red h-25px ms-2">Reset</button>
+                                class="submitButton submitButton-orange h-25px ms-2">Reset</button>
                         </div>
                     </div>
                 </div>
@@ -34,7 +34,7 @@
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-3" role="presentation">
+            <li class="nav-item-inner ms-6" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative"
                     role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1"
                     id="overrideLeavesTab">
@@ -42,7 +42,7 @@
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-3" role="presentation">
+            <li class="nav-item-inner ms-6" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative"
                     role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1"
                     id="inlineLeavesTab">
@@ -50,7 +50,7 @@
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-3" role="presentation">
+            <li class="nav-item-inner ms-6" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative"
                     role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1"
                     id="approvedLeavesTab">
@@ -58,7 +58,7 @@
                     <span class="underline"></span>
                 </a>
             </li>
-            <li class="nav-item-inner ms-3" role="presentation">
+            <li class="nav-item-inner ms-6" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 cursor-pointer fs-6 mt-2  text-dark border-0 position-relative"
                     role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab" tabindex="-1"
                     id="declinedLeavesTab">
@@ -67,14 +67,14 @@
                 </a>
             </li>
 
-            <li class="nav-item-inner ms-3" role="presentation">
+            <li class="nav-item-inner ms-6" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                     aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab" tabindex="-1" id="voidLeavesTab">
                     <span class="underline"></span>
                     Void
                 </a>
             </li>
-            <li class="nav-item-inner ms-3" role="presentation">
+            <li class="nav-item-inner ms-6" role="presentation">
                 <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                     aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1" id="allLeavesTab">
                     All
@@ -344,7 +344,7 @@
                                     <div class="d-flex">
                                         <div class="d-flex border-bottom pb-2">
                                             <p class="fw-semibold w-125px my-2">No of Days</p>
-                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id=""></span>
+                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id="total-days"></span>
                                         </div>
                                         <div class="d-flex border-bottom pb-2">
                                             <p class="fw-semibold w-95px my-2 ps-6">Status</p>
@@ -353,7 +353,7 @@
                                     </div>
                                     <div class="d-flex">
                                         <p class="fw-semibold w-125px my-2">Leave Reason</p>
-                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-325px" class="fw-semibold text-end" id="leave-reason"></span>
+                                        <span class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-325px "  id="leave-reason"></span>
                                     </div>
                                     <input type="hidden" id="leave-id" name="leave_id">
                                 </div>
@@ -364,8 +364,8 @@
                             <label for="remark">{{ __('Remark') }}</label>
                             <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
                             <textarea id="remark" name="remark" class="input rounded" rows="4"></textarea>
-                            <button type="button" class="submitButton submitButton-green h-25px ms-0"
-                                id="save-change-btn">Save</button>
+                            <button type="button" class="submitButton h-25px submitButton-green d-flex justify-content-between align-items-center"
+                            id="save-change-btn">Save <i class="fa-save fa-solid"></i></button>
                         </div>
 
                     </div>
@@ -457,6 +457,38 @@
              </div>
          </div>
      </div>
+
+         <div class="modal fade" id="rejectLeaveModal" tabindex="-1" role="dialog" aria-labelledby="rejectLeaveModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content bg-light">
+
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-light" id="rejectLeaveModalLabel">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Rejection
+                        </h5>
+                        <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>Are you sure you want to reject this leave request?</p>
+                        <div class="form-group">
+                            <label for="rejectRemark">Enter Remark</label>
+                            <textarea class="input rounded" id="rejectRemark" name="remark" placeholder="Enter a reason for rejection"></textarea>
+                        </div>
+                        <div id="rejectRemarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="submitButton submitButton-green" id="confirmRejectBtn">Confirm</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
         <script>
             $(document).ready(function() {
                 $('.datepicker').datetimepicker({

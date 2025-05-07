@@ -489,7 +489,7 @@ class AirportController extends Controller
 ////                $msg = "Airport update successfully.";
 //                $reply = 1;
             } else {
-                Flasher::addError('No airport found!');
+                Flasher::addError('No Airport found');
 //                $msg = "No airport found.";
             }
 
@@ -600,11 +600,11 @@ class AirportController extends Controller
                     }
                 }
 
-                Flasher::addSuccess('Airport added successfully!');
+                Flasher::addSuccess('Airport Added');
 
                 $reply = 1;
             } else {
-                Flasher::addError('Airport not added!');
+                Flasher::addError('Airport not added');
 
             }
 
@@ -653,7 +653,7 @@ class AirportController extends Controller
             $airport = Airport::where('id', $request->id)->first();
             if (!empty($airport)) {
                 $airport->delete();
-                Flasher::addSuccess('Airport delete successfully!');
+                Flasher::addSuccess('Airport delete');
 //                $msg = "Airport delete successfully.";
                 $reply = 1;
             }
@@ -740,10 +740,10 @@ class AirportController extends Controller
         try {
             Airport::where('id', $request->id)->update(['handling_airport' => 0]);
             $reply = 1;
-            Flasher::addSuccess('Airport remove from handling airports!');
+            Flasher::addSuccess('Airport remove from handling airports');
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('An error occur!');
+            Flasher::addError('An error occur');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
@@ -758,7 +758,7 @@ class AirportController extends Controller
             ]);
         } else {
             DB::rollback();
-            Flasher::addError('An error occur!');
+            Flasher::addError('An error occur');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
@@ -808,10 +808,10 @@ class AirportController extends Controller
                 }
             }
             $reply = 1;
-            Flasher::addSuccess('Airport terminals added!');
+            Flasher::addSuccess('Airport terminals added');
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('Flight number not creat!');
+            Flasher::addError('Flight number not create');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
@@ -827,7 +827,7 @@ class AirportController extends Controller
 
         } else {
             DB::rollback();
-            Flasher::addError('Flight number not creat!');
+            Flasher::addError('Flight number not create');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,

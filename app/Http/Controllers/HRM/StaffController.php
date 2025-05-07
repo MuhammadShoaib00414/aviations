@@ -1357,10 +1357,10 @@ class StaffController extends Controller
             ];
             $resp = \App\Models\HRM\Utility::sendEmailTemplate('new_employee', [$user->id => $user->email], $uArr);
 
-            return redirect('/hr/staff')->with('success', __('Employee successfully created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+            return redirect('/hr/staff')->with('success', __('Employee created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         }
-        return redirect('/hr/staff')->with('success', __('Employee successfully created.'));
-        // return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+        return redirect('/hr/staff')->with('success', __('Employee created.'));
+        // return redirect()->route('employee.index')->with('success', __('Employee created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -2228,11 +2228,11 @@ class StaffController extends Controller
         if ($isChecked) {
             // Save the record if isChecked is true
             StaffAirlineSla::create($data);
-            return response()->json(['message' => 'Service updated successfully'], 200);
+            return response()->json(['message' => 'Service updated'], 200);
         } else {
             // Remove the record if isChecked is false
             StaffAirlineSla::where($data)->delete();
-            return response()->json(['message' => 'Service updated successfully'], 200);
+            return response()->json(['message' => 'Service updated'], 200);
         }
     }
 
@@ -2281,9 +2281,9 @@ class StaffController extends Controller
         }
 
 
-        Flasher::addSuccess('Service updated successfully.');
+        Flasher::addSuccess('Service updated.');
 
-        return response()->json(['success' => 'Service updated successfully'], 200);
+        return response()->json(['success' => 'Service updated'], 200);
     }
 
 
@@ -2381,14 +2381,14 @@ class StaffController extends Controller
         $input = $request->all();
         $employee->fill($input)->save();
         if ($request->salary) {
-            return redirect()->route('setsalary.index')->with('success', 'Employee successfully updated.');
+            return redirect()->route('setsalary.index')->with('success', 'Employee updated.');
         }
 
         if (\Auth::user()->type != 'employee') {
-            // return redirect()->route('employee.index')->with('success', 'Employee successfully updated.');
-            return redirect()->route('employee.index')->with('success', __('Employee successfully updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+            // return redirect()->route('employee.index')->with('success', 'Employee updated.');
+            return redirect()->route('employee.index')->with('success', __('Employee updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         } else {
-            return redirect()->route('employee.show', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))->with('success', __('Employee successfully updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+            return redirect()->route('employee.show', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))->with('success', __('Employee updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         }
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
@@ -2435,7 +2435,7 @@ class StaffController extends Controller
             }
         }
 
-        return redirect('/hr/staff')->with('success', 'Employee successfully deleted.');
+        return redirect('/hr/staff')->with('success', 'Employee deleted.');
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -2570,7 +2570,7 @@ class StaffController extends Controller
 
         if (empty($errorArray)) {
             $data['status'] = 'success';
-            $data['msg'] = __('Record successfully imported');
+            $data['msg'] = __('Record imported');
         } else {
             $data['status'] = 'error';
             $data['msg'] = count($errorArray) . ' ' . __('Record imported fail out of' . ' ' . $totalCustomer . ' ' . 'record');
@@ -2975,7 +2975,7 @@ class StaffController extends Controller
     public function logindestroy($id)
     {
         $employee = LoginDetail::where('user_id', $id)->delete();
-        return redirect()->back()->with('success', 'Employee successfully deleted.');
+        return redirect()->back()->with('success', 'Employee deleted.');
     }
 
     public function impersonate(User $user)
@@ -3067,30 +3067,28 @@ class StaffController extends Controller
         return response()->json(['data' => $mappedData]);
     }
 
+
     public function profiles($id)
     {
 
         $id = Crypt::decrypt($id);
         $edit_user_id = $id;
 
-        // if (\Auth::user()->can('Edit Employee')) {
-        $documents = Document::where('created_by', \Auth::user()->id)->get();
-        $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+        $branches = Branch::where('created_by', $id)->get()->pluck('name', 'id');
         $departments = Department::get()->pluck('name', 'id');
         $positionName = Department::get()->pluck('name', 'id');
-        $employee = Employee::find($id);
+//        $employee = Employee::find($id);
 
-        // $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
+        $employee = Employee::select('id','airport_id','employee_id','user_id')->where('id',$id)->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
-        $airlines = Airline::all();
-
+        $airlines = Airline::select('id','name','iata','icao')->get();
         $licenseApprovals  = LicenseApproval::select('id', 'name')->get();
 
+        $designations = Position::select('id', 'name')->get()->pluck('name', 'id');
+//        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
 
-        $designations = Position::get()->pluck('name', 'id');
-        // dd($designations);
-        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
+
 
         $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
             ->where('to_date_time', '=', null)
@@ -3098,11 +3096,7 @@ class StaffController extends Controller
             ->orderBy('time_index')
             ->get();
 
-        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '!=', null)
-            ->orwhere('to_date_time', '!=', null)
-            ->orderBy('time_index')
-            ->get();
-        //     dd($employeenotavailabilityDate,$id);
+
         $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
             ->where(function ($query) {
                 $query->where('from_date_time', '!=', null)
@@ -3111,67 +3105,48 @@ class StaffController extends Controller
             ->orderBy('time_index')
             ->get();
 
+        $airports = DB::table('airports')->select('id','icao_code','iata_code')
+            ->where('handling_airport', 1)->get();
 
-        $airports = DB::table('airports')->where('handling_airport', 1)->get();
-        //        dd($airports);
+        $companies = Company::select('id','name')->where('status', 1)->get();
 
-        $companies = Company::where('status', 1)->get();
+//        $employees_airport = Employee::whereHas('airports', function ($query) {
+//            $query->where('handling_airport', 1);
+//        })->with('airports')->get();
 
-        $employees_airport = Employee::whereHas('airports', function ($query) {
-            $query->where('handling_airport', 1);
-        })->with('airports')->get();
-
-        //        $allAirports = Airport::where('handling_airport', 1)
-        //            ->orwhere('handling_airport', 2)->get();
-
-        $airportData = Airport::select('id', 'iata_code')
+        $airportData = Airport::select('id', 'iata_code','icao_code')
             ->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
 
 
-        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
+//        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
 
+        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
 
         //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
-            // ->where('user_id','!=',$id)
-            ->first();
-        $leavetypes = LeaveType::get();
+        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->select('id','user_id','name',
+            'designation_id','email','airport_id')->first();
+        $leavetypes = LeaveType::select('id','title','days')->get();
+
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
-        $user = \Auth::user();
-
-
-
-        $data = $this->staffservice(Crypt::encrypt($id));
 
         $logo = ClientConfiguration::first();
 
-//        $staffserviceData = [
-//            'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
-//            'staffapproservices' => $data['staffapproservices'],
-//            'employees_airports' => $data['employees_airports'],
-//            'airlineData' => $data['airlineData'],
-//            'services' => $data['services'],
-//            'instance' => $data['instance'],
-//            'userDetail' => $data['userDetail'],
-//        ];
+        $handlingairports = DB::table('airports')->select('id', 'iata_code','icao_code')
+            ->where('handling_airport', 1)->get();
 
 
-
-        $handlingairports = DB::table('airports')->where('handling_airport', 1)->get();
-
-        if ($user->type === 'user') {
-            return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
+        return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
+            compact(
                 'positionName',
                 'employeesReportingTo',
                 'employeeassets',
-                'users',
-                //                'allAirports',
+//                'users',
+                'logo',
                 'airportData',
-                'employees_airport',
+//                'employees_airport',
                 'companies',
-                'reportto',
+//                'reportto',
                 'airports',
                 'employeenotavailability',
                 'employeenotavailabilityDate',
@@ -3181,73 +3156,203 @@ class StaffController extends Controller
                 'branches',
                 'departments',
                 'designations',
-                'documents',
-                'leavetypes',
-                'day_off',
-                'licenseApprovals',
-                'edit_user_id'
-            ));
-        } elseif ($user->type === 'roaster') {
-            return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
-                'positionName',
-                'employeesReportingTo',
-                'employeeassets',
-                'users',
-                //                'allAirports',
-                'airportData',
-                'employees_airport',
-                'companies',
-                'reportto',
-                'airports',
-                'employeenotavailability',
-                'employeenotavailabilityDate',
-                'userDetail',
-                'employee',
-                'employeesId',
-                'branches',
-                'departments',
-                'designations',
-                'documents',
-                'leavetypes',
-                'day_off',
-                'licenseApprovals',
-                'edit_user_id'
-            ));
-        } else {
-            return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
-                compact(
-                    'positionName',
-                    'employeesReportingTo',
-                    'employeeassets',
-                    'users',
-                    'logo',
-                    'airportData',
-                    'employees_airport',
-                    'companies',
-                    'reportto',
-                    'airports',
-                    'employeenotavailability',
-                    'employeenotavailabilityDate',
-                    'userDetail',
-                    'employee',
-                    'employeesId',
-                    'branches',
-                    'departments',
-                    'designations',
-                    'documents',
-                    'leavetypes',
-                    'day_off',
-                    'handlingairports',
-                    'airlines',
-                    'licenseApprovals',
-                    'edit_user_id'
-                ),
-//                $staffserviceData,
 
-            ));
-        }
-        // return view('pages.apps.hr-module.staff-list.staffprofile', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
+                'leavetypes',
+                'day_off',
+                'handlingairports',
+                'airlines',
+                'licenseApprovals',
+                'edit_user_id'
+            )
+//
+
+        ));
+
     }
+
+//    public function profiles($id)
+//    {
+//
+//        $id = Crypt::decrypt($id);
+//        $edit_user_id = $id;
+//
+//        // if (\Auth::user()->can('Edit Employee')) {
+//        $documents = Document::where('created_by', \Auth::user()->id)->get();
+//        $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+//        $departments = Department::get()->pluck('name', 'id');
+//        $positionName = Department::get()->pluck('name', 'id');
+//        $employee = Employee::find($id);
+//
+//        // $employeesId = \Auth::user()->employee->idFormat($employee->employee_id);
+//        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+//        $userDetail = Employee::with('user', 'airports')->find($id);
+//        $airlines = Airline::all();
+//
+//        $licenseApprovals  = LicenseApproval::select('id', 'name')->get();
+//
+//
+//        $designations = Position::get()->pluck('name', 'id');
+//        // dd($designations);
+//        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
+//
+//        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+//            ->where('to_date_time', '=', null)
+//            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
+//            ->orderBy('time_index')
+//            ->get();
+//
+//        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '!=', null)
+//            ->orwhere('to_date_time', '!=', null)
+//            ->orderBy('time_index')
+//            ->get();
+//        //     dd($employeenotavailabilityDate,$id);
+//        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
+//            ->where(function ($query) {
+//                $query->where('from_date_time', '!=', null)
+//                    ->orWhere('to_date_time', '!=', null);
+//            })
+//            ->orderBy('time_index')
+//            ->get();
+//
+//
+//        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+//        //        dd($airports);
+//
+//        $companies = Company::where('status', 1)->get();
+//
+//        $employees_airport = Employee::whereHas('airports', function ($query) {
+//            $query->where('handling_airport', 1);
+//        })->with('airports')->get();
+//
+//        //        $allAirports = Airport::where('handling_airport', 1)
+//        //            ->orwhere('handling_airport', 2)->get();
+//
+//        $airportData = Airport::select('id', 'iata_code')
+//            ->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
+//
+//
+//        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
+//        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
+//
+//        $reportToPositionId = $userDetail->report_id;
+//
+//        //   Fetch employees reporting to these positions
+//        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
+//            // ->where('user_id','!=',$id)
+//            ->first();
+//        $leavetypes = LeaveType::get();
+//        $day_off = EmployeeOffDay::where('employee_id', $id)->first();
+//        $user = \Auth::user();
+//
+//
+//
+//        $data = $this->staffservice(Crypt::encrypt($id));
+//
+//        $logo = ClientConfiguration::first();
+//
+////        $staffserviceData = [
+////            'staffAirlineSlaIds' => $data['staffAirlineSlaIds'],
+////            'staffapproservices' => $data['staffapproservices'],
+////            'employees_airports' => $data['employees_airports'],
+////            'airlineData' => $data['airlineData'],
+////            'services' => $data['services'],
+////            'instance' => $data['instance'],
+////            'userDetail' => $data['userDetail'],
+////        ];
+//
+//
+//
+//        $handlingairports = DB::table('airports')->where('handling_airport', 1)->get();
+//
+//        if ($user->type === 'user') {
+//            return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
+//                'positionName',
+//                'employeesReportingTo',
+//                'employeeassets',
+//                'users',
+//                //                'allAirports',
+//                'airportData',
+//                'employees_airport',
+//                'companies',
+//                'reportto',
+//                'airports',
+//                'employeenotavailability',
+//                'employeenotavailabilityDate',
+//                'userDetail',
+//                'employee',
+//                'employeesId',
+//                'branches',
+//                'departments',
+//                'designations',
+//                'documents',
+//                'leavetypes',
+//                'day_off',
+//                'licenseApprovals',
+//                'edit_user_id'
+//            ));
+//        } elseif ($user->type === 'roaster') {
+//            return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
+//                'positionName',
+//                'employeesReportingTo',
+//                'employeeassets',
+//                'users',
+//                //                'allAirports',
+//                'airportData',
+//                'employees_airport',
+//                'companies',
+//                'reportto',
+//                'airports',
+//                'employeenotavailability',
+//                'employeenotavailabilityDate',
+//                'userDetail',
+//                'employee',
+//                'employeesId',
+//                'branches',
+//                'departments',
+//                'designations',
+//                'documents',
+//                'leavetypes',
+//                'day_off',
+//                'licenseApprovals',
+//                'edit_user_id'
+//            ));
+//        } else {
+//            return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
+//                compact(
+//                    'positionName',
+//                    'employeesReportingTo',
+//                    'employeeassets',
+//                    'users',
+//                    'logo',
+//                    'airportData',
+//                    'employees_airport',
+//                    'companies',
+//                    'reportto',
+//                    'airports',
+//                    'employeenotavailability',
+//                    'employeenotavailabilityDate',
+//                    'userDetail',
+//                    'employee',
+//                    'employeesId',
+//                    'branches',
+//                    'departments',
+//                    'designations',
+//                    'documents',
+//                    'leavetypes',
+//                    'day_off',
+//                    'handlingairports',
+//                    'airlines',
+//                    'licenseApprovals',
+//                    'edit_user_id'
+//                ),
+////                $staffserviceData,
+//
+//            ));
+//        }
+//        // return view('pages.apps.hr-module.staff-list.staffprofile', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
+//    }
+
+
 
 
     public function getLeaveEntitlementData(Request $request)
@@ -3354,14 +3459,14 @@ class StaffController extends Controller
         $readAndSign->signed_at = now();
         $readAndSign->save();
 
-        Flasher::addSuccess('Signed document successfully!');
+        Flasher::addSuccess('Document Signed');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
         ];
         return response()->json($response);
 
-        //        return redirect()->back()->with('success', 'Signed document successfully');
+        //        return redirect()->back()->with('success', 'Signed document');
     }
 
     public function getAttachLicensesData($id)
@@ -3417,7 +3522,7 @@ class StaffController extends Controller
         $attachLicense->dex = $request->dex_date;
         $attachLicense->save();
 
-        Flasher::addSuccess('DEX successfully updated!');
+        Flasher::addSuccess('DEX updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -3488,7 +3593,7 @@ class StaffController extends Controller
         $attachLicenseHistory->date = now();
         $attachLicenseHistory->save();
 
-        Flasher::addSuccess('License successfully attached!');
+        Flasher::addSuccess('License attached');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -3522,7 +3627,7 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            Flasher::addSuccess('Document successfully uploaded!');
+            Flasher::addSuccess('Document uploaded');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -3559,7 +3664,7 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
-            Flasher::addSuccess('Document successfully removed!');
+            Flasher::addSuccess('Document removed');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -3588,7 +3693,7 @@ class StaffController extends Controller
         //        $history->date = now();
         //        $history->save();
 
-        Flasher::addSuccess('License successfully deleted!');
+        Flasher::addSuccess('License deleted');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -4072,7 +4177,7 @@ class StaffController extends Controller
                 $break->save();
             }
 
-            return redirect()->back()->with('success', 'Duties updated successfully.');
+            return redirect()->back()->with('success', 'Duties updated.');
         } else {
             return redirect()->back()->with('error', 'Roster Service Client not found.');
         }
@@ -4101,7 +4206,7 @@ class StaffController extends Controller
         // Save the changes to the database
         $employee->save();
 
-        return redirect()->back()->with('success', 'Record updated successfully');
+        return redirect()->back()->with('success', 'Record updated');
     }
 
 
@@ -4336,9 +4441,9 @@ class StaffController extends Controller
             ->where('staff_id', $user->id)
             ->delete();
 
-        Flasher::addSuccess('Employee Airline deleted successfully.');
+        Flasher::addSuccess('Employee Airline deleted.');
         // , 'data' => $newData
-        return response()->json(['success' => 'Employee Airline deleted successfully'], 200);
+        return response()->json(['success' => 'Employee Airline deleted'], 200);
     }
 
 
@@ -4644,6 +4749,26 @@ class StaffController extends Controller
         $employeeId = $request->employee_Id;
         $breakTimes = $request->break_times;
 
+
+        $duty = RosterServiceClient::query()
+        ->where('employee_id', $employeeId)
+        ->where('is_active', 1)
+        ->whereDate('date', $date)
+        ->first();
+
+        if (!$duty) {
+            Flasher::addError("No active duty found for the selected date");
+            return response()->json([
+                "status" => false,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        $dutyStartTime = date('H:i', strtotime($duty->time_in));
+        $dutyEndTime = date('H:i', strtotime($duty->time_out));
+
+
+
         // 1. Existing breaks fetch karo
         $existingBreaks = StaffBreak::where('employee_id', $employeeId)
             ->whereDate('date', $date)
@@ -4658,6 +4783,14 @@ class StaffController extends Controller
         foreach ($breakTimes as $newBreak) {
             $newStart = $getTime($newBreak['start_time']);
             $newEnd = $getTime($newBreak['end_time']);
+
+            if ($newStart < $dutyStartTime || $newEnd > $dutyEndTime) {
+                Flasher::addError("Break time ($newStart - $newEnd) must be within duty time ($dutyStartTime - $dutyEndTime)");
+                return response()->json([
+                    "status" => false,
+                    'flasher' => Flasher::render(),
+                ]);
+            }
 
             // 2.1. Check against existing breaks
             foreach ($existingBreaks as $existing) {
@@ -4708,7 +4841,7 @@ class StaffController extends Controller
             ]);
         }
 
-        Flasher::addSuccess('All breaks added successfully!');
+        Flasher::addSuccess('All breaks added');
         return response()->json([
             "status" => true,
             'flasher' => Flasher::render(),

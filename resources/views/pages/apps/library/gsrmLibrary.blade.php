@@ -517,7 +517,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
 
@@ -554,7 +554,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
 
@@ -741,7 +741,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
@@ -777,7 +777,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
@@ -849,7 +849,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
@@ -885,7 +885,7 @@
                                         null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                        `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
                                         `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
@@ -970,7 +970,7 @@
                                     null;
 
                                 var viewButton =
-                                    `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
+                                    `<button class="rounded blueBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                 var name =
                                     `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
 

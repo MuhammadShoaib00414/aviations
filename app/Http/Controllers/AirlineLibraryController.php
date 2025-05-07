@@ -87,7 +87,7 @@ class AirlineLibraryController extends Controller
 
 
             foreach ($data as $library) {
-                $library->read_and_sign = $library->is_signed ? '✔️' : '';
+                $library->read_and_sign = $library->is_signed ? '✔️' : '❌';
 
                 $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
                 $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
@@ -134,7 +134,7 @@ class AirlineLibraryController extends Controller
     public function addAirlineLibrary($id)
     {
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
+            ->where('handling_airport', 1)->orderBy('iata_code')
             ->get();
 
         $folders = LibraryClosure::where('airline_id', $id)
@@ -151,7 +151,7 @@ class AirlineLibraryController extends Controller
 
     public function store(Request $request)
     {
-
+        // dd($request->all());
         $time_limit = null;
         if ($request->input('time_limit') != null) {
             $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
@@ -166,6 +166,7 @@ class AirlineLibraryController extends Controller
             'name' => 'required|string',
             'abbr' => 'nullable|string',
             'folder_id' => 'required_without:new_folder|nullable|integer',
+            'new_folder' => 'required_without:folder_id|nullable|string',
             'type' => 'nullable|string',
             'issue_date' => 'required|date',
             'effective_date' => 'nullable|date',
@@ -195,7 +196,14 @@ class AirlineLibraryController extends Controller
 
         // Handle folder creation or selection
         $folderId = $validatedData['folder_id'];
-
+        if (!is_null($validatedData['new_folder'])) {
+            $folder = LibraryClosure::create([
+                'name' => $validatedData['new_folder'],
+                'parent_id' => $folderId,
+                'airline_id' => $request->airline_id
+            ]);
+            $folderId = $folder->id;
+        }
         $libraryData['folder_id'] = $folderId;
 
         // Create or update the library record
@@ -250,6 +258,7 @@ class AirlineLibraryController extends Controller
             LibraryLocation::create([
                 'library_id' => $library->id,
                 'location_id' => $locationId,
+                'airline_id' => $request->airline_id
             ]);
         }
 
@@ -280,18 +289,19 @@ class AirlineLibraryController extends Controller
             }
 
 
-
-
-            foreach ($employees as $employee) {
-                ReadAndSign::create([
-                    'library_id' => $library->id,
-                    'user_id' => $employee->user_id,
-                    'time_limit' => $time_limit,
-                    'assigned_by' => $request->input('assigned_by'),
-                    'department_id' => $validatedData['department_id'],
-                    'employee_id' => $employee->id,
-                    'position_id' => $employee->designation_id,
-                ]);
+            if ($request->toggleInputButton == "true") {
+                // dd($request->toggleInputButton);
+                foreach ($employees as $employee) {
+                    ReadAndSign::create([
+                        'library_id' => $library->id,
+                        'user_id' => $employee->user_id,
+                        'time_limit' => $time_limit,
+                        'assigned_by' => $request->input('assigned_by'),
+                        'department_id' => $validatedData['department_id'],
+                        'employee_id' => $employee->id,
+                        'position_id' => $employee->designation_id,
+                    ]);
+                }
             }
         }
 
@@ -313,9 +323,9 @@ class AirlineLibraryController extends Controller
             ->whereDoesntHave('parent.airline')
             ->get();
 
-        $departments = DB::table('departments')->select('id', 'name')->get();
-        $positions = DB::table('positions')->select('id', 'name')->get();
-        $employees = Employee::select('id', 'name')->get();
+        $departments = DB::table('departments')->select('id', 'name')->orderBy('name')->get();
+        $positions = DB::table('positions')->select('id', 'name')->orderBy('name')->get();
+        $employees = Employee::select('id', 'name')->orderBy('name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
@@ -533,14 +543,10 @@ class AirlineLibraryController extends Controller
 
     public function upload_document(Request $request)
     {
-
-
-
         $request->validate([
-            'document' => 'required|mimes:pdf|max:2048',
+            'document' => 'required|mimes:pdf,doc,docx,xlsx,xls,jpg,jpeg,png|max:2048',
             'library_id' => 'required|exists:library,id',
         ]);
-
 
         $user = Auth::user();
         $library = Library::findOrFail($request->input('library_id'));

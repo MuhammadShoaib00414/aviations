@@ -76,7 +76,7 @@
                                     </div>
                                 </div>
                                 <div class="input-group d-flex">
-{{-- 
+{{--
                                     <select name="condition_id[]" autocomplete="off"
                                         class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                         <option>SELECT</option>
@@ -176,17 +176,17 @@
                         <table class="table mt-1 tableStandard" id="previewTable">
                             <thead>
                                 <tr>
-                                    <th>Staff</th>
-                                    <th>Flight</th>
-                                    <th>Condition</th>
-                                    <th>SLA</th>
-                                    <th>Remarks</th>
-                                    <th>Airline</th>
-                                    <th>Date</th>
-                                    <th>Shift</th>
-                                    <th>Start Time</th>
-                                    <th>End Time</th>
-                                    <th>Actions</th>
+                                    <th class="px-3 align-middle">Staff</th>
+                                    <th class="px-3 align-middle">Flight</th>
+                                    <th class="px-3 align-middle">Condition</th>
+                                    <th class="px-3 align-middle">SLA</th>
+                                    <th class="px-3 align-middle">Remarks</th>
+                                    <th class="px-3 align-middle">Airline</th>
+                                    <th class="px-3 align-middle">Date</th>
+                                    <th class="px-3 align-middle">Shift</th>
+                                    <th class="px-3 align-middle">Start Time</th>
+                                    <th class="px-3 align-middle">End Time</th>
+                                    <th class="px-3 align-middle">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -195,7 +195,7 @@
                     </div>
                     <div id="hiddenFieldsContainer"></div>
                     <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center ms-0"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between float-end align-items-center mx-0"
                         id="previewSubmit" style="display: none !important;">Save <i
                             class="fa-save fa-solid"></i></button>
                 </form>
@@ -229,7 +229,7 @@
                                 type="text" class="input rounded">
                         </div>
                         <div class="col-12 d-flex mt-4">
-                            <label class="w-200px">Abbr</label>
+                            <label class="w-200px">ABBR </label>
                             <input required="" name="condition_abbr_multiple" id="condition_abbr_multiple"
                                 type="text" class="input rounded">
                         </div>
@@ -416,7 +416,7 @@
             }
 
             initializePickers($('.data-row:first'));
-            $(document).ready(function() {
+            // $(document).ready(function() {
                 $('#dateSelect').select2({
                     placeholder: 'Select dates',
                     multiple: true,
@@ -515,7 +515,7 @@
                                 dayElem.style.color = 'white';
                                 dayElem.title = 'On Leave';
                             } else if (offDays.includes(weekday)) {
-                                dayElem.style.backgroundColor = '#2196F3'; // Blue for off-day
+                                dayElem.style.backgroundColor = '#FF9800'; // Blue for off-day
                                 dayElem.style.color = 'white';
                                 dayElem.title = 'Day Off';
                             }
@@ -577,20 +577,20 @@
                     slaName, remarks, airlineId, airlineName, year, month, dateFormatted, shiftId,
                     shiftName, time_in, time_out, notAvailableTime = null, flightId) {
                     var rowHtml = `
-        <div class="hidden-row" data-id="${uniqueId}">
-            <input type="hidden" name="employee_id[]" value="${staffId}">
-            <input type="hidden" name="flight_id[]" value="${flightId}">
-            <input type="hidden" name="condition_id[]" value="${conditionId}">
-            <input type="hidden" name="sla_id[]" value="${slaId}">
-            <input type="hidden" name="remarks[]" value="${remarks}">
-            <input type="hidden" name="airline_id[]" value="${airlineId}">
-            <input type="hidden" name="dates[]" value="${dateFormatted}">
-            <input type="hidden" name="shift_id[]" value="${shiftId}">
-            <input type="hidden" name="time_in[]" value="${time_in}">
-            <input type="hidden" name="time_out[]" value="${time_out}">
-            ${notAvailableTime ? `<input type="hidden" name="not_available_time[]" value="${notAvailableTime}">` : ''}
-        </div>
-    `;
+                 <div class="hidden-row" data-id="${uniqueId}">
+                     <input type="hidden" name="employee_id[]" value="${staffId}">
+                     <input type="hidden" name="flight_id[]" value="${flightId}">
+                     <input type="hidden" name="condition_id[]" value="${conditionId}">
+                     <input type="hidden" name="sla_id[]" value="${slaId}">
+                     <input type="hidden" name="remarks[]" value="${remarks}">
+                     <input type="hidden" name="airline_id[]" value="${airlineId}">
+                     <input type="hidden" name="dates[]" value="${dateFormatted}">
+                     <input type="hidden" name="shift_id[]" value="${shiftId}">
+                     <input type="hidden" name="time_in[]" value="${time_in}">
+                     <input type="hidden" name="time_out[]" value="${time_out}">
+                     ${notAvailableTime ? `<input type="hidden" name="not_available_time[]" value="${notAvailableTime}">` : ''}
+                 </div>
+             `;
                     hiddenFieldsContainer.append(rowHtml);
                 }
 
@@ -677,22 +677,22 @@
                             1000); // generate random unique ID
 
                         var previewRow = `
-    <tr data-id="${uniqueId}">
-        <td>${staffName}</td>
-        <td>${flightName}</td>
-        <td>${conditionName}</td>
-        <td>${slaName}</td>
-        <td>${remarks}</td>
-        <td>${airlineName}</td>
-        <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
-        <td>${shiftName}</td>
-        <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
-        <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
-        <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                    <span class="d-none">x</span>
-                                </i></button></td>
-    </tr>
-`;
+                        <tr data-id="${uniqueId}">
+                            <td>${staffName}</td>
+                            <td>${flightName}</td>
+                            <td>${conditionName}</td>
+                            <td>${slaName}</td>
+                            <td>${remarks}</td>
+                            <td>${airlineName}</td>
+                            <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
+                            <td>${shiftName}</td>
+                            <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+                            <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+                            <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+                                                        <span class="d-none">x</span>
+                                                    </i></button></td>
+                        </tr>
+                    `;
 
                         $('#previewTable tbody').append(previewRow);
                         $('.timePickerStart').flatpickr({
@@ -764,7 +764,7 @@
                 //         $('#previewSubmit').hide();
                 //     }
                 // });
-            });
+            // });
 
             $(document).on('change', '#dynamicRowsMultiple .shiftDropdown', function() {
                 var selectedOption = $(this).find('option:selected');

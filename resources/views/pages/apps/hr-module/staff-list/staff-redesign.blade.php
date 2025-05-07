@@ -91,6 +91,7 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
+                    order: [[3, 'asc']],
                     ajax: {
                         url: "/hr/read-sign/" + employeeId + "/change",
                         type: 'GET',
@@ -186,6 +187,10 @@
                             }
                         }
                     ],
+                    rowCallback: function(row, data, index) {
+                    // Indexing starts from 1, so we add 1 to the index for correct numbering
+                    $('td', row).eq(0).html(index + 1); // Add the row number to the first column
+                },
                     drawCallback: function() {
                         bindConfirmButtonEvents();
                     }
