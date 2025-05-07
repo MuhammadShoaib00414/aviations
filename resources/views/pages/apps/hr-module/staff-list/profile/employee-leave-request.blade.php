@@ -1,7 +1,7 @@
 <div class="card-body pt-2">
     <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
         <form method="GET" action="{{ url('/hr/leave-management-request') }}">
-            <div class="row ps-2 mt-3">
+            <div class="row ps-7 mt-3">
                 <div class="col-lg-2 col-sm-6 d-flex">
                     <div class="w-60px mt-2">From</div>
                     <div class="input-group mt-2">
@@ -23,45 +23,45 @@
         </form>
 
     </div>
-    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+    <ul class="nav nav-tabs nav-line-tabs mt-2 ps-8 border-bottom-0" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
+            <a class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">
                 Pending
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1" id="overrideLeavesTab">
                 Review Overriden
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1" id="inlineLeavesTab">
                 In-Line
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1" id="approvedLeavesTab">
                 Approved
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab" tabindex="-1" id="declinedLeavesTab">
                 Declined
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab" tabindex="-1" id="voidLeavesTab">
                 Void
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1" id="allLeavesTab">
                 All
             </a>
@@ -402,8 +402,8 @@
                             <label for="remark">{{ __('Remark') }}</label>
                             <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
                             <textarea id="remark" name="remark" rows="4" class="input rounded"></textarea>
-                            <button type="button" class="submitButton submitButton-green h-25px"
-                                id="save-change-btn">Save</button>
+                            <button type="button" class="submitButton h-25px submitButton-green d-flex justify-content-between align-items-center"
+                                id="save-change-btn">Save <i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
                     <div class="modal-footer p-4">
