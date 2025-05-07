@@ -13,7 +13,8 @@
     <script>
         var baseUrl = "{{ url('/') }}";
     </script>
-    {!! includeFavicon() !!}
+    {{-- {!! includeFavicon() !!} --}}
+    <link rel="icon" href="{{image('logo/logo-2.png')}}" />
     {!! includeFonts() !!}
     @foreach (getGlobalAssets('css') as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}

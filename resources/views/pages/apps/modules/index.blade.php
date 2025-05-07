@@ -7,59 +7,27 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
-            .tree-node {
-                position: relative;
-                margin-left: 20px;
-                padding-left: 20px;
-                margin-bottom: 10px;
-                cursor: move;
-            }
 
             .tree-node::before {
                 content: '';
                 position: absolute;
-                top: 16px;
+                top: 25px;
                 left: 0;
-                width: 20px;
-                height: 2px;
-                background: #ccc;
+                width: 14px;
+                height: 3px;
+                background: #bed7ff;
             }
 
-            .tree-node input {
-                padding: 5px 30px 5px 10px;
-                margin-right: 5px;
-                width: 200px;
-                border: 1px solid #ccc;
-
-                position: relative;
+            /* ✅ Remove horizontal line from first-level nodes */
+            #treeRoot>.tree-node::before {
+                content: none;
             }
-
-            .tree-node input:hover+.edit-icon {
-                display: inline;
-            }
-
-            .add-btn,
-            .remove-btn {
-                padding: 5px 10px;
-                border: none;
-                color: white;
-                cursor: pointer;
-                font-weight: bold;
-                margin-left: 5px;
-            }
-
-            .add-btn {
-                background-color: #28a745;
-            }
-
-            .remove-btn {
-                background-color: #dc3545;
-            }
-
+            .shadow-sm {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
             .children {
-                border-left: 2px solid #ccc;
+                border-left:3px solid #3B82F6;
                 margin-left: 20px;
-                padding-left: 20px;
             }
 
             .tree-container {
@@ -68,10 +36,19 @@
             }
 
             .sortable-placeholder {
-                border: 2px dashed #aaa;
+                border: 2px dashed #9e9e9e;
                 height: 40px;
                 margin-bottom: 10px;
             }
+
+            .custom-tooltip {
+                top: 45px;
+                display: none;
+                left: 230px;
+                z-index: 999;
+                border: 1px solid #9e9e9e;
+                box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
+            }   
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -166,7 +143,10 @@
         </div>
         <!-- ------------services tab----------- -->
         <div class="tab-pane fade tableStandard" id="modulesMap" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <button id="newModuleBtn" class="add-btn">+ New Module</button>
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="newModuleBtn">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Module
+            </button>
             <ul class="tree-container" id="treeRoot"></ul>
         </div>
     </div>
@@ -477,67 +457,211 @@
     @push('scripts')
         <script>
             function createNode(level = 1) {
-                const node = $('<li class="tree-node"></li>');
+                const node = $('<li class="tree-node p-3 cursor-move position-relative"></li>');
 
-                const wrapper = $('<div style="position: relative; display: inline-block;"></div>');
-                const input = $('<input type="text" value="New input">');
-                const editIcon = $(
-                    '       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-25px w-25px cursor-pointer float-end" data-kt-menu-trigger="{default: "click", lg: "hover"}"  data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end"> <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"> </path> <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> </svg>'
-                );
+                const wrapper = $('<div style="display: inline-flex; align-items: center;" class="p-2 shadow-sm"></div>');
+                const input = $(
+                    '<input type="text" class="w-200px mx-1 px-2 py-1 input rounded bg-light dragInput" value="New input">');
+
+                const iconGroup = $('<div class="d-inline-flex align-items-center ms-2"></div>');
+
+                // Your custom Edit icon
+                const editIcon = $(`
+                   <span class="edit-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor"
+                    class="w-6 h-6 h-25px w-25px cursor-pointer"
+                    data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
+                    data-kt-menu-attach="parent" data-kt-menu-placement="right">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </span>
+            `);
+
+                // Your custom Add button
+                const addBtn = $(`
+                <button class="button ms-1 border-0 px-1 bg-transparent add-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                        <path d="M8 12H16" stroke-width="1.5"></path>
+                        <path d="M12 16V8" stroke-width="1.5"></path>
+                    </svg>
+                </button>
+            `);
+
+                // Your custom Remove button
+                const removeBtn = $(`
+                <button class="button border-0 bg-transparent px-0 remove-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                    </svg>
+                </button>
+            `);
+
                 const tooltip = $(
-                    '   <div class="menu menu-sub menu-sub-dropdown menu-column w-100 w-sm-150px" data-kt-menu="true"> <div class="p-2"> <div class="d-flex align-items-center"> <p class="me-10 mb-0">Module:</p> <div class="form-check form-switch float-end"><input type="checkbox" class="form-check-input" value="1"> <label class="form-check-label mt-1"  for="flexSwitchCheckDefault" style="transform: none !important">On</label> </div> </div> <div class="d-flex align-items-center mt-2"> <p class="me-2 mb-0">Manual Input:</p> <input type="number" class="input rounded w-40px" min="1"> </div> </div></div>'
-                )
-                wrapper.append(input).append(editIcon).append(tooltip);
-                node.append(wrapper);
-                editIcon.on('click', function(e) {
-                    e.stopPropagation(); // prevent event bubbling
-                    tooltip.toggle(); // toggle visibility
-                });
-                tooltip.hide(); // hide by default
-                if (level < 3) {
-                    const addBtn = $('<button class="add-btn">+</button>');
-                    addBtn.on('click', function() {
-                        const childrenContainer = node.find("> .children");
-                        const childNode = createNode(level + 1);
-                        childrenContainer.append(childNode);
-                        refreshSortable(); // ensure sortable still applies
-                    });
-                    node.append(addBtn);
-                }
-
-                const removeBtn = $('<button class="remove-btn">×</button>');
-                removeBtn.on('click', function() {
-                    node.remove();
-                });
-                node.append(removeBtn);
+                    `          <div class="custom-tooltip w-400px p-2 rounded bg-white position-absolute">
+                <div class="row align-items-center">
+                    <div class="col-sm-6 d-flex align-items-center">
+                        <p class="w-100px mb-0">Module:</p>
+                        <div class="form-check form-switch float-end">
+                            <input type="checkbox" class="form-check-input" value="1">
+                            <label class="form-check-label mt-1">On</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex align-items-center">
+                        <label class="w-60px">URL</label>
+                        <div class="input-group w-125px">
+                            <input type="text" class="input rounded w-125px h-25px" placeholder="">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex align-items-center mt-4">
+                        <label class="w-75px">Quick Links</label>
+                        <div class="input-group form-check w-50px">
+                            <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox" id="quicklinks">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 d-flex align-items-center mt-4">
+                        <label class="w-60px">Icon</label>
+                        <div class="input-group w-125px">
+                            <select class="input rounded multiselect w-125px h-25px">
+                                <option value="">Select an icon</option>
+                                <option value="fa fa-user">fa fa-user</option>
+                                <option value="fa fa-lock">fa fa-lock</option>
+                                <option value="fa fa-home">fa fa-home</option>
+                                <option value="fa fa-envelope">fa fa-envelope</option>
+                                <option value="fa fa-phone">fa fa-phone</option>
+                                <option value="fa fa-globe">fa fa-globe</option>
+                                <option value="fa fa-heart">fa fa-heart</option>
+                                <option value="fa fa-camera">fa fa-camera</option>
+                                <option value="fa fa-car">fa fa-car</option>
+                                <option value="fa fa-cloud">fa fa-cloud</option>
+                                <option value="fa fa-credit-card">fa fa-credit-card</option>
+                                <option value="fa fa-desktop">fa fa-desktop</option>
+                                <option value="fa fa-download">fa fa-download</option>
+                                <option value="fa fa-edit">fa fa-edit</option>
+                                <option value="fa fa-eye">fa fa-eye</option>
+                                <option value="fa fa-flag">fa fa-flag</option>
+                                <option value="fa fa-folder">fa fa-folder</option>
+                                <option value="fa fa-gift">fa fa-gift</option>
+                                <option value="fa fa-key">fa fa-key</option>
+                                <option value="fa fa-leaf">fa fa-leaf</option>
+                                <option value="fa fa-lightbulb">fa fa-lightbulb</option>
+                                <option value="fa fa-map">fa fa-map</option>
+                                <option value="fa fa-microphone">fa fa-microphone</option>
+                                <option value="fa fa-music">fa fa-music</option>
+                                <option value="fa fa-paper-plane">fa fa-paper-plane</option>
+                                <option value="fa fa-paw">fa fa-paw</option>
+                                <option value="fa fa-pencil">fa fa-pencil</option>
+                                <option value="fa fa-play">fa fa-play</option>
+                                <option value="fa fa-plus">fa fa-plus</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>`
+                );
 
                 const childrenContainer = $('<ul class="children tree-container"></ul>');
+
+                iconGroup.append(editIcon, addBtn, removeBtn);
+                wrapper.append(input, iconGroup, tooltip);
+
+                node.append(wrapper);
                 node.append(childrenContainer);
+
+                // Tooltip toggle
+                editIcon.on('click', function(e) {
+                    e.stopPropagation();
+                    $('.custom-tooltip').not(tooltip).hide();
+                    tooltip.toggle();
+                });
+
+                // Add new child node
+                addBtn.on('click', function() {
+                    const childNode = createNode(getNodeLevel(node) + 1);
+                    childrenContainer.append(childNode);
+                    refreshSortable();
+                    updateNodeLevels($('#treeRoot'), 1);
+                });
+
+                // Remove current node
+                removeBtn.on('click', function() {
+                    node.remove();
+                    updateNodeLevels($('#treeRoot'), 1);
+                });
 
                 return node;
             }
 
+            function getNodeLevel(node) {
+                let level = 1;
+                while (node.closest('ul').parent('.tree-node').length > 0) {
+                    node = node.closest('ul').parent('.tree-node');
+                    level++;
+                }
+                return level;
+            }
+
+
+            function updateNodeLevels(container, level) {
+                container.children('.tree-node').each(function() {
+                    const node = $(this);
+                    const currentLevel = getNodeLevel(node);
+                    const addBtn = node.find('> div .add-btn');
+
+                    if (currentLevel >= 3) {
+                        addBtn.hide();
+                    } else {
+                        addBtn.show();
+                    }
+
+                    updateNodeLevels(node.find('> .children'), level + 1);
+                });
+            }
 
             function refreshSortable() {
                 $('.tree-container').sortable({
                     connectWith: '.tree-container',
                     placeholder: 'sortable-placeholder',
                     tolerance: 'pointer',
-                    items: '> .tree-node'
+                    items: '> .tree-node:has(input.dragInput)',
+
+                    start: function(event, ui) {
+                        ui.item.data('startParent', ui.item.parent());
+                    },
+                    stop: function(event, ui) {
+                        const item = ui.item;
+                        const parentNode = item.parent().closest('.tree-node');
+                        const newLevel = getNodeLevel(item);
+
+                        if (newLevel > 3) {
+                            // Revert move
+                            const originalParent = item.data('startParent');
+                            originalParent.append(item);
+                            alert("Maximum nesting level (3) exceeded.");
+                        }
+
+                        updateNodeLevels($('#treeRoot'), 1);
+                    }
                 }).disableSelection();
             }
+
 
             $(document).ready(function() {
                 $('#newModuleBtn').on('click', function() {
                     const newNode = createNode(1);
                     $('#treeRoot').append(newNode);
                     refreshSortable();
+                    updateNodeLevels($('#treeRoot'), 1);
                 });
 
-                // Initialize sorting for root
                 refreshSortable();
+                updateNodeLevels($('#treeRoot'), 1);
             });
         </script>
+
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
         <script>
