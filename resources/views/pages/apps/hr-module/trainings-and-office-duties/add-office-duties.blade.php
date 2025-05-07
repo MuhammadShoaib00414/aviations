@@ -416,7 +416,7 @@
             }
 
             initializePickers($('.data-row:first'));
-            $(document).ready(function() {
+            // $(document).ready(function() {
                 $('#dateSelect').select2({
                     placeholder: 'Select dates',
                     multiple: true,
@@ -577,20 +577,20 @@
                     slaName, remarks, airlineId, airlineName, year, month, dateFormatted, shiftId,
                     shiftName, time_in, time_out, notAvailableTime = null, flightId) {
                     var rowHtml = `
-        <div class="hidden-row" data-id="${uniqueId}">
-            <input type="hidden" name="employee_id[]" value="${staffId}">
-            <input type="hidden" name="flight_id[]" value="${flightId}">
-            <input type="hidden" name="condition_id[]" value="${conditionId}">
-            <input type="hidden" name="sla_id[]" value="${slaId}">
-            <input type="hidden" name="remarks[]" value="${remarks}">
-            <input type="hidden" name="airline_id[]" value="${airlineId}">
-            <input type="hidden" name="dates[]" value="${dateFormatted}">
-            <input type="hidden" name="shift_id[]" value="${shiftId}">
-            <input type="hidden" name="time_in[]" value="${time_in}">
-            <input type="hidden" name="time_out[]" value="${time_out}">
-            ${notAvailableTime ? `<input type="hidden" name="not_available_time[]" value="${notAvailableTime}">` : ''}
-        </div>
-    `;
+                 <div class="hidden-row" data-id="${uniqueId}">
+                     <input type="hidden" name="employee_id[]" value="${staffId}">
+                     <input type="hidden" name="flight_id[]" value="${flightId}">
+                     <input type="hidden" name="condition_id[]" value="${conditionId}">
+                     <input type="hidden" name="sla_id[]" value="${slaId}">
+                     <input type="hidden" name="remarks[]" value="${remarks}">
+                     <input type="hidden" name="airline_id[]" value="${airlineId}">
+                     <input type="hidden" name="dates[]" value="${dateFormatted}">
+                     <input type="hidden" name="shift_id[]" value="${shiftId}">
+                     <input type="hidden" name="time_in[]" value="${time_in}">
+                     <input type="hidden" name="time_out[]" value="${time_out}">
+                     ${notAvailableTime ? `<input type="hidden" name="not_available_time[]" value="${notAvailableTime}">` : ''}
+                 </div>
+             `;
                     hiddenFieldsContainer.append(rowHtml);
                 }
 
@@ -677,22 +677,22 @@
                             1000); // generate random unique ID
 
                         var previewRow = `
-    <tr data-id="${uniqueId}">
-        <td>${staffName}</td>
-        <td>${flightName}</td>
-        <td>${conditionName}</td>
-        <td>${slaName}</td>
-        <td>${remarks}</td>
-        <td>${airlineName}</td>
-        <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
-        <td>${shiftName}</td>
-        <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
-        <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
-        <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                    <span class="d-none">x</span>
-                                </i></button></td>
-    </tr>
-`;
+                        <tr data-id="${uniqueId}">
+                            <td>${staffName}</td>
+                            <td>${flightName}</td>
+                            <td>${conditionName}</td>
+                            <td>${slaName}</td>
+                            <td>${remarks}</td>
+                            <td>${airlineName}</td>
+                            <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
+                            <td>${shiftName}</td>
+                            <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+                            <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+                            <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+                                                        <span class="d-none">x</span>
+                                                    </i></button></td>
+                        </tr>
+                    `;
 
                         $('#previewTable tbody').append(previewRow);
                         $('.timePickerStart').flatpickr({
@@ -764,7 +764,7 @@
                 //         $('#previewSubmit').hide();
                 //     }
                 // });
-            });
+            // });
 
             $(document).on('change', '#dynamicRowsMultiple .shiftDropdown', function() {
                 var selectedOption = $(this).find('option:selected');

@@ -73,7 +73,7 @@
                                             <button type="button" class="editBtn rounded-start w-45px"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
-                                            <form action="{{ route('hr.leave-type.destroy', $leavetype->id) }}"
+                                            <form action="{{ route('hr.leave-type-delete', $leavetype->id) }}"
                                                 method="POST" class="d-inline"
                                                 onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
                                                 @csrf
@@ -103,7 +103,7 @@
                                             </button>
                                         </div>
                                         <div class="modal-body py-2">
-                                            <form action="{{ route('hr.leave-type.update', $leavetype->id) }}"
+                                            <form action="{{ route('hr.leaveType-update', $leavetype->id) }}"
                                                 method="POST">
                                                 @csrf
 
@@ -149,7 +149,7 @@
         </div>
 
         {{-- add leave --}}
-        <form action="{{ route('hr.leave-type.store') }}" method="POST">
+        <form action="{{ route('hr.leave-type-add') }}" method="POST">
             @csrf
             <div class="modal fade" id="addNewLeaveType" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="modal-dialog" role="document">

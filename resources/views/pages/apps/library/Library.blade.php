@@ -536,6 +536,7 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
+                    order: [[1, 'asc']],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "GSRM-Library",
@@ -716,6 +717,15 @@
                             searchable: false
                         },
                     ],
+                    drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     columnDefs: [{
                             targets: [0],
                             width: "5%"

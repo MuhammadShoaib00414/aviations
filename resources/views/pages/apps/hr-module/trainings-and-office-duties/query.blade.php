@@ -103,8 +103,8 @@
                         class="input rounded h-25px"
                         data-placeholder="Select Roster Type">
                         <option value="all">All</option>
-                        <option value="2">Roster Duties</option>
-                        <option value="1">Operational Duties</option>
+                        <option value="1">Staff Duties</option>
+                        <option value="2">Operational Duties</option>
                     </select>
                     </div>
                 </div>

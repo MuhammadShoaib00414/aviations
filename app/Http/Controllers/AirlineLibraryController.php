@@ -150,6 +150,7 @@ class AirlineLibraryController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $time_limit = null;
         if ($request->input('time_limit') != null) {
             $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
@@ -287,6 +288,7 @@ class AirlineLibraryController extends Controller
             }
 
 
+            if($request->toggleInputButton == "true"){
             foreach ($employees as $employee) {
                 ReadAndSign::create([
                     'library_id' => $library->id,
@@ -297,6 +299,7 @@ class AirlineLibraryController extends Controller
                     'employee_id' => $employee->id,
                     'position_id' => $employee->designation_id,
                 ]);
+            }
             }
         }
 
@@ -318,9 +321,9 @@ class AirlineLibraryController extends Controller
             ->whereDoesntHave('parent.airline')
             ->get();
 
-        $departments = DB::table('departments')->select('id', 'name')->get();
-        $positions = DB::table('positions')->select('id', 'name')->get();
-        $employees = Employee::select('id', 'name')->get();
+        $departments = DB::table('departments')->select('id', 'name')->orderBy('name')->get();
+        $positions = DB::table('positions')->select('id', 'name')->orderBy('name')->get();
+        $employees = Employee::select('id', 'name')->orderBy('name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
