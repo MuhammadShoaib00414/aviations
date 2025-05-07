@@ -1904,7 +1904,10 @@ class LeaveController extends Controller
 
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
-            $station = $employee->airport->iata_code ?? '';
+
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
+
             $status = $leaveApproval->status;
 
             if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved') {
@@ -2011,7 +2014,9 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
+
 
             return [
                 'DT_RowIndex' => $index + 1,
@@ -2103,7 +2108,10 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
+
+
 
 
             return [
@@ -2224,7 +2232,8 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             return [
                 'DT_RowIndex' => $index + 1,
@@ -2353,9 +2362,11 @@ class LeaveController extends Controller
         // Map data for DataTables
         $data = $leaveApprovals->map(function ($leaveApproval, $index) use ($isOverrideApprover) {
             $leave = $leaveApproval->leave;
+
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             return [
                 'DT_RowIndex' => $index + 1,
@@ -2446,7 +2457,8 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             return [
                 'DT_RowIndex' => $index + 1,
@@ -2533,7 +2545,8 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             // Custom status badge logic based on user role and approval level
             $status = $leaveApproval->status;

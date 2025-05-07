@@ -149,7 +149,7 @@
         </div>
 
         {{-- add leave --}}
-        <form action="{{ route('hr.leave-type.store') }}" method="POST">
+        <form action="{{ route('hr.leave-type-add') }}" method="POST">
             @csrf
             <div class="modal fade" id="addNewLeaveType" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="modal-dialog" role="document">

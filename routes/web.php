@@ -719,7 +719,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
                 Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
 
-                Route::post('leave-type-add', [LeaveTypeController::class, 'storeLeaveType'])->name('leave-type.store');
+                Route::post('leave-type-add', [LeaveTypeController::class, 'storeLeaveType'])->name('leave-type-add');
                 Route::post('leave-type-upload/{id}', [LeaveTypeController::class, 'updateLeaveType'])->name('leave-type.update');
                 Route::get('leave-type-delete/{id}', [LeaveTypeController::class, 'deleteLeaveType'])->name('leave-type.destroy');
 
