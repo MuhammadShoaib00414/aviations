@@ -1002,6 +1002,9 @@ if (!function_exists('LDMHandler')) {
                     case 'S':
                         $flight->capacity_s = $class['custom_format'] ?? null;
                         break;
+                     case 'R':
+                        $flight->capacity_r = $class['custom_format'] ?? null;
+                        break;
                     default:
                         break;
                 }
@@ -1100,6 +1103,9 @@ if (!function_exists('LDMHandler')) {
                         break;
                     case 'S':
                         $flight->capacity_s = $class['custom_format'] ?? null;
+                        break;
+                    case 'R':
+                        $flight->capacity_r = $class['custom_format'] ?? null;
                         break;
                     default:
                         break;
