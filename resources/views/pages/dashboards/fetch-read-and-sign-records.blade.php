@@ -6,20 +6,20 @@
             <div class="d-flex flex-stack">
                 <a href="{{ $item->library->document ? asset($item->library->document) : '#' }}"
                     class="text-dark fw-semibold fs-8 me-2" {{ $item->library->document ? 'download' : '' }}>
-                    <img src="{{ asset('storage/attachment/no-images.jpg') }}" height="50px" width="50px">
+                    <img src="{{ asset('storage/attachment/no-images.jpg') }}" height="35px" width="35px">
                 </a>
                 <a href="{{ $item->library->document ? asset('storage/attachment/' . $item->library->document) : '#' }}"
-                    class="text-dark fw-semibold fs-8 w-100px me-2" target="_black"
+                    class="text-dark fw-semibold fs-8 w-100px me-2 textWrap2" target="_black"
                     {{ $item->library->document ? 'download' : '' }}>
                     {{ $item->library->name ?? 'Document' }}
                 </a>
                 {{-- 'url' => url('/hr/profileview/' . encrypt($employee->id)) . '#read-sign', --}}
 
-                <a class="text-dark fw-semibold fs-8 me-2 w-35px text-start">
+                <a class="text-dark fw-semibold fs-8 me-2 w-35px text-start textWrap2">
                     {{ $item->library->type ?? 'Type' }}
                 </a>
 
-                <a class="text-dark fw-semibold fs-8 me-2 text-nowrap w-70px">
+                <a class="text-dark fw-semibold fs-8 me-2 text-nowrap w-70px textWrap2">
                     {{ \Carbon\Carbon::parse($item->created_at)->format('d M, Y') }}
                 </a>
                 @if ($item->library && $item->library->document)

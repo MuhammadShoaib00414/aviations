@@ -91,6 +91,13 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
+                    initComplete: function() {
+                        const $tableWrapper = $('#readAndSignTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     order: [[3, 'asc']],
                     ajax: {
                         url: "/hr/read-sign/" + employeeId + "/change",
@@ -129,11 +136,11 @@
                                     return `
                                         <td style="border: 1px solid #ddd !important;" class="text-center">
                                             <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                                <button type="button" class="editBtn viewBtn rounded-start"
+                                                <button type="button" class="blueBtn viewBtn rounded-start"
                                                     onclick="viewDocument('/storage/attachment/${row.actions}', '${row.read_id}')">
                                                     View
                                                 </button>
-                                                <button type="button" class="blueBtn rounded-end"
+                                                <button type="button" class="greenBtn rounded-end"
                                                     onclick="downloadReadDocument('/storage/attachment/${row.actions}')">
                                                     Download
                                                 </button>
@@ -178,7 +185,7 @@
                                     <span class="ms-2">Check here to indicate that you have read and signed the document</span>
                                 </div>
                                 <div class="btn-group btn-group-sx p-0" role="group">
-                                    <button type="button" class="greenBtn confirmBtn rounded" data-id="${row.read_id}">Confirm</button>
+                                    <button type="button" class="submitButton submitButton-green confirmBtn rounded" data-id="${row.read_id}">Confirm</button>
                                 </div>
                             </td>`;
                                 } else {
