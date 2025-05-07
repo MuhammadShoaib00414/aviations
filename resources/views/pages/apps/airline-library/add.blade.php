@@ -102,8 +102,8 @@
                     </div>
 
                 </div>
-                <div class="col-sm-12 col-sm-6 d-flex mt-4">
-                    <label class=" w-300px">Folder</label>
+                <div class="col-sm-5 d-flex mt-4">
+                    <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
                             name="folder_id">
@@ -123,6 +123,8 @@
                             @endforeach
                         </select>
                     </div>
+                </div>
+                <div class=" col-sm-6 d-flex mt-4">
                     <label class=" w-350px">New Folder</label>
                     <div class="input-group">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
