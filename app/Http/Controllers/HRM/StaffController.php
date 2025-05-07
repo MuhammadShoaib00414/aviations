@@ -3074,26 +3074,21 @@ class StaffController extends Controller
         $id = Crypt::decrypt($id);
         $edit_user_id = $id;
 
-
-
         $branches = Branch::where('created_by', $id)->get()->pluck('name', 'id');
         $departments = Department::get()->pluck('name', 'id');
         $positionName = Department::get()->pluck('name', 'id');
 //        $employee = Employee::find($id);
-//        dd($employee);
 
-          $employee = Employee::select('id','airport_id','employee_id','user_id')->where('id',$id)->first();
-          $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
-
+        $employee = Employee::select('id','airport_id','employee_id','user_id')->where('id',$id)->first();
+        $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
-
         $airlines = Airline::select('id','name','iata','icao')->get();
-
         $licenseApprovals  = LicenseApproval::select('id', 'name')->get();
 
-
         $designations = Position::select('id', 'name')->get()->pluck('name', 'id');
-        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
+//        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
+
+
 
         $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
             ->where('to_date_time', '=', null)
@@ -3110,43 +3105,35 @@ class StaffController extends Controller
             ->orderBy('time_index')
             ->get();
 
+        $airports = DB::table('airports')->select('id','icao_code','iata_code')
+            ->where('handling_airport', 1)->get();
 
-        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+        $companies = Company::select('id','name')->where('status', 1)->get();
 
+//        $employees_airport = Employee::whereHas('airports', function ($query) {
+//            $query->where('handling_airport', 1);
+//        })->with('airports')->get();
 
-        $companies = Company::where('status', 1)->get();
-
-        $employees_airport = Employee::whereHas('airports', function ($query) {
-            $query->where('handling_airport', 1);
-        })->with('airports')->get();
-
-
-
-        $airportData = Airport::select('id', 'iata_code')
+        $airportData = Airport::select('id', 'iata_code','icao_code')
             ->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
 
 
-        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
+//        $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
 
+        $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
 
         //   Fetch employees reporting to these positions
         $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->select('id','user_id','name',
             'designation_id','email','airport_id')->first();
+        $leavetypes = LeaveType::select('id','title','days')->get();
 
-
-        $leavetypes = LeaveType::get();
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
-
-
-
 
         $logo = ClientConfiguration::first();
 
-
-
-        $handlingairports = DB::table('airports')->where('handling_airport', 1)->get();
+        $handlingairports = DB::table('airports')->select('id', 'iata_code','icao_code')
+            ->where('handling_airport', 1)->get();
 
 
         return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
@@ -3154,12 +3141,12 @@ class StaffController extends Controller
                 'positionName',
                 'employeesReportingTo',
                 'employeeassets',
-                'users',
+//                'users',
                 'logo',
                 'airportData',
-                'employees_airport',
+//                'employees_airport',
                 'companies',
-                'reportto',
+//                'reportto',
                 'airports',
                 'employeenotavailability',
                 'employeenotavailabilityDate',
