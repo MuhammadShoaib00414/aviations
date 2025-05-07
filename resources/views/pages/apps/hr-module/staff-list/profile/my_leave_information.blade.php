@@ -128,13 +128,13 @@
 
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-light" id="confirmDeleteModalLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Deletion
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Cancellation
                 </h5>
                 <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body py-3">
                 <p>Are you sure you want to delete this leave request?</p>
                 <!-- Remark field -->
                 <div class="form-group">
@@ -144,7 +144,7 @@
                 <!-- Error message placeholder -->
                 <div id="remarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer py-3">
                 <button type="button" class="submitButton submitButton-green" id="confirmDeleteBtn">Confirm</button>
             </div>
         </div>
