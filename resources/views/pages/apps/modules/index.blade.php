@@ -7,95 +7,78 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
+            .tree-node {
+                position: relative;
+                margin-left: 20px;
+                padding-left: 20px;
+                margin-bottom: 10px;
+                cursor: move;
+            }
+
+            .tree-node::before {
+                content: '';
+                position: absolute;
+                top: 16px;
+                left: 0;
+                width: 20px;
+                height: 2px;
+                background: #ccc;
+            }
+
+            .tree-node input {
+                padding: 5px 30px 5px 10px;
+                margin-right: 5px;
+                width: 200px;
+                border: 1px solid #ccc;
+
+                position: relative;
+            }
+
+            .tree-node input:hover+.edit-icon {
+                display: inline;
+            }
+
+            .add-btn,
+            .remove-btn {
+                padding: 5px 10px;
+                border: none;
+                color: white;
+                cursor: pointer;
+                font-weight: bold;
+                margin-left: 5px;
+            }
+
+            .add-btn {
+                background-color: #28a745;
+            }
+
+            .remove-btn {
+                background-color: #dc3545;
+            }
+
+            .children {
+                border-left: 2px solid #ccc;
+                margin-left: 20px;
+                padding-left: 20px;
+            }
+
             .tree-container {
-      max-width: 600px;
-      margin: 0 auto;
-    }
+                list-style-type: none;
+                padding-left: 0;
+            }
 
-    .tree ul {
-      list-style: none;
-      padding-left: 1.5em;
-      position: relative;
-      margin: 0;
-    }
-
-    .tree ul::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0.7em;
-      width: 2px;
-      height: 100%;
-      background: #ccc;
-    }
-
-    .tree li {
-      position: relative;
-      margin: 0.5em 0;
-      padding-left: 1.2em;
-      display: flex;
-      align-items: center;
-    }
-
-    .tree li::before {
-      content: '';
-      position: absolute;
-      top: 1em;
-      left: 0;
-      width: 0.8em;
-      height: 2px;
-      background: #ccc;
-    }
-
-    .node {
-      display: flex;
-      align-items: center;
-      background: white;
-      padding: 0.3em 0.6em;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      width: 100%;
-      gap: 0.4em;
-      cursor: move;
-    }
-
-    .tree input[type="text"] {
-      border: none;
-      background: transparent;
-      flex-grow: 1;
-      font-size: 0.95rem;
-    }
-
-    .tree input:focus {
-      outline: none;
-    }
-
-    .add-btn {
-      background: #4caf50;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      padding: 0.2em 0.5em;
-      font-size: 0.85rem;
-      transition: background 0.2s ease;
-    }
-
-    .add-btn:hover {
-      background: #43a047;
-    }
-
-    .drag-over {
-      border: 2px dashed #4caf50;
-    }
-
+            .sortable-placeholder {
+                border: 2px dashed #aaa;
+                height: 40px;
+                margin-bottom: 10px;
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
-        @section('title')
-            Modules
-        @endsection
+    @section('title')
+        Modules
+    @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -104,9 +87,9 @@
             </ul>
         </div>
     </div>
-        <div id="flash-message-container">
-            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
-        </div>
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <div class="add-button  col-11  col-lg-2 mt-2 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
             data-bs-target="#addNewModule">
@@ -147,21 +130,22 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                    Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                            </div>
                         </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                        </div>
-                    </div>
                     </div>
                 </div>
             </div>
@@ -182,393 +166,8 @@
         </div>
         <!-- ------------services tab----------- -->
         <div class="tab-pane fade tableStandard" id="modulesMap" role="tabpanel" aria-labelledby="flightsTab-tab">
-            {{-- <div class="row mt-2">
-                <div class="col searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-            </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 tableStandard">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Department Name</th>
-                            <th class="text-center align-middle text-nowrap px-5 w-75">List Of Modules</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Admin
-                            </td>
-                            <td class="p-0">
-                                <table class="table m-0 no-footer tableStandard">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="w-75">Dashboard</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Airline</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Aircraft</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Aircraft Registration</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Aircraft Type</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Delay Codes</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Airline Library</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Modules</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Airport</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Department</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">License Approval</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Organisation</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">User Admin</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">User Modules</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                2
-                            </td>
-                            <td>
-                                Finance
-                            </td>
-                            <td class="p-0">
-                                <table class="table m-0 no-footer tableStandard">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="w-75">Billing Report</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                3
-                            </td>
-                            <td>
-                                OCC
-                            </td>
-                            <td class="p-0">
-                                <table class="table m-0 no-footer tableStandard">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="w-75">Aircraft Utilization</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Flight Comms</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Flight Schedule</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Flight Schedule Upload</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Flight Tracker</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Flight Watch</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="w-75">Monthly Statics</td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
-                                                        data-bs-target="#editNewModule">Edit</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div> --}}
-            <div class="tree-container">
-                <ul class="tree" id="treeRoot">
-                  <li draggable="true">
-                    <div class="node">
-                      <input type="text" value="Giant planets" />
-                      <button class="add-btn">+</button>
-                    </div>
-                    <ul>
-                      <li draggable="true">
-                        <div class="node">
-                          <input type="text" value="Gas giants" />
-                          <button class="add-btn">+</button>
-                        </div>
-                        <ul>
-                          <li draggable="true">
-                            <div class="node">
-                              <input type="text" value="Jupiter" />
-                              <button class="add-btn">+</button>
-                            </div>
-                          </li>
-                          <li draggable="true">
-                            <div class="node">
-                              <input type="text" value="Saturn" />
-                              <button class="add-btn">+</button>
-                            </div>
-                          </li>
-                        </ul>
-                      </li>
-                      <li draggable="true">
-                        <div class="node">
-                          <input type="text" value="Ice giants" />
-                          <button class="add-btn">+</button>
-                        </div>
-                        <ul>
-                          <li draggable="true">
-                            <div class="node">
-                              <input type="text" value="Uranus" />
-                              <button class="add-btn">+</button>
-                            </div>
-                          </li>
-                          <li draggable="true">
-                            <div class="node">
-                              <input type="text" value="Neptune" />
-                              <button class="add-btn">+</button>
-                            </div>
-                          </li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-
-
+            <button id="newModuleBtn" class="add-btn">+ New Module</button>
+            <ul class="tree-container" id="treeRoot"></ul>
         </div>
     </div>
     <div class="modal fade" id="addNewModule" tabindex="-1" role="dialog" aria-hidden="true">
@@ -589,8 +188,8 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Name</label>
                             <div class="input-group">
-                                <input required="" type="text" id="nameInput" autocomplete="off" class="input rounded"
-                                    value="">
+                                <input required="" type="text" id="nameInput" autocomplete="off"
+                                    class="input rounded" value="">
                             </div>
                         </div>
                         @php
@@ -600,11 +199,12 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent Module</label>
                             <div class="input-group">
-                                <select id="parentmoduleInput" class="input rounded" {{ $parent_module->isEmpty() ? 'disabled' : '' }}>
+                                <select id="parentmoduleInput" class="input rounded"
+                                    {{ $parent_module->isEmpty() ? 'disabled' : '' }}>
                                     <option value="">
                                         {{ $parent_module->isEmpty() ? 'No Parents Module Available' : 'Select  Parents  Module' }}
                                     </option>
-                                    @foreach($parent_module as $module)
+                                    @foreach ($parent_module as $module)
                                         <option value="{{ $module->id }}">{{ $module->name }}</option>
                                     @endforeach
                                 </select>
@@ -686,15 +286,17 @@
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">Quick Links</label>
                             <div class="input-group form-check">
-                                <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox" value=""
-                                    id="quicklinks">
+                                <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
+                                    value="" id="quicklinks">
                             </div>
                         </div>
                     </div>
                 </div>
                 <input type="hidden" id="editModuleId">
                 <div class="modal-footer pt-0">
-                    <button id="actionBtn" onclick="Modules_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                    <button id="actionBtn" onclick="Modules_save()"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
 
             </div>
@@ -718,8 +320,8 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Name</label>
                             <div class="input-group">
-                                <input required="" type="text" id="moduleName" autocomplete="off" class="input rounded"
-                                    value="">
+                                <input required="" type="text" id="moduleName" autocomplete="off"
+                                    class="input rounded" value="">
                             </div>
                         </div>
                         @php
@@ -739,21 +341,22 @@
 
                         <div class="col-sm-12 d-flex ">
                             <div class="input-group">
-                                <input type="hidden" id="permission_name" class="input rounded" placeholder="" readonly>
+                                <input type="hidden" id="permission_name" class="input rounded" placeholder=""
+                                    readonly>
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Subname</label>
                             <div class="input-group">
-                                <input required="" type="text" id="subnames" autocomplete="off" class="input rounded"
-                                    value="">
+                                <input required="" type="text" id="subnames" autocomplete="off"
+                                    class="input rounded" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Icon</label>
                             <div class="input-group">
-                                <input required="" type="text" id="moduleIcon" autocomplete="off" class="input rounded"
-                                    value="">
+                                <input required="" type="text" id="moduleIcon" autocomplete="off"
+                                    class="input rounded" value="">
                             </div>
                         </div>
 
@@ -782,12 +385,13 @@
                 </div>
                 <input type="hidden" id="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button id="UpdateModuleChanges" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button id="UpdateModuleChanges"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                        Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
     </div>
-
     <div class="modal fade" id="editPermissions" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -825,13 +429,13 @@
                 </div>
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button id="savePermissionsBtn" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button id="savePermissionsBtn"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                        Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
     </div>
-
-
     <div class="modal fade" id="editpermission" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -850,8 +454,8 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Name</label>
                             <div class="input-group">
-                                <input required type="text" id="updatePermissionName" name="text" autocomplete="off"
-                                    class="input rounded" value="">
+                                <input required type="text" id="updatePermissionName" name="text"
+                                    autocomplete="off" class="input rounded" value="">
                             </div>
                         </div>
                     </div>
@@ -859,92 +463,96 @@
                 <!-- Hidden input to store the moduleId -->
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button type="button" class="submitButton submitButton-info d-flex justify-content-between align-items-center" data-bs-target="#editPermissions" data-bs-toggle="modal"><i class="fa-arrow-left fa-solid"></i> Back</button>
-                    <button id="UpdatePermission" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button type="button"
+                        class="submitButton submitButton-info d-flex justify-content-between align-items-center"
+                        data-bs-target="#editPermissions" data-bs-toggle="modal"><i
+                            class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button id="UpdatePermission"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                        Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
     </div>
     @push('scripts')
-        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
-              // Add new node
-  document.querySelectorAll('.tree').forEach(tree => {
-    tree.addEventListener('click', function(e) {
-      if (e.target.classList.contains('add-btn')) {
-        const li = document.createElement('li');
-        li.setAttribute('draggable', 'true');
-        li.innerHTML = `
-          <div class="node">
-            <input type="text" value="New node" />
-            <button class="add-btn">+</button>
-          </div>
-        `;
-        let parentUl = e.target.closest('li').querySelector('ul');
-        if (!parentUl) {
-          parentUl = document.createElement('ul');
-          e.target.closest('li').appendChild(parentUl);
-        }
-        parentUl.appendChild(li);
-      }
-    });
-  });
+            function createNode(level = 1) {
+                const node = $('<li class="tree-node"></li>');
 
-  // Drag and drop
-  let dragged;
+                const wrapper = $('<div style="position: relative; display: inline-block;"></div>');
+                const input = $('<input type="text" value="New input">');
+                const editIcon = $(
+                    '       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-25px w-25px cursor-pointer float-end" data-kt-menu-trigger="{default: "click", lg: "hover"}"  data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end"> <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"> </path> <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> </svg>'
+                );
+                const tooltip = $(
+                    '   <div class="menu menu-sub menu-sub-dropdown menu-column w-100 w-sm-150px" data-kt-menu="true"> <div class="p-2"> <div class="d-flex align-items-center"> <p class="me-10 mb-0">Module:</p> <div class="form-check form-switch float-end"><input type="checkbox" class="form-check-input" value="1"> <label class="form-check-label mt-1"  for="flexSwitchCheckDefault" style="transform: none !important">On</label> </div> </div> <div class="d-flex align-items-center mt-2"> <p class="me-2 mb-0">Manual Input:</p> <input type="number" class="input rounded w-40px" min="1"> </div> </div></div>'
+                )
+                wrapper.append(input).append(editIcon).append(tooltip);
+                node.append(wrapper);
+                editIcon.on('click', function(e) {
+                    e.stopPropagation(); // prevent event bubbling
+                    tooltip.toggle(); // toggle visibility
+                });
+                tooltip.hide(); // hide by default
+                if (level < 3) {
+                    const addBtn = $('<button class="add-btn">+</button>');
+                    addBtn.on('click', function() {
+                        const childrenContainer = node.find("> .children");
+                        const childNode = createNode(level + 1);
+                        childrenContainer.append(childNode);
+                        refreshSortable(); // ensure sortable still applies
+                    });
+                    node.append(addBtn);
+                }
 
-  document.addEventListener('dragstart', function(e) {
-    if (e.target.tagName === 'LI') {
-      dragged = e.target;
-      e.target.style.opacity = 0.5;
-    }
-  });
+                const removeBtn = $('<button class="remove-btn">×</button>');
+                removeBtn.on('click', function() {
+                    node.remove();
+                });
+                node.append(removeBtn);
 
-  document.addEventListener('dragend', function(e) {
-    if (dragged) {
-      dragged.style.opacity = "";
-    }
-  });
+                const childrenContainer = $('<ul class="children tree-container"></ul>');
+                node.append(childrenContainer);
 
-  document.addEventListener('dragover', function(e) {
-    if (e.target.tagName === 'LI') {
-      e.preventDefault();
-    }
-  });
+                return node;
+            }
 
-  document.addEventListener('dragenter', function(e) {
-    if (e.target.tagName === 'LI') {
-      e.target.classList.add('drag-over');
-    }
-  });
 
-  document.addEventListener('dragleave', function(e) {
-    if (e.target.tagName === 'LI') {
-      e.target.classList.remove('drag-over');
-    }
-  });
+            function refreshSortable() {
+                $('.tree-container').sortable({
+                    connectWith: '.tree-container',
+                    placeholder: 'sortable-placeholder',
+                    tolerance: 'pointer',
+                    items: '> .tree-node'
+                }).disableSelection();
+            }
 
-  document.addEventListener('drop', function(e) {
-    if (e.target.tagName === 'LI') {
-      e.preventDefault();
-      e.target.classList.remove('drag-over');
-      if (dragged && dragged !== e.target) {
-        e.target.parentNode.insertBefore(dragged, e.target.nextSibling);
-      }
-    }
-  });
-            $(document).ready(function () {
+            $(document).ready(function() {
+                $('#newModuleBtn').on('click', function() {
+                    const newNode = createNode(1);
+                    $('#treeRoot').append(newNode);
+                    refreshSortable();
+                });
+
+                // Initialize sorting for root
+                refreshSortable();
+            });
+        </script>
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+
+        <script>
+            $(document).ready(function() {
                 $('.multiselect').multiselect({
                     columns: 1,
                     texts: {
                         placeholder: 'Select',
                         search: 'Search'
                     },
-                    search: true,  // Enable search
-                    selectAll: false,  // Disable 'Select All' option
-                    enableFiltering: true,  // Enable search filter
-                    maxHeight: 200,  // Limit the dropdown height
-                    onChange: function (option, checked) {
+                    search: true, // Enable search
+                    selectAll: false, // Disable 'Select All' option
+                    enableFiltering: true, // Enable search filter
+                    maxHeight: 200, // Limit the dropdown height
+                    onChange: function(option, checked) {
                         // Deselect all other options if one is selected
                         $('.multiselect option').not(option).prop('selected', false);
                         $('.multiselect').multiselect('refresh');
@@ -952,7 +560,7 @@
                 });
             });
 
-            $('#savePermission').on('click', function (e) {
+            $('#savePermission').on('click', function(e) {
                 e.preventDefault();
                 var moduleId = $('#moduleIds').val(); // Get the stored module ID
                 var permissionName = $('#permissionName').val(); // Get the permission name
@@ -970,7 +578,7 @@
                         name: permissionName,
                         parent_id: moduleId // Send the module ID along with the permission name
                     },
-                    success: function (response) {
+                    success: function(response) {
 
                         populatePermissionData(response.data)
                         if (response.success) {
@@ -982,7 +590,7 @@
                             // alert('Failed to add permission.');
                         }
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         console.error(xhr);
                         alert('An error occurred. Please try again.');
                     }
@@ -1006,15 +614,15 @@
             //                 var checkedDept = permission.rights === 'Dept' ? 'checked' : '';
             //                 var checkedNone = permission.rights === 'None' ? 'checked' : '';
             //                 var row = `<tr>
-            //                                                     <td>${permission.name}</td>
-            //                                                    <td><input type="radio" name="permission_${permission.id}" value="all" ${checkedAll}></td>
-            //                                         <td><input type="radio" name="permission_${permission.id}" value="dept" ${checkedDept}></td>
-            //                                         <td><input type="radio" name="permission_${permission.id}" value="none" ${checkedNone}></td>
-            //                                                     <td>
-            //                                                         <button class="editBtn editBtns" data-permission-id="${permission.id}">Edit</button>
-            //                                                         <button class="deleteBtn deleteBtns d-none" data-permission-id="${permission.id}">Delete</button>
-            //                                                     </td>
-            //                                                 </tr>`;
+    //                                                     <td>${permission.name}</td>
+    //                                                    <td><input type="radio" name="permission_${permission.id}" value="all" ${checkedAll}></td>
+    //                                         <td><input type="radio" name="permission_${permission.id}" value="dept" ${checkedDept}></td>
+    //                                         <td><input type="radio" name="permission_${permission.id}" value="none" ${checkedNone}></td>
+    //                                                     <td>
+    //                                                         <button class="editBtn editBtns" data-permission-id="${permission.id}">Edit</button>
+    //                                                         <button class="deleteBtn deleteBtns d-none" data-permission-id="${permission.id}">Delete</button>
+    //                                                     </td>
+    //                                                 </tr>`;
             //                 tbody.append(row);
             //             });
             //         }
@@ -1034,7 +642,7 @@
             // });
 
             // When the edit permissions modal is shown
-            $('#editPermissions').on('show.bs.modal', function (event) {
+            $('#editPermissions').on('show.bs.modal', function(event) {
                 var moduleId = $(event.relatedTarget).data('module-id'); // Get the module ID from the button
                 $('#moduleIds').val(moduleId);
                 $('#moduleIdforupdate').val(moduleId);
@@ -1046,33 +654,50 @@
             // Function to populate permissions table dynamically
             function populatePermissionData(moduleId) {
                 $.ajax({
-                    url: '/permissions/' + moduleId,  // Fetch permissions for the specific module ID
+                    url: '/permissions/' + moduleId, // Fetch permissions for the specific module ID
                     method: 'GET',
-                    success: function (response) {
+                    success: function(response) {
                         console.log('response:', response);
                         var tbody = $('#editPermissions tbody');
                         tbody.empty(); // Clear existing rows
 
                         // Assuming response returns all permissions, map each permission to the module's rights
-                        var permissionsList = [
-                            { name: 'view', id: 1 },
-                            { name: 'create', id: 2 },
-                            { name: 'edit', id: 3 },
-                            { name: 'update', id: 4 },
-                            { name: 'delete', id: 5 }
+                        var permissionsList = [{
+                                name: 'view',
+                                id: 1
+                            },
+                            {
+                                name: 'create',
+                                id: 2
+                            },
+                            {
+                                name: 'edit',
+                                id: 3
+                            },
+                            {
+                                name: 'update',
+                                id: 4
+                            },
+                            {
+                                name: 'delete',
+                                id: 5
+                            }
                         ];
 
                         // Iterate over each fixed permission and match it with the module-specific rights
-                        permissionsList.forEach(function (fixedPermission) {
+                        permissionsList.forEach(function(fixedPermission) {
                             // Find the corresponding permission in the response (if any)
-                            var modulePermission = response.find(function (p) {
+                            var modulePermission = response.find(function(p) {
                                 return p.name === fixedPermission.name;
                             });
 
                             // Determine which radio should be checked
-                            var checkedAll = modulePermission && modulePermission.rights === 'All' ? 'checked' : '';
-                            var checkedDept = modulePermission && modulePermission.rights === 'Dept' ? 'checked' : '';
-                            var checkedNone = modulePermission && modulePermission.rights === 'None' ? 'checked' : '';
+                            var checkedAll = modulePermission && modulePermission.rights === 'All' ?
+                                'checked' : '';
+                            var checkedDept = modulePermission && modulePermission.rights === 'Dept' ?
+                                'checked' : '';
+                            var checkedNone = modulePermission && modulePermission.rights === 'None' ?
+                                'checked' : '';
 
                             // Dynamically generate table rows with pre-checked radio buttons based on the module's rights
                             var row = `
@@ -1090,7 +715,7 @@
                             tbody.append(row);
                         });
                     },
-                    error: function () {
+                    error: function() {
                         alert('An error occurred while fetching permissions.');
                     }
                 });
@@ -1099,12 +724,12 @@
 
 
             // Function to save permission changes
-            $('#savePermissionsBtn').on('click', function (e) {
+            $('#savePermissionsBtn').on('click', function(e) {
                 e.preventDefault();
 
                 // Gather selected permissions
                 var permissionData = [];
-                $('#editPermissions tbody tr').each(function () {
+                $('#editPermissions tbody tr').each(function() {
                     var moduleId = $('#moduleIdforupdate').val(); // Get the stored module ID
                     var permissionId = $(this).find('.editBtn').data('permission-id');
                     var selectedValue = $(this).find('input[type="radio"]:checked').val();
@@ -1117,14 +742,14 @@
 
                 // Send the data to the server to save changes
                 $.ajax({
-                    url: '/permissions/save',  // Adjust URL as needed
+                    url: '/permissions/save', // Adjust URL as needed
                     method: 'POST',
                     data: {
-                        _token: '{{ csrf_token() }}',  // Include CSRF token
+                        _token: '{{ csrf_token() }}', // Include CSRF token
                         permissions: permissionData
                     },
-                    success: function (response) {
-                        setTimeout(function () {
+                    success: function(response) {
+                        setTimeout(function() {
                             location.reload();
                         }, 1000);
                         // if (response.success) {
@@ -1134,14 +759,14 @@
                         //     alert('Failed to save permissions');
                         // }
                     },
-                    error: function () {
+                    error: function() {
                         alert('An error occurred. Please try again.');
                     }
                 });
             });
 
             // Function to handle delete permission
-            $(document).on('click', '.deleteBtns', function () {
+            $(document).on('click', '.deleteBtns', function() {
                 var permissionId = $(this).data('permission-id');
 
                 // Show confirmation dialog with permission ID
@@ -1150,18 +775,18 @@
                         url: '/permissions/delete/' + permissionId,
                         method: 'DELETE',
                         data: {
-                            _token: '{{ csrf_token() }}'  // Include CSRF token for Laravel
+                            _token: '{{ csrf_token() }}' // Include CSRF token for Laravel
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 // Refresh the permissions table after deletion
-                                populatePermissionData(response.data);  // Reload data using the module ID
+                                populatePermissionData(response.data); // Reload data using the module ID
                             } else {
                                 alert('Failed to delete permission');
                             }
                         },
-                        error: function () {
+                        error: function() {
                             alert('An error occurred while deleting the permission.');
                         }
                     });
@@ -1170,28 +795,30 @@
 
 
             // Function to handle edit permission
-            $(document).on('click', '.editBtns', function () {
+            $(document).on('click', '.editBtns', function() {
                 var permissionId = $(this).data('permission-id');
 
                 // Fetch the current permission details from the server (you can optimize by passing this with the first request)
                 $.ajax({
                     url: '/permissions/edit/' + permissionId,
                     method: 'GET',
-                    success: function (response) {
+                    success: function(response) {
                         // Populate the modal input field with the current permission name
                         $('#updatePermissionName').val(response.name);
-                        $('#moduleIdforupdate').val(response.id); // Set moduleId in the hidden field if needed
+                        $('#moduleIdforupdate').val(response
+                            .id); // Set moduleId in the hidden field if needed
                         $('#editpermission').modal('show'); // Show the modal
-                        $('#savePermission').data('permission-id', permissionId); // Store permissionId in the update button
+                        $('#savePermission').data('permission-id',
+                            permissionId); // Store permissionId in the update button
                     },
-                    error: function () {
+                    error: function() {
                         alert('Failed to fetch permission details.');
                     }
                 });
             });
 
 
-            $(document).on('click', '#UpdatePermission', function () {
+            $(document).on('click', '#UpdatePermission', function() {
 
                 var permissionName = $('#updatePermissionName').val();
                 var permissionId = $('#moduleIdforupdate').val();
@@ -1208,11 +835,11 @@
                     url: '/permissions/update/' + permissionId,
                     method: 'PUT',
                     data: {
-                        _token: '{{ csrf_token() }}',  // Include CSRF token
+                        _token: '{{ csrf_token() }}', // Include CSRF token
                         name: permissionName,
                         module_id: $('#moduleIds').val() // Include module ID if needed
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             // Close modal and reload permission data
                             $('#editpermission').modal('hide');
@@ -1221,7 +848,7 @@
                             alert('Failed to update permission.');
                         }
                     },
-                    error: function () {
+                    error: function() {
                         alert('An error occurred while updating the permission.');
                     }
                 });
@@ -1229,21 +856,21 @@
 
             // When 'Add New Permission' button is clicked and modal is shown
             // When opening the Add Permission modal
-            $('#addpermission').on('show.bs.modal', function (event) {
-                var button = $(event.relatedTarget);  // Button that triggered the modal
-                var moduleId = button.data('module-id');  // Extract moduleId from data-* attribute
+            $('#addpermission').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget); // Button that triggered the modal
+                var moduleId = button.data('module-id'); // Extract moduleId from data-* attribute
 
                 var modal = $(this);
-                modal.find('#moduleId').val(moduleId);  // Set the moduleId in the hidden input field
+                modal.find('#moduleId').val(moduleId); // Set the moduleId in the hidden input field
             });
 
 
 
-            $(document).ready(function () {
+            $(document).ready(function() {
                 var ATtable = $('#masterModulesTable').DataTable({
                     "processing": true,
                     "serverSide": true,
-                    "ajax": "{{ route('admin.modules.index') }}",  // Adjust to your route
+                    "ajax": "{{ route('admin.modules.index') }}", // Adjust to your route
                     "pageLength": 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
@@ -1253,53 +880,57 @@
                     dom: 'lfrtip',
 
                     buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Modules",
-                        filename: 'Modules_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
+                            extend: 'excelHtml5',
+                            title: () => "Modules",
+                            filename: 'Modules_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Modules"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Modules",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
                         }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Modules"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Modules",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
+                    ],
                     // fixedColumns: {
                     //     leftColumns: 2,
                     // },
-                    "columns": [
-                        { "data": "id" },  // ID Column
-                        { "data": "name", "class": "text-nowrap text-start" },  // Name Column
+                    "columns": [{
+                            "data": "id"
+                        }, // ID Column
+                        {
+                            "data": "name",
+                            "class": "text-nowrap text-start"
+                        }, // Name Column
 
                         // Hidden Column with SVG checkmark if hidden_menu is true
                         {
                             "data": "hidden_menu",
                             "class": "text-nowrap text-start",
-                            "render": function (data, type, row) {
+                            "render": function(data, type, row) {
                                 if (data == 1) {
                                     return `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                                                                                                                                                                                                             class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
@@ -1315,9 +946,10 @@
                         {
                             "data": null,
                             "class": "text-nowrap text-start",
-                            "render": function (data, type, row) {
+                            "render": function(data, type, row) {
                                 if (row.parent_id) {
-                                    return row.parent_name || 'No Parent'; // Display parent name or 'No Parent'
+                                    return row.parent_name ||
+                                        'No Parent'; // Display parent name or 'No Parent'
                                 } else {
                                     return 'No Parent'; // Display 'No Parent' if parent_id is 0
                                 }
@@ -1347,7 +979,7 @@
                             "class": "text-nowrap text-center",
                             "orderable": false,
                             "searchable": false,
-                            "render": function (data, type, row) {
+                            "render": function(data, type, row) {
                                 var editBtnId = 'editBtn_' + row.id;
                                 var editPermBtnId = 'editPermBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
@@ -1361,27 +993,27 @@
                         }
                     ]
                 });
-            // Export to CSV
-            $('.exportCsv').on('click', function() {
-                ATtable.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    ATtable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
-            // Export to Excel
-            $('.exportExcel').on('click', function() {
-                ATtable.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    ATtable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
 
-            // Export to PDF
-            $('.exportPdf').on('click', function() {
-                ATtable.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    ATtable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
 
-            // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
-                ATtable.button('.buttons-copy').trigger();
-            });
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    ATtable.button('.buttons-copy').trigger();
+                });
                 // Search functionality for DataTable
-                $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
+                $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
                     var searchText = $(this).val();
                     ATtable.search(searchText).draw();
                 });
@@ -1395,7 +1027,7 @@
                 // });
 
                 // Add button for opening the modal
-                $(document).on('click', '#addMasterModule', function () {
+                $(document).on('click', '#addMasterModule', function() {
                     $(this).find('input').val('');
                     $('#editModuleId').val('');
                     $("#modalLable").text("Add Master Module");
@@ -1417,22 +1049,23 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
+                    success: function(response) {
 
-                            location.reload();
+                        location.reload();
 
                     },
 
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         console.error('Error deleting Module:', error);
                     }
                 });
             }
+
             function editModule(moduleId) {
                 $.ajax({
                     url: `/modules/${moduleId}/edit`, // Adjust this URL as necessary for your application
                     method: 'GET',
-                    success: function (data) {
+                    success: function(data) {
                         if (data.error) {
                             alert(data.error);
                             return;
@@ -1450,10 +1083,11 @@
 
                         // Set the selected parent module
                         $('#parentmoduleInputsss').empty(); // Clear existing options
-                        $('#parentmoduleInputsss').append('<option value="">Select Parent Module</option>'); // Default option
+                        $('#parentmoduleInputsss').append(
+                            '<option value="">Select Parent Module</option>'); // Default option
 
                         // Populate parent module dropdown
-                        data.parent_modules.forEach(function (parentModule) {
+                        data.parent_modules.forEach(function(parentModule) {
                             console.log('parentModule', parentModule.name);
                             $('#parentmoduleInputsss').append(
                                 `<option value="${parentModule.id}" ${parentModule.id == data.module.parent_id ? 'selected' : ''}>
@@ -1465,7 +1099,7 @@
                         // Show the modal
                         $('#editNewModule').modal('show');
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         console.error(xhr);
                         alert('Failed to fetch module data. Please try again.');
                     }
@@ -1481,25 +1115,25 @@
                 return name.toLowerCase().replace(/\s+/g, ' '); // Replace spaces with hyphens
             }
 
-            $('#nameInput').on('input', function () {
-                var nameInput = $(this).val();  // Get the value of the name input
+            $('#nameInput').on('input', function() {
+                var nameInput = $(this).val(); // Get the value of the name input
                 var subname = generateSubname(nameInput); // Generate subname from the input
-                $('#permission_name').val(subname);  // Set the subname field with the generated value
+                $('#permission_name').val(subname); // Set the subname field with the generated value
             });
-            $('#nameInput').on('input', function () {
-                var nameInput = $(this).val();  // Get the value of the name input
+            $('#nameInput').on('input', function() {
+                var nameInput = $(this).val(); // Get the value of the name input
                 var subname = generateSubname(nameInput); // Generate subname from the input
-                $('#subname').val(subname);  // Set the subname field with the generated value
-            });
-
-
-            $('#moduleName').on('input', function () {
-                var nameInput = $(this).val();  // Get the value of the name input
-                var subname = generateSubname(nameInput); // Generate subname from the input
-                $('#subnames').val(subname);  // Set the subname field with the generated value
+                $('#subname').val(subname); // Set the subname field with the generated value
             });
 
-            $(document).ready(function () {
+
+            $('#moduleName').on('input', function() {
+                var nameInput = $(this).val(); // Get the value of the name input
+                var subname = generateSubname(nameInput); // Generate subname from the input
+                $('#subnames').val(subname); // Set the subname field with the generated value
+            });
+
+            $(document).ready(function() {
                 // Set up AJAX to include CSRF token
                 $.ajaxSetup({
                     headers: {
@@ -1507,7 +1141,7 @@
                     }
                 });
 
-                $('#UpdateModuleChanges').on('click', function () {
+                $('#UpdateModuleChanges').on('click', function() {
                     var moduleId = $('#moduleId').val(); // Assuming you have a hidden input for module ID
                     var data = {
                         name: $('#moduleName').val(),
@@ -1515,8 +1149,10 @@
                         link: $('#moduleLink').val(),
                         icon: $('#moduleIcon').val(),
                         hidden: $('#moduleHidden').is(':checked') ? 1 : 0, // Send 1 if checked, otherwise 0
-                        new_tab: $('#moduleNewTab').is(':checked') ? 1 : 0, // Send 1 if checked, otherwise 0
-                        quick_links: $('#moduleQuickLinks').is(':checked') ? 1 : 0, // Send 1 if checked, otherwise 0
+                        new_tab: $('#moduleNewTab').is(':checked') ? 1 :
+                        0, // Send 1 if checked, otherwise 0
+                        quick_links: $('#moduleQuickLinks').is(':checked') ? 1 :
+                        0, // Send 1 if checked, otherwise 0
                         parent_id: $('#parentmoduleInputsss').val()
                     };
 
@@ -1524,17 +1160,17 @@
                         url: `/modules/update/${moduleId}`, // Adjust this URL as necessary for your application
                         method: 'POST',
                         data: data,
-                        success: function (response) {
+                        success: function(response) {
 
                             // alert(response.success);
                             $('#editNewModule').modal('hide');
                             // ATtable.ajax.reload(); // Reload the DataTable
-                            setTimeout(function () {
+                            setTimeout(function() {
                                 location.reload();
                             }, 3000);
 
                         },
-                        error: function (xhr) {
+                        error: function(xhr) {
                             console.error(xhr);
                             // alert('Failed to update module. Please try again.');
                         }
@@ -1549,7 +1185,7 @@
                 const name = document.getElementById('nameInput').value;
                 const parent_id = document.getElementById('parentmoduleInput').value; // Parent ID
                 const permission_name = document.getElementById('permission_name').value; // Parent ID
-                const subname = document.getElementById('subname').value;  // Correct
+                const subname = document.getElementById('subname').value; // Correct
                 const icon = document.getElementById('iconInput').value;
                 const hidden_menu = document.getElementById('hiddenMenuCheckbox').checked ? 1 : 0;
                 const new_tab = document.getElementById('newTabCheckbox').checked ? 1 : 0;
@@ -1577,24 +1213,22 @@
                     },
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
-                    success: function (response) {
-                        setTimeout(function () {
+                    success: function(response) {
+                        setTimeout(function() {
                             location.reload();
                         }, 1000);
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         console.error('Error ' + (id ? 'updating' : 'saving') + ' module:', error);
                         toastr.error('Failed to ' + (id ? 'update' : 'save') + ' module');
                     }
                 });
             }
-
-
         </script>
     @endpush
 </x-default-layout>
 <style>
     td.text-center.text-nowrap.m_title {
-    text-transform: capitalize;
-}
+        text-transform: capitalize;
+    }
 </style>

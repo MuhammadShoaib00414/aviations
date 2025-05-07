@@ -64,7 +64,7 @@ class LeaveTypeController extends Controller
         $leaveType->color       = $request->color;
         $leaveType->created_by = \Auth::id();
         $leaveType->save();
-        return redirect()->back()->with('success', 'Leave type  successfully created.');
+        return redirect()->back()->with('success', 'Leave type created.');
         //        } else {
         //            return redirect()->back()->with('error', __('Permission denied.'));
         //        }
@@ -99,7 +99,7 @@ class LeaveTypeController extends Controller
             $leaveType->color       = $request->color;
             $leaveType->created_by = \Auth::id();
             $leaveType->save();
-            return redirect()->back()->with('success', 'Leave Type successfully updated.');
+            return redirect()->back()->with('success', 'Leave Type updated.');
 
     }
 
@@ -113,7 +113,7 @@ class LeaveTypeController extends Controller
         } else {
             return redirect()->back()->with('error', 'This leave Type has leave. Please remove the leave from this leave Type.');
         }
-        return redirect()->back()->with('success', 'Leave Type successfully deleted.');
+        return redirect()->back()->with('success', 'Leave Type deleted.');
 
     }
 
