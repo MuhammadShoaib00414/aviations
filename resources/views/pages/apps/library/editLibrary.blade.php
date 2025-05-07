@@ -150,8 +150,8 @@
         <div class="col-lg-8 col-sm-6 d-flex mt-4">
             <label class=" w-125px">Read & Sign</label>
             <div class="input-group ms-6 w-25px">
-                <input {{ !empty($library->readAndSign) ? 'checked' : '' }} type="checkbox" id="toggleInputButton"
-                    name="text" autocomplete="off" class="input rounded w-20px h-20px" value="">
+                <input type="checkbox" id="toggleInputButton" name="text" value="1" autocomplete="off"
+                class="input rounded w-20px h-20px" {{ $library->readAndSign->isNotEmpty() ? 'checked' : '' }}>
             </div>
 
         </div>

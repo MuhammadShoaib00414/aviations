@@ -449,6 +449,7 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
+                    order: [[1, 'asc']],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Airline-Library",
@@ -626,7 +627,15 @@
                             searchable: false
                         }
 
-                    ],
+                    ], drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     columnDefs: [{
                             targets: [0],
                             width: "5%"
