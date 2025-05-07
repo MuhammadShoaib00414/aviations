@@ -534,13 +534,14 @@ class RosterController extends Controller
                 'airline' => optional($roster->airline)->iata && optional($roster->airline)->icao
                     ? optional($roster->airline)->iata . ' | ' . optional($roster->airline)->icao
                     : '-',
-                'service' => $roster->service->abbr ?? '-',
+                'service' => $roster->sla->abbr ?? '-',
                 'note' => $roster->remark ?? '-',
                 'time_in' => $roster->time_in ? date('Y-M-d H:i', strtotime($roster->time_in)) : '-',
                 'actual_time_in' => $roster->actual_time_in ? date('Y-M-d H:i', strtotime($roster->actual_time_in)) : '-',
                 'time_out' => $roster->time_out ? date('Y-M-d H:i', strtotime($roster->time_out)) : '-',
                 'actual_time_out' => $roster->actual_time_out ? date('Y-M-d H:i', strtotime($roster->actual_time_out)) : '-',
                 'id' => $roster->id,
+
             ];
         });
 

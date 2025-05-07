@@ -150,6 +150,7 @@ class AirlineLibraryController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $time_limit = null;
         if ($request->input('time_limit') != null) {
             $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
@@ -287,6 +288,7 @@ class AirlineLibraryController extends Controller
             }
 
 
+            if($request->toggleInputButton == "true"){
             foreach ($employees as $employee) {
                 ReadAndSign::create([
                     'library_id' => $library->id,
@@ -297,6 +299,7 @@ class AirlineLibraryController extends Controller
                     'employee_id' => $employee->id,
                     'position_id' => $employee->designation_id,
                 ]);
+            }
             }
         }
 
