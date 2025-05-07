@@ -81,7 +81,7 @@ class LeaveController extends Controller
 
 
         return response()->json([
-            'leaveDates' => array_unique($dates),
+            'leaveDates' => array_values(array_unique($dates)),
             'offDays' => $offDays,
         ]);
     }
