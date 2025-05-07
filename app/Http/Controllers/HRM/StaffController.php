@@ -1360,7 +1360,7 @@ class StaffController extends Controller
             return redirect('/hr/staff')->with('success', __('Employee created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         }
         return redirect('/hr/staff')->with('success', __('Employee created.'));
-        // return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+        // return redirect()->route('employee.index')->with('success', __('Employee created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -2228,11 +2228,11 @@ class StaffController extends Controller
         if ($isChecked) {
             // Save the record if isChecked is true
             StaffAirlineSla::create($data);
-            return response()->json(['message' => 'Service updated successfully'], 200);
+            return response()->json(['message' => 'Service updated'], 200);
         } else {
             // Remove the record if isChecked is false
             StaffAirlineSla::where($data)->delete();
-            return response()->json(['message' => 'Service updated successfully'], 200);
+            return response()->json(['message' => 'Service updated'], 200);
         }
     }
 
@@ -2281,9 +2281,9 @@ class StaffController extends Controller
         }
 
 
-        Flasher::addSuccess('Service updated successfully.');
+        Flasher::addSuccess('Service updated.');
 
-        return response()->json(['success' => 'Service updated successfully'], 200);
+        return response()->json(['success' => 'Service updated'], 200);
     }
 
 
@@ -2381,14 +2381,14 @@ class StaffController extends Controller
         $input = $request->all();
         $employee->fill($input)->save();
         if ($request->salary) {
-            return redirect()->route('setsalary.index')->with('success', 'Employee successfully updated.');
+            return redirect()->route('setsalary.index')->with('success', 'Employee updated.');
         }
 
         if (\Auth::user()->type != 'employee') {
-            // return redirect()->route('employee.index')->with('success', 'Employee successfully updated.');
-            return redirect()->route('employee.index')->with('success', __('Employee successfully updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+            // return redirect()->route('employee.index')->with('success', 'Employee updated.');
+            return redirect()->route('employee.index')->with('success', __('Employee updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         } else {
-            return redirect()->route('employee.show', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))->with('success', __('Employee successfully updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+            return redirect()->route('employee.show', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))->with('success', __('Employee updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         }
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
@@ -2435,7 +2435,7 @@ class StaffController extends Controller
             }
         }
 
-        return redirect('/hr/staff')->with('success', 'Employee successfully deleted.');
+        return redirect('/hr/staff')->with('success', 'Employee deleted.');
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -2570,7 +2570,7 @@ class StaffController extends Controller
 
         if (empty($errorArray)) {
             $data['status'] = 'success';
-            $data['msg'] = __('Record successfully imported');
+            $data['msg'] = __('Record imported');
         } else {
             $data['status'] = 'error';
             $data['msg'] = count($errorArray) . ' ' . __('Record imported fail out of' . ' ' . $totalCustomer . ' ' . 'record');
@@ -2975,7 +2975,7 @@ class StaffController extends Controller
     public function logindestroy($id)
     {
         $employee = LoginDetail::where('user_id', $id)->delete();
-        return redirect()->back()->with('success', 'Employee successfully deleted.');
+        return redirect()->back()->with('success', 'Employee deleted.');
     }
 
     public function impersonate(User $user)
@@ -3073,7 +3073,7 @@ class StaffController extends Controller
 
         $id = Crypt::decrypt($id);
         $edit_user_id = $id;
-        
+
         $branches = Branch::where('created_by', $id)->get()->pluck('name', 'id');
         $departments = Department::get()->pluck('name', 'id');
         $positionName = Department::get()->pluck('name', 'id');
@@ -3466,7 +3466,7 @@ class StaffController extends Controller
         ];
         return response()->json($response);
 
-        //        return redirect()->back()->with('success', 'Signed document successfully');
+        //        return redirect()->back()->with('success', 'Signed document');
     }
 
     public function getAttachLicensesData($id)
@@ -4177,7 +4177,7 @@ class StaffController extends Controller
                 $break->save();
             }
 
-            return redirect()->back()->with('success', 'Duties updated successfully.');
+            return redirect()->back()->with('success', 'Duties updated.');
         } else {
             return redirect()->back()->with('error', 'Roster Service Client not found.');
         }
@@ -4206,7 +4206,7 @@ class StaffController extends Controller
         // Save the changes to the database
         $employee->save();
 
-        return redirect()->back()->with('success', 'Record updated successfully');
+        return redirect()->back()->with('success', 'Record updated');
     }
 
 
@@ -4841,7 +4841,7 @@ class StaffController extends Controller
             ]);
         }
 
-        Flasher::addSuccess('All breaks added successfully!');
+        Flasher::addSuccess('All breaks added');
         return response()->json([
             "status" => true,
             'flasher' => Flasher::render(),

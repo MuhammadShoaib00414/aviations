@@ -81,7 +81,7 @@ class LeaveController extends Controller
 
 
         return response()->json([
-            'leaveDates' => array_unique($dates),
+            'leaveDates' => array_values(array_unique($dates)),
             'offDays' => $offDays,
         ]);
     }
@@ -375,7 +375,7 @@ class LeaveController extends Controller
                 'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#my_leave_information',
                 'document' => null,
             ]);
-            return redirect()->back()->with('success', 'Leave successfully created.');
+            return redirect()->back()->with('success', 'Leave created.');
         } else {
             return redirect()->back()->with('error', 'Leave type ' . $leave_type->title . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days..');
         }
@@ -838,7 +838,7 @@ class LeaveController extends Controller
 
                 $leave->save();
 
-                Flasher::addSuccess('Leave successfully updated!');
+                Flasher::addSuccess('Leave updated');
                 return response()->json([
                     'flasher' => Flasher::render(),
                     'success' => true,
@@ -936,7 +936,7 @@ class LeaveController extends Controller
                     'document' => null,
                 ]);
 
-                Flasher::addSuccess('Leave successfully cancelled!');
+                Flasher::addSuccess('Leave cancelled');
                 return response()->json([
                     'flasher' => Flasher::render(),
                     'success' => true,
@@ -1177,7 +1177,7 @@ class LeaveController extends Controller
             $leave->remark = $request->remark;
             $leave->save();
 
-            Flasher::addSuccess('Leave successfully updated!');
+            Flasher::addSuccess('Leave updated');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -1610,7 +1610,7 @@ class LeaveController extends Controller
             $leave->remark = $request->remark;
             $leave->save();
 
-            Flasher::addSuccess('Leave successfully updated!');
+            Flasher::addSuccess('Leave updated');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
