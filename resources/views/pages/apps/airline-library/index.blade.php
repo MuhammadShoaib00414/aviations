@@ -449,7 +449,7 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
-                    order: [[1, 'asc']],
+                    order: [[9, 'desc']],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Airline-Library",

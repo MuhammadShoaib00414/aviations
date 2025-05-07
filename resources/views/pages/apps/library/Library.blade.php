@@ -536,7 +536,7 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    order: [[1, 'asc']],
+                    order: [[9, 'desc']],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "GSRM-Library",
@@ -917,6 +917,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                order: [[1, 'asc']],
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Airline-Library",
@@ -1002,7 +1003,14 @@
                     },
 
                 ],
-
+                drawCallback: function(settings) {
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {
