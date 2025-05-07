@@ -481,7 +481,7 @@ class DashboardController extends Controller
 
         $read_and_sign_count = $read_and_sign->count();
 
-        $html = view('pages.dashboards.fetch-read-and-sign-records', compact('read_and_sign'))->render();
+        $html = view('pages.dashboards.fetch-read-and-sign-records', compact('read_and_sign','employee'))->render();
         return response()->json([
             'html' => $html,
             'read_and_sign_count' => $read_and_sign_count,

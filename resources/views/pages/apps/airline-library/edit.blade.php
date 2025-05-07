@@ -262,6 +262,11 @@
             src="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.js">
         </script>
         <script>
+            $('#abbr').on('input', function() {
+                $(this).val($(this).val().toUpperCase());
+            });
+        </script>
+        <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const checkbox = document.getElementById('toggleInputButton');
 
@@ -272,7 +277,11 @@
                 console.log('Value:', value);
             });
             $(document).ready(function() {
-
+                
+                $('#departmentSelect').select2({
+                    dropdownAutoWidth: true,
+                    closeOnSelect: false
+                });
                 $('#locations').select2({
                     dropdownAutoWidth: true,
                     templateResult: formatAirportOption,
@@ -613,7 +622,7 @@
             });
             setTimeout(function() {
                 $('#locations').trigger('change');
-            }, 1000);
+            }, 1500);
         </script>
     @endpush
 </x-default-layout>

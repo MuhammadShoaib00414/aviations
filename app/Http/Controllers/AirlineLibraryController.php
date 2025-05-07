@@ -143,7 +143,8 @@ class AirlineLibraryController extends Controller
 
         $airline = Airline::where('id', $id)->first();
 
-        return view('pages.apps.airline-library.add',
+        return view(
+            'pages.apps.airline-library.add',
             compact('locations', 'folders', 'airline')
         );
     }
@@ -288,18 +289,19 @@ class AirlineLibraryController extends Controller
             }
 
 
-            if($request->toggleInputButton == "true"){
-            foreach ($employees as $employee) {
-                ReadAndSign::create([
-                    'library_id' => $library->id,
-                    'user_id' => $employee->user_id,
-                    'time_limit' => $time_limit,
-                    'assigned_by' => $request->input('assigned_by'),
-                    'department_id' => $validatedData['department_id'],
-                    'employee_id' => $employee->id,
-                    'position_id' => $employee->designation_id,
-                ]);
-            }
+            if ($request->toggleInputButton == "true") {
+                // dd($request->toggleInputButton);
+                foreach ($employees as $employee) {
+                    ReadAndSign::create([
+                        'library_id' => $library->id,
+                        'user_id' => $employee->user_id,
+                        'time_limit' => $time_limit,
+                        'assigned_by' => $request->input('assigned_by'),
+                        'department_id' => $validatedData['department_id'],
+                        'employee_id' => $employee->id,
+                        'position_id' => $employee->designation_id,
+                    ]);
+                }
             }
         }
 
@@ -328,7 +330,9 @@ class AirlineLibraryController extends Controller
             ->where('handling_airport', 1)
             ->get();
 
-        return view('pages.apps.airline-library.edit',compact('library', 'folders', 'locations', 'employees', 'departments', 'positions', 'airline')
+        return view(
+            'pages.apps.airline-library.edit',
+            compact('library', 'folders', 'locations', 'employees', 'departments', 'positions', 'airline')
         );
     }
 
@@ -539,14 +543,10 @@ class AirlineLibraryController extends Controller
 
     public function upload_document(Request $request)
     {
-
-
-
         $request->validate([
-            'document' => 'required|mimes:pdf|max:2048',
+            'document' => 'required|mimes:pdf,doc,docx,xlsx,xls,jpg,jpeg,png|max:2048',
             'library_id' => 'required|exists:library,id',
         ]);
-
 
         $user = Auth::user();
         $library = Library::findOrFail($request->input('library_id'));

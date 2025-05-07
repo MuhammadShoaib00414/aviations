@@ -204,7 +204,7 @@
 
 
                 order: [
-                    [1, 'asc']
+                    [8, 'desc']
                 ],
                 rowCallback: function(row, data, index) {
                     // Indexing starts from 1, so we add 1 to the index for correct numbering
