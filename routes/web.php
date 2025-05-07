@@ -212,6 +212,7 @@ Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSeque
 Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
 Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
+Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);

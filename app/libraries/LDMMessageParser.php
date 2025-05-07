@@ -53,7 +53,7 @@ class LDMMessageParser
             if($index === 1) {
                 $line = str_replace(' ', '', $line);
             }
-
+            
             if (preg_match('/^(LDM)$/', $line)) {
                 $this->addDebugData('1', $index, $line);
                 $data['message_type'] = $line;
@@ -94,6 +94,7 @@ class LDMMessageParser
                 $this->addDebugData('6', $index, $line);
                 $line   = substr($line, 1);
                 $parts  = explode('.', trim($line));
+                
                 $load_details_index = 0;
                 if(isset($data['load_details'][0]['pax_by_cabin']) and !empty($data['load_details'][0]['pax_by_cabin'])) {
                     $load_details_index = 1;
@@ -106,11 +107,13 @@ class LDMMessageParser
                             $data['load_details'][$load_details_index]['pax_y'] = $paxCounts[0] ?? '';
                         }else {
                             if ($this->aircraft_config) {
-                                preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                                preg_match_all('/([FCJMWYSR])(\d+)|(\d+)([FCJMWYSR])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
                                 $matches = array_map('array_filter', $matches);
                                 $matches = array_map('array_values', $matches);
                                 foreach ($matches as $pax_index => $pax_name) {
                                     foreach ($pax_name as $pax_alpha) {
+                                        // echo "<pre>";
+                                        // print_r($pax_alpha);
                                         if (ctype_alpha($pax_alpha)) {
                                             $paxRelation = $this->pax_relation($pax_alpha);
                                             if ($paxRelation) {
@@ -154,7 +157,7 @@ class LDMMessageParser
                             $data['load_details'][$load_details_index]['pax_y'] = $paxCounts[0] ?? '';
                         }else {
                             if ($this->aircraft_config) {
-                                preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                                preg_match_all('/([FCJMWYSR])(\d+)|(\d+)([FCJMWYSR])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
                                 $matches = array_map('array_filter', $matches);
                                 $matches = array_map('array_values', $matches);
                                 foreach ($matches as $pax_index => $pax_name) {
@@ -274,7 +277,7 @@ class LDMMessageParser
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][0]['pax_by_cabin'] = substr($part, 4);
                         if($this->aircraft_config) {
-                            preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                            preg_match_all('/([FCJMWYSR])(\d+)|(\d+)([FCJMWYSR])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
                             $matches = array_map('array_filter', $matches);
                             $matches = array_map('array_values', $matches);
                             foreach ($matches as $pax_index => $pax_name) {
@@ -308,7 +311,7 @@ class LDMMessageParser
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][0]['pax_by_cabin'] = substr($part, 4);
                         if($this->aircraft_config) {
-                            preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                            preg_match_all('/([FCJMWYSR])(\d+)|(\d+)([FCJMWYSR])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
                             $matches = array_map('array_filter', $matches);
                             $matches = array_map('array_values', $matches);
                             foreach ($matches as $pax_index => $pax_name) {
@@ -336,10 +339,10 @@ class LDMMessageParser
         $parts          = explode('.', $line);
         $flight         = explode('/', $parts[0]);
         $aircraftConfig = $parts[2] ?: "";
-
         // Parsing the aircraft configuration for class and seat count
         //preg_match_all('/([FCJWYS])(\d+)/', $aircraftConfig, $matches, PREG_SET_ORDER);
-        preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $aircraftConfig, $matches, PREG_SET_ORDER);
+        // preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $aircraftConfig, $matches, PREG_SET_ORDER);
+        preg_match_all('/([FCJMWYSR])(\d+)|(\d+)([FCJMWYSR])/', $aircraftConfig, $matches, PREG_SET_ORDER);
         $matches = array_map('array_filter', $matches);
         $matches = array_map('array_values', $matches);
 
@@ -360,6 +363,8 @@ class LDMMessageParser
                 $classType = "Basic Economy Class";
             }elseif($match[1] === "M" || $match[2] === "M") {
                 $classType = "Economy Class";
+            } elseif($match[1] === "R" || $match[2] === "R") {
+                $classType = "Premium Economy/Business";
             }
             $seatCount      = 0;
             $seatType       = 0;
@@ -424,7 +429,7 @@ class LDMMessageParser
         $aircraftConfig = $parts[2] ?: "";
 
         // Parsing the aircraft configuration for class and seat count
-        preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $aircraftConfig, $matches, PREG_SET_ORDER);
+        preg_match_all('/([FCJMWYSR])(\d+)|(\d+)([FCJMWYSR])/', $aircraftConfig, $matches, PREG_SET_ORDER);
         $matches = array_map('array_filter', $matches);
         $matches = array_map('array_values', $matches);
 
@@ -445,6 +450,8 @@ class LDMMessageParser
                 $classType = "Basic Economy Class";
             }elseif($match[1] === "M" || $match[2] === "M") {
                 $classType = "Economy Class";
+            }elseif($match[1] === "R" || $match[2] === "R") {
+                $classType = "Premium Economy/Business";
             }
             $seatCount      = 0;
             $seatType       = 0;
@@ -547,7 +554,7 @@ class LDMMessageParser
                     $data['pax_y'] = $paxCounts[0] ?? '';
                 }else {
                     if ($this->aircraft_config) {
-                        preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                        preg_match_all('/([FCJMWYSR])(\d+)|(\d+)([FCJMWYSR])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
                         $matches = array_map('array_filter', $matches);
                         $matches = array_map('array_values', $matches);
                         foreach ($matches as $pax_index => $pax_name) {
@@ -846,7 +853,8 @@ class LDMMessageParser
             "f" => "pax_f",
             "s" => "pax_w",
             "m" => "pax_y",
-            "j" => "pax_c"
+            "j" => "pax_c",
+            "r" => "pax_w"
         ];
         return $paxMap[$pax] ?? null;
     }

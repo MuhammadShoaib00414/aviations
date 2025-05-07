@@ -1002,6 +1002,9 @@ if (!function_exists('LDMHandler')) {
                     case 'S':
                         $flight->capacity_s = $class['custom_format'] ?? null;
                         break;
+                     case 'R':
+                        $flight->capacity_r = $class['custom_format'] ?? null;
+                        break;
                     default:
                         break;
                 }
@@ -1100,6 +1103,9 @@ if (!function_exists('LDMHandler')) {
                         break;
                     case 'S':
                         $flight->capacity_s = $class['custom_format'] ?? null;
+                        break;
+                    case 'R':
+                        $flight->capacity_r = $class['custom_format'] ?? null;
                         break;
                     default:
                         break;
@@ -2601,9 +2607,8 @@ if (!function_exists('PALHandler')) {
             $currentflightDate = Carbon::parse($flightDate);
             if ($flight_std && !$flight_std->isSameDay($currentflightDate)) {
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
-                $flightDay = Carbon::parse($flightDate)->format('d');
+                $flightDay = (int) Carbon::parse($flightDate)->format('d');
                 
-
                 $flightDateTime = $flightDate;
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
                     ->where('flight_day', $flightDay)
@@ -2837,7 +2842,7 @@ if (!function_exists('CALHandler')) {
                 // $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
                 
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
-                $flightDay = Carbon::parse($flightDate)->format('d');
+                $flightDay = (int) Carbon::parse($flightDate)->format('d');
                 $flightDateTime = $flightDate;
 
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -2860,7 +2865,6 @@ if (!function_exists('CALHandler')) {
                     ->first();
             }
         }
-
         if ($flight_exist) {
             if ($final_destination_airport_id) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;
