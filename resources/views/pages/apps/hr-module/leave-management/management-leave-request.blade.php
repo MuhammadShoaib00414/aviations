@@ -403,8 +403,8 @@
                                         <input type="hidden" name="changeStatus" id="changeStatus"
                                             value="changeStatus">
                                         <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton submitButton-green h-25px"
-                                            id="save-change-btn">Save</button>
+                                        <button type="button" class="submitButton h-25px submitButton-green d-flex justify-content-between align-items-center"
+                                        id="save-change-btn">Save <i class="fa-save fa-solid"></i></button>
                                     </div>
 
                                 </div>

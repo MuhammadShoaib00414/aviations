@@ -15,7 +15,7 @@
 
 <div class="card-body pt-2">
     <div class="row ">
-        <div class="col ">
+        <div class="col ps-lg-9">
 
             <button data-url="" data-title="{{ __('Apply for Leave') }}" data-size="lg" data-bs-toggle="modal"
                     data-bs-target="#applyLeave" class="submitButton" data-bs-toggle="tooltip"
