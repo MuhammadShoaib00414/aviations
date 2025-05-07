@@ -297,10 +297,10 @@ class EmployeeController extends Controller
                 ];
                 $resp = \App\Models\Utility::sendEmailTemplate('new_employee', [$user->id => $user->email], $uArr);
 
-                return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+                return redirect()->route('employee.index')->with('success', __('Employee created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
             }
-            return redirect()->route('employee.index')->with('success', __('Employee successfully created.'));
-            // return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+            return redirect()->route('employee.index')->with('success', __('Employee created.'));
+            // return redirect()->route('employee.index')->with('success', __('Employee created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -371,7 +371,7 @@ class EmployeeController extends Controller
             // }
             $services = Service::distinct('abbr')->get();
             $airlineData = Airline::with('country')
-           
+
             ->orderByDesc('picture')->get();
 
             // return view('assets.index', compact('assets'));
@@ -439,11 +439,11 @@ class EmployeeController extends Controller
         if ($isChecked) {
             // Save the record if isChecked is true
             StaffAirlineSla::create($data);
-            return response()->json(['message' => 'Service updated successfully'], 200);
+            return response()->json(['message' => 'Service updated'], 200);
         } else {
             // Remove the record if isChecked is false
             StaffAirlineSla::where($data)->delete();
-            return response()->json(['message' => 'Service updated successfully'], 200);
+            return response()->json(['message' => 'Service updated'], 200);
         }
     }
 
@@ -466,7 +466,7 @@ class EmployeeController extends Controller
             }
         }
 
-        return response()->json(['message' => 'Service updated successfully'], 200);
+        return response()->json(['message' => 'Service updated'], 200);
     }
 
     public function readsign($id)
@@ -587,14 +587,14 @@ class EmployeeController extends Controller
             $input    = $request->all();
             $employee->fill($input)->save();
             if ($request->salary) {
-                return redirect()->route('setsalary.index')->with('success', 'Employee successfully updated.');
+                return redirect()->route('setsalary.index')->with('success', 'Employee updated.');
             }
 
             if (\Auth::user()->type != 'employee') {
-                // return redirect()->route('employee.index')->with('success', 'Employee successfully updated.');
-                return redirect()->route('employee.index')->with('success', __('Employee successfully updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+                // return redirect()->route('employee.index')->with('success', 'Employee updated.');
+                return redirect()->route('employee.index')->with('success', __('Employee updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
             } else {
-                return redirect()->route('employee.show', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))->with('success', __('Employee successfully updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+                return redirect()->route('employee.show', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))->with('success', __('Employee updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
             }
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
@@ -635,7 +635,7 @@ class EmployeeController extends Controller
                 }
             }
 
-            return redirect()->route('employee.index')->with('success', 'Employee successfully deleted.');
+            return redirect()->route('employee.index')->with('success', 'Employee deleted.');
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -771,7 +771,7 @@ class EmployeeController extends Controller
 
         if (empty($errorArray)) {
             $data['status'] = 'success';
-            $data['msg']    = __('Record successfully imported');
+            $data['msg']    = __('Record imported');
         } else {
             $data['status'] = 'error';
             $data['msg']    = count($errorArray) . ' ' . __('Record imported fail out of' . ' ' . $totalCustomer . ' ' . 'record');
@@ -1098,6 +1098,6 @@ class EmployeeController extends Controller
     {
         $employee = LoginDetail::where('user_id', $id)->delete();
 
-        return redirect()->back()->with('success', 'Employee successfully deleted.');
+        return redirect()->back()->with('success', 'Employee deleted.');
     }
 }
