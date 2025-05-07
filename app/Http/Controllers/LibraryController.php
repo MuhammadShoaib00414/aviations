@@ -152,10 +152,10 @@ class LibraryController extends Controller
             ->whereDoesntHave('parent.airline')
             ->get();
 
-        $departments = DB::table('departments')->select('id', 'name')->get();
-        $positions = DB::table('positions')->select('id', 'name')->get();
-        $employees = Employee::select('id', 'name')->get();
-        $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
+        $departments = DB::table('departments')->select('id', 'name')->orderBy('name')->get();
+        $positions = DB::table('positions')->select('id', 'name')->orderBy('name')->get();
+        $employees = Employee::select('id', 'name')->orderBy('name')->get();
+        $locations = Airport::select('id','name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
 
