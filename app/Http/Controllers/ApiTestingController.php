@@ -11,7 +11,7 @@ class ApiTestingController extends Controller
 
     public function imapMessageParse()
     {
-        $new_message = \App\Models\Admin\IMAPMsgs::where('id',10730)->first();
+        $new_message = \App\Models\Admin\IMAPMsgs::where('id',10807)->first();
         createFlightSchedule($new_message);
     }
 
