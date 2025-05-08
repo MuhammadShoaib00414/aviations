@@ -1,10 +1,4 @@
 <style>
-.dataTables_scrollHead {
-    position: sticky !important;
-    top: 5.2rem !important;
-    z-index: 999 !important;
-    background-color: white !important;
-}
 .dataTables_wrapper {
     overflow: visible !important;
 }

@@ -95,7 +95,7 @@
                         </h5>
                         <div class="d-flex align-items-center mt-5 ms-2">
                             <button type="button"
-                                class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0"
+                                class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
                                 data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
                                 data-employee="{{ $EmployeeId }}"
                                 data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"

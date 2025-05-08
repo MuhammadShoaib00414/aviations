@@ -1,5 +1,4 @@
 <style>
-
     .select2-container .select2-selection--single .select2-selection__rendered {
         margin-top: 2px !important;
         padding-left: 3px !important;
@@ -21,15 +20,14 @@
     .airline-option span.airline-option-icao {
         width: 27px;
     }
-    .dataTables_scrollHead {
-                background-color: #fff;
-                position: sticky !important;
-                top: 5.2rem;
-                z-index: 999;
-                left: 0;
-            }
 
-
+    #kt_table_handling_aircraft_wrapper .dataTables_scroll.dtfc-has-left .dataTables_scrollHead {
+        background-color: #fff;
+        position: sticky !important;
+        top: 5.2rem;
+        z-index: 80;
+        left: 0;
+    }
 </style>
 @php
     $symbols = getCabinSymbolsByAirline($airline->id);
@@ -48,52 +46,49 @@
             $configColumns[] = $typeMap[$type];
         }
     }
-//    dd(count($symbols));
-//    dd($symbols);
+    //    dd(count($symbols));
+    //    dd($symbols);
 @endphp
 <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist" style="border-bottom: none;">
     @can('Airline Detail A/c Type')
         <li class="nav-item-inner cursor-pointer" role="presentation">
             <a role="tab" aria-selected="true" id="subTabActype" href="#tabactype" data-bs-toggle="tab"
-               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active">
+                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active">
                 A/C Type
-                 <span class="underline"></span>
+                <span class="underline"></span>
             </a>
         </li>
     @endCan
     @can('Airline Detail Sub Fleet')
         <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">
-            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center" id="subTabSubfleet" role="tab" aria-selected="false"
-               href="#tabsubfleet" data-bs-toggle="tab" tabindex="-1">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                id="subTabSubfleet" role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab"
+                tabindex="-1">
                 Sub Fleet
-                 <span class="underline"></span>
+                <span class="underline"></span>
             </a>
         </li>
     @endCan
-{{--    @can('Airline Detail A/c Registration')--}}
-{{--        <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">--}}
-{{--            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center" id="subTabRegistration" role="tab"--}}
-{{--               aria-selected="false" href="#tabreg" data-bs-toggle="tab" tabindex="-1">--}}
-{{--                A/C Registration--}}
-{{--                 <span class="underline"></span>--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--    @endCan--}}
+    {{--    @can('Airline Detail A/c Registration') --}}
+    {{--        <li class="nav-item-inner ms-2 cursor-pointer" role="presentation"> --}}
+    {{--            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center" id="subTabRegistration" role="tab" --}}
+    {{--               aria-selected="false" href="#tabreg" data-bs-toggle="tab" tabindex="-1"> --}}
+    {{--                A/C Registration --}}
+    {{--                 <span class="underline"></span> --}}
+    {{--            </a> --}}
+    {{--        </li> --}}
+    {{--    @endCan --}}
 
-        @can('Airline Detail A/c Registration')
-            <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">
-                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center"
-                   id="subTabRegistration"
-                   role="tab"
-                   aria-selected="false"
-                   href="{{ route('admin.ailine-aircraft-registration', $id) }}"
-                   target="_blank"
-                   tabindex="-1">
-                    A/C Registration
-                    <span class="underline"></span>
-                </a>
-            </li>
-        @endcan
+    @can('Airline Detail A/c Registration')
+        <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center"
+                id="subTabRegistration" role="tab" aria-selected="false"
+                href="{{ route('admin.ailine-aircraft-registration', $id) }}" target="_blank" tabindex="-1">
+                A/C Registration
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
 
 
 </ul>
@@ -108,13 +103,13 @@
         @include('pages.apps.airlines.partials.airline.partials.subfleet')
     </div>
 
-{{--    <div class="tab-pane fade" id="tabreg" role="tabpanel" aria-labelledby="flightsTab-tab">--}}
+    {{--    <div class="tab-pane fade" id="tabreg" role="tabpanel" aria-labelledby="flightsTab-tab"> --}}
 
 
-{{--        @include('pages.apps.airlines.partials.airline.partials.aircraft_reg')--}}
+    {{--        @include('pages.apps.airlines.partials.airline.partials.aircraft_reg') --}}
 
 
-{{--    </div>--}}
+    {{--    </div> --}}
 
 </div>
 
@@ -122,8 +117,7 @@
 
 @push('scripts')
     <script>
-
-        {{--var symbols = @json($symbols);--}}
+        {{-- var symbols = @json($symbols); --}}
 
         // DataTables for Aircraft Type
         function loadAircraftTypes() {
@@ -155,8 +149,7 @@
                 //     enableHorizontalScrollOnDrag($scrollBody);
                 // },
                 ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
-                columns: [
-                    {
+                columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
                         searchable: false,
@@ -187,15 +180,15 @@
                         data: 'airline_icao'
                     },
 
-                    @foreach($configColumns as $configKey)
+                    @foreach ($configColumns as $configKey)
                         {
                             data: '{{ $configKey }}',
                             name: '{{ $configKey }}',
                             className: 'text-center'
                         },
-                            @endforeach
+                    @endforeach
 
-                            @if (count($configColumns) === 0)
+                    @if (count($configColumns) === 0)
                         {
                             data: 'config_placeholder',
                             name: 'config_placeholder',
@@ -205,12 +198,12 @@
                     @endif
 
                     {
-                        data : 'body_type',
+                        data: 'body_type',
                     },
 
                     {
-                       "data":"action",
-                        "class":"text-center",
+                        "data": "action",
+                        "class": "text-center",
                     }
 
                 ],
@@ -253,11 +246,11 @@
                 // },
                 ajax: "{{ route('admin.airport-subfleet.index', ['id' => $id]) }}",
                 columns: [{
-                    data: 'DT_RowIndex',
-                    searchable: false,
-                    orderable: false,
-                    class: 'fw-bold'
-                },
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false,
+                        class: 'fw-bold'
+                    },
                     {
                         data: 'name',
                         class: 'text-nowrap px-5 text-start'
@@ -280,7 +273,7 @@
                     {
                         data: 'sub_fleet'
                     },
-                    @foreach($configColumns as $configKey)
+                    @foreach ($configColumns as $configKey)
                         {
                             data: '{{ $configKey }}',
                             name: '{{ $configKey }}',
@@ -295,8 +288,7 @@
                             defaultContent: '-',
                             className: 'text-center'
                         },
-                    @endif
-                    {
+                    @endif {
                         "data": "min_ccm"
                     },
                     {
@@ -344,20 +336,20 @@
 
 
 
-        $(document).ready(function () {
-            $(document).on("click", "#aircraft", function () {
+        $(document).ready(function() {
+            $(document).on("click", "#aircraft", function() {
                 loadAircraftTypes();
             });
 
-            $(document).on("click", "#subTabActype", function () {
+            $(document).on("click", "#subTabActype", function() {
                 loadAircraftTypes();
             });
 
-            $(document).on("click", "#subTabSubfleet", function () {
+            $(document).on("click", "#subTabSubfleet", function() {
                 loadAircraftSubfleet();
             });
 
-            $(document).on("click", "#subTabRegistration", function () {
+            $(document).on("click", "#subTabRegistration", function() {
                 loadAircraftRegistration();
             });
 
@@ -368,14 +360,14 @@
 
 
         // Select Aircratft Type through airline
-        $('#airline_aircraft_id').on('change', function () {
+        $('#airline_aircraft_id').on('change', function() {
             var airlineId = $(this).val();
 
             if (airlineId) {
                 $.ajax({
                     url: '/aircraft/types/' + airlineId,
                     method: 'GET',
-                    success: function (data) {
+                    success: function(data) {
                         var $typeSelect = $('#aircraft_type');
                         var $statusSelect = $('#status_select');
 
@@ -383,7 +375,7 @@
                         $statusSelect.empty();
 
                         $typeSelect.append();
-                        $.each(data.types, function (index, type) {
+                        $.each(data.types, function(index, type) {
                             $typeSelect.append('<option value="' + type.id + '">' + type.name +
                                 '</option>');
                         });
@@ -395,7 +387,7 @@
                             $statusSelect.append('<option value="N">Inactive</option>');
                         }
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         console.error('Failed to fetch aircraft types and airline status', xhr);
                     }
                 });
@@ -406,24 +398,24 @@
         });
 
         // Select Aircraft Data For Bulk Change
-        $('#airlineID').on('change', function () {
+        $('#airlineID').on('change', function() {
             var airlineId = $(this).val();
             if (airlineId) {
                 $.ajax({
                     url: '/airline/types/' + airlineId,
                     method: 'GET',
-                    success: function (data) {
+                    success: function(data) {
                         var $typeSelect = $('#aircraftType');
                         $typeSelect.empty(); // Clear previous options
 
                         $typeSelect.append();
 
-                        $.each(data, function (index, type) {
+                        $.each(data, function(index, type) {
                             $typeSelect.append('<option value="' + type.id + '">' + type.name +
                                 '</option>');
                         });
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         console.error('Failed to fetch aircraft types', xhr);
                     }
                 });
@@ -431,14 +423,5 @@
                 $('#aircraftType').empty().append('<option selected disabled>Select Type</option>');
             }
         });
-
-
-
-
-
     </script>
-
-
-
-
 @endpush

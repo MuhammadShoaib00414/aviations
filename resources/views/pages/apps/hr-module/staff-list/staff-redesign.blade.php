@@ -160,10 +160,7 @@
                                 } else {
                                     return `
                             <td style="border: 1px solid #ddd !important;" class="text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">
-                                    <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>
-                                </svg>
+                             ❌
                             </td>
                         `;
                                 }
@@ -185,11 +182,11 @@
                                     <span class="ms-2">Check here to indicate that you have read and signed the document</span>
                                 </div>
                                 <div class="btn-group btn-group-sx p-0" role="group">
-                                    <button type="button" class="submitButton submitButton-green confirmBtn rounded" data-id="${row.read_id}">Confirm</button>
+                                    <button type="button" class="submitButton submitButton-green confirmBtn rounded ms-0" data-id="${row.read_id}">Confirm</button>
                                 </div>
                             </td>`;
                                 } else {
-                                    return `<td style="border: 1px solid #ddd !important;">✔ Signed</td>`;
+                                    return `<td style="border: 1px solid #ddd !important;">✔️ Signed</td>`;
                                 }
                             }
                         }

@@ -79,6 +79,12 @@
             width: 0px !important;
         }
 
+        .border-box {
+            height: 40px;
+            border: 1px solid #0057d6 !important;
+            margin-top: 5px
+        }
+
         .tree ul li:after {
             position: absolute;
             top: 0;
@@ -175,11 +181,12 @@
                     <ul class="menu flex-column ps-0">
                         @foreach ($airlines as $airline)
                             <li class="mainLi">
-                                <a class="px-2 d-flex align-items-center justify-content-center text-dark text-decoration-none airlineBox cursor-pointer h-40px border-dark border-bottom border-opacity-25"
+                                <a class="px-2 d-flex align-items-center justify-content-center text-dark text-decoration-none airlineBox cursor-pointer border-box"
                                     data-airline-id="{{ $airline->id }}">
                                     <img class="mw-85px mh-35px"
                                         src="{{ asset('storage/airline_img/' . $airline->picture) }}"
-                                        alt="{{ $airline->name }}">
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="{{ $airline->name }}"
+                                        alt="{{ $airline->name }}" data-bs-placement="right">
                                 </a>
                                 <div id="tree-container-{{ $airline->id }}"
                                     class="tree airlineTree position-relative my-2 py-1 px-2 fs-8 fw-normal card d-none">
@@ -487,7 +494,10 @@
     @push('scripts')
         <script>
             document.addEventListener("DOMContentLoaded", function() {
-
+                const tooltipTriggerList = document.querySelectorAll('[data-bs-title]');
+        tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+            new bootstrap.Tooltip(tooltipTriggerEl);
+        });
                 const airlineLibrary = document.getElementById("airline-library");
                 const treeContainer = document.getElementById("tree-container");
                 const menuItems = document.querySelector(".menu");
@@ -508,10 +518,7 @@
                         var otherAirlineId = $(this).data('airline-id');
                         if (otherAirlineId !== airlineId) {
                             $(this).find('img').removeClass('d-none');
-                            $(this).addClass('h-40px'); // Remove h-40px from all *other* airlineBox elements
-                            $(this).addClass('border-dark'); // Remove h-40px from all *other* airlineBox elements
-                            $(this).addClass('border-bottom'); // Remove h-40px from all *other* airlineBox elements
-                            $(this).addClass('border-opacity-25');
+                            $(this).addClass('border-box');
                         }
                     });
 
@@ -586,10 +593,7 @@
                             $('#tree-container-' + otherAirlineId).addClass(
                                 'd-none'); // Hide folder tree
                             $('.mainLi').addClass('d-none'); // Hide folder tree
-                            $(this).removeClass('h-40px'); // Remove h-40px from all *other* airlineBox elements
-                            $(this).removeClass('border-dark'); // Remove h-40px from all *other* airlineBox elements
-                            $(this).removeClass('border-bottom'); // Remove h-40px from all *other* airlineBox elements
-                            $(this).removeClass('border-opacity-25'); // Remove h-40px from all *other* airlineBox elements
+                            $(this).removeClass('border-box');
 
                         }
                     });
@@ -687,17 +691,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                                                    <div class="my-2 d-flex fs-8">
-                                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                        </div>
-                                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                            Please view or download the document and then sign it.
-                                                                                        </div>
-                                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                        </div>
-                                                                                    ` : '✔️ You have read and signed this document'}
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                </div>
+                                                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                    Please view or download the document and then sign it.
+                                                                                                                </div>
+                                                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                </div>
+                                                                                                            ` : '✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -882,17 +886,17 @@
                                                     <td>${document.signed_at || '-'}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
-                                                                                        <div class="my-2 d-flex fs-8">
-                                                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                            </div>
-                                                                                            <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                                Please view or download the document and then sign it.
-                                                                                            </div>
-                                                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                            </div>
-                                                                                        ` : ''}
+                                                                                                                <div class="my-2 d-flex fs-8">
+                                                                                                                    <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                    <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                    </div>
+                                                                                                                    <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                        Please view or download the document and then sign it.
+                                                                                                                    </div>
+                                                                                                                    <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    </div>
+                                                                                                                ` : ''}
                                                     </td>
                                                 </tr>
                                                 `;
@@ -987,17 +991,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                                                    <div class="my-2 d-flex fs-8">
-                                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                        </div>
-                                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                            Please view or download the document and then sign it.
-                                                                                        </div>
-                                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                        </div>
-                                                                                    ` : '✔️ You have read and signed this document'}
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                </div>
+                                                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                    Please view or download the document and then sign it.
+                                                                                                                </div>
+                                                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                </div>
+                                                                                                            ` : '✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -1090,17 +1094,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                                                    <div class="my-2 d-flex fs-8">
-                                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                        </div>
-                                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                            Please view or download the document and then sign it.
-                                                                                        </div>
-                                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                        </div>
-                                                                                    ` : '✔️ You have read and signed this document'}
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                </div>
+                                                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                    Please view or download the document and then sign it.
+                                                                                                                </div>
+                                                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                </div>
+                                                                                                            ` : '✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -1273,17 +1277,17 @@
                                                     <td>${document.signed_at || '-'}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
-                                                                                        <div class="my-2 d-flex fs-8">
-                                                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                            </div>
-                                                                                            <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                                Please view or download the document and then sign it.
-                                                                                            </div>
-                                                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                            </div>
-                                                                                        ` : ''}
+                                                                                                                <div class="my-2 d-flex fs-8">
+                                                                                                                    <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                    <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                    </div>
+                                                                                                                    <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                        Please view or download the document and then sign it.
+                                                                                                                    </div>
+                                                                                                                    <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    </div>
+                                                                                                                ` : ''}
                                                     </td>
                                                 </tr>
                                                 `;
