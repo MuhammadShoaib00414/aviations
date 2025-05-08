@@ -430,8 +430,9 @@ class LibraryController extends Controller
             }
 
 
-
             if ($request->toggleInputButton == "true") {
+                // dd($request->all());
+
                 foreach ($employees as $employee) {
                     ReadAndSign::create([
                         'library_id' => $library->id,

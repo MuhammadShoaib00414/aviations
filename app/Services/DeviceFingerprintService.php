@@ -18,17 +18,26 @@ class DeviceFingerprintService
 
     public function createFingerprint(Request $request)
     {
+        $user = Auth::user();
+    
+        $email = $this->normalizeEmail($request->input('email') ?? $user->email ?? '');
+        $id = $request->input('id') ?? $user->id ?? '';
+    
         $components = [
-            $this->normalizeEmail($userEmail ?? Auth::user()->email ?? ''),
+            $email,
+            $id,
             $this->getDeviceType(),
             json_encode($this->getDeviceDetails()),
             config('app.key')
         ];
-
+    
         return [
             'fingerprint' => hash('sha256', implode('|', $components)),
             'platform_data' => $this->getPlatformDetails(),
-            'device'=>$this->getDeviceDetails(),
+            'device' => $this->getDeviceDetails(),
+            'email' => $email,
+            'id' => $id,
+            'com' => $components,
         ];
     }
 

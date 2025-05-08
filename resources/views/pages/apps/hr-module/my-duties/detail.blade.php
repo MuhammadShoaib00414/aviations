@@ -422,7 +422,7 @@
                 </h5>
                 <div class="mt-5 ms-2 d-flex align-items-center">
                     <button type="button"
-                        class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0"
+                        class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
                         data-date="{{ $todayDate }}" data-employee="{{ $EmployeeId }}"
                         data-start-time="{{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}"
                         data-end-time="{{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}">Add
@@ -440,8 +440,8 @@
                 </div>
             </div>
             <div class="row mb-5">
+                @if ($isonLeave)
                 <div class="grid-container">
-                    @if ($isonLeave)
                         <!-- Leave Card -->
                         <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
                             <div class="row h-75 align-items-center">
@@ -456,7 +456,10 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
                     @elseif($EmployeeDayOff && !$todayDuties->isNotEmpty())
+                    <div class="grid-container">
+
                         <!-- Full Day Off Card -->
                         <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
                             <div class="row h-75 align-items-center">
@@ -471,6 +474,7 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
                     @elseif($todayDuties->isNotEmpty())
                         <!-- Timeline of Duties and Off Periods -->
                         @foreach ($todayDuties as $duty)
@@ -629,7 +633,7 @@
                             </div>
                         </div>
                     @endif
-                </div>
+
             </div>
             <hr>
             <div class="row">
@@ -793,7 +797,7 @@
 
                                     <div class="d-flex align-items-center mt-5 ms-2">
                                         <button type="button"
-                                            class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0"
+                                            class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
                                             data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
                                             data-employee="{{ $EmployeeId }}"
                                             data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
