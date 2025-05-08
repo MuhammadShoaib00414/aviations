@@ -3078,7 +3078,7 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
 //        $employee = Employee::find($id);
 
-        $employee = Employee::select('id','airport_id','employee_id','user_id')->where('id',$id)->first();
+        $employee = Employee::select('id','name','airport_id','employee_id','user_id')->where('id',$id)->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
         $airlines = Airline::select('id','name','iata','icao')->get();
@@ -3468,46 +3468,75 @@ class StaffController extends Controller
         //        return redirect()->back()->with('success', 'Signed document');
     }
 
+
     public function getAttachLicensesData($id)
     {
         $id = Crypt::decrypt($id);
-        $attachLicenses = AttachLicense::where('employee_id', $id)->get();
+        $licenses = AttachLicense::with('license')
+            ->where('employee_id', $id)
+            ->latest()
+            ->get();
 
-        $mappedData = $attachLicenses->map(function ($attachLicense, $index) {
-            $license = LicenseApproval::find($attachLicense->license_id);
-            $doi = \Carbon\Carbon::parse($attachLicense->doi);
-            $dex = $attachLicense->dex ? \Carbon\Carbon::parse($attachLicense->dex) : null;
-            $today = \Carbon\Carbon::now();
 
-            // Determine status
-            $status = 'Expired';
-            if ($dex && $dex->isFuture()) {
-                $status = 'Valid';
-            } elseif (!$dex && $doi->isPast()) {
-                $status = 'Valid';
-            }
 
-            return [
-                'no' => $index + 1,
-                'id' => $attachLicense->id,
-                'license_name' => $license ? $license->name : '-',
-                'abbr' => $license ? $license->abbr : '-',
-                'doi' => $doi->format('d-M-Y'),
-                'dex' => $dex ? $dex->format('d-M-Y') : '--',
-                'status' => $status,
-                'remove' => auth()->user()->type === 'admin' ? $attachLicense->id : null,
-                'actions' => $attachLicense->document ? $attachLicense->document : null,
-                'document' => $attachLicense->document ?: '--',
-                'created_at' => $attachLicense->created_at->format('d-M-Y H:i'),
-                'updated_at' => $attachLicense->updated_at->format('d-M-Y H:i'),
-                'history' => url('hr/attach-licenses/history', $attachLicense->id),
-            ];
-        });
+        return datatables()->of($licenses)
+            ->addIndexColumn()
+            ->editColumn('license.name', function ($row) {
+                return optional($row->license)->name ?? '-';
+            })
+            ->editColumn('license.abbr', function ($row) {
+                return optional($row->license)->abbr ? strtoupper(optional($row->license)->abbr) : '-';
+            })
+            ->editColumn('doi', function ($row) {
+                return $row->doi ? date('d-M-Y', strtotime($row->doi)) : '-';
+            })
+            ->editColumn('dex', function ($row) {
+                return $row->dex ? date('d-M-Y', strtotime($row->dex)) : '-';
+            })
 
-        return response()->json([
-            'data' => $mappedData,
-        ]);
+            ->addColumn('remove', function ($row) {
+                return $row->id;
+            })
+
+            ->addColumn('status', function ($row) {
+                $status = 'Expired';
+
+                $dex = $row->dex ? \Carbon\Carbon::parse($row->dex) : null;
+                $doi = $row->doi ? \Carbon\Carbon::parse($row->doi) : null;
+
+                if ($dex && $dex->isFuture()) {
+                    $status = 'Valid';
+                } elseif (!$dex && $doi && $doi->isPast()) {
+                    $status = 'Valid';
+                }
+
+                return $status;
+            })
+
+
+            ->addColumn('actions', function ($row) {
+                if ($row->document) {
+                    return $row->document;
+                }
+                return null;
+            })
+            ->addColumn('upload', function ($row) {
+                return $row->document ? : '-';
+            })
+
+            ->addColumn('created', function ($row) {
+                return $row->created_at ? $row->created_at->format('d-M-Y H:i') : '-';
+            })
+            ->addColumn('updated', function ($row) {
+                return $row->updated_at ? $row->updated_at->format('d-M-Y H:i') : '-';
+            })
+            ->addColumn('history', function ($row) {
+                return url('hr/attach-licenses/history', $row->id);
+            })
+            ->rawColumns(['actions', 'upload', 'history']) // for HTML rendering
+            ->make(true);
     }
+
 
     // Update Dex
 
