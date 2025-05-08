@@ -26,17 +26,20 @@ class TrainingsAndOfficeController extends Controller
     public function index(Request $request)
     {
 
-        $conditions = Condition::orderBy('name')->get();
+        $conditions = Condition::orderBy('name')->get()->map(function ($item) {
+            $item->name = strtoupper($item->name);
+            return $item;
+        });
         $flights = Flight::select(DB::raw('MAX(id) as id'), 'flight_info', 'airline_id')
             ->groupBy('flight_info', 'airline_id')
             ->with('airline')
             ->orderBy('flight_info')
             ->get();
-        $employees = Employee::select('id', 'first_name', 'last_name','user_id') // always include 'id' for relationships
+        $employees = Employee::select('id', 'first_name', 'last_name', 'user_id') // always include 'id' for relationships
             ->with(['user' => function ($q) {
                 $q->select('id', 'name', 'airport_id'); // include 'airport_id' for the airport relation
             }, 'user.airport' => function ($q) {
-                $q->select('id','icao_code','iata_code'); // or any other airport fields you need
+                $q->select('id', 'icao_code', 'iata_code'); // or any other airport fields you need
             }])->orderBy('first_name')
             ->get();
         $shifts = Shift::orderBy('shift_name')->get();
@@ -45,9 +48,9 @@ class TrainingsAndOfficeController extends Controller
         $sla = DB::table('services')->select('abbr', 'id')->orderBy('abbr')->get();
 
         $handling_airlines = Airport::where('handling_airport', 1)
-        ->select('id', 'iata_code', 'icao_code')
-        ->orderBy('iata_code')
-        ->get();
+            ->select('id', 'iata_code', 'icao_code')
+            ->orderBy('iata_code')
+            ->get();
         // $QueryTabData = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])
         //     ->whereHas('roster', function ($query) {
         //         $query->where('status', 1);
