@@ -55,8 +55,8 @@
     <label for="">Leave Type:</label>
     <select name="leave_type" id="leave_type">
         <option value="" selected disabled>Select</option>
-       <option value="working_days" {{ $logo->currency == 'working_days' ? 'selected' : '' }}>Working Days</option>
-        <option value="calendar_days" {{ $logo->currency == 'calendar_days' ? 'selected' : '' }}>Calendar Days</option>
+       <option value="working_days" {{ $logo->leave_type == 'working_days' ? 'selected' : '' }}>Working Days</option>
+        <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar Days</option>
     </select>
 
     <button type="submit">Save All</button>

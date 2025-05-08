@@ -57,7 +57,7 @@
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab" tabindex="-1" id="voidLeavesTab">
-                Void
+                Cancelled
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
@@ -330,6 +330,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Leave Action
                     </h5>
+                    <span id="modal-employee-name" class="fw-bold text-white me-3"></span>
+                    <span id="modal-employee-station" class="text-white-50"></span>
+
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -619,12 +622,12 @@
         $('#confirmRejectBtn').on('click', function() {
             const remark = $('#rejectRemark').val().trim();
 
-            if (remark === '') {
-                $('#rejectRemarkError').text('Please enter a remark.').show();
-                return;
-            } else {
-                $('#rejectRemarkError').hide();
-            }
+            // if (remark === '') {
+            //     $('#rejectRemarkError').text('Please enter a remark.').show();
+            //     return;
+            // } else {
+            //     $('#rejectRemarkError').hide();
+            // }
 
             submitForm('Declined', remark);
             $('#rejectLeaveModal').modal('hide');
@@ -734,9 +737,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -841,9 +842,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -947,9 +946,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1053,9 +1050,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1160,9 +1155,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1260,9 +1253,7 @@
                         name: 'last_update'
                     },
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1366,9 +1357,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1553,12 +1542,41 @@
                             $('#leave-id').val(data.leave.id);
                             $('#total-days').text(data.total_days);
                             $('#employee-station').text(data.employee_station || '');
+
+                            $('#modal-employee-name').text(data.employee.name || '');
+                            $('#modal-employee-station').text(data.employee_station || '');
                 },
                 error: function(error) {
                     console.log(error);
                 }
             });
         });
+
+        $(document).on('click', '.approveSave-btn', function () {
+            const leaveId = $(this).data('id');
+
+            if (!confirm('Are you sure you want to approve this leave?')) return;
+
+            $.ajax({
+                url: '/leave/changeaction',
+                method: 'POST',
+                data: {
+                    staff_id: "{{ $edit_user_id }}",
+                    leave_id: leaveId,
+                    status: 'Approved',
+
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    alert(response.message || 'Leave approved successfully.');
+                    $('#your-datatable-id').DataTable().ajax.reload(); // Reload your table if needed
+                },
+                error: function (xhr) {
+                    alert('Something went wrong. Please try again.');
+                }
+            });
+        });
+
 
         function formatDate(dateString) {
             var options = {

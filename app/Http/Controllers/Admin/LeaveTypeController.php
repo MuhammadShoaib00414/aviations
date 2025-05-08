@@ -127,8 +127,11 @@ class LeaveTypeController extends Controller
         $user_id =  $request->staff_id;
 
         $leaves = LocalLeave::where('employee_id', $user_id)
-            ->with(['leaveType'])
+            ->with('leaveType')
+            ->orderBy('id', 'desc')
             ->get();
+
+
 
         return DataTables::of($leaves)
             ->addIndexColumn()
@@ -182,9 +185,10 @@ class LeaveTypeController extends Controller
             )
             ->withTrashed();
 
-        $allLeave = $allLeaveQuery->get();
 
-        //        dd($allLeave);
+        $allLeave = $allLeaveQuery->orderBy('hrm_leaves.id', 'desc')->get();
+
+
 
         return DataTables::of($allLeave)
 
@@ -243,14 +247,20 @@ class LeaveTypeController extends Controller
             ->addColumn('end_date', function ($row) {
                 return \Auth::user()->dateFormat($row->end_date);
             })
+
             ->addColumn('document', function ($row) {
                 if ($row->leave_attachment) {
-                    return '<a href="/uploads/leave-attachment/' . $row->leave_attachment . '" download>
-                    <i class="fa fa-download"></i>
-                    <img src="/uploads/leave-attachment/' . $row->leave_attachment . '" alt=""
-                         style="width: 20px; ">
-                </a>';
+                    $fileUrl = '/uploads/leave-attachment/' . $row->leave_attachment;
+
+                    return '
+                    <a href="' . $fileUrl . '" download title="Download">
+                        <i class="fa fa-download" style="margin-right: 5px;"></i>
+                    </a>
+                    <a href="' . $fileUrl . '" target="_blank" title="View">
+                        <i class="fa fa-eye"></i>
+                    </a>';
                 }
+
                 return '<span>N/A</span>';
             })
 
@@ -289,103 +299,45 @@ class LeaveTypeController extends Controller
 
     // Calculate Total Days
 
-//    public function calculateTotalDays(Request $request)
-//    {
-//
-//        $start = Carbon::parse($request->start_date);
-//        $end = Carbon::parse($request->end_date);
-//        $employeeId = $request->staff_id;
-//
-//        $clientConfig = ClientConfiguration::first();
-//        $leaveType = strtolower($clientConfig->leave_type);
-//
-//        if ($leaveType === 'calendar') {
-//            $totalDays = $start->diffInDays($end) + 1;
-//
-//        } elseif ($leaveType === 'working') {
-//            // 🎯 Count only working days (exclude off days + public holidays)
-//
-//            // 1. Get public holidays in this date range
-//            $publicHolidays = PublicHoliday::whereBetween('date', [$start, $end])
-//                ->pluck('date')
-//                ->map(fn($d) => Carbon::parse($d)->toDateString())
-//                ->toArray();
-//
-//            // 2. Get employee off days (like Saturday/Sunday)
-//            $employeeOff = EmployeeOffDay::where('employee_id', $employeeId)->first();
-//            $offDays = $employeeOff ? json_decode($employeeOff->off_days, true) : [];
-//
-//            // 3. Loop through each date and count only valid working days
-//            $totalDays = 0;
-//            $current = $start->copy();
-//
-//            while ($current->lte($end)) {
-//                $isHoliday = in_array($current->toDateString(), $publicHolidays);
-//                $isOffDay = in_array($current->format('l'), $offDays);
-//
-//                if (!$isHoliday && !$isOffDay) {
-//                    $totalDays++;
-//                }
-//
-//                $current->addDay();
-//            }
-//        }
-//
-//        dd($totalDays);
-//
-//        return response()->json(['total_days' => $totalDays]);
-//    }
-
-    public function calculateTotalDays(Request $request)
-    {
+    public function calculateTotalDays(Request $request) {
         $start = Carbon::parse($request->start_date);
         $end = Carbon::parse($request->end_date);
         $employeeId = $request->staff_id;
 
-        $currentYear = $start->year;
         $employee = Employee::where('id', $employeeId)->select('user_id')->first();
         $user_id = $employee->user_id;
-
         $totalDays = 0;
-
         $clientConfig = ClientConfiguration::first();
-
         $leaveType = strtolower($clientConfig->leave_type);
 
         if ($leaveType === 'calendar_days') {
             $totalDays = $start->diffInDays($end) + 1;
-
         } elseif ($leaveType === 'working_days') {
-
             // Get Public Holidays
             $publicHolidays = PublicHoliday::where('user_id', $user_id)
                 ->whereBetween('date', [$start, $end])
-                ->get(['date'])  // Getting only 'date' column
-                ->map(fn($holiday) => Carbon::parse($holiday->date)->toDateString())  // Parse and format each date
+                ->get(['date'])
+                ->map(fn($holiday) => Carbon::parse($holiday->date)->toDateString())
                 ->toArray();
-
-
 
             // Get employee's weekly off days
             $employeeOff = EmployeeOffDay::where('employee_id', $employeeId)->first();
-
-
             $offDays = [];
-
             if ($employeeOff) {
                 $offDays = is_array($employeeOff->off_days)
                     ? $employeeOff->off_days
                     : json_decode($employeeOff->off_days, true);
             }
 
-
             // Loop through date range and count valid working days
             $totalDays = 0;
             $current = $start->copy();
 
+
+            // Make sure to include the end date in the calculation
             while ($current->lte($end)) {
                 $isHoliday = in_array($current->toDateString(), $publicHolidays);
-                $isOffDay = in_array($current->format('l'), $offDays); // Format returns 'Monday', 'Tuesday', etc.
+                $isOffDay = in_array($current->format('l'), $offDays);
 
                 if (!$isHoliday && !$isOffDay) {
                     $totalDays++;
@@ -394,7 +346,6 @@ class LeaveTypeController extends Controller
                 $current->addDay();
             }
         }
-
 
         return response()->json(['total_days' => $totalDays]);
     }
