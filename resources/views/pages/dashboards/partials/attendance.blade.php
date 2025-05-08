@@ -2,8 +2,8 @@
     <!--begin::Header-->
     <div class="card-header px-5 align-items-center">
         <!--begin::Title-->
-        <h3 class="card-title text-gray-800 fw-bold">Attendence</h3>
-        <p class="text-muted fw-semibold mt-1">
+        <h3 class="card-title text-gray-800 fw-bold fs-xxl-4 fs-lg-6 mt-0">Attendence</h3>
+        <p class="text-muted fw-semibold mt-2 fs-7">
             {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
         </p>
 

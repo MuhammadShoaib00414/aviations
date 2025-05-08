@@ -53,7 +53,7 @@
                 <!--begin::Header-->
                 <div class="card-header border-0 pt-0 px-5">
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-gray-900">Safety & Security</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Safety & Security</span>
 
                         {{-- <span class="text-muted mt-1 fw-semibold fs-7">Total 424,567 deliveries</span> --}}
                     </h3>
@@ -109,10 +109,10 @@
             <div class="card-header pt-7 px-5">
                 <!--begin::Title-->
                 <h3 class="d-flex align-items-center justify-content-between w-100">
-                    <span class="card-label fw-bold text-gray-900">Read & Sign</span>
-                    <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignDateRange"> </span>
+                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Read & Sign</span>
+                    <span class="text-gray-400 fw-semibold fs-7" id="readAndSignDateRange"> </span>
                 </h3>
-                <span class="text-gray-400 mt-1 fw-semibold fs-6" id="readAndSignCount"> </span>
+                <span class="text-gray-400 mt-1 fw-semibold fs-7" id="readAndSignCount"> </span>
 
             </div>
             <!--end::Header-->
@@ -134,7 +134,7 @@
             <div class="card-header pb-0 pt-0 px-5">
                 <!--begin::Title-->
                 <h3 class="card-title align-items-start flex-column">
-                    <span class="card-label fw-bold text-dark">License / Approval</span>
+                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">License / Approval</span>
                 </h3>
                 <!--end::Title-->
             </div>
@@ -251,7 +251,7 @@
                             data-bs-toggle="tab" id="fltDelayTab1" href="#fltDelayTab" role="tab"
                             aria-selected="true">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fw-bold text-dark">322/2736</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">322/2736</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Flights Delay</span>
                             </h3>
                         </a>
@@ -265,7 +265,7 @@
                             id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
                             aria-selected="false">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fw-bold text-dark">23 min</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">23 min</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Average Delay Time</span>
                             </h3>
                         </a>
@@ -279,7 +279,7 @@
                             data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
                             aria-selected="false" tabindex="-1">
                             <h3 class=" card-title align-items-start flex-column fs-6">
-                                <span class="card-label fw-bold text-dark">82.8%</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">82.8%</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">On Schedule %</span>
                             </h3>
                         </a>
@@ -381,8 +381,8 @@
                 <div class="card-header px-6 pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark me-0">Current Affairs</span>
-                        {{-- <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span> --}}
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Current Affairs</span>
+                        {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                     </h3>
                     <!--end::Title-->
                 </div>
@@ -390,7 +390,7 @@
                 <!--begin::Body-->
                 <div class="card-body px-6 py-1 max-height-scrool">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
-                    <span class="card-label fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to
+                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to
                         China
                         since 2019: flight data</span>
                     <p>A 787-9 for Juneyao Airlines, a privately owned Chinese carrier, took off from Everett Paine
@@ -409,7 +409,7 @@
                 <div class="card-header flex-nowrap pt-0 px-5">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold fs-4 text-gray-800">Today's Announcement</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's Announcement</span>
                         {{-- <span class="mt-1 fw-semibold fs-7" style="color: ">0.12,045 USD for 1 DOGE</span> --}}
                     </h3>
                     <!--end::Title-->
@@ -468,9 +468,9 @@
             <!--begin::Header-->
             <div class="card-header px-5 pt-0">
                 <!--begin::Title-->
-                <h3 class="card-title align-items-start flex-column">
-                    <span class="card-label fw-bold text-dark me-0">Quick Links</span>
-                    {{-- <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span> --}}
+                <h3 class="card-title align-items-start flex-column mt-1">
+                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Quick Links</span>
+                    {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                 </h3>
                 <!--end::Title-->
             </div>
@@ -543,7 +543,7 @@
                 <div class="card-header px-5 pt-0">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column">
-                            <span class="card-label fw-bold text-dark me-0">Today Tasks</span>
+                            <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
                     </div>
                     <!--end::Title-->
                 </div>
@@ -724,7 +724,7 @@
                 <!--begin::Header-->
                 <div class="card-header border-0 pt-0 px-5">
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-gray-900">Calender</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Calender</span>
 
                         {{-- <span class="text-muted mt-1 fw-semibold fs-7">Total 424,567 deliveries</span> --}}
                     </h3>
@@ -1436,7 +1436,7 @@
                 <div class="card-header px-5 pb-0 pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark">Upcoming Holidays</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Upcoming Holidays</span>
                     </h3>
                     <!--end::Title-->
                 </div>

@@ -135,7 +135,7 @@
                 </button>
             </div>
             <div class="modal-body py-3">
-                <p>Are you sure you want to delete this leave request?</p>
+                <p>Are you sure you want to Cancel this leave request?</p>
                 <!-- Remark field -->
                 <div class="form-group">
                     <label for="deleteRemark">Enter Remark</label>

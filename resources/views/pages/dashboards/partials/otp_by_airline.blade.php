@@ -2,8 +2,8 @@
     <div class="card card-flush h-md-100 mb-5 mb-xl-10 ">
         <div class="card-header px-5 pt-5">
             <div class="d-flex justify-content-between w-100 align-items-center">
-                <h3 class="card-title card-label fw-bold text-dark ">OTP By Airline</h3>
-                <p class="text-muted fw-semibold mb-0">
+                <h3 class="card-title card-label fw-bold text-dark fs-xxl-4 fs-lg-6">OTP By Airline</h3>
+                <p class="text-muted fw-semibold mb-0 fs-7">
                     {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
                 </p>
             </div>
