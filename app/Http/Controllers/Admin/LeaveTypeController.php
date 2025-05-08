@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Carbon\Carbon;
 use App\Http\Controllers\Controller;
 use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
@@ -9,6 +10,9 @@ use App\Models\HRM\LeaveApproval;
 use Illuminate\Http\Request;
 use App\Models\HRM\Leave as LocalLeave;
 use App\Models\Employee;
+use App\Models\ClientConfiguration;
+use App\Models\PublicHoliday;
+use App\Models\EmployeeOffDay;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -282,4 +286,117 @@ class LeaveTypeController extends Controller
             ->rawColumns(['notes', 'status', 'document', 'action'])
             ->make(true);
     }
+
+    // Calculate Total Days
+
+//    public function calculateTotalDays(Request $request)
+//    {
+//
+//        $start = Carbon::parse($request->start_date);
+//        $end = Carbon::parse($request->end_date);
+//        $employeeId = $request->staff_id;
+//
+//        $clientConfig = ClientConfiguration::first();
+//        $leaveType = strtolower($clientConfig->leave_type);
+//
+//        if ($leaveType === 'calendar') {
+//            $totalDays = $start->diffInDays($end) + 1;
+//
+//        } elseif ($leaveType === 'working') {
+//            // 🎯 Count only working days (exclude off days + public holidays)
+//
+//            // 1. Get public holidays in this date range
+//            $publicHolidays = PublicHoliday::whereBetween('date', [$start, $end])
+//                ->pluck('date')
+//                ->map(fn($d) => Carbon::parse($d)->toDateString())
+//                ->toArray();
+//
+//            // 2. Get employee off days (like Saturday/Sunday)
+//            $employeeOff = EmployeeOffDay::where('employee_id', $employeeId)->first();
+//            $offDays = $employeeOff ? json_decode($employeeOff->off_days, true) : [];
+//
+//            // 3. Loop through each date and count only valid working days
+//            $totalDays = 0;
+//            $current = $start->copy();
+//
+//            while ($current->lte($end)) {
+//                $isHoliday = in_array($current->toDateString(), $publicHolidays);
+//                $isOffDay = in_array($current->format('l'), $offDays);
+//
+//                if (!$isHoliday && !$isOffDay) {
+//                    $totalDays++;
+//                }
+//
+//                $current->addDay();
+//            }
+//        }
+//
+//        dd($totalDays);
+//
+//        return response()->json(['total_days' => $totalDays]);
+//    }
+
+    public function calculateTotalDays(Request $request)
+    {
+        $start = Carbon::parse($request->start_date);
+        $end = Carbon::parse($request->end_date);
+        $employeeId = $request->staff_id;
+
+        $currentYear = $start->year;
+        $employee = Employee::where('id', $employeeId)->select('user_id')->first();
+        $user_id = $employee->user_id;
+
+        $totalDays = 0;
+
+        $clientConfig = ClientConfiguration::first();
+
+        $leaveType = strtolower($clientConfig->leave_type);
+
+        if ($leaveType === 'calendar_days') {
+            $totalDays = $start->diffInDays($end) + 1;
+
+        } elseif ($leaveType === 'working_days') {
+
+            // Get Public Holidays
+            $publicHolidays = PublicHoliday::where('user_id', $user_id)
+                ->whereBetween('date', [$start, $end])
+                ->get(['date'])  // Getting only 'date' column
+                ->map(fn($holiday) => Carbon::parse($holiday->date)->toDateString())  // Parse and format each date
+                ->toArray();
+
+
+
+            // Get employee's weekly off days
+            $employeeOff = EmployeeOffDay::where('employee_id', $employeeId)->first();
+
+
+            $offDays = [];
+
+            if ($employeeOff) {
+                $offDays = is_array($employeeOff->off_days)
+                    ? $employeeOff->off_days
+                    : json_decode($employeeOff->off_days, true);
+            }
+
+
+            // Loop through date range and count valid working days
+            $totalDays = 0;
+            $current = $start->copy();
+
+            while ($current->lte($end)) {
+                $isHoliday = in_array($current->toDateString(), $publicHolidays);
+                $isOffDay = in_array($current->format('l'), $offDays); // Format returns 'Monday', 'Tuesday', etc.
+
+                if (!$isHoliday && !$isOffDay) {
+                    $totalDays++;
+                }
+
+                $current->addDay();
+            }
+        }
+
+
+        return response()->json(['total_days' => $totalDays]);
+    }
+
 }

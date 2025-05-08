@@ -3473,7 +3473,6 @@ class StaffController extends Controller
 
     public function getAttachLicensesData($id)
     {
-
         $id = Crypt::decrypt($id);
         $attachLicenses = AttachLicense::where('employee_id', $id)->get();
 
@@ -3510,8 +3509,6 @@ class StaffController extends Controller
 
         return response()->json([
             'data' => $mappedData,
-            "recordsTotal" => count($mappedData),
-            "recordsFiltered" => count($mappedData),
         ]);
     }
 
