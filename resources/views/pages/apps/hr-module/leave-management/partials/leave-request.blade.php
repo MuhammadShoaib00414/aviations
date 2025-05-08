@@ -71,7 +71,7 @@
                 <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
                     aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab" tabindex="-1" id="voidLeavesTab">
                     <span class="underline"></span>
-                    Void
+                    Cancelled
                 </a>
             </li>
             <li class="nav-item-inner ms-6" role="presentation">
@@ -292,6 +292,8 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Leave Action
                         </h5>
+                        <span id="modal-employee-name" class="fw-bold text-white me-3"></span>
+                        <span id="modal-employee-station" class="text-white-50"></span>
                         <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>

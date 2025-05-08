@@ -398,6 +398,9 @@
                             $('#leave-id').val(data.leave.id);
                             $('#total-days').text(data.total_days);
                             $('#employee-station').text(data.employee_station || '');
+
+                            $('#modal-employee-name').text(data.employee.name || '');
+                            $('#modal-employee-station').text(data.employee_station || '');
                         },
                         error: function(error) {
                             console.log(error);
@@ -413,6 +416,30 @@
                     };
                     return new Date(dateString).toLocaleDateString(undefined, options);
                 }
+
+                $(document).on('click', '.approveSave-btn', function () {
+                    const leaveId = $(this).data('id');
+
+                    if (!confirm('Are you sure you want to approve this leave?')) return;
+
+                    $.ajax({
+                        url: '/leave/changeaction',
+                        method: 'POST',
+                        data: {
+                            leave_id: leaveId,
+                            status: 'Approved',
+
+                            _token: $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            alert(response.message || 'Leave approved successfully.');
+                            $('#your-datatable-id').DataTable().ajax.reload(); // Reload your table if needed
+                        },
+                        error: function (xhr) {
+                            alert('Something went wrong. Please try again.');
+                        }
+                    });
+                });
 
             });
 
@@ -496,12 +523,12 @@
                 $('#confirmRejectBtn').on('click', function() {
                     const remark = $('#rejectRemark').val().trim();
 
-                    if (remark === '') {
-                        $('#rejectRemarkError').text('Please enter a remark.').show();
-                        return;
-                    } else {
-                        $('#rejectRemarkError').hide();
-                    }
+                    // if (remark === '') {
+                    //     $('#rejectRemarkError').text('Please enter a remark.').show();
+                    //     return;
+                    // } else {
+                    //     $('#rejectRemarkError').hide();
+                    // }
 
                     submitForm('Declined', remark);
                     $('#rejectLeaveModal').modal('hide');
@@ -612,9 +639,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
 
@@ -734,9 +759,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Override Leave Table
@@ -838,12 +861,10 @@
                                 data: 'action',
                                 name: 'action',
                                 orderable: false,
-                                searchable: false
+                                searchable: false,
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of In Line Leave Table
@@ -947,9 +968,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Approved Leave Table
@@ -1053,9 +1072,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Declined Leave Table
@@ -1153,9 +1170,7 @@
                                 name: 'last_update'
                             },
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Void Leave Table
@@ -1259,9 +1274,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
 

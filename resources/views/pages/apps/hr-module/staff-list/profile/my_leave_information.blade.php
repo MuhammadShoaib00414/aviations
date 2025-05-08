@@ -288,8 +288,7 @@
                     {data: 'leave_reason', name: 'leave_reason'},
                     {data: 'last_update', name: 'last_update'},
                     {data: 'action', name: 'action', orderable: false, searchable: false},
-                ],
-                order: [[1, 'asc']],
+                ]
             });
         }
 
@@ -355,12 +354,12 @@
             const remark = $('#deleteRemark').val();
             const remarkError = $('#remarkError');
 
-            remarkError.text('').hide();
-
-            if (!remark.trim()) {
-                remarkError.text('Please enter a reason for cancelling the leave.').show();
-                return;
-            }
+            // remarkError.text('').hide();
+            //
+            // if (!remark.trim()) {
+            //     remarkError.text('Please enter a reason for cancelling the leave.').show();
+            //     return;
+            // }
 
             $.ajax({
                 url: '/hr/leave-management/destroy/' + leaveIdToDelete,

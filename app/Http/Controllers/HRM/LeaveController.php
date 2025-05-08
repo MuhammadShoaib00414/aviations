@@ -1868,6 +1868,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         } else {
             $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
@@ -1897,6 +1898,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         }
 
@@ -1941,9 +1943,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
 
@@ -1955,6 +1961,7 @@ class LeaveController extends Controller
                                     data-id="' . $leave->id . '">
                                     Manage
                                 </button>
+                                 <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                             </div>',
 
             ];
@@ -2008,6 +2015,7 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         //        dd($reviewOverridenLeaves);
@@ -2041,9 +2049,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => $isOverrideApprover
@@ -2051,7 +2063,10 @@ class LeaveController extends Controller
                             <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                 data-bs-toggle="modal" data-bs-target="#manageaction"
                                 data-id="' . $leaveApproval->leave_id . '">Manage</button>
+
+                             <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                         </div>'
+
                     : '',
 
 
@@ -2104,6 +2119,7 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         // Map data for DataTables
@@ -2137,9 +2153,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => '',
@@ -2200,6 +2220,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         } else {
             $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
@@ -2227,6 +2248,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         }
 
@@ -2272,6 +2294,7 @@ class LeaveController extends Controller
                                 data-id="' . $leave->id . '">
                                 Manage
                             </button>
+                             <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                         </div>' : '',
 
 
@@ -2332,6 +2355,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         } else {
             $leaveApprovals = LeaveApproval::where(function ($query) use ($user) {
@@ -2359,6 +2383,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         }
 
@@ -2391,9 +2416,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
 
@@ -2454,6 +2483,7 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         $data = $voidLeaves->map(function ($leaveApproval, $index) {
@@ -2477,7 +2507,14 @@ class LeaveController extends Controller
                 'total_days' => $leave->total_leave_days ?? 'N/A',
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
-                'document' => $leave->leave_attachment ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download><i class="fa fa-download"></i> Download</a>' : 'N/A',
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason ?? 'N/A',
                 'last_update' => $leaveApproval->updated_at->format('d-M-y'),
             ];
@@ -2535,6 +2572,7 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         if ($allLeaves->isEmpty()) {
@@ -2570,10 +2608,8 @@ class LeaveController extends Controller
 
             // Airport code
 
-            // Attachment download link
-            $attachment = $leave->leave_attachment
-                ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download><i class="fa fa-download"></i> Download</a>'
-                : 'N/A';
+
+
 
             // Manage button logic
             // Manage button logic
@@ -2598,6 +2634,7 @@ class LeaveController extends Controller
                     <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                         data-bs-toggle="modal" data-bs-target="#manageaction"
                         data-id="' . $leave->id . '">Manage</button>
+                         <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                     </div>'
                 : ' ';
 
@@ -2612,7 +2649,14 @@ class LeaveController extends Controller
                 'total_days' => $leave->total_leave_days,
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
-                'document' => $attachment,
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => $manageButton
