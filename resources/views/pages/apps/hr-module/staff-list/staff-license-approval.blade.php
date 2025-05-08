@@ -13,7 +13,7 @@
         <div class="card p-5">
              @can('staff-list-license-approvals-create')
                 <div class="row">
-                    <div class="col">
+                    <div class="col ps-8">
                         <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
                         </button>
                     </div>

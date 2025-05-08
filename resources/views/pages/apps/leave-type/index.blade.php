@@ -66,7 +66,7 @@
                                 <td>{{ $i++ }}</td>
                                 <td>{{ $leavetype->title }}</td>
                                 <td>{{ $leavetype->days }}</td>
-                                <td><div  style="width:35px;height:35px;background-color: {{ $leavetype->color }};"></div></td>
+                                <td class="d-flex justify-content-center"><div class="h-25px w-25px" style="background-color: {{ $leavetype->color }};"></div></td>
                                 <td class="Action text-center">
                                     <span>
                                         <div class="btn-group btn-group-sx">
