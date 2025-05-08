@@ -27,7 +27,7 @@
                         <table class="table tableStandard fixed" id="readAndSignTable">
                             <thead class="">
                                 <tr>
-                                    <th class="px-4 py-1 align-middle">{{ __('No') }}</th>
+                                    <th class="px-4 py-1 align-middle text-nowrap">{{ __('No') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Name') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Airline') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Created') }}</th>
@@ -98,7 +98,7 @@
                     .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    order: [[3, 'asc']],
+                    // order: [[3, 'desc']],
                     ajax: {
                         url: "/hr/read-sign/" + employeeId + "/change",
                         type: 'GET',

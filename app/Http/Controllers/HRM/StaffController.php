@@ -3039,7 +3039,9 @@ class StaffController extends Controller
     {
         // $id = Crypt::decrypt($id);
 
-        $readAndSigns = ReadAndSign::with('library')->where('employee_id', $id)->get();
+        $readAndSigns = ReadAndSign::with('library')->where('employee_id', $id)
+        ->orderBy('created_at', 'desc')
+        ->get();
 
         $mappedData = $readAndSigns->map(function ($read, $index) {
             $library = $read->library; // Avoid multiple calls

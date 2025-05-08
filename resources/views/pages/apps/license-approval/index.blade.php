@@ -199,42 +199,19 @@
                     </div>
                 @endcan
                 <ul class="nav nav-tabs nav-line-tabs ps-8" role="tablist">
-                    <li class="nav-item-inner" role="presentation">
-                        <a role="tab" aria-selected="true" href="#tabInnerAirport" data-bs-toggle="tab"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                            tabindex="-1">FRA
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_info"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">DUS
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_info"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">MUC
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_service"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">HAM
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_handling_airports"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                            STR
-                            <span class="underline"></span>
-                        </a>
-                    </li>
+                    @foreach($handling as $index => $airport)
+                        <li class="nav-item-inner ms-{{ $index === 0 ? '0' : '3' }}" role="presentation">
+                            <a role="tab"
+                               aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                               href="#tabInnerAirport"
+                               data-bs-toggle="tab"
+                               id="airport_tab_{{ $airport->id }}"
+                               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center {{ $index === 0 ? 'active' : '' }}">
+                                {{ $airport->iata_code }}
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
                 <div class="col-sm-12 col-lg-12 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
