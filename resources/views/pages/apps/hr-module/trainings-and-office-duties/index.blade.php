@@ -177,7 +177,7 @@
                                 <tr>
                                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                                     <th class="text-start align-middle text-nowrap px-5">Name</th>
-                                    <th class="text-start align-middle text-nowrap px-5">ABBR</th>
+                                    <th class="align-middle px-5">Abbr</th>
                                     <th class="text-end align-middle text-nowrap px-12 w-75"
                                         style="text-align: end !important">Action</th>
                                 </tr>
@@ -239,7 +239,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-5">
-                                                <label class="w-175px">ABBR</label>
+                                                <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_abbr" id="condition_abbr"
                                                         type="text" autocomplete="off" class="input rounded">
@@ -288,7 +288,14 @@
 
                     // Reset all select fields
                     modal.find('select').val('').trigger('change');
+                    $('#previewTable tbody').empty();
+                    $('#hiddenFieldsContainer').empty();
 
+                    $('#previewSection').hide();
+                    $('#previewSubmit').hide();
+                    // Clear validation error styles and messages
+                    modal.find('.input-error').removeClass('input-error');
+                    modal.find('.error-message').remove();
                 });
             });
             $(document).ready(function() {
@@ -487,8 +494,10 @@
             });
         </script>
         <script>
+            $('#condition_abbr').on('input', function() {
+                $(this).val($(this).val().toUpperCase());
+            });
             $('#airline_id').select2({
-
                 dropdownAutoWidth: true,
                 templateResult: formatAirlineOption,
                 templateSelection: formatAirlineOption,
@@ -913,7 +922,7 @@
                         },
                         {
                             data: 'abbr',
-                            title: 'abbr',
+                            title: 'Abbr',
                             class: 'text-start'
                         },
                         {
