@@ -357,30 +357,40 @@
                 var effective_date = $('#effective_date').val();
                 var edition = $('#edition').val();
                 var details = $('#details').val();
-                var department_id = $('#departmentSelect').val();
-                var employee_id = $('#employeeSelect').val();
-                var position_id = $('#positionSelect').val(); // Corrected to match the Select2 multiple selection
-
+                var toggleInputButton = $('#toggleInputButton').val();
+                var checkbox = document.getElementById('toggleInputButton');
+                var isChecked = checkbox.checked;
+                // var value = isChecked ? checkbox.value : 0;
+                // Inside modal fields
+                if (isChecked === true) {
+                    var department_id = $('#departmentSelect').val();
+                    var position_id = $('#positionSelect').val(); // This returns an array
+                    var employee_id = $('#employeeSelect').val(); // This returns an array      
+                } else {
+                    department_id = null;
+                    position_id = null;
+                    employee_id = null;
+                }
                 // Log the collected data
-                console.log({
-                    id: id,
-                    location: selectedLocations,
-                    name: name,
-                    abbr: abb,
-                    folder_id: folder_id,
-                    new_folder: new_folder,
-                    type: type,
-                    issue_date: issue_date,
-                    effective_date: effective_date,
-                    edition: edition,
-                    details: details,
-                    selectedUser: selectedUser,
-                    timeLimit: timeLimit,
-                    assigned_by: assignedBy,
-                    department_id: department_id,
-                    employee_id: employee_id,
-                    position_id: position_id
-                });
+                // console.log({
+                //     id: id,
+                //     location: selectedLocations,
+                //     name: name,
+                //     abbr: abb,
+                //     folder_id: folder_id,
+                //     new_folder: new_folder,
+                //     type: type,
+                //     issue_date: issue_date,
+                //     effective_date: effective_date,
+                //     edition: edition,
+                //     details: details,
+                //     selectedUser: selectedUser,
+                //     timeLimit: timeLimit,
+                //     assigned_by: assignedBy,
+                //     department_id: department_id,
+                //     employee_id: employee_id,
+                //     position_id: position_id
+                // });
 
                 var data = {
                     id: id,
@@ -399,7 +409,8 @@
                     assigned_by: assignedBy,
                     department_id: department_id,
                     employee_id: employee_id,
-                    position_id: position_id
+                    position_id: position_id,
+                    toggleInputButton: isChecked
                 };
 
                 $.ajax({
