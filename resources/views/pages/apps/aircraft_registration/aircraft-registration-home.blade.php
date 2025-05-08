@@ -796,7 +796,7 @@
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
+                        <h5 class="modal-title fs-6 text-white fw-ligh" >
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Bulk Change
                         </h5>
@@ -1344,7 +1344,7 @@
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
                                         .id +
-                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                        '" class="greenBtn rounded-start">Show Flight</a>';
                                 }
 
                                 if (canEdit) {
@@ -1355,12 +1355,12 @@
 
                                 if (view) {
                                     action +=
-                                        '<button type="button" class="greenBtn w-50px">View</button>';
+                                        '<button type="button" class="blueBtn w-50px">View</button>';
                                 }
 
                                 if (canDelete) {
                                     action += '<button id="' + deleteBtnId +
-                                        '" class="deleteBtn delAircraftBtn rounded-end" data-id="' + row.id +
+                                        '" class="removeBtn delAircraftBtn rounded-end" data-id="' + row.id +
                                         '">Remove</button>';
                                 }
 
@@ -1802,6 +1802,8 @@
                     url: '/aircraft_registration/edit/' + id,
                     type: 'GET',
                     success: function(response) {
+                        $("#editEmailGroupLabel").text("Edit Aircraft Registration")
+
                         var aircraftreg = response.aircraftreg;
                         var aircraftClasses = response.aircraftClass;
 
@@ -1925,9 +1927,6 @@
                     }
                 });
             }
-
-
-
 
 
             // Store Bulk Change Data
@@ -2406,7 +2405,7 @@
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
                                         .id +
-                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                        '" class="greenBtn rounded-start">Show Flight</a>';
                                 }
 
                                 if (canEdit) {
@@ -2417,7 +2416,7 @@
 
                                 if (view) {
                                     action +=
-                                        '<button type="button" class="greenBtn w-50px">View</button>';
+                                        '<button type="button" class="blueBtn w-50px">View</button>';
                                 }
 
                                 if (canDelete) {

@@ -1,36 +1,9 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
         Trainings And Office Duties
     @endsection
     @push('styles')
         <style>
-            .input:focus~label,
-            input:valid~label,
-            select:valid~label,
-            textarea:valid~label {
-                transform: translateY(0%) scale(0.8);
-            }
-
-            /* .tableStandard td,
-                                                #tabgeneral td,
-                                                .airlineDetailsTable td {
-                                                    text-align: center;
-                                                } */
-
-            .select2-results__option {
-                font-size: 12px
-            }
-
-            .select2-container .select2-selection--single .select2-selection__rendered {
-                padding-left: 3px !important;
-            }
-
-            .ms-options-wrap {
-                display: flex;
-                justify-content: center
-            }
-
             #tabreports .select2-container--bootstrap5 .select2-selection__clear {
                 right: 1rem !important;
             }
@@ -54,83 +27,96 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#" class="w-200px">Trainings Office Duties</a></li>
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="w-250px secondStep">Trainings Office Duties</a></li>
             </ul>
         </div>
     </div>
 
     @can('Trainigs And Office Dutie')
         <div class="" id="TrainingsandOfficeDuties">
-            <ul id="airlineTabList" class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                @foreach ($handling_airlines as $handling_airline)
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="javascript:void(0);"
-                            data-airport-id="{{ $handling_airline->id }}"
-                            onclick="loadEmployees({{ $handling_airline->id }})">
-                            {{ $handling_airline->iata_code }}
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-            <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative active"
-                        role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
-                        List
-                        <span class="underline"></span>
-                    </a>
+            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                        data-bs-toggle="tab" href="#List" aria-selected="false" tabindex="-1" role="tab">List</a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#Query" data-bs-toggle="tab">
-                        Query
-                        <span class="underline"></span>
-                    </a>
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#Query" aria-selected="false" tabindex="-1" role="tab">Query</a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#Conditions" data-bs-toggle="tab">
-                        Condition
-                        <span class="underline"></span>
-                    </a>
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#Conditions" aria-selected="false" tabindex="-1"
+                        role="tab">Condition</a>
                 </li>
             </ul>
 
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 ms-6 px-lg-4 fw-medium ">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Add New Duty
-                    </button>
+                    <div class="row">
+                        <div class="col">
+                            <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                Add New Duty
+                            </button>
+                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-exit-up fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Export
+                                </button>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
+                                            Clipboard</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
                     {{-- <button type="button" class="addOfficeDuties btn btn-sm btn-primary"
                         style="float: right;">Create</button> --}}
                     @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
-                    <div class="data-table table-responsive align-middle my-3">
+                    <div class="data-table table-responsive align-middle">
                         <table class="table align-middle tableStandard" id="rosterTable">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="px-5" nowrap="nowrap">No</th>
-                                    <th class="px-5" nowrap="nowrap">Staff No</th>
-                                    <th class="px-5" nowrap="nowrap">First Name</th>
-                                    <th class="px-5" nowrap="nowrap">Last Name</th>
-                                    <th class="px-5" nowrap="nowrap">Position</th>
-                                    <th class="px-5" nowrap="nowrap">Cost Center</th>
-                                    <th class="px-5 text-nowrap">Company</th>
-                                    <th class="px-5 text-nowrap">Base</th>
-                                    <th class="px-5 text-nowrap">Condition</th>
-                                    <th class="px-5 text-nowrap">Airline</th>
-                                    <th class="px-5 text-nowrap">Shift</th>
-                                    <th class="px-5 text-nowrap">From</th>
-                                    <th class="px-5 text-nowrap">To</th>
-                                    <th class="px-5 text-nowrap">Actual Time In</th>
-                                    <th class="px-5 text-nowrap">Acutal Time Out</th>
-                                    <th class="px-5 text-nowrap">RMKS</th>
-                                    <th class="px-5 text-nowrap">Created at</th>
-                                    <th class="px-5 text-nowrap">Updated by</th>
+                                    <th class="px-5 align-middle text-nowrap">No</th>
+                                    <th class="px-5 align-middle text-nowrap">Staff No</th>
+                                    <th class="px-5 align-middle text-nowrap">First Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Last Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Position</th>
+                                    <th class="px-5 align-middle text-nowrap">Cost Center</th>
+                                    <th class="px-5 align-middle text-nowrap">Company</th>
+                                    <th class="px-5 align-middle text-nowrap">Airport</th>
+                                    <th class="px-5 align-middle text-nowrap">Condition</th>
+                                    <th class="px-5 align-middle text-nowrap">Airline</th>
+                                    <th class="px-5 align-middle text-nowrap">Shift</th>
+                                    <th class="px-5 align-middle text-nowrap">From</th>
+                                    <th class="px-5 align-middle text-nowrap">To</th>
+                                    <th class="px-5 align-middle text-nowrap">Actual Time In</th>
+                                    <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
+                                    <th class="px-5 align-middle text-nowrap">RMKS</th>
+                                    <th class="px-5 align-middle text-nowrap">Created at</th>
+                                    <th class="px-5 align-middle text-nowrap">Updated at</th>
 
                                 </tr>
                             </thead>
@@ -145,22 +131,55 @@
                 </div>
 
                 <div class="tab-pane fade" id="Conditions">
-                    <div class="add-button col-11 col-lg-3 mt-2 text-md-start">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
-                            data-bs-target="#CreateCondition">
-                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New Condition
-                        </button>
-                    </div>
+                    <div class="row">
+                        <div class="add-button col-11 col-lg-3 mt-1 text-md-start">
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
+                                data-bs-target="#CreateCondition">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                Add New Condition
+                            </button>
+                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-exit-up fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Export
+                                </button>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                            Clipboard</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
+                                            Excel</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                                    </div>
+                                </div>
 
+                            </div>
+                        </div>
+                    </div>
                     <div class="data-table table-responsive">
                         <table class="table dataTable no-footer mt-2 tableStandard" id="conditionsTable">
-                            <thead>
+                            <thead class="h-40px">
                                 <tr>
                                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                                     <th class="text-start align-middle text-nowrap px-5">Name</th>
-                                    <th class="text-start align-middle text-nowrap px-5">Abbr</th>
-                                    <th class="text-center align-middle text-nowrap px-5 w-25">Action</th>
+                                    <th class="align-middle px-5">Abbr</th>
+                                    <th class="text-end align-middle text-nowrap px-12 w-75"
+                                        style="text-align: end !important">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -191,33 +210,36 @@
                         aria-labelledby="conditionLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white px-2 py-0">
+                                    <div class="d-flex align-items-center">
+                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                            height="35px">
+                                        <h5 class="modal-title fs-6 text-white fw-bold conditionname">
+                                            Add New Condition
+                                        </h5>
+                                    </div>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                        data-bs-dismiss="modal" aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
                                 <form method="POST" id="conditionForm">
                                     @csrf
                                     <!-- Hidden input for condition ID (for edit) -->
                                     <input type="hidden" id="condition_id" name="condition_id">
 
-                                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                                        <h5 class="modal-title fs-6 text-white fw-bold conditionname">
-                                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                                height="35px">
-                                            Add New Condition
-                                        </h5>
-                                        <button type="button" class="close w-30px rounded-circle text-white"
-                                            style="background-color: red; border:1px red" data-bs-dismiss="modal"
-                                            aria-label="Close">
-                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                        </button>
-                                    </div>
 
                                     <div class="modal-body py-2">
                                         <div class="row">
-                                            <div class="col-sm-12 d-flex my-5">
-                                                <label class="w-175px">Condition Name</label>
+                                            <div class="col-sm-12 d-flex mt-5">
+                                                <label class="w-175px">Name</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_name" id="condition_name"
                                                         type="text" autocomplete="off" class="input rounded">
                                                 </div>
-                                                <label class="w-175px">Condition Abbr</label>
+                                            </div>
+                                            <div class="col-sm-12 d-flex mt-5">
+                                                <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_abbr" id="condition_abbr"
                                                         type="text" autocomplete="off" class="input rounded">
@@ -226,7 +248,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="modal-footer pt-0">
+                                    <div class="modal-footer py-4">
                                         <button type="button" id="submitCondition"
                                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                                             <i class="fa-save fa-solid"></i></button>
@@ -266,7 +288,14 @@
 
                     // Reset all select fields
                     modal.find('select').val('').trigger('change');
+                    $('#previewTable tbody').empty();
+                    $('#hiddenFieldsContainer').empty();
 
+                    $('#previewSection').hide();
+                    $('#previewSubmit').hide();
+                    // Clear validation error styles and messages
+                    modal.find('.input-error').removeClass('input-error');
+                    modal.find('.error-message').remove();
                 });
             });
             $(document).ready(function() {
@@ -293,7 +322,7 @@
                     if ($.fn.DataTable.isDataTable('#rosterTable')) {
                         $('#rosterTable').DataTable().destroy();
                     }
-                    $('#rosterTable').DataTable({
+                    rosterTable = $('#rosterTable').DataTable({
                         processing: true,
                         searching: true,
                         paging: true,
@@ -317,10 +346,49 @@
                         order: [
                             [2, 'asc']
                         ],
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "Office-Duties",
+                                filename: 'Office-Duties_' + new Date().toISOString()
+                                    .slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "Office-Duties"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "Office-Duties",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10,
+                                        10
+                                    ]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
                         columns: [{
                                 data: 'DT_RowIndex',
                                 name: 'DT_RowIndex',
-                                orderable: false, // Disable sorting for the first column
+                                orderable: false,
                                 searchable: false
                             },
                             {
@@ -402,13 +470,34 @@
                             });
                         },
                     });
+                    // Export to CSV
+                    $('.exportCsv3').on('click', function() {
+                        rosterTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                    });
+
+                    // Export to Excel
+                    $('.exportExcel3').on('click', function() {
+                        rosterTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                    });
+
+                    // Export to PDF
+                    $('.exportPdf3').on('click', function() {
+                        rosterTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                    });
+
+                    // Trigger Copy to Clipboard
+                    $('.copyToClipboard3').on('click', function() {
+                        rosterTable.button('.buttons-copy').trigger();
+                    });
                 }
 
             });
         </script>
         <script>
+            $('#condition_abbr').on('input', function() {
+                $(this).val($(this).val().toUpperCase());
+            });
             $('#airline_id').select2({
-
                 dropdownAutoWidth: true,
                 templateResult: formatAirlineOption,
                 templateSelection: formatAirlineOption,
@@ -776,8 +865,47 @@
                     ],
                     dom: 'lfrtip',
                     order: [
-                            [1, 'asc']
-                        ],
+                        [1, 'asc']
+                    ],
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Condition",
+                            filename: 'Condition_' + new Date().toISOString()
+                                .slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Condition"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Condition",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10,
+                                    10
+                                ]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     columns: [{
                             data: null,
                             title: 'No',
@@ -794,15 +922,15 @@
                         },
                         {
                             data: 'abbr',
-                            title: 'abbr',
+                            title: 'Abbr',
                             class: 'text-start'
                         },
                         {
                             data: null,
-                            class: 'text-center',
+                            class: 'text-end',
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
                                         <button class="deleteBtn conditiondlt rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
@@ -817,7 +945,25 @@
                         });
                     },
                 });
+                // Export to CSV
+                $('.exportCsv2').on('click', function() {
+                    conditionsTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
+                // Export to Excel
+                $('.exportExcel2').on('click', function() {
+                    conditionsTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf2').on('click', function() {
+                    conditionsTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard2').on('click', function() {
+                    conditionsTable.button('.buttons-copy').trigger();
+                });
 
 
                 $('#submitCondition').on('click', function(e) {
@@ -863,7 +1009,7 @@
 
 
                 // Handle edit button click
-                $(document).on('click', '.editBtn', function() {
+                $(document).on('click', '.editBtnCondition', function() {
                     var conditionId = $(this).data('id');
                     var conditionName = $(this).data('name');
                     var conditionAbbr = $(this).data('abbr');

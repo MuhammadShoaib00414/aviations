@@ -182,14 +182,14 @@
                                             <tr>
                                                 <td>{{ $i++ }}</td>
                                                 <td>
-                                                    <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                                    <div class="seeApproval text-light text-center rounded w-75px fs-8"
                                                         data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         See Approval
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                                    <div class="editBtn text-light text-center rounded w-75px"
                                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         {{ $leaveApproval->status }}
@@ -254,7 +254,7 @@
                                             <tr>
                                                 <td>{{ $i++ }}</td>
                                                 <td>
-                                                    <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
+                                                    <div class="seeApproval text-center text-light rounded w-75px fs-8"
                                                         data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         See Approval
@@ -262,7 +262,7 @@
                                                 </td>
                                                 <td>
                                                     @if ($leaveApproval->status == 'Approved' || $leaveApproval->status == 'Declined')
-                                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                                        <div class="editBtn text-light text-center rounded w-75px"
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#pendingLeavesDetails"
                                                             data-leave-id="{{ $leave->id }}">
@@ -403,8 +403,8 @@
                                         <input type="hidden" name="changeStatus" id="changeStatus"
                                             value="changeStatus">
                                         <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton submitButton-green h-25px"
-                                            id="save-change-btn">Save</button>
+                                        <button type="button" class="submitButton h-25px submitButton-green d-flex justify-content-between align-items-center"
+                                        id="save-change-btn">Save <i class="fa-save fa-solid"></i></button>
                                     </div>
 
                                 </div>
@@ -542,7 +542,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-center text-light rounded w-75px fs-8"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             See Approval
@@ -556,7 +556,7 @@
                                                 {{ $leaveApproval->status }}
                                             </div>
                                         @elseif($leaveApproval->status == 'Declined')
-                                            <div class="redBtn text-light text-center rounded w-75px"
+                                            <div class="deleteBtn text-light text-center rounded w-75px"
                                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 {{ $leaveApproval->status }}
@@ -716,14 +716,14 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-light rounded w-75px fs-8"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             See Approval
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                        <div class="editBtn text-light text-center rounded w-75px"
                                             data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             {{ $leaveApproval->status }}
@@ -818,7 +818,7 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                            <div class="seeApproval text-light text-center rounded w-75px fs-8"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
@@ -876,7 +876,7 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8"
+                                            <div class="seeApproval text-light text-center rounded w-75px fs-8"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
@@ -1067,14 +1067,14 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
+                                            <div class="seeApproval text-center text-light rounded w-75px fs-8"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="bg-danger  text-light text-center rounded w-75px"
+                                            <div class="deleteBtn text-light text-center rounded w-75px"
                                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 {{ $leaveApproval->status }}
@@ -1122,14 +1122,14 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
+                                            <div class="seeApproval text-center text-light rounded w-75px fs-8"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="bg-danger  text-light text-center rounded w-75px"
+                                            <div class="deleteBtn text-light text-center rounded w-75px"
                                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 {{ $leaveApproval->status }}
@@ -1251,132 +1251,6 @@
                 </div>
             </div>
         </div>
-        <div class="tab-pane fade " id="CancelledLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered border-dark mt-0 align-middle">
-                    <thead class="text-center">
-                        <tr>
-                            <th class="align-middle px-5">No</th>
-                            {{-- <th class="align-middle px-5">Status</th> --}}
-                            <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                            <th class="align-middle px-5">Requests</th>
-                            <th class="align-middle px-5">Period</th>
-                            <th class="align-middle px-5">Days</th>
-                            <th class="align-middle px-5">Employee</th>
-                            <th class="align-middle px-5">Station</th>
-                            <th class="align-middle px-5">Document</th>
-                            <th class="align-middle px-5">Reasons</th>
-                            {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
-                            <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                            <th class="align-middle px-5">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-
-                        <tr>
-                            <td>1</td>
-                            <td></td>
-                            <td class="d-flex justify-content-center">
-                                <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                            </td>
-                            <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                    data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
-                            <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                            <td>10</td>
-                            <td nowrap="nowrap">Joerg Ruediger</td>
-                            <td>HAM</td>
-                            <td></td>
-                            <td nowrap="nowrap">Summer Holiday Vacation</td>
-                            <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
-                            <td>29 Jan 24 07:32</td>
-                            <td></td>
-
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td></td>
-                            <td>
-                                <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                            </td>
-                            <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                    data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
-                            <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                            <td>8</td>
-                            <td nowrap="nowrap">Veronica Kusova</td>
-                            <td>MUC</td>
-                            <td></td>
-                            <td nowrap="nowrap">Wedding</td>
-                            <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
-                            <td>09 Feb 24 11:24</td>
-                            <td></td>
-
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="modal fade" id="cancelledLeavesDetails" tabindex="-1" role="dialog"
-                aria-labelledby="toddlersLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content bg-light">
-                        <div class="modal-header darkbluebg text-white py-1 px-2">
-                            <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                                Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                            </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                data-bs-dismiss="modal" aria-label="Close">
-                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-
-                            <div class="data-table table-responsive">
-                                <table class="table table-bordered border-dark mt-0 align-middle">
-                                    <thead class="text-center">
-                                        <tr>
-                                            <th class="align-middle px-5">No</th>
-                                            <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                            </th>
-                                            <th class="align-middle px-5">Station</th>
-                                            <th class="align-middle px-5">Position</th>
-                                            <th class="align-middle px-5">Message</th>
-                                            <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                            <th class="align-middle px-5">Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-
-                                        <tr>
-                                            <td>1</td>
-                                            <td>Dominica Doruch</td>
-                                            <td>HDQ</td>
-                                            <td nowrap="nowrap">Quality Compliance</td>
-                                            <td></td>
-                                            <td>06 Feb 24 07:32</td>
-                                            <td>
-                                                <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
-                                                    Cancelled</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>Aquil Saleh</td>
-                                            <td>HAM</td>
-                                            <td nowrap="nowrap">Station Manager</td>
-                                            <td></td>
-                                            <td>06 Feb 24 07:32</td>
-                                            <td>
-                                                <div class="bg-info text-light rounded w-100px">Review
-                                                    Override</div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="tab-pane fade " id="VoidLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
                 <table class="table table-bordered border-dark mt-0 align-middle">
@@ -1412,14 +1286,14 @@
                                     <td>{{ $i++ }}</td>
                                     <td>
 
-                                        <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-center text-light rounded w-75px fs-8"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leaveApproval->id }}">
                                             See Approval
                                         </div>
                                     </td>
                                     <td class="text-center">
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px"
+                                        <div class="bg-danger text-light rounded w-75px"
                                             data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                             data-leave-id="{{ $leaveApproval->leave_id }}">
                                             {{ $leaveApproval->status }}
@@ -1567,7 +1441,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-center text-light rounded w-75px fs-8"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             See Approval
@@ -1576,13 +1450,13 @@
                                     <td>
                                         @if ($final_approver)
                                             @if ($leaveApproval->level == 1 && $leaveApproval->status == 'Approved')
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                                <div class="editBtn text-light text-center rounded w-75px"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     Pending
                                                 </div>
                                             @elseif($leaveApproval->level == 1 && $leaveApproval->status == 'Declined')
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                                <div class="editBtn text-light text-center rounded w-75px"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     Pending
@@ -1596,14 +1470,14 @@
                                                     </div>
                                                 @endif
                                                 @if ($leaveApproval->status == 'Declined')
-                                                    <div class="bg-danger text-light text-center rounded w-75px"
+                                                    <div class="deleteBtn text-light text-center rounded w-75px"
                                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         {{ $leaveApproval->status }}
                                                     </div>
                                                 @endif
                                                 @if ($leaveApproval->status == 'Cancelled')
-                                                    <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px"
+                                                    <div class="bg-danger text-center text-light rounded w-75px"
                                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         {{ $leaveApproval->status }}
@@ -1618,7 +1492,7 @@
                                                 @endif
 
                                                 @if ($leaveApproval->status == 'Pending')
-                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                                    <div class="editBtn text-light text-center rounded w-75px"
                                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         {{ $leaveApproval->status }}
@@ -1635,7 +1509,7 @@
                                             @endif
 
                                             @if ($leaveApproval->status == 'Declined')
-                                                <div class="bg-danger text-light text-center rounded w-75px"
+                                                <div class="deleteBtn text-light text-center rounded w-75px"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     {{ $leaveApproval->status }}
@@ -1643,7 +1517,7 @@
                                             @endif
 
                                             @if ($leaveApproval->status == 'Cancelled')
-                                                <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px"
+                                                <div class="bg-danger text-center text-light rounded w-75px"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     {{ $leaveApproval->status }}
@@ -1651,7 +1525,7 @@
                                             @endif
 
                                             @if ($leaveApproval->status == 'Pending')
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px"
+                                                <div class="editBtn text-light text-center rounded w-75px"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     {{ $leaveApproval->status }}
@@ -1893,21 +1767,21 @@
                                 'greenBtn text-light text-center rounded w-75px';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
                                     'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Rejected') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             }
@@ -1968,20 +1842,20 @@
 
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'review-required') {
                                 statusClass =
-                                    'bg-info text-light px-2 text-center rounded text-nowrap';
+                                    'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                 statusText =
                                     'Review Required'; // Show "Review Required" instead of "review-required"
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             }

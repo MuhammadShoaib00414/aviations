@@ -57,13 +57,51 @@ use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
 use GuzzleHttp\Exception\RequestException;
 
+//if (!function_exists('getCabinSymbolsByAirline')) {
+//    function getCabinSymbolsByAirline($airline_id)
+//    {
+//        $airline_set = AirlineSetting::where('airline_id', $airline_id)->select('id')->first();
+//
+//        if (!$airline_set) {
+//            return []; // agar setting nahi mili
+//        }
+//
+//        $airline_cabin = AirlineCabin::where('airline_setting_id', $airline_set->id)
+//            ->select('cabin_type', 'symbol')
+//            ->get();
+//
+//        $grouped = $airline_cabin->groupBy('cabin_type');
+//
+//        $cabinOrder = [
+//            'First class',
+//            'Business class',
+//            'Premium economy',
+//            'Economy class',
+//        ];
+//
+//        $orderedSymbols = [];
+//        foreach ($cabinOrder as $cabinType) {
+//            if (isset($grouped[$cabinType])) {
+//                $symbols = $grouped[$cabinType]->pluck('symbol')->unique()->values()->toArray();
+//
+//                $orderedSymbols[] = count($symbols) === 1
+//                    ? $symbols[0]
+//                    : implode('/', $symbols);
+//            }
+//        }
+//
+//
+//        return array_values(array_filter($orderedSymbols));
+//    }
+//}
+
 if (!function_exists('getCabinSymbolsByAirline')) {
     function getCabinSymbolsByAirline($airline_id)
     {
         $airline_set = AirlineSetting::where('airline_id', $airline_id)->select('id')->first();
 
         if (!$airline_set) {
-            return []; // agar setting nahi mili
+            return [];
         }
 
         $airline_cabin = AirlineCabin::where('airline_setting_id', $airline_set->id)
@@ -79,19 +117,21 @@ if (!function_exists('getCabinSymbolsByAirline')) {
             'Economy class',
         ];
 
-        $orderedSymbols = [];
+        $orderedCabins = [];
         foreach ($cabinOrder as $cabinType) {
             if (isset($grouped[$cabinType])) {
                 $symbols = $grouped[$cabinType]->pluck('symbol')->unique()->values()->toArray();
 
-                $orderedSymbols[] = count($symbols) === 1
-                    ? $symbols[0]
-                    : implode('/', $symbols);
+                $orderedCabins[] = [
+                    'type' => $cabinType,
+                    'symbol' => count($symbols) === 1
+                        ? $symbols[0]
+                        : implode('/', $symbols)
+                ];
             }
         }
 
-
-        return array_values(array_filter($orderedSymbols));
+        return $orderedCabins;
     }
 }
 
@@ -962,6 +1002,9 @@ if (!function_exists('LDMHandler')) {
                     case 'S':
                         $flight->capacity_s = $class['custom_format'] ?? null;
                         break;
+                     case 'R':
+                        $flight->capacity_r = $class['custom_format'] ?? null;
+                        break;
                     default:
                         break;
                 }
@@ -1060,6 +1103,9 @@ if (!function_exists('LDMHandler')) {
                         break;
                     case 'S':
                         $flight->capacity_s = $class['custom_format'] ?? null;
+                        break;
+                    case 'R':
+                        $flight->capacity_r = $class['custom_format'] ?? null;
                         break;
                     default:
                         break;
@@ -2561,9 +2607,8 @@ if (!function_exists('PALHandler')) {
             $currentflightDate = Carbon::parse($flightDate);
             if ($flight_std && !$flight_std->isSameDay($currentflightDate)) {
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
-                $flightDay = Carbon::parse($flightDate)->format('d');
+                $flightDay = (int) Carbon::parse($flightDate)->format('d');
                 
-
                 $flightDateTime = $flightDate;
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
                     ->where('flight_day', $flightDay)
@@ -2797,7 +2842,7 @@ if (!function_exists('CALHandler')) {
                 // $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
                 
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
-                $flightDay = Carbon::parse($flightDate)->format('d');
+                $flightDay = (int) Carbon::parse($flightDate)->format('d');
                 $flightDateTime = $flightDate;
 
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -2820,7 +2865,6 @@ if (!function_exists('CALHandler')) {
                     ->first();
             }
         }
-
         if ($flight_exist) {
             if ($final_destination_airport_id) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;

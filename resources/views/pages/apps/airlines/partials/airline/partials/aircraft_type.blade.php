@@ -1,4 +1,8 @@
-
+<style>
+.dataTables_wrapper {
+    overflow: visible !important;
+}
+</style>
 <div class="row mt-2">
     @can('Aircraft Type Create')
     <div class="add-button col-11 mt-1 col-lg-4 text-md-start">
@@ -44,10 +48,10 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle">
-    <table class="table mt-4 align-middle" id="kt_table_handling_aircraft">
-        <thead class="text-center h-25px">
-        <tr>
+<div class="data-table   ">
+    <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="kt_table_handling_aircraft">
+        <thead class="text-center sticky-top-52" >
+        <tr class="h-25px">
             <th rowspan="2" class="px-1 align-middle">Id</th>
             <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
             <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
@@ -55,7 +59,7 @@
             <th rowspan="2" class="px-5 align-middle">Body Type</th>
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
         </tr>
-        <tr>
+        <tr class="h-25px">
             <th class="px-5 align-middle" nowrap="nowrap">Name</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
@@ -63,15 +67,12 @@
             <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-            @forelse($symbols as $symbol)
-                <th class="px-5 align-middle" nowrap="nowrap">{{ $symbol }}</th>
+
+            @forelse($symbols as $item)
+                <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
             @empty
                 <th class="px-5 align-middle" nowrap="nowrap">-</th>
             @endforelse
-{{--            <th class="px-5 align-middle" nowrap="nowrap">C</th>--}}
-{{--            <th class="px-5 align-middle" nowrap="nowrap">W</th>--}}
-{{--            <th class="px-5 align-middle" nowrap="nowrap">Y</th>--}}
-
 
         </tr>
         </thead>
@@ -210,24 +211,22 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-150px"><b>Default Configuration</b></label>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-150px" for="fInput">F</label>
+
+                        @forelse($symbols as $item)
+                            <label class="w-150px" for="{{ strtolower($item['symbol']) }}Input">{{ $item['symbol'] }}</label>
                             <div class="input-group">
-                                <input type="number" class="rounded input w-85px me-2" id="fInput">
+                                <input type="number"
+                                       class="rounded input w-85px me-2 config-input"
+                                       id="{{ strtolower($item['type']) }}"
+                                       name="config[{{ strtolower($item['symbol']) }}]"
+                                       data-symbol="{{ $item['type'] }}">
                             </div>
-                            <label class="w-150px" for="cInput">C</label>
-                            <div class="input-group">
-                                <input type="number" class="rounded input w-85px me-2" id="cInput">
-                            </div>
-                            <label class="w-150px" for="wInput">W</label>
-                            <div class="input-group">
-                                <input type="number" class="rounded input w-85px me-2" id="wInput">
-                            </div>
-                            <label class="w-150px" for="yInput">Y</label>
-                            <div class="input-group">
-                                <input type="number" class="rounded input w-85px" id="yInput">
-                            </div>
-                        </div>
+                        @empty
+                            <label class="w-150px">-</label>
+
+                        @endforelse
+
+
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-200px">FCM Requirements</label>
                             <div class="input-group d-flex">
@@ -548,42 +547,62 @@
         });
 
         function editAircraftType(id) {
-            $.ajax({
-                url: '/aircraft-type/edit/' + id,
-                type: 'GET',
-                success: function(response) {
-                    $('#editAircraftTypeId').val(response.id);
-                    $("#type_airline_id").val(response.airline_id).trigger('change');
-                    $("#aircraft_type_master_id").val(response.aircraft_type_master_id).trigger('change');
-                    $("#sub_fleet_id").val(response.sub_fleet_id).trigger('change');
-                    $('#nameInput').val(response.name);
-                    $('#iataInput').val(response.iata_name);
-                    $('#icaoInput').val(response.icao);
-                    $('#fInput').val(response.config_a);
-                    $('#cInput').val(response.config_c);
-                    $('#wInput').val(response.config_w);
-                    $('#yInput').val(response.config_y);
-                    $('#fcmMinInput').val(response.min_fcm);
-                    $('#fcmPolicyInput').val(response.policy_fcm);
-                    $('#ccmMinInput').val(response.min_ccm);
-                    $('#ccmPolicyInput').val(response.policy_ccm);
-                    $('#crew').val(response.crew);
-                    $('#passenger').val(response.passenger);
-                    $('#speed').val(response.speed);
-                    $('#ceiling').val(response.ceiling);
-                    $('#range').val(response.range);
-                    $('#mtow').val(response.mtow);
-                    $('#landing_weight').val(response.landing_weight);
-                    $("#modalLable").text("Edit Aircraft Type")
-                    $("#actionBtn").text("Save Changes");
+                $.ajax({
+                    url: '/aircraft-type/edit/' + id,
+                    type: 'GET',
+                    success: function(response) {
+                        $('#editAircraftTypeId').val(response.id);
+                        $("#type_airline_id").val(response.airline_id).trigger('change');
+                        $("#aircraft_type_master_id").val(response.aircraft_type_master_id).trigger('change');
+                        $("#sub_fleet_id").val(response.sub_fleet_id).trigger('change');
+                        $('#nameInput').val(response.name);
+                        $('#iataInput').val(response.iata_name);
+                        $('#icaoInput').val(response.icao);
 
-                    $('#addAircraftTypeModal').modal('show');
-                },
-                error: function(xhr, status, error) {
-                    console.error('Error fetching aircraft type:', error);
-                }
-            });
-        }
+                        console.log('Config symbols:', response.config);
+
+
+                        $('.config-input').val('');
+
+                        // Properly map the config data to the inputs
+                        if (response.config) {
+                            $('.config-input').each(function () {
+                                const inputId = $(this).attr('id');
+                                const configKey = inputId.replace('Input', '');
+
+                                if (response.config.hasOwnProperty(configKey)) {
+                                    $(this).val(response.config[configKey]);
+                                }
+                            });
+                        }
+
+                        // $('#fInput').val(response.config_a);
+                        // $('#cInput').val(response.config_c);
+                        // $('#wInput').val(response.config_w);
+                        // $('#yInput').val(response.config_y);
+
+
+                        $('#fcmMinInput').val(response.min_fcm);
+                        $('#fcmPolicyInput').val(response.policy_fcm);
+                        $('#ccmMinInput').val(response.min_ccm);
+                        $('#ccmPolicyInput').val(response.policy_ccm);
+                        $('#crew').val(response.crew);
+                        $('#passenger').val(response.passenger);
+                        $('#speed').val(response.speed);
+                        $('#ceiling').val(response.ceiling);
+                        $('#range').val(response.range);
+                        $('#mtow').val(response.mtow);
+                        $('#landing_weight').val(response.landing_weight);
+                        $("#modalLable").text("Edit Aircraft Type")
+                        $("#actionBtn").text("Save Changes");
+
+                        $('#addAircraftTypeModal').modal('show');
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching aircraft type:', error);
+                    }
+                });
+            }
 
         function Aircrafttype_save() {
             const id = document.getElementById('editAircraftTypeId').value;
@@ -595,10 +614,10 @@
             const name = document.getElementById('nameInput').value;
             const iata = document.getElementById('iataInput').value;
             const icao = document.getElementById('icaoInput').value;
-            const f = document.getElementById('fInput').value;
-            const c = document.getElementById('cInput').value;
-            const w = document.getElementById('wInput').value;
-            const y = document.getElementById('yInput').value;
+            // const f = document.getElementById('fInput').value;
+            // const c = document.getElementById('cInput').value;
+            // const w = document.getElementById('wInput').value;
+            // const y = document.getElementById('yInput').value;
             const fcmMin = document.getElementById('fcmMinInput').value;
             const fcmPolicy = document.getElementById('fcmPolicyInput').value;
             const ccmMin = document.getElementById('ccmMinInput').value;
@@ -611,6 +630,18 @@
             const mtow = document.getElementById('mtow').value;
             const landing_weight = document.getElementById('landing_weight').value;
 
+            const config = {};
+            document.querySelectorAll('.config-input').forEach(input => {
+
+                const symbol = input.id.replace('Input', '');
+                const cabinType = input.getAttribute('data-symbol');
+                config[symbol] = {
+                    value: input.value,
+                    type: cabinType
+                };
+            });
+
+
             const payload = {
                 id: id,
                 sel_airline_id: sel_airline_id,
@@ -621,10 +652,11 @@
                 name: name,
                 iata: iata,
                 icao: icao,
-                f: f,
-                c: c,
-                w: w,
-                y: y,
+                config: config,
+                // f: f,
+                // c: c,
+                // w: w,
+                // y: y,
                 fcmMin: fcmMin,
                 fcmPolicy: fcmPolicy,
                 ccmMin: ccmMin,

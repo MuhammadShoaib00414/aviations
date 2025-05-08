@@ -56,21 +56,34 @@ class LeaveController extends Controller
         return view('pages.apps.hr-module.leave-management.index', compact('airports'));
     }
 
+
     public function getUserLeaveDates($user_id)
     {
         $leaves = Leave::where('employee_id', $user_id)->get(['start_date', 'end_date']);
-    
+
         $dates = [];
-    
+
         foreach ($leaves as $leave) {
             $period = Carbon::parse($leave->start_date)->toPeriod($leave->end_date);
-    
+
             foreach ($period as $date) {
                 $dates[] = $date->format('Y-m-d');
             }
         }
-    
-        return response()->json(array_unique($dates));
+
+        // Fetch off days (like Saturday, Sunday) from the DB
+        $offDays = DB::table('employee_off_days')
+            ->where('employee_id', $user_id)
+            ->value('off_days');
+
+        $offDays = $offDays ? json_decode($offDays) : [];
+
+
+
+        return response()->json([
+            'leaveDates' => array_values(array_unique($dates)),
+            'offDays' => $offDays,
+        ]);
     }
 
     public function entitlementData(Request $request)
@@ -195,7 +208,10 @@ class LeaveController extends Controller
     }
     public function store(Request $request)
     {
-        // dd($request->all());
+
+//         dd($request->all());
+
+
         // if (\Auth::user()->can('Create Leave')) {
         $validator = \Validator::make(
             $request->all(),
@@ -233,7 +249,7 @@ class LeaveController extends Controller
             $leaves_pending = LocalLeave::where('employee_id', '=', $request->employee_id)->where('leave_type_id', $leave_type->id)->where('status', 'Pending')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
         }
 
-        $total_leave_days = !empty($startDate->diff($endDate)) ? $startDate->diff($endDate)->days : 0;
+        $total_leave_days = $request->total_leave_days;
 
         $return = $leave_type->days - $leaves_used;
         if ($total_leave_days > $return) {
@@ -343,7 +359,7 @@ class LeaveController extends Controller
                             'user_id' => $employee->user_id,
                             'title' => 'Leave Management',
                             'notification' => $message,
-                            'url' => url('/hr/profileview/' . encrypt($employee->id)),
+                            'url' => url('/hr/leave-management') . '#tabLeaveRequest-pendingLeaves',
                             'document' => null,
                         ]);
                     }
@@ -359,10 +375,10 @@ class LeaveController extends Controller
                 'user_id' => auth()->id(),
                 'title' => 'Leave Management',
                 'notification' => 'You Have Applied Leave From ' . $request->start_dates . ' to ' . $request->end_dates,
-                'url' => url('/hr/profileview/' . encrypt($employee_id->id)),
+                'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#my_leave_information',
                 'document' => null,
             ]);
-            return redirect()->back()->with('success', 'Leave successfully created.');
+            return redirect()->back()->with('success', 'Leave created.');
         } else {
             return redirect()->back()->with('error', 'Leave type ' . $leave_type->title . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days..');
         }
@@ -825,7 +841,7 @@ class LeaveController extends Controller
 
                 $leave->save();
 
-                Flasher::addSuccess('Leave successfully updated!');
+                Flasher::addSuccess('Leave updated');
                 return response()->json([
                     'flasher' => Flasher::render(),
                     'success' => true,
@@ -871,7 +887,7 @@ class LeaveController extends Controller
 
                 $leave_approval = LeaveApproval::where('leave_id', $leave->id)->first();
                 $leave_approval->status = 'Cancelled';
-                $leave_approval->level = 1;
+                $leave_approval->level = 0;
                 $leave_approval->save();
 
                 $leaveLog = new LeaveLog();
@@ -892,7 +908,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($employee_id->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_id->id)) . '#my_leave_information',
                     'document' => null,
                 ]);
 
@@ -907,7 +923,7 @@ class LeaveController extends Controller
                     'user_id' => $currentApproval->leave_approved_by,
                     'title' => 'Leave Management',
                     'notification' => $first_app_message,
-                    'url' => url('/hr/profileview/' . encrypt($first_employee_id->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-VoidLeaves',
                     'document' => null,
                 ]);
                 // Overrider Approval Notification
@@ -919,11 +935,11 @@ class LeaveController extends Controller
                     'user_id' => $currentApproval->leave_override,
                     'title' => 'Leave Management',
                     'notification' => $first_app_message,
-                    'url' => url('/hr/profileview/' . encrypt($last_employee_id->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-VoidLeaves',
                     'document' => null,
                 ]);
 
-                Flasher::addSuccess('Leave successfully cancelled!');
+                Flasher::addSuccess('Leave cancelled');
                 return response()->json([
                     'flasher' => Flasher::render(),
                     'success' => true,
@@ -963,49 +979,69 @@ class LeaveController extends Controller
         $employee = Employee::with(['department', 'devicedesignation'])->find($leave->employee_id);
         $leavetype = LeaveType::find($leave->leave_type_id);
 
+        $station = Airport::where('id', $employee->airport_id)->select('iata_code')->first();
+        $iata_code = $station->iata_code ?? '-';
+
+
+
         return response()->json([
             'employee' => $employee,
             'leavetype' => $leavetype,
             'leave' => $leave,
+            'total_days' => $leave->total_leave_days,
+            'employee_station' => $iata_code,
+
         ]);
     }
 
 
+
     public function changeAction(Request $request)
     {
-
+//        dd($request->all());
 
         $leave = LocalLeave::find($request->leave_id);
         $emp_id = $leave->employee_id;
         $start_date = $leave->start_date;
         $end_date = $leave->end_date;
 
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id', 'name')->first();
+            $userId = $employee->user_id;
+            $userName = $employee->name;
+        } else {
+            $user = auth()->user();
+            $userId = $user->id;
+            $userName = $user->name;
+        }
+
+
 
         // Current Approval, Final Approver, and Override checks
         $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
-            ->where('leave_approved_by', \Auth::user()->id)
+            ->where('leave_approved_by', $userId)
             ->first();
         $final_approver = LeaveApproval::where('leave_id', $request->leave_id)
-            ->where('final_approver', \Auth::user()->id)
+            ->where('final_approver', $userId)
             ->first();
 
         $leave_override = LeaveApproval::where('leave_id', $request->leave_id)
-            ->where('leave_override', \Auth::user()->id)
+            ->where('leave_override', $userId)
             ->first();
 
         $getUserid = HRMEmployee::where('user_id', Auth::user()->id)->first();
 
-        // dd($currentApproval,$final_approver, $leave_override, $getUserid, $request->all() );
-        // Handle change status to "review-required"
+
         if ($request->status && $request->status == 'review-required') {
 
             $reviewRequired = new ReviewRequired();
-            $reviewRequired->user_id = Auth::user()->id;
+            $reviewRequired->user_id = $userId;
             $reviewRequired->leave_id = $request->leave_id;
             $reviewRequired->status = 'review-required';
-            $reviewRequired->status_notes = Auth::user()->name . ' requested review';
+            $reviewRequired->status_notes = $userName . ' requested review';
 
-            // $reviewRequired->employee_id = $getUserid->id;
+
             $reviewRequired->save();
 
             if ($currentApproval) {
@@ -1015,9 +1051,9 @@ class LeaveController extends Controller
                 $currentApproval->status = 'review-required';
                 $currentApproval->save();
                 LeaveLog::create([
-                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                    'user_id' => $userId,
                     'leave_id' => $request->leave_id,
-                    'status_notes' => Auth::user()->name . ' requested review',
+                    'status_notes' => $userName . ' requested review',
                     'status' => $request->status,
                     'remark' => $request->remark,
                     'level' => 1,
@@ -1037,7 +1073,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-OverrideLeaves',
                     'document' => null,
                 ]);
                 // For Aprroved Request user
@@ -1047,7 +1083,7 @@ class LeaveController extends Controller
                     'user_id' => $end_employee_details->id,
                     'title' => 'Leave Management',
                     'notification' => $message_enduser,
-                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)) . '#my_leave_information',
                     'document' => null,
                 ]);
             } elseif ($final_approver) {
@@ -1058,14 +1094,17 @@ class LeaveController extends Controller
                 $final_approver->status = 'review-required';
                 $final_approver->save();
                 LeaveLog::create([
-                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                    'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => Auth::user()->name . ' requested review',
+                    'status_notes' => $userName . ' requested review',
                     'status' => $request->status,
                     'remark' => $request->remark,
                     'level' => 2,
                 ]);
-
+                // Sending Notification and Saving Notification
+                $user = auth()->user();
+                $device_token = $user->fcm_token;
+                $employee_detail = HRMEmployee::where('id', $emp_id)->first();
                 $end_employee_details = User::where('id', $employee_detail->user_id)->first();
                 $end_employee_fcm_token = $end_employee_details->fcm_token;
 
@@ -1077,7 +1116,7 @@ class LeaveController extends Controller
                     'user_id' => auth()->id(),
                     'title' => 'Leave Management',
                     'notification' => $message,
-                    'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                    'url' => url('/hr/leave-management') . '#tabLeaveRequest-OverrideLeaves',
                     'document' => null,
                 ]);
                 // For Aprroved Request user
@@ -1087,7 +1126,7 @@ class LeaveController extends Controller
                     'user_id' => $end_employee_details->id,
                     'title' => 'Leave Management',
                     'notification' => $message_enduser,
-                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                    'url' => url('/hr/profileview/' . encrypt($employee_detail->id)) . '#my_leave_information',
                     'document' => null,
                 ]);
             } elseif ($leave_override) {
@@ -1098,9 +1137,9 @@ class LeaveController extends Controller
                 $leave_override->status = 'review-required';
                 $leave_override->save();
                 LeaveLog::craete([
-                    'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                    'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => Auth::user()->name . ' requested review',
+                    'status_notes' => $userName . ' requested review',
                     'status' => 'review-required',
                     'remark' => $request->remark,
                     'level' => 3,
@@ -1122,7 +1161,7 @@ class LeaveController extends Controller
                 'user_id' => auth()->id(),
                 'title' => 'Leave Management',
                 'notification' => $message,
-                'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                'url' => url('/hr/leave-management') . '#tabLeaveRequest-OverrideLeaves',
                 'document' => null,
             ]);
 
@@ -1133,7 +1172,7 @@ class LeaveController extends Controller
                 'user_id' => $end_employee_details->id,
                 'title' => 'Leave Management',
                 'notification' => $message_enduser,
-                'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                'url' => url('/hr/profileview/' . encrypt($employee_detail->id)) . '#my_leave_information',
                 'document' => null,
             ]);
 
@@ -1141,7 +1180,7 @@ class LeaveController extends Controller
             $leave->remark = $request->remark;
             $leave->save();
 
-            Flasher::addSuccess('Leave successfully updated!');
+            Flasher::addSuccess('Leave updated');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -1162,17 +1201,19 @@ class LeaveController extends Controller
                     $currentApproval->save();
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
 
@@ -1188,7 +1229,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1203,7 +1244,7 @@ class LeaveController extends Controller
                         'user_id' => $Final_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($employee_final_detail->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-pendingLeaves',
                         'document' => null,
                     ]);
 
@@ -1246,17 +1287,19 @@ class LeaveController extends Controller
                     $final_approver->level = 2;
                     $final_approver->save();
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 2,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 2,
                     ]);
 
@@ -1270,7 +1313,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1285,7 +1328,7 @@ class LeaveController extends Controller
                         'user_id' => $Requested_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
 
@@ -1323,23 +1366,26 @@ class LeaveController extends Controller
 
                     $leave_override->status = $request->status;
                     $leave_override->level = 3;
+                    $leave->remark = $request->remark;
                     $leave_override->save();
 
                     // Create a new record in the ReviewRequired table
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
-                        'employee_id' => Auth::user()->id,
+                        'remark' => $request->remark,
+                        'employee_id' => $userId,
                         'level' => 3,
                     ]);
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status_notes' => $userName . ' approved the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 3,
                     ]);
 
@@ -1353,7 +1399,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-ApprovedLeaves',
                         'document' => null,
                     ]);
 
@@ -1368,7 +1414,7 @@ class LeaveController extends Controller
                         'user_id' => $Requested_employee_detail->id,
                         'title' => 'Leave Management',
                         'notification' => $Final_message,
-                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($Requested_final_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
 
@@ -1409,21 +1455,23 @@ class LeaveController extends Controller
                     $currentApproval->level = 1;
                     $currentApproval->save();
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 1,
                     ]);
 
-                    // Sending Notification and Saving Notification
+//                    // Sending Notification and Saving Notification
                     $user = auth()->user();
                     $device_token = $user->fcm_token;
                     $employee_detail = HRMEmployee::where('id', $emp_id)->first();
@@ -1437,7 +1485,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1447,7 +1495,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 } elseif ($final_approver) {
@@ -1461,19 +1509,21 @@ class LeaveController extends Controller
                     // $firstReview->save();
 
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
-                        'employee_id' => Auth::user()->id,
+                        'remark' => $request->remark,
+                        'employee_id' => $userId,
                         'level' => 2,
                     ]);
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
+                        'remark' => $request->remark,
                         'level' => 2,
                     ]);
 
@@ -1492,7 +1542,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1503,7 +1553,7 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 } elseif ($leave_override) {
@@ -1513,18 +1563,18 @@ class LeaveController extends Controller
                     $leave_override->save();
 
                     LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
                         'level' => 3,
                     ]);
                     ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'user_id' => $userId, // Auth::id() is a shorthand for Auth::user()->id
                         'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' declined the leave',
+                        'status_notes' => $userName . ' declined the leave',
                         'status' => $request->status,
-                        'employee_id' => Auth::user()->id,
+                        'employee_id' => $userId,
                         'level' => 3,
                     ]);
 
@@ -1543,7 +1593,7 @@ class LeaveController extends Controller
                         'user_id' => auth()->id(),
                         'title' => 'Leave Management',
                         'notification' => $message,
-                        'url' => url('/hr/profileview/' . encrypt($getUserid->id)),
+                        'url' => url('/hr/leave-management').'#tabLeaveRequest-DeclinedLeaves',
                         'document' => null,
                     ]);
                     // For Aprroved Request user
@@ -1553,16 +1603,17 @@ class LeaveController extends Controller
                         'user_id' => $end_employee_details->id,
                         'title' => 'Leave Management',
                         'notification' => $message_enduser,
-                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)),
+                        'url' => url('/hr/profileview/' . encrypt($employee_detail->id)). '#my_leave_information',
                         'document' => null,
                     ]);
                 }
             }
 
             $leave->status = $request->status;
+            $leave->remark = $request->remark;
             $leave->save();
 
-            Flasher::addSuccess('Leave successfully updated!');
+            Flasher::addSuccess('Leave updated');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -1571,6 +1622,10 @@ class LeaveController extends Controller
             //            return redirect()->back()->with('success', 'Leave successfully updated.');
         }
     }
+
+
+
+
 
     public function jsoncount(Request $request)
     {
@@ -1770,8 +1825,15 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+        } else {
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
 
         // Role checks
         $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
@@ -1806,14 +1868,15 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         } else {
             $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
                 $query->where('final_approver', $userId);
             })
                 ->where(function ($query) {
-                    $query->where('status', 'Approved')
-                        ->orWhere('status', 'Declined');
+                    $query->where('status', 'Approved');
+//                        ->orWhere('status', 'Declined');
                 })
                 ->where('level', 1)
                 ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
@@ -1835,6 +1898,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         }
 
@@ -1842,23 +1906,35 @@ class LeaveController extends Controller
 
         // Map data for DataTables
         $data = $leaveApprovals->map(function ($leaveApproval, $index) {
+
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
+
+            $status = $leaveApproval->status;
+
+            if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved') {
+                $status = 'Pending';
+            }
+
+
+
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
-                                 data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
+
+                'approval' => '<div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
+                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="editBtn text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
-                    . $leaveApproval->status . '
+                    . $status . '
                             </div>',
 
                 'leave_type' => $leave->leaveType->title ?? 'N/A',
@@ -1867,9 +1943,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
 
@@ -1881,6 +1961,7 @@ class LeaveController extends Controller
                                     data-id="' . $leave->id . '">
                                     Manage
                                 </button>
+                                 <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                             </div>',
 
             ];
@@ -1896,8 +1977,16 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        } else {
+            $user = auth()->user();
+            $userId = $user->id;
+        }
+
         $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
 
 
@@ -1926,6 +2015,7 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         //        dd($reviewOverridenLeaves);
@@ -1935,17 +2025,19 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
+
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
+                'approval' => '<div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="bg-info text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -1957,9 +2049,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => $isOverrideApprover
@@ -1967,7 +2063,10 @@ class LeaveController extends Controller
                             <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                                 data-bs-toggle="modal" data-bs-target="#manageaction"
                                 data-id="' . $leaveApproval->leave_id . '">Manage</button>
+
+                             <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                         </div>'
+
                     : '',
 
 
@@ -1981,7 +2080,16 @@ class LeaveController extends Controller
     // InLine Leaves
     public function inLineLeaves(Request $request)
     {
-        $user = auth()->user();
+        //        $user = auth()->user();
+
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        } else {
+            $user = auth()->user();
+        }
 
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
@@ -2011,6 +2119,7 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         // Map data for DataTables
@@ -2018,18 +2127,21 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
+
+
 
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
+                'approval' => '<div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="editBtn text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2041,9 +2153,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => '',
@@ -2061,8 +2177,18 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        //        $user = auth()->user();
+        //        $userId = $user->id;
+
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        } else {
+            $user = auth()->user();
+            $userId = $user->id;
+        }
 
         // Role checks
         $isFirstApprover = LeaveApproval::where('leave_approved_by', $userId)->exists();
@@ -2094,6 +2220,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         } else {
             $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
@@ -2121,6 +2248,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         }
 
@@ -2129,11 +2257,12 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
+                'approval' => '<div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
@@ -2165,6 +2294,7 @@ class LeaveController extends Controller
                                 data-id="' . $leave->id . '">
                                 Manage
                             </button>
+                             <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                         </div>' : '',
 
 
@@ -2180,12 +2310,23 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        //        $user = auth()->user();
+        //        $userId = $user->id;
+
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        } else {
+            $user = auth()->user();
+            $userId = $user->id;
+        }
 
         // Role checks
         $final_approver = LeaveApproval::where('final_approver', $userId)->exists();
         $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
+
 
 
         // Fetch appropriate leave approvals
@@ -2194,7 +2335,7 @@ class LeaveController extends Controller
                 $query->where('final_approver', $user->id);
             })
                 ->where('status', 'Declined')
-                ->where('level', 2)
+                ->whereIn('level', [1, 2])
                 ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
                     $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
                         $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
@@ -2214,6 +2355,7 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         } else {
             $leaveApprovals = LeaveApproval::where(function ($query) use ($user) {
@@ -2241,25 +2383,28 @@ class LeaveController extends Controller
                     });
                 })
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+                ->orderBy('id','desc')
                 ->get();
         }
 
         // Map data for DataTables
         $data = $leaveApprovals->map(function ($leaveApproval, $index) use ($isOverrideApprover) {
             $leave = $leaveApproval->leave;
+
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer"
+                'approval' => '<div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
                                  data-bs-toggle="modal"data-bs-target="#userApprovalDetails"
                                  data-leave-id="' . $leave->id . '">
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="bg-danger text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="deleteBtn text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2271,9 +2416,13 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download>
-                        <i class="fa fa-download"><img src="/uploads/leave-attachment/' . $leave->leave_attachment . '" style="width:20%" alt=""></i>
-                    </a>' : 'N/A',
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
 
@@ -2299,7 +2448,15 @@ class LeaveController extends Controller
     {
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
-        $user = auth()->user();
+
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        } else {
+            $user = auth()->user();
+        }
 
         $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
             $query->where('leave_approved_by', $user->id)
@@ -2326,19 +2483,21 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         $data = $voidLeaves->map(function ($leaveApproval, $index) {
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             return [
                 'DT_RowIndex' => $index + 1,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px fs-8 cursor-pointer" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leaveApproval->id . '">See Approval</div>',
+                'approval' => '<div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leaveApproval->id . '">See Approval</div>',
 
-                'status' => '<div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="bg-danger text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2348,7 +2507,14 @@ class LeaveController extends Controller
                 'total_days' => $leave->total_leave_days ?? 'N/A',
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
-                'document' => $leave->leave_attachment ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download><i class="fa fa-download"></i> Download</a>' : 'N/A',
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason ?? 'N/A',
                 'last_update' => $leaveApproval->updated_at->format('d-M-y'),
             ];
@@ -2363,8 +2529,18 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
-        $user = auth()->user();
-        $userId = $user->id;
+        //        $user = auth()->user();
+        //        $userId = $user->id;
+
+        if ($request->staff_id) {
+
+            $employee = HRMEmployee::where('id', $request->staff_id)->select('user_id')->first();
+            $userId = $employee->user_id;
+            $user = User::where('id', $userId)->first();
+        } else {
+            $user = auth()->user();
+            $userId = $user->id;
+        }
 
         // Check if user is involved in approvals
         $currentApproval = LeaveApproval::where('leave_approved_by', $userId)->exists();
@@ -2396,6 +2572,7 @@ class LeaveController extends Controller
                 });
             })
             ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
+            ->orderBy('id','desc')
             ->get();
 
         if ($allLeaves->isEmpty()) {
@@ -2409,20 +2586,21 @@ class LeaveController extends Controller
             $leave = $leaveApproval->leave;
             $employee = $leave->employee->name;
 
-            $station = $employee->airport->iata_code ?? '';
+            $airport = Airport::where('id', $leave->employee->airport_id)->select('iata_code')->first();
+            $station = $airport->iata_code ?? '';
 
             // Custom status badge logic based on user role and approval level
             $status = $leaveApproval->status;
 
             if ($final_approver && $leaveApproval->level == 1 && $status == 'Approved') {
-                $statusBadge = '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer"
+                $statusBadge = '<div class="editBtn text-light text-center rounded w-75px cursor-pointer"
                             data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Pending</div>';
             } else {
                 $statusBadge = match ($status) {
                     'Approved' => '<div class="greenBtn text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'Declined' => '<div class="bg-danger text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'Cancelled' => '<div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'Pending' => '<div class="label-warning-ActStaff text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Declined' => '<div class="deleteBtn text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Cancelled' => '<div class="bg-danger text-center text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Pending' => '<div class="editBtn text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
                     'review-required' => '<div class="bg-info text-center text-light px-2 rounded text-nowrap" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Review Required</div>',
                     default => '<div class="bg-secondary text-light text-center rounded w-75px cursor-pointer">Unknown</div>',
                 };
@@ -2430,10 +2608,8 @@ class LeaveController extends Controller
 
             // Airport code
 
-            // Attachment download link
-            $attachment = $leave->leave_attachment
-                ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download><i class="fa fa-download"></i> Download</a>'
-                : 'N/A';
+
+
 
             // Manage button logic
             // Manage button logic
@@ -2444,7 +2620,7 @@ class LeaveController extends Controller
                     $canManage = true;
                 }
             } elseif ($final_approver && $leaveApproval->level == 1) {
-                if (!in_array($status, ['Cancelled', 'review-required', 'Pending'])) {
+                if (!in_array($status, ['Cancelled', 'review-required', 'Pending','Declined'])) {
                     $canManage = true;
                 }
             } elseif ($isOverrideApprover) {
@@ -2458,6 +2634,7 @@ class LeaveController extends Controller
                     <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
                         data-bs-toggle="modal" data-bs-target="#manageaction"
                         data-id="' . $leave->id . '">Manage</button>
+                         <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                     </div>'
                 : ' ';
 
@@ -2465,14 +2642,21 @@ class LeaveController extends Controller
             // Prepare formatted data
             $formattedLeaves[] = [
                 'DT_RowIndex' => $i++,
-                'approval' => '<div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leave->id . '">See Approval</div>',
+                'approval' => '<div class="seeApproval text-center text-light rounded w-75px fs-8" data-bs-toggle="modal" data-bs-target="#userApprovalDetails" data-leave-id="' . $leave->id . '">See Approval</div>',
                 'status' => $statusBadge,
                 'leave_type' => $leave->leaveType?->title ?? 'N/A',
                 'period' => \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') . ' - ' . \Carbon\Carbon::parse($leave->end_date)->format('d-M-y'),
                 'total_days' => $leave->total_leave_days,
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
-                'document' => $attachment,
+                'document' => $leave->leave_attachment
+                    ? '<a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" target="_blank" style="margin-right:10px;" title="View">
+                            <i class="fa fa-eye"></i>
+                       </a>
+                       <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
+                            <i class="fa fa-download"></i>
+                       </a>'
+                    : 'N/A',
                 'leave_reason' => $leave->leave_reason,
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => $manageButton
@@ -2493,7 +2677,6 @@ class LeaveController extends Controller
 
         return view('pages.apps.hr-module.leave-management.leave-report', compact('departments', 'handling'));
     }
-
 
     public function getMonthButtonsAndTheadData(Request $request)
     {
@@ -2554,6 +2737,7 @@ class LeaveController extends Controller
                     'periodType' => $period,
                     'leavesData' => $leaveData,
                     'leaveTypes' => $leaveTypes,
+                    'status' => $request->status,
                 ]
             ])->render();
 
@@ -2697,6 +2881,7 @@ class LeaveController extends Controller
                 'periodType' => $period,
                 'leavesData' => $leaveData,
                 'leaveTypes' => $leaveTypes,
+                'status' => $request->status,
             ]
         ])->render();
 
@@ -2722,6 +2907,7 @@ class LeaveController extends Controller
         ])
             ->whereHas('employee')
             ->whereHas('HRMleaveType');
+
 
         if ($request->filled('status')) {
             $status = Str::lower($request->status);
@@ -2759,6 +2945,7 @@ class LeaveController extends Controller
             $leaveTypeStats = [];
             $leaveStatuses = [];
             $totalBalance = 0;
+            $totalPendingLeaves = 0;
 
             foreach ($allLeaveTypes as $type) {
                 $leaveTypeStats[$type->id] = [
@@ -2869,6 +3056,8 @@ class LeaveController extends Controller
                     'type' => $leave->HRMleaveType->title
                 ];
 
+
+
                 $leaveTypeId = $leave->HRMleaveType->id;
                 $leaveStart = Carbon::parse($leave->start_date);
                 $leaveEnd = Carbon::parse($leave->end_date);
@@ -2883,6 +3072,10 @@ class LeaveController extends Controller
                             if (isset($leaveTypeStats[$leaveTypeId])) {
                                 $leaveTypeStats[$leaveTypeId]['used_days']++;
                                 $leaveTypeStats[$leaveTypeId]['remaining_days']--;
+                            }
+
+                            if (strtolower($leave->status) == "pending") {
+                                $totalPendingLeaves++;
                             }
                         }
                     }
@@ -2924,6 +3117,10 @@ class LeaveController extends Controller
                             if (isset($leaveTypeStats[$leaveTypeId])) {
                                 $leaveTypeStats[$leaveTypeId]['used_days'] += count($leaveDatesInWeek);
                                 $leaveTypeStats[$leaveTypeId]['remaining_days'] -= count($leaveDatesInWeek);
+                            }
+
+                            if (strtolower($leave->status) == "pending") {
+                                $totalPendingLeaves += count($leaveDatesInWeek);
                             }
                         }
                     }
@@ -2992,6 +3189,10 @@ class LeaveController extends Controller
                                     $leaveTypeStats[$leaveTypeId]['used_days'] += $actualDays;
                                     $leaveTypeStats[$leaveTypeId]['remaining_days'] -= $actualDays;
                                 }
+
+                                if (strtolower($leave->status) == "pending") {
+                                    $totalPendingLeaves += $actualDays;
+                                }
                             }
                         }
                     }
@@ -3012,6 +3213,7 @@ class LeaveController extends Controller
                 'department' => $employee->department->name ?? 'N/A',
                 'position' => $employee->position->name ?? 'N/A',
                 'station' => $employee->airport->iata_code ?? 'N/A',
+                'totalPendingLeaves' => $totalPendingLeaves,
                 'leaveStatus' => $leaveStatuses,
                 'date_wise_leaves' => $dateWiseLeaves,
                 'leave_dates' => array_unique($leaveDates),
@@ -3220,12 +3422,15 @@ class LeaveController extends Controller
             ->whereHas('employee')
             ->whereHas('HRMleaveType');
 
+
+
         $filterOption = $request->filterOption;
         $period = $request->period;
         $months = $request->months ?? [];
         $years = $request->year ?? [];
         $fromDate = $request->fromDate;
         $toDate = $request->toDate;
+
 
         if ($request->filled('status')) {
             $status = Str::lower($request->status);
@@ -3239,6 +3444,7 @@ class LeaveController extends Controller
                 });
             }
         }
+
         // Common variables for both filter options
         $globalStart = null;
         $globalEnd = null;
@@ -3275,6 +3481,7 @@ class LeaveController extends Controller
             $globalEnd = Carbon::create(max($years), max($months), 1)->endOfMonth();
         }
 
+
         // Optional filters
         if ($request->department) {
             $leaves->whereHas('employee', function ($query) use ($request) {
@@ -3306,42 +3513,47 @@ class LeaveController extends Controller
             if ($effectiveEnd->lessThan($effectiveStart)) continue;
 
             $currentDate = $effectiveStart->copy();
-
             while ($currentDate->lte($effectiveEnd)) {
-                // Determine grouping key by period
-                switch ($period) {
-                    case 'daily':
-                        $key = $currentDate->format('Y_m_d');
-                        break;
-                    case 'monthly':
-                        $key = $currentDate->format('Y_m');
-                        break;
-                    case 'quarterly':
-                        $quarter = ceil($currentDate->month / 3);
-                        $key = $currentDate->year . '_Q' . $quarter;
-                        break;
-                    case 'weekly':
-                        $weekStart = $currentDate->copy()->startOfWeek()->format('Y_m_d');
-                        $weekEnd = $currentDate->copy()->endOfWeek()->format('Y_m_d');
-                        $key = $weekStart . '|' . $weekEnd;
-                        break;
+
+                if (in_array($currentDate->month, $months)) {
+                    // Determine grouping key by period
+                    switch ($period) {
+                        case 'daily':
+                            $key = $currentDate->format('Y_m_d');
+                            break;
+                        case 'monthly':
+                            $key = $currentDate->format('Y_m');
+                            break;
+                        case 'quarterly':
+                            $quarter = ceil($currentDate->month / 3);
+                            $key = $currentDate->year . '_Q' . $quarter;
+                            break;
+                        case 'weekly':
+                            $weekStart = $currentDate->copy()->startOfWeek()->format('Y_m_d');
+                            $weekEnd = $currentDate->copy()->endOfWeek()->format('Y_m_d');
+                            $key = $weekStart . '|' . $weekEnd;
+                            break;
+                    }
+
+                    $columnKeys[$key] = true;
+
+                    if (!isset($grouped[$type])) {
+                        $grouped[$type] = ['leave_type' => $type, 'total_leaves' => 0];
+                    }
+                    if (!isset($grouped[$type][$key])) {
+                        $grouped[$type][$key] = 0;
+                    }
+
+                    $grouped[$type][$key]++;
+                    $grouped[$type]['total_leaves']++;
                 }
 
-                $columnKeys[$key] = true;
-
-                if (!isset($grouped[$type])) {
-                    $grouped[$type] = ['leave_type' => $type, 'total_leaves' => 0];
-                }
-                if (!isset($grouped[$type][$key])) {
-                    $grouped[$type][$key] = 0;
-                }
-
-                $grouped[$type][$key]++;
-                $grouped[$type]['total_leaves']++;
 
                 $currentDate->addDay();
             }
         }
+
+
 
         // Generate all columns based on period and filter
         $allColumns = [];
@@ -3368,6 +3580,7 @@ class LeaveController extends Controller
                                 $allColumns[] = $weekKey;
                                 $current->addWeek();
                             }
+
                             break;
 
                         case 'monthly':
@@ -3455,8 +3668,8 @@ class LeaveController extends Controller
                 });
                 break;
         }
-
         // Ensure all columns exist in grouped data
+
         foreach ($grouped as &$row) {
             foreach ($allColumns as $col) {
                 if (!isset($row[$col])) {
@@ -3474,11 +3687,12 @@ class LeaveController extends Controller
             });
         }
 
+
+
         $data = [
             'columns' => array_merge(['Leave Type'], $allColumns, ['Total']),
             'data' => array_values($grouped),
         ];
-
 
         return $data;
     }

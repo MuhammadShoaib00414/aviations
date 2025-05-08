@@ -67,6 +67,7 @@ class Flight extends Model
         'capacity_s',
         'capacity_m',
         'capacity_y',
+        'capacity_r',
         'pax_a_booked',
         'pax_c_booked',
         'pax_w_booked',

@@ -240,20 +240,20 @@
 
                                     if (detail.status === 'Pending') {
                                         statusClass =
-                                            'label-warning-ActStaff text-center text-light rounded w-75px';
+                                            'editBtn text-center text-light rounded w-75px';
                                     } else if (detail.status === 'review-required') {
                                         statusClass =
-                                            'bg-info text-light px-2 text-center rounded text-nowrap';
+                                            'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                         statusText =
                                             'Review Required'; // Show "Review Required" instead of "review-required"
                                     } else if (detail.status === 'Declined') {
                                         statusClass =
-                                            'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                            'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                         statusText =
                                             'Declined'; // Show "Declined" instead of "Reject"
                                     } else if (detail.status === 'Cancelled') {
                                         statusClass =
-                                            'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                            'bg-danger text-center text-light rounded w-75px fs-8';
                                         statusText =
                                             'Cancelled'; // Show "Declined" instead of "Reject"
                                     }
@@ -323,21 +323,21 @@
                                         'greenBtn text-light text-center rounded w-75px';
                                     if (detail.status === 'Pending') {
                                         statusClass =
-                                            'label-warning-ActStaff text-center text-light rounded w-75px';
+                                            'editBtn text-center text-light rounded w-75px';
                                     } else if (detail.status === 'Review Required') {
                                         statusClass =
                                             'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                     } else if (detail.status === 'Declined') {
                                         statusClass =
-                                            'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                            'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                     } else if (detail.status === 'Cancelled') {
                                         statusClass =
-                                            'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                            'bg-danger text-center text-light rounded w-75px fs-8';
                                         statusText =
                                             'Cancelled'; // Show "Declined" instead of "Reject"
                                     } else if (detail.status === 'Rejected') {
                                         statusClass =
-                                            'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                            'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                         statusText =
                                             'Declined'; // Show "Declined" instead of "Reject"
                                     }
@@ -396,6 +396,11 @@
                             $('#leave-reason').text(data.leave.leave_reason || '');
                             $('#leave-status').text(data.leave.status || '');
                             $('#leave-id').val(data.leave.id);
+                            $('#total-days').text(data.total_days);
+                            $('#employee-station').text(data.employee_station || '');
+
+                            $('#modal-employee-name').text(data.employee.name || '');
+                            $('#modal-employee-station').text(data.employee_station || '');
                         },
                         error: function(error) {
                             console.log(error);
@@ -411,6 +416,30 @@
                     };
                     return new Date(dateString).toLocaleDateString(undefined, options);
                 }
+
+                $(document).on('click', '.approveSave-btn', function () {
+                    const leaveId = $(this).data('id');
+
+                    if (!confirm('Are you sure you want to approve this leave?')) return;
+
+                    $.ajax({
+                        url: '/leave/changeaction',
+                        method: 'POST',
+                        data: {
+                            leave_id: leaveId,
+                            status: 'Approved',
+
+                            _token: $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            alert(response.message || 'Leave approved successfully.');
+                            $('#your-datatable-id').DataTable().ajax.reload(); // Reload your table if needed
+                        },
+                        error: function (xhr) {
+                            alert('Something went wrong. Please try again.');
+                        }
+                    });
+                });
 
             });
 
@@ -468,7 +497,13 @@
                 });
 
                 $('#reject-btn').on('click', function() {
-                    submitForm('Declined');
+                    $('#rejectLeaveModal').modal('show');
+                    // submitForm('Declined');
+                });
+
+                $('#rejectLeaveModal').on('show.bs.modal', function () {
+                    $('#rejectRemark').val('');
+                    $('#rejectRemarkError').hide();
                 });
 
                 $('#change-btn').on('click', function() {
@@ -483,6 +518,20 @@
                     $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
                     submitForm('review-required',
                         newLeaveReason); // Submit form with "review-required" status and the new remark
+                });
+
+                $('#confirmRejectBtn').on('click', function() {
+                    const remark = $('#rejectRemark').val().trim();
+
+                    // if (remark === '') {
+                    //     $('#rejectRemarkError').text('Please enter a remark.').show();
+                    //     return;
+                    // } else {
+                    //     $('#rejectRemarkError').hide();
+                    // }
+
+                    submitForm('Declined', remark);
+                    $('#rejectLeaveModal').modal('hide');
                 });
             });
         </script>
@@ -590,9 +639,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
 
@@ -712,9 +759,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Override Leave Table
@@ -816,12 +861,10 @@
                                 data: 'action',
                                 name: 'action',
                                 orderable: false,
-                                searchable: false
+                                searchable: false,
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of In Line Leave Table
@@ -925,9 +968,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Approved Leave Table
@@ -1031,9 +1072,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Declined Leave Table
@@ -1131,9 +1170,7 @@
                                 name: 'last_update'
                             },
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
                 // End of Void Leave Table
@@ -1237,9 +1274,7 @@
                                 searchable: false
                             }
                         ],
-                        order: [
-                            [1, 'asc']
-                        ],
+
                     });
                 }
 

@@ -795,6 +795,8 @@
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w">W</td>
                                         @elseif($flight_details['flight']['capacity_s'] != null)
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w">S</td>
+                                        @elseif($flight_details['flight']['capacity_r'] != null)
+                                            <td class="y-row text-start ps-2 pax-ldm-capacity-r">R</td>
                                         @else
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w"></td>
                                         @endif

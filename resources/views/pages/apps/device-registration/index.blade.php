@@ -85,7 +85,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="devicesTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -144,7 +144,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="pendingDevicesTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -202,7 +202,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="temporaryDevicesTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -262,7 +262,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="rejectedDevicesTable">
-                    <thead>
+                    <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -443,6 +443,9 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
                     fixedHeader: true,
                     dom: 'lfrtip',
                     initComplete: function() {
@@ -489,7 +492,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'
@@ -565,6 +568,9 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
                     fixedHeader: true,
                     dom: 'lfrtip',
                     initComplete: function() {
@@ -611,7 +617,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'
@@ -676,6 +682,9 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
                     fixedHeader: true,
                     dom: 'lfrtip',
                     initComplete: function() {
@@ -722,7 +731,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'
@@ -790,6 +799,9 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
                     fixedHeader: true,
                     dom: 'lfrtip',
                     initComplete: function() {
@@ -836,7 +848,7 @@
                         }
                     ],
                     columns: [{
-                            data: 'id'
+                            data: 'DT_RowIndex'
                         },
                         {
                             data: 'user_name'

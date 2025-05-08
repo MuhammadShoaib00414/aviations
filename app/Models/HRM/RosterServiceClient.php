@@ -3,14 +3,19 @@
 namespace App\Models\HRM;
 
 use App\Models\Admin\Sla;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Flight;
+use App\Models\Admin\AirlineSlaService;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class RosterServiceClient extends Model
 {
     use HasFactory;
+    use SoftDeletes;
     protected $table = 'roster_service_employee';
+    protected $dates = ['deleted_at'];
+
     protected $fillable = [
         'roster_id',
         'roster_service_id',
@@ -41,6 +46,11 @@ class RosterServiceClient extends Model
         'shift_id',
         'updated_at'
     ];
+
+    public function servicesairline()
+    {
+        return $this->belongsTo(AirlineSlaService::class,'sla_id', 'id');
+    }
 
     public function roasterService()
     {

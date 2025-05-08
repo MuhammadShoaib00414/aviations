@@ -128,14 +128,14 @@
 
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-light" id="confirmDeleteModalLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Deletion
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Cancellation
                 </h5>
                 <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <div class="modal-body">
-                <p>Are you sure you want to delete this leave request?</p>
+            <div class="modal-body py-3">
+                <p>Are you sure you want to Cancel this leave request?</p>
                 <!-- Remark field -->
                 <div class="form-group">
                     <label for="deleteRemark">Enter Remark</label>
@@ -144,15 +144,14 @@
                 <!-- Error message placeholder -->
                 <div id="remarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
+            <div class="modal-footer py-3">
                 <button type="button" class="submitButton submitButton-green" id="confirmDeleteBtn">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="userApprovalDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="userInfoApprovalDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
@@ -188,7 +187,7 @@
     </div>
 </div>
 <!-- HTML code -->
-<div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="pendingInfoLeavesDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
      aria-hidden="true" style="display: none">
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
@@ -253,6 +252,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                        const $tableWrapper = $('#leaveInformationTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 fixedColumns: {
@@ -282,8 +288,7 @@
                     {data: 'leave_reason', name: 'leave_reason'},
                     {data: 'last_update', name: 'last_update'},
                     {data: 'action', name: 'action', orderable: false, searchable: false},
-                ],
-                order: [[1, 'asc']],
+                ]
             });
         }
 
@@ -349,12 +354,12 @@
             const remark = $('#deleteRemark').val();
             const remarkError = $('#remarkError');
 
-            remarkError.text('').hide();
-
-            if (!remark.trim()) {
-                remarkError.text('Please enter a reason for cancelling the leave.').show();
-                return;
-            }
+            // remarkError.text('').hide();
+            //
+            // if (!remark.trim()) {
+            //     remarkError.text('Please enter a reason for cancelling the leave.').show();
+            //     return;
+            // }
 
             $.ajax({
                 url: '/hr/leave-management/destroy/' + leaveIdToDelete,
@@ -477,7 +482,7 @@
     });
 
     $(document).ready(function() {
-        $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
+        $('#pendingInfoLeavesDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
@@ -499,16 +504,16 @@
                                 'greenBtn text-light text-center rounded w-75px';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
                                     'action-btn bg-info text-center text-light rounded w-115px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             }
@@ -548,7 +553,7 @@
     });
 
     $(document).ready(function() {
-        $('#userApprovalDetails').on('show.bs.modal', function(event) {
+        $('#userInfoApprovalDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
@@ -569,21 +574,21 @@
 
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'review-required') {
                                 statusClass =
-                                    'bg-info text-light px-2 text-center rounded text-nowrap';
+                                    'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                 statusText =
                                     'Review Required'; // Show "Review Required" instead of "review-required"
-                            } else if (detail.status === 'Rejected') {
+                            } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             }
                             else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             }

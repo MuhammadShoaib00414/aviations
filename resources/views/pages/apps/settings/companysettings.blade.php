@@ -51,6 +51,14 @@
     <label for="notification_audio">Upload Notification Sound:</label>
     <input type="file" id="notification_audio" name="notification_audio" accept="audio/*">
 
+    <br>
+    <label for="">Leave Type:</label>
+    <select name="leave_type" id="leave_type">
+        <option value="" selected disabled>Select</option>
+       <option value="working_days" {{ $logo->leave_type == 'working_days' ? 'selected' : '' }}>Working Days</option>
+        <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar Days</option>
+    </select>
+
     <button type="submit">Save All</button>
 </form>
 
@@ -120,7 +128,7 @@
     <script>
         $("#country_selector").countrySelect({
             defaultCountry: "{{ strtolower($logo->country_code) }}"
-        });           
+        });
         $('#client-config-form').on('submit', function(e) {
             e.preventDefault();
             let countryData = $("#country_selector").countrySelect("getSelectedCountryData");
