@@ -10,7 +10,9 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Library;
 use App\Models\Admin\Document;
+use App\Models\Admin\Department;
 use App\Models\Admin\ReadAndSign;
+use App\Services\FirebaseService;
 use Illuminate\Support\Facades\DB;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
@@ -18,7 +20,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\LibraryLocation;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
-use App\Services\FirebaseService;
 use App\Models\HRM\Employee as HRMEmployee;
 
 class AirlineLibraryController extends Controller
@@ -323,7 +324,10 @@ class AirlineLibraryController extends Controller
             ->whereDoesntHave('parent.airline')
             ->get();
 
-        $departments = DB::table('departments')->select('id', 'name')->orderBy('name')->get();
+        $departments = Department::select('id', 'name')
+            ->whereNull('deleted_at')
+            ->orderBy('name')
+            ->get();
         $positions = DB::table('positions')->select('id', 'name')->orderBy('name')->get();
         $employees = Employee::select('id', 'name')->orderBy('name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
