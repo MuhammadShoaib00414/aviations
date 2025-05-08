@@ -20,7 +20,7 @@
                 </div>
             @endcan
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable">
+                <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable" style="width:100%">
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
@@ -119,6 +119,7 @@
 
 
         $(document).on('click', '#licenseApprovalTab', function () {
+            // alert('as');
             initializeLicenseApprovalDataTable();
         });
 
@@ -138,7 +139,7 @@
                 ],
                 dom: 'lfrtip',
                 fixedHeader: true,
-                scrollX: true,
+                // scrollX: true,
                 fixedColumns: {
                     leftColumns: 2,
                 },
@@ -229,6 +230,7 @@
                 ]
             });
         }
+
 
 
         // Update DEX date

@@ -722,6 +722,8 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::post('leave-type-add', [LeaveTypeController::class, 'storeLeaveType'])->name('leave-type-add');
                 Route::post('leave-type-upload/{id}', [LeaveTypeController::class, 'updateLeaveType'])->name('leaveType-update');
                 Route::get('leave-type-delete/{id}', [LeaveTypeController::class, 'deleteLeaveType'])->name('leave-type-delete');
+                Route::post('/calculate-total-days', [LeaveTypeController::class, 'calculateTotalDays']);
+
 
                 Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
                 // Route::post('/public-holiday-store', [PublicHolidayController::class, 'store'])->name('public-holiday.store');
@@ -910,6 +912,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/entitlement-list', [LeaveController::class, 'entitlementData']);
 
             Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest'])->middleware('can:Leave Requests')->name('leave.request');
+
 
             Route::get('/pending-leaves', [LeaveController::class, 'pendingLeaves']);
             Route::get('/override-leaves', [LeaveController::class, 'overrideLeaves']);

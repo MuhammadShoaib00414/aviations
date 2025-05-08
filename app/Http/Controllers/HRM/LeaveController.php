@@ -208,7 +208,10 @@ class LeaveController extends Controller
     }
     public function store(Request $request)
     {
-        // dd($request->all());
+
+//         dd($request->all());
+
+
         // if (\Auth::user()->can('Create Leave')) {
         $validator = \Validator::make(
             $request->all(),
@@ -246,7 +249,7 @@ class LeaveController extends Controller
             $leaves_pending = LocalLeave::where('employee_id', '=', $request->employee_id)->where('leave_type_id', $leave_type->id)->where('status', 'Pending')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
         }
 
-        $total_leave_days = !empty($startDate->diff($endDate)) ? $startDate->diff($endDate)->days : 0;
+        $total_leave_days = $request->total_leave_days;
 
         $return = $leave_type->days - $leaves_used;
         if ($total_leave_days > $return) {
