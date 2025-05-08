@@ -242,6 +242,9 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
         <script>
+            $('#abbr').on('input', function() {
+                $(this).val($(this).val().toUpperCase());
+            });
             $(document).ready(function() {
 
                 $('#locations').select2({
@@ -295,29 +298,29 @@
 
                 $('#locations').on('change', function() {
                     const $select = $(this);
-            const allOptions = $select.find('option:not([value="select-all"])');
-            const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
-            const allSelected = selectedOptions === allOptions.length;
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
 
-            if (allSelected) {
-                $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
-            } else {
-                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-            }
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
 
-            const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
 
-            if (anyOptionUnselected) {
-                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-            }
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
 
-            if (selectedOptions > 0) {
-                $select.next('span.select2').find('ul').html(
-                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                );
-            } else {
-                $select.next('span.select2').find('ul').html('');
-            }
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
                 });
             });
 

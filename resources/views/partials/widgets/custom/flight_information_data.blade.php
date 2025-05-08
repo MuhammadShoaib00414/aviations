@@ -724,6 +724,7 @@
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
+
                             @if ($flight_details['flight']['capacity_j'] != null)
                                 <td class="border-0">J</td>
                             @elseif($flight_details['flight']['capacity_c'] != null)
@@ -731,13 +732,17 @@
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
+                            
                             @if ($flight_details['flight']['capacity_s'] != null)
                                 <td class="border-0">S</td>
                             @elseif($flight_details['flight']['capacity_w'] != null)
                                 <td class="border-0">W</td>
+                            @elseif($flight_details['flight']['capacity_r'] != null)
+                                <td class="border-0">R</td>
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
+                            
                             @if ($flight_details['flight']['capacity_m'] != null)
                                 <td class="border-0">M</td>
                             @elseif($flight_details['flight']['capacity_y'] != null)
@@ -801,6 +806,16 @@
                                 @endif
                             @endif
 
+                            {{-- Remaining --}}
+                            @if ($flight_details['flight']['capacity_r'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        disabled>
+                                </td>
+                            @endif
+                            {{-- Remaining --}}
+
                             @if ($flight_details['flight']['capacity_s'] == null)
                                 @if ($flight_details['flight']['capacity_w'] != null)
                                     <td class="border-0 text-center">
@@ -816,6 +831,7 @@
                                             disabled>
                                     </td>
                                 @endif
+                            
                             @else
                                 @if ($flight_details['flight']['capacity_s'] != null)
                                     <td class="border-0 text-center">
@@ -833,6 +849,7 @@
                                 @endif
 
                             @endif
+
                             <!-- Capacity Y or M -->
                             @if ($flight_details['flight']['capacity_m'] != null)
                                 <td class="border-0 text-center">
@@ -912,6 +929,12 @@
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px fs-8"
                                         value="{{ $flight_details['flight']['capacity_w'] }}" id="cfg_capacity_w">
+                                </td>
+                            @elseif ($flight_details['flight']['capacity_r'] != null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px fs-8"
+                                        value="{{ $flight_details['flight']['capacity_r'] }}" id="cfg_capacity_r">
                                 </td>
                             @else
                                 <td class="border-0 text-center d-none">
@@ -1550,6 +1573,8 @@
                                     <td class="border-0">S</td>
                                 @elseif($flight_details['flight']['capacity_w'] != null)
                                     <td class="border-0">W</td>
+                                @elseif($flight_details['flight']['capacity_r'] != null)
+                                    <td class="border-0">R</td>
                                 @else
                                     <td class="border-0 d-none"></td>
                                 @endif
@@ -1607,6 +1632,7 @@
                                 @else
                                     <td class="border-0 d-none"></td>
                                 @endif
+
                                 @if ($flight_details['flight']['capacity_s'] != null)
                                     <td class="border-0 text-center">
 
@@ -1618,6 +1644,16 @@
 
                                     </td>
                                 @elseif($flight_details['flight']['capacity_w'] != null)
+                                    <td class="border-0 text-center">
+
+                                        <input type="text" name="text"
+                                            value="{{ $flight_details['flight']['pax_w_actual'] }}"
+                                            autocomplete="off"
+                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                            id="pax_w_actual">
+
+                                    </td>
+                                @elseif($flight_details['flight']['capacity_r'] != null)
                                     <td class="border-0 text-center">
 
                                         <input type="text" name="text"
@@ -1994,6 +2030,26 @@
                                             value="{{ $total_value == 0 ? '-' : $total_value }}"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
+                                @elseif($flight_details['flight']['capacity_r'] != null)
+                                    <td class="border-0 text-center">
+                                        @php
+                                            $total_value = 0;
+                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                    $total_value += is_numeric($item['pax_w_actual'])
+                                                        ? $item['pax_w_actual']
+                                                        : 0;
+                                                }
+                                            }
+                                            $total_value += is_numeric($flight_details['flight']['pax_w_actual'])
+                                                ? $flight_details['flight']['pax_w_actual']
+                                                : 0;
+                                            $actual_pax_row3_total += $total_value;
+                                        @endphp
+                                        <input type="text" name="text" autocomplete="off"
+                                            value="{{ $total_value == 0 ? '-' : $total_value }}"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
                                 @else
                                     <td class="border-0 d-none"></td>
                                 @endif
@@ -2269,6 +2325,34 @@
                                             <input type="text" name="text" autocomplete="off"
                                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                                 value="{{ $result == 0 ? '-' : $result }}">
+                                        @endif
+                                    </td>
+                                {{-- New --}}
+                                @elseif($flight_details['flight']['capacity_r'] != null)
+                                    <td class="border-0 text-center">
+                                        @php
+                                            $total_value = 0;
+                                            if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                    $total_value += is_numeric($item['pax_w_actual'])
+                                                        ? $item['pax_w_actual']
+                                                        : 0;
+                                                }
+                                            }
+                                            $total_value += is_numeric($flight_details['flight']['pax_w_actual'])
+                                                ? $flight_details['flight']['pax_w_actual']
+                                                : 0;
+                                        @endphp
+                                        @if ($flight_details['flight']['capacity_r'] |= null)
+                                            @php
+                                                $result =
+                                                    intval($flight_details['flight']['capacity_r']) - $total_value;
+                                                $actual_pax_row4_total += $result;
+                                            @endphp
+                                            <input type="text" name="text" autocomplete="off"
+                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                value="{{ $result == 0 ? '-' : $result }}">
+                                        
                                         @endif
                                     </td>
                                 @else

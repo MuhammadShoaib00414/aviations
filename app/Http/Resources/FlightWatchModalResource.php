@@ -26,7 +26,8 @@ class FlightWatchModalResource extends JsonResource
                                     . ($this->capacity_s ? $this->capacity_s . ' ' : '')
                                     . ($this->capacity_y ? $this->capacity_y . ' ' : '')
                                     . ($this->capacity_m ? $this->capacity_m . ' ' : '')
-                                    . ($this->capacity_f ? $this->capacity_f . ' ' : '');
+                                    . ($this->capacity_f ? $this->capacity_f . ' ' : '')
+                                    . ($this->capacity_r ? $this->capacity_r . ' ' : '');
 
         $flight_no_with_icao = "";
         if( $this->flight_info ) {
@@ -200,6 +201,7 @@ class FlightWatchModalResource extends JsonResource
                 'capacity_y'            => str_replace('Y','', $this->capacity_y) ?? '-',
                 'capacity_s'            => str_replace('S','', $this->capacity_s) ?? '-',
                 'capacity_m'            => str_replace('M','', $this->capacity_m) ?? '-',
+                'capacity_r'            => str_replace('R','', $this->capacity_r) ?? '-',
                 'gate_staff'            => $this->gate_staff ?? '',
                 'pos'                   => $this->pos ?? '',
                 'ckin_desk_no'          => $this->ckin_desk_no ?? '',

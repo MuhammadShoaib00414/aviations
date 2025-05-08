@@ -10,7 +10,9 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Library;
 use App\Models\Admin\Document;
+use App\Models\Admin\Department;
 use App\Models\Admin\ReadAndSign;
+use App\Services\FirebaseService;
 use Illuminate\Support\Facades\DB;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
@@ -18,7 +20,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\LibraryLocation;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
-use App\Services\FirebaseService;
 use App\Models\HRM\Employee as HRMEmployee;
 
 class AirlineLibraryController extends Controller
@@ -87,7 +88,7 @@ class AirlineLibraryController extends Controller
 
 
             foreach ($data as $library) {
-                $library->read_and_sign = $library->is_signed ? '✔️' : '';
+                $library->read_and_sign = $library->is_signed ? '✔️' : '❌';
 
                 $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
                 $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
@@ -143,7 +144,8 @@ class AirlineLibraryController extends Controller
 
         $airline = Airline::where('id', $id)->first();
 
-        return view('pages.apps.airline-library.add',
+        return view(
+            'pages.apps.airline-library.add',
             compact('locations', 'folders', 'airline')
         );
     }
@@ -288,18 +290,19 @@ class AirlineLibraryController extends Controller
             }
 
 
-            if($request->toggleInputButton == "true"){
-            foreach ($employees as $employee) {
-                ReadAndSign::create([
-                    'library_id' => $library->id,
-                    'user_id' => $employee->user_id,
-                    'time_limit' => $time_limit,
-                    'assigned_by' => $request->input('assigned_by'),
-                    'department_id' => $validatedData['department_id'],
-                    'employee_id' => $employee->id,
-                    'position_id' => $employee->designation_id,
-                ]);
-            }
+            if ($request->toggleInputButton == "true") {
+                // dd($request->toggleInputButton);
+                foreach ($employees as $employee) {
+                    ReadAndSign::create([
+                        'library_id' => $library->id,
+                        'user_id' => $employee->user_id,
+                        'time_limit' => $time_limit,
+                        'assigned_by' => $request->input('assigned_by'),
+                        'department_id' => $validatedData['department_id'],
+                        'employee_id' => $employee->id,
+                        'position_id' => $employee->designation_id,
+                    ]);
+                }
             }
         }
 
@@ -321,14 +324,19 @@ class AirlineLibraryController extends Controller
             ->whereDoesntHave('parent.airline')
             ->get();
 
-        $departments = DB::table('departments')->select('id', 'name')->get();
-        $positions = DB::table('positions')->select('id', 'name')->get();
-        $employees = Employee::select('id', 'name')->get();
+        $departments = Department::select('id', 'name')
+            ->whereNull('deleted_at')
+            ->orderBy('name')
+            ->get();
+        $positions = DB::table('positions')->select('id', 'name')->orderBy('name')->get();
+        $employees = Employee::select('id', 'name')->orderBy('name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
 
-        return view('pages.apps.airline-library.edit',compact('library', 'folders', 'locations', 'employees', 'departments', 'positions', 'airline')
+        return view(
+            'pages.apps.airline-library.edit',
+            compact('library', 'folders', 'locations', 'employees', 'departments', 'positions', 'airline')
         );
     }
 
@@ -539,14 +547,10 @@ class AirlineLibraryController extends Controller
 
     public function upload_document(Request $request)
     {
-
-
-
         $request->validate([
-            'document' => 'required|mimes:pdf|max:2048',
+            'document' => 'required|mimes:pdf,doc,docx,xlsx,xls,jpg,jpeg,png|max:2048',
             'library_id' => 'required|exists:library,id',
         ]);
-
 
         $user = Auth::user();
         $library = Library::findOrFail($request->input('library_id'));

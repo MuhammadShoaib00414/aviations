@@ -536,6 +536,7 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
+                    order: [[9, 'desc']],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "GSRM-Library",
@@ -606,10 +607,10 @@
                             render: function(data, type, row, meta) {
                                 if (data !== null && data !== 'x') {
                                     // Return a tick mark if there's data (other than 'x')
-                                    return '<span class="text-success">&#10004;</span>'; // This will render a tick mark
+                                    return '✔️'; // This will render a tick mark
                                 } else {
                                     // Return a cross if there's no data or data is 'x'
-                                    return '<span class="text-danger">&#10008;</span>'; // This will render a cross
+                                    return '❌'; // This will render a cross
                                 }
                             }
                         },
@@ -716,6 +717,15 @@
                             searchable: false
                         },
                     ],
+                    drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     columnDefs: [{
                             targets: [0],
                             width: "5%"
@@ -907,6 +917,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                order: [[1, 'asc']],
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Airline-Library",
@@ -992,7 +1003,14 @@
                     },
 
                 ],
-
+                drawCallback: function(settings) {
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {

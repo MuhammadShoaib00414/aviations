@@ -37,11 +37,11 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
-                <label class="w-175px">Location</label>
+                <label class="w-125px">Location</label>
                 @php
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
                 @endphp
-                <div class="input-group">
+                <div class="input-group w-200px ms-5">
                     {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100 rounded">
                         @foreach ($locations as $location)
                         <option {{in_array($location->id, $selected_locations)?"selected":""}} value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
@@ -150,8 +150,8 @@
         <div class="col-lg-8 col-sm-6 d-flex mt-4">
             <label class=" w-125px">Read & Sign</label>
             <div class="input-group ms-6 w-25px">
-                <input {{ !empty($library->readAndSign) ? 'checked' : '' }} type="checkbox" id="toggleInputButton"
-                    name="text" autocomplete="off" class="input rounded w-20px h-20px" value="">
+                <input type="checkbox" id="toggleInputButton" name="text" value="1" autocomplete="off"
+                    class="input rounded w-20px h-20px" {{ $library->readAndSign->isNotEmpty() ? 'checked' : '' }}>
             </div>
 
         </div>
@@ -261,8 +261,14 @@
             src="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.js">
         </script>
         <script>
-            $(document).ready(function() {
+            $('#abbr').on('input', function() {
+                $(this).val($(this).val().toUpperCase());
+            });
 
+            $(document).ready(function() {
+                $('#departmentSelect').select2({
+                    placeholder: "Select Folder",
+                });
                 $('#folder_id').select2({
                     placeholder: "Select Folder",
                 });
@@ -356,11 +362,24 @@
                 var effective_date = $('#effective_date').val();
                 var edition = $('#edition').val();
                 var details = $('#details').val();
-
+                var toggleInputButton = $('#toggleInputButton').val();
+                var checkbox = document.getElementById('toggleInputButton');
+                var isChecked = checkbox.checked;
+                // var value = isChecked ? checkbox.value : 0;
                 // Inside modal fields
-                var department_id = $('#departmentSelect').val();
-                var position_id = $('#positionSelect').val(); // This returns an array
-                var employee_id = $('#employeeSelect').val(); // This returns an array
+                if (isChecked === true) {
+                    var department_id = $('#departmentSelect').val();
+                    var position_id = $('#positionSelect').val(); // This returns an array
+                    var employee_id = $('#employeeSelect').val(); // This returns an array      
+                } else {
+                    department_id = null;
+                    position_id = null;
+                    employee_id = null;
+                }
+                // // Inside modal fields
+                // var department_id = $('#departmentSelect').val();
+                // var position_id = $('#positionSelect').val(); // This returns an array
+                // var employee_id = $('#employeeSelect').val(); // This returns an array
 
                 console.log('The selected locations are', selectedLocations);
 
@@ -381,7 +400,8 @@
                     assigned_by: assignedBy,
                     department_id: department_id,
                     position_id: position_id,
-                    employee_id: employee_id
+                    employee_id: employee_id,
+                    toggleInputButton: isChecked
                 };
 
                 $.ajax({

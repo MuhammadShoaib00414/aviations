@@ -36,9 +36,11 @@
         </h5>
         <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
 
-            <a href="{{ route('admin.documents.show', $library->id) }}"
-                class="blueBtn text-center rounded-start w-75px">View</a>
-
+            {{-- <a href="{{ route('admin.documents.show', $library->id) }}"
+                class="blueBtn text-center rounded-start w-75px">View</a> --}}
+                <a href="{{ route('admin.documents.show', $library->id) }}"
+                    class="blueBtn text-center rounded-start w-75px"
+                    target="_blank">View</a>
             <button class="downloadBtn greenBtn rounded-end w-75px"
                 data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
         </div>
