@@ -1955,13 +1955,13 @@ class LeaveController extends Controller
 
                 'action' => '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 <button type="button"
-                                    class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
+                                    class="blueBtn rounded-start px-1 pb-1-1 fs-7 w-75px h-25px"
                                     data-bs-toggle="modal"
                                     data-bs-target="#manageaction"
                                     data-id="' . $leave->id . '">
                                     Manage
                                 </button>
-                                 <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
+                                 <button class="greenBtn approveSave-btn rounded-end px-1 pb-1-1 fs-7 w-75px h-25px" data-id="' . $leave->id . '">Approve</button>
                             </div>',
 
             ];
@@ -2060,11 +2060,11 @@ class LeaveController extends Controller
                 'last_update' => $leave->updated_at->format('d-M-y'),
                 'action' => $isOverrideApprover
                     ? '<div class="btn-group btn-group-sx" role="group">
-                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
+                            <button type="button" class="blueBtn rounded-start px-1 pb-1-1 fs-7 w-75px h-25px"
                                 data-bs-toggle="modal" data-bs-target="#manageaction"
                                 data-id="' . $leaveApproval->leave_id . '">Manage</button>
 
-                             <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
+                             <button class="greenBtn rounded-end px-1 pb-1-1 fs-7 w-75px h-25px approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                         </div>'
 
                     : '',
@@ -2288,13 +2288,13 @@ class LeaveController extends Controller
 
                 'action' => $isOverrideApprover ? '<div class="btn-group btn-group-sx" role="group">
                             <button type="button"
-                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
+                                class="blueBtn rounded-start px-1 pb-1-1 fs-7 w-75px h-25px"
                                 data-bs-toggle="modal"
                                 data-bs-target="#manageaction"
                                 data-id="' . $leave->id . '">
                                 Manage
                             </button>
-                             <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
+                             <button class="greenBtn rounded-end px-1 pb-1-1 fs-7 w-75px h-25px approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                         </div>' : '',
 
 
@@ -2428,7 +2428,7 @@ class LeaveController extends Controller
 
                 'action' => $isOverrideApprover ? '<div class="btn-group btn-group-sx" role="group">
                             <button type="button"
-                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
+                                class="blueBtn rounded px-1 pb-1-1 fs-7 w-75px h-25px"
                                 data-bs-toggle="modal"
                                 data-bs-target="#manageaction"
                                 data-id="' . $leave->id . '">
@@ -2631,10 +2631,10 @@ class LeaveController extends Controller
 
             $manageButton = $canManage
                 ? '<div class="btn-group btn-group-sx" role="group">
-                    <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end w-75px"
+                    <button type="button" class="blueBtn rounded-start px-1 pb-1-1 fs-7 w-75px h-25px"
                         data-bs-toggle="modal" data-bs-target="#manageaction"
                         data-id="' . $leave->id . '">Manage</button>
-                         <button class="btn btn-sm btn-success approveSave-btn" data-id="' . $leave->id . '">Approve</button>
+                         <button class="greenBtn rounded-end px-1 pb-1-1 fs-7 w-75px h-25px approveSave-btn" data-id="' . $leave->id . '">Approve</button>
                     </div>'
                 : ' ';
 

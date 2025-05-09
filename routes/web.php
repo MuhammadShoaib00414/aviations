@@ -731,7 +731,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 //  Route::delete('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
                 //  Route::get('/public-holiday-edit/{id}', [PublicHolidayController::class, 'edit'])->name('public-holiday.edit');
                 //  Route::put('/public-holiday-update/{id}', [PublicHolidayController::class, 'update'])->name('public-holiday.update');
-                Route::get('/staff-reports/expiry-summary-data', [StaffReportController::class, 'getExpirySummaryData'])->name('staff.expiry.summary.data');
+                Route::post('/staff-reports/expiry-summary-data', [StaffReportController::class, 'getExpirySummaryData'])->name('staff.expiry.summary.data');
             });
 
             Route::get('/hr/json', [StaffController::class, 'json'])->name('json');

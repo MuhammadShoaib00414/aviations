@@ -81,7 +81,7 @@
         <table class="table dataTable no-footer mt-4 tableStandard" id="attendanceTable">
             <thead>
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Date</th>
                     <th class="text-center align-middle text-nowrap px-5">Day</th>
                     <th class="text-center align-middle text-nowrap px-5">Clock In</th>

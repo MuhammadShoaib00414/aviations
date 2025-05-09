@@ -11,7 +11,7 @@
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
-             @can('staff-list-license-approvals-create')
+            @can('staff-list-license-approvals-create')
                 <div class="row">
                     <div class="col ps-8">
                         <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
@@ -20,7 +20,8 @@
                 </div>
             @endcan
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable" style="width:100%">
+                <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable"
+                    style="width:100%">
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
@@ -28,13 +29,13 @@
                             <th class="align-middle px-5">Abbr</th>
                             <th class="align-middle px-5">DOI</th>
                             <th class="align-middle px-5">DEX</th>
-                            <th class="align-middle px-5">Remove</th>
                             <th class="align-middle px-5">Status</th>
-                            <th class="align-middle px-5">Actions</th>
+                            <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Upload</th>
                             <th class="align-middle px-5">Created</th>
                             <th class="align-middle px-5">Updated</th>
                             <th class="align-middle px-5">History</th>
+                            <th class="align-middle px-5">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -119,7 +120,7 @@
         var attachLicensesTable;
 
 
-        $(document).on('click', '#licenseApprovalTab', function () {
+        $(document).on('click', '#licenseApprovalTab', function() {
             // alert('as');
             initializeLicenseApprovalDataTable();
         });
@@ -128,81 +129,118 @@
             if ($.fn.DataTable.isDataTable('#attachLicensesTable')) {
                 $('#attachLicensesTable').DataTable().destroy();
             }
-                     attachLicensesTable = $('#attachLicensesTable').DataTable({
-                        processing: true,
-                        serverSide: true,
-                         paging: true,
-                         Searching: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                                [10, 25, 50, 100, 500, "All"]
-                            ],
-                        dom: 'lfrtip',
-                        fixedHeader: true,
-                        scrollX: true,
-                        fixedColumns: {
-                            leftColumns: 2
-                        },
-                        ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
-                        columns: [
-                            { data: 'DT_RowIndex', name: 'DT_RowIndex', className: 'text-center' },
-                            { data: 'license.name', name: 'license.name', className: 'text-center' },
-                            { data: 'license.abbr', name: 'license.abbr', className: 'text-center' },
-                            { data: 'doi', name: 'doi', className: 'text-center' },
-                            { data: 'dex', name: 'dex', className: 'text-center' },
-                            {
-                                data: 'remove',
-                                name: 'remove',
-                                orderable: false,
-                                searchable: false,
-                                render: function(data, type, row) {
-                                    return data
-                                        ? `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>`
-                                        : '';
-                                }
-                            },
+            attachLicensesTable = $('#attachLicensesTable').DataTable({
+                processing: true,
+                serverSide: true,
+                paging: true,
+                Searching: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                initComplete: function() {
+                    const $tableWrapper = $('#attachLicensesTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        className: 'text-center'
+                    },
+                    {
+                        data: 'license.name',
+                        name: 'license.name'
+                    },
+                    {
+                        data: 'license.abbr',
+                        name: 'license.abbr'
+                    },
+                    {
+                        data: 'doi',
+                        name: 'doi',
+                        className: 'text-center'
+                    },
+                    {
+                        data: 'dex',
+                        name: 'dex',
+                        className: 'text-center'
+                    },
 
-                            {
-                                data: 'status',
-                                name: 'status',
-                                render: function(data, type, row) {
-                                    let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
-                                    return `<button class="${statusClass} rounded">${data}</button>`;
-                                }
-                            },
-                            {
-                                data: 'actions',
-                                name: 'actions',
-                                orderable: false,
-                                searchable: false,
-                                render: function(data, type, row) {
-                                    if (data) {
-                                        return `
+
+                    {
+                        data: 'status',
+                        name: 'status',
+                        render: function(data, type, row) {
+                            let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
+                            return `<button class="${statusClass} rounded">${data}</button>`;
+                        }
+                    },
+                    {
+                        data: 'actions',
+                        name: 'actions',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            if (data) {
+                                return `
                                         <div class="btn-group btn-group-sm" role="group">
-                                            <button class="editBtn rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
-                                            <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
-                                            <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
+                                            <button class="blueBtn w-65px rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
+                                            <button class="greenBtn w-65px" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
+                                            <button class="removeBtn w-65px rounded-end" onclick="removeDocument(${row.remove})">Remove</button>
                                         </div>
                                     `;
-                                }
-
-                                    return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
-                                }
-                            },
-
-                            { data: 'upload', name: 'upload', orderable: false, searchable: false, className: 'text-center' },
-                            { data: 'created', name: 'created_at', className: 'text-center' },
-                            { data: 'updated', name: 'updated_at', className: 'text-center' },
-                            {    data: 'history',
-                                 name: 'history',
-                                render: function(data, type, row) {
-                                    return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
-                                }
                             }
 
-                        ]
-                    });
+                            return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
+                        }
+                    },
+
+                    {
+                        data: 'upload',
+                        name: 'upload',
+                        orderable: false,
+                        searchable: false                    },
+                    {
+                        data: 'created',
+                        name: 'created_at',
+                        className: 'text-center'
+                    },
+                    {
+                        data: 'updated',
+                        name: 'updated_at',
+                        className: 'text-center'
+                    },
+                    {
+                        data: 'history',
+                        name: 'history',
+                        render: function(data, type, row) {
+                            return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
+                        }
+                    },
+                    {
+                        data: 'remove',
+                        name: 'remove',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            return data ?
+                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
+                                '';
+                        }
+                    }
+                ]
+            });
         }
 
 
@@ -244,7 +282,8 @@
                         },
                         success: function(response) {
                             if (response.success) {
-                                $('#flash-message-container').html(response.flasher);
+                                $('#flash-message-container').html(response
+                                    .flasher);
                                 attachLicensesTable.ajax.reload(null, false);
                             }
                         },
@@ -269,49 +308,49 @@
         });
 
         $(document).on('click', '#attachLicenseBtn', function() {
-                // Show the modal
-                $("#attachLicenseApproval").modal("show");
+            // Show the modal
+            $("#attachLicenseApproval").modal("show");
 
-                // Initialize Select2 with search enabled (default behavior)
-                $('#license').select2({
-                    dropdownParent: $(
-                        '#attachLicenseApproval') // Make sure this matches the modal's ID
-                });
+            // Initialize Select2 with search enabled (default behavior)
+            $('#license').select2({
+                dropdownParent: $(
+                    '#attachLicenseApproval') // Make sure this matches the modal's ID
+            });
 
-                // Attach license
-                $('#attachBtn').on('click', function(event) {
+            // Attach license
+            $('#attachBtn').on('click', function(event) {
 
-                    event.preventDefault();
-                    var formData = {
-                        license_id: $('#license').val(),
-                        doi: $('#doi').val(),
-                        dex: $('#dex').val(),
-                        _token: '{{ csrf_token() }}'
-                    };
-
-
-                    $.ajax({
-                        url: '/hr/attach-license',
-                        type: 'POST',
-                        data: formData,
-                        success: function(response) {
-
-                            if (response.success) {
-                                $("#attachLicenseApproval").modal('hide');
-                                $('#flash-message-container').html(response.flasher);
-                                attachLicensesTable.ajax.reload();
-                            }else{
-                                // Handle error response
-                                alert('Something went wrong. Please try again.');
-                            }
+                event.preventDefault();
+                var formData = {
+                    license_id: $('#license').val(),
+                    doi: $('#doi').val(),
+                    dex: $('#dex').val(),
+                    _token: '{{ csrf_token() }}'
+                };
 
 
-                            // location.reload();
-                        },
+                $.ajax({
+                    url: '/hr/attach-license',
+                    type: 'POST',
+                    data: formData,
+                    success: function(response) {
 
-                    });
+                        if (response.success) {
+                            $("#attachLicenseApproval").modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                            attachLicensesTable.ajax.reload();
+                        } else {
+                            // Handle error response
+                            alert('Something went wrong. Please try again.');
+                        }
+
+
+                        // location.reload();
+                    },
+
                 });
             });
+        });
 
         $(document).on('click', '.delAttachLicense', function() {
             let attachlicenseId = $(this).data('id');
@@ -330,7 +369,7 @@
                         if (response.success) {
                             $('#flash-message-container').html(response.flasher);
                             attachLicensesTable.ajax.reload();
-                        }else{
+                        } else {
                             // Handle error response
                             alert('Something went wrong. Please try again.');
                         }
