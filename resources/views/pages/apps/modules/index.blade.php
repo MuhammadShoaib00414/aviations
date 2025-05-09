@@ -18,16 +18,51 @@
                 background: #bed7ff;
             }
 
+            .tree-node::after {
+                content: '';
+                position: absolute;
+                top: 1px;
+                left: 0px;
+                width: 3px;
+                height: 100%;
+                background: #3B82F6;
+            }
+
+            .tree-node:last-child::after {
+                height: 27px;
+            }
+
+            .icon-choice {
+                font-size: 24px;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .icon-choice:hover {
+                background-color: #f0f0f0;
+                border-color: #aaa;
+            }
+
+
             /* ✅ Remove horizontal line from first-level nodes */
             #treeRoot>.tree-node::before {
                 content: none;
             }
+            #treeRoot>.tree-node::after {
+                content: none;
+            }
+
             .shadow-sm {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
-}
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+            }
+
             .children {
-                border-left:3px solid #3B82F6;
+                /* border-left: 3px solid #3B82F6; */
                 margin-left: 20px;
+                position: relative;
             }
 
             .tree-container {
@@ -48,7 +83,7 @@
                 z-index: 999;
                 border: 1px solid #9e9e9e;
                 box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
-            }   
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -454,12 +489,53 @@
             </div>
         </div>
     </div>
+    <!-- Icon Picker Modal -->
+    <div class="modal fade" id="iconPickerModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Select an Icon
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn close-icon-picker"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        <!-- List of icons -->
+                        <span class="icon-choice fa fa-user"></span>
+                        <span class="icon-choice fa fa-lock"></span>
+                        <span class="icon-choice fa fa-home"></span>
+                        <span class="icon-choice fa fa-envelope"></span>
+                        <span class="icon-choice fa fa-phone"></span>
+                        <span class="icon-choice fa fa-globe"></span>
+                        <span class="icon-choice fa fa-heart"></span>
+                        <span class="icon-choice fa fa-camera"></span>
+                        <span class="icon-choice fa fa-car"></span>
+                        <span class="icon-choice fa fa-cloud"></span>
+                        <span class="icon-choice fa fa-edit"></span>
+                        <span class="icon-choice fa fa-eye"></span>
+                        <span class="icon-choice fa fa-map"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     @push('scripts')
         <script>
             function createNode(level = 1) {
+
                 const node = $('<li class="tree-node p-3 cursor-move position-relative"></li>');
 
                 const wrapper = $('<div style="display: inline-flex; align-items: center;" class="p-2 shadow-sm"></div>');
+                const toggleIcon = $('<span class="toggle-icon me-2" style="cursor:pointer;">&#9654;</span>');
+                toggleIcon.hide(); // Initially hidden
+
                 const input = $(
                     '<input type="text" class="w-200px mx-1 px-2 py-1 input rounded bg-light dragInput" value="New input">');
 
@@ -501,63 +577,28 @@
             `);
 
                 const tooltip = $(
-                    `          <div class="custom-tooltip w-400px p-2 rounded bg-white position-absolute">
+                    `          <div class="custom-tooltip w-550px p-2 rounded bg-white position-absolute">
                 <div class="row align-items-center">
-                    <div class="col-sm-6 d-flex align-items-center">
-                        <p class="w-100px mb-0">Module:</p>
-                        <div class="form-check form-switch float-end">
+                    <div class="col-sm-4 d-flex align-items-center ps-6">
+                        <p class="w-75px mb-0">Module:</p>
+                        <div class="form-check form-switch float-end mt-1">
                             <input type="checkbox" class="form-check-input" value="1">
                             <label class="form-check-label mt-1">On</label>
                         </div>
                     </div>
-                    <div class="col-sm-6 d-flex align-items-center">
-                        <label class="w-60px">URL</label>
-                        <div class="input-group w-125px">
-                            <input type="text" class="input rounded w-125px h-25px" placeholder="">
-                        </div>
-                    </div>
-                    <div class="col-sm-6 d-flex align-items-center mt-4">
-                        <label class="w-75px">Quick Links</label>
-                        <div class="input-group form-check w-50px">
+                    <div class="col-sm-3 d-flex align-items-center">
+                        <label class="w-95px mb-0">Quick Links</label>
+                        <div class="input-group form-check w-50px h-15px mb-0 ps-3 mt-1">
                             <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox" id="quicklinks">
                         </div>
                     </div>
-                    <div class="col-sm-6 d-flex align-items-center mt-4">
-                        <label class="w-60px">Icon</label>
-                        <div class="input-group w-125px">
-                            <select class="input rounded multiselect w-125px h-25px">
-                                <option value="">Select an icon</option>
-                                <option value="fa fa-user">fa fa-user</option>
-                                <option value="fa fa-lock">fa fa-lock</option>
-                                <option value="fa fa-home">fa fa-home</option>
-                                <option value="fa fa-envelope">fa fa-envelope</option>
-                                <option value="fa fa-phone">fa fa-phone</option>
-                                <option value="fa fa-globe">fa fa-globe</option>
-                                <option value="fa fa-heart">fa fa-heart</option>
-                                <option value="fa fa-camera">fa fa-camera</option>
-                                <option value="fa fa-car">fa fa-car</option>
-                                <option value="fa fa-cloud">fa fa-cloud</option>
-                                <option value="fa fa-credit-card">fa fa-credit-card</option>
-                                <option value="fa fa-desktop">fa fa-desktop</option>
-                                <option value="fa fa-download">fa fa-download</option>
-                                <option value="fa fa-edit">fa fa-edit</option>
-                                <option value="fa fa-eye">fa fa-eye</option>
-                                <option value="fa fa-flag">fa fa-flag</option>
-                                <option value="fa fa-folder">fa fa-folder</option>
-                                <option value="fa fa-gift">fa fa-gift</option>
-                                <option value="fa fa-key">fa fa-key</option>
-                                <option value="fa fa-leaf">fa fa-leaf</option>
-                                <option value="fa fa-lightbulb">fa fa-lightbulb</option>
-                                <option value="fa fa-map">fa fa-map</option>
-                                <option value="fa fa-microphone">fa fa-microphone</option>
-                                <option value="fa fa-music">fa fa-music</option>
-                                <option value="fa fa-paper-plane">fa fa-paper-plane</option>
-                                <option value="fa fa-paw">fa fa-paw</option>
-                                <option value="fa fa-pencil">fa fa-pencil</option>
-                                <option value="fa fa-play">fa fa-play</option>
-                                <option value="fa fa-plus">fa fa-plus</option>
-                            </select>
-                        </div>
+                    <div class="col-sm-5 d-flex align-items-center">
+                        <label class="w-50px mb-0">Icon</label>
+<div class="input-group w-200px">
+    <input type="text" readonly class="icon-input input rounded bg-light cursor-pointer w-100px" placeholder="Choose icon" />
+    <button type="button" class="btn btn-sm btn-secondary icon-picker-btn ms-1">🔍</button>
+</div>
+
                     </div>
                 </div>
             </div>`
@@ -566,6 +607,18 @@
                 const childrenContainer = $('<ul class="children tree-container"></ul>');
 
                 iconGroup.append(editIcon, addBtn, removeBtn);
+                wrapper.append(toggleIcon);
+                toggleIcon.on('click', function() {
+                    const isExpanded = childrenContainer.is(':visible');
+                    if (isExpanded) {
+                        childrenContainer.slideUp();
+                        toggleIcon.html('&#9654;'); // Right arrow
+                    } else {
+                        childrenContainer.slideDown();
+                        toggleIcon.html('&#9660;'); // Down arrow
+                    }
+                });
+
                 wrapper.append(input, iconGroup, tooltip);
 
                 node.append(wrapper);
@@ -581,15 +634,21 @@
                 // Add new child node
                 addBtn.on('click', function() {
                     const childNode = createNode(getNodeLevel(node) + 1);
-                    childrenContainer.append(childNode);
+                    childrenContainer.append(childNode).slideDown();
+                    toggleIcon.html('&#9660;').show(); // Show down arrow
                     refreshSortable();
                     updateNodeLevels($('#treeRoot'), 1);
                 });
+
 
                 // Remove current node
                 removeBtn.on('click', function() {
                     node.remove();
                     updateNodeLevels($('#treeRoot'), 1);
+                    if (childrenContainer.children().length === 0) {
+                        toggleIcon.hide();
+                    }
+
                 });
 
                 return node;
@@ -659,6 +718,33 @@
 
                 refreshSortable();
                 updateNodeLevels($('#treeRoot'), 1);
+                let currentIconInput = null;
+
+                $(document).on('click', '.icon-picker-btn, .icon-input', function() {
+                    currentIconInput = $(this).closest('.input-group').find('.icon-input');
+                    const iconModal = new bootstrap.Modal(document.getElementById('iconPickerModal'));
+                    iconModal.show();
+
+                });
+
+                $(document).on('click', '.icon-choice', function() {
+                    const selectedClass = $(this).attr('class').replace('icon-choice ', '');
+                    if (currentIconInput) {
+                        currentIconInput.val(selectedClass);
+                        currentIconInput.prev('.icon-preview').remove(); // Optional: remove old preview
+                        currentIconInput.before(
+                            `<span class="icon-preview ${selectedClass} me-2 mt-2"></span>`
+                        ); // Show selected icon
+                    }
+                    bootstrap.Modal.getInstance(document.getElementById('iconPickerModal')).hide();
+
+                });
+
+                $('.close-icon-picker').on('click', function() {
+                    bootstrap.Modal.getInstance(document.getElementById('iconPickerModal')).hide();
+
+                });
+
             });
         </script>
 
@@ -1351,8 +1437,3 @@
         </script>
     @endpush
 </x-default-layout>
-<style>
-    td.text-center.text-nowrap.m_title {
-        text-transform: capitalize;
-    }
-</style>

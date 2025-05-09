@@ -27,6 +27,7 @@ use App\Models\HRM\User;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class StaffReportController extends Controller
@@ -1792,7 +1793,7 @@ class StaffReportController extends Controller
             $query->where('designation_id', $request->position_id);
         }
 
-        // Get license approvals - cache these for better performance
+        // Get license approvals  - cache these for better performance
         $license_approvals = Cache::remember('license_approvals', now()->addHours(1), function () {
             return LicenseApproval::select(['id', 'name'])->get();
         });
