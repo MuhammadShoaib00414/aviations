@@ -12,7 +12,7 @@
                                             href="#" id="flight-number">
                                             {{ $flight_details['flight']['flight_info'] }}
                                         </a>
-                                        <p class="text-danger mb-0 fw-bold ms-2">
+                                        <p class="text-danger mb-0 fw-bold ms-2 mt-n2">
                                             {{ $flight_details['flight']['call_sign'] }}
                                         </p>
                                     </div>
@@ -23,7 +23,7 @@
                                 </div>
                             </td>
                             <td style="text-align: end;">
-                                <div class="mt-n4">
+                                <div class="mt-n4 me-n10">
                                     <a class="flightCommBtn popupHbtn mx-1" target="_blank"
                                         href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($flight_details['flight_datetime'])->format('d-M-Y') . '&flight_id=' . $flight_details['id'] . '&tab=' . $tab) }}"
                                         style="color:black;padding:5px;border-radius:3px;background-color: lightgrey;font-size: 0.8rem;margin-left:45px">
@@ -38,20 +38,23 @@
                                         style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
                                         Flight Aware
                                     </a>
-                                    <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
+                                    {{-- <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
 
-                                    <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a>
+                                    <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a> --}}
 
-                                    <a href="javascript:void(0);" class="flightDataApiResponses"
-                                        data-id="{{ $flight_details['id'] }}"><i class="fa fa-eye" style="color:#032E66"
-                                            aria-hidden="true"></i></a>
+
                                 </div>
                             </td>
-                            <td class="d-flex justify-content-end">
-                                <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                    data-bs-dismiss="modal" aria-label="Close">
-                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                </button>
+                            <td class="d-flex justify-content-end align-items-end pe-2">
+                                <div class="d-flex justify-content-end align-items-center flex-column">
+                                    <button type="button" class="close w-25px h-25px d-flex justify-content-center align-items-center rounded-circle deleteBtn mt-2"
+                                        data-bs-dismiss="modal" aria-label="Close">
+                                        <span class="fs-2 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                    <a href="javascript:void(0);" class="flightDataApiResponses h-15px"
+                                    data-id="{{ $flight_details['id'] }}"><i class="fa fa-eye" style="color:#032E66"
+                                        aria-hidden="true"></i></a>
+                                </div>
                             </td>
                         </tr>
                     </tbody>
@@ -61,9 +64,9 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-1 pe-0 w-60px">
-                    <h3 id="m_dep_airport" style="font-weight: revert;">
+                    <h3 id="m_dep_airport" style="font-weight: revert;" class="my-0">
                         {{ $flight_details['departure_airport']['iata_code'] }}</h3>
-                    <p class="text-danger mb-0 fw-bold">
+                    <p class="text-danger mb-0 fw-bold mt-n1">
                         {{ $flight_details['departure_airport']['icao_code'] }}</p>
                 </div>
                 <div class="col p-0">
@@ -145,9 +148,9 @@
                 </div>
                 <div class="col-md-1 pe-2 ps-0 w-55px">
                     <div class="d-flex flex-column ps-1">
-                        <h3 id="m_arrv_airport" style="float: right;font-weight: revert;">
+                        <h3 id="m_arrv_airport" style="float: right;font-weight: revert;" class="my-0">
                             {{ $flight_details['arrival_airport']['iata_code'] }}</h3>
-                        <p class="text-danger mb-0 fw-bold ps-1">
+                        <p class="text-danger mb-0 fw-bold ps-1 mt-n1">
                             {{ $flight_details['arrival_airport']['icao_code'] }}
                         </p>
                     </div>
@@ -168,7 +171,7 @@
                         <p class="text-danger mb-0 fw-bold">{{ $flight_details['flight']['note_2'] }}</p>
                     @endif
                 </div>
-                <div class="col-md-4 pe-2 cityInfo" style="text-align:end">
+                <div class="col-md-4 pe-4 cityInfo" style="text-align:end">
                     <div class="city" style="font-weight: 900;color:black" id="arrv-city-country">
                         {{ $flight_details['arrival_airport']['city'] }},
                         {{ $flight_details['arrival_airport']['country']['name'] }}</div>
@@ -185,7 +188,7 @@
             </div>
             <ul class="nav nav-tabs nav-line-tabs mb-0 fs-6 popupNav w-100 px-0 pt-1" id="popupNav_id"
                 role="tablist">
-                <li class="nav-item" role="presentation">
+                <li class="nav-item ms-0" role="presentation">
                     <a class="nav-link active" data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                         role="tab">FLT</a>
                 </li>
@@ -273,11 +276,11 @@
                                 id="flight-details-table">
                                 <tbody>
                                     <tr>
-                                        <th colspan="4" class="table-heading border-3 border-white border-end">
+                                        <th colspan="4" class="table-heading border-3 border-white border-end border-start-0">
                                             FLIGHT DETAILS</th>
                                     </tr>
                                     <tr>
-                                        <th colspan="2" class="table-heading border-3 border-white border-end">
+                                        <th colspan="2" class="table-heading border-3 border-white border-end border-start-0">
                                             DEPARTURE</th>
                                         <th colspan="2" class="table-heading">ARRIVAL</th>
                                     </tr>
@@ -1049,7 +1052,7 @@
                             <table class="table-responsive"style="width: 24%;">
                                 <tbody>
                                     <tr>
-                                        <th colspan="1" class="table-heading"></th>
+                                        <th colspan="1" class="table-heading fw-bold text-start ps-3">PAYLOAD</th>
                                         <th colspan="2" class="table-heading">CARGO PCs/WT</th>
                                     </tr>
                                     <tr>
@@ -1343,7 +1346,7 @@
                             <table class="table-responsive" style="width: 11%;margin-bottom:17px;">
                                 <tbody>
                                     <tr>
-                                        <th colspan="2" class="table-heading">FUEL INFO</th>
+                                        <th colspan="2" class="table-heading fw-bold text-start ps-3">OPS INFO</th>
                                     </tr>
                                 </tbody>
                                 <table class="table-responsive fuel-table" style="width: 11%;">
@@ -1447,7 +1450,7 @@
                                 <table class="table-responsive" style="width: 11%;">
                                     <tbody>
                                         <tr>
-                                            <th colspan="2" class="table-heading">ROUTE</th>
+                                            <th colspan="2" class="table-heading fw-bold text-start ps-3">ROUTE</th>
                                         </tr>
                                     </tbody>
                                 </table>
