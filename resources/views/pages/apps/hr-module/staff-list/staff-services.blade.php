@@ -19,6 +19,9 @@
         background-color: white !important
     }
 </style>
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
 <div class="row mt-2">
     <div class="col-12 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
@@ -103,8 +106,10 @@
                         status: isChecked ? 1 : 0
                     },
                     success: function(response) {
-                        toastr.success(response.message ||
-                            'Service status updated successfully.');
+                        $('#flash-message-container').html(response.flasher);
+
+                        // toastr.success(response.message ||
+                        //     'Service status updated successfully.');
                     },
                     error: function(xhr) {
                         toastr.error(xhr.responseJSON.message ||
@@ -130,6 +135,11 @@
 
             // Initialize or reinitialize the DataTable when toggling mode
             initializeAirlineServiceTable(isEditMode);
+        });
+        
+        $(document).on('click', '#services', function () {
+            // alert('as');
+            initializeLicenseApprovalDataTable();
         });
 
         function initializeAirlineServiceTable() {
