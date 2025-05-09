@@ -7214,7 +7214,6 @@ if (!function_exists('updateFlight')) {
                     $abn    =   $result['abn'];
                     $sta    =   $result['sta'];
                     $tdn    =   $result['tdn'];
-                    dd($tdn);
                     if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                         $d_arrival_airport_code = str_replace("Diverted to", "", $tdn);
                         $d_arrival_airport_code = trim($d_arrival_airport_code);
@@ -7667,8 +7666,9 @@ if (!function_exists("flightDiverted")) {
                             'call_function' =>  'flightDiverted',
                             'type' => 'RF',
                         ]);
-                        
-                        flightSequenceByFlightNumber($flight_new->flight_datetime);
+                        $callFrom   =   'UpdateMissingData';
+                        updateFlight($flight_new->id,$callFrom);
+                        // flightSequenceByFlightNumber($flight_new->flight_datetime);
 
                         // $attribute_message = [
                         //     'flight_id' => $flight_new->id,
