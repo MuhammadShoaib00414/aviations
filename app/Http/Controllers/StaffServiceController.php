@@ -1,0 +1,349 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\HRM\Employee;
+use App\Models\StaffAirport;
+use Illuminate\Http\Request;
+
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Admin\Service;
+use App\Models\HRM\StaffAirlineSla;
+use Flasher\Laravel\Facade\Flasher;
+
+class StaffServiceController extends Controller
+{
+    // public function airline_service(Request $request)
+    // {
+    //     $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+    //     $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST' ,'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC',  'SECS', 'ASVC' ,'SECG' , 'ACCS'];
+
+    //     $orderByCase = "CASE ";
+    //     foreach ($selectedServices as $index => $service) {
+    //         $orderByCase .= "WHEN abbr = '$service' THEN $index ";
+    //     }
+    //     $orderByCase .= "END";
+
+    //     $services = Service::whereIn('abbr', $selectedServices)
+    //         ->orderByRaw($orderByCase)
+    //         ->get();
+    //     $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
+    //     // dd($services);
+    //     $direction = 'airline';
+    //     if ($request->has('sort_column') && $request->sort_column === 'airport') {
+    //         $direction = $request->sort_direction ?? 'asc';
+    //         $airports = $airports->sortBy('iata_code', SORT_REGULAR, $direction === 'desc');
+    //         // dd($request->all());
+    //     }
+    //     $records = [];
+    //     $rowIndex = 0;
+    //     $airportCount = 0;
+    //     if($direction == 'airline'){
+    //     foreach ($airlines as $airline) {
+    //         $validAirportRows = [];
+    //         $first = true;
+    //         foreach ($airports as $airport) {
+    //             if ($first) {
+    //                 $airportCount++;
+    //             }
+    //             $row = [
+    //                 'DT_RowIndex' => '',
+    //                 'id' => null,
+    //                 'name' => $airline->name,
+    //                 'iata' => $airline->iata,
+    //                 'icao' => $airline->icao,
+    //                 'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
+    //                 'picture' => null,
+    //                 'rowspan' => 0
+    //             ];
+    //             $first = false;
+    //             $hasAssignedService = false;
+
+    //             // Add checkboxes for each service and check if any service is assigned
+    //             foreach ($services as $service) {
+    //                 $assigned = $airline->airlineSlas()
+    //                     ->where('service_id', $service->id)
+    //                     ->where('airport_id', $airport->id)
+    //                     ->exists();
+    //                 $row['service_' . $service->id] = $assigned ? true : false;
+
+    //                 if ($assigned) {
+    //                     $hasAssignedService = true;
+    //                 }
+    //             }
+
+    //             // Only add the row if at least one service is assigned
+    //             if ($hasAssignedService) {
+    //                 $validAirportRows[] = $row;
+    //             }
+    //         }
+
+    //         if (count($validAirportRows) > 0) {
+    //             $rowIndex++;
+    //             $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
+    //             $validAirportRows[0]['id'] = $airline->id;
+    //             // $validAirportRows[0]['name'] = $airline->name;
+    //             $validAirportRows[0]['iata'] = $airline->iata;
+    //             $validAirportRows[0]['icao'] = $airline->icao;
+    //             $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+    //             $validAirportRows[0]['rowspan'] = count($validAirportRows);
+
+    //             $records = array_merge($records, $validAirportRows);
+    //         }
+
+    //     }
+    //     }else{
+    //         foreach ($airlines as $airline) {
+    //             $validAirportRows = [];
+    //             $first = true;
+    //             foreach ($airports as $airport) {
+    //                 if ($first) {
+    //                     $airportCount++;
+    //                 }
+    //                 $row = [
+    //                     'DT_RowIndex' => '',
+    //                     'id' => $airline->id,
+    //                     'name' => $airline->name,
+    //                     'iata' => $airline->iata,
+    //                     'icao' => $airline->icao,
+    //                     'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
+    //                     'picture' => asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png')),
+    //                     'rowspan' => 0
+    //                 ];
+    //                 $first = false;
+    //                 $hasAssignedService = false;
+
+    //                 // Add checkboxes for each service and check if any service is assigned
+    //                 foreach ($services as $service) {
+    //                     $assigned = $airline->airlineSlas()
+    //                         ->where('service_id', $service->id)
+    //                         ->where('airport_id', $airport->id)
+    //                         ->exists();
+    //                     $row['service_' . $service->id] = $assigned ? true : false;
+
+    //                     if ($assigned) {
+    //                         $hasAssignedService = true;
+    //                     }
+    //                 }
+
+    //                 // Only add the row if at least one service is assigned
+    //                 if ($hasAssignedService) {
+    //                     $validAirportRows[] = $row;
+    //                 }
+    //             }
+
+    //             // if (count($validAirportRows) > 0) {
+    //             //     $rowIndex++;
+    //             //     $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
+    //             //     $validAirportRows[0]['id'] = $airline->id;
+    //             //     // $validAirportRows[0]['name'] = $airline->name;
+    //             //     $validAirportRows[0]['iata'] = $airline->iata;
+    //             //     $validAirportRows[0]['icao'] = $airline->icao;
+    //             //     $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+    //             //     $validAirportRows[0]['rowspan'] = count($validAirportRows);
+
+    //             //     $records = array_merge($records, $validAirportRows);
+    //             // }
+    //             if (count($validAirportRows) > 0) {
+    //                 foreach ($validAirportRows as $index => &$row) {
+    //                     $row['DT_RowIndex'] = $rowIndex + $index + 1; // Assign index dynamically
+    //                 }
+    //                 unset($row); // Unset reference to avoid unexpected behavior
+
+    //                 $records = array_merge($records, $validAirportRows);
+    //                 $rowIndex += count($validAirportRows); // Update rowIndex for next airline
+    //             }
+    //         }
+    // }
+
+    //     // dd($records);
+    //     $tableHtml = view('pages.apps.hr-module.staff-list.partials.table.staff_service', compact('services', 'records'))->render();
+    //     return response()->json(['html' => $tableHtml]);
+    //     // return response()->json($data);
+    // }
+    public function airline_service(Request $request)
+    {
+        $editMode = $request->input('editMode');
+        $employee = Employee::where('user_id', auth()->id())->firstOrFail();
+        $employeeId = $employee->id;
+
+        $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC', 'SECS', 'ASVC', 'SECG', 'ACCS'];
+        $orderByCase = "CASE ";
+        foreach ($selectedServices as $index => $abbr) {
+            $orderByCase .= "WHEN abbr = '$abbr' THEN $index ";
+        }
+        $orderByCase .= "END";
+
+        $services = Service::whereIn('abbr', $selectedServices)
+            ->orderByRaw($orderByCase)
+            ->get();
+
+        // Get all assigned rows for this employee
+        $staffAirports = StaffAirport::with(['airport', 'airline'])
+            ->where('employee_id', $employeeId)
+            ->get();
+
+        $staffSlas = StaffAirlineSla::where('staff_id', $employeeId)->get();
+        // dd($staffSlas);
+        $direction = 'airline';
+        if ($request->has('sort_column') && $request->sort_column === 'airport') {
+            $direction = $request->sort_direction ?? 'asc';
+            $airports = $staffAirports->sortBy('iata_code', SORT_REGULAR, $direction === 'desc');
+            // dd($request->all());
+        }
+        $records = [];
+        $rowIndex = 0;
+
+        // Group staffAirports by airline
+        $grouped = $staffAirports->groupBy('airline_id');
+        if ($direction == 'airline') {
+            foreach ($grouped as $airlineId => $airportGroup) {
+                $airline = $airportGroup->first()->airline;
+                $validRows = [];
+
+                foreach ($airportGroup as $entry) {
+                    $airport = $entry->airport;
+
+                    $row = [
+                        'DT_RowIndex' => '',
+                        'id' => $airline->id,
+                        'name' => $airline->name,
+                        'iata' => $airline->iata,
+                        'icao' => $airline->icao,
+                        'airport_id' => $airport->id,
+                        'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
+                        'picture' => null,
+                        'rowspan' => 0,
+                    ];
+
+                    foreach ($services as $service) {
+                        $assigned = $staffSlas->contains(function ($sla) use ($airline, $airport, $service) {
+                            return $sla->airline_id == $airline->id &&
+                                $sla->airport_id == $airport->id &&
+                                $sla->service_id == $service->id;
+                        });
+
+                        $row['service_' . $service->id] = $assigned;
+                    }
+
+                    $validRows[] = $row;
+                }
+
+                // Set DT_RowIndex and rowspan for the first row of each airline group
+                if (count($validRows) > 0) {
+                    $rowIndex++;
+                    $validRows[0]['DT_RowIndex'] = $rowIndex;
+                    $validRows[0]['rowspan'] = count($validRows);
+                    $validRows[0]['iata'] = $airline->iata;
+                    $validRows[0]['icao'] = $airline->icao;
+                    $validRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+
+                    $records = array_merge($records, $validRows);
+                }
+            }
+        } else {
+            foreach ($grouped as $airlineId => $airportGroup) {
+                $airline = $airportGroup->first()->airline;
+                $validRows = [];
+
+                foreach ($airportGroup as $entry) {
+                    $airport = $entry->airport;
+
+                    $row = [
+                        'DT_RowIndex' => '',
+                        'id' => $airline->id,
+                        'name' => $airline->name,
+                        'iata' => $airline->iata,
+                        'icao' => $airline->icao,
+                        'airport_id' => $airport->id,
+                        'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
+                        'picture' => asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png')),
+                        'rowspan' => 0,
+                    ];
+
+                    foreach ($services as $service) {
+                        $assigned = $staffSlas->contains(function ($sla) use ($airline, $airport, $service) {
+                            return $sla->airline_id == $airline->id &&
+                                $sla->airport_id == $airport->id &&
+                                $sla->service_id == $service->id;
+                        });
+
+                        $row['service_' . $service->id] = $assigned;
+                    }
+
+                    $validRows[] = $row;
+                }
+                if (count($validRows) > 0) {
+                    foreach ($validRows as $index => &$row) {
+                        $row['DT_RowIndex'] = $rowIndex + $index + 1; // Assign index dynamically
+                    }
+                    unset($row); // Unset reference to avoid unexpected behavior
+
+                    $records = array_merge($records, $validRows);
+                    $rowIndex += count($validRows); // Update rowIndex for next airline
+                }
+            }
+        }
+
+        if ($editMode == 'true') {
+            $tableHtml = view('pages.apps.hr-module.staff-list.partials.table.staff_services_edit', compact('services', 'records'))->render();
+        } else {
+            $tableHtml = view('pages.apps.hr-module.staff-list.partials.table.staff_service', compact('services', 'records'))->render();
+        }
+        return response()->json(['html' => $tableHtml]);
+    }
+
+    public function toggleAirlineService(Request $request)
+    {
+        $request->validate([
+            'service_id' => 'required|integer',
+            'airline_id' => 'required|integer',
+            'airport_id' => 'required|integer'
+        ]);
+
+        $staff_id = Employee::where('user_id', auth()->id())->first();
+        // dd($request->service_id, $request->airport_id, $request->airline_id );
+        $record = StaffAirlineSla::withTrashed()
+            ->where('staff_id', $staff_id->id)
+            ->where('service_id', $request->service_id)
+            ->where('airline_id', $request->airline_id)
+            ->where('airport_id', $request->airport_id)
+            ->first();
+        // dd($record);
+
+        if ($request->status === '1') {
+            if ($record) {
+                // If soft-deleted, restore
+                $record->restore();
+            } else {
+                // Insert new record
+                StaffAirlineSla::create([
+                    'staff_id' => $staff_id->id,
+                    'service_id' => $request->service_id,
+                    'airline_id' => $request->airline_id,
+                    'airport_id' => $request->airport_id
+                ]);
+            }
+
+            Flasher::addSuccess("Service assigned");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+            // return response()->json(['message' => 'Service assigned.']);
+        } else {
+            if ($record && !$record->trashed()) {
+                $record->delete(); // Soft delete
+            }
+            Flasher::addSuccess("Service unassigned");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+            // return response()->json(['message' => 'Service unassigned.']);
+        }
+    }
+}
