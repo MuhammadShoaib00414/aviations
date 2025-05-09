@@ -90,10 +90,10 @@ class FlightWatchController extends Controller
             })
             ->when($h_airports, function ($query) use ($h_airports) {
                 $query->orderByRaw("
-                    CASE 
-                        WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") 
+                    CASE
+                        WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ")
                         THEN scheduled_arrival_time
-                        WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") 
+                        WHEN departure_airport_id IN (" . implode(',', $h_airports) . ")
                         THEN scheduled_departure_time
                     END ASC
                 ");
@@ -108,7 +108,7 @@ class FlightWatchController extends Controller
             $flight_info    = $schedule->flight_info;
 
             $airline    =   $schedule->airline;
-            
+
             $airline_picture = $airline_name = '';
             if ($airline) {
                 $airline_picture    = $airline->picture ?? '';
@@ -178,10 +178,10 @@ class FlightWatchController extends Controller
         $flightSchedules = FlightSequences::with([
                 'flight',
                 'flight.flightdelays',
-                'departureAirport:id,icao_code,iata_code,handling_airport', 
-                'arrivalAirport:id,icao_code,iata_code,handling_airport', 
-                'airline:id,name,iata,icao,picture', 
-                'aircraft:id,name,iata_code,icao_code,airline_id', 
+                'departureAirport:id,icao_code,iata_code,handling_airport',
+                'arrivalAirport:id,icao_code,iata_code,handling_airport',
+                'airline:id,name,iata,icao,picture',
+                'aircraft:id,name,iata_code,icao_code,airline_id',
                 'aircraft.aircraftType:id,icao'
             ])
             ->whereHas('flight')
@@ -449,7 +449,7 @@ class FlightWatchController extends Controller
                 // }
 
             }
-            
+
             //Delay Code Begin
                 // $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
                 $flight_delays_master   = $schedule->flight?->flightdelays;
@@ -573,7 +573,7 @@ class FlightWatchController extends Controller
                 'abn'           => formatTimestamps($schedule->flight?->abn),
                 'tdn'           => formatTimestamps($schedule->flight?->tdn)
             ];
-            
+
         }
 
         $jsonData['jsonData']       = $data;
@@ -634,10 +634,10 @@ class FlightWatchController extends Controller
         })
         ->when($h_airports, function ($query) use ($h_airports) {
             $query->orderByRaw("
-                CASE 
-                    WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") 
+                CASE
+                    WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ")
                     THEN scheduled_arrival_time
-                    WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") 
+                    WHEN departure_airport_id IN (" . implode(',', $h_airports) . ")
                     THEN scheduled_departure_time
                 END ASC
             ");
@@ -647,10 +647,10 @@ class FlightWatchController extends Controller
         // $flightSchedules        = FlightSequences::with([
             //         'flight',
             //         'flight.flightdelays',
-            //         'departureAirport:id,icao_code,iata_code', 
-            //         'arrivalAirport:id,icao_code,iata_code', 
-            //         'airline:id,name,iata,icao,picture', 
-            //         'aircraft:id,name,iata_code,icao_code,airline_id', 
+            //         'departureAirport:id,icao_code,iata_code',
+            //         'arrivalAirport:id,icao_code,iata_code',
+            //         'airline:id,name,iata,icao,picture',
+            //         'aircraft:id,name,iata_code,icao_code,airline_id',
             //         'aircraft.aircraftType:id,icao'
             //     ])
             //     ->whereHas('flight')
@@ -1127,7 +1127,7 @@ class FlightWatchController extends Controller
                 //Actual Pax End
 
                 //Pax
-                
+
                 //Delays
                     $flight_delays = '';
                     $delay_code_array = [];
@@ -1262,7 +1262,7 @@ class FlightWatchController extends Controller
                     } else {
                         $flt_info = "Est. Arrival " . formatTimestamps($schedule->flight?->eta)['time'];
                     }
-                } 
+                }
 
                 $data = [
                     'flight_id'         => $schedule->id,
@@ -2545,7 +2545,7 @@ class FlightWatchController extends Controller
 
     public function getFlightMessages(Request $request)
     {
-     
+
        $id                 = $request->flightId;
         $flightSchedules    = Flight::with(
             'airline:id,name,iata,icao,callsign',
@@ -2717,11 +2717,15 @@ class FlightWatchController extends Controller
 
         $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
 
+
+
         $flight_messages    = Messages::with('mergeMessage')->where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
         $flight_messages    = collect($flight_messages->toArray());
         // $flight_delays      = FlightDelays::where('flight_id', '=', $flight_id)->get();
 
         $flight_delays_master      = FlightDelays::where('flight_id', '=', $flight_id)->get();
+
+
 
 
 
@@ -2746,7 +2750,58 @@ class FlightWatchController extends Controller
         }
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
 
-        return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays', 'tab','groupedFlightRosters','current_flight_id'));
+        // For Sod Data
+
+        $airport_id = $flight_details['departure_airport_id'];
+        $datetime   = $flight_details['flight_datetime'];
+
+        $date         = \Illuminate\Support\Carbon::parse($datetime)->format('Y-m-d');
+        $startDate    = \Carbon\Carbon::parse($date. ' 00:00:00');
+        $endDate      = Carbon::parse($date. ' 11:59:59');
+
+
+        $firstQuery = DB::table('flights')
+            ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+            ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->select('airline_sla.service_id as airline_sla_service_id','flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id','airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.itinerary','flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr','airline_sla_services.id AS service_id','airline_sla_services.departure_service','airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service','airline_sla_services.dep_release_time','airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+            ->where('flights.id', $flight_id)
+            ->where('flights.departure_airport_id', $airport_id)
+            ->where('airline_sla.airport_id', $airport_id)
+            ->where('airline_sla_services.dep_staff_req', '>=', 1)
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status','!=', 'Removed')
+            ->whereNull('flights.deleted_at');
+        $secondQuery = DB::table('flights')
+            ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+            ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+            ->where('flights.id', $flight_id)
+            ->where('flights.arrival_airport_id', $airport_id)
+            ->where('airline_sla.airport_id', $airport_id)
+            ->where('airline_sla_services.arr_staff_req', '>=', 1)
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status','!=', 'Removed')
+            ->whereNull('flights.deleted_at');
+        $thirdQuery = DB::table('flights')
+            ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+            ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+            ->where('flights.id', $flight_id)
+            ->where('flights.departure_airport_id', $airport_id)
+            ->where('airline_sla.airport_id', $airport_id)
+            ->where('airline_sla_services.turn_staff_req', '>=', 1)
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status','!=', 'Removed')
+            ->whereNull('flights.deleted_at');
+
+        $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->get();
+
+//        dd($airport_id,$datetime,$date,$startDate,$endDate);
+
+
+
+        return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays', 'tab','groupedFlightRosters','current_flight_id',
+            'flights', 'startDate', 'endDate'));
     }
 
 
@@ -5748,18 +5803,18 @@ class FlightWatchController extends Controller
     //     $validator = Validator::make($request->all(), [
     //         'flight_ids' => ['required'],
     //     ]);
-    
+
     //     if ($validator->fails()) {
     //         $errors = $validator->errors()->toArray();
     //         return ajax_form_response($errors['flight_ids'][0], false, 'error_exception');
     //     }
-    
+
     //     // Extract flight IDs
     //     $flight_ids = explode(',', $request->flight_ids);
     //     if (count($flight_ids) < 1) {
     //         return ajax_form_response("Please check the checkbox first", false, 'error_exception');
     //     }
-    
+
     //     // Start transaction
     //     DB::beginTransaction();
     //     try {
@@ -5771,28 +5826,28 @@ class FlightWatchController extends Controller
     //             })
     //             ->unique()
     //             ->toArray();
-    
+
     //         // Batch update flights
     //         Flight::whereIn('id', $flight_ids)->update([
     //             'removal_reason' => $request->removal_reason,
     //             'status' => 'Removed',
     //             'updated_by_id' => $request->updated_by_id ?? 0,
     //         ]);
-    
+
     //         // Delete flight sequences in bulk
     //         FlightSequences::whereIn('flight_id', $flight_ids)->delete();
-    
+
     //         // Regenerate flight sequences for affected dates (parallel processing if possible)
     //         foreach ($flight_dates as $date) {
     //             flightSequenceByFlightNumber($date);
     //         }
-    
+
     //         // Commit transaction
     //         DB::commit();
-    
+
     //         // Flash success message
     //         Flasher::addSuccess('Flights removed successfully!');
-    
+
     //         return response()->json([
     //             'flasher' => Flasher::render(),
     //         ]);
@@ -5802,7 +5857,7 @@ class FlightWatchController extends Controller
     //         return ajax_form_response($e->getMessage(), false, 'error_exception');
     //     }
     // }
-    
+
     public function restore_multiple_flights(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -5816,8 +5871,8 @@ class FlightWatchController extends Controller
             }
         }
 
-        $flight_ids = is_array($request->input('flight_ids')) 
-        ? $request->input('flight_ids') 
+        $flight_ids = is_array($request->input('flight_ids'))
+        ? $request->input('flight_ids')
         : explode(",", $request->input('flight_ids'));
         if (count($flight_ids) <  1) {
             return ajax_form_response("Please checked the checkbox first", false, 'error_exception');
@@ -6426,7 +6481,7 @@ class FlightWatchController extends Controller
         dispatch(new \App\Jobs\ProcessFlightRadarJob($request->id))->onQueue('call-flight-rad-api');
     }
 
-    
+
 
     public function flightDataApiResponses(Request $request)
     {

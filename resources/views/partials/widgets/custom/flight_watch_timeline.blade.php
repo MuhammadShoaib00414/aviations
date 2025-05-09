@@ -207,6 +207,10 @@
     </div>
 </div>
 <!-- Add Aircraft Type Modal End -->
+
+
+
+
 @push('scripts')
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script type="text/javascript">
@@ -790,7 +794,7 @@
             if ($.fn.DataTable.isDataTable('#arrival_all')) {
                 $('#arrival_all').DataTable().destroy();
             }
-                    
+
             currentAjaxRequests.forEach(req => req.abort());
             currentAjaxRequests = []; // Reset the array
         }

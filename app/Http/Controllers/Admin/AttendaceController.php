@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Airport;
+use App\Models\ClientConfiguration;
 use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\Employee;
 use Flasher\Laravel\Facade\Flasher;
@@ -23,13 +24,22 @@ class AttendaceController extends Controller
     {
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
-
-
-
-//        $ip = "51.158.61.253";
         $ip = $request->ip();
+//        $ip = "51.158.61.253";
 
-//        if (self::checkVpn($ip)) {
+        $config = ClientConfiguration::first();
+
+
+        if ($config->attendance_proxy === 'not_allowed' && self::checkVpn($ip)) {
+            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
+        }
+
+
+//        if (  self::checkVpn($ip)) {
 //            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
 //            return response()->json([
 //                'flasher' =>Flasher::render(),
@@ -102,10 +112,12 @@ class AttendaceController extends Controller
 
         $ip = $request->ip();
 
-        if (self::checkVpn($ip)) {
+        $config = ClientConfiguration::first();
+
+        if ($config->attendance_proxy === 'not_allowed' && self::checkVpn($ip)) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
-                'flasher' =>Flasher::render(),
+                'flasher' => Flasher::render(),
                 'success' => false,
             ]);
         }
