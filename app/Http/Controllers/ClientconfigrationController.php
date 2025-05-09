@@ -70,6 +70,7 @@ class ClientconfigrationController extends Controller
     public function updateAllClientConfig(Request $request)
 {
 
+
     $request->validate([
         'company_name' => 'required|string|max:255',
         'country_name' => 'required|string|max:255',
@@ -83,6 +84,9 @@ class ClientconfigrationController extends Controller
     $config->country_name = $request->country_name;
     $config->country_code = strtoupper($request->country_code);
     $config->leave_type = $request->leave_type;
+    $config->attendance_proxy = $request->attendance_proxy;
+    $config->location_required = $request->location_required;
+    $config->ip_require = $request->ip_require;
     $config->save();
 
     if ($request->hasFile('notification_audio')) {

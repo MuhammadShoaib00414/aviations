@@ -247,7 +247,75 @@
                     </tbody>
                 </table>
             @else
-                No SOD data available
+{{--                No SOD data available--}}
+
+                <table class="table-responsive border-bottom w-100 tableStandard mt-3" id="sodTable"
+                       style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                    <thead>
+                    <tr>
+                        <th class="fw-light text-center fs-7 text-dark bg-gray-200"
+                            style="font-weight: 300 !important">SLA
+                        </th>
+                        <th class="fw-light text-center fs-7 text-dark bg-gray-200"
+                            style="font-weight: 300 !important">
+                            Start Time</th>
+                        <th class="fw-light text-center fs-7 text-dark bg-gray-200"
+                            style="font-weight: 300 !important">
+                            Release Time</th>
+                        <th class="fw-light text-center fs-7 text-dark bg-gray-200"
+                            style="font-weight: 300 !important">
+                            Duration</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach ($flights as $key => $flight)
+                        @if($flight->turnaround_service==1)
+                            @php
+                                $turn_paired = app()->make('App\Services\FilghtSlaService')->getTurnPaired($flight->flight_info, $startDate, $endDate);
+                               if($turn_paired){
+                                   $times = calculate_flight_turnaround_time($flight->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $flight->turn_report_type, $flight->turn_release_type, $flight->turn_release_time, $flight->turn_report_time, $turn_paired->turn_report_time , $turn_paired->turn_release_time);
+                                }
+                            @endphp
+                        @else
+                            @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+                        @endif
+
+
+
+                        <tr class="bgLightYellow ">
+                            <td class="fw-bold text-center fs-6"
+                                style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"><span
+                                    class="label font-sm {{ $flight->abbr }} rounded px-1 text-light fw-normal fs-9">
+                                    {{$flight->abbr}}</span>
+                            </td>
+                            <td class="fw-bold text-center fs-6"
+                                style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                <span
+                                    class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
+                                <span class="label fw-bold fs-9 text-dark ps-0">
+                                   {{dateTimeFormate($times['startTime'],'d M Y H:i')}}
+                                </span>
+                            </td>
+                            <td class="fw-bold text-center fs-6"
+                                style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                <span
+                                    class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
+                                <span class="label fw-bold fs-9 text-dark ps-0">
+                                    {{ dateTimeFormate($times['endTime'],'d M Y H:i') }}
+                                </span>
+                            </td>
+                            <td class="fw-bold text-center fs-6"
+                                style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+
+                                <span class="label fw-bold fs-9 text-dark ps-0">
+                                    {{ \Carbon\Carbon::createFromFormat('H:i', dateTimeFormate($times['startTime'], 'H:i'))->diff(\Carbon\Carbon::createFromFormat('H:i', dateTimeFormate($times['endTime'], 'H:i')))->format('%H:%I') }}
+                                </span>
+                            </td>
+                        </tr>
+
+                    @endforeach
+                    </tbody>
+                </table>
             @endif
         </div>
     </div>
