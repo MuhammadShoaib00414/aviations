@@ -3844,32 +3844,36 @@ class StaffController extends Controller
                 foreach ($duties as $duty) {
                     $roster = Roster::where('id', $duty->roster_id)->first();
                     if ($roster->type == 1) {
-                        $flight = $duty->rosterService->flight;
-                        $flight_info = $flight->flight_info;
+//                        $flight = $duty->rosterService->flight;
+                        $rosterService = $duty->rosterService;
+                        $flight = $rosterService?->flight;
+                        if ($flight) {
+                            $flight_info = $flight->flight_info;
 
-                        $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
-                        $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
+                            $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+                            $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
 
-                        $slaService = $duty->rosterService->slaService;
-                        if ($slaService->turnaround_service == 1) {
-                            $serviceType = 'TURNAROUND';
-                            $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                        } elseif ($slaService->departure_service == 1) {
-                            $serviceType = 'DEPARTURE';
-                            $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                        } elseif ($slaService->arrival_service == 1) {
-                            $serviceType = 'ARRIVAL';
-                            $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                            $slaService = $duty->rosterService->slaService;
+                            if ($slaService->turnaround_service == 1) {
+                                $serviceType = 'TURNAROUND';
+                                $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                            } elseif ($slaService->departure_service == 1) {
+                                $serviceType = 'DEPARTURE';
+                                $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                            } elseif ($slaService->arrival_service == 1) {
+                                $serviceType = 'ARRIVAL';
+                                $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                            }
+
+                            $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
+                                '<div class="d-flex">' .
+                                '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
+                                $serviceType . '</div>' . $scheduledTime . '</div>';
+
+                            $airline = Airline::where('id', $flight->airline_id)->first();
+                            $airline_icao = $airline->icao ?? '-';
+                            $service_abbr = $slaService->abbr ?? '-';
                         }
-
-                        $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
-                            '<div class="d-flex">' .
-                            '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
-                            $serviceType . '</div>' . $scheduledTime . '</div>';
-
-                        $airline = Airline::where('id', $flight->airline_id)->first();
-                        $airline_icao = $airline->icao ?? '-';
-                        $service_abbr = $slaService->abbr ?? '-';
                     } else {
                         $condition = Condition::where('id', $duty->condition_id)->first();
                         $condition_name = $condition->name ?? '-';

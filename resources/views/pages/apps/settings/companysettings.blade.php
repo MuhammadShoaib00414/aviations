@@ -59,6 +59,28 @@
         <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar Days</option>
     </select>
 
+
+    <label for="">Attendance on Proxy:</label>
+    <select name="attendance_proxy" id="attendance_proxy">
+        <option value="" selected disabled>Select</option>
+        <option value="allowed" {{ $logo->leave_type == 'allowed' ? 'selected' : '' }}>Allowed</option>
+        <option value="not_allowed" {{ $logo->leave_type == 'not_allowed' ? 'selected' : '' }}>Not Allowed</option>
+    </select>
+
+    <label for="">Location Required:</label>
+    <select name="location_required" id="location_required">
+        <option value="" selected disabled>Select</option>
+        <option value="yes" {{ $logo->leave_type == 'location_required' ? 'selected' : '' }}>Yes</option>
+        <option value="no" {{ $logo->leave_type == 'location_required' ? 'selected' : '' }}>No</option>
+    </select>
+
+    <label for="">Ip Require:</label>
+    <select name="ip_require:" id="ip_require">
+        <option value="" selected disabled>Select</option>
+        <option value="yes" {{ $logo->leave_type == 'ip_require' ? 'selected' : '' }}>Yes</option>
+        <option value="no" {{ $logo->leave_type == 'ip_require' ? 'selected' : '' }}>No</option>
+    </select>
+
     <button type="submit">Save All</button>
 </form>
 
