@@ -2675,13 +2675,19 @@
         $(document).on('click', '#loadFlightCommsSOD', function(e) {
             e.preventDefault();
             var flight_id = getQueryParam('flight_id');
+            var urlParams = new URLSearchParams(window.location.search);
+            var date = urlParams.get('date');
+            var airport_id = $('#flight_airport_id').val();
+
 
             let url = 'flight-comm/get_sod_form'; // Update this to your correct route.
             $.ajax({
                 url: url,
                 type: 'GET',
                 data: {
-                    flight_id: flight_id
+                    flight_id: flight_id,
+                    'airport_id': airport_id,
+                    'date': date
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
