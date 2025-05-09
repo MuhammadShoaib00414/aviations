@@ -216,7 +216,7 @@
             <div class="card-header px-5 pt-7">
                 <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
                     <p class="card-label fw-bold text-gray-900">Total Flights</p>
-                    <p class="text-gray-500 mt-1 fw-semibold fs-6">01-Mar-2025 - 31-Mar-2025</p>
+                    <p class="text-gray-500 mt-1 fw-semibold fs-6">01 Mar 2025 - 31 Mar 2025</p>
                 </h3>
                 <div class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>

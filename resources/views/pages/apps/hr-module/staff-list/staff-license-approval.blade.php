@@ -62,8 +62,9 @@
                             <form id="approvalLicenceForm">
                                 <div class="row">
                                     <div class="col-sm-12 d-flex mt-4">
-                                        <label class=" w-175px">Satff</label>
+                                        <label class=" w-175px">Staff</label>
                                         <div class="input-group">
+
                                             {{ $employee->name }}
                                         </div>
                                     </div>
@@ -127,108 +128,81 @@
             if ($.fn.DataTable.isDataTable('#attachLicensesTable')) {
                 $('#attachLicensesTable').DataTable().destroy();
             }
+                     attachLicensesTable = $('#attachLicensesTable').DataTable({
+                        processing: true,
+                        serverSide: true,
+                         paging: true,
+                         Searching: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"]
+                            ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 2
+                        },
+                        ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
+                        columns: [
+                            { data: 'DT_RowIndex', name: 'DT_RowIndex', className: 'text-center' },
+                            { data: 'license.name', name: 'license.name', className: 'text-center' },
+                            { data: 'license.abbr', name: 'license.abbr', className: 'text-center' },
+                            { data: 'doi', name: 'doi', className: 'text-center' },
+                            { data: 'dex', name: 'dex', className: 'text-center' },
+                            {
+                                data: 'remove',
+                                name: 'remove',
+                                orderable: false,
+                                searchable: false,
+                                render: function(data, type, row) {
+                                    return data
+                                        ? `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>`
+                                        : '';
+                                }
+                            },
 
-            attachLicensesTable =  $('#attachLicensesTable').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                dom: 'lfrtip',
-                fixedHeader: true,
-                // scrollX: true,
-                fixedColumns: {
-                    leftColumns: 2,
-                },
-                ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
-                columns: [{
-                    data: 'no',
-                    name: 'no'
-                },
-                    {
-                        data: 'license_name',
-                        name: 'license_name'
-                    },
-                    {
-                        data: 'abbr',
-                        name: 'abbr'
-                    },
-                    {
-                        data: 'doi',
-                        name: 'doi'
-                    },
-                    {
-                        data: 'dex',
-                        name: 'dex',
-                        render: function(data, type, row) {
-                            return `<span class="dex-date" data-id="${row.id}" data-date="${data}">${data}</span>`;
+                            {
+                                data: 'status',
+                                name: 'status',
+                                render: function(data, type, row) {
+                                    let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
+                                    return `<button class="${statusClass} rounded">${data}</button>`;
+                                }
+                            },
+                            {
+                                data: 'actions',
+                                name: 'actions',
+                                orderable: false,
+                                searchable: false,
+                                render: function(data, type, row) {
+                                    if (data) {
+                                        return `
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button class="editBtn rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
+                                            <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
+                                            <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
+                                        </div>
+                                    `;
+                                }
 
-                        }
-                    },
-                        @if (\Auth::user()->type === 'admin')
-                    {
-                        data: 'remove',
-                        name: 'remove',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            return data ?
-                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
-                                '';
-                        }
-                    },
-                        @endif {
-                        data: 'status',
-                        name: 'status',
-                        render: function(data, type, row) {
-                            let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
-                            return `<button class="${statusClass} rounded">${data}</button>`;
-                        }
-                    },
-                        @if (\Auth::user()->type === 'admin')
-                    {
-                        data: 'actions',
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            if (data) {
-                                return `
-                                    <div class="btn-group btn-group-sx" role="group">
-                                        <button class="editBtn rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
-                                        <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
-                                        <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
-<!--                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>-->
-                                    </div>
-                                `;
+                                    return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
+                                }
+                            },
+
+                            { data: 'upload', name: 'upload', orderable: false, searchable: false, className: 'text-center' },
+                            { data: 'created', name: 'created_at', className: 'text-center' },
+                            { data: 'updated', name: 'updated_at', className: 'text-center' },
+                            {    data: 'history',
+                                 name: 'history',
+                                render: function(data, type, row) {
+                                    return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
+                                }
                             }
-                            return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
-                        }
-                    },
-                        @endif {
-                        data: 'document',
-                        name: 'document'
-                    },
-                    {
-                        data: 'created_at',
-                        name: 'created_at'
-                    },
-                    {
-                        data: 'updated_at',
-                        name: 'updated_at'
-                    },
-                    {
-                        data: 'history',
-                        name: 'history',
-                        render: function(data, type, row) {
-                            return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
-                        }
-                    }
-                ]
-            });
+
+                        ]
+                    });
         }
 
 

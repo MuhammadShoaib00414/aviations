@@ -196,8 +196,8 @@ class DashboardController extends Controller
 
 
         $data   =   [
-            'fromDate'         => $startDate->format('d-M-Y'),
-            'toDate'           => $endDate->format('d-M-Y'),
+            'fromDate'         => $startDate->format('d M Y'),
+            'toDate'           => $endDate->format('d M Y'),
             'flight_count'      =>  $totalFlightsSum,
             'airportLabels'     =>  $airportLabels,
             'onTimeData'        =>  $onTimeData,
@@ -485,8 +485,8 @@ class DashboardController extends Controller
         return response()->json([
             'html' => $html,
             'read_and_sign_count' => $read_and_sign_count,
-            'start_date' => $startDate->format('d-M-Y'),
-            'end_date' => $endDate->format('d-M-Y'),
+            'start_date' => $startDate->format('d M Y'),
+            'end_date' => $endDate->format('d M Y'),
         ]);
     }
 

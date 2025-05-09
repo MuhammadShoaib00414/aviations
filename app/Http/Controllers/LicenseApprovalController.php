@@ -101,13 +101,22 @@ class LicenseApprovalController extends Controller
     public function edit($id)
     {
         try {
-            $licenseApproval = LicenseApproval::findOrFail($id);
-            $positions = Position::all();  // Fetch all positions
-            $services = Service::all();    // Fetch all services
 
-//            dd($licenseApproval);
+            $license = LicenseApproval::findOrFail($id);
+            $positions = Position::select('id', 'name')->orderBy('name', 'asc')->get();
+            $services = Service::select('id', 'name','abbr')->get();
+
+            $license->position_id = is_array($license->position_id)
+                ? $license->position_id
+                : json_decode($license->position_id, true);
+
+            $license->service_id = is_array($license->service_id)
+                ? $license->service_id
+                : json_decode($license->service_id, true);
+
+
             return response()->json([
-                'license_approval' => $licenseApproval,
+                'license' => $license,
                 'positions' => $positions,
                 'services' => $services,
             ]);
@@ -119,7 +128,7 @@ class LicenseApprovalController extends Controller
     public function update(Request $request, $id)
     {
 
-        // dd($request->all());
+
         $airportIds = array_values(array_filter($request->airportids, function ($value) {
             return $value !== "select-all";
         }));
@@ -140,10 +149,10 @@ class LicenseApprovalController extends Controller
             $license_approval->notification = $request->notification ?? false;
             $license_approval->save();
 
-            // return redirect()->back()->with('success', 'License updated successfully');
-            return response()->json([
-              'success' => 'License updated successfully'
-            ]);
+             return redirect()->back()->with('success', 'License updated successfully');
+//            return response()->json([
+//              'success' => 'License updated successfully'
+//            ]);
         } catch (\Exception $e) {
             // return redirect()->back()->with('error', 'License update failed');
         }
