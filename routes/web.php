@@ -60,16 +60,17 @@ use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\StaffServiceController;
 use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
+
 use App\Http\Controllers\Admin\PositionController;
 
+
 use App\Http\Controllers\AdminDelayCodeController;
-
-
 use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
@@ -78,36 +79,36 @@ use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\autoDeploymentController;
 use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
-use App\Http\Controllers\HRM\WorkinghourConroller;
 
+use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
-use App\Http\Controllers\HRM\StaffReportController;
 
+use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
-use App\Http\Controllers\RolesPermissionsController;
 
+use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
+
+
 use App\Http\Controllers\Admin\FlightStaffController;
 
-
 use App\Http\Controllers\Admin\FlightWatchController;
-
 use App\Http\Controllers\userdevicesaccessController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
+
+
 use App\Http\Controllers\Occ\FlightScheduleController;
-
-
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\TrainingsAndOfficeController;
-use App\Http\Controllers\Admin\FlightTrackerController;
 
+use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
@@ -754,9 +755,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/hr/leave-management/details/{leaveId}', [LeaveController::class, 'getLeaveDetails'])->name('leave.details');
             Route::get('/hr/leave-management/user-details/{leaveId}', [LeaveController::class, 'getUserLeaveDetailApproval'])->name('leave.user-details');
 
-
+            Route::post('/staffservices-airline-toggle', [StaffServiceController::class, 'toggleAirlineService'])->name('staffservices-airline-toggle');
             Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
-
+            Route::get('staff-service-airline', [StaffServiceController::class, 'airline_service'])->name('staffservices-airline');
             Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
             Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlinesAndAirports'])->name('save.airlines');
             // Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
