@@ -10,6 +10,7 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\HRM\StaffAirlineSla;
+use Flasher\Laravel\Facade\Flasher;
 
 class StaffServiceController extends Controller
 {
@@ -301,7 +302,7 @@ class StaffServiceController extends Controller
             'airport_id' => 'required|integer'
         ]);
 
-        $staff_id =Employee::where('user_id',auth()->id())->first();
+        $staff_id = Employee::where('user_id', auth()->id())->first();
         // dd($request->service_id, $request->airport_id, $request->airline_id );
         $record = StaffAirlineSla::withTrashed()
             ->where('staff_id', $staff_id->id)
@@ -309,7 +310,7 @@ class StaffServiceController extends Controller
             ->where('airline_id', $request->airline_id)
             ->where('airport_id', $request->airport_id)
             ->first();
-// dd($record);
+        // dd($record);
 
         if ($request->status === '1') {
             if ($record) {
@@ -324,12 +325,25 @@ class StaffServiceController extends Controller
                     'airport_id' => $request->airport_id
                 ]);
             }
-            return response()->json(['message' => 'Service assigned.']);
+
+            Flasher::addSuccess("Service assigned");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+            // return response()->json(['message' => 'Service assigned.']);
         } else {
             if ($record && !$record->trashed()) {
                 $record->delete(); // Soft delete
             }
-            return response()->json(['message' => 'Service unassigned.']);
+            Flasher::addSuccess("Service unassigned");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+            // return response()->json(['message' => 'Service unassigned.']);
         }
     }
 }
