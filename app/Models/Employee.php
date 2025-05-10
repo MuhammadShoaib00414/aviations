@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\HRM\Airport;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -354,6 +355,11 @@ class Employee extends Model
     public function airports()
     {
         return $this->belongsToMany(\App\Models\HRM\Airport::class, 'airport_employee');
+    }
+
+    public function airport()
+    {
+        return $this->belongsTo(Airport::class);
     }
     
 }

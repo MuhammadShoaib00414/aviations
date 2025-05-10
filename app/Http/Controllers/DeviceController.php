@@ -42,9 +42,11 @@ class DeviceController extends Controller
             $query = UserDevice::with(
                 'user:id,name',
                 'approver:id,name',
-                'user.employee:id,user_id,designation_id,department_id',
+                'user.employee:id,user_id,designation_id,department_id,airport_id',
                 'user.employee.department:id,name',
                 'user.employee.devicedesignation:id,name',
+                'user.employee.airport:id,iata_code',
+
                 )->where('status', $status);
 
             return DataTables::of($query)
@@ -66,6 +68,9 @@ class DeviceController extends Controller
                 })
                 ->addColumn('device_status', function ($device) {
                     return  $device->device_status ?? 'Inactive';
+                })
+                ->addColumn('airport', function ($device) {
+                    return optional($device->user->employee->airport)->iata_code ?? 'N/A';
                 })
                 ->addColumn('position', function ($device) {
                     return $device->user->employee->devicedesignation->name ?? '-';
@@ -244,9 +249,12 @@ class DeviceController extends Controller
             'id' => 'required|exists:user_devices,id',
             'status' => 'required|in:Active,Inactive',
         ]);
+        $user = auth()->user();
 
         $device = UserDevice::find($request->id);
         $device->device_status = $request->status;
+        $device->approved_by = $user->id;
+        $device->approved_at = now();
         $device->save();
 
         Flasher::addSuccess('Device Status updated!');
