@@ -330,8 +330,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Leave Action
                     </h5>
-                    <span id="modal-employee-name" class="fw-bold text-white me-3"></span>
-                    <span id="modal-employee-station" class="text-white-50"></span>
+
 
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -1543,8 +1542,6 @@
                             $('#total-days').text(data.total_days);
                             $('#employee-station').text(data.employee_station || '');
 
-                            $('#modal-employee-name').text(data.employee.name || '');
-                            $('#modal-employee-station').text(data.employee_station || '');
                 },
                 error: function(error) {
                     console.log(error);

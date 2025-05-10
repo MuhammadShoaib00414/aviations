@@ -81,11 +81,18 @@
     <div class="modal-dialog" role="document">
         {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
         <div class="modal-content bg-light">
+            @php
+            
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-ligh">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Apply for Leave
+                    Apply for Leave        {{$employee->name}}
+
                 </h5>
+{{--                {{dd($employee)}}--}}
+
+{{--                <span id="modal-employee-station" class="text-white-50"></span>--}}
+
                 <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn"
                         data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -100,9 +107,7 @@
                             <select name="leave_type_id" id="leave_type_id" class="input rounded h-25px select">
                                 <option value="">{{ __('Select Leave Type') }}</option>
                                 @foreach ($leavetypes as $leave)
-                                    <option value="{{ $leave->id }}">{{ $leave->title }} (<p
-                                            class="float-right pr-5">
-                                            {{ $leave->days }}</p>)</option>
+                                    <option value="{{ $leave->id }}">{{ $leave->title }} </option>
                                 @endforeach
                             </select>
                         </div>
