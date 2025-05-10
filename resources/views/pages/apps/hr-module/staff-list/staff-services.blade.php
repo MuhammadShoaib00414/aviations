@@ -10,6 +10,45 @@
     table {
         transition: opacity 0.5s ease;
     }
+    .loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(95, 95, 95, 0.8);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.plane-animation {
+    width: 100px;
+    height: 100px;
+    background-image: url('/images/plane-icon.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: fly-plane 1s linear infinite; /* Faster speed (1s instead of 2s) */
+}
+
+@keyframes fly-plane {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-90deg); /* Negative values for anti-clockwise */
+    }
+    50% {
+        transform: rotate(-180deg);
+    }
+    75% {
+        transform: rotate(-270deg);
+    }
+    100% {
+        transform: rotate(-360deg); /* Full anti-clockwise rotation */
+    }
+}
 </style>
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
@@ -21,6 +60,9 @@
 </style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}
+</div>
+<div id="plane-loader" class="loader-overlay">
+    <div class="plane-animation"></div>
 </div>
 <div class="row mt-2">
     <div class="col-12 mt-1 ">
@@ -58,7 +100,7 @@
 </div>
 <div class="mb-3">
     <label class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" id="editModeToggle">
+        <input class="form-check-input" type="checkbox" id="toggleEditBtn">
         <span class="form-check-label">Edit Airline Services</span>
     </label>
 </div>
@@ -84,6 +126,8 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
+            document.getElementById('plane-loader').style.display = 'none';
+
             $(document).on('change', '.airline-service-checkbox', function() {
                 let checkbox = $(this);
                 let airlineId = checkbox.data('airline-id');
@@ -143,6 +187,7 @@
         });
 
         function initializeAirlineServiceTable() {
+            document.getElementById('plane-loader').style.display = 'flex';
 
             if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                 $('#kt_table_handling_airline_service').DataTable().destroy();
@@ -218,6 +263,8 @@
                     $('#loader').show();
                 },
                 success: function(response) {
+                    document.getElementById('plane-loader').style.display = 'none';
+
                     $('#airline-service-container').html(response.html);
 
                     if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
