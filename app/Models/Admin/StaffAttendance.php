@@ -25,6 +25,11 @@ class StaffAttendance extends Model
         'status',
         'reason',
         'remarks',
+        'longitude',
+        'latitude',
+        'regionName',
+        'cityName',
+        'zipCode',
         'created_by',
         'updated_by',
     ];
