@@ -22,7 +22,7 @@ class ApiTestingController extends Controller
 
     public function flightRadar($flightId)
     {
-        flightDiverted($flightId);
+        // flightDiverted($flightId);
         $callFrom   =   'UpdateMissingData';
         updateFlight($flightId,$callFrom);            
     }
