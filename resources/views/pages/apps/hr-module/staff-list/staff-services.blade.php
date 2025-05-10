@@ -10,45 +10,53 @@
     table {
         transition: opacity 0.5s ease;
     }
+
     .loader-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(95, 95, 95, 0.8);
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(95, 95, 95, 0.8);
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-.plane-animation {
-    width: 100px;
-    height: 100px;
-    background-image: url('/images/plane-icon.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    animation: fly-plane 1s linear infinite; /* Faster speed (1s instead of 2s) */
-}
+    .plane-animation {
+        width: 100px;
+        height: 100px;
+        background-image: url('/images/plane-icon.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        animation: fly-plane 1s linear infinite;
+        /* Faster speed (1s instead of 2s) */
+    }
 
-@keyframes fly-plane {
-    0% {
-        transform: rotate(0deg);
+    @keyframes fly-plane {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        25% {
+            transform: rotate(-90deg);
+            /* Negative values for anti-clockwise */
+        }
+
+        50% {
+            transform: rotate(-180deg);
+        }
+
+        75% {
+            transform: rotate(-270deg);
+        }
+
+        100% {
+            transform: rotate(-360deg);
+            /* Full anti-clockwise rotation */
+        }
     }
-    25% {
-        transform: rotate(-90deg); /* Negative values for anti-clockwise */
-    }
-    50% {
-        transform: rotate(-180deg);
-    }
-    75% {
-        transform: rotate(-270deg);
-    }
-    100% {
-        transform: rotate(-360deg); /* Full anti-clockwise rotation */
-    }
-}
 </style>
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
@@ -64,62 +72,68 @@
 <div id="plane-loader" class="loader-overlay">
     <div class="plane-animation"></div>
 </div>
-<div class="row mt-2">
-    <div class="col-12 mt-1 ">
-        <div class="d-flex justify-content-end exportBtns">
-            @can('Airline Operator Export')
-                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Export
-                </button>
-            @endCan
-            @can('Airline Operator Clipboard')
-                <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to Clipboard</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
-                    </div>
-                </div>
-            @endCan
+<div class="card p-5">
+    <div class="row mt-2 justify-content-between">
+        <div class="col">
+            <div class="my-2 ">
+                <label class="form-check form-switch">
+                    <span class="form-check-label pe-20">Edit Airline Services</span>
+                    <input class="form-check-input" type="checkbox" id="toggleEditBtn">
+                </label>
+            </div>
         </div>
-    </div>
-</div>
-<div class="mb-3">
-    <label class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" id="toggleEditBtn">
-        <span class="form-check-label">Edit Airline Services</span>
-    </label>
-</div>
-<button type="button" id="toggleEditBtn" class="btn btn-sm btn-primary mb-2">Edit</button>
+        <div class="col mt-1 ">
 
-<div class="data-table table-responsive align-middle">
-    <div id="airline-service-container">
-        <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airline_service">
-            <thead>
-                <tr>
-                    <th class="text-center text-nowrap align-middle px-2">No</th>
-                    <th class="text-center text-nowrap align-middle px-2">Airline</th>
-                    <th class="text-center text-nowrap align-middle px-2">IATA</th>
-                    <th class="text-center text-nowrap align-middle px-2">ICAO</th>
-                    <th class="text-center text-nowrap align-middle px-2">Airport</th>
-                </tr>
-            </thead>
-            {{-- <tbody id="airline_service_body"></tbody> --}}
-        </table>
+            <div class="d-flex justify-content-end exportBtns">
+                @can('Airline Operator Export')
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                @endCan
+                @can('Airline Operator Clipboard')
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
+                        </div>
+                    </div>
+                @endCan
+            </div>
+        </div>
+
+
+        <div class="data-table table-responsive align-middle">
+            <div id="airline-service-container">
+                <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airline_service">
+                    <thead>
+                        <tr>
+                            <th class="text-center text-nowrap align-middle px-2">No</th>
+                            <th class="text-center text-nowrap align-middle px-2">Airline</th>
+                            <th class="text-center text-nowrap align-middle px-2">IATA</th>
+                            <th class="text-center text-nowrap align-middle px-2">ICAO</th>
+                            <th class="text-center text-nowrap align-middle px-2">Airport</th>
+                        </tr>
+                    </thead>
+                    {{-- <tbody id="airline_service_body"></tbody> --}}
+                </table>
+            </div>
+        </div>
+
     </div>
 </div>
 
@@ -180,8 +194,8 @@
             // Initialize or reinitialize the DataTable when toggling mode
             initializeAirlineServiceTable(isEditMode);
         });
-        
-        $(document).on('click', '#services', function () {
+
+        $(document).on('click', '#services', function() {
             // alert('as');
             initializeLicenseApprovalDataTable();
         });
