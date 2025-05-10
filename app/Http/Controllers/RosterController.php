@@ -1669,7 +1669,7 @@ class RosterController extends Controller
                       ->where('service_id', $serviceId)
                       ->first();
                     //   dd($sla,$request->airport_id,$serviceId);
-            
+
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
                 'condition_id' => $request->condition_id[$index],
