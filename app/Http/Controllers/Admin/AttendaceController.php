@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Airport;
+use App\Models\ClientConfiguration;
 use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\Employee;
 use Flasher\Laravel\Facade\Flasher;
@@ -13,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Yajra\DataTables\Facades\DataTables;
+use Stevebauman\Location\Facades\Location;
 
 
 class AttendaceController extends Controller
@@ -21,21 +23,47 @@ class AttendaceController extends Controller
     //
     public function storeTimeIn(Request $request)
     {
+//        dd($request->all());
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
-
-
-
-//        $ip = "51.158.61.253";
         $ip = $request->ip();
 
-//        if (self::checkVpn($ip)) {
-//            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
-//            return response()->json([
-//                'flasher' =>Flasher::render(),
-//                'success' => false,
-//            ]);
-//        }
+//        $ip = '39.63.240.116';
+
+
+        $config = ClientConfiguration::first();
+
+        // Check if the user is using a VPN or proxy
+        if ($config->attendance_proxy === 'not_allowed' && self::checkVpn($ip)) {
+            Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
+        }
+
+
+        // Check if location is required
+        $location = null;
+        if ($config->location_required === 'yes') {
+            $location = Location::get($ip);
+
+            if (!$location) {
+                Flasher::addError('Unable to detect your location. Please try again.');
+                return response()->json([
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ]);
+            }
+        }
+
+
+        $ip_address = null;
+       if($config->ip_require === 'yes') {
+           $ip_address = $ip;
+        }
+
+
 
 
 
@@ -50,6 +78,12 @@ class AttendaceController extends Controller
             'date' => $date,
             'time_in' => $time_in,
             'status' => 'time_in',
+            'ip_address' => $ip_address ?? null,
+            'longitude' => $location->longitude ?? null,
+            'latitude' => $location->latitude ?? null,
+            'regionName' => $location->regionName ?? null,
+            'cityName' => $location->cityName ?? null,
+            'zipCode' => $location->zipCode ?? null,
         ]);
 
         Flasher::addSuccess('Time In recorded successfully');
@@ -102,12 +136,34 @@ class AttendaceController extends Controller
 
         $ip = $request->ip();
 
-        if (self::checkVpn($ip)) {
+        $config = ClientConfiguration::first();
+
+        if ($config->attendance_proxy === 'not_allowed' && self::checkVpn($ip)) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
-                'flasher' =>Flasher::render(),
+                'flasher' => Flasher::render(),
                 'success' => false,
             ]);
+        }
+
+        // Check if location is required
+        $location = null;
+        if ($config->location_required === 'yes') {
+            $location = Location::get($ip);
+
+            if (!$location) {
+                Flasher::addError('Unable to detect your location. Please try again.');
+                return response()->json([
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ]);
+            }
+        }
+
+
+        $ip_address = null;
+        if($config->ip_require === 'yes') {
+            $ip_address = $ip;
         }
 
         $attendance = new StaffAttendance();
@@ -115,6 +171,12 @@ class AttendaceController extends Controller
         $attendance->date = now()->format('Y-m-d');
         $attendance->time_in = Carbon::now()->format('H:i');
         $attendance->status = 'time_in';
+        $attendance->ip_address = $ip_address ?? null;
+        $attendance->longitude = $location->longitude ?? null;
+        $attendance->latitude = $location->latitude ?? null;
+        $attendance->regionName = $location->regionName ?? null;
+        $attendance->cityName = $location->cityName ?? null;
+        $attendance->zipCode = $location->zipCode ?? null;
         $attendance->save();
         return redirect()->back()->with('success', 'Time In recorded successfully.');
     }

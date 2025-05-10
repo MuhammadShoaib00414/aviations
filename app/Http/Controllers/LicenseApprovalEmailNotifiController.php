@@ -13,6 +13,7 @@ class LicenseApprovalEmailNotifiController extends Controller
     public function index()
     {
         $licenseApprovals = LicenseApprovalEmailNotifi::all();
+        // dd($licenseApprovals);
         return view('pages.apps.emailNotification.license-approval', compact('licenseApprovals'));
     }
 

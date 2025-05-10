@@ -37,6 +37,13 @@
                 }
 
                 assetsTable=  $('#assetsTable').DataTable({
+                    initComplete: function() {
+                        const $tableWrapper = $('#assetsTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     processing: true,
                     searching: true,
                     paging: true,

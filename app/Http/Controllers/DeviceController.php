@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\UserDevice;
 use Illuminate\Http\Request;
+use App\Mail\DeviceApprovedMail;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
 
 class DeviceController extends Controller
@@ -40,12 +42,15 @@ class DeviceController extends Controller
             $query = UserDevice::with(
                 'user:id,name',
                 'approver:id,name',
-                'user.employee:id,user_id,designation_id,department_id',
+                'user.employee:id,user_id,designation_id,department_id,airport_id',
                 'user.employee.department:id,name',
                 'user.employee.devicedesignation:id,name',
+                'user.employee.airport:id,iata_code',
+
                 )->where('status', $status);
 
             return DataTables::of($query)
+            ->addIndexColumn()
                 ->addColumn('user_name', function ($device) {
                     return $device->user->name ?? 'N/A';
                 })
@@ -63,6 +68,9 @@ class DeviceController extends Controller
                 })
                 ->addColumn('device_status', function ($device) {
                     return  $device->device_status ?? 'Inactive';
+                })
+                ->addColumn('airport', function ($device) {
+                    return optional($device->user->employee->airport)->iata_code ?? 'N/A';
                 })
                 ->addColumn('position', function ($device) {
                     return $device->user->employee->devicedesignation->name ?? '-';
@@ -94,9 +102,9 @@ class DeviceController extends Controller
 
                         case 'pending':
                             $btnGroup .= '
-                                <button class="blueBtn rounded-start h-20px registerBtn" data-id="' . $device->id . '">Register</button>
+                                <button class="blueBtn rounded-start w-55px h-20px registerBtn" data-id="' . $device->id . '">Register</button>
                                 <button class="greenBtn h-20px" data-bs-toggle="modal" data-bs-target="#temporaryRegisterDevice">Temporary Register</button>
-                                <button class="deleteBtn rounded-end h-20px rejectBtn" data-id="' . $device->id . '">Reject</button>
+                                <button class="deleteBtn rounded-end w-55px h-20px rejectBtn" data-id="' . $device->id . '">Reject</button>
                             ';
                             break;
 
@@ -147,10 +155,30 @@ class DeviceController extends Controller
         return response()->json(['success' => false, 'message' => 'Device not in rejected state.'], 400);
     }
 
+    // public function approve($id)
+    // {
+    //     $user   = auth()->user();
+    //     $device = UserDevice::findOrFail($id);
+    //     $device->status = 'approved';
+    //     $device->approved_by = $user->id;
+    //     $device->device_approved = true;
+    //     $device->device_status = 'Active';
+    //     $device->approved_at = now();
+    //     $device->rejected_at = null;
+    //     $device->save();
+
+    //     Flasher::addSuccess('Device approved!');
+
+    //     return response()->json([
+    //         'success' => true,
+    //         'flasher' => Flasher::render(),
+    //     ], 200);
+    // }
     public function approve($id)
     {
-        $user   = auth()->user();
-        $device = UserDevice::findOrFail($id);
+        $user = auth()->user();
+        $device = UserDevice::with('user')->findOrFail($id); // Ensure user relationship is loaded
+    
         $device->status = 'approved';
         $device->approved_by = $user->id;
         $device->device_approved = true;
@@ -158,15 +186,25 @@ class DeviceController extends Controller
         $device->approved_at = now();
         $device->rejected_at = null;
         $device->save();
-
+    
+        // // Send approval email
+        // if ($device->user && $device->user->email) {
+        //     Mail::to($device->user->email)->send(new DeviceApprovedMail($device));
+        // }
+        try {
+            Mail::to($device->user->email)->send(new DeviceApprovedMail($device));
+        } catch (\Exception $e) {
+            \Log::error('Mail sending failed: ' . $e->getMessage());
+        }
+    
         Flasher::addSuccess('Device approved!');
-
+    
         return response()->json([
             'success' => true,
             'flasher' => Flasher::render(),
         ], 200);
     }
-
+    
     public function reject($id)
     {
         $device = UserDevice::findOrFail($id);
@@ -211,9 +249,12 @@ class DeviceController extends Controller
             'id' => 'required|exists:user_devices,id',
             'status' => 'required|in:Active,Inactive',
         ]);
+        $user = auth()->user();
 
         $device = UserDevice::find($request->id);
         $device->device_status = $request->status;
+        $device->approved_by = $user->id;
+        $device->approved_at = now();
         $device->save();
 
         Flasher::addSuccess('Device Status updated!');

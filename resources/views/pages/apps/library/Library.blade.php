@@ -163,7 +163,7 @@
 
                     <div class="data-table table-responsive  ">
                         <table class="table align-middle" id="kt_table_library">
-                            <thead class="text-center">
+                            <thead class="text-center h-25px">
                                 <tr class="align-middle">
 
                                     <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
@@ -209,7 +209,7 @@
             </div>
         @endcan
         <div class="tab-pane fade" id="tabairline" role="tabpanel">
-            <div class="row my-2">
+            <div class="row mt-2">
                 <div class="col">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -536,6 +536,7 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
+                    order: [[9, 'desc']],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "GSRM-Library",
@@ -606,10 +607,10 @@
                             render: function(data, type, row, meta) {
                                 if (data !== null && data !== 'x') {
                                     // Return a tick mark if there's data (other than 'x')
-                                    return '<span class="text-success">&#10004;</span>'; // This will render a tick mark
+                                    return '✔️'; // This will render a tick mark
                                 } else {
                                     // Return a cross if there's no data or data is 'x'
-                                    return '<span class="text-danger">&#10008;</span>'; // This will render a cross
+                                    return '❌'; // This will render a cross
                                 }
                             }
                         },
@@ -697,8 +698,8 @@
 
                                         return '<div class="btn-group" role="group">' +
                                             '<a href="' + viewUrl +
-                                            '" target="_blank" class="rounded-start greenBtn px-2 w-65px h-25px" style="line-height:2">View</a>' +
-                                            '<button class="downloadBtn blueBtn px-2 w-65px h-25px" data-document="' +
+                                            '" target="_blank" class="rounded-start blueBtn px-2 w-65px h-25px" style="line-height:2">View</a>' +
+                                            '<button class="downloadBtn greenBtn px-2 w-65px h-25px" data-document="' +
                                             downloadUrl + '">Download</button>' +
                                             '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
@@ -716,6 +717,15 @@
                             searchable: false
                         },
                     ],
+                    drawCallback: function(settings) {
+                        // Force renumbering after every draw (sorting, pagination, etc.)
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     columnDefs: [{
                             targets: [0],
                             width: "5%"
@@ -907,6 +917,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
+                order: [[1, 'asc']],
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Airline-Library",
@@ -992,7 +1003,14 @@
                     },
 
                 ],
-
+                drawCallback: function(settings) {
+                        var api = this.api();
+                        api.column(0, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {

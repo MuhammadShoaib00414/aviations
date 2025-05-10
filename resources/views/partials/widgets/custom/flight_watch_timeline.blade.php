@@ -207,6 +207,44 @@
     </div>
 </div>
 <!-- Add Aircraft Type Modal End -->
+
+{{-- Show Staff Pop up model --}}
+
+<div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
+     aria-labelledby="toddlersLabel" aria-modal="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content bg-light modal-dialog-centered">
+            <div class="modal-header w-100 darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    <span id="heading">Assign/edit Staff</span>
+                </h5>
+
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+{{--            <input type="hidden" id="flight_airport_id"  value="{{$flight_airport}}">--}}
+            <select  id="airport" style="display: none;">
+                <option value="" selected ></option>
+            </select>
+
+
+            <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
+
+
+
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+{{--End Staff Pop up model--}}
+
 @push('scripts')
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script type="text/javascript">
@@ -790,7 +828,7 @@
             if ($.fn.DataTable.isDataTable('#arrival_all')) {
                 $('#arrival_all').DataTable().destroy();
             }
-                    
+
             currentAjaxRequests.forEach(req => req.abort());
             currentAjaxRequests = []; // Reset the array
         }
@@ -2102,47 +2140,48 @@
         });
         //Flight information end
 
-        //Staff
+        //Staff Data
         $(document).on('click','a[href="#staffTabDetail"]',function() {
             var flight_id = $(this).attr("data-id");
             $.ajax({
-                type: 'GET',
-                url: '/flight-comm/addStaffData', // Adjust the URL as necessary
+                url: '/flight-comm/addStaffData',
+                method: 'GET',
                 data: {
-                    flight_id: flight_id,
+                    'flight_id': flight_id,
 
                 },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                success: function (data) {
+                    // Handle success
+                    $('#loader').hide();
+                    var airport_id = data.flight_airport_id;
+                    $('#airport').val(airport_id).trigger('change');
 
-                success: function(response) {
-                    // $(document).find("#staffTabDetailBody").html(response);
-                    // $("#staffTabDetailBody").html("<p>Test Content</p>");
-                    $("#staffTabDetailBody").html(response); // Populate the modal body
-                    // $("#addNewStaffModalMain").modal('show'); // Show the modal
-
-                    initDateTimePicker();
-
-                    $('.staff_employees').multiselect({
-                        columns: 1,
-                        texts: {
-                            placeholder: 'Select',
-                            search: 'Search'
-                        },
-                        width: '100%',
-                        search: true, // Enable search
-                        selectAll: true // Enable "Select All" option
+                    // $("#addNewStaffFormBody").html(data);
+                    // $("#addNewStaffModalMain").modal('show');
+                    $("#addNewStaffFormBody").html(data.html);
+                    $("#addNewStaffModalMain").modal('show');
+                    $('select[data-control="select2"]').each(function () {
+                        $(this).select2({
+                            dropdownParent: $('.addNewStaffModalMain'),
+                            closeOnSelect: $(this).data('close-on-select') === true,
+                            placeholder: $(this).data('placeholder'),
+                            allowClear: $(this).data('allow-clear') === true
+                        });
                     });
+                    $('.dmyDatepicker').datetimepicker({
+                        format: 'd-M-Y',
+                        timepicker: false
+                    });
+                    initDateTimePicker();
                 },
-                error: function(xhr, status, error) {
-                    if (typeof renderFlasher === 'function') {
-                        renderFlasher('error', 'Error', "Failed to fetch staff data. Please try again.");
-                    } else {
-                        toastr.error("Error", "Failed to fetch staff data. Please try again.", MESSAGE_ERROR);
-                    }
+                error: function (xhr, status, error) {
+                    $('#loader').hide();
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
+
+
         });
 
         function staff_save() {

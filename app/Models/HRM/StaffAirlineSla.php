@@ -2,16 +2,20 @@
 
 namespace App\Models\HRM;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Service;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 class StaffAirlineSla extends Model
 {
     use HasFactory;
+    use SoftDeletes;
+
     protected $table = 'staff_airline_slas';
 
-    protected $fillable = ['staff_id', 'service_id', 'airline_id', 'airport_id'];
+    protected $fillable = ['staff_id', 'service_id', 'airline_id', 'airport_id','deleted_at'];
 
     public function airline()
     {

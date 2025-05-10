@@ -191,7 +191,7 @@ class AircraftTypeController extends Controller
 
     public function save(Request $request)
     {
-//        dd($request->all());
+
 
         try {
             $validatedData = $request->validate([
@@ -202,6 +202,9 @@ class AircraftTypeController extends Controller
                 'icao' => 'required|string',
             ]);
 
+
+
+
             $aircraft_type = new AircraftType();
             $aircraft_type->name = $request->name;
             $aircraft_type->airline_id = $request->airline_id;
@@ -209,10 +212,6 @@ class AircraftTypeController extends Controller
             $aircraft_type->iata_name = $request->iata;
             $aircraft_type->icao = $request->icao;
             $aircraft_type->sub_fleet_id = $request->sub_fleet_id;
-            $aircraft_type->config_a = $request->f;
-            $aircraft_type->config_c = $request->c;
-            $aircraft_type->config_w = $request->w;
-            $aircraft_type->config_y = $request->y;
             $aircraft_type->min_ccm = $request->ccmMin;
             $aircraft_type->policy_ccm = $request->ccmPolicy;
             $aircraft_type->min_fcm = $request->fcmMin;
@@ -224,6 +223,43 @@ class AircraftTypeController extends Controller
             $aircraft_type->range = $request->range;
             $aircraft_type->mtow = $request->mtow;
             $aircraft_type->landing_weight = $request->landing_weight;
+
+            $config = $request->config;
+
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
+            ];
+
+            $configValues = [
+                'config_a' => null,
+                'config_c' => null,
+                'config_w' => null,
+                'config_y' => null,
+            ];
+
+            if ($config) {
+                foreach ($config as $item) {
+                    if (isset($item['type'], $item['value']) && isset($typeMap[$item['type']])) {
+                        $field = $typeMap[$item['type']];
+                        $configValues[$field] = $item['value'];
+                    }
+                }
+
+                $aircraft_type->config_a = $configValues['config_a'];
+                $aircraft_type->config_c = $configValues['config_c'];
+                $aircraft_type->config_w = $configValues['config_w'];
+                $aircraft_type->config_y = $configValues['config_y'];
+            } else {
+                $aircraft_type->config_a = $request->f;
+                $aircraft_type->config_c = $request->c;
+                $aircraft_type->config_w = $request->w;
+                $aircraft_type->config_y = $request->y;
+            }
+
+
             $aircraft_type->save();
 
             $sub_fleet = SubFleet::create([
@@ -251,7 +287,39 @@ class AircraftTypeController extends Controller
     {
         try {
             $aircraft_type = AircraftType::findOrFail($id);
-            return response()->json($aircraft_type);
+
+            $config = [
+                'first class' => $aircraft_type->config_a,
+                'business class' => $aircraft_type->config_c,
+                'premium economy' => $aircraft_type->config_w,
+                'economy class' => $aircraft_type->config_y,
+            ];
+
+            return response()->json([
+                'id' => $aircraft_type->id,
+                'name' => $aircraft_type->name,
+                'airline_id' => $aircraft_type->airline_id,
+                'aircraft_type_master_id' => $aircraft_type->aircraft_type_master_id,
+                'iata_name' => $aircraft_type->iata_name,
+                'icao' => $aircraft_type->icao,
+                'config_a' => $aircraft_type->config_a,
+                'config_c' => $aircraft_type->config_c,
+                'config_w' => $aircraft_type->config_w,
+                'config_y' => $aircraft_type->config_y,
+                'config' => $config,
+                'min_fcm' => $aircraft_type->min_fcm,
+                'policy_fcm' => $aircraft_type->policy_fcm,
+                'min_ccm' => $aircraft_type->min_ccm,
+                'policy_ccm' => $aircraft_type->policy_ccm,
+                'crew' => $aircraft_type->crew,
+                'passenger' => $aircraft_type->passenger,
+                'speed' => $aircraft_type->speed,
+                'ceiling' => $aircraft_type->ceiling,
+                'range' => $aircraft_type->range,
+                'mtow' => $aircraft_type->mtow,
+                'landing_weight' => $aircraft_type->landing_weight,
+            ]);
+
         } catch (\Exception $e) {
             return response()->json(['error' => 'Aircraft type not found'], 404);
         }
@@ -259,7 +327,7 @@ class AircraftTypeController extends Controller
 
     public function update(Request $request, $id)
     {
-//           dd($request->all());
+
 
         $aircraft_type = AircraftType::findOrFail($id);
         $aircraft_type->name = $request->name;
@@ -268,10 +336,7 @@ class AircraftTypeController extends Controller
         $aircraft_type->iata_name = $request->iata;
         $aircraft_type->icao = $request->icao;
         $aircraft_type->sub_fleet_id = $request->sub_fleet_id;
-        $aircraft_type->config_a = $request->f;
-        $aircraft_type->config_c = $request->c;
-        $aircraft_type->config_w = $request->w;
-        $aircraft_type->config_y = $request->y;
+
         $aircraft_type->min_ccm = $request->ccmMin;
         $aircraft_type->policy_ccm = $request->ccmPolicy;
         $aircraft_type->min_fcm = $request->fcmMin;
@@ -283,6 +348,43 @@ class AircraftTypeController extends Controller
         $aircraft_type->range = $request->range;
         $aircraft_type->mtow = $request->mtow;
         $aircraft_type->landing_weight = $request->landing_weight;
+
+        $config = $request->config;
+
+        $typeMap = [
+            'First class' => 'config_a',
+            'Business class' => 'config_c',
+            'Premium economy' => 'config_w',
+            'Economy class' => 'config_y',
+        ];
+
+        $configValues = [
+            'config_a' => null,
+            'config_c' => null,
+            'config_w' => null,
+            'config_y' => null,
+        ];
+
+        if ($config) {
+            foreach ($config as $item) {
+                if (isset($item['type'], $item['value']) && isset($typeMap[$item['type']])) {
+                    $field = $typeMap[$item['type']];
+                    $configValues[$field] = $item['value'];
+                }
+            }
+
+            $aircraft_type->config_a = $configValues['config_a'];
+            $aircraft_type->config_c = $configValues['config_c'];
+            $aircraft_type->config_w = $configValues['config_w'];
+            $aircraft_type->config_y = $configValues['config_y'];
+        } else {
+            $aircraft_type->config_a = $request->f;
+            $aircraft_type->config_c = $request->c;
+            $aircraft_type->config_w = $request->w;
+            $aircraft_type->config_y = $request->y;
+        }
+
+
         $aircraft_type->save();
 
 

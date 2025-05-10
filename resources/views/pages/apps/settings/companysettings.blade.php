@@ -30,8 +30,9 @@
 
 <div class="container mt-5">
     <div class="row">
-        <div class="col-1 pe-0 align-self-center text-nowrap">Upload Logo</div>
-        <div class="col-2"> <img id="imagePreview" class="logo-img mw-200px mh-150px"
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="company_name">Upload Logo</label>
+            <img id="imagePreview" class="logo-img mw-200px mh-150px"
                 src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
             <!-- Hidden File Input -->
             <input type="file" id="fileInput" style="display: none;" accept="image/*">
@@ -39,26 +40,83 @@
     </div>
 </div>
 <form id="client-config-form" enctype="multipart/form-data">
-    @csrf
+    <div class="row ps-3">
+        @csrf
 
-    <label for="company_name">Company Name</label>
-    <input type="text" name="company_name" id="company_name"
-        value="{{ old('company_name', $logo->company_name ?? '') }}" />
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="company_name">Company Name</label>
+            <input class="input rounded w-200px h-25px" type="text" name="company_name" id="company_name"
+                value="{{ old('company_name', $logo->company_name ?? '') }}" />
+        </div>
 
-    <label for="country_selector">Country:</label>
-    <input type="text" id="country_selector">
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="country_selector">Country:</label>
+            <input class="input rounded w-200px h-25px" type="text" id="country_selector">
+        </div>
 
-    <label for="notification_audio">Upload Notification Sound:</label>
-    <input type="file" id="notification_audio" name="notification_audio" accept="audio/*">
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="notification_audio">Upload Notification Sound:</label>
+            <input class="input rounded w-200px h-25px" type="file" id="notification_audio" name="notification_audio"
+                accept="audio/*">
+        </div>
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="">Leave Type:</label>
+            <select name="leave_type" id="leave_type" class="input rounded w-200px h-25px">
+                <option value="" selected disabled>Select</option>
+                <option value="working_days" {{ $logo->leave_type == 'working_days' ? 'selected' : '' }}>Working Days
+                </option>
+                <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar Days
+                </option>
+            </select>
+        </div>
 
-    <button type="submit">Save All</button>
+
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="">Attendance on Proxy:</label>
+            <select name="attendance_proxy" id="attendance_proxy" class="input rounded w-200px h-25px">
+                <option value="" selected disabled>Select</option>
+                <option value="allowed" {{ $logo->attendance_proxy == 'allowed' ? 'selected' : '' }}>Allowed</option>
+                <option value="not_allowed" {{ $logo->attendance_proxy == 'not_allowed' ? 'selected' : '' }}>Not Allowed
+                </option>
+            </select>
+        </div>
+
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="">Location Required:</label>
+            <select name="location_required" id="location_required" class="input rounded w-200px h-25px">
+                <option value="" selected disabled>Select</option>
+                <option value="yes" {{ $logo->location_required == 'yes' ? 'selected' : '' }}>Yes</option>
+                <option value="no" {{ $logo->location_required == 'no' ? 'selected' : '' }}>No</option>
+            </select>
+        </div>
+
+        <div class="col-6 mt-3">
+            <label class="fs-7 w-175px" for="">Ip Require:</label>
+            <select name="ip_require" id="ip_require" class="input rounded w-200px h-25px">
+                <option value="" selected disabled>Select</option>
+                <option value="yes" {{ $logo->ip_require == 'yes' ? 'selected' : '' }}>Yes</option>
+                <option value="no" {{ $logo->ip_require == 'no' ? 'selected' : '' }}>No</option>
+            </select>
+        </div>
+
+        <div class="col-12">
+            <div class="d-flex justify-content-end">
+                <button type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                        class="fa-save fa-solid"></i></button>
+            </div>
+        </div>
+    </div>
 </form>
 
 <div id="response-message" style="margin-top: 10px;"></div>
 {{-- <form id="client-config-form">
     @csrf
-    <label for="company_name">Company Name</label>
-    <input type="text" name="company_name" id="company_name" value="{{ old('company_name', $logo->company_name ?? '') }}" />
+    <div class="col-6 mt-3">
+
+    </div>
+    <label class="fs-7 w-175px" for="company_name">Company Name</label>
+    <input class="input rounded w-200px h-25px" type="text" name="company_name" id="company_name" value="{{ old('company_name', $logo->company_name ?? '') }}" />
     <button type="submit">Save</button>
 </form>
 
@@ -66,14 +124,20 @@
 
 
 <form action="">
-    <label for="country_selector">Country:</label>
-    <input type="text" id="country_selector">
+    <div class="col-6 mt-3">
+
+    </div>
+    <label class="fs-7 w-175px" for="country_selector">Country:</label>
+    <input class="input rounded w-200px h-25px" type="text" id="country_selector">
 </form>
 
 <form id="Noti_Sound">
     @csrf
-    <label for="notification_audio">Upload Notification Sound:</label>
-    <input type="file" id="notification_audio" name="notification_audio" accept="audio/*">
+    <div class="col-6 mt-3">
+
+    </div>
+    <label class="fs-7 w-175px" for="notification_audio">Upload Notification Sound:</label>
+    <input class="input rounded w-200px h-25px" type="file" id="notification_audio" name="notification_audio" accept="audio/*">
     <button type="submit">Save</button>
 </form> --}}
 
@@ -120,7 +184,7 @@
     <script>
         $("#country_selector").countrySelect({
             defaultCountry: "{{ strtolower($logo->country_code) }}"
-        });           
+        });
         $('#client-config-form').on('submit', function(e) {
             e.preventDefault();
             let countryData = $("#country_selector").countrySelect("getSelectedCountryData");

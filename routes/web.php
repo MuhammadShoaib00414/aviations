@@ -60,16 +60,17 @@ use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\StaffServiceController;
 use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
+
 use App\Http\Controllers\Admin\PositionController;
 
+
 use App\Http\Controllers\AdminDelayCodeController;
-
-
 use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\AssetInventoryController;
@@ -78,36 +79,36 @@ use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\autoDeploymentController;
 use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\HRM\DepartmentController;
-use App\Http\Controllers\HRM\WorkinghourConroller;
 
+use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\SystemSecurityController;
 use App\Http\Controllers\Admin\AttendaceController;
 use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\HRM\DesignationController;
-use App\Http\Controllers\HRM\StaffReportController;
 
+use App\Http\Controllers\HRM\StaffReportController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\Admin\TurnAroundController;
-use App\Http\Controllers\RolesPermissionsController;
 
+use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
+
+
 use App\Http\Controllers\Admin\FlightStaffController;
 
-
 use App\Http\Controllers\Admin\FlightWatchController;
-
 use App\Http\Controllers\userdevicesaccessController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\ClientconfigrationController;
 use App\Http\Controllers\MasterAircraftTypeController;
+
+
 use App\Http\Controllers\Occ\FlightScheduleController;
-
-
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\TrainingsAndOfficeController;
-use App\Http\Controllers\Admin\FlightTrackerController;
 
+use App\Http\Controllers\Admin\FlightTrackerController;
 use App\Http\Controllers\Admin\OtherOperatorController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Apps\RoleManagementController;
@@ -212,6 +213,7 @@ Route::get('flight-sequences/{date}', [ApiTestingController::class, 'flightSeque
 Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFlightSequences'])->name('futureFlightSequences');
 Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
+Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -519,6 +521,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
         });
         // Leave Routes
+        // Route::get('/user-calendar-data/{user_id}', [LeaveController::class, 'getCalendarData']);
+        Route::get('/user-leaves/{user_id}', [LeaveController::class, 'getUserLeaveDates']);
         Route::get('/Leave-Log', [LeaveController::class, 'LeaveReport'])->name('hrm.LeaveReport');
         Route::get('/Leave-Log-data', [LeaveController::class, 'LeaveReportData'])->name('hrm.LeaveReportData');
         Route::get('/Leave-Summary-data', [LeaveController::class, 'LeaveSummaryReportData'])->name('hrm.LeaveSummaryReportData');
@@ -717,12 +721,19 @@ Route::middleware(['authenticate.both'])->group(function () {
 
                 Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
 
+                Route::post('leave-type-add', [LeaveTypeController::class, 'storeLeaveType'])->name('leave-type-add');
+                Route::post('leave-type-upload/{id}', [LeaveTypeController::class, 'updateLeaveType'])->name('leaveType-update');
+                Route::get('leave-type-delete/{id}', [LeaveTypeController::class, 'deleteLeaveType'])->name('leave-type-delete');
+                Route::post('/calculate-total-days', [LeaveTypeController::class, 'calculateTotalDays']);
+
+
                 Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
                 // Route::post('/public-holiday-store', [PublicHolidayController::class, 'store'])->name('public-holiday.store');
                 //  Route::delete('/public-holiday-delete/{id}', [PublicHolidayController::class, 'destroy'])->name('public-holiday.destroy');
                 //  Route::get('/public-holiday-edit/{id}', [PublicHolidayController::class, 'edit'])->name('public-holiday.edit');
                 //  Route::put('/public-holiday-update/{id}', [PublicHolidayController::class, 'update'])->name('public-holiday.update');
-                Route::get('/staff-reports/expiry-summary-data', [StaffReportController::class, 'getExpirySummaryData'])->name('staff.expiry.summary.data');
+                Route::post('/staff-reports/expiry-summary-data', [StaffReportController::class, 'getExpirySummaryData'])->name('staff.expiry.summary.data');
+          Route::post('/staff-reports/expiry-report', [StaffReportController::class,'ExpiryReportData'])->name('expiry-report-data');
             });
 
             Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -745,9 +756,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/hr/leave-management/details/{leaveId}', [LeaveController::class, 'getLeaveDetails'])->name('leave.details');
             Route::get('/hr/leave-management/user-details/{leaveId}', [LeaveController::class, 'getUserLeaveDetailApproval'])->name('leave.user-details');
 
-
+            Route::post('/staffservices-airline-toggle', [StaffServiceController::class, 'toggleAirlineService'])->name('staffservices-airline-toggle');
             Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
-
+            Route::get('staff-service-airline', [StaffServiceController::class, 'airline_service'])->name('staffservices-airline');
             Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
             Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlinesAndAirports'])->name('save.airlines');
             // Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
@@ -842,6 +853,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
             Route::get('/My-duties', [StaffController::class, 'MyDutiesReport'])->name('my-duties-report');
             Route::get('/custome-range-duties', [StaffController::class, 'CustomRangeDuties'])->name('customRangeDuties');
+            Route::get('/get-break-time', [StaffController::class, 'GetBreakTime'])->name('GetBreakTime');
+        Route::post('/store-break-time', [StaffController::class, 'StoreBreakTime'])->name('StoreBreakTime');
             // Upload Staff
             Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
             Route::post('hr/staff/upload', [StaffController::class, 'storeUploadStaff'])->name('staff.upload');
@@ -902,6 +915,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/entitlement-list', [LeaveController::class, 'entitlementData']);
 
             Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest'])->middleware('can:Leave Requests')->name('leave.request');
+
 
             Route::get('/pending-leaves', [LeaveController::class, 'pendingLeaves']);
             Route::get('/override-leaves', [LeaveController::class, 'overrideLeaves']);
@@ -1048,6 +1062,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/airports/{status}/{airport}', [AirportController::class, 'update_airport_status'])->name('airport.update_airport_status');
             Route::resource('admin/staff-location', StaffLocationController::class);
             Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
+            Route::post('/staff-location/store', [StaffLocationController::class, 'store'])->name('admin.staff-location.store');
 
             Route::resource('/admin/airlines', AirlineController::class)->middleware('can:Airline');
             Route::resource('/otp-network', NetworkOTPController::class);
@@ -1438,7 +1453,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
 
             // Route::view('/Department','pages.apps.Department.index');
-          
+
             // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
             Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
             Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');

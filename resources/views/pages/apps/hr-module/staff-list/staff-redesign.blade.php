@@ -15,8 +15,14 @@
     #pc-dt-simple tr {
         background-color: white !important
     }
-</style>
+    #readAndSignTable tr {
+        background: white !important
+    }
 
+    #readAndSignTable td {
+        border: 1px solid #ddd !important
+    }
+</style>
 
 <div class="row">
     <div class="col-xl-12">
@@ -27,7 +33,7 @@
                         <table class="table tableStandard fixed" id="readAndSignTable">
                             <thead class="">
                                 <tr>
-                                    <th class="px-4 py-1 align-middle">{{ __('No') }}</th>
+                                    <th class="px-4 py-1 align-middle text-nowrap">{{ __('No') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Name') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Airline') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Created') }}</th>
@@ -91,6 +97,14 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
+                    initComplete: function() {
+                        const $tableWrapper = $('#readAndSignTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                    // order: [[3, 'desc']],
                     ajax: {
                         url: "/hr/read-sign/" + employeeId + "/change",
                         type: 'GET',
@@ -128,11 +142,11 @@
                                     return `
                                         <td style="border: 1px solid #ddd !important;" class="text-center">
                                             <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                                <button type="button" class="editBtn viewBtn rounded-start"
+                                                <button type="button" class="blueBtn viewBtn rounded-start"
                                                     onclick="viewDocument('/storage/attachment/${row.actions}', '${row.read_id}')">
                                                     View
                                                 </button>
-                                                <button type="button" class="blueBtn rounded-end"
+                                                <button type="button" class="greenBtn rounded-end"
                                                     onclick="downloadReadDocument('/storage/attachment/${row.actions}')">
                                                     Download
                                                 </button>
@@ -152,10 +166,7 @@
                                 } else {
                                     return `
                             <td style="border: 1px solid #ddd !important;" class="text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">
-                                    <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>
-                                </svg>
+                             ❌
                             </td>
                         `;
                                 }
@@ -177,15 +188,19 @@
                                     <span class="ms-2">Check here to indicate that you have read and signed the document</span>
                                 </div>
                                 <div class="btn-group btn-group-sx p-0" role="group">
-                                    <button type="button" class="greenBtn confirmBtn rounded" data-id="${row.read_id}">Confirm</button>
+                                    <button type="button" class="submitButton submitButton-green confirmBtn rounded ms-0" data-id="${row.read_id}">Confirm</button>
                                 </div>
                             </td>`;
                                 } else {
-                                    return `<td style="border: 1px solid #ddd !important;">✔ Signed</td>`;
+                                    return `<td style="border: 1px solid #ddd !important;">✔️ Signed</td>`;
                                 }
                             }
                         }
                     ],
+                    rowCallback: function(row, data, index) {
+                    // Indexing starts from 1, so we add 1 to the index for correct numbering
+                    $('td', row).eq(0).html(index + 1); // Add the row number to the first column
+                },
                     drawCallback: function() {
                         bindConfirmButtonEvents();
                     }

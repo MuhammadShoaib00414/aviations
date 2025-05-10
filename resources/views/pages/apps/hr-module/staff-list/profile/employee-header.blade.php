@@ -284,9 +284,8 @@
                             @php
                                 $positions = null;
                                 if ($employeesReportingTo) {
-                                    $positions = DB::table('positions')
-                                        ->where('id', $employeesReportingTo->designation_id)
-                                        ->first();
+                                    $positions = DB::table('positions')->where('id', $employeesReportingTo->designation_id)
+                                    ->select('name')->first();
                                 }
                             @endphp
                             {{ $positions->name ?? 'N/A' }}
@@ -300,14 +299,15 @@
 
                             @php
                                 if ($employeesReportingTo) {
-                                    $airports = DB::table('users')
-                                        ->where('id', $employeesReportingTo->user_id)
-                                        ->first();
+//                                    $airports = DB::table('users')
+//                                        ->where('id', $employeesReportingTo->user_id)
+//                                        ->first();
 
-                                    if ($airports) {
-                                        $airport_name = DB::table('airports')
-                                            ->where('id', $airports->airport_id)
-                                            ->first();
+                                      $airport_name = DB::table('airports')->where('id', $employeesReportingTo->airport_id)
+                                        ->select('iata_code')->first();
+
+                                    if ($airport_name) {
+
                                         if ($airport_name) {
                                             echo '<span class="badge text-muted">' .
                                                 $airport_name->iata_code .
@@ -354,7 +354,7 @@
         @can('Staff List Service')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                    data-bs-toggle="tab" href="#services" role="tab">
+                    data-bs-toggle="tab" href="#services" role="tab" id="serviceTab">
                     {{ __('Services') }}
                 </a>
             </li>
@@ -487,47 +487,7 @@
 <script src='https://cdnjs.cloudflare.com/ajax/libs/cropperjs/0.8.1/cropper.min.js'></script>
 <script src="./script.js"></script>
 @push('scripts')
-{{-- <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        console.log("DOM loaded. Starting to check for tab using click...");
 
-        let maxAttempts = 20;
-        let attempt = 0;
-
-        let checkInterval = setInterval(function () {
-            let hash = window.location.hash;
-            console.log(`Attempt ${attempt + 1}: Hash is`, hash);
-
-            if (hash) {
-                let tabLink = document.querySelector(`a[href="${hash}"]`);
-                if (tabLink) {
-                    console.log("Tab link found:", tabLink);
-                    tabLink.click(); // 👈 click the tab like a user would
-                    console.log("Tab clicked.");
-
-                    const tabPane = document.querySelector(hash);
-                    if (tabPane) {
-                        tabPane.scrollIntoView({ behavior: 'smooth' });
-                        console.log("Scrolled to tab pane.");
-                    }
-
-                    clearInterval(checkInterval);
-                } else {
-                    console.log("Tab link not found yet...");
-                }
-            } else {
-                console.log("No hash in URL");
-                clearInterval(checkInterval);
-            }
-
-            attempt++;
-            if (attempt >= maxAttempts) {
-                console.log("Max attempts reached. Stopping check.");
-                clearInterval(checkInterval);
-            }
-        }, 1000);
-    });
-</script> --}}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // Wait a bit to make sure everything is fully rendered

@@ -98,11 +98,11 @@
                     <label class=" w-150px">Abbr</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                            value="" id="abbr">
+                            value="" id="abbr" oninput="this.value = this.value.toUpperCase();">
                     </div>
 
                 </div>
-                <div class="col-sm-12 col-sm-6 d-flex mt-4">
+                <div class="col-sm-5 d-flex mt-4">
                     <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
@@ -123,7 +123,13 @@
                             @endforeach
                         </select>
                     </div>
-
+                </div>
+                <div class=" col-sm-6 d-flex mt-4">
+                    <label class=" w-350px">New Folder</label>
+                    <div class="input-group">
+                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                            value="" id="new_folder">
+                    </div>
                 </div>
 
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
@@ -147,8 +153,8 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Effective Date</label>
                     <div class="input-group w-200px">
-                        <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
-                            value="" id="effective_date">
+                        <input type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px datepicker" value="" id="effective_date">
                     </div>
 
                 </div>
@@ -240,7 +246,9 @@
 
         <script>
             $(document).ready(function() {
-
+                $('#abbr').on('input', function() {
+                    this.value = this.value.toUpperCase();
+                });
                 $('#locations').select2({
                     dropdownAutoWidth: true,
                     templateResult: formatAirportOption,
@@ -292,29 +300,29 @@
 
                 $('#locations').on('change', function() {
                     const $select = $(this);
-            const allOptions = $select.find('option:not([value="select-all"])');
-            const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
-            const allSelected = selectedOptions === allOptions.length;
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
 
-            if (allSelected) {
-                $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
-            } else {
-                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-            }
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
 
-            const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
 
-            if (anyOptionUnselected) {
-                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-            }
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
 
-            if (selectedOptions > 0) {
-                $select.next('span.select2').find('ul').html(
-                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                );
-            } else {
-                $select.next('span.select2').find('ul').html('');
-            }
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
                 });
             });
 
@@ -333,6 +341,8 @@
             });
 
             function library_save() {
+                $('.submitButton').prop('disabled', true);
+
                 const selectedUser = $('#employeeSelect').val();
                 const timeLimit = $('#timeLimit').val();
                 const assignedBy = $('#assigned_by').val();
@@ -351,10 +361,20 @@
                 var effective_date = $('#effective_date').val();
                 var edition = $('#edition').val();
                 var details = $('#details').val();
-                var department_id = $('#departmentSelect').val();
-                var employee_id = $('#employeeSelect').val();
-                var position_id = $('#positionSelect').val(); // Corrected to match the Select2 multiple selection
-
+                var toggleInputButton = $('#toggleInputButton').val();
+                var checkbox = document.getElementById('toggleInputButton');
+                var isChecked = checkbox.checked;
+                // var value = isChecked ? checkbox.value : 0;
+                // Inside modal fields
+                if (isChecked === true) {
+                    var department_id = $('#departmentSelect').val();
+                    var position_id = $('#positionSelect').val(); // This returns an array
+                    var employee_id = $('#employeeSelect').val(); // This returns an array      
+                } else {
+                    department_id = null;
+                    position_id = null;
+                    employee_id = null;
+                }
                 // Log the collected data
 
 
@@ -376,7 +396,9 @@
                     assigned_by: assignedBy,
                     department_id: department_id,
                     employee_id: employee_id,
-                    position_id: position_id
+                    position_id: position_id,
+                    toggleInputButton: isChecked
+
                 };
 
                 $.ajax({
@@ -388,9 +410,10 @@
                     },
                     success: function(response) {
                         if (response.success) {
-                            $('#flash-message-container').html(response.flasher);
+                            // $('#flash-message-container').html(response.flasher);
                             window.location.href = "{{ url('/airline-library-index/' . $airline->id) }}";
                         }
+                        $('.submitButton').prop('disabled', false);
 
                         // // location.reload();
                         // console.log(response);
@@ -399,6 +422,8 @@
                         {{-- window.location.href = "{{ url('/Library') }}"; --}}
                     },
                     error: function() {
+                        $('.submitButton').prop('disabled', false);
+
                         // Swal.fire({
                         //     icon: 'error',
                         //     title: 'Error occurred.',

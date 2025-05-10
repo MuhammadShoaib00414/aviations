@@ -1,7 +1,7 @@
 <div class="card-body pt-2">
     <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
         <form method="GET" action="{{ url('/hr/leave-management-request') }}">
-            <div class="row ps-2 mt-3">
+            <div class="row ps-7 mt-3">
                 <div class="col-lg-2 col-sm-6 d-flex">
                     <div class="w-60px mt-2">From</div>
                     <div class="input-group mt-2">
@@ -23,45 +23,45 @@
         </form>
 
     </div>
-    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+    <ul class="nav nav-tabs nav-line-tabs mt-2 ps-8 border-bottom-0" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
+            <a class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">
                 Pending
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1" id="overrideLeavesTab">
                 Review Overriden
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1" id="inlineLeavesTab">
                 In-Line
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1" id="approvedLeavesTab">
                 Approved
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab" tabindex="-1" id="declinedLeavesTab">
                 Declined
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab" tabindex="-1" id="voidLeavesTab">
-                Void
+                Cancelled
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" role="tab"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0" role="tab"
                 aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1" id="allLeavesTab">
                 All
             </a>
@@ -330,6 +330,8 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Leave Action
                     </h5>
+
+
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -383,7 +385,7 @@
                                     <div class="d-flex">
                                         <div class="d-flex border-bottom pb-2">
                                             <p class="fw-semibold w-125px my-2">No of Days</p>
-                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id=""></span>
+                                            <span class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-115px" id="total-days"></span>
                                         </div>
                                         <div class="d-flex border-bottom pb-2">
                                             <p class="fw-semibold w-95px my-2 ps-6">Status</p>
@@ -402,8 +404,8 @@
                             <label for="remark">{{ __('Remark') }}</label>
                             <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
                             <textarea id="remark" name="remark" rows="4" class="input rounded"></textarea>
-                            <button type="button" class="submitButton submitButton-green h-25px"
-                                id="save-change-btn">Save</button>
+                            <button type="button" class="submitButton h-25px submitButton-green d-flex justify-content-between align-items-center"
+                                id="save-change-btn">Save <i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
                     <div class="modal-footer p-4">
@@ -419,7 +421,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="UserApprovalDetailsModel" tabindex="-1" role="dialog"
+    <div class="modal fade" id="userApprovalDetails" tabindex="-1" role="dialog"
         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
@@ -446,7 +448,7 @@
                                     <th class="align-middle px-5">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="leaveDetailTableBodyShow">
+                            <tbody id="empleaveDetailTableBodyShow">
 
                             </tbody>
                         </table>
@@ -457,7 +459,7 @@
         </div>
     </div>
     <!-- HTML code -->
-    <div class="modal fade" id="PendingLeavesDetailsModel" tabindex="-1" role="dialog"
+    <div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog"
         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
@@ -487,7 +489,7 @@
                                     <th class="align-middle px-5">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="leaveDetailsTable"></tbody>
+                            <tbody id="empleaveDetailsTableBody"></tbody>
                         </table>
                     </div>
                 </div>
@@ -495,6 +497,40 @@
         </div>
     </div>
 </div>
+
+
+<div class="modal fade" id="rejectLeaveModal" tabindex="-1" role="dialog" aria-labelledby="rejectLeaveModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-light" id="rejectLeaveModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Rejection
+                </h5>
+                <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>Are you sure you want to reject this leave request?</p>
+                <div class="form-group">
+                    <label for="rejectRemark">Enter Remark</label>
+                    <textarea class="input rounded" id="rejectRemark" name="remark" placeholder="Enter a reason for rejection"></textarea>
+                </div>
+                <div id="rejectRemarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="submitButton submitButton-green" id="confirmRejectBtn">Confirm</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
 <script>
     $(document).ready(function() {
         const loading = $('#loading');
@@ -526,6 +562,7 @@
                 url: '/leave/changeaction',
                 method: 'POST',
                 data: {
+                    staff_id: "{{ $edit_user_id }}",
                     leave_id: $('#leave-id').val(),
                     status: status,
                     remark: remark, // Include the remark in the AJAX request
@@ -557,7 +594,13 @@
         });
 
         $('#reject-btn').on('click', function() {
-            submitForm('Declined');
+            $('#rejectLeaveModal').modal('show');
+            // submitForm('Declined');
+        });
+
+        $('#rejectLeaveModal').on('show.bs.modal', function () {
+            $('#rejectRemark').val('');
+            $('#rejectRemarkError').hide();
         });
 
         $('#change-btn').on('click', function() {
@@ -572,6 +615,21 @@
             $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
             submitForm('review-required',
                 newLeaveReason); // Submit form with "review-required" status and the new remark
+        });
+
+
+        $('#confirmRejectBtn').on('click', function() {
+            const remark = $('#rejectRemark').val().trim();
+
+            // if (remark === '') {
+            //     $('#rejectRemarkError').text('Please enter a remark.').show();
+            //     return;
+            // } else {
+            //     $('#rejectRemarkError').hide();
+            // }
+
+            submitForm('Declined', remark);
+            $('#rejectLeaveModal').modal('hide');
         });
     });
 
@@ -678,9 +736,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -785,9 +841,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -891,9 +945,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -997,9 +1049,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1104,9 +1154,7 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1204,9 +1252,7 @@
                         name: 'last_update'
                     },
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
@@ -1310,15 +1356,13 @@
                         searchable: false
                     }
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+
             });
         }
 
 
 
-        $('#UserApprovalDetailsModel').on('show.bs.modal', function(event) {
+        $('#userApprovalDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
@@ -1327,7 +1371,7 @@
                 url: '/hr/leave-management/user-details/' + leaveId,
                 method: 'GET',
                 success: function(response) {
-                    var tbody = $('#leaveDetailsTableBodyShow');
+                    var tbody = $('#empleaveDetailTableBodyShow');
                     tbody.empty(); // Clear existing rows
 
                     if (response.leaveDetails && response.leaveDetails.length > 0) {
@@ -1339,20 +1383,20 @@
 
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'review-required') {
                                 statusClass =
-                                    'bg-info text-light px-2 text-center rounded text-nowrap';
+                                    'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                 statusText =
                                     'Review Required'; // Show "Review Required" instead of "review-required"
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             }
@@ -1401,11 +1445,11 @@
         });
 
         // Pending Leave Details
-        $('#PendingLeavesDetailsModel').on('show.bs.modal', function(event) {
+        $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
             var leaveId = button.data('leave-id'); // Extract info from data-* attributes
             var modal = $(this);
-            var tbody = $('#leaveDetailsTableBody');
+            var tbody = $('#empleaveDetailsTableBody');
 
             // Show loading indicator
             tbody.html('<tr><td colspan="9" class="text-center">Loading...</td></tr>');
@@ -1422,21 +1466,21 @@
                                 'greenBtn text-light text-center rounded w-75px';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
                                     'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
+                                    'bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Rejected') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             }
@@ -1483,6 +1527,7 @@
             $.ajax({
                 url: '/leave/' + leaveId + '/get-action-data',
                 method: 'GET',
+
                 success: function(data) {
                     $('#employee-name').text(data.employee.name || '');
                             $('#employee-department').text(data.employee.department?.name || '');
@@ -1494,12 +1539,44 @@
                             $('#leave-reason').text(data.leave.leave_reason || '');
                             $('#leave-status').text(data.leave.status || '');
                             $('#leave-id').val(data.leave.id);
+                            $('#total-days').text(data.total_days);
+                            $('#employee-station').text(data.employee_station || '');
+
                 },
                 error: function(error) {
                     console.log(error);
                 }
             });
         });
+
+        $(document).on('click', '.approveSave-btn', function () {
+            const leaveId = $(this).data('id');
+
+            if (!confirm('Are you sure you want to approve this leave?')) return;
+
+            $.ajax({
+                url: '/leave/changeaction',
+                method: 'POST',
+                data: {
+                    staff_id: "{{ $edit_user_id }}",
+                    leave_id: leaveId,
+                    status: 'Approved',
+
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        pendingLeaveTable.ajax.reload();
+                        allLeaveTable.ajax.reload();
+                    }
+                },
+                error: function (xhr) {
+                    alert('Something went wrong. Please try again.');
+                }
+            });
+        });
+
 
         function formatDate(dateString) {
             var options = {

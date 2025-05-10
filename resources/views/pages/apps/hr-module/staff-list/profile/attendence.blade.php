@@ -49,18 +49,34 @@
                             <td rowspan="{{ count($services) }}">{{ $date ?? 'N/A' }}</td>
                             <td rowspan="{{ count($services) }}">{{ $station }}</td>
                         @endif
+{{--                        <td>--}}
+{{--                            @php--}}
+{{--                                $rosterService = $roster->rosterService;--}}
+{{--                                $slaService = $rosterService->slaService;--}}
+
+{{--                                $plannedDuration = $roster && $roster->time_in && $roster->time_out--}}
+{{--                                 ? \Carbon\Carbon::parse($roster->time_in)->diff(\Carbon\Carbon::parse($roster->time_out))->format('%H hours %I minutes')--}}
+{{--                                 : '-';--}}
+{{--                                 $actualDuration = $roster && $roster->actual_time_in && $roster->actual_time_out--}}
+{{--                                     ? \Carbon\Carbon::parse($roster->actual_time_in)->diff(\Carbon\Carbon::parse($roster->actual_time_out))->format('%H hours %I minutes')--}}
+{{--                                     : '-';--}}
+{{--                            @endphp--}}
+{{--                            {{ $slaService->abbr ?? '-' }}--}}
+{{--                        </td>--}}
                         <td>
                             @php
                                 $rosterService = $roster->rosterService;
-                                $slaService = $rosterService->slaService;
+                                $slaService = optional($rosterService)->slaService;
 
-                                $plannedDuration = $roster && $roster->time_in && $roster->time_out
-                                 ? \Carbon\Carbon::parse($roster->time_in)->diff(\Carbon\Carbon::parse($roster->time_out))->format('%H hours %I minutes')
-                                 : '-';
-                                 $actualDuration = $roster && $roster->actual_time_in && $roster->actual_time_out
-                                     ? \Carbon\Carbon::parse($roster->actual_time_in)->diff(\Carbon\Carbon::parse($roster->actual_time_out))->format('%H hours %I minutes')
-                                     : '-';
+                                $plannedDuration = ($roster && $roster->time_in && $roster->time_out)
+                                    ? \Carbon\Carbon::parse($roster->time_in)->diff(\Carbon\Carbon::parse($roster->time_out))->format('%H hours %I minutes')
+                                    : '-';
+
+                                $actualDuration = ($roster && $roster->actual_time_in && $roster->actual_time_out)
+                                    ? \Carbon\Carbon::parse($roster->actual_time_in)->diff(\Carbon\Carbon::parse($roster->actual_time_out))->format('%H hours %I minutes')
+                                    : '-';
                             @endphp
+
                             {{ $slaService->abbr ?? '-' }}
                         </td>
                         <td>{{ date('H:i', strtotime($roster->time_in)) }}</td>

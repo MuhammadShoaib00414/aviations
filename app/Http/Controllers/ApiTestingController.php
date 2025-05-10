@@ -9,6 +9,12 @@ use Maatwebsite\Excel\Facades\Excel;
 class ApiTestingController extends Controller
 {
 
+    public function imapMessageParse()
+    {
+        $new_message = \App\Models\Admin\IMAPMsgs::where('id',10807)->first();
+        createFlightSchedule($new_message);
+    }
+
     public function flightAware($flightId)
     {
         updateFlightByFlightAwareJob($flightId);
@@ -16,6 +22,7 @@ class ApiTestingController extends Controller
 
     public function flightRadar($flightId)
     {
+        // flightDiverted($flightId);
         $callFrom   =   'UpdateMissingData';
         updateFlight($flightId,$callFrom);            
     }

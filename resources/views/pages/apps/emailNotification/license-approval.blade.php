@@ -136,9 +136,9 @@
                     </td>
                 </tr>
                 @empty
-                <tr>
-                    <td colspan="13" class="text-center">No license/approvals found.</td>
-                </tr>
+                {{-- <tr> --}}
+                    {{-- <td colspan="13" class="text-center">No license/approvals found.</td> --}}
+                {{-- </tr> --}}
                 @endforelse
             </tbody>
         </table>

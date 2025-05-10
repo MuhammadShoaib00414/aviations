@@ -465,6 +465,11 @@ table.dataTable thead tr > .dtfc-fixed-left {
     color: white;
     border: none;
 }
+.removeBtn {
+    background-color: #F0484F;
+    color: white;
+    border: none;
+}
 .greenBtn {
     background-color: rgb(12, 175, 85);
     color: white !important;
@@ -709,7 +714,7 @@ input[type="file"]::file-selector-button {
 }
 .underline {
     position: absolute;
-    bottom: 0;
+    top: 0;
     left: 0;
     width: 100%;
     height: 2px;
@@ -719,7 +724,7 @@ input[type="file"]::file-selector-button {
 .nav-line-tabs .nav-item-inner .subNav.active .underline,
 .nav-line-tabs .nav-item-inner .subNav:hover:not(.disabled) .underline,
 .nav-line-tabs .nav-item-inner.show .subNav .underline {
-    background-color: #1353a7;
+    background-color: #00449d;
     transition: 0.2s !important;
     border-top: 0px !important;
 }
@@ -727,7 +732,7 @@ input[type="file"]::file-selector-button {
 .nav-line-tabs .nav-item-inner .subNav:hover:not(.disabled),
 .nav-line-tabs .nav-item-inner.show .subNav {
     border-top: 0px !important;
-    color: #1353a7 !important;
+    color: #00449d !important;
 }
 .bg-warning {
     background-color: rgb(255 136 0) !important;
@@ -1354,6 +1359,10 @@ div.dataTables_wrapper div.dataTables_filter label {
 .nav-tabs .nav-link.subNav.active{
     background-color: transparent !important;
 }
+.nav-tabs .nav-link.subNav{
+    margin-top: 8px !important;
+    margin-bottom: 0px !important;
+}
 .dataTables_scrollBody {
     overflow-x: auto;
     overflow-y: hidden;
@@ -1372,4 +1381,7 @@ a.active .filterBtn {
 }
 .btn.btn-primary.btn-sm.w-95px{
     background-color: #00bec1;
+}
+.seeApproval{
+    background-color: #001c68;
 }

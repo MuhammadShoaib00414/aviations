@@ -152,8 +152,8 @@
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Current Location
                             </th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Authorised By </th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Order By </th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Recieve By </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Ordered By </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Recieved By </th>
                             <th colspan="4" class="text-center align-middle text-nowrap px-5">Accountability</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Status</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Assigned By</th>
@@ -231,7 +231,7 @@
                                 Identification
                             </th>
                             <th colspan="4" class="text-center align-middle text-nowrap px-5">Accountability</th>
-                            <th class="text-center align-middle text-nowrap px-5" colspan="5">Ownership and
+                            <th class="text-center align-middle text-nowrap px-5" colspan="3">Ownership and
                                 Location</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="4">Specifications</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="3">Financial Details
@@ -251,15 +251,13 @@
                             <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
                             <th class="text-center align-middle text-nowrap px-5">Warranty Date</th>
                             <th class="text-center align-middle text-nowrap px-5">Authorised By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Order By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Receive By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Ordered By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Received By</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Employee</th>
                             <th class="text-center align-middle text-nowrap px-5">Document</th>
                             <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assigned Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assigned Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Assigned Employee</th>
                             <th class="text-center align-middle text-nowrap px-5">Attachment</th>
                             <th class="text-center align-middle text-nowrap px-5">Year of Manufacture</th>
@@ -552,7 +550,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Order By</label>
+                                <label class="w-250px">Ordered By</label>
                                 <div class="input-group">
 
                                     <select autocomplete="off" class="input rounded h-25px order" name="order_by">
@@ -565,7 +563,7 @@
                             </div>
 
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Receive By</label>
+                                <label class="w-250px">Received By</label>
                                 <div class="input-group">
 
                                     <select autocomplete="off" class="input rounded h-25px recive" name="receive_by">
@@ -580,17 +578,17 @@
                                 <label class="w-175px">Do you want to allocate?</label>
                                 <div class="d-flex">
                                     <div class="d-flex">
-                                        <input class="h-20px" type="radio" name="allocate_now"
-                                            id="flexRadioDefault1" value="0" checked>
+                                        <input class="AssetAllocate h-20px" type="radio" name="allocate_now"
+                                            id="flexRadioDefault1" value="0">
                                         <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
                                             for="flexRadioDefault1">
                                             No
                                         </label>
                                     </div>
                                     <div class="d-flex ms-3">
-                                        <input class="h-20px" type="radio" name="allocate_now"
-                                            id="flexRadioDefault2" value="1">
-                                        <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                        <input class="AssetAllocate h-20px" type="radio" name="allocate_now"
+                                            id="flexRadioDefault2" value="1" checked>
+                                        <label class="form-check-label  bg-transparent mt-1 fs-5 text-dark"
                                             for="flexRadioDefault2">
                                             Yes
                                         </label>
@@ -600,14 +598,14 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" disabled value="Next"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
+                    <button type="submit" value="Next"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center  nextButtonasset"
                         id="nextAssetButton">
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
                     </button>
-                    <button type="submit" id="btnSubmit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                    <button type="submit" disabled id="btnSubmit"
+                        class="submitButton h-30px disabled submitButton-green d-flex justify-content-between align-items-center">
                         Save
                         <i class="fa-save fa-solid"></i>
                     </button>
@@ -745,7 +743,7 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Order By</label>
+                                        <label class="w-250px">Ordered By</label>
                                         <div class="input-group">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
@@ -760,7 +758,7 @@
                                     </div>
 
                                     <div class="col-sm-12 d-flex mt-4">
-                                        <label class="w-250px">Receive By</label>
+                                        <label class="w-250px">Received By</label>
                                         <div class="input-group">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
@@ -842,8 +840,9 @@
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-250px">Asset Life Span</label>
                                                 <div class="input-group">
-                                                    <input type="text" autocomplete="off" class="input rounded"
-                                                        value="" name="asset_life_span" id="asset_life_span">
+                                                    <input type="text" autocomplete="off"
+                                                        class="AssetLifeSpan  input rounded" value=""
+                                                        name="asset_life_span" id="asset_life_span">
                                                 </div>
                                             </div>
                                         </div>
@@ -856,7 +855,7 @@
                                         <div class="d-flex">
                                             <div class="d-flex">
                                                 <input class="h-20px" type="radio" name="allocate_now2"
-                                                    id="flexRadioDefault3" value="0" checked>
+                                                    id="flexRadioDefault3" value="0">
                                                 <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
                                                     for="flexRadioDefault3">
                                                     No
@@ -864,7 +863,7 @@
                                             </div>
                                             <div class="d-flex ms-3">
                                                 <input class="h-20px" type="radio" name="allocate_now2"
-                                                    id="flexRadioDefault4" value="1">
+                                                    id="flexRadioDefault4" value="1" checked>
                                                 <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
                                                     for="flexRadioDefault4">
                                                     Yes
@@ -879,13 +878,13 @@
 
                     </div>
                     <div class="modal-footer pt-0">
-                        <button type="submit" disabled id="nextEquipBtn"
-                            class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton">
+                        <button type="submit" id="nextEquipBtn"
+                            class="submitButton h-30px d-flex justify-content-between align-items-center  nextButton">
                             Next
                             <i class="fa-arrow-right fa-solid"></i>
                         </button>
-                        <button type="submit" id="BtnSubmit"
-                            class=" euipsbmbtn submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                        <button type="submit" disabled id="BtnSubmit"
+                            class=" euipsbmbtn submitButton disabled h-30px submitButton-green d-flex justify-content-between align-items-center">
                             Save
                             <i class="fa-save fa-solid"></i>
                         </button>
@@ -1003,7 +1002,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="AssetTypeModelTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Asset Type
                     </h5>
@@ -1033,10 +1032,6 @@
                     <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
 
                     <div class="modal-footer pt-0">
-                        <button type="button" id="typeBackBtn"
-                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"
-                            data-bs-toggle="modal" data-bs-target="#addNewAsset"><i
-                                class="fa-arrow-left fa-solid"></i> Back</button>
                         <button type="submit" id="btnSubmit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
@@ -1050,7 +1045,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="EquipmentTypeModelTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Equipment Type
                     </h5>
@@ -1356,7 +1351,7 @@
                                         value="" name="attachment">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
                                 <label class="w-250px">Assigned Department</label>
                                 <div class="input-group h-25px">
                                     {{-- <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
@@ -1365,9 +1360,9 @@
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select> --}}
-                                    <select autocomplete="off" class="input rounded h-25px" name="department_id"
-                                        id="departmentid">
-                                        <option value="" selected disabled>Select Department</option>
+                                    <select autocomplete="off" multiple="multiple" class="input rounded h-25px"
+                                        name="department_id[]" id="Assdepartmentid">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($department as $department)
                                             <option value="{{ $department->id }}">{{ $department->name }}
                                             </option>
@@ -1375,12 +1370,12 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
                                 <label class="w-250px">Assigned Position</label>
                                 <div class="input-group h-25px">
-                                    <select autocomplete="off" class="input rounded h-25px" name="position_id"
-                                        id="positionid">
-                                        <option value="" selected disabled>Select Postion</option>
+                                    <select autocomplete="off" multiple="multiple" class="input rounded h-25px"
+                                        name="position_id[]" id="Asspositionid">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($position as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}">
@@ -1396,12 +1391,14 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Assigned Employee</label>
                                 <div class="input-group h-25px">
-                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id"
-                                        id="employeeid">
-                                        <option value="" selected disabled>Select Employee</option>
+                                    <select autocomplete="off" multiple="multiple" class="input rounded h-25px"
+                                        name="employee_id[]" id="Assemployeeid" data-placeholder="Select Employee"
+                                        data-close-on-select="false" data-allow-clear="true">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}"
-                                                data-position="{{ $item->designation_id }}">
+                                                data-position="{{ $item->designation_id }}"
+                                                data-department="{{ $item->department_id }}">
                                                 {{ $item->name }}</option>
                                         @endforeach
                                     </select>
@@ -1648,7 +1645,39 @@
             </div>
         </div>
     </div>
+    <div id="uploadEquipmentAccDocument" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title  fs-6 text-white fw-bold" id="EquipAccModalTitle">
+                            Upload Document
+                        </h5>
+                    </div>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="uploadEquipmentAccDocumentForm" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <input type="hidden" name="equip_acc_id" id="equip_acc_id">
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Choose File</label>
+                            <input type="file" class="input rounded h-25px" name="Accattachment"
+                                id="Accattachment" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="submitButton submitButton-green">Upload</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     @push('scripts')
+        {{-- Equipment Js Code Here --}}
         <script>
             $(document).ready(function() {
                 $(".location").select2({
@@ -1725,36 +1754,101 @@
                 const allPositions = $('#positionid option').clone();
                 const allEmployees = $('#employeeid option').clone();
 
-                $('#departmentid').on('change', function() {
-                    const departmentId = $(this).val();
 
-                    const filteredPositions = allPositions.filter(function() {
-                        return $(this).data('department') == departmentId || $(this).val() === "";
+                const allAssPositions = $('#Asspositionid option').clone();
+                const allAssDepartments = $('#Assdepartmentid option').clone();
+                const allAssEmployees = $('#Assemployeeid option').clone();
+
+                function InitializeMultiSelect(element) {
+                    $(`${element}`).select2({
+                        dropdownParent: $('#allocateEquipmentStaff'),
+                        closeOnSelect: false,
+                    })
+
+                    $(`${element}`).on('select2:select', function(e) {
+                        const selectedValue = e.params.data.id;
+                        const $select = $(this);
+                        if (selectedValue === "select-all") {
+
+                            $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                                'selected',
+                                true);
+                            $select.trigger('change');
+                            $select.select2("close");
+                        }
                     });
 
-                    $('#positionid')
-                        .html(filteredPositions)
-                        .val("")
-                        .trigger('change');
+                    $(`${element}`).on('change', function() {
+                        const $select = $(this);
+                        const allOptions = $select.find('option:not([value="select-all"])');
+                        const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                            .length;
+                        const allSelected = selectedOptions === allOptions.length;
 
-                    $('#employeeid')
-                        .html('<option value="" selected disabled>Select Employee</option>')
-                        .val("")
-                        .trigger('change')
-                        .prop('disabled', true);
-                });
+                        if (allSelected) {
+                            $select.find('option[value="select-all"]').prop('selected', true).text(
+                                "Select All");
+                        } else {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
 
-                $('#positionid').on('change', function() {
-                    const positionId = $(this).val();
-                    const filteredEmployees = allEmployees.filter(function() {
-                        return $(this).data('position') == positionId || $(this).val() === "";
+                        const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                        if (anyOptionUnselected) {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
+
+                        if (selectedOptions > 0) {
+                            $select.next('span.select2').find('ul').html(
+                                `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                            );
+                        } else {
+                            $select.next('span.select2').find('ul').html('');
+                        }
                     });
+                }
 
-                    $('#employeeid')
-                        .html(filteredEmployees)
-                        .val("")
-                        .trigger('change')
-                        .prop('disabled', false);
+                InitializeMultiSelect('#Assemployeeid')
+                InitializeMultiSelect('#Asspositionid')
+                InitializeMultiSelect('#Assdepartmentid')
+
+
+
+
+
+                $('#Assemployeeid').on('change', function() {
+
+                    const selectedOption = $(this).find('option:selected');
+
+                    const departmentId = selectedOption.data('department');
+                    const positionId = selectedOption.data('position');
+
+                    if ($(this).prop('multiple')) {
+
+                        const selectedDepartments = [];
+                        const selectedPositions = [];
+
+                        $(this).find('option:selected').each(function() {
+                            selectedDepartments.push($(this).data('department'));
+                            selectedPositions.push($(this).data('position'));
+                        });
+
+
+                        $('#Assdepartmentid').val(selectedDepartments).trigger('change');
+
+
+                        $('#Asspositionid').val(selectedPositions).trigger('change');
+                    } else {
+
+                        $('#Assdepartmentid').val(departmentId).trigger('change');
+
+
+                        $('#Asspositionid').val(positionId).trigger('change');
+                    }
+
+
                 });
             });
 
@@ -1974,6 +2068,26 @@
             });
 
 
+            // Asset Life Span DateTime Here
+
+            $(".AssetLifeSpan").datetimepicker({
+                format: 'Y',
+                timepicker: false,
+                datepicker: true,
+                closeOnDateSelect: true,
+                step: 5,
+                startView: 'year',
+                minView: 'year',
+                todayButton: false,
+                minDate: new Date(),
+                onChangeMonth: function() {
+                    return false;
+                },
+                onChangeYear: function() {
+                    return false;
+                }
+            });
+
 
 
 
@@ -2005,6 +2119,81 @@
 
                     $.ajax({
                         url: `/equipment/${id}/delete-document`,
+                        type: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+
+                            $('#flash-message-container').html(response.flasher);
+
+                            $('#EquipnmentTable').DataTable().ajax.reload();
+                        },
+                        error: function(xhr) {
+                            alert('Error: Unable to delete the asset.');
+                        }
+                    });
+                }
+            });
+
+            // Upload Eqipment Acc Document
+            $(document).on('click', '.EQAccuploadDocumentBtn', function() {
+                const id = $(this).data('id');
+
+
+                $('#equip_acc_id').val(id);
+
+                $('#uploadEquipmentAccDocument').modal('show');
+            })
+
+            $('#uploadEquipmentAccDocumentForm').on('submit', function(event) {
+                event.preventDefault();
+                const formData = new FormData($('#uploadEquipmentAccDocumentForm')[0]);
+
+                $.ajax({
+                    url: '/upload-equipment-acc-document',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+
+                        // alert('Document uploaded successfully!');
+                        $('#uploadEquipmentAccDocument').modal('hide');
+                        $('#EquipnmentTable').DataTable().ajax.reload();
+                        $('#uploadEquipmentAccDocumentForm')[0].reset();
+                        $("#EquipAccModalTitle").html("Upload Document");
+
+                    },
+                    error: function(xhr) {
+                        alert('Error uploading the document.');
+                    },
+                });
+            });
+
+            // Edit Equipment Acc Document
+
+            $(document).on('click', '.EditEQAccuploadDocumentBtn', function() {
+                const id = $(this).data('id');
+                console.log('Upload Acc document for ID:', id);
+                $("#EquipAccModalTitle").html("Edit Document");
+
+
+                $('#equip_acc_id').val(id);
+
+                $('#uploadEquipmentAccDocument').modal('show');
+            });
+
+
+            // Delete Equipment Doucment File
+            $('#EquipnmentTable').on('click', '.DeleteEQAccuploadDocumentBtn', function() {
+                const id = $(this).data('id');
+
+                if (confirm("Are you sure you want to delete this?")) {
+
+                    $.ajax({
+                        url: `/equipment/Acc/${id}/delete-document`,
                         type: 'DELETE',
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -2058,12 +2247,15 @@
                 });
             });
 
+
+
             $(document).on('click', '.editDocumentEq', function() {
                 const id = $(this).data('id');
                 console.log(id);
                 $('#equipmentid').val(id);
                 $('#editDocumentModalEQ').modal('show');
             });
+
             $('#saveDocumentEQ').on('click', function() {
                 const formData = new FormData($('#editDocumentFormEQ')[0]);
 
@@ -2210,17 +2402,17 @@
                         },
                         {
                             data: 'acc_attachment',
-                            name: 'attachment',
+                            name: 'acc_attachment',
                             render: function(data, type, row) {
                                 if (row.employee && data && data !== 'N/A') {
                                     return `
                                       <div class="btn-group btn-group-sm" role="group">
                                           <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
-                                          <button class="editBtn w-45px editDocumentEq" data-id="${row.id}">Edit</button>
-                                          <button class="deleteBtn w-45px deleteDocumentEQ" data-id="${row.id}">Delete</button>
+                                          <button class="editBtn w-45px EditEQAccuploadDocumentBtn " data-id="${row.id}">Edit</button>
+                                          <button class="deleteBtn w-45px DeleteEQAccuploadDocumentBtn" data-id="${row.id}">Delete</button>
                                       </div>`;
                                 } else if (row.employee) {
-                                    return `<button class="blueBtn rounded EQuploadDocument" data-id="${row.id}">Upload</button>`;
+                                    return `<button class="blueBtn rounded EQAccuploadDocumentBtn" data-id="${row.id}">Upload</button>`;
                                 } else {
                                     return ''; // Return empty string if employee data is null
                                 }
@@ -2232,16 +2424,7 @@
                             name: 'asset_location',
                             defaultContent: ''
                         },
-                        {
-                            data: 'department',
-                            name: 'department',
-                            defaultContent: 'N/A'
-                        },
-                        {
-                            data: 'position',
-                            name: 'position',
-                            defaultContent: 'N/A'
-                        },
+
                         {
                             data: 'employee',
                             name: 'employee',
@@ -2347,6 +2530,14 @@
 
             };
 
+            $("#allocateEquipmentStaff").on('hidden.bs.modal', function() {
+                $("#equipmentassign")[0].reset();
+                $('#Assdepartmentid').val('').change();
+                $('#Asspositionid').val('').change();
+                $('#Assemployeeid').val('').change();
+
+            })
+
             $(document).ready(function() {
                 $("#equipmentassign").submit(function(event) {
                     event.preventDefault();
@@ -2423,6 +2614,7 @@
 
                                 if (response.redirect_to_assignment) {
                                     $('#allocateEquipmentStaff').modal('show');
+                                    $('#addNewEquipment').modal('hide');
 
                                     $('#equipment_id_new').val(response.equipment_id);
 
@@ -2433,10 +2625,14 @@
                                     $('#assign_staff').prop('checked', !!response.assign_staff);
                                     $('#accountability').prop('checked', !!response.accountability);
 
+                                    let departmentIds = JSON.parse(response.department_id);
+                                    let positionIds = JSON.parse(response.position_id);
+                                    let employeeIds = JSON.parse(response.employee_id);
+
                                     // $('#asset_location').val(response.asset_location);
-                                    // $('#departmentid').val(response.department_id);
-                                    // $('#positionid').val(response.position_id);
-                                    // $('#employeeid').val(response.employee_id);
+                                    $('#Assdepartmentid').val(departmentIds).trigger('change');
+                                    $('#Asspositionid').val(positionIds).trigger('change');
+                                    $('#Assemployeeid').val(employeeIds).trigger('change');
                                     // $('#assignment_date').val(response.assignment_date);
                                     $('#addNewEquipment').modal('hide');
                                     sessionStorage.setItem('equipFormData', JSON.stringify(response
@@ -2608,7 +2804,7 @@
 
 
                 function loadEquiptData(storedEuiptId) {
-                    $('#eqEditModalTitle').text('Save Changes');
+                    $('#eqEditModalTitle').text('Update Equipment');
                     const equipmentid = storedEuiptId;
 
                     $.get(`/equipment/${equipmentid}/edit`, function(data) {
@@ -2648,7 +2844,7 @@
 
                 $('#EquipnmentTable').on('click', '.editequipment', function() {
                     const equipmentid = $(this).data('id');
-                    $('#eqEditModalTitle').text('Save Changes');
+                    $('#eqEditModalTitle').text('Update Equipment');
                     sessionStorage.setItem('tempEquipId', $(this).data('id'));
 
                     $.get(`/equipment/${equipmentid}/edit`, function(data) {
@@ -2680,441 +2876,10 @@
                     });
                 });
             });
-
-            function refreshEquipmentTypeDropdown() {
-
-
-                $.ajax({
-                    url: '/equipment-types',
-                    type: 'GET',
-                    success: function(response) {
-                        if (response.success) {
-
-                            let options = '<option value="">Select Equipment Type</option>';
-                            response.data.forEach(function(type) {
-                                options += `<option value="${type.id}">${type.name}</option>`;
-                            });
-                            $('#equipmentTypeDropdown').html(options);
-                        }
-                    },
-                    error: function() {
-                        alert('Failed to load equipment types.');
-                    },
-                });
-            }
-            refreshEquipmentTypeDropdown()
-
-
-
-
-            function refreshAssetTypeDropdown() {
-
-                $.ajax({
-                    url: '/asset-types',
-                    type: 'GET',
-                    success: function(response) {
-                        if (response.success) {
-
-                            let options = '<option value="">Select Asset Type</option>';
-                            response.data.forEach(function(type) {
-                                options += `<option value="${type.id}">${type.name}</option>`;
-                            });
-                            $('#assetTypeDropdown').html(options);
-                        }
-                    },
-                    error: function() {
-                        alert('Failed to load asset types.');
-                    },
-                });
-            }
-            refreshAssetTypeDropdown()
-
-            $(document).ready(function() {
-                $('#addEquipmentsNewType').on('hidden.bs.modal', function() {
-
-                    $('#Equipment_type')[0].reset();
-
-
-                    $('#nameError').text('');
-
-
-                    $('#ActionMethod').val('add');
-                    $('#equipmentTypeId').val('');
-
-
-                    $('#output').hide().text('');
-                });
-            });
-            $(document).ready(function() {
-
-                $("#addNewEquipment").click(function() {
-                    $("#Equipment_type")[0].reset();
-                    $("#ActionMethod").val("add");
-                    $("#equipmentTypeId").val("");
-                    // $("#btnSubmit").text("Add Equipment Type"); // Update button text
-                    // $('#addEquipmentsNewType').modal('show'); // Show the modal
-                });
-
-                $('#equipmentTypeTable').on('click', '.edit-btn', function() {
-                    const id = $(this).data('id');
-
-
-                    $.ajax({
-                        url: `/equipment-types/${id}/edit`,
-                        type: 'GET',
-                        success: function(response) {
-                            const equipmentType = response.equipmentType;
-
-                            if (equipmentType) {
-                                $("#Ename").val(equipmentType.name);
-                                $("#ActionMethod").val("edit");
-                                $("#equipmentTypeId").val(equipmentType.id);
-                                $("#btnSubmit").text("Save Changes");
-                                $('#addEquipmentsNewType').modal('show');
-                            }
-                        },
-                        error: function(xhr) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: 'Unable to fetch equipment type data.',
-                            });
-                        },
-                    });
-                });
-
-
-                $("#Equipment_type").on("submit", function(e) {
-                    e.preventDefault();
-
-                    const ActionMethod = $("#ActionMethod").val();
-                    const id = $("#equipmentTypeId").val();
-                    const formData = $(this).serialize();
-                    const url = ActionMethod === "edit" ? `/equipment-types/${id}` : "/equipment-types";
-                    const method = ActionMethod === "edit" ? "PUT" : "POST";
-
-                    $("#btnSubmit").prop("disabled", true);
-
-                    $.ajax({
-                        url: url,
-                        type: method,
-                        data: formData,
-                        success: function(response) {
-                            $('#flash-message-container').html(response.flasher);
-
-                            $('#addEquipmentsNewType').modal('hide');
-                            $("#Equipment_type")[0].reset();
-                            $("#btnSubmit").prop("disabled", false);
-                            $('#equipmentTypeTable').DataTable().ajax.reload(null,
-                                false);
-                            refreshEquipmentTypeDropdown()
-                        },
-                        error: function(xhr) {
-                            $("#btnSubmit").prop("disabled", false);
-
-                            if (xhr.status === 422) {
-                                const errors = xhr.responseJSON.errors;
-
-
-                                if (errors && errors.name) {
-                                    $('#flash-message-container').html(xhr.responseJSON
-                                        .flasher); // Show flasher message
-                                    $("#nameError").text(errors.name[0]);
-                                }
-                            } else {
-                                $('#flash-message-container').html(
-                                    '<div class="alert alert-danger">Something went wrong!</div>'
-                                );
-                            }
-                        }
-                    });
-                });
-            });
-
-
-
-            $(document).ready(function() {
-
-                $('#addNewType').on('hidden.bs.modal', function() {
-
-                    $('#asset-type')[0].reset();
-                    $('#nameError').text('');
-                    $('#actionType').val('add');
-                    $('#assetTypeId').val('');
-                    $('#output').hide().text('');
-                });
-            });
-
-            $(document).ready(function() {
-
-                $("#addNewTypeBtn").click(function() {
-                    $("#asset-type")[0].reset();
-                    $("#actionType").val("add");
-                    $("#assetTypeId").val("");
-                    // $("#btnSubmit").text("Add Asset Type"); // Update button text
-                    $('#addNewType').modal('show');
-                });
-
-
-                $('#assetTypeTable').on('click', '.edit-btn', function() {
-                    const id = $(this).data('id');
-
-
-                    $.ajax({
-                        url: `/asset-types/${id}/edit`,
-                        type: 'GET',
-                        success: function(response) {
-                            const assetType = response.assetType;
-                            $("#name").val(assetType.name);
-                            $("#actionType").val("edit");
-                            $("#assetTypeId").val(assetType.id);
-                            // $("#btnSubmit").text("Update Asset Type"); // Update button text
-                            $('#addNewType').modal('show');
-                            refreshAssetTypeDropdown()
-
-                        },
-                        error: function(xhr) {
-                            console.log(xhr);
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Oops...',
-                                text: 'Failed to fetch asset type data.',
-                            });
-                        },
-                    });
-                });
-
-
-                $("#asset-type").on("submit", function(e) {
-                    e.preventDefault();
-
-                    const actionType = $("#actionType").val();
-                    const id = $("#assetTypeId").val();
-                    const formData = $(this).serialize();
-                    const url = actionType === "edit" ? `/asset-types/${id}` : "{{ route('Assets.type') }}";
-                    const method = actionType === "edit" ? "PUT" : "POST";
-
-                    $("#btnSubmit").prop("disabled", true);
-
-                    $.ajax({
-                        url: url,
-                        type: method,
-                        data: formData,
-                        success: function(response) {
-                            if (response.success) {
-
-                                $('#flash-message-container').html(response.flasher);
-
-                                $('#addNewType').modal('hide');
-
-                                $("#asset-type")[0].reset();
-
-                                $("#btnSubmit").prop("disabled", false);
-
-                                refreshAssetTypeDropdown()
-
-                                const table = $('#assetTypeTable').DataTable();
-                                table.ajax.reload(null, false);
-                            }
-                        },
-                        error: function(xhr) {
-                            if (xhr.status === 422) {
-                                const errors = xhr.responseJSON.errors;
-
-                                if (errors.name) {
-                                    $('#nameError').text(errors.name[0]);
-                                }
-
-                                $('#flash-message-container').html(xhr.responseJSON.flasher);
-                            }
-                        },
-                    });
-                });
-            });
-
-            $(document).ready(function() {
-                const assetTypeTable = $('#assetTypeTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    ajax: {
-                        url: '/asset-types-data',
-                        type: 'GET',
-                    },
-                    initComplete: function() {
-                        const $tableWrapper = $('#assetTypeTable').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
-                    columns: [{
-                            data: null,
-                            name: 'serial',
-                            render: function(data, type, row, meta) {
-                                return meta.row + 1;
-                            }
-                        },
-                        {
-                            data: 'name',
-                            name: 'name'
-                        },
-                        {
-                            data: 'created_by',
-                            name: 'created_by'
-                        },
-                        {
-                            data: 'created_date',
-                            name: 'created_date'
-                        },
-                        {
-                            data: 'updated_by',
-                            name: 'updated_by'
-                        },
-                        {
-                            data: 'updated_date',
-                            name: 'updated_date'
-                        },
-                        {
-                            data: 'actions',
-                            name: 'actions',
-                            class: 'text-center',
-                            orderable: false,
-                            searchable: false
-                        },
-                    ],
-                });
-                var table = $('#assetTypeTable').DataTable();
-                $('#search-input-type').on('keyup', function() {
-                    table.search(this.value).draw();
-                });
-
-                $('#assetTypeTable').on('click', '.delete-btn', function() {
-                    const id = $(this).data('id');
-                    if (confirm("Are you sure you want to delete this?")) {
-
-                        $.ajax({
-                            url: `/assets-types/${id}/delete`,
-                            type: 'DELETE',
-                            success: function(response) {
-                                $('#flash-message-container').html(response.flasher);
-                                assetTypeTable.ajax.reload();
-                            },
-                            error: function(xhr) {
-                                alert('Error deleting asset type');
-                            },
-                        });
-                    }
-                });
-            });
-
-
-            $(document).ready(function() {
-                const equipmentTypeTable = $('#equipmentTypeTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    initComplete: function() {
-                        const $tableWrapper = $('#equipmentTypeTable').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
-                    dom: 'lfrtip',
-                    ajax: {
-                        url: '/equipment-types-data',
-                        type: 'GET',
-                    },
-                    columns: [{
-                            data: null,
-                            name: 'serial',
-                            render: function(data, type, row, meta) {
-                                return meta.row + 1;
-                            }
-                        },
-                        {
-                            data: 'name',
-                            name: 'name'
-                        },
-                        {
-                            data: 'created_by',
-                            name: 'created_by'
-                        },
-                        {
-                            data: 'created_date',
-                            name: 'created_date'
-                        },
-                        {
-                            data: 'updated_by',
-                            name: 'updated_by'
-                        },
-                        {
-                            data: 'updated_date',
-                            name: 'updated_date'
-                        },
-                        {
-                            data: 'actions',
-                            name: 'actions',
-                            class: 'text-center',
-                            orderable: false,
-                            searchable: false
-                        },
-                    ],
-                });
-                var table = $('#equipmentTypeTable').DataTable();
-                $('#search-input-equipment').on('keyup', function() {
-                    table.search(this.value).draw();
-                });
-
-
-                $('#equipmentTypeTable').on('click', '.delete-btn', function() {
-                    const id = $(this).data('id');
-                    console.log(id);
-
-                    if (confirm("Are you sure you want to delete this?")) {
-
-                        $.ajax({
-                            url: `/equipment-types/${id}/delete`,
-                            type: 'DELETE',
-                            success: function(response) {
-                                $('#flash-message-container').html(response.flasher);
-                                equipmentTypeTable.ajax.reload();
-                            },
-
-                            error: function(xhr) {
-                                alert('Error deleting asset type');
-                            },
-                        });
-                    }
-                });
-            });
         </script>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+        {{-- Asset Js Code Here --}}
         <script>
             $(document).ready(function() {
                 $("#addasset").submit(function(event) {
@@ -3243,6 +3008,13 @@
                         $('.auth').val(assetData.authorised_by).trigger('change');
                         $('.order').val(assetData.order_by).trigger('change');
                         $('.recive').val(assetData.receive_by).trigger('change');
+                        $(`.AssetAllocate[name="allocate_now"][value="${assetData.assignment.is_assigned}"]`)
+                            .prop('checked',
+                                true);
+                        if (assetData.assignment.is_assigned) {
+                            $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                            $("#btnSubmit").addClass("disabled").attr("disabled", "true");
+                        }
 
                         if (assetData.allocate_now == "1") {
                             $('#flexRadioDefault2').prop('checked', true);
@@ -3281,7 +3053,7 @@
 
 
             $('#addNewAsset').on('hidden.bs.modal', function() {
-                // $('#addEditModalTitle').text('Add New Asset');
+                $('#addEditModalTitle').text('Add New Asset');
                 $('#addasset')[0].reset();
                 $('#asset_id').val('');
                 $('.order').val('').trigger('change');
@@ -3289,8 +3061,9 @@
                 $('.auth').val('').trigger('change');
                 $('.recive').val('').trigger('change');
                 $('.text-danger').text('');
-                $("#btnSubmit").prop("disabled", false);
-                $("#nextAssetButton").prop("disabled", true);
+                $("#btnSubmit").removeClass("disabled").removeAttr("disabled");
+                $(".nextButtonasset").addClass("disabled").attr("disabled", true);
+
             });
             $('#allocateStaff').on('hidden.bs.modal', function() {
                 $('#BackBtnassign').removeClass('d-none');
@@ -3340,9 +3113,6 @@
                     }
                 }
             });
-        </script>
-
-        <script>
             $(document).ready(function() {
                 $("#assignAssetForm").submit(function(event) {
                     event.preventDefault();
@@ -3387,9 +3157,7 @@
                     });
                 });
             });
-        </script>
 
-        <script>
             $(document).ready(function() {
                 $('#assetTable').DataTable({
                     ajax: "{{ route('asset.assignments.data') }}",
@@ -3632,7 +3400,6 @@
                 });
             });
 
-
             function loadAssetData(storedAssetId) {
                 $('#addEditModalTitle').text('Edit Asset');
 
@@ -3657,6 +3424,7 @@
                         $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
                         $('select[name="order_by"]').val(response.order_by).trigger('change');
                         $('select[name="receive_by"]').val(response.receive_by).trigger('change');
+
                     },
                     error: function(xhr) {
                         console.error('Error fetching asset details:', xhr);
@@ -3705,8 +3473,14 @@
                         $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
                         $('select[name="order_by"]').val(response.order_by).trigger('change');
                         $('select[name="receive_by"]').val(response.receive_by).trigger('change');
-                        // $(`input[name="allocate_now"][value="${response.allocate_now}"]`).prop('checked',
-                        //     true);
+                        $(`.AssetAllocate[name="allocate_now"][value="${response.assignment.is_assigned}"]`)
+                            .prop('checked',
+                                true);
+                        if (response.assignment.is_assigned) {
+                            $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                            $("#btnSubmit").addClass("disabled").attr("disabled", "true");
+                        }
+
                     },
                     error: function(xhr) {
                         console.error('Error fetching asset details:', xhr);
@@ -3719,15 +3493,7 @@
 
 
 
-            // $('#addNewAsset').on('show.bs.modal', function(event) {
-            //     const button = $(event.relatedTarget); // Button that triggered the modal
 
-            //     if (button.hasClass('addNewBtn')) { // If "Add New Asset" button is clicked
-            //         $('#addEditModalTitle').text('Add New Asset');
-            //         $('#addasset')[0].reset(); // Reset the form
-            //         $('#assetId').val(''); // Clear the asset ID
-            //     }
-            // });
 
             $('#assetTable').on('click', '.deleteasset', function() {
                 const assetId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
@@ -3845,18 +3611,6 @@
 
             $(document).ready(function() {
 
-                // $('#assetTable').on('click', '.editasset', function() {
-
-                //     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
-
-
-                //     $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
-                //     $('#allocateStaff').find('select[name="department_id"]').val(rowData.department);
-                //     $('#allocateStaff').find('input[name="position_id"]').val(rowData.asset_name);
-
-                // });
-
-
                 $('#assetTable').on('click', 'button#allocateStaff', function() {
 
                     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
@@ -3915,10 +3669,7 @@
                     },
                 });
             });
-            // $(document).on('click', '.editDocuments', function () {
-            //     const id = $(this).data('id');
-            //     console.log('Edit document for ID:', id);
-            // });
+
             $(document).on('click', '.editDocumentE', function() {
                 const id = $(this).data('id');
                 $('#documentIdE').val(id);
@@ -4047,26 +3798,7 @@
                 });
             });
 
-            // $(document).on('click', '.deleteDocument', function () {
-            //     const id = $(this).data('id');
-            //     console.log('Edit document for ID:', id);
 
-            //     if (confirm('Are you sure you want to delete this document?')) {
-            //         $.ajax({
-            //             url: `/asset-assignment/${id}/delete-document`,
-            //             type: 'DELETE',
-            //             success: function (response) {
-            //                 alert(response.message);
-            //                 $('#assetTable').DataTable().ajax.reload();
-
-            //                 // location.reload(); // Refresh the table after deletion
-            //             },
-            //             error: function (xhr) {
-            //                 alert('Error deleting the document.');
-            //             },
-            //         });
-            //     }
-            // });
             $(document).on('click', '.deleteDocument', function() {
                 const id = $(this).data('id');
                 console.log('Delete document for ID:', id);
@@ -4090,9 +3822,7 @@
                     });
                 }
             });
-        </script>
 
-        <script>
             $(document).on('click', '.uploadDocument', function() {
                 const id = $(this).data('id');
                 console.log('Upload document for ID:', id);
@@ -4128,6 +3858,439 @@
             });
         </script>
 
+
+        {{-- Equipment Type Js Code Here --}}
+        <script>
+            function refreshEquipmentTypeDropdown() {
+
+
+                $.ajax({
+                    url: '/equipment-types',
+                    type: 'GET',
+                    success: function(response) {
+                        if (response.success) {
+
+                            let options = '<option value="">Select Equipment Type</option>';
+                            response.data.forEach(function(type) {
+                                options += `<option value="${type.id}">${type.name}</option>`;
+                            });
+                            $('#equipmentTypeDropdown').html(options);
+                        }
+                    },
+                    error: function() {
+                        alert('Failed to load equipment types.');
+                    },
+                });
+            }
+            refreshEquipmentTypeDropdown()
+
+            $(document).ready(function() {
+                $('#addEquipmentsNewType').on('hidden.bs.modal', function() {
+
+                    $('#Equipment_type')[0].reset();
+                    $('#EquipmentTypeModelTitle').html(function(_, html) {
+                        return html.replace(/[^<>]*$/, 'Add Equipment Type');
+                    });
+
+                    $('#nameError').text('');
+
+
+                    $('#ActionMethod').val('add');
+                    $('#equipmentTypeId').val('');
+
+
+                    $('#output').hide().text('');
+                });
+            });
+            $(document).ready(function() {
+
+                $("#addNewEquipment").click(function() {
+                    $("#Equipment_type")[0].reset();
+                    $("#ActionMethod").val("add");
+                    $("#equipmentTypeId").val("");
+                    // $("#btnSubmit").text("Add Equipment Type"); // Update button text
+                    // $('#addEquipmentsNewType').modal('show'); // Show the modal
+                });
+
+                $('#equipmentTypeTable').on('click', '.edit-btn', function() {
+                    const id = $(this).data('id');
+                    $('#EquipmentTypeModelTitle').html(function(_, html) {
+                        return html.replace(/[^<>]*$/, 'Edit Equipment Type');
+                    });
+                    $.ajax({
+                        url: `/equipment-types/${id}/edit`,
+                        type: 'GET',
+                        success: function(response) {
+                            const equipmentType = response.equipmentType;
+
+                            if (equipmentType) {
+                                $("#Ename").val(equipmentType.name);
+                                $("#ActionMethod").val("edit");
+                                $("#equipmentTypeId").val(equipmentType.id);
+                                $('#addEquipmentsNewType').modal('show');
+                            }
+                        },
+                        error: function(xhr) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Unable to fetch equipment type data.',
+                            });
+                        },
+                    });
+                });
+
+
+                $("#Equipment_type").on("submit", function(e) {
+                    e.preventDefault();
+
+                    const ActionMethod = $("#ActionMethod").val();
+                    const id = $("#equipmentTypeId").val();
+                    const formData = $(this).serialize();
+                    const url = ActionMethod === "edit" ? `/equipment-types/${id}` : "/equipment-types";
+                    const method = ActionMethod === "edit" ? "PUT" : "POST";
+
+                    $("#btnSubmit").prop("disabled", true);
+
+                    $.ajax({
+                        url: url,
+                        type: method,
+                        data: formData,
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+
+                            $('#addEquipmentsNewType').modal('hide');
+                            $("#Equipment_type")[0].reset();
+                            $("#btnSubmit").prop("disabled", false);
+                            $('#equipmentTypeTable').DataTable().ajax.reload(null,
+                                false);
+                            refreshEquipmentTypeDropdown()
+                        },
+                        error: function(xhr) {
+                            $("#btnSubmit").prop("disabled", false);
+
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+
+
+                                if (errors && errors.name) {
+                                    $('#flash-message-container').html(xhr.responseJSON
+                                        .flasher); // Show flasher message
+                                    $("#nameError").text(errors.name[0]);
+                                }
+                            } else {
+                                $('#flash-message-container').html(
+                                    '<div class="alert alert-danger">Something went wrong!</div>'
+                                );
+                            }
+                        }
+                    });
+                });
+            });
+            $(document).ready(function() {
+                const equipmentTypeTable = $('#equipmentTypeTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#equipmentTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                    dom: 'lfrtip',
+                    ajax: {
+                        url: '/equipment-types-data',
+                        type: 'GET',
+                    },
+                    columns: [{
+                            data: null,
+                            name: 'serial',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'name',
+                            name: 'name'
+                        },
+                        {
+                            data: 'created_by',
+                            name: 'created_by'
+                        },
+                        {
+                            data: 'created_date',
+                            name: 'created_date'
+                        },
+                        {
+                            data: 'updated_by',
+                            name: 'updated_by'
+                        },
+                        {
+                            data: 'updated_date',
+                            name: 'updated_date'
+                        },
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+                var table = $('#equipmentTypeTable').DataTable();
+                $('#search-input-equipment').on('keyup', function() {
+                    table.search(this.value).draw();
+                });
+
+
+                $('#equipmentTypeTable').on('click', '.delete-btn', function() {
+                    const id = $(this).data('id');
+                    console.log(id);
+
+                    if (confirm("Are you sure you want to delete this?")) {
+
+                        $.ajax({
+                            url: `/equipment-types/${id}/delete`,
+                            type: 'DELETE',
+                            success: function(response) {
+                                $('#flash-message-container').html(response.flasher);
+                                equipmentTypeTable.ajax.reload();
+                            },
+
+                            error: function(xhr) {
+                                alert('Error deleting asset type');
+                            },
+                        });
+                    }
+                });
+            });
+        </script>
+
+        {{-- Asset Type Js Code Here --}}
+
+        <script>
+            function refreshAssetTypeDropdown() {
+
+                $.ajax({
+                    url: '/asset-types',
+                    type: 'GET',
+                    success: function(response) {
+                        if (response.success) {
+
+                            let options = '<option value="">Select Asset Type</option>';
+                            response.data.forEach(function(type) {
+                                options += `<option value="${type.id}">${type.name}</option>`;
+                            });
+                            $('#assetTypeDropdown').html(options);
+                        }
+                    },
+                    error: function() {
+                        alert('Failed to load asset types.');
+                    },
+                });
+            }
+            refreshAssetTypeDropdown()
+
+
+
+
+
+            $(document).ready(function() {
+
+                $('#addNewType').on('hidden.bs.modal', function() {
+
+                    $('#asset-type')[0].reset();
+                    $('#AssetTypeModelTitle').html(function(_, html) {
+                        return html.replace(/[^<>]*$/, 'Add Assest Type');
+                    });
+                    $('#nameError').text('');
+                    $('#actionType').val('add');
+                    $('#assetTypeId').val('');
+                    $('#output').hide().text('');
+                });
+            });
+
+            $(document).ready(function() {
+
+                $("#addNewTypeBtn").click(function() {
+                    $("#asset-type")[0].reset();
+                    $("#actionType").val("add");
+                    $("#assetTypeId").val("");
+                    // $("#btnSubmit").text("Add Asset Type"); // Update button text
+                    $('#addNewType').modal('show');
+                });
+
+
+                $('#assetTypeTable').on('click', '.edit-btn', function() {
+                    const id = $(this).data('id');
+                    $('#AssetTypeModelTitle').html(function(_, html) {
+                        return html.replace(/[^<>]*$/, 'Edit Assest Type');
+                    });
+
+                    $.ajax({
+                        url: `/asset-types/${id}/edit`,
+                        type: 'GET',
+                        success: function(response) {
+                            const assetType = response.assetType;
+                            $("#name").val(assetType.name);
+                            $("#actionType").val("edit");
+                            $("#assetTypeId").val(assetType.id);
+                            $('#addNewType').modal('show');
+                            refreshAssetTypeDropdown()
+
+                        },
+                        error: function(xhr) {
+                            console.log(xhr);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: 'Failed to fetch asset type data.',
+                            });
+                        },
+                    });
+                });
+
+
+                $("#asset-type").on("submit", function(e) {
+                    e.preventDefault();
+
+                    const actionType = $("#actionType").val();
+                    const id = $("#assetTypeId").val();
+                    const formData = $(this).serialize();
+                    const url = actionType === "edit" ? `/asset-types/${id}` : "{{ route('Assets.type') }}";
+                    const method = actionType === "edit" ? "PUT" : "POST";
+
+                    $("#btnSubmit").prop("disabled", true);
+
+                    $.ajax({
+                        url: url,
+                        type: method,
+                        data: formData,
+                        success: function(response) {
+                            if (response.success) {
+
+                                $('#flash-message-container').html(response.flasher);
+
+                                $('#addNewType').modal('hide');
+
+                                $("#asset-type")[0].reset();
+
+                                $("#btnSubmit").prop("disabled", false);
+
+                                refreshAssetTypeDropdown()
+
+                                const table = $('#assetTypeTable').DataTable();
+                                table.ajax.reload(null, false);
+                            }
+                        },
+                        error: function(xhr) {
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+
+                                if (errors.name) {
+                                    $('#nameError').text(errors.name[0]);
+                                }
+
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
+                            }
+                        },
+                    });
+                });
+            });
+
+            $(document).ready(function() {
+                const assetTypeTable = $('#assetTypeTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    ajax: {
+                        url: '/asset-types-data',
+                        type: 'GET',
+                    },
+                    initComplete: function() {
+                        const $tableWrapper = $('#assetTypeTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                    columns: [{
+                            data: null,
+                            name: 'serial',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: 'name',
+                            name: 'name'
+                        },
+                        {
+                            data: 'created_by',
+                            name: 'created_by'
+                        },
+                        {
+                            data: 'created_date',
+                            name: 'created_date'
+                        },
+                        {
+                            data: 'updated_by',
+                            name: 'updated_by'
+                        },
+                        {
+                            data: 'updated_date',
+                            name: 'updated_date'
+                        },
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                });
+                var table = $('#assetTypeTable').DataTable();
+                $('#search-input-type').on('keyup', function() {
+                    table.search(this.value).draw();
+                });
+
+                $('#assetTypeTable').on('click', '.delete-btn', function() {
+                    const id = $(this).data('id');
+                    if (confirm("Are you sure you want to delete this?")) {
+
+                        $.ajax({
+                            url: `/assets-types/${id}/delete`,
+                            type: 'DELETE',
+                            success: function(response) {
+                                $('#flash-message-container').html(response.flasher);
+                                assetTypeTable.ajax.reload();
+                            },
+                            error: function(xhr) {
+                                alert('Error deleting asset type');
+                            },
+                        });
+                    }
+                });
+            });
+        </script>
+
+
+        {{-- Other Js Code Here --}}
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const assetTypeDropdown = document.querySelector('select[name="asset_type"]');

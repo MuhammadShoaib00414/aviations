@@ -199,42 +199,19 @@
                     </div>
                 @endcan
                 <ul class="nav nav-tabs nav-line-tabs ps-8" role="tablist">
-                    <li class="nav-item-inner" role="presentation">
-                        <a role="tab" aria-selected="true" href="#tabInnerAirport" data-bs-toggle="tab"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                            tabindex="-1">FRA
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_info"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">DUS
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_info"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">MUC
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_service"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">HAM
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a role="tab" aria-selected="false" href="#tabInnerAirport" data-bs-toggle="tab"
-                            id="airline_handling_airports"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
-                            STR
-                            <span class="underline"></span>
-                        </a>
-                    </li>
+                    @foreach($handling as $index => $airport)
+                        <li class="nav-item-inner ms-{{ $index === 0 ? '0' : '3' }}" role="presentation">
+                            <a role="tab"
+                               aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                               href="#tabInnerAirport"
+                               data-bs-toggle="tab"
+                               id="airport_tab_{{ $airport->id }}"
+                               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center {{ $index === 0 ? 'active' : '' }}">
+                                {{ $airport->iata_code }}
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
                 <div class="col-sm-12 col-lg-12 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
@@ -438,7 +415,7 @@
                                 <label class="w-225px">Abbr</label>
                                 <div class="input-group">
                                     <input required type="text" name="abbr" id="abbr" autocomplete="off"
-                                        class="input rounded h-25px">
+                                        class="input rounded h-25px abbr">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -545,7 +522,7 @@
                                 <label class="w-225px">Abbr</label>
                                 <div class="input-group">
                                     <input required type="text" name="abbr" id="edit_abbr" autocomplete="off"
-                                        class="input rounded">
+                                        class="input rounded abbr">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -626,6 +603,13 @@
 
     @push('scripts')
         <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('.abbr').forEach(function (input) {
+                    input.addEventListener('input', function () {
+                        this.value = this.value.toUpperCase();
+                    });
+                });
+            });
             document.addEventListener("DOMContentLoaded", function() {
                 const urlParams = new URLSearchParams(window.location.search);
                 const selectedAirport = urlParams.get("selected_airport");
@@ -696,6 +680,9 @@
                     templateSelection: formatAirportSelection,
                     closeOnSelect: false
                 });
+
+
+
 
                 function formatAirportOption(option) {
                     if (!option.id) {
@@ -903,7 +890,7 @@
                             "data": "abbr",
                             "class": "text-nowrap",
                             render: function(data, type, row) {
-                                return data ? data : "-";
+                                return data ? data.toUpperCase() : "-";
                             }
                         },
                         {
@@ -1807,77 +1794,69 @@
                 });
 
                 // Edit License/Approval
-                $(document).on('click', '.editLicense', function() {
-                    var id = $(this).data('id');
+
+                $(document).on('click', '.editLicense', function () {
+                    let id = $(this).data('id');
+
                     $.ajax({
                         url: '/license-approval/edit/' + id,
                         type: 'GET',
-                        success: function(response) {
-                            var license = response.license_approval
-                            var positions = response.positions;
-                            var services = response.services;
+                        success: function (response) {
+                            let license = response.license;
 
                             $('#license_id').val(license.id);
                             $('#edit_name').val(license.name);
                             $('#edit_abbr').val(license.abbr);
-                            $('#edit_type').val(license.type).trigger(
-                                'change'); // Trigger Select2 change event
-                            $('#edit_positionCheckBox').prop('checked', license.require_position);
-                            $('#edit_serviceCheckBox').prop('checked', license.require_service);
+                            $('#edit_type').val(response.license.type).trigger('change');
 
-                            // Populate the position select
-                            var positionSelect = $('#edit_position_id');
-                            positionSelect.empty(); // Clear previous options
-                            positionSelect.append();
-                            if (positions && positions.length > 0) {
-                                positions.forEach(function(position) {
-                                    var selected = license.position_id.includes(position
-                                        .id) ? 'selected' : '';
-                                    positionSelect.append('<option value="' + position.id +
-                                        '" ' + selected + '>' + position.name +
-                                        '</option>');
-                                });
+                            // Set Airport select
+                            if (response.license.airport_ids && response.license.airport_ids.length > 0) {
+                                $('#edit_airport').val(response.license.airport_ids).trigger('change');
+                                $('#Airport_container2').show();
+                            } else {
+                                $('#edit_airport').val(null).trigger('change');
+                                $('#Airport_container2').hide();
                             }
 
-                            // Reinitialize Select2 after content change
-                            positionSelect.select2({
-                                dropdownParent: "#editLicenseModal",
-                                closeOnSelect: false,
+                            // Fill and set positions
+                            $('#edit_position_id').empty();
+                            $.each(response.positions, function (i, pos) {
+                                $('#edit_position_id').append(`<option value="${pos.id}">${pos.name}</option>`);
                             });
+                            $('#edit_position_id').val(license.position_id).trigger('change');
+                            $('#edit_positionCheckBox').prop('checked', license.position_id.length > 0);
 
-
-                            // Populate the service select
-                            var serviceSelect = $('#edit_service_id');
-                            serviceSelect.empty();
-                            serviceSelect.append();
-
-
-                            if (services && services.length > 0) {
-                                services.forEach(function(service) {
-                                    var selected = license.service_id.includes(service.id) ?
-                                        'selected' : '';
-                                    serviceSelect.append('<option value="' + service.id +
-                                        '" ' + selected + '>' + service.abbr +
-                                        '</option>');
-                                });
-                            }
-
-
-                            // Reinitialize Select2 after content change
-                            serviceSelect.select2({
-                                dropdownParent: "#editLicenseModal",
-                                closeOnSelect: false,
+                            // Fill and set services
+                            $('#edit_service_id').empty();
+                            $.each(response.services, function (i, svc) {
+                                $('#edit_service_id').append(`<option value="${svc.id}">${svc.abbr}</option>`);
                             });
+                            $('#edit_service_id').val(license.service_id).trigger('change');
+                            $('#edit_serviceCheckBox').prop('checked', license.service_id.length > 0);
 
-                            $('#edit_notificationCheckBox').prop('checked', license.notification);
+                            $('#edit_notificationCheckBox').prop('checked', license.notification == 1);
 
+                            initializeEditModalSelect2s();
                             $('#editLicenseModal').modal('show');
-
                         }
                     });
-
-
                 });
+
+                function initializeEditModalSelect2s() {
+                    $('#edit_position_id').select2({
+                        dropdownParent: $('#editLicenseModal'),
+                        closeOnSelect: false,
+                        width: '100%'
+                    });
+
+                    $('#edit_service_id').select2({
+                        dropdownParent: $('#editLicenseModal'),
+                        closeOnSelect: false,
+                        width: '100%'
+                    });
+                }
+
+
 
                 // Update Licence Data
                 $('#updateLicenceForm').on('click', function() {

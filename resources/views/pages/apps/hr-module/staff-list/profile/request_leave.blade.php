@@ -15,7 +15,7 @@
 
 <div class="card-body pt-2">
     <div class="row ">
-        <div class="col ">
+        <div class="col ps-lg-9">
 
             <button data-url="" data-title="{{ __('Apply for Leave') }}" data-size="lg" data-bs-toggle="modal"
                     data-bs-target="#applyLeave" class="submitButton" data-bs-toggle="tooltip"
@@ -81,11 +81,20 @@
     <div class="modal-dialog" role="document">
         {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
         <div class="modal-content bg-light">
+            @php
+              $airport = \App\Models\HRM\Airport::where('id', $employee->airport_id)->select('iata_code')->first();
+              $airport_iata = $airport->iata_code ?? '';
+            @endphp
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-ligh">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Apply for Leave
+                    Apply for Leave        {{$employee->name}} {{$airport_iata}}
+
                 </h5>
+{{--                {{dd($employee)}}--}}
+
+{{--                <span id="modal-employee-station" class="text-white-50"></span>--}}
+
                 <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn"
                         data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -100,9 +109,7 @@
                             <select name="leave_type_id" id="leave_type_id" class="input rounded h-25px select">
                                 <option value="">{{ __('Select Leave Type') }}</option>
                                 @foreach ($leavetypes as $leave)
-                                    <option value="{{ $leave->id }}">{{ $leave->title }} (<p
-                                            class="float-right pr-5">
-                                            {{ $leave->days }}</p>)</option>
+                                    <option value="{{ $leave->id }}">{{ $leave->title }} </option>
                                 @endforeach
                             </select>
                         </div>
@@ -118,13 +125,13 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             {{ Form::label('start_dates', __('Start Date'), ['class' => 'col-form-label pb-0']) }}
-                            {{ Form::text('start_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'start_dates']) }}
+                            {{ Form::text('start_dates', null, ['class' => 'input rounded h-25px datePicker-input', 'autocomplete' => 'off', 'id' => 'start_dates']) }}
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             {{ Form::label('end_dates', __('End Date'), ['class' => 'col-form-label pb-0']) }}
-                            {{ Form::text('end_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'end_dates']) }}
+                            {{ Form::text('end_dates', null, ['class' => 'input rounded h-25px  datePicker-input', 'autocomplete' => 'off', 'id' => 'end_dates']) }}
                         </div>
                     </div>
                 </div>
@@ -132,7 +139,7 @@
                     <div class="col-md-12">
                         <div class="form-group">
                             {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
-                            <input type="text" id="total_days_show" class="input rounded h-25px" readonly>
+                            <input type="text" id="total_days_show" name="total_leave_days" class="input rounded h-25px" readonly>
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -153,6 +160,7 @@
 
 <script>
     $(document).ready(function() {
+
         var leaveRequestTable;
 
         $(document).on('click','#requestLeaveTab',function(){
@@ -210,54 +218,87 @@
             }
         }, 100);
 
-        // Set current date for datepickers
-        var now = new Date();
-        var month = (now.getMonth() + 1);
-        var day = now.getDate();
-        if (month < 10) month = "0" + month;
-        if (day < 10) day = "0" + day;
-        var today = now.getFullYear() + '-' + month + '-' + day;
-        $('.current_date').val(today);
 
-        // Initialize datetimepicker
-        $('.datetimepicker-input').datetimepicker({
-            format: 'Y-m-d', // Format adjusted for the datetimepicker library
-            timepicker:false,
-            onSelectDate: function(current_date) {
-                if ($(this).attr('id') === "start_dates") {
-                    $("#end_dates").datetimepicker("option", "minDate", current_date);
-                    calculateTotalDays();
-                } else if ($(this).attr('id') === "end_dates") {
-                    calculateTotalDays();
-                }
-            }
-        });
+        // // // Initialize datetimepicker
+        // $('.datePicker-input').datetimepicker({
+        //     format: 'Y-m-d', // Format adjusted for the datetimepicker library
+        //     timepicker:false,
+        //    }
+        // });
 
-        $('#start_dates').val(today); // Set start date to today's date
+        // $('#start_dates').val(today);
 
         // Calculate total days function
-        function calculateTotalDays() {
-            var startDate = $('#start_dates').val();
-            var endDate = $('#end_dates').val();
+        {{--function calculateTotalDays() {--}}
+        {{--    let startDate = $('#start_dates').val();--}}
+        {{--    let endDate = $('#end_dates').val();--}}
 
-            if (startDate && endDate) {
-                var start = new Date(startDate);
-                var end = new Date(endDate);
+        {{--    if (startDate && endDate) {--}}
+        {{--        $.ajax({--}}
+        {{--            url: '/calculate-total-days',--}}
+        {{--            type: 'POST',--}}
+        {{--            data: {--}}
+        {{--                start_date: startDate,--}}
+        {{--                end_date: endDate,--}}
+        {{--                staff_id = "{{ $edit_user_id }}",--}}
+        {{--                _token: $('meta[name="csrf-token"]').attr('content')--}}
+        {{--            },--}}
+        {{--            success: function(response) {--}}
+        {{--                $('#total_days_show').val(response.total_days);--}}
+        {{--            },--}}
+        {{--            error: function(xhr) {--}}
+        {{--                $('#total_days_show').val('');--}}
+        {{--            }--}}
+        {{--        });--}}
+        {{--    }--}}
+        {{--}--}}
 
-                if (!isNaN(start) && !isNaN(end) && end >= start) {
-                    var timeDiff = end - start;
-                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
-                    $('#total_days_show').val(daysDiff);
-                } else {
-                    $('#total_days_show').val(''); // Reset if invalid dates
-                }
-            } else {
-                $('#total_days_show').val(''); // Reset if dates are not filled
-            }
-        }
 
         // Trigger total days calculation when dates change
-        $('#start_dates, #end_dates').on('change', calculateTotalDays);
+        // $('#start_dates, #end_dates').on('change', calculateTotalDays);
     });
 </script>
 
+<script>
+    $(document).ready(function() {
+        // Initialize datetimepicker
+        $('.datePicker-input').datetimepicker({
+            format: 'Y-m-d',
+            timepicker: false,
+            onSelectDate: function() {
+                calculateTotalDays(); // Run function when a date is selected
+            }
+        });
+
+        // // Also recalculate if inputs are manually changed
+        // $('#start_dates, #end_dates').on('change', function() {
+        //     calculateTotalDays();
+        // });
+
+        function calculateTotalDays() {
+            let startDate = $('#start_dates').val();
+            let endDate = $('#end_dates').val();
+
+            if (startDate && endDate) {
+                $.ajax({
+                    url: '/calculate-total-days',
+                    type: 'POST',
+                    data: {
+                        start_date: startDate,
+                        end_date: endDate,
+                        staff_id: "{{ $edit_user_id }}",
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        $('#total_days_show').val(response.total_days);
+                    },
+                    error: function(xhr) {
+                        $('#total_days_show').val('');
+                    }
+                });
+            }
+        }
+    });
+
+
+</script>

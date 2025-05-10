@@ -624,37 +624,47 @@
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
-            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-                [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171
+            <div class="min-h-100px fs-8 m-3 mb-2">
+            @forelse($flight_messages->where('message_type','LIR') as $message)
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+            @empty
+                <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
+            @endforelse
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_8">
-            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-                [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171
+            <div class="min-h-100px fs-8 m-3 mb-2">
+                @forelse($flight_messages->where('message_type','LDS') as $message)
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        <pre class="bg-transparent fs-8">{!! $message['message'] !!}</pre>
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 lds-body p-3 mb-2">No LDS data available</div>
+                @endforelse
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_9">
@@ -675,20 +685,25 @@
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_10">
-            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-                [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171
+            <div class="min-h-100px fs-8 m-3 mb-2">
+                @forelse($flight_messages->where('message_type','CPM') as $message)
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 cpm-body p-3 mb-2">No CPM data available</div>
+                @endforelse
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_11">
@@ -2660,13 +2675,19 @@
         $(document).on('click', '#loadFlightCommsSOD', function(e) {
             e.preventDefault();
             var flight_id = getQueryParam('flight_id');
+            var urlParams = new URLSearchParams(window.location.search);
+            var date = urlParams.get('date');
+            var airport_id = $('#flight_airport_id').val();
+
 
             let url = 'flight-comm/get_sod_form'; // Update this to your correct route.
             $.ajax({
                 url: url,
                 type: 'GET',
                 data: {
-                    flight_id: flight_id
+                    flight_id: flight_id,
+                    'airport_id': airport_id,
+                    'date': date
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
