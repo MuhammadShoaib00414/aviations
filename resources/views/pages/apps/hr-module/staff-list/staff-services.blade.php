@@ -166,7 +166,7 @@
                     }
                 });
             });
-            initializeAirlineServiceTable();
+            // initializeAirlineServiceTable();
         });
         let isEditMode = false;
 
@@ -180,10 +180,12 @@
             // Initialize or reinitialize the DataTable when toggling mode
             initializeAirlineServiceTable(isEditMode);
         });
-        
-        $(document).on('click', '#services', function () {
-            // alert('as');
-            initializeLicenseApprovalDataTable();
+
+
+        var Airline_Service_tables;
+
+        $(document).on('click', '#serviceTab', function () {
+            initializeAirlineServiceTable();
         });
 
         function initializeAirlineServiceTable() {

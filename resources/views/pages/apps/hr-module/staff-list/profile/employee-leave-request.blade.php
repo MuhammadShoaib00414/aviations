@@ -1565,8 +1565,11 @@
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    alert(response.message || 'Leave approved successfully.');
-                    $('#your-datatable-id').DataTable().ajax.reload(); // Reload your table if needed
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        pendingLeaveTable.ajax.reload();
+                        allLeaveTable.ajax.reload();
+                    }
                 },
                 error: function (xhr) {
                     alert('Something went wrong. Please try again.');

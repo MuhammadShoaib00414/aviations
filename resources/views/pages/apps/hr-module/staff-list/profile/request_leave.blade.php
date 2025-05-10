@@ -82,11 +82,13 @@
         {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
         <div class="modal-content bg-light">
             @php
-            
+              $airport = \App\Models\HRM\Airport::where('id', $employee->airport_id)->select('iata_code')->first();
+              $airport_iata = $airport->iata_code ?? '';
+            @endphp
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-ligh">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Apply for Leave        {{$employee->name}}
+                    Apply for Leave        {{$employee->name}} {{$airport_iata}}
 
                 </h5>
 {{--                {{dd($employee)}}--}}
