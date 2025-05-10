@@ -13,7 +13,7 @@
                 position: absolute;
                 top: 25px;
                 left: 0;
-                width: 14px;
+                width: 12px;
                 height: 3px;
                 background: #bed7ff;
             }
@@ -51,6 +51,7 @@
             #treeRoot>.tree-node::before {
                 content: none;
             }
+
             #treeRoot>.tree-node::after {
                 content: none;
             }
@@ -84,6 +85,30 @@
                 border: 1px solid #9e9e9e;
                 box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
             }
+
+            .color-dot {
+                cursor: pointer;
+                border: 2px solid #fff;
+                box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+                transition: transform 0.2s;
+            }
+
+            .color-dot:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+            }
+
+            .color-dot-text {
+                cursor: pointer;
+                border: 2px solid #fff;
+                box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+                transition: transform 0.2s;
+            }
+
+            .color-dot-text:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -102,13 +127,7 @@
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
-    <div class="add-button  col-11  col-lg-2 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewModule">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Module
-        </button>
-    </div>
+
     <div class="navigation mt-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
             <li class="nav-item-inner px-0" role="presentation">
@@ -131,7 +150,16 @@
         <div class="tab-pane fade show active tableStandard" id="modulesList" role="tabpanel"
             aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col-sm-12 mt-1 ">
+                <div class="col">
+                    <div class="add-button mt-1 text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                            data-bs-target="#addNewModule">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add New Module
+                        </button>
+                    </div>
+                </div>
+                <div class="col-sm-6 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -178,11 +206,161 @@
         </div>
         <!-- ------------services tab----------- -->
         <div class="tab-pane fade tableStandard" id="modulesMap" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="newModuleBtn">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-3" id="newModuleBtn">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Add New Module
             </button>
-            <ul class="tree-container" id="treeRoot"></ul>
+            <div class="row">
+                <div class="col-5">
+                    <ul class="tree-container" id="treeRoot"></ul>
+                </div>
+                <div class="col">
+                    <!-- Settings Icon (Fixed Button) -->
+                    <div id="settingsToggleBtn"
+                        class="position-fixed top-50 end-0 translate-middle-y bg-dark text-white p-2 rounded-start shadow"
+                        style="cursor:pointer; z-index: 1050;">
+                        <i class="fa fa-cog fa-lg"></i>
+                    </div>
+
+                    <!-- Right Sidebar -->
+                    <div id="settingsSidebar" class="position-fixed top-0 end-0 h-100 bg-light shadow-lg p-4"
+                        style="width: 300px; transform: translateX(100%); transition: transform 0.3s ease; z-index: 1049;">
+                        <!-- Sidebar Options Panel -->
+                        <button class="btn-close position-absolute top-0 end-0 m-3" id="closeSidebar"></button>
+
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0">Sidebar Options</h6>
+                                <button class="btn btn-dark btn-sm rounded-pill px-3" id="restoreDefault">Restore
+                                    Default</button>
+                            </div>
+
+                            <div class="border p-3 rounded shadow-sm">
+                                <p class="text-primary text-center fw-semibold mb-2">Choose Background Color</p>
+
+                                <!-- Preset Color Circles -->
+                                <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                                    <!-- First Row -->
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
+                                        data-color="#0d6efd"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
+                                        data-color="#6c757d"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
+                                        data-color="#198754"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
+                                        data-color="#ffc107"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
+                                        data-color="#dc3545"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
+                                        data-color="#f8f9fa"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
+                                        data-color="#212529"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
+                                        style="background-color: #6f42c1;" data-color="#6f42c1"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #343a40;" data-color="#343a40"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #495057;" data-color="#495057"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #adb5bd;" data-color="#adb5bd"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #ffffff; border: 1px solid #ccc;"
+                                        data-color="#ffffff"></span>
+                                </div>
+
+                                <!-- Custom Color Picker -->
+                                <div class="text-center mt-3">
+                                    <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
+                                    <div class="d-flex justify-content-center mb-3">
+                                        <input type="color" id="customColor"
+                                            class="form-control form-control-color rounded-circle border h-30px w-30px"
+                                            value="#ffffff"
+                                            title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border p-3 rounded shadow-sm mt-3">
+                                <p class="text-primary text-center fw-semibold mb-2">Choose Text Color</p>
+
+                                <!-- Preset Color Circles -->
+                                <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                                    <!-- First Row -->
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
+                                        data-color="#0d6efd"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
+                                        data-color="#6c757d"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
+                                        data-color="#198754"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
+                                        data-color="#ffc107"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
+                                        data-color="#dc3545"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
+                                        data-color="#f8f9fa"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
+                                        data-color="#212529"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
+                                        style="background-color: #6f42c1;" data-color="#6f42c1"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #343a40;" data-color="#343a40"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #495057;" data-color="#495057"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #adb5bd;" data-color="#adb5bd"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #ffffff; border: 1px solid #ccc;"
+                                        data-color="#ffffff"></span>
+                                </div>
+
+                                <!-- Custom Color Picker -->
+                                <div class="text-center mt-3">
+                                    <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
+                                    <div class="d-flex justify-content-center mb-3">
+                                        <input type="color" id="customTextColor"
+                                            class="form-control form-control-color rounded-circle border h-30px w-30px"
+                                            value="#ffffff"
+                                            title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
         </div>
     </div>
     <div class="modal fade" id="addNewModule" tabindex="-1" role="dialog" aria-hidden="true">
@@ -532,7 +710,8 @@
 
                 const node = $('<li class="tree-node p-3 cursor-move position-relative"></li>');
 
-                const wrapper = $('<div style="display: inline-flex; align-items: center;" class="p-2 shadow-sm"></div>');
+                const wrapper = $(
+                    '<div style="display: inline-flex; align-items: center;" class="p-2 shadow-sm bg-light"></div>');
                 const toggleIcon = $('<span class="toggle-icon me-2" style="cursor:pointer;">&#9654;</span>');
                 toggleIcon.hide(); // Initially hidden
 
@@ -594,10 +773,10 @@
                     </div>
                     <div class="col-sm-5 d-flex align-items-center">
                         <label class="w-50px mb-0">Icon</label>
-<div class="input-group w-200px">
-    <input type="text" readonly class="icon-input input rounded bg-light cursor-pointer w-100px" placeholder="Choose icon" />
-    <button type="button" class="btn btn-sm btn-secondary icon-picker-btn ms-1">🔍</button>
-</div>
+                    <div class="input-group w-200px">
+                        <input type="text" readonly class="icon-input input rounded bg-light cursor-pointer w-100px" placeholder="Choose icon" />
+                        <button type="button" class="btn btn-sm btn-secondary icon-picker-btn ms-1">🔍</button>
+                    </div>
 
                     </div>
                 </div>
@@ -743,6 +922,44 @@
                 $('.close-icon-picker').on('click', function() {
                     bootstrap.Modal.getInstance(document.getElementById('iconPickerModal')).hide();
 
+                });
+
+            });
+            $(document).ready(function() {
+                // Apply preset color
+                $('.color-dot').on('click', function() {
+                    const color = $(this).data('color');
+                    $('body').css('background-color', color);
+                });
+
+                // Custom color picker
+                $('#customColor').on('input', function() {
+                    $('body').css('background-color', $(this).val());
+                });
+
+                // Restore Default
+                $('#restoreDefault').on('click', function() {
+                    $('body').css('background-color', '#ffffff'); // or any default
+                    $('body').css('color', '#00000'); // or any default
+                });
+                // Apply preset color
+                $('.color-dot-text').on('click', function() {
+                    const color = $(this).data('color');
+                    $('body').css('color', color);
+                });
+
+                // Custom color picker
+                $('#customTextColor').on('input', function() {
+                    $('body').css('color', $(this).val());
+                });
+                // Toggle sidebar open/close
+                $('#settingsToggleBtn').on('click', function() {
+                    $('#settingsSidebar').css('transform', function(i, current) {
+                        return current === 'translateX(0%)' ? 'translateX(100%)' : 'translateX(0%)';
+                    });
+                });
+                $('#closeSidebar').on('click', function() {
+                    $('#settingsSidebar').css('transform', 'translateX(100%)');
                 });
 
             });

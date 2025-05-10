@@ -136,7 +136,7 @@
                 $.fn.datetimepicker.initialized = true;
             }
         }
-
+        initDatePicker()
         // Initialize select2 for airport dropdown
         function initSelect2() {
             if (!$.fn.select2.expirySummaryInitialized) {
@@ -150,8 +150,23 @@
                 });
                 $.fn.select2.expirySummaryInitialized = true;
             }
-        }
 
+            $("#exp_department_id").select2({
+                minimumResultsForSearch: Infinity,
+                maximumSelectionLength: 2,
+                placeholder: 'Select Department',
+                dropdownAutoWidth: true,
+
+            });
+            $("#position_id").select2({
+                minimumResultsForSearch: Infinity,
+                maximumSelectionLength: 2,
+                placeholder: 'Select Position',
+                dropdownAutoWidth: true,
+
+            });
+        }
+        initSelect2();
         // Format options with minimized spacing
         function formatOption(option) {
             if (!option.id) return option.text;
@@ -308,6 +323,10 @@
                 pageLength: 50,
                 lengthMenu: [10, 25, 50, 100, 500],
                 // deferRender: true,
+                fixedHeader: true,
+                fixedColumns: {
+                    leftColumns: 4,
+                },
                 scrollX: true,
                 order: [
                     [1, 'asc']
@@ -345,10 +364,10 @@
 
 
 
+
         // Initialize components when tab is activated
         // $(document).on('click', 'a[href="#Expiry-Summary-Report"]', function() {
         //     setTimeout(function() {
-        //         initSelect2();
         //         initDatePicker();
 
         //         if (!expirySummaryDataTableInitialized) {

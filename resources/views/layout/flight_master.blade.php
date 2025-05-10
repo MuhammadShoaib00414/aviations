@@ -3,7 +3,9 @@
 
 <head>
     <base href="" />
-    <title>@yield('title') - {{ config('app.name', 'Laravel') }}</title>
+    <title>@yield('title') 
+        {{-- - {{ config('app.name', 'Laravel') }} --}}
+    </title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta charset="utf-8" />
     <meta name="description" content="" />
@@ -59,7 +61,7 @@
         var baseUrl = "{{ url('/') }}";
     </script>
     {{-- {!! includeFavicon() !!} --}}
-    <link rel="icon" href="{{image('logo/logo-2.png')}}" />
+    <link rel="icon" href="{{image('logo/favicon.png')}}" sizes="32x32" />
     {!! includeFonts() !!}
     @foreach (getGlobalAssets('css') as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
