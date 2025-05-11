@@ -156,9 +156,9 @@
                         <label class="mb-0 w-60px ms-2">Type</label>
                         <div class="input-group">
                             <select class="input rounded h-25px type" id="type" name="type">
+                                <option value="all">All</option>
                                 <option value="departure_airport_id"> Departure </option>
                                 <option value="arrival_airport_id"> Arrival </option>
-                                <option value="all"> All </option>
                             </select>
                         </div>
                     </div>
