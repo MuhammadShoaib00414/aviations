@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\FlightPositionController;
 
+//For APIs
+use App\Http\Controllers\Api\V1\AuthController;
+//
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -25,6 +29,9 @@ Route::get('/sync-aircraft-data', [FlightPositionController::class, 'syncFromRem
 
 Route::get('/sync-flight-position', [FlightPositionController::class, 'syncFlightPosition']);
 
+Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
+    Route::post('login', [AuthController::class, 'login']);
+});
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
