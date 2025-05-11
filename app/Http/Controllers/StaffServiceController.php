@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Sla;
 use App\Models\HRM\Employee;
 use App\Models\StaffAirport;
 use Illuminate\Http\Request;
-
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
@@ -167,7 +167,7 @@ class StaffServiceController extends Controller
         $editMode = $request->input('editMode');
         $employee = Employee::where('user_id', auth()->id())->firstOrFail();
         $employeeId = $employee->id;
-
+        $allSlas = Sla::all();
         $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC', 'SECS', 'ASVC', 'SECG', 'ACCS'];
         $orderByCase = "CASE ";
         foreach ($selectedServices as $index => $abbr) {
@@ -216,17 +216,33 @@ class StaffServiceController extends Controller
                         'picture' => null,
                         'rowspan' => 0,
                     ];
-
                     foreach ($services as $service) {
-                        $assigned = $staffSlas->contains(function ($sla) use ($airline, $airport, $service) {
+                        // Check if this service is defined in the master SLA table
+                        $isValidInSla = $allSlas->contains(function ($sla) use ($airline, $airport, $service) {
                             return $sla->airline_id == $airline->id &&
-                                $sla->airport_id == $airport->id &&
-                                $sla->service_id == $service->id;
+                                   $sla->airport_id == $airport->id &&
+                                   $sla->service_id == $service->id;
                         });
-
+                    
+                        // Check if staff is assigned this valid SLA
+                        $assigned = $isValidInSla && $staffSlas->contains(function ($sla) use ($airline, $airport, $service) {
+                            return $sla->airline_id == $airline->id &&
+                                   $sla->airport_id == $airport->id &&
+                                   $sla->service_id == $service->id;
+                        });
+                    
                         $row['service_' . $service->id] = $assigned;
+                        $row['editable_' . $service->id] = $isValidInSla;
+                    
+                        // // 🔍 Debug logging
+                        // \Log::debug('SLA Check', [
+                        //     'airline_id' => $airline->id,
+                        //     'airport_id' => $airport->id,
+                        //     'service_id' => $service->id,
+                        //     'is_valid_in_sla' => $isValidInSla,
+                        //     'assigned' => $assigned,
+                        // ]);
                     }
-
                     $validRows[] = $row;
                 }
 

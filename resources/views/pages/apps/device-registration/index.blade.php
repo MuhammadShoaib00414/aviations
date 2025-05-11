@@ -15,14 +15,14 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab"
+            <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab" id="tab-registered"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
                 tabindex="-1">Registered Devices
                 <span class="underline"></span>
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="airline_info"
+            <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="tab-pending"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 tabindex="-1">
                 Pending Devices
@@ -30,7 +30,7 @@
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#TemporaryDevices" data-bs-toggle="tab" id="airline_info"
+            <a role="tab" aria-selected="false" href="#TemporaryDevices" data-bs-toggle="tab" id="tab-temp"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 tabindex="-1">
                 Temporary Registered
@@ -38,7 +38,7 @@
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#RejectedDevices" data-bs-toggle="tab" id="airline_info"
+            <a role="tab" aria-selected="false" href="#RejectedDevices" data-bs-toggle="tab" id="tab-rejected"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 tabindex="-1">
                 Rejected Devices
@@ -89,9 +89,10 @@
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -148,9 +149,10 @@
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
@@ -209,6 +211,7 @@
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -265,10 +268,11 @@
                     <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
@@ -430,11 +434,56 @@
     </div>
     @push('scripts')
         <script>
-            $(window).on('load', function() {
+            let initializedTabs = {
+                registered: false,
+                pending: false,
+                temporary: false,
+                rejected: false
+            };
+
+            // Run the default one immediately on page load
+            $(document).ready(function() {
+                initializeDevicesTable(); // default
+                initializedTabs.registered = true;
+            });
+
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+                const target = $(e.target).attr('href');
+
+                switch (target) {
+                    case '#RegisteredDevices':
+                        if (!initializedTabs.registered) {
+                            initializeDevicesTable();
+                            initializedTabs.registered = true;
+                        }
+                        break;
+                    case '#PendingDevices':
+                        if (!initializedTabs.pending) {
+                            initializePendingDevicesTable();
+                            initializedTabs.pending = true;
+                        }
+                        break;
+                    case '#TemporaryDevices':
+                        if (!initializedTabs.temporary) {
+                            initializetemporaryDevicesTable();
+                            initializedTabs.temporary = true;
+                        }
+                        break;
+                    case '#RejectedDevices':
+                        if (!initializedTabs.rejected) {
+                            initializerejectedDevicesTable();
+                            initializedTabs.rejected = true;
+                        }
+                        break;
+                }
+            });
+            // $(window).on('load', function() {
+            function initializeDevicesTable() {
+
                 devicesTable = $('#devicesTable').DataTable({
                     ajax: '/user-devices?status=approved',
                     processing: true,
-                    serverSide:false,
+                    serverSide: false,
                     searching: true,
                     paging: true,
                     pageLength: 500,
@@ -498,17 +547,20 @@
                             data: 'user_name'
                         },
                         {
-                            data: 'device_name'
-                        },
-                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
                         },
+                        {
+                            data: 'airport'
+                        },
                         // {
                         //     data: 'device_fingerprint'
                         // },
+                        {
+                            data: 'device_name'
+                        },
                         {
                             data: 'device_type'
                         },
@@ -556,10 +608,17 @@
                 $('.copyToClipboard1').on('click', function() {
                     devicesTable.button('.buttons-copy').trigger();
                 });
+
+            }
+
+
+            function initializePendingDevicesTable() {
+
+
                 pendingDevicesTable = $('#pendingDevicesTable').DataTable({
                     ajax: '/user-devices?status=pending',
                     processing: true,
-                    serverSide:false,
+                    serverSide: false,
                     searching: true,
                     paging: true,
                     pageLength: 500,
@@ -623,13 +682,16 @@
                             data: 'user_name'
                         },
                         {
-                            data: 'device_name'
-                        },
-                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
+                        },
+                        {
+                            data: 'airport'
+                        },
+                        {
+                            data: 'device_name'
                         },
                         // {
                         //     data: 'device_fingerprint'
@@ -670,10 +732,14 @@
                 $('.copyToClipboard2').on('click', function() {
                     pendingDevicesTable.button('.buttons-copy').trigger();
                 });
+            }
+
+            function initializetemporaryDevicesTable() {
+
                 temporaryDevicesTable = $('#temporaryDevicesTable').DataTable({
                     ajax: '/user-devices?status=temporary',
                     processing: true,
-                    serverSide:false,
+                    serverSide: false,
                     searching: true,
                     paging: true,
                     pageLength: 500,
@@ -737,13 +803,16 @@
                             data: 'user_name'
                         },
                         {
-                            data: 'device_name'
-                        },
-                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
+                        },
+                        {
+                            data: 'airport'
+                        },
+                        {
+                            data: 'device_name'
                         },
                         // {
                         //     data: 'device_fingerprint'
@@ -787,10 +856,14 @@
                 $('.copyToClipboard3').on('click', function() {
                     temporaryDevicesTable.button('.buttons-copy').trigger();
                 });
+            }
+
+            function initializerejectedDevicesTable() {
+
                 rejectedDevicesTable = $('#rejectedDevicesTable').DataTable({
                     ajax: '/user-devices?status=rejected',
                     processing: true,
-                    serverSide:false,
+                    serverSide: false,
                     searching: true,
                     paging: true,
                     pageLength: 500,
@@ -854,13 +927,16 @@
                             data: 'user_name'
                         },
                         {
-                            data: 'device_name'
-                        },
-                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
+                        },
+                        {
+                            data: 'airport'
+                        },
+                        {
+                            data: 'device_name'
                         },
                         // {
                         //     data: 'device_fingerprint'
@@ -899,7 +975,9 @@
                 $('.copyToClipboard4').on('click', function() {
                     rejectedDevicesTable.button('.buttons-copy').trigger();
                 });
-            });
+            }
+            // });
+
             $(document).on('click', '.restoreBtn', function() {
                 let id = $(this).data('id');
 

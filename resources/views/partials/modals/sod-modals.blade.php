@@ -283,9 +283,8 @@
 
 
                         <tr class="bgLightYellow ">
-                            <td class="fw-bold text-center fs-6"
-                                style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"><span
-                                    class="label font-sm {{ $flight->abbr }} rounded px-1 text-light fw-normal fs-9">
+                            <td class="fw-bold  d-flex justify-content-center fs-6"><span
+                                    class="label font-sm {{ $flight->abbr }} rounded p-1 h-15px text-center text-light w-55px d-block fw-normal fs-9" style="line-height: 1.55">
                                     {{$flight->abbr}}</span>
                             </td>
                             <td class="fw-bold text-center fs-6"

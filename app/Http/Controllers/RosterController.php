@@ -534,7 +534,7 @@ class RosterController extends Controller
                 'airline' => optional($roster->airline)->iata && optional($roster->airline)->icao
                     ? optional($roster->airline)->iata . ' | ' . optional($roster->airline)->icao
                     : '-',
-                'service' => $roster->servicesairline->abbr ?? '-',
+                'service' => $roster->sla->abbr ?? $roster->servicesairline->abbr ?? '-',
                 'note' => $roster->remark ?? '-',
                 'time_in' => $roster->time_in ? date('Y-M-d H:i', strtotime($roster->time_in)) : '-',
                 'actual_time_in' => $roster->actual_time_in ? date('Y-M-d H:i', strtotime($roster->actual_time_in)) : '-',
@@ -1669,7 +1669,7 @@ class RosterController extends Controller
                       ->where('service_id', $serviceId)
                       ->first();
                     //   dd($sla,$request->airport_id,$serviceId);
-            
+
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
                 'condition_id' => $request->condition_id[$index],
