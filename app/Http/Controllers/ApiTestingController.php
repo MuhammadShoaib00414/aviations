@@ -5,14 +5,55 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Models\Admin\IMAPMsgs;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class ApiTestingController extends Controller
 {
 
     public function imapMessageParse()
     {
-        $new_message = \App\Models\Admin\IMAPMsgs::where('id',10807)->first();
-        createFlightSchedule($new_message);
+        // $new_message = \App\Models\Admin\IMAPMsgs::where('id',10807)->first();
+        // createFlightSchedule($new_message);
+        
+
+        $message_body = "MVT
+TU744/09.TSITD.DJE
+ED090800";
+    $message_id = 1;
+    $message_source = "Test";
+        if($message_body) {
+                $message_type       = IMAPMsgs::getMsgType($message_body);
+                if(empty($message_type)) {
+                    $message_type       = Str::before($message_body, "\n");
+                }
+                $exist = IMAPMsgs::where(['message' => $message_body])->first();
+                if (empty($exist)) {
+                    $new_message = IMAPMsgs::create([
+                        'message_type'      => trim($message_type),
+                        'message_no'        => $message_id,
+                        'message'           => utf8_encode($message_body),
+                        'source'            => $message_source,
+                        'subject'           => $message_subject??"Subject",
+                        'attachment'        => "",
+                        'received_datetime' => $message_received??"2025-04-29",
+                        'created_at'        => Carbon::now()->toDateTimeString(),
+                        'updated_at'        => Carbon::now()->toDateTimeString(),
+                        'is_manual'         => 1
+                    ]);
+                    /*
+                     * ==========================================
+                     * Creating Flight Schedule for new Message
+                     * ==========================================
+                     * */
+                    createFlightSchedule($new_message);
+                }else{
+                    dd($exist);
+                    dd("Message# {$message_id} skipped with type {$message_type} since it's a duplicate record.");
+                }
+            }
+
     }
 
     public function flightAware($flightId)

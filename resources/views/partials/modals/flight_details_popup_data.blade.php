@@ -17,7 +17,7 @@
                                         </p>
                                     </div>
                                     <a style="padding-left:7px;font-size: 13px;margin-top:0.4rem" href="#" id="aircraft-reg">
-                                        {{ $flight_details['aircraft']['name'] }} ({{ $flight_details['aircraftType']['icao'] }})
+                                        {{ $flight_details['aircraft_aircraft_gate'] }}
 
                                     </a>
                                 </div>
