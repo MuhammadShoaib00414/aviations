@@ -33,9 +33,13 @@ Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
     Route::post('login', [AuthController::class, 'login']);
 });
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group(function () {
+    Route::post('logout',        [AuthController::class, 'logout']);
+ });
+
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
 
 Route::get('/flight-watch/airline-filter-changer', [FlightWatchController::class, 'airlineFilterChange'])->name('flight-watch.airlineFilterChange');
 
