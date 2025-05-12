@@ -1205,6 +1205,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             //Admin Flight Numbers Begin
+            Route::get('/admin/flight-numbers/Data/Entry', [FlightNumberDataController::class, 'updateNullDirectionDistance']);
             Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('can:Flight Numbers View');
 
             //Admin Flight Numbers End
