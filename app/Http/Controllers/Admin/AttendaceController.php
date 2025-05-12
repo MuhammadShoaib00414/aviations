@@ -7,6 +7,8 @@ use App\Models\Admin\Airport;
 use App\Models\ClientConfiguration;
 use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\Employee;
+use App\Models\UserDevice;
+use App\Services\DeviceFingerprintService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +31,17 @@ class AttendaceController extends Controller
         $ip = $request->ip();
 
 //        $ip = '39.63.240.116';
+
+
+        $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
+        $fingerprint = $fingerprintdata['fingerprint'];
+        // Check if this fingerprint already exists for the current user
+        $existingDevice = UserDevice::where('user_id', auth()->id())
+            ->where('device_fingerprint', $fingerprint)
+            ->whereNull('deleted_at')
+            ->first();
+
+
 
 
         $config = ClientConfiguration::first();
@@ -69,6 +82,7 @@ class AttendaceController extends Controller
 
         $time_in = Carbon::parse($request->time_in)->format('H:i');
         $date = now()->format('Y-m-d');
+
 
 
 
@@ -133,6 +147,17 @@ class AttendaceController extends Controller
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
+
+        $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
+        $fingerprint = $fingerprintdata['fingerprint'];
+        // Check if this fingerprint already exists for the current user
+        $existingDevice = UserDevice::where('user_id', auth()->id())
+            ->where('device_fingerprint', $fingerprint)
+            ->whereNull('deleted_at')
+            ->first();
+
+        dd($existingDevice);
+
 
         $ip = $request->ip();
 

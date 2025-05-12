@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\HRM\Employee;
 use App\Models\Position;
 use App\Models\Admin\Sla;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ class LicenseApprovalController extends Controller
         $logo = ClientConfiguration::first();
 
         if ($request->ajax()) {
-            $data = LicenseApproval::all();  // No need to eager load relationships here
+            $data = LicenseApproval::orderBy('name', 'ASC')->get();
 
             return datatables()->of($data)
                 ->addIndexColumn()
@@ -32,6 +33,11 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+
+                ->addColumn('type', function($row) {
+                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                })
+
                 ->addColumn('airport_name', function($row) {
                     $airportIds = $row->airport_ids; // Already an array, no need for json_decode()
 
@@ -51,7 +57,25 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+                ->addColumn('created_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
 
+                ->addColumn('updated_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->updated_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->rawColumns(['action', 'created_by', 'updated_by'])
                 ->make(true);
         }
 
@@ -90,6 +114,7 @@ class LicenseApprovalController extends Controller
             $licenseApproval->require_service = $request->isServiceRequired ? true : false;
             $licenseApproval->service_id = json_encode($request->service_id);
             $licenseApproval->notification = $request->notification ? true : false;
+            $licenseApproval->created_by = auth()->user()->id;
             $licenseApproval->save();
 
             return redirect()->back()->with('success', 'License successfully created');
@@ -147,6 +172,7 @@ class LicenseApprovalController extends Controller
             $license_approval->require_service = $request->isServiceRequired ? true : false;
             $license_approval->service_id = json_encode($request->service_id);
             $license_approval->notification = $request->notification ?? false;
+            $license_approval->updated_by = auth()->user()->id;
             $license_approval->save();
 
              return redirect()->back()->with('success', 'License updated successfully');
@@ -163,6 +189,8 @@ class LicenseApprovalController extends Controller
         $license_approval = LicenseApproval::findOrFail($id);
         $license_approval->delete();
         return redirect()->back()->with('success', 'License approval deleted successfully');
+
+//        return redirect()->back()->with('success', 'License approval deleted successfully');
     }
 
     // Show airline Table Data
@@ -192,6 +220,28 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+                ->addColumn('type', function($row) {
+                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                })
+                ->addColumn('created_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->addColumn('updated_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->updated_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->rawColumns(['action', 'created_by', 'updated_by'])
                 ->make(true);
 
         }
@@ -240,6 +290,28 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+                ->addColumn('type', function($row) {
+                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                })
+                ->addColumn('created_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->addColumn('updated_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->updated_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->rawColumns(['action', 'created_by', 'updated_by'])
                 ->make(true);
         }
         return view('pages.apps.license-approval.index');
@@ -271,6 +343,28 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+                ->addColumn('type', function($row) {
+                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                })
+                ->addColumn('created_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->addColumn('updated_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->updated_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->rawColumns(['action', 'created_by', 'updated_by'])
                 ->make(true);
 
         }
@@ -301,6 +395,28 @@ class LicenseApprovalController extends Controller
                         return '-';
                     }
                 })
+                ->addColumn('type', function($row) {
+                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                })
+                ->addColumn('created_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->addColumn('updated_by', function($row) {
+                    $emp = \App\Models\Employee::where('user_id', $row->updated_by)->select('id','name')->first();
+                    if ($emp) {
+                        $url = route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]);
+                        return '<a href="' . $url . '" target="_blank">' . e($emp->name) . '</a>';
+                    }
+                    return '-';
+                })
+
+                ->rawColumns(['action', 'created_by', 'updated_by'])
                 ->make(true);
         }
         return view('pages.apps.license-approval.index');

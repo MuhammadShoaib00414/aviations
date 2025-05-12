@@ -116,6 +116,8 @@
                                 <th class="text-center align-middle text-nowrap px-5">Position</th>
                                 <th class="text-center align-middle text-nowrap px-5">Service</th>
                                 <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                                <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                                <th class="text-center align-middle text-nowrap px-5">Updated By</th>
                                 <th class="text-center align-middle text-nowrap px-5">Action</th>
                             </tr>
                         </thead>
@@ -178,6 +180,8 @@
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -255,6 +259,8 @@
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -316,6 +322,8 @@
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -377,6 +385,8 @@
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -923,6 +933,14 @@
                                 }
                             }
                         },
+                        {
+                            "data": "created_by",
+                            "class": "text-nowrap"
+                        },
+                        {
+                            "data": "updated_by",
+                            "class": "text-nowrap"
+                        },
 
                         {
                             "data": null,
@@ -1104,6 +1122,15 @@
                                         return '<span class="badge badge-light-danger">No</span>';
                                     }
                                 }
+                            },
+
+                            {
+                                "data": "created_by",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "updated_by",
+                                "class": "text-nowrap"
                             },
 
                             {
@@ -1299,6 +1326,14 @@
                                     }
                                 }
                             },
+                            {
+                                "data": "created_by",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "updated_by",
+                                "class": "text-nowrap"
+                            },
 
                             {
                                 "data": null,
@@ -1374,6 +1409,9 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+
+                    scrollX: true,
+
                     initComplete: function() {
                         const $tableWrapper = $('#otherTypeTable').closest(
                             '.dataTables_wrapper');
@@ -1472,6 +1510,14 @@
                         },
 
                         {
+                            "data": "created_by",
+                            "class": "text-nowrap"
+                        },
+                        {
+                            "data": "updated_by",
+                            "class": "text-nowrap"
+                        },
+                        {
                             "data": null,
                             "class": "text-nowrap text-center",
                             "orderable": false,
@@ -1534,6 +1580,7 @@
                     serverSide: false,
                     searching: true,
                     enableExport: true,
+                    scrollX: true,
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
@@ -1622,6 +1669,14 @@
                                     '<span class="badge badge-light-success">Yes</span>' :
                                     '<span class="badge badge-light-danger">No</span>';
                             }
+                        },
+                        {
+                            "data": "created_by",
+                            "class": "text-nowrap"
+                        },
+                        {
+                            "data": "updated_by",
+                            "class": "text-nowrap"
                         },
                         {
                             "data": null,
