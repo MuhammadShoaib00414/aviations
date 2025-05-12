@@ -308,7 +308,7 @@ Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse
 //     return($flights);
 //     // echo "</pre>";
 // });
-
+Route::get('/logs', [App\Http\Controllers\LogViewerController::class, 'show'])->middleware('auth');
 Route::get('/updateflightsdata/{flightid}',[helpercontroller::class,'updateFlightInfo']);
 
 Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
