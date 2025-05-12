@@ -3082,7 +3082,17 @@ class StaffController extends Controller
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
         $airlines = Airline::select('id','name','iata','icao')->get();
-        $licenseApprovals  = LicenseApproval::select('id', 'name')->get();
+
+        // Get Attach License IDs against current Employee
+
+        $attachedLicenseIds = AttachLicense::where('employee_id', $id)
+            ->pluck('license_id')
+            ->toArray();
+
+        $licenseApprovals = LicenseApproval::select('id', 'name')
+            ->whereNotIn('id', $attachedLicenseIds)
+            ->orderBy('name')
+            ->get();
 
         $designations = Position::select('id', 'name')->get()->pluck('name', 'id');
 //        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
@@ -3447,8 +3457,12 @@ class StaffController extends Controller
     public function updateLastViewedReadSign(Request $request)
     {
         $readAndSign = ReadAndSign::find($request->read_id);
-        $readAndSign->viewed_at = now();
-        $readAndSign->save();
+        if($readAndSign){
+            $readAndSign->viewed_at = now();
+            $readAndSign->save();
+        }
+//        $readAndSign->viewed_at = now();
+//        $readAndSign->save();
     }
 
     public function updateSignReadSign(Request $request)
@@ -3481,10 +3495,10 @@ class StaffController extends Controller
 
         return datatables()->of($licenses)
             ->addIndexColumn()
-            ->editColumn('license.name', function ($row) {
+            ->editColumn('license_name', function ($row) {
                 return optional($row->license)->name ?? '-';
             })
-            ->editColumn('license.abbr', function ($row) {
+            ->editColumn('abbr', function ($row) {
                 return optional($row->license)->abbr ? strtoupper(optional($row->license)->abbr) : '-';
             })
             ->editColumn('doi', function ($row) {
@@ -3536,6 +3550,8 @@ class StaffController extends Controller
             ->rawColumns(['actions', 'upload', 'history']) // for HTML rendering
             ->make(true);
     }
+
+
 
 
     // Update Dex
@@ -3990,7 +4006,7 @@ class StaffController extends Controller
     // Total Roster Hours Report
     public function getTotalRosterHours(Request $request)
     {
-        dd($request->all());
+
 
         // Get the current authenticated user and their employee record
         $user_id = Auth::user();

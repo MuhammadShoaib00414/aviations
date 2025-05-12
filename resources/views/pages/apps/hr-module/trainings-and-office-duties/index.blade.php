@@ -116,8 +116,9 @@
                                     <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
                                     <th class="px-5 align-middle text-nowrap">RMKS</th>
                                     <th class="px-5 align-middle text-nowrap">Created at</th>
+                                    <th class="px-5 align-middle text-nowrap">Created by</th>
                                     <th class="px-5 align-middle text-nowrap">Updated at</th>
-
+                                    <th class="px-5 align-middle text-nowrap">Updated by</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -456,8 +457,16 @@
                                 name: 'created_at'
                             },
                             {
+                                data: 'created_by',
+                                name: 'created_by'
+                            },
+                            {
                                 data: 'updated_at',
                                 name: 'updated_at'
+                            },
+                            {
+                                data: 'updated_by',
+                                name: 'updated_by'
                             }
                         ],
                         drawCallback: function(settings) {

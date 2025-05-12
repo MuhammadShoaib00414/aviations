@@ -18,9 +18,99 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
+use Exception;
 
 class AnnouncementController extends Controller
 {
+
+    private function resizeAndSaveImage($sourcePath, $destinationPath, $width, $height, $quality = 70)
+    {
+        // Check if GD is available
+        if (!function_exists('imagecreatetruecolor')) {
+            throw new Exception("GD Library is not enabled!");
+        }
+
+        // Get image info
+        $imageInfo = getimagesize($sourcePath);
+        $mimeType = $imageInfo['mime'];
+
+        // Create image resource
+        switch ($mimeType) {
+            case 'image/jpeg':
+                $image = imagecreatefromjpeg($sourcePath);
+                break;
+            case 'image/png':
+                $image = imagecreatefrompng($sourcePath);
+                break;
+            case 'image/webp':
+                $image = imagecreatefromwebp($sourcePath);
+                break;
+            case 'image/gif':
+                $image = imagecreatefromgif($sourcePath);
+                break;
+            default:
+                throw new Exception("Unsupported image type: $mimeType");
+        }
+
+        $newImage = imagecreatetruecolor($width, $height);
+
+        if ($mimeType == 'image/png' || $mimeType == 'image/webp') {
+            imagecolortransparent($newImage, imagecolorallocatealpha($newImage, 0, 0, 0, 127));
+            imagealphablending($newImage, false);
+            imagesavealpha($newImage, true);
+        }
+
+        $originalWidth = imagesx($image);
+        $originalHeight = imagesy($image);
+
+        $originalAspect = $originalWidth / $originalHeight;
+        $newAspect = $width / $height;
+
+        if ($originalAspect >= $newAspect) {
+            $cropWidth = $originalHeight * $newAspect;
+            $cropHeight = $originalHeight;
+            $srcX = ($originalWidth - $cropWidth) / 2;
+            $srcY = 0;
+        } else {
+            $cropWidth = $originalWidth;
+            $cropHeight = $originalWidth / $newAspect;
+            $srcX = 0;
+            $srcY = ($originalHeight - $cropHeight) / 2;
+        }
+
+        imagecopyresampled(
+            $newImage,
+            $image,
+            0,
+            0,
+            $srcX,
+            $srcY,
+            $width,
+            $height,
+            $cropWidth,
+            $cropHeight
+        );
+
+        switch ($mimeType) {
+            case 'image/jpeg':
+                imagejpeg($newImage, $destinationPath, $quality);
+                break;
+            case 'image/png':
+                imagepng($newImage, $destinationPath, round(9 * $quality / 100));
+                break;
+            case 'image/webp':
+                imagewebp($newImage, $destinationPath, $quality);
+                break;
+            case 'image/gif':
+                imagegif($newImage, $destinationPath, $quality);
+                break;
+        }
+
+        imagedestroy($image);
+        imagedestroy($newImage);
+
+        return true;
+    }
 
     public function index()
     {
@@ -171,9 +261,10 @@ class AnnouncementController extends Controller
         $Validation = Validator::make($request->all(), [
             'title' => ['required', 'min:3', 'max:255'],
             'announcement' => ['required', 'min:3'],
+            'critical_announcement' => ['nullable', 'in:yes,no'],
             'department_id' => ['required', 'array'],
-            'thumbnail' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new ThumbnailImageDimensions(300, 300)],
-            'banner_image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new BannerImageDimensions(750, 800, 400)],
+            'thumbnail' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
+            'banner_image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
             'position_id' => ['required'],
             'station_id' => ['required'],
             'announcement_date' => ['required', 'date', 'after_or_equal:today'],
@@ -209,20 +300,30 @@ class AnnouncementController extends Controller
 
         $thumbnail = $request->thumbnail;
         $thumbnailext = $thumbnail->getClientOriginalExtension();
-        $ThumbnailImgName = '-' . time() . '.' . $thumbnailext;
-        $thumbnail->move(public_path() . '/announcementFiles/thumbnail', $ThumbnailImgName);
+        $ThumbnailImgName = time() . '.' . $thumbnailext;
+        $thumbnailPath = public_path('/announcementFiles/thumbnail/' . $ThumbnailImgName);
+
+
+
+        $this->resizeAndSaveImage($request->thumbnail->getRealPath(), $thumbnailPath, 300, 300, 80);
+
 
 
         $BannerImg = $request->banner_image;
         $Bannerext = $BannerImg->getClientOriginalExtension();
         $BannerImgName = time() . '.' . $Bannerext;
-        $BannerImg->move(public_path() . '/announcementFiles/banner', $BannerImgName);
+        $BannerImgPath = public_path('/announcementFiles/banner/' . $BannerImgName);
+
+
+        $this->resizeAndSaveImage($request->banner_image->getRealPath(), $BannerImgPath, 800, 400, 80);
+
 
 
 
         $announcement = new Announcement();
         $announcement->title = $request->title;
         $announcement->announcement = $request->announcement;
+        $announcement->critical_announcement = $request->critical_announcement ?? 'no';
         $announcement->thumbnail = $ThumbnailImgName;
         $announcement->banner_img = $BannerImgName;
         $announcement->departments_id = json_encode($request->department_id);
@@ -302,9 +403,10 @@ class AnnouncementController extends Controller
         $Validation = Validator::make($request->all(), [
             'title' => ['required', 'min:3', 'max:255'],
             'announcement' => ['required', 'min:3'],
+            'critical_announcement' => ['nullable', 'in:yes,no'],
             'department_id' => ['required', 'array'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new ThumbnailImageDimensions(200, 200)],
-            'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', new BannerImageDimensions(750, 800, 400)],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
+            'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
             'position_id' => ['required'],
             'station_id' => ['required'],
             'announcement_date' => ['required', 'date'],
@@ -340,6 +442,7 @@ class AnnouncementController extends Controller
 
         $announcement->title = $request->title;
         $announcement->announcement = $request->announcement;
+        $announcement->critical_announcement = $request->critical_announcement ?? 'no';
         $announcement->departments_id = json_encode($request->department_id);
         $announcement->position_id = json_encode($request->position_id);
         $announcement->station_id = json_encode($request->station_id);
@@ -349,18 +452,39 @@ class AnnouncementController extends Controller
         $announcement->updated_by_time = now()->format('Y-m-d');;
 
         if ($request->hasFile('thumbnail')) {
+            $oldThumbnailImage = $announcement->thumbnail;
+
+            if (File::exists(public_path("announcementFiles/thumbnail/" . $oldThumbnailImage))) {
+                File::delete(public_path("announcementFiles/thumbnail/" . $oldThumbnailImage));
+            }
+
+
+
             $thumbnail = $request->thumbnail;
             $ext = $thumbnail->getClientOriginalExtension();
             $ImageName = time() . '.' . $ext;
-            $thumbnail->move(public_path() . '/announcementFiles/thumbnail', $ImageName);
+            $thumbnailImgPath = public_path('/announcementFiles/thumbnail/' . $ImageName);
+
+            $this->resizeAndSaveImage($request->thumbnail->getRealPath(), $thumbnailImgPath, 300, 300, 80);
+
             $announcement->thumbnail = $ImageName;
         }
 
         if ($request->hasFile('banner_image')) {
+
+            $OldbannerImgName = $announcement->banner_img;
+
+            if (File::exists(public_path("announcementFiles/banner/" . $OldbannerImgName))) {
+                File::delete(public_path("announcementFiles/banner/" . $OldbannerImgName));
+            }
+
             $banner = $request->banner_image;
             $ext = $banner->getClientOriginalExtension();
             $ImageName = time() . '.' . $ext;
-            $banner->move(public_path() . '/announcementFiles/banner', $ImageName);
+            $bannerImgPath = public_path('/announcementFiles/banner/' . $ImageName);
+
+            $this->resizeAndSaveImage($request->banner_image->getRealPath(), $bannerImgPath, 800, 400, 80);
+
             $announcement->banner_img = $ImageName;
         }
 

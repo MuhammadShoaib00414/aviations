@@ -89,9 +89,9 @@
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
@@ -149,9 +149,9 @@
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -208,10 +208,10 @@
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -268,10 +268,10 @@
                     <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -547,13 +547,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         // {
                         //     data: 'device_fingerprint'
@@ -571,7 +571,7 @@
                             <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
                             <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
                             <option value="Active" ${data === 'Active' ? 'selected' : ''}>Active</option>
-                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Deactivate</option>
                             </select>
                             `;
                             }
@@ -682,13 +682,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         {
                             data: 'device_name'
@@ -803,13 +803,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         {
                             data: 'device_name'
@@ -927,13 +927,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         {
                             data: 'device_name'

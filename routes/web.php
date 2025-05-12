@@ -308,7 +308,7 @@ Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse
 //     return($flights);
 //     // echo "</pre>";
 // });
-
+Route::get('/logs', [App\Http\Controllers\LogViewerController::class, 'show'])->middleware('auth');
 Route::get('/updateflightsdata/{flightid}',[helpercontroller::class,'updateFlightInfo']);
 
 Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
@@ -620,6 +620,8 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/equipment/data', [EquipmentsController::class, 'getAssignments'])->name('equipment.data');
         Route::post('/equipment.edit-document', [EquipmentsController::class, 'equipmentupdateDocument'])->name('equipment.edit.document');
         Route::post('/upload-equipment-document', [EquipmentsController::class, 'EQuploadDocument'])->name('equipment.upload.document');
+        Route::post('/upload-equipment-acc-document', [EquipmentsController::class, 'EQuploadAccDocument'])->name('equipment.upload.acc.document');
+    Route::delete('/equipment/Acc/{id}/delete-document', [EquipmentsController::class, 'deleteAccDocument'])->name('equipment.acc.delete.document');
         Route::delete('/equipment/{id}/delete-document', [EquipmentsController::class, 'deleteDocument'])->name('equipment.delete.document');
         Route::put('/new-equipment/{id}', [EquipmentsController::class, 'updateEquipment'])->name('New.Equipment.create.id');
         Route::get('/equipment/{id}/edit', [EquipmentsController::class, 'edit'])->name('equipment.assign.edit');
@@ -819,7 +821,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+//            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
@@ -1432,7 +1434,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
 
             Route::get('flight-position', [FlightPositionController::class, 'index']);
