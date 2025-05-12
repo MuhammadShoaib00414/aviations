@@ -1905,8 +1905,8 @@ class StaffReportController extends Controller
             });
         }
 
-        if ($request->department_id) {
-            $query->whereIn('department_id', $request->department_id);
+     if ($request->exp_department_id) {
+            $query->whereIn('department_id', $request->exp_department_id);
         }
 
         // Add position filter
