@@ -454,10 +454,12 @@
                     attachClickEvents();
                 },
                 initComplete: function() {
-                    expirySummaryDataTableInitialized = true;
-                    const $scrollBody = $('.dataTables_scrollBody');
+                    const $tableWrapper = $('#expirySummaryTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
-                }
+                },
             });
         }
 
