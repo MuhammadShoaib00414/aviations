@@ -16,12 +16,14 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .textWrap2{
+
+        .textWrap2 {
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        .d-contents{
+
+        .d-contents {
             display: contents;
         }
     </style>
@@ -33,7 +35,9 @@
     </div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
+        @if ($CriticalAnnouncements)
+            <marquee behavior="" direction="">{{ $CriticalAnnouncements->title }}</marquee>
+        @endif
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
@@ -46,7 +50,6 @@
 
     </div>
     <div class="row g-5 g-xl-3 pb-10">
-
 
 
         <!--begin::Col-->
@@ -221,12 +224,13 @@
                     <p class="card-label fw-bold text-gray-900">Total Flights</p>
                     <p class="text-gray-500 mt-1 fw-semibold fs-6">01 Mar 2025 - 31 Mar 2025</p>
                 </h3>
-                <div class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
+                <div
+                    class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
                     <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
                         <li class="nav-item-inner" role="presentation">
-                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
-                                class="active" tabindex="-1"> <button type="button"
+                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab" class="active"
+                                tabindex="-1"> <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
                                 </button>
                             </a>
@@ -393,7 +397,8 @@
                 <!--begin::Body-->
                 <div class="card-body px-6 py-1 max-height-scrool">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
-                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to
+                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first
+                        Dreamliner to
                         China
                         since 2019: flight data</span>
                     <p>A 787-9 for Juneyao Airlines, a privately owned Chinese carrier, took off from Everett Paine
@@ -412,7 +417,8 @@
                 <div class="card-header flex-nowrap pt-0 px-5">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's Announcement</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's
+                            Announcement</span>
                         {{-- <span class="mt-1 fw-semibold fs-7" style="color: ">0.12,045 USD for 1 DOGE</span> --}}
                     </h3>
                     <!--end::Title-->
@@ -431,7 +437,8 @@
                             </div>
                             <div class="d-flex flex-column w-xxl-225px w-lg-200px ms-xxl-4 ms-lg-2">
                                 <div class="d-flex">
-                                    <a href="{{ route('announcement.detail',\Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
+                                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
+                                        class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
                                         {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
                                     </span>
@@ -546,7 +553,7 @@
                 <div class="card-header px-5 pt-0">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column">
-                            <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
                     </div>
                     <!--end::Title-->
                 </div>
