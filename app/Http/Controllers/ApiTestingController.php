@@ -19,8 +19,8 @@ class ApiTestingController extends Controller
         
 
         $message_body = "MVT
-TU744/09.TSITD.DJE
-ED090800";
+EI0441/10.EIDER.FRA
+AA1312/1320";
     $message_id = 1;
     $message_source = "Test";
         if($message_body) {
@@ -63,7 +63,7 @@ ED090800";
 
     public function flightRadar($flightId)
     {
-        // flightDiverted($flightId);
+        flightDiverted($flightId);
         $callFrom   =   'UpdateMissingData';
         updateFlight($flightId,$callFrom);            
     }

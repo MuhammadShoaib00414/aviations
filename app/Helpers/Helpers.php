@@ -7043,7 +7043,6 @@ if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
         $flight     =   Flight::with('departureAirport','arrivalAirport')->where('id', $flight_id)->first();
-        dispatch(new \App\Jobs\FlightDivertedJob($flight->id))->onQueue('flight-diverted-job');
         $date   = $flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
         $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
