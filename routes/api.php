@@ -57,8 +57,10 @@ Route::post('/staff-sequence-draff', [StaffWatchController::class, 'staffSequenc
 Route::post('/staff-sequence-auto-assign', [StaffWatchController::class, 'staffSequenceAutoAssign'])->name('staffSequenceAutoAssign');
 Route::post('/assign-employeeLineDrag', [StaffWatchController::class, 'employeeLineDrag'])->name('employeeLineDrag');
 Route::post('/assign-sequenceServiceDrag', [StaffWatchController::class, 'sequenceServiceDrag'])->name('sequenceServiceDrag');
+Route::post('/assign-sequenceServiceDrag-line', [StaffWatchController::class, 'sequenceServiceDragLine'])->name('sequenceServiceDragLine');
 Route::post('/sequence-service-multi-assign', [StaffWatchController::class, 'sequenceServiceMultiAssign'])->name('sequenceServiceMultiAssign');
 
+Route::post('/sequence-service-multi-assign-line', [StaffWatchController::class, 'sequenceServiceMultiAssignLine'])->name('sequenceServiceMultiAssignLine');
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
 Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
