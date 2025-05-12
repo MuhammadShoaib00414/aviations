@@ -819,7 +819,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+//            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
@@ -1432,7 +1432,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
 
             Route::get('flight-position', [FlightPositionController::class, 'index']);
