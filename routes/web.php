@@ -620,6 +620,8 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/equipment/data', [EquipmentsController::class, 'getAssignments'])->name('equipment.data');
         Route::post('/equipment.edit-document', [EquipmentsController::class, 'equipmentupdateDocument'])->name('equipment.edit.document');
         Route::post('/upload-equipment-document', [EquipmentsController::class, 'EQuploadDocument'])->name('equipment.upload.document');
+        Route::post('/upload-equipment-acc-document', [EquipmentsController::class, 'EQuploadAccDocument'])->name('equipment.upload.acc.document');
+    Route::delete('/equipment/Acc/{id}/delete-document', [EquipmentsController::class, 'deleteAccDocument'])->name('equipment.acc.delete.document');
         Route::delete('/equipment/{id}/delete-document', [EquipmentsController::class, 'deleteDocument'])->name('equipment.delete.document');
         Route::put('/new-equipment/{id}', [EquipmentsController::class, 'updateEquipment'])->name('New.Equipment.create.id');
         Route::get('/equipment/{id}/edit', [EquipmentsController::class, 'edit'])->name('equipment.assign.edit');

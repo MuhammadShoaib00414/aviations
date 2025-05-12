@@ -4,9 +4,9 @@
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
 
                 @php
                     $days = $data['periodData'];
@@ -15,7 +15,7 @@
 
                 @foreach ($days as $day)
                     <th colspan="1" class="text-center align-middle text-nowrap px-2">
-                        {{ \Carbon\Carbon::parse($day['date'])->format('D j') }}          
+                        {{ \Carbon\Carbon::parse($day['date'])->format('D') }}
                     </th>
                 @endforeach
 
@@ -38,7 +38,7 @@
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
                 </th>
             </tr>
-            <tr style="display: none;">
+            <tr>
                 @foreach ($days as $day)
                     <th class="text-center align-middle text-nowrap px-2 w-40px">{{ $day['day'] }}</th>
                 @endforeach
@@ -59,9 +59,9 @@
                     <td class="text-center">{{ $count }}</td>
                     <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
                             target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
+                    <td>{{ $leaveData['station'] }}</td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
-                    <td>{{ $leaveData['station'] }}</td>
                     @foreach ($leaveData['date_wise_leaves'] as $date => $leaveTypeId)
                         <td class="text-center">
                             @if (!is_null($leaveTypeId))
@@ -85,7 +85,7 @@
                                         $leaveColor = 'red';
                                     }
                                 @endphp
-                                <div class="w-35px h-25px" style="background-color: {{ $leaveColor }}"></div>
+                                <div class="w-20px h-20px" style="background-color: {{ $leaveColor }}"></div>
                             @endif
                         </td>
                     @endforeach
@@ -108,9 +108,9 @@
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
 
                 @php
                     $month = $data['periodData'];
@@ -165,9 +165,9 @@
                     <td class="text-center">{{ $count }}</td>
                     <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
                             target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
+                    <td>{{ $leaveData['station'] }}</td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
-                    <td>{{ $leaveData['station'] }}</td>
 
                     @foreach ($leaveData['date_wise_leaves'] as $weekKey => $leaveTypes)
                         <td class="text-center">
@@ -176,6 +176,9 @@
                                 @php
                                     $type = $leaveTypes[0];
                                     $dates = $leaveData['weekly_details'][$weekKey][$type]['dates'] ?? [];
+                                    usort($dates, function ($a, $b) {
+                                        return strtotime($a) - strtotime($b);
+                                    });
                                     $tooltipText = !empty($dates)
                                         ? implode(
                                             ', ',
@@ -214,7 +217,7 @@
                                         }
                                     @endphp
                                     <div data-bs-toggle="tooltip" data-bs-placement="top"
-                                        data-bs-title="{{ $tooltipText }}" class="w-35px h-25px"
+                                        data-bs-title="{{ $tooltipText }}" class="w-20px h-20px"
                                         style="background-color: {{ $leaveColor }}"></div>
                                 @endif
                             @elseif (is_array($leaveTypes) && count($leaveTypes) > 1)
@@ -222,11 +225,14 @@
                                     @foreach ($leaveTypes as $type)
                                         @php
                                             $dates = $leaveData['weekly_details'][$weekKey][$type]['dates'] ?? [];
+                                            usort($dates, function ($a, $b) {
+                                                return strtotime($a) - strtotime($b);
+                                            });
                                             $tooltipText = !empty($dates)
                                                 ? implode(
                                                     ', ',
                                                     array_map(
-                                                        fn($date) => \Carbon\Carbon::parse($date)->format('d-M-y'),
+                                                        fn($date) => \Carbon\Carbon::parse($date)->format('d M'),
                                                         $dates,
                                                     ),
                                                 )
@@ -264,7 +270,7 @@
                                                 }
                                             @endphp
                                             <div data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="{{ $tooltipText }}" class="w-35px h-25px"
+                                                data-bs-title="{{ $tooltipText }}" class="w-20px h-20px"
                                                 style="background-color: {{ $leaveColor }}">
                                             </div>
                                         @endif
@@ -296,9 +302,9 @@
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
 
                 @php
                     $month = $data['periodData'];
@@ -348,9 +354,9 @@
                     <td class="text-center">{{ $count }}</td>
                     <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
                             target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
+                    <td>{{ $leaveData['station'] }}</td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
-                    <td>{{ $leaveData['station'] }}</td>
 
                     @foreach ($leaveData['date_wise_leaves'] as $monthKey => $leaveTypes)
                         <td class="text-center">
