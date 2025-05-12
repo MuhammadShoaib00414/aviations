@@ -924,7 +924,6 @@ links.Timeline.prototype.repaintFrame = function() {
         timelines.style.width = "0px";
         dom.content.appendChild(timelines);
         dom.contentTimelines = timelines;
-        timelines.className = "header2";
 
         var params = this.eventParams,
             me = this;
@@ -1062,7 +1061,6 @@ links.Timeline.prototype.repaintAxis = function() {
         axis.frame.style.left = "0px";
         axis.frame.style.top = "0px";
         dom.content.appendChild(axis.frame);
-        axis.frame.className = "frame2";
     }
 
     // take axis offline
@@ -1168,7 +1166,6 @@ links.Timeline.prototype.repaintAxisCharacters = function () {
         characterMinor.style.paddingLeft = "0px";
         characterMinor.style.paddingRight = "0px";
         axis.frame.appendChild(characterMinor);
-        axis.frame.className = "crName"
 
         axis.characterMinor = characterMinor;
         needsReflow = true;
@@ -1184,7 +1181,6 @@ links.Timeline.prototype.repaintAxisCharacters = function () {
         characterMajor.style.paddingLeft = "0px";
         characterMajor.style.paddingRight = "0px";
         axis.frame.appendChild(characterMajor);
-        axis.frame.className = "crName2";
 
         axis.characterMajor = characterMajor;
         needsReflow = true;
@@ -3756,7 +3752,6 @@ links.Timeline.ItemBox.prototype.createDOM = function () {
     divBox.style.position = "absolute";
     divBox.style.left = this.left + "px";
     divBox.style.top = this.top + "px";
-    divBox.className = "divBox";
 
     // contents box (inside the background box). used for making margins
     var divContent = document.createElement("DIV");
@@ -3771,7 +3766,6 @@ links.Timeline.ItemBox.prototype.createDOM = function () {
     // important: the vertical line is added at the front of the list of elements,
     // so it will be drawn behind all boxes and ranges
     divBox.line = divLine;
-    divBox.className = "divLine";
 
     // dot on axis
     var divDot = document.createElement("DIV");

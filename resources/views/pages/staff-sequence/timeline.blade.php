@@ -616,12 +616,6 @@ function handleTooltip() {
                 handleDragAndDropSequenceBar(".timeline-event");
                 handleDragAndDropSidebar(".timeline-groups-text");
                 handleTooltip();
-                
-                setTimeout(() => {
-                    toggleClassOnScrollDirection({ selector: '.crName2', className: '_', threshold: 220 });
-                    toggleClassOnScrollDirection({ selector: '.s1', className: '_', threshold: 220 });
-                }, 2000);
-
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -1505,114 +1499,7 @@ $(document).ready(function() {
             $('.color-green').on('contextmenu', function(e) {
                 e.preventDefault(); // Disable the default browser context menu
             });
-
-
-
-
-
-
-});
-
-
-
-            
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function getElementProps(selector) {
-  const element = document.querySelector(selector);
-  if (!element) {
-    console.warn(`Element not found for selector: ${selector}`);
-    return null;
-  }
-
-  const { left, width, top, height } = element.getBoundingClientRect();
-  return { left, width, top, height };
-}
-
-
-
-
-
-
-
-function toggleClassOnScrollDirection({
-  selector,
-  className = 'active',
-  threshold = 0
-}) {
-
-  var leftPos = 0;
-  var widthPos = 0;
-  const element = document.querySelector(selector);
-  if (element) {
-    const rect = element.getBoundingClientRect();
-    leftPos = rect.left;
-    widthPos = rect.width;
-    console.log('Left X position:', leftPos);
-  }
-
-
-  if (!element) {
-    console.warn(`Element not found for selector: ${selector}`);
-    return;
-  }
-
-  // Save ALL original inline styles
-  const originalStyleText = element.getAttribute('style') || '';
-
-  let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
-    window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY || document.documentElement.scrollTop;
-
-    if (currentScroll > lastScrollTop && currentScroll > threshold) {
-      // Scrolling down
-      element.classList.add(className);
-      element.style.position = 'fixed';
-      element.style.color = 'red';
-      element.style.top = '0';
-      element.style.zIndex = '100';
-      element.style.left = `${leftPos}px`;
-      element.style.width = `${widthPos}px`;
-
-    } else if (currentScroll < lastScrollTop) {
-      // Scrolling up
-      element.classList.remove(className);
-      element.setAttribute('style', originalStyleText);
-    }
-
-    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-  });
-}
-
-
-
-
-
-// document.addEventListener('DOMContentLoaded', () => {
-//   toggleClassOnScrollDirection({
-//     selector: '.crName2',
-//     className: '_',
-//     threshold: 0 // Optional: only start checking after 0px scroll
-//   });
-// });
-
+        });
 
 
 </script>
