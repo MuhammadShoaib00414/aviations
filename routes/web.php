@@ -36,6 +36,7 @@ use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\HtpasswdController;
 use App\Http\Controllers\TempFileController;
 use App\Http\Controllers\AssetsInvController;
+use App\Http\Controllers\FlightNumberDataController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DelayCodeController;
 use App\Http\Controllers\hierarchyController;
