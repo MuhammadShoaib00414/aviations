@@ -28,15 +28,13 @@
 @can('Airline Detail Flight Numbers Delete')
     @if ($mode === 'edit')
         <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-            <div class="w-100 d-flex ">
-                <div class="col-sm-1 w-90px ps-1 d-flex">
-                    <input class="border border-1 border-black mt-6 me-0 select-all-checkbox h-15px w-15px" flight-for="Live"
+            <div class="row">
+                <div class="col-sm-5 d-flex align-items-center ps-9">
+                    <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
                         type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                    <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
-                </div>
-                <div class="col-sm-4 ps-1 mt-4">
-                    <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected
-                        flight numbers</button>
+                    <label class="fs-5" for="selectAllFNCheckbox">Select All</label>
+                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
+                        selected flight numbers</button>
                 </div>
                 <div class="col mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
@@ -94,8 +92,8 @@
     </table>
 </div>
 
-<div class="modal fade" id="addFlightNumberModal"  aria-hidden="true"
-    aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+<div class="modal fade" id="addFlightNumberModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+    tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -132,7 +130,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="flight_number">Flight Number</label>
                             <div class="input-group">
-                                <input name="flight_number" id="flight_number" class="input rounded" required/>
+                                <input name="flight_number" id="flight_number" class="input rounded" required />
                             </div>
                         </div>
 
@@ -169,7 +167,8 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="distance">Distance (km)</label>
                             <div class="input-group">
-                                <input type="number" name="distance" id="distance" class="input rounded" required/>
+                                <input type="number" name="distance" id="distance" class="input rounded"
+                                    required />
                             </div>
                         </div>
 
@@ -187,8 +186,11 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12">
-                            <p class="text-danger fs-7 ms-5">*Note that the
+                        <div class="col-sm-12 d-flex">
+                            <div class="w-125px">
+
+                            </div>
+                            <p class="text-danger fs-7 w-325px ps-2 mt-2">*Note that the
                                 distance is calculated based on latitude and longitude points at
                                 airports and may not be precised</p>
                         </div>
@@ -205,8 +207,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="editFlightNumberModal"  aria-hidden="true"
-    aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+<div class="modal fade" id="editFlightNumberModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+    tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -391,9 +393,7 @@
                         },
                         {
                             data: 'DT_RowIndex',
-                            searchable: false,
-                            // sortable: false,
-                            class: 'fw-bold w-1'
+                            searchable: false
                         },
                         // {
                         //     data: 'airline_name',
@@ -761,7 +761,7 @@
                 var arrival_airport = $("#arrival_airport").val();
                 var distance = $("#distance").val();
 
-                
+
                 if (flag == true) {
                     var requestData = {
                         airline_id: airline_id,
