@@ -30,10 +30,10 @@ class AttendaceController extends Controller
 //        dd($request->all());
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
-//        $ip = $request->ip();
+        $ip = $request->ip();
 
 
-        $ip = "51.159.225.197";
+//        $ip = "51.159.225.197";
 
         $config = ClientConfiguration::first();
 
