@@ -10,6 +10,9 @@
     font-weight: 700 !important;
 }
 </style>
+<?php
+echo gethostname();
+?>
 <div class="menu menu-sub menu-sub-dropdown menu-column w-100 w-sm-350px" data-kt-menu="true">
     <form>
         <div class="d-flex flex-column pt-4 pb-2 bgi-size-cover bgi-no-repeat rounded-top"

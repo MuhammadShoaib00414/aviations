@@ -67,10 +67,12 @@ class RosterController extends Controller
     public function searchListReport(Request $request)
     {
         $listData = RosterServiceClient::with(['shift', 'airline'])
-            ->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
-            ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
-            ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
-            ->join('airports', 'hrm_employees.airport_id', '=', 'airports.id')
+            ->leftJoin('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+            ->leftJoin('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+            ->leftJoin('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+            ->leftJoin('airports', 'hrm_employees.airport_id', '=', 'airports.id')
+            ->leftJoin('users as creator', 'roster_service_employee.created_by', '=', 'creator.id')
+            ->leftJoin('users as updater', 'roster_service_employee.updated_by', '=', 'updater.id')
             ->select(
                 'hrm_employees.first_name',
                 'hrm_employees.last_name',
@@ -89,16 +91,22 @@ class RosterController extends Controller
                 'roster_service_employee.updated_at as updated_at',
                 'positions.name as position_name',
                 'roster_service_employee.shift_id',
-                'roster_service_employee.airline_id'
+                'roster_service_employee.airline_id',
+                'roster_service_employee.created_by',
+                'roster_service_employee.updated_by',
+                'creator.name as created_by_name',
+                'updater.name as updated_by_name',
             )
-            ->where('roster_service_employee.roster_type_id', 2);
-
+            ->where('roster_service_employee.roster_type_id', 2)->get();
+        // dd($listData);
         return DataTables::of($listData)
             ->addIndexColumn()
             ->addColumn('airlinebase', function ($row) {
-                return optional($row->airline)->iata
-                    ? $row->airportiata .' | '.$row->airporticao
-                    : optional($row->airline)->iata ?? '-';
+                if (optional($row->airline)->iata && $row->airportiata && $row->airporticao) {
+                    return $row->airportiata . ' | ' . $row->airporticao;
+                }
+
+                return '-';
             })
             ->addColumn('airline', function ($row) {
                 return optional($row->airline)->icao && optional($row->airline)->iata
@@ -114,8 +122,14 @@ class RosterController extends Controller
             ->editColumn('created_at', function ($row) {
                 return $row->created_at ? $row->created_at->format('Y-m-d H:i:s') : '';
             })
+            ->editColumn('created_by', function ($row) {
+                return $row->created_by_name ?? '-';
+            })
             ->editColumn('updated_at', function ($row) {
                 return $row->updated_at ? $row->updated_at->format('Y-m-d H:i:s') : '';
+            })
+            ->editColumn('updated_by', function ($row) {
+                return $row->updated_by_name ?? '-';
             })
             ->make(true);
     }
@@ -489,18 +503,32 @@ class RosterController extends Controller
     public function searchQueryReport(Request $request)
     {
 
-        $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : Carbon::now()->subDays(15)->format('Y-m-d');
-        $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : Carbon::now()->format('Y-m-d');
+        $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : Carbon::today()->format('Y-m-d');
+        $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : Carbon::today()->addDays(7)->format('Y-m-d');
 
         $rosters = RosterServiceClient::query()
-            ->with(['getEmployee', 'airport', 'empCondition', 'shift', 'airline', 'service', 'sla','servicesairline'])
+            ->with([
+                'getEmployee',
+                'airport',
+                'empCondition',
+                'shift',
+                'airline',
+                'service',
+                'sla',
+                'servicesairline',
+                'airlineSla',
+                'airlineSlaService',
+                'createdByUser',
+                'updatedByUser'
+            ])
+
             ->when($request->roster_type_id, function ($q) use ($request) {
                 $typeIds = (array) $request->roster_type_id;
 
                 if (!in_array('all', $typeIds)) {
                     return $q->whereIn('roster_type_id', $typeIds);
                 }
-                 return $q;
+                return $q;
             })
             ->whereBetween('date', [$time_in, $time_out])
             ->when($request->staff_id, function ($q) use ($request) {
@@ -528,20 +556,29 @@ class RosterController extends Controller
             return [
                 // 'no' => $roster + 1,
                 'staff' => $roster->getEmployee ? ($roster->getEmployee->first_name . ' ' . $roster->getEmployee->last_name) : 'N/A',
-                'station' => $roster->airport->iata_code.' | '.$roster->airport->icao_code ?? '-',
+                'station' => $roster->airport->iata_code . ' | ' . $roster->airport->icao_code ?? '-',
                 'condition' => $roster->empCondition->name ?? '-',
                 'shift' => $roster->shift->shift_name ?? '-',
                 'airline' => optional($roster->airline)->iata && optional($roster->airline)->icao
                     ? optional($roster->airline)->iata . ' | ' . optional($roster->airline)->icao
                     : '-',
-                'service' => $roster->sla->abbr ?? $roster->servicesairline->abbr ?? '-',
+                'service' => $roster->roster_type_id == 2
+                    ? ($roster->airlineSlaService->abbr ?? '-')
+                    : ($roster->servicesairline->abbr ?? '-'),
                 'note' => $roster->remark ?? '-',
                 'time_in' => $roster->time_in ? date('Y-M-d H:i', strtotime($roster->time_in)) : '-',
                 'actual_time_in' => $roster->actual_time_in ? date('Y-M-d H:i', strtotime($roster->actual_time_in)) : '-',
                 'time_out' => $roster->time_out ? date('Y-M-d H:i', strtotime($roster->time_out)) : '-',
                 'actual_time_out' => $roster->actual_time_out ? date('Y-M-d H:i', strtotime($roster->actual_time_out)) : '-',
                 'id' => $roster->id,
-
+                'created_at' => ($roster->created_at && $roster->created_at != '0000-00-00 00:00:00')
+                    ? \Carbon\Carbon::parse($roster->created_at)->format('Y-m-d H:i:s')
+                    : '-',
+                'created_by' => optional($roster->createdByUser)->name ?? '-',
+                'updated_at' => ($roster->updated_at && $roster->updated_at != '0000-00-00 00:00:00')
+                    ? \Carbon\Carbon::parse($roster->updated_at)->format('Y-m-d H:i:s')
+                    : '-',
+                'updated_by' => optional($roster->updatedByUser)->name ?? '-',
             ];
         });
 
@@ -551,8 +588,15 @@ class RosterController extends Controller
     // Edit Query Report
     public function editQueryReport($id)
     {
-
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
+
+        $serviceId = null;
+        if ($rosterServiceClient->roster_type_id == 2) {
+            $service = $rosterServiceClient->airlineSlaService;
+            $serviceId = $service?->id ?? null;
+        } else {
+            $serviceId = $rosterServiceClient->sla_id;
+        }
 
         $employee = Employee::where('id', $rosterServiceClient->employee_id)->first();
         $employee_name = $employee->name;
@@ -565,8 +609,8 @@ class RosterController extends Controller
         return response()->json([
             'id' => $rosterServiceClient->id,
             'staff' => $employee_name,
-            'condition_ids' => $rosterServiceClient->condition_id, // Adjust as per your database structure
-            'sla_ids' => $rosterServiceClient->sla_id,
+            'condition_ids' => $rosterServiceClient->condition_id,
+            'sla_ids' => $serviceId,
             'airline_ids' => $rosterServiceClient->airline_id,
             'shift_ids' => $rosterServiceClient->shift_id,
             'start' => \Carbon\Carbon::parse($rosterServiceClient->time_in)->format('Y-m-d H:i'),
@@ -581,21 +625,30 @@ class RosterController extends Controller
     // Update Query Data
     public function updateQueryData(Request $request, $id)
     {
-
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
-
-
+        $sla = null;
+        if ($rosterServiceClient->roster_type_id == 2) {
+            $sla = Sla::where('airline_id', $request->airline_id)
+                ->where('service_id', $request->sla_id)
+                ->first();
+        }
+        // dd($request->all(), $sla);
         $rosterServiceClient->condition_id = $request->condition_id;
-        $rosterServiceClient->sla_id = $request->sla_id;
+        $rosterServiceClient->sla_id = ($rosterServiceClient->roster_type_id == 2 && $sla) ? $sla->id : $request->sla_id;
         $rosterServiceClient->airline_id = $request->airline_id;
         $rosterServiceClient->shift_id = $request->shift_id;
         $rosterServiceClient->time_in = $request->start;
         $rosterServiceClient->time_out = $request->end;
+        $rosterServiceClient->updated_at = now();
+        $rosterServiceClient->updated_by = auth()->id();
+
         $rosterServiceClient->save();
+
         Flasher::addSuccess("Office Duty Updated!");
+
         return response()->json([
             'status' => true,
-            'flasher' =>  Flasher::render(),
+            'flasher' => Flasher::render(),
         ]);
     }
 
@@ -1666,9 +1719,9 @@ class RosterController extends Controller
             }
             $serviceId = $request->sla_id;
             $sla = Sla::where('airport_id', $request->airport_id)
-                      ->where('service_id', $serviceId)
-                      ->first();
-                    //   dd($sla,$request->airport_id,$serviceId);
+                ->where('service_id', $serviceId)
+                ->first();
+            //   dd($sla,$request->airport_id,$serviceId);
 
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
@@ -1685,9 +1738,11 @@ class RosterController extends Controller
                 'airport_id' => $request->airport_id,
                 'entry_time' => now(),
                 'user_id' => $userId,
+                'created_by' => auth()->id(),
                 'roster_type_id' => 2,
                 'is_active' => 1,
                 'updated_at' => null,
+                'updated_by' => null,
                 'roster_id' => $roster->id,
                 'roster_service_id' => $rosterService->id,
                 'department_id' => $departmentId,
