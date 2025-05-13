@@ -212,12 +212,12 @@
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
-                                        @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
-                                             <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
-                                                ACT -
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
+                                            ACT -
+                                            @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
+                                                @endif
                                             </p>
-                                        @endif
                                     </div>
                                 </div>
 

@@ -24,11 +24,11 @@
                                 </div>
                             </td>
                             <td style="text-align: end;">
-                                <div class="mt-n4 me-xxl-n8 me-lg-n6">
+                                <div class="mt-n4 me-n6">
                                     <a class="flightCommBtn popupHbtn mx-1" target="_blank"
                                         href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($flight_details['flight_datetime'])->format('d-M-Y') . '&flight_id=' . $flight_details['id'] . '&tab=' . $tab) }}"
                                         style="color:black;padding:5px;border-radius:3px;background-color: lightgrey;font-size: 0.8rem;margin-left:45px">
-                                        <i class="fa-solid fa-plane-up" style="color: black"></i> Flight Comms
+                                       Flight Comms
                                     </a>
                                     <a class="popupHbtn" target="_blank" href="#"
                                         style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
@@ -70,6 +70,8 @@
                         {{ $flight_details['departure_airport']['iata_code'] }}</h3>
                     <p class="text-danger mb-0 fw-bold mt-n1">
                         {{ $flight_details['departure_airport']['icao_code'] }}</p>
+                    <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>UTC -4:00</I></p>
+
                 </div>
                 <div class="col p-0">
                     <div class="ata d-flex justify-content-between">
@@ -82,7 +84,7 @@
                                 <span class="text-dark fw-lighter">{{ $flight_details['flight']['std']['date'] }}</span>
                             @endif
                         </div>
-                        <p class="text-danger fw-lighter mb-0 fs-9"><I>Local Time (UTC -4:00)</I></p>
+                        <p class="text-danger fw-lighter mb-0 fs-9"><I>(All times shown are UTC)</I></p>
                         <div class="fw-bolder me-6 pe-6" style="font-size:10px;color:black" id="sta-heading">STA
                             @if (isset($flight_details['flight']['sta']['time']) and
                                     !empty($flight_details['flight']['sta']['time']) and
@@ -123,7 +125,6 @@
                                         class="text-dark fw-lighter">{{ $flight_details['flight']['ptd']['date'] }}</span>
                                 @endif
                             </div>
-
                         </div>
                         <div class="fw-bolder me-6 pe-6" style="font-size:10px;color:black" id="bottom-arrival">
                             @if (isset($flight_details['flight']['ata']['time']) and
@@ -158,6 +159,7 @@
                         <p class="text-danger mb-0 fw-bold mt-n1">
                             {{ $flight_details['arrival_airport']['icao_code'] }}
                         </p>
+                          <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>UTC -2:00</I></p>
                     </div>
                 </div>
             </div>
