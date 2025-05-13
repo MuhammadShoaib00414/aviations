@@ -67,7 +67,6 @@ use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
-use App\Http\Controllers\FlightNumberDataController;
 use App\Http\Controllers\Admin\PositionController;
 
 
