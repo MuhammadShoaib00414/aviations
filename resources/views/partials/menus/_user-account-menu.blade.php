@@ -103,16 +103,25 @@
                 let longitude = position.coords.longitude;
 
                 $.ajax({
-                    url: '/time-in',  // Define the route for time-in
+                    url: '/time-in',
                     method: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}'
                     },
+                    success: function(response) {
+                        if (response.error) {
+                            $('#flash-message-container').html(response.flasher);
+                        } else {
+                            location.reload();
+                        }
+
+                    },
+                    error: function(xhr) {
+                        $('#flash-message-container').html(response.flasher);
+                    }
                 });
 
 
-                // Handle success response
-                location.reload(); // Reload the page
 
             }, function(error) {
                 // Location access denied or error
@@ -128,10 +137,15 @@
                     _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
-                    location.reload();
+                    if (response.error) {
+                        $('#flash-message-container').html(response.flasher);
+                    } else {
+                        location.reload();
+                    }
+
                 },
                 error: function(xhr) {
-                    alert("Something went wrong while marking Time In.");
+                    $('#flash-message-container').html(response.flasher);
                 }
             });
         }
@@ -166,19 +180,8 @@
                 // Location permission granted
                 let latitude = position.coords.latitude;
                 let longitude = position.coords.longitude;
-
                 // Send AJAX request with location data
-
-                $.ajax({
-                    url: '/time-out',  // Define the route for time-out
-                    method: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}'
-                    },
-                });
-
-                // Handle success response
-                location.reload(); // Reload the page
+                 sendtimeOutRequest();
 
             }, function(error) {
                 // Location access denied or error
@@ -187,21 +190,8 @@
             });
         }else {
 
-            $.ajax({
-                url: '/time-out',
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    location.reload();
-                },
-                error: function(xhr) {
-                    alert("Something went wrong while marking Time In.");
-                }
-            });
+            sendtimeOutRequest();
         }
-
 
         {{--$.ajax({--}}
         {{--    url: '/time-out',  // Define the route for time-out--}}
@@ -221,6 +211,26 @@
         {{--    //     alert("Error: " + xhr.responseJSON.message);--}}
         {{--    // }--}}
         {{--});--}}
-        location.reload();
+    }
+
+    function sendtimeOutRequest(){
+        $.ajax({
+            url: '/time-out',
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}'
+            },
+            success: function(response) {
+                if (response.error) {
+                    $('#flash-message-container').html(response.flasher);
+                } else {
+                    location.reload();
+                }
+            },
+            error: function(xhr) {
+                let errorMessage = xhr.responseJSON?.message || "Something went wrong while marking Time Out.";
+                $('#flash-message-container').html(`<div class="alert alert-danger">${errorMessage}</div>`);
+            }
+        });
     }
 </script>
