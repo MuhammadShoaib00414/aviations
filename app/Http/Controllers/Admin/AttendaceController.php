@@ -32,13 +32,16 @@ class AttendaceController extends Controller
         $employee = Employee::where('user_id', $user->id)->first();
         $ip = $request->ip();
 
-//        $ip = "51.159.225.189";
+
+//        $ip = "51.159.225.197";
 
         $config = ClientConfiguration::first();
 
         // Check if the user is using a VPN or proxy
         $usingProxy = self::checkVpn($ip); // returns true or false
         $usedProxyStatus = $usingProxy ? 'yes' : 'no';
+
+        dd($usedProxyStatus);
 
         if ($config->attendance_proxy === 'not_allowed' && $usingProxy) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
@@ -74,7 +77,7 @@ class AttendaceController extends Controller
             // Use browser coordinates
             $longitude = $request->browser_longitude;
             $latitude = $request->browser_latitude;
-            $locationSource = 'browser';
+
 
 
             $ipLocation = Location::get($ip);
@@ -97,14 +100,12 @@ class AttendaceController extends Controller
                 $regionName = $location->regionName;
                 $cityName = $location->cityName;
                 $zipCode = $location->zipCode;
-                $locationSource = 'ip';
             } else {
                 $longitude = null;
                 $latitude = null;
                 $regionName = null;
                 $cityName = null;
                 $zipCode = null;
-                $locationSource = 'none';
             }
         }
 
@@ -273,7 +274,7 @@ class AttendaceController extends Controller
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
         $config = ClientConfiguration::first();
-        
+
         $ip = $request->ip();
 
         $ip_address = null;
@@ -328,7 +329,8 @@ class AttendaceController extends Controller
 
     public function checkVpn($ip)
     {
-        $apiKey = config('services.vpn_checker.key');
+        $apiKey = '2ca3540e548d4fa8b897a750c897dd71'; // your key
+//        $apiKey = config('services.vpn_checker.key');
         $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
 
         $response = Http::get($url);
