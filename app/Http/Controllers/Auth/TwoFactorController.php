@@ -73,14 +73,11 @@ class TwoFactorController extends Controller
                     $controller = app(\App\Http\Controllers\NotificationController::class);
                     $response = $controller->getUserNotifications(); // this returns a JsonResponse
                     
-                    $notifications = $response->getData();
+                    // $notifications = $response->getData();
                     
-                    // dd($notifications);
-                    // $notifications = Notification::where('user_id', auth()->id())
-                    //     ->latest()
-                    //     ->take(20) // Limit the number of notifications
-                    //     ->get();
-                    session()->put('new_notifications', $notifications);
+                    // session()->put('general_notifications', $notifications->general);
+                    // session()->put('flight_notifications', $notifications->flight);
+                    
                     $unreadCount = Notification::where('user_id', auth()->id())
                         ->whereNull('read_at') // Only count unread notifications
                         ->count();

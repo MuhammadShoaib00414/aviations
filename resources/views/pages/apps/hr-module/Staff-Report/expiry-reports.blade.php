@@ -33,9 +33,10 @@
                     <label class="mb-0 ms-2">Position</label>
                     <select class="input rounded h-25px" id="exp_position_id" name="position_id[]" multiple="multiple"
                         data-close-on-select="false" data-allow-clear="true" data-placeholder="Select Position">
-                        <option value="select-all">Select All</option>
+                        <option value="select-all" data-department="select-all">Select All</option>
                         @foreach ($positions as $position)
-                            <option value="{{ $position->id }}" data-name=" {{ $position->name }}">
+                            <option value="{{ $position->id }}" data-name=" {{ $position->name }}"
+                                data-department="{{ $position->department_id }}">
                                 {{ $position->name }}
                             </option>
                         @endforeach
@@ -406,11 +407,38 @@
                 }
             });
 
+
+
             function ExpiryReportinitSelect2() {
                 MultiSelect2('#exp_rep_department_id');
                 MultiSelect2('#exp_position_id');
             }
             ExpiryReportinitSelect2();
+
+
+            const allPositions = $('#exp_position_id option').clone();
+
+            $('#exp_rep_department_id').on('change', function() {
+                const departmentIds = $(this).val();
+
+                if (departmentIds && departmentIds.length > 0) {
+                    const filteredPositions = allPositions.filter(function() {
+                        return departmentIds.includes($(this).attr('data-department')) || $(this)
+                            .val() === "";
+                    });
+
+                    $('#exp_position_id')
+                        .html(filteredPositions) 
+                        .val("") 
+                        .trigger('change');
+                } else {
+                    
+                    $('#exp_position_id')
+                        .html(allPositions) 
+                        .val("") 
+                        .trigger('change');
+                }
+            });
 
 
 

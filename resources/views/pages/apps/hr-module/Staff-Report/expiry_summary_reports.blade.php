@@ -12,6 +12,9 @@
         cursor: grabbing;
     }
 </style>
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
 <div class="card my-2">
     <form id="expirySummaryReportForm">
         <div class="card-body py-3 px-5">
@@ -51,7 +54,8 @@
                         <option value="select-all">Select All</option>
 
                         @foreach ($positions as $position)
-                            <option value="{{ $position->id }}" data-name=" {{ $position->name }}">
+                            <option value="{{ $position->id }}" data-name=" {{ $position->name }}"
+                                data-department="{{ $position->department_id }}">
                                 {{ $position->name }}
                             </option>
                         @endforeach
@@ -271,6 +275,30 @@
             MultiSelect2('#position_id');
         }
         initSelect2();
+
+        const allPositions = $('#position_id option').clone();
+
+        $('#exp_department_id').on('change', function() {
+            const departmentIds = $(this).val();
+
+            if (departmentIds && departmentIds.length > 0) {
+                const filteredPositions = allPositions.filter(function() {
+                    return departmentIds.includes($(this).attr('data-department')) || $(this)
+                        .val() === "";
+                });
+
+                $('#position_id')
+                    .html(filteredPositions)
+                    .val("")
+                    .trigger('change');
+            } else {
+
+                $('#position_id')
+                    .html(allPositions)
+                    .val("")
+                    .trigger('change');
+            }
+        });
 
 
         // Attach event listeners to clickable elements
@@ -528,12 +556,12 @@
                         date: selectedDate
                     },
                     success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
                         $('#datePickerModal').modal('hide');
-                        toastr.success('Record updated successfully!');
-                        if (expirySummaryDataTableInitialized) {
-                            expirySummaryDataTable.ajax.reload(null,
-                                false); // Reload data without resetting pagination
-                        }
+                        console.log(response.flasher);
+                        expirySummaryDataTable.ajax.reload(null,
+                            false);
+                        
                     },
                     error: function(xhr, status, error) {
                         console.error('Error:', error);
