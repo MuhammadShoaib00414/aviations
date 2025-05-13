@@ -1,6 +1,5 @@
 <x-default-layout>
     <style>
-
         .select2-container .select2-selection--single .select2-selection__rendered {
             padding-left: 3px !important;
         }
@@ -71,8 +70,10 @@
                         fdprocessedid="nkv37y">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit" class="submitButton">
-                        Submit
+                    <button type="submit"
+                        class="submitButton generateBtn h-30px d-flex justify-content-between align-items-center w-95px ms-0">
+                        Search
+                        <i class="fa-search  fa-solid"></i>
                     </button>
                 </div>
             </div>

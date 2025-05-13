@@ -572,7 +572,7 @@
                                     </div>
                                     <div class="">
                                         <p
-                                            class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
+                                            class="mb-0 fs-7 text-nowrap rounded text-start ps-5 {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
@@ -908,7 +908,7 @@
 
                                                 <div class="">
                                                     <p
-                                                        class="mb-0 fs-7 text-nowrap rounded text-center {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
+                                                        class="mb-0 fs-7 text-nowrap rounded text-start ps-5 {{ $cardClass == 'markedDuties' ? 'mt-n1' : 'mt-n1' }}">
                                                         PLN -
                                                         {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                                     </p>
