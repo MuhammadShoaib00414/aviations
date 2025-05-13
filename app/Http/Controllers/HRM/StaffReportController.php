@@ -27,6 +27,7 @@ use App\Models\HRM\User;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -41,7 +42,7 @@ class StaffReportController extends Controller
 
         $license_approvals = LicenseApproval::all();
         // Show Airports
-        $airports = Airport::where('handling_airport', 1)->get();
+        $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         // Show Airlines
         $airlines = Airline::all();
@@ -50,8 +51,8 @@ class StaffReportController extends Controller
         $sla_services = AirlineSlaService::all();
 
         // Show Departments
-        $departments = Department::all();
-        $positions = Position::all();
+        $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
+        $positions = Position::where('deleted_at', null)->orderBy('name', 'asc')->get();
 
         // Show All Services
         $services = Service::all();
@@ -238,7 +239,17 @@ class StaffReportController extends Controller
 
                 $expiryStatus = 'N/A';
                 if (!empty($license->dex)) {
-                    $expiryStatus = Carbon::parse($license->dex)->diffForHumans();
+                    // $expiryStatus = Carbon::parse($license->dex)->diffForHumans();
+                    $expiryDate = Carbon::parse($license->dex);
+                    $daysLeft = $expiryDate->diffInDays(Carbon::now(), false); // false = allows negative values
+
+                    if ($daysLeft > 0) {
+                        $expiryStatus = "$daysLeft days left";
+                    } elseif ($daysLeft == 0) {
+                        $expiryStatus = "Expires today!";
+                    } else {
+                        $expiryStatus = "Expired " . abs($daysLeft) . " days ago";
+                    }
                 }
 
                 return [
@@ -291,7 +302,9 @@ class StaffReportController extends Controller
         }
         $license->save();
 
-        return response()->json(['success' => true]);
+        Flasher::addSuccess('License date updated successfully.');
+
+        return response()->json(['success' => true, 'flasher' =>  Flasher::render(),]);
     }
 
     // Get Flight by airline
@@ -1905,7 +1918,7 @@ class StaffReportController extends Controller
             });
         }
 
-     if ($request->exp_department_id) {
+        if ($request->exp_department_id) {
             $query->whereIn('department_id', $request->exp_department_id);
         }
 
