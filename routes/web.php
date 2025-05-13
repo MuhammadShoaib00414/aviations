@@ -890,6 +890,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/hr-attendance-report', [AttendaceController::class, 'attendanceReport']);
             Route::get('/attendance/data', [AttendaceController::class, 'getAttendanceData'])->name('attendance.data');
+            Route::get('/attendance/info/{id}', [AttendaceController::class, 'showInfo'])->name('attendance.info');
+
             //        Route::view('/Hr-attendance', 'pages.apps.attendance.index');
 
             //        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');

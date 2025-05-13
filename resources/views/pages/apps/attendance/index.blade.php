@@ -310,7 +310,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="deviceInfoLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -325,20 +325,7 @@
                     </button>
                 </div>
                 <div class="modal-body py-2">
-                    {{-- <div class="row">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Attendance Type</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                           By Admin
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                          Biometric
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                           Manual Input
-                        </div>
-                    </div> --}}
+
                     <div class="row mt-2">
                         <div class="w-150px">
                             <label class="serviceHeading">Clock-In Details</label>
@@ -348,15 +335,30 @@
                                 <table class="table tableStandard">
                                     <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
+                                        <td><span id="modal-device"></span></td>
                                     </tr>
                                     <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
+                                        <td><span id="modal-lat"></span> <span id="modal-long"></span> Address: <span id="modal-city"></span></td>
                                     </tr>
                                     <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td>19034474840234</td>
+                                        <td><span id="modal-ip"></span></td>
+                                    </tr>
+
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Proxy Used</th>
+                                        <td id="modal-proxy"></td>
+                                    </tr>
+
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Remarks</th>
+                                        <td id="modal-remarks"></td>
+                                    </tr>
+
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Reason</th>
+                                        <td id="modal-reason"></td>
                                     </tr>
                                 </table>
 
@@ -372,15 +374,20 @@
                                 <table class="table tableStandard">
                                     <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
+                                        <td><span id="time-out-device"></span></td>
                                     </tr>
                                     <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
+                                        <td><span id="time-out-lat"></span> <span id="time-out-long"></span> Address: <span id="time-out-city"></span></td>
                                     </tr>
                                     <tr>
                                         <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td>19034474840234</td>
+                                        <td><span id="time-out-ip"></span></td>
+                                    </tr>
+
+                                    <tr>
+                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Proxy Used</th>
+                                        <td id="time-out-proxy"></td>
                                     </tr>
                                 </table>
                             </div>
@@ -678,8 +685,47 @@
                     }
                 });
 
+
+                // Get Attendance Info
+
+                $(document).on('click', '.attendance-info-btn', function () {
+                    const id = $(this).data('id');
+
+                    $.ajax({
+                        url: `/attendance/info/${id}`,
+                        method: 'GET',
+                        success: function (data) {
+                            $('#modal-ip').text(data.ip_address || 'N/A');
+                            $('#modal-device').text(data.device_name || 'N/A');
+                            $('#modal-proxy')
+                                .text(data.used_proxy === 'yes' ? 'Yes' : 'No')
+                                .css('color', data.used_proxy === 'yes' ? 'red' : 'green');
+                            $('#modal-city').text(data.city || 'N/A');
+                            $('#modal-remarks').text(data.remarks|| 'N/A');
+                            $('#modal-reason').text(data.reason || 'N/A');
+                            $('#modal-lat').text(data.latitude || 'N/A');
+                            $('#modal-long').text(data.longitude || 'N/A');
+                            $('#time-out-ip').text(data.time_out_ip || 'N/A');
+                            $('#time-out-device').text(data.time_out_device || 'N/A');
+                            $('#time-out-proxy').text(data.time_out_used_proxy === 'yes' ? 'Yes' : 'No')
+                                .css('color', data.time_out_used_proxy === 'yes' ? 'red' : 'green');
+                            $('#time-out-city').text(data.time_out_cityName || 'N/A');
+                            $('#time-out-lat').text(data.time_out_latitude || 'N/A');
+                            $('#time-out-long').text(data.time_out_longitude || 'N/A');
+
+                            $('#deviceInfo').modal('show'); // Bootstrap jQuery version
+                        },
+                        error: function () {
+                            alert('Failed to fetch attendance details.');
+                        }
+                    });
+                });
+
             });
         </script>
-    @endpush
+
+
+
+        @endpush
 
 </x-default-layout>

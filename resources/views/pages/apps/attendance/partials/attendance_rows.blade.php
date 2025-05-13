@@ -71,10 +71,14 @@
                     <td>{{ $attendance->updated_by ?? '' }}</td>
                     <td>{{ $attendance->updated_at ?? '' }}</td>
                     <td class="text-center">
-                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                                class="outline-0 border-0 bg-transparent">
+{{--                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"--}}
+{{--                                class="outline-0 border-0 bg-transparent">--}}
+{{--                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>--}}
+{{--                        </button>--}}
+                        <button class="attendance-info-btn outline-0 border-0 bg-transparent" data-id="{{ $attendance->id }}">
                             <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
                         </button>
+
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">

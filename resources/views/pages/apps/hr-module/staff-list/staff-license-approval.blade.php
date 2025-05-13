@@ -305,66 +305,62 @@
         });
 
         $(document).on('click', '#attachLicenseBtn', function() {
-            // Show the modal
-            $("#attachLicenseApproval").modal("show");
+                $("#attachLicenseApproval").modal("show");
 
-            // Initialize Select2 with search enabled (default behavior)
-            $('#license').select2({
-                dropdownParent: $(
-                    '#attachLicenseApproval') // Make sure this matches the modal's ID
-            });
+                // Initialize Select2 with search enabled (default behavior)
+                $('#license').select2({
+                    dropdownParent: $(
+                        '#attachLicenseApproval') // Make sure this matches the modal's ID
+                });
+        });
 
-            // Attach license
-            $('#attachBtn').on('click', function(event) {
+        $('#attachBtn').on('click', function(event) {
+            event.preventDefault();
+            var $btn = $(this);
+            $btn.prop('disabled', true).text('Attaching...');
 
-                event.preventDefault();
+            var formData = {
+                license_id: $('#license').val(),
+                doi: $('#doi').val(),
+                dex: $('#dex').val(),
+                _token: '{{ csrf_token() }}'
+            };
 
-                var $btn = $(this);
-                $btn.prop('disabled', true).text('Attaching...');
+            $.ajax({
+                url: '/hr/attach-license',
+                type: 'POST',
+                data: formData,
+                success: function(response) {
 
-                var formData = {
-                    license_id: $('#license').val(),
-                    doi: $('#doi').val(),
-                    dex: $('#dex').val(),
-                    _token: '{{ csrf_token() }}'
-                };
-
-
-                $.ajax({
-                    url: '/hr/attach-license',
-                    type: 'POST',
-                    data: formData,
-                    success: function(response) {
-
-                        if (response.success) {
-                            const selectedLicenseId = $('#license').val();
-                            $('#license option[value="' + selectedLicenseId + '"]').remove();
+                    if (response.success) {
+                        const selectedLicenseId = $('#license').val();
+                        $('#license option[value="' + selectedLicenseId + '"]').remove();
 
 
-                            $("#attachLicenseApproval").modal('hide');
-                            // Reset form
-                            $('#license').val(null).trigger('change');
-                            $('#doi').val('');
-                            $('#dex').val('');
+                        $("#attachLicenseApproval").modal('hide');
+                        // Reset form
+                        $('#license').val(null).trigger('change');
+                        $('#doi').val('');
+                        $('#dex').val('');
 
-                            $('#flash-message-container').html(response.flasher);
-                            attachLicensesTable.ajax.reload();
-                        } else {
-                            // Handle error response
-                            alert('Something went wrong. Please try again.');
-                        }
-
-
-                        // location.reload();
-                    },
-
-                    complete: function () {
-                        $btn.prop('disabled', false).text('Attach');
+                        $('#flash-message-container').html(response.flasher);
+                        attachLicensesTable.ajax.reload();
+                    } else {
+                        // Handle error response
+                        alert('Something went wrong. Please try again.');
                     }
 
-                });
+
+                    // location.reload();
+                },
+
+                complete: function () {
+                    $btn.prop('disabled', false).text('Attach');
+                }
+
             });
         });
+        
 
         $(document).on('click', '.delAttachLicense', function() {
             let attachlicenseId = $(this).data('id');
