@@ -49,16 +49,62 @@ class AttendaceController extends Controller
         }
 
         // Check if location is required
-        $location = null;
-        if ($config->location_required === 'yes') {
-            $location = Location::get($ip);
+//        $location = null;
+//        if ($config->location_required === 'yes') {
+//            $location = Location::get($ip);
+//
+//            if (!$location) {
+//                Flasher::addError('Unable to detect your location. Please try again.');
+//                return response()->json([
+//                    'flasher' => Flasher::render(),
+//                    'success' => false,
+//                ]);
+//            }
+//        }
 
-            if (!$location) {
-                Flasher::addError('Unable to detect your location. Please try again.');
+        if ($config->location_required === 'yes') {
+            if (!$request->has('browser_latitude') || !$request->has('browser_longitude')) {
+                Flasher::addError('Browser location is required for attendance. Please enable location services in your browser and try again.');
                 return response()->json([
                     'flasher' => Flasher::render(),
                     'success' => false,
                 ]);
+            }
+
+            // Use browser coordinates
+            $longitude = $request->browser_longitude;
+            $latitude = $request->browser_latitude;
+            $locationSource = 'browser';
+
+
+            $ipLocation = Location::get($ip);
+            if ($ipLocation) {
+                $regionName = $ipLocation->regionName;
+                $cityName = $ipLocation->cityName;
+                $zipCode = $ipLocation->zipCode;
+            } else {
+                $regionName = null;
+                $cityName = null;
+                $zipCode = null;
+            }
+        } else {
+            // Location not required, try IP based location
+            $location = Location::get($ip);
+
+            if ($location) {
+                $longitude = $location->longitude;
+                $latitude = $location->latitude;
+                $regionName = $location->regionName;
+                $cityName = $location->cityName;
+                $zipCode = $location->zipCode;
+                $locationSource = 'ip';
+            } else {
+                $longitude = null;
+                $latitude = null;
+                $regionName = null;
+                $cityName = null;
+                $zipCode = null;
+                $locationSource = 'none';
             }
         }
 
@@ -87,12 +133,18 @@ class AttendaceController extends Controller
             'time_in' => $time_in,
             'status' => 'time_in',
             'device_name' => $existingDevice->device_name ?? null,
-            'ip_address' => $ip_address ?? null,
-            'longitude' => $location->longitude ?? null,
-            'latitude' => $location->latitude ?? null,
-            'regionName' => $location->regionName ?? null,
-            'cityName' => $location->cityName ?? null,
-            'zipCode' => $location->zipCode ?? null,
+//            'ip_address' => $ip_address ?? null,
+//            'longitude' => $location->longitude ?? null,
+//            'latitude' => $location->latitude ?? null,
+//            'regionName' => $location->regionName ?? null,
+//            'cityName' => $location->cityName ?? null,
+//            'zipCode' => $location->zipCode ?? null,
+            'ip_address' => $ip_address,
+            'longitude' => $longitude,
+            'latitude' => $latitude,
+            'regionName' => $regionName,
+            'cityName' => $cityName,
+            'zipCode' => $zipCode,
             'used_proxy' => $usedProxyStatus,
         ]);
 
@@ -117,29 +169,29 @@ class AttendaceController extends Controller
 
 
 
-//        $attendance = StaffAttendance::where('employee_id', $employee->id)
-//            ->where('date', $date)
-//            ->orderBy('id', 'desc')
-//            ->first();
+        $attendance = StaffAttendance::where('employee_id', $employee->id)
+            ->where('date', $date)
+            ->orderBy('id', 'desc')
+            ->first();
 
-//        if (!$attendance) {
-//            return response()->json([
-//                'time_in_exists' => false, // No time in
-//                'status' => 'no_record'
-//            ]);
-//        } elseif ($attendance->status == 'time_out') {
-//            return response()->json([
-//                'time_in_exists' => true,
-//                'status' => 'time_out'
-//            ]);
-//        }
-
-        if($serviceData){
+        if (!$attendance) {
+            return response()->json([
+                'time_in_exists' => false, // No time in
+                'status' => 'no_record'
+            ]);
+        } elseif ($attendance->status == 'time_out') {
             return response()->json([
                 'time_in_exists' => true,
-                'status' => 'time_in'
+                'status' => 'time_out'
             ]);
         }
+
+//        if($serviceData){
+//            return response()->json([
+//                'time_in_exists' => true,
+//                'status' => 'time_in'
+//            ]);
+//        }
 
     }
 
@@ -334,7 +386,6 @@ class AttendaceController extends Controller
             'reason' => $request->reason,
             'remarks' => $request->remarks,
             'created_by' => Auth::user()->id,
-            'updated_by' => Auth::user()->id,
         ]);
 
         Flasher::addSuccess('Attendance record updated successfully');
@@ -350,14 +401,20 @@ class AttendaceController extends Controller
 
     public function getAttendanceProfileData(Request $request)
     {
-        $user_id =  $request->staff_id;
 
-        $data = StaffAttendance::with('employee')
-            ->where('employee_id', $user_id)
-            ->when(request()->has('from_date') && request()->has('to_date'), function ($query) {
-                $query->whereBetween('date', [request('from_date'), request('to_date')]);
-            })
-            ->get();
+        $user_id =  $request->staff_id;
+        $fromDate = $request->from_date;
+        $toDate = $request->to_date;
+
+
+        $query = StaffAttendance::with('employee')
+            ->where('employee_id', $user_id);
+
+        if ($fromDate && $toDate) {
+            $query->whereBetween('date', [$fromDate, $toDate]);
+        }
+        $data = $query->get();
+
 
         $totalHours = 0;
         foreach ($data as $row) {
@@ -382,9 +439,16 @@ class AttendaceController extends Controller
                 }
                 return 'N/A';
             })
+            ->addColumn('updated_by', function ($row) {
+                $emp = Employee::where('user_id', $row->updated_by)->first();
+                return $emp ? $emp->name : '';
+            })
+            ->addColumn('updated_at', function ($row) {
+                return $row->updated_at ? date('Y-m-d H:i:s', strtotime($row->updated_at)) : '';
+            })
+
             ->addColumn('attendance_info', function ($row) {
-                return '<button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent">
+                return '<button class="attendance-info-btn outline-0 border-0 bg-transparent" data-id="' . $row->id . '">
                             <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
                         </button>';
             })
@@ -457,6 +521,7 @@ class AttendaceController extends Controller
         $attendance->time_out = $request->clock_out;
         $attendance->reason = $request->reason;
         $attendance->remarks = $request->remarks;
+        $attendance->updated_by = Auth::user()->id;
         $attendance->save();
 
         Flasher::addSuccess('Attendance record updated successfully');

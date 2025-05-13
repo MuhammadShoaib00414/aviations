@@ -33,6 +33,7 @@
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
+        <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         @if ($CriticalAnnouncements)
@@ -2073,43 +2074,132 @@
 
 
 
+        {{--$("#submitTimeIn").click(function(e) {--}}
+        {{--    e.preventDefault();--}}
+
+        {{--    let timeIn = $("#time_in").val();--}}
+        {{--    let button = $(this);--}}
+
+
+        {{--    if (timeIn) {--}}
+        {{--        button.prop("disabled", true).text("Processing..");--}}
+
+        {{--        $.ajax({--}}
+        {{--            url: "{{ route('hr.timein.store') }}", // Laravel route--}}
+        {{--            type: "POST",--}}
+        {{--            data: {--}}
+        {{--                _token: "{{ csrf_token() }}",--}}
+        {{--                time_in: timeIn--}}
+        {{--            },--}}
+        {{--            success: function(response) {--}}
+        {{--                if (response.success) {--}}
+        {{--                    $('#flash-message-container').html(response.flasher);--}}
+        {{--                    $('#timeInModal').modal('hide'); // Close the modal--}}
+        {{--                    location.reload(); // Reload the page--}}
+        {{--                } else {--}}
+        {{--                    $('#flash-message-container').html(response.flasher);--}}
+        {{--                    $('#timeInModal').modal('hide');--}}
+        {{--                    button.prop("disabled", false).text("Time In");--}}
+        {{--                }--}}
+        {{--            },--}}
+        {{--            error: function(xhr) {--}}
+        {{--                alert("Error: " + xhr.responseJSON.message);--}}
+        {{--                button.prop("disabled", false).text("Time In");--}}
+        {{--            }--}}
+        {{--        });--}}
+        {{--    } else {--}}
+        {{--        alert("Please enter Time In.");--}}
+        {{--    }--}}
+        {{--});--}}
+
+
         $("#submitTimeIn").click(function(e) {
             e.preventDefault();
 
             let timeIn = $("#time_in").val();
             let button = $(this);
 
-
-            if (timeIn) {
-                button.prop("disabled", true).text("Processing..");
-
-                $.ajax({
-                    url: "{{ route('hr.timein.store') }}", // Laravel route
-                    type: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        time_in: timeIn
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#timeInModal').modal('hide'); // Close the modal
-                            location.reload(); // Reload the page
-                        } else {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#timeInModal').modal('hide');
-                            button.prop("disabled", false).text("Time In");
-                        }
-                    },
-                    error: function(xhr) {
-                        alert("Error: " + xhr.responseJSON.message);
-                        button.prop("disabled", false).text("Time In");
-                    }
-                });
-            } else {
+            if (!timeIn) {
                 alert("Please enter Time In.");
+                return;
+            }
+
+            button.prop("disabled", true).text("Checking location...");
+
+            // First check if browser geolocation is available and enabled
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    // Success - geolocation is enabled and permission granted
+                    function(position) {
+                        // Add coordinates to the request
+                        button.text("Processing...");
+                        submitTimeInRequest({
+                            time_in: timeIn,
+                            browser_latitude: position.coords.latitude,
+                            browser_longitude: position.coords.longitude,
+                            geolocation_enabled: true
+                        }, button);
+                    },
+                    // Error - geolocation is disabled or denied
+                    function(error) {
+                        button.prop("disabled", false).text("Time In");
+
+                        let errorMsg = "";
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+
+                                errorMsg = "Location is required for attendance. Please enable location access in your browser and refresh the page.";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMsg = "Location information is unavailable. Please check your device settings and try again.";
+                                break;
+                            case error.TIMEOUT:
+                                errorMsg = "The request to get location timed out. Please try again.";
+                                break;
+                            default:
+                                errorMsg = "An unknown error occurred while getting location. Please try again.";
+                        }
+
+                        // Show error message
+                        $('#location-error-message').text(errorMsg).show();
+                    },
+                    {
+                        timeout: 15000, // 15 seconds
+                        enableHighAccuracy: true
+                    }
+                );
+            } else {
+                // Browser doesn't support geolocation
+                button.prop("disabled", false).text("Time In");
+                $('#location-error-message').text("Your browser does not support geolocation. Please use a modern browser to mark attendance.").show();
             }
         });
+
+        function submitTimeInRequest(data, button) {
+            // Add CSRF token
+            data._token = "{{ csrf_token() }}";
+
+            $.ajax({
+                url: "{{ route('hr.timein.store') }}",
+                type: "POST",
+                data: data,
+                success: function(response) {
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        $('#timeInModal').modal('hide');
+                        location.reload();
+                    } else {
+                        $('#flash-message-container').html(response.flasher);
+                        $('#timeInModal').modal('hide');
+                        button.prop("disabled", false).text("Time In");
+                    }
+                },
+                error: function(xhr) {
+                    alert("Error: " + xhr.responseJSON.message);
+                    button.prop("disabled", false).text("Time In");
+                }
+            });
+        }
     });
 </script>
 

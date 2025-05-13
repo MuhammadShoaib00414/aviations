@@ -10,7 +10,7 @@
         <th class="text-center align-middle text-nowrap px-5">Clock In</th>
         <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
         <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
-        <th class="text-center align-middle text-nowrap px-5">Created By</th>
+        <th class="text-center align-middle text-nowrap px-5">Created By
         <th class="text-center align-middle text-nowrap px-5">Created At</th>
         <th class="text-center align-middle text-nowrap px-5">Updated By</th>
         <th class="text-center align-middle text-nowrap px-5">Updated At</th>
@@ -70,9 +70,21 @@
                     <td>{{ $attendance->time_in ?? '' }}</td>
                     <td>{{ $attendance->time_out ?? '' }}</td>
                     <td>{{ number_format($hours, 2) }}</td>
-                    <td>{{ $attendance->updated_by ?? '' }}</td>
-                    <td>{{ $attendance->updated_at ?? '' }}</td>
-                    <td>{{ $attendance->updated_by ?? '' }}</td>
+                    <td>
+                        @php
+                           $emp = \App\Models\HRM\Employee::where('user_id', $attendance->created_by)->first();
+                            $empName = $emp ? $emp->name : '';
+                        @endphp
+
+                        {{ $empName ?? '' }}
+                    </td>
+                    <td>{{ $attendance->created_at ?? '' }}</td>
+                    <td>
+                        @php
+                            $emp = \App\Models\HRM\Employee::where('user_id', $attendance->updated_by)->first();
+                             $empName = $emp ? $emp->name : '';
+                        @endphp
+                        {{ $empName }}</td>
                     <td>{{ $attendance->updated_at ?? '' }}</td>
                     <td class="text-center">
                         <button class="attendance-info-btn outline-0 border-0 bg-transparent" data-id="{{ $attendance->id }}">
@@ -94,6 +106,8 @@
 
         <!-- Employee Total row after each employee's records -->
         <tr class="summary-row">
+            <td></td>
+            <td></td>
             <td></td>
             <td></td>
             <td></td>
