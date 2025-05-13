@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ClientConfiguration;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Safety;
@@ -120,6 +121,9 @@ class DashboardController extends Controller
             ->latest()
             ->first();
 
+
+        $config = ClientConfiguration::select('location_required')->first();
+
         return view('pages.dashboards.index', compact(
             'publicHolidays',
             'licenceAproval',
@@ -132,7 +136,8 @@ class DashboardController extends Controller
             'sections',
             'announcements',
             'safetyAndSecurity',
-            'CriticalAnnouncements'
+            'CriticalAnnouncements',
+            'config'
         ));
     }
 
