@@ -119,6 +119,7 @@ use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\FlightNumberDataController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 

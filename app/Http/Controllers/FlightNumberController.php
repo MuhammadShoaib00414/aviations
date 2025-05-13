@@ -49,7 +49,7 @@ class FlightNumberController extends Controller
                     ->addColumn('flight_type', function($row){
                         $flight_type = "";
                         if (!empty($row->flightType)) {
-                            $flight_type =  $row->flightType->name;
+                            $flight_type =  $row->flightType->code;
                         }
                         return  $flight_type;
                     })

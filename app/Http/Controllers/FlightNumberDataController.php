@@ -8,19 +8,7 @@ use Illuminate\Http\Request;
 
 class FlightNumberDataController extends Controller
 {
-    // public function index()
-    // {
-
-    //     $FlightNumbers = FlightNumber::all();
-    //     $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
-    //     $handlingAirportIds = Airport::where('handling_airport', 1)->get();
-    //     $non_handling_airports = $airports->filter(function ($records) use ($handlingAirportIds) {
-    //         return !in_array($records->id, $handlingAirportIds);
-    //     });
-
-
-    // }
-
+    
     public function updateNullDirectionDistance()
     {
         

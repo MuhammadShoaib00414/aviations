@@ -230,25 +230,36 @@
             ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {
                 background: lightgreen;
             }
-            .select2-results__option {
-            font-size: 12px
-        }
 
-        .select2-container .select2-selection--single .select2-selection__rendered {
-            margin-top: 2px !important;
-            padding-left: 3px !important;
-        }
-        .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-    #tabreports .select2-container--bootstrap5 .select2-selection__clear{
-        right: 1rem !important;
-    }
-    
-    .airline-option span {display: inline-block;}
-    .airline-option span.airline-option-iata {width: 20px;}
-    .airline-option span.airline-option-icao {width: 27px;}
+            .select2-results__option {
+                font-size: 12px
+            }
+
+            .select2-container .select2-selection--single .select2-selection__rendered {
+                margin-top: 2px !important;
+                padding-left: 3px !important;
+            }
+
+            .ms-options-wrap {
+                display: flex;
+                justify-content: center
+            }
+
+            #tabreports .select2-container--bootstrap5 .select2-selection__clear {
+                right: 1rem !important;
+            }
+
+            .airline-option span {
+                display: inline-block;
+            }
+
+            .airline-option span.airline-option-iata {
+                width: 20px;
+            }
+
+            .airline-option span.airline-option-icao {
+                width: 27px;
+            }
 
             .cross-background::before {
                 content: '';
@@ -321,11 +332,13 @@
             }
 
             /*span.select2-dropdown.select2-dropdown--below {width: 160px !important;}*/
-            .airline-option, .airport-option {
+            .airline-option,
+            .airport-option {
                 font-size: 11px;
             }
 
-            .airline-option span, .airport-option span {
+            .airline-option span,
+            .airport-option span {
                 display: inline-block;
             }
 
@@ -407,56 +420,60 @@
                 position: fixed;
                 z-index: 100000;
                 height: 100vh;
+                display: flex;
+                justify-content:center;
+                align-items: center;
                 width: 100%;
                 top: 0px;
                 backdrop-filter: blur(3px);
                 left: 0;
-                display: none;
             }
-            .w-190{
+
+            .w-190 {
                 width: 190px;
             }
+
             .stLoader {
-                width: 85px;
-                padding: 17px;
-                aspect-ratio: 1;
-                border-radius: 50%;
-                background: #3378b9;
-                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
-                -webkit-mask: var(--_m);
-                mask: var(--_m);
-                -webkit-mask-composite: source-out;
-                mask-composite: subtract;
-                animation: l3 1s infinite linear;
-                margin: auto;
-                position: relative;
-                top: 50%;
+                background: url("{{ asset('assets/media/logo/preloader.gif') }}");
+                    background-position: center;
+    background-size: contain;
+    height: 50%;
+    width: 100%;
+    background-repeat: no-repeat;
             }
+
 
             @keyframes l3 {
                 to {
                     transform: rotate(1turn)
                 }
             }
-            .oceanText{
+
+            .oceanText {
                 color: #016064d6 !important
             }
-            .w-95{
+
+            .w-95 {
                 width: 95%;
             }
-            .Width60 .modal-dialog{
+
+            .Width60 .modal-dialog {
                 min-width: 500px !important;
             }
-            .Width900 .modal-dialog{
+
+            .Width900 .modal-dialog {
                 min-width: 900px !important;
             }
-            .blueShade2{
+
+            .blueShade2 {
                 background-color: #0089c0
             }
-            .blueShade3{
+
+            .blueShade3 {
                 background-color: #006790
             }
-            .blueShade4{
+
+            .blueShade4 {
                 background-color: #02435f
             }
         </style>
@@ -477,7 +494,7 @@
     @can('Staff Watch Create')
         <!-- Add new flight modal Begin -->
         <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-             aria-labelledby="toddlersLabel" aria-modal="true" >
+            aria-labelledby="toddlersLabel" aria-modal="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -487,7 +504,7 @@
                         </h5>
 
                         <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                                aria-label="Close">
+                            aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -500,7 +517,8 @@
             </div>
         </div>
 
-        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
+        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel"
+            aria-modal="true">
             <div class=" modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -510,7 +528,7 @@
                         </h5>
 
                         <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                                aria-label="Close">
+                            aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -522,8 +540,6 @@
                 </div>
             </div>
         </div>
-
-
     @endcan
     <!-- Add new flight modal End -->
     @push('scripts')
@@ -535,12 +551,12 @@
             }
 
             $formSubmitted = false;
-            $(function () {
+            $(function() {
                 $('.dmyDatepicker').datetimepicker({
                     format: 'd-M-Y',
                     timepicker: false
                 });
-                $(document).on('click', '.datetimepicker-view', function () {
+                $(document).on('click', '.datetimepicker-view', function() {
                     var sl = $(this);
                     sl.css('display', 'none');
                     sl.addClass("active");
@@ -554,10 +570,11 @@
                         format: 'Y-m-d H:i',
                         step: 5,
                         closeOnDateSelect: true,
-                        onChangeDateTime: function (ct, $i) {
+                        onChangeDateTime: function(ct, $i) {
                             var formattedDate = moment(ct).format("DD H:mm");
                             if (formattedDate !== "Invalid date") {
-                                $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                                $(this).parent().find('.datetimepicker-view.active').focus().html(
+                                    formattedDate).blur();
                             }
                             $(this).parent().find('.datetimepicker-view.active').css({
                                 'display': 'flex',
@@ -572,7 +589,9 @@
                 initDateTimePicker();
 
                 function formatDateToUTC(date) {
-                    const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+                    const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV",
+                        "DEC"
+                    ];
                     let utcDate = new Date(date);
                     let day = String(utcDate.getUTCDate()).padStart(2, '0');
                     let month = monthNames[utcDate.getUTCMonth()];
@@ -595,10 +614,10 @@
 
                 $.contextMenu({
                     selector: '.context-menu-one',
-                    callback: function (key, opt, e) {
+                    callback: function(key, opt, e) {
                         if (key === "new") {
                             let airline_id = $(this).attr('data-airline_id');
-                            let idString = $(this).attr('id');  // Get the id of the clicked element
+                            let idString = $(this).attr('id'); // Get the id of the clicked element
                             let parts = idString.split('-');
                             let prefix = parts[0];
                             if (prefix == 'flight') {
@@ -608,7 +627,7 @@
                                 let airport_id = $('#airport').find(":selected").val()
                                 let airport_name = $('#airport').find(":selected").text();
                                 $.ajax({
-                                    url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                                    url: "{{ url('api/staff-watch/add-new-form-popup') }}",
                                     method: 'GET',
                                     data: {
                                         'flight_id': flight_id,
@@ -617,17 +636,23 @@
                                         'airline_id': airline_id,
                                         'date': date
                                     },
-                                    success: function (data) {
+                                    success: function(data) {
                                         // Handle success
                                         $('#loader').hide();
                                         $("#addNewStaffFormBody").html(data);
                                         $("#addNewStaffModalMain").modal('show');
-                                        $('select[data-control="select2"]').each(function () {
+                                        $('select[data-control="select2"]').each(function() {
                                             $(this).select2({
-                                                dropdownParent: $('.addNewStaffModalMain'),
-                                                closeOnSelect: $(this).data('close-on-select') === true,
-                                                placeholder: $(this).data('placeholder'),
-                                                allowClear: $(this).data('allow-clear') === true
+                                                dropdownParent: $(
+                                                    '.addNewStaffModalMain'
+                                                ),
+                                                closeOnSelect: $(this).data(
+                                                        'close-on-select') ===
+                                                    true,
+                                                placeholder: $(this).data(
+                                                    'placeholder'),
+                                                allowClear: $(this).data(
+                                                    'allow-clear') === true
                                             });
                                         });
                                         $('.dmyDatepicker').datetimepicker({
@@ -636,15 +661,17 @@
                                         });
                                         initDateTimePicker();
                                     },
-                                    error: function (xhr, status, error) {
+                                    error: function(xhr, status, error) {
                                         $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
                                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
                             }
                         }
-                        if(key === "view"){
+                        if (key === "view") {
                             let idString = $(this).attr('id');
                             let parts = idString.split('-');
                             let prefix = parts[0];
@@ -654,23 +681,25 @@
                                 let airport_id = $('#airport').find(":selected").val()
                                 let airport_name = $('#airport').find(":selected").text();
                                 $.ajax({
-                                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                                    url: "{{ url('api/staff-watch/view-flight-details') }}",
                                     method: 'GET',
                                     data: {
                                         'airline_id': airline_id,
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
                                     },
-                                    success: function (data) {
+                                    success: function(data) {
                                         $("#viewStaffModalMain").addClass('Width60');
                                         $("#viewStaffModalMain").removeClass('Width900');
                                         $("#viewStafffFormBody").html(data);
                                         $("#viewStaffModalMain").modal('show');
                                         $('#loader').hide();
                                     },
-                                    error: function (xhr, status, error) {
+                                    error: function(xhr, status, error) {
                                         $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
                                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
@@ -678,19 +707,25 @@
                         }
                     },
                     items: {
-                        "view": {name: "View All", icon: "paste"},
-                        "new": {name: "Assign Staff", icon: "add"}
+                        "view": {
+                            name: "View All",
+                            icon: "paste"
+                        },
+                        "new": {
+                            name: "Assign Staff",
+                            icon: "add"
+                        }
                     }
                 });
 
-                $('.context-menu-one').on('click', function (e) {
+                $('.context-menu-one').on('click', function(e) {
                     console.log('clicked', this);
                 })
                 $.contextMenu({
                     selector: '.context-menu-two',
-                    callback: function (key, opt, e) {
+                    callback: function(key, opt, e) {
                         if (key === "new") {
-                            let idString = $(this).attr('id');  // Get the id of the clicked element
+                            let idString = $(this).attr('id'); // Get the id of the clicked element
                             let parts = idString.split('-');
                             let prefix = parts[0];
                             if (prefix == 'employee') {
@@ -703,7 +738,7 @@
                                 let employee_name = name;
                                 let employee_id = parts[1];
                                 $.ajax({
-                                    url: "{{url('api/staff-watch/add-new-employe-form-popup')}}",
+                                    url: "{{ url('api/staff-watch/add-new-employe-form-popup') }}",
                                     method: 'GET',
                                     data: {
                                         'employee_id': employee_id,
@@ -713,16 +748,22 @@
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
                                     },
-                                    success: function (data) {
+                                    success: function(data) {
                                         $('#loader').hide();
                                         $("#addNewStaffFormBody").html(data);
                                         $("#addNewStaffModalMain").modal('show');
-                                        $('select[data-control="select2"]').each(function () {
+                                        $('select[data-control="select2"]').each(function() {
                                             $(this).select2({
-                                                dropdownParent: $('.addNewStaffModalMain'),
-                                                closeOnSelect: $(this).data('close-on-select') === true,
-                                                placeholder: $(this).data('placeholder'),
-                                                allowClear: $(this).data('allow-clear') === true
+                                                dropdownParent: $(
+                                                    '.addNewStaffModalMain'
+                                                ),
+                                                closeOnSelect: $(this).data(
+                                                        'close-on-select') ===
+                                                    true,
+                                                placeholder: $(this).data(
+                                                    'placeholder'),
+                                                allowClear: $(this).data(
+                                                    'allow-clear') === true
                                             });
                                         });
                                         $('.dmyDatepicker').datetimepicker({
@@ -731,9 +772,11 @@
                                         });
                                         initDateTimePicker();
                                     },
-                                    error: function (xhr, status, error) {
+                                    error: function(xhr, status, error) {
                                         $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
                                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
@@ -741,19 +784,22 @@
                         }
                     },
                     items: {
-                        "new": {name: "Assign flight", icon: "add"}
+                        "new": {
+                            name: "Assign flight",
+                            icon: "add"
+                        }
                     }
                 });
 
-                $('.context-menu-two').on('click', function (e) {
+                $('.context-menu-two').on('click', function(e) {
                     console.log('clicked', this);
                 })
 
                 $.contextMenu({
                     selector: '.context-menu-three',
-                    callback: function (key, opt, e) {
+                    callback: function(key, opt, e) {
                         if (key === "new") {
-                            let idString = $(this).attr('id');  // Get the id of the clicked element
+                            let idString = $(this).attr('id'); // Get the id of the clicked element
                             let parts = idString.split('-');
                             let prefix = parts[0];
                             if (prefix == 'employee') {
@@ -766,7 +812,7 @@
                                 let employee_name = name;
                                 let employee_id = parts[1];
                                 $.ajax({
-                                    url: "{{url('api/staff-watch/add-new-employe-form-popup')}}",
+                                    url: "{{ url('api/staff-watch/add-new-employe-form-popup') }}",
                                     method: 'GET',
                                     data: {
                                         'employee_id': employee_id,
@@ -776,16 +822,22 @@
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
                                     },
-                                    success: function (data) {
+                                    success: function(data) {
                                         $('#loader').hide();
                                         $("#addNewStaffFormBody").html(data);
                                         $("#addNewStaffModalMain").modal('show');
-                                        $('select[data-control="select2"]').each(function () {
+                                        $('select[data-control="select2"]').each(function() {
                                             $(this).select2({
-                                                dropdownParent: $('.addNewStaffModalMain'),
-                                                closeOnSelect: $(this).data('close-on-select') === true,
-                                                placeholder: $(this).data('placeholder'),
-                                                allowClear: $(this).data('allow-clear') === true
+                                                dropdownParent: $(
+                                                    '.addNewStaffModalMain'
+                                                ),
+                                                closeOnSelect: $(this).data(
+                                                        'close-on-select') ===
+                                                    true,
+                                                placeholder: $(this).data(
+                                                    'placeholder'),
+                                                allowClear: $(this).data(
+                                                    'allow-clear') === true
                                             });
                                         });
                                         $('.dmyDatepicker').datetimepicker({
@@ -794,9 +846,11 @@
                                         });
                                         initDateTimePicker();
                                     },
-                                    error: function (xhr, status, error) {
+                                    error: function(xhr, status, error) {
                                         $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
                                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
@@ -813,15 +867,17 @@
                                     _token: '{{ csrf_token() }}',
                                     id: id
                                 },
-                                success: function (response) {
+                                success: function(response) {
                                     $('#loader').hide();
                                     var inputDate = $(".dateFilter").val();
                                     var airlines = jQuery('#airline').val();
                                     var airport = jQuery('#airport').val();
                                     customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success", "Employee removed from service successfully.", 'Success');
+                                    toastr.success("Success",
+                                        "Employee removed from service successfully.",
+                                        'Success');
                                 },
-                                error: function (xhr) {
+                                error: function(xhr) {
                                     $('#loader').hide();
                                     // Handle error
                                     if (xhr.status === 422) {
@@ -830,7 +886,8 @@
                                         for (let key in errors) {
                                             errorMessage += errors[key].join('<br>');
                                         }
-                                        $('#reportResult').html('<div class="alert alert-danger">' +
+                                        $('#reportResult').html(
+                                            '<div class="alert alert-danger">' +
                                             errorMessage + '</div>');
                                     } else {
                                         console.log(xhr.responseText);
@@ -847,23 +904,25 @@
                                 let airport_id = $('#airport').find(":selected").val()
                                 let airport_name = $('#airport').find(":selected").text();
                                 $.ajax({
-                                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                                    url: "{{ url('api/staff-watch/view-flight-details') }}",
                                     method: 'GET',
                                     data: {
                                         'airline_id': airline_id,
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
                                     },
-                                    success: function (data) {
+                                    success: function(data) {
                                         $("#viewStaffModalMain").addClass('Width60');
                                         $("#viewStaffModalMain").removeClass('Width900');
                                         $("#viewStafffFormBody").html(data);
                                         $("#viewStaffModalMain").modal('show');
                                         $('#loader').hide();
                                     },
-                                    error: function (xhr, status, error) {
+                                    error: function(xhr, status, error) {
                                         $('#loader').hide();
-                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
                                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
@@ -871,18 +930,27 @@
                         }
                     },
                     items: {
-                        "view": {name: "View All SLA", icon: "paste"},
-                        "new": {name: "Edit Duty", icon: "add"},
-                        "remove": {name: "Remove Duty", icon: "delete"}
+                        "view": {
+                            name: "View All SLA",
+                            icon: "paste"
+                        },
+                        "new": {
+                            name: "Edit Duty",
+                            icon: "add"
+                        },
+                        "remove": {
+                            name: "Remove Duty",
+                            icon: "delete"
+                        }
                     }
                 });
 
-                $('.context-menu-three').on('click', function (e) {
+                $('.context-menu-three').on('click', function(e) {
                     console.log('clicked', this);
                 })
             })
 
-            document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('DOMContentLoaded', function() {
                 // Function to copy time
                 function copyTime(sourceClass, targetClass, _this) {
                     var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
@@ -901,7 +969,7 @@
                 }
 
                 // Event delegation for cloning and newly added elements
-                document.addEventListener('click', function (e) {
+                document.addEventListener('click', function(e) {
                     if (e.target.classList.contains('copy_sla_start_time')) {
                         // Copy SLA Start Time to PLN Start Time
                         copyTime('start_time_sla', 'start_time_pln', e.target);
@@ -924,8 +992,8 @@
                 });
             });
 
-            $(window).on('load', function () {
-                setTimeout(function () {
+            $(window).on('load', function() {
+                setTimeout(function() {
                     if (staff_timelineAirport) {
                         $('#airport').val(staff_timelineAirport).trigger('change');
                     }
