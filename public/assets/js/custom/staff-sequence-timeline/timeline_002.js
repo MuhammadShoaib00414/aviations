@@ -1260,7 +1260,7 @@ links.Timeline.prototype.repaintAxisHorizontal = function() {
         if (!axis.backgroundLine) {
             // create the axis line background (for a background color or so)
             var backgroundLine = document.createElement("DIV");
-            backgroundLine.className = "timeline-axis";
+            backgroundLine.className = "timeline-axis s3";
             backgroundLine.style.position = "absolute";
             backgroundLine.style.left = "0px";
             backgroundLine.style.width = "100%";
@@ -1292,7 +1292,7 @@ links.Timeline.prototype.repaintAxisHorizontal = function() {
         else {
             // make the axis line
             var line = document.createElement("DIV");
-            line.className = "timeline-axis";
+            line.className = "timeline-axis s4";
             line.style.position = "absolute";
             line.style.left = "0px";
             line.style.width = "100%";
@@ -1927,11 +1927,13 @@ links.Timeline.prototype.repaintGroups = function() {
     if (!dom.groups.background) {
         // create the axis grid line background
         var background = document.createElement("DIV");
-        background.className = "timeline-axis";
+        background.className = "timeline-axis s1";
         background.style.position = "absolute";
         background.style.left = "0px";
         background.style.width = "100%";
         background.style.border = "none";
+        background.style.padding = "14px";
+        background.innerHTML = "Sidebar";
 
         frame.appendChild(background);
         dom.groups.background = background;
@@ -1942,7 +1944,7 @@ links.Timeline.prototype.repaintGroups = function() {
     if (!dom.groups.line) {
         // create the axis grid line
         var line = document.createElement("DIV");
-        line.className = "timeline-axis";
+        line.className = "timeline-axis s2";
         line.style.position = "absolute";
         line.style.left = "0px";
         line.style.width = "100%";
