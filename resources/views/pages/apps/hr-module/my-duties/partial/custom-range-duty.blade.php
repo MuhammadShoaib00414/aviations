@@ -13,7 +13,7 @@
                     <h5 class="fs-7 text-nowrap text-center">{{ $day['date'] }} {{ $day['day_name'] }}
                     </h5>
 
-                    @if ($day['on_leave'])
+                    @if ($day['on_leave'] && !$day['has_duties'])
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center pb-3">
                                 <div class="card position-relative p-3 rounded w-125px Leave h-25px">
@@ -50,17 +50,12 @@
                                 {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}
                             </span>
                             <span
-                                class="breakTime BreakTimeBtn text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2"
-                                data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
-                                data-employee="{{ $EmployeeId }}"
-                                data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
-                                data-end-time="{{ $day['EndTime'] !== null ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '-' }}">
+                                class="breakTime BreakTimeBtn text-light rounded fs-8  p-1 text-center d-inline-block w-125px mb-2">
                                 Break Time
                                 @if ($day['breakHours'] == 0.0)
                                     {{ $day['breakMinutes'] == 0 ? '-' : $day['breakMinutes'] . 'm' }}
                                 @else
-                                    {{ number_format($day['breakHours'], 2) }}h
-                                    {{ $day['breakMinutes'] }}m
+                                    {{ number_format($day['breakHours'], 2) }}h {{ $day['breakMinutes'] }}m
                                 @endif
                             </span>
                             <span
@@ -199,8 +194,7 @@
                                                     T-1</p>
                                             @endif
                                         </div>
-                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px"
-                                            style="margin-top:2px">
+                                        <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
                                             @if ($roster->type == 1)
                                                 {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
                                             @elseif($roster->type == 2)
@@ -211,7 +205,6 @@
                                             style="margin-top:2px">
                                             {{ $flight_info }}
                                         </p>
-
                                     </div>
 
                                     <div class="">
@@ -220,12 +213,11 @@
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
                                         <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
-                                            ACT
+                                            ACT -
                                             @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
-                                                -
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
-                                            @endif
-                                        </p>
+                                                @endif
+                                            </p>
                                     </div>
                                 </div>
 

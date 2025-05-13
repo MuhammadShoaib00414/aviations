@@ -12,27 +12,34 @@
         cursor: grabbing;
     }
 </style>
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
 <div class="card my-2">
     <form id="expirySummaryReportForm">
         <div class="card-body py-3 px-5">
             <div class="row">
                 <div class="col-lg-2 col-sm-6">
                     <label class="w-95px ps-2 mb-0">Airport</label>
-                    <select class="input rounded h-25px" name="exp_airport_id" id="exp_airport_id">
-                        <option value="" disabled selected>Select Airport</option>
+                    <select class="input rounded h-25px" id="exp_airport_id" name="exp_airport_id[]"
+                        data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                        multiple="multiple">
+                        <option value="select-all">Select All</option>
                         @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}" data-icao="{{ $airport->icao_code }}"
                                 data-iata="{{ $airport->iata_code }}">
                                 {{ $airport->iata_code }} | {{ $airport->icao_code }}
                             </option>
                         @endforeach
-
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6">
                     <label class="mb-0 ms-2">Department</label>
-                    <select class="input rounded h-25px" id="exp_department_id" name="exp_department_id">
-                        <option value="" selected disabled>Select Department</option>
+                    <select class="input rounded h-25px" id="exp_department_id" name="exp_department_id[]"
+                        multiple="multiple" data-close-on-select="false" data-allow-clear="true"
+                        data-placeholder="Select Department">
+                        <option value="select-all">Select All</option>
+
                         @foreach ($departments as $department)
                             <option value="{{ $department->id }}" data-name=" {{ $department->name }}">
                                 {{ $department->name }}
@@ -42,10 +49,13 @@
                 </div>
                 <div class="col-lg-2 col-sm-6">
                     <label class="mb-0 ms-2">Position</label>
-                    <select class="input rounded h-25px" id="position_id" name="position_id">
-                        <option value="" selected disabled>Select Position</option>
+                    <select class="input rounded h-25px" id="position_id" name="position_id[]" multiple="multiple"
+                        data-close-on-select="false" data-allow-clear="true" data-placeholder="Select Position">
+                        <option value="select-all">Select All</option>
+
                         @foreach ($positions as $position)
-                            <option value="{{ $position->id }}" data-name=" {{ $position->name }}">
+                            <option value="{{ $position->id }}" data-name=" {{ $position->name }}"
+                                data-department="{{ $position->department_id }}">
                                 {{ $position->name }}
                             </option>
                         @endforeach
@@ -55,6 +65,10 @@
         </div>
         <div class="card-footer p-3">
             <div class="d-flex justify-content-end">
+                <button type="button" id="ExpSumReset"
+                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
+                    Reset
+                    <i class="fa-refresh  fa-solid"></i> </button>
                 <button type="submit"
                     class="submitButton generateBtn h-30px d-flex justify-content-between align-items-center w-95px ms-0">
                     Search
@@ -97,7 +111,8 @@
 </div>
 
 <!-- Modal for Date Picker -->
-<div class="modal fade" id="datePickerModal" tabindex="-1" aria-labelledby="datePickerModalLabel" aria-hidden="true">
+<div class="modal fade" id="datePickerModal" tabindex="-1" aria-labelledby="datePickerModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -125,6 +140,122 @@
         let expirySummaryDataTable;
         let expirySummaryDataTableInitialized = false;
 
+        function MultiSelect2(element) {
+            $(element).select2({
+
+                dropdownAutoWidth: true,
+
+            });
+
+
+
+            $(element).on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+            $(element).on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
+        }
+
+
+        $('#exp_airport_id').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatAirportOption,
+            templateSelection: formatAirportSelection,
+            closeOnSelect: false
+        });
+
+        function formatAirportOption(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return $('<div class="airport-option">Select All</div>');
+            } else {
+                return $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                    '</span> | ' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                    '</div>'
+                );
+            }
+        }
+
+
+        function formatAirportSelection(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            if (option.text === "Select All") {
+                return "Select All";
+            } else {
+                return option.element.dataset.iata + ' | ' + option.element.dataset.icao;
+            }
+        }
+
+
+        $('#exp_airport_id').on('select2:select', function(e) {
+            const selectedValue = e.params.data.id;
+            const $select = $(this);
+            if (selectedValue === "select-all") {
+
+                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                    true);
+                $select.trigger('change');
+                $select.select2("close");
+            }
+        });
+
+
+        $('#exp_airport_id').on('change', function() {
+            const $select = $(this);
+            const allOptions = $select.find('option:not([value="select-all"])');
+            const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+            const allSelected = selectedOptions === allOptions.length;
+
+            if (allSelected) {
+                $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+            } else {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+            if (anyOptionUnselected) {
+                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+            }
+
+            if (selectedOptions > 0) {
+                $select.next('span.select2').find('ul').html(
+                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                );
+            } else {
+                $select.next('span.select2').find('ul').html('');
+            }
+        });
+
         // Initialize date picker once
         function initDatePicker() {
             if (!$.fn.datetimepicker.initialized) {
@@ -139,57 +270,36 @@
         initDatePicker()
         // Initialize select2 for airport dropdown
         function initSelect2() {
-            if (!$.fn.select2.expirySummaryInitialized) {
-                $('#exp_airport_id').select2({
-                    minimumResultsForSearch: Infinity,
-                    maximumSelectionLength: 2,
-                    placeholder: 'Select Airport',
-                    dropdownAutoWidth: true,
-                    templateResult: formatOption,
-                    templateSelection: formatSelection
-                });
-                $.fn.select2.expirySummaryInitialized = true;
-            }
 
-            $("#exp_department_id").select2({
-                minimumResultsForSearch: Infinity,
-                maximumSelectionLength: 2,
-                placeholder: 'Select Department',
-                dropdownAutoWidth: true,
-
-            });
-            $("#position_id").select2({
-                minimumResultsForSearch: Infinity,
-                maximumSelectionLength: 2,
-                placeholder: 'Select Position',
-                dropdownAutoWidth: true,
-
-            });
+            MultiSelect2('#exp_department_id');
+            MultiSelect2('#position_id');
         }
         initSelect2();
-        // Format options with minimized spacing
-        function formatOption(option) {
-            if (!option.id) return option.text;
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
 
-            return $(
-                `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 4px;">
-            <span>${iata}</span>
-            <span>|</span>
-            <span>${icao}</span>
-        </div>`
-            );
-        }
+        const allPositions = $('#position_id option').clone();
 
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text;
-            const iata = $(option.element).data('iata');
-            const icao = $(option.element).data('icao');
+        $('#exp_department_id').on('change', function() {
+            const departmentIds = $(this).val();
 
-            return `${iata} | ${icao}`;
-        }
+            if (departmentIds && departmentIds.length > 0) {
+                const filteredPositions = allPositions.filter(function() {
+                    return departmentIds.includes($(this).attr('data-department')) || $(this)
+                        .val() === "";
+                });
+
+                $('#position_id')
+                    .html(filteredPositions)
+                    .val("")
+                    .trigger('change');
+            } else {
+
+                $('#position_id')
+                    .html(allPositions)
+                    .val("")
+                    .trigger('change');
+            }
+        });
+
 
         // Attach event listeners to clickable elements
         function attachClickEvents() {
@@ -331,20 +441,40 @@
                 order: [
                     [1, 'asc']
                 ],
-
-
                 ajax: {
                     url: '{{ route('hr.staff.expiry.summary.data') }}',
                     type: 'POST',
                     data: function(d) {
                         d.exp_airport_id = $('#exp_airport_id').val() || '';
-                        d.department_id = $('#exp_department_id').val();
+                        d.exp_department_id = $('#exp_department_id').val();
                         d.position_id = $('#position_id').val();
                         d._token = $('meta[name="csrf-token"]').attr('content');
                     },
-                    error: function(xhr, error, thrown) {
-                        console.log('DataTables error:', error);
-                        console.log(xhr.responseText);
+                    dataFilter: function(response) {
+                        var json = JSON.parse(response);
+                        if (json.error) {
+                            $('#flash-message-container').html(json.flasher);
+                            // Return a properly formatted empty response
+                            return JSON.stringify({
+                                draw: json.draw,
+                                recordsTotal: 0,
+                                recordsFiltered: 0,
+                                data: [],
+                                error: json.error
+                            });
+                        }
+                        return response;
+                    },
+                    error: function(xhr) {
+                        expirySummaryDataTable.clear().draw();
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.flasher) {
+                                $('#flash-message-container').html(response.flasher);
+                            }
+                        } catch (e) {
+                            console.error('Error parsing response:', e);
+                        }
                     }
                 },
                 columns: columnDefs,
@@ -352,10 +482,12 @@
                     attachClickEvents();
                 },
                 initComplete: function() {
-                    expirySummaryDataTableInitialized = true;
-                    const $scrollBody = $('.dataTables_scrollBody');
+                    const $tableWrapper = $('#expirySummaryTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
-                }
+                },
             });
         }
 
@@ -390,6 +522,21 @@
             initExpirySummaryDataTable();
         });
 
+        $(document).on('click', '#ExpSumReset', function() {
+            $('#expirySummaryReportForm')[0].reset();
+            $('#exp_airport_id').val('').trigger('change');
+            $('#exp_department_id').val('').trigger('change');
+            $('#position_id').val('').trigger('change');
+
+            if ($.fn.DataTable.isDataTable('#expirySummaryTable')) {
+                let table = $('#expirySummaryTable').DataTable();
+                table.destroy();
+                $('#expirySummaryTable tbody').empty();
+
+            }
+
+        });
+
         // Date save functionality
         $(document).on('click', '#saveDate', function() {
             var selectedDate = $('#selectedDate').val();
@@ -409,12 +556,12 @@
                         date: selectedDate
                     },
                     success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
                         $('#datePickerModal').modal('hide');
-                        toastr.success('Record updated successfully!');
-                        if (expirySummaryDataTableInitialized) {
-                            expirySummaryDataTable.ajax.reload(null,
-                                false); // Reload data without resetting pagination
-                        }
+                        console.log(response.flasher);
+                        expirySummaryDataTable.ajax.reload(null,
+                            false);
+                        
                     },
                     error: function(xhr, status, error) {
                         console.error('Error:', error);

@@ -27,6 +27,7 @@ use App\Models\HRM\User;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -41,7 +42,7 @@ class StaffReportController extends Controller
 
         $license_approvals = LicenseApproval::all();
         // Show Airports
-        $airports = Airport::where('handling_airport', 1)->get();
+        $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         // Show Airlines
         $airlines = Airline::all();
@@ -50,8 +51,8 @@ class StaffReportController extends Controller
         $sla_services = AirlineSlaService::all();
 
         // Show Departments
-        $departments = Department::all();
-        $positions = Position::all();
+        $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
+        $positions = Position::where('deleted_at', null)->orderBy('name', 'asc')->get();
 
         // Show All Services
         $services = Service::all();
@@ -137,34 +138,41 @@ class StaffReportController extends Controller
 
     public function ExpiryReportData(Request $request)
     {
+
+
         $period = $request->period;
+        $start = $request->input('start', 0);
+        $length = $request->input('length', 10);
+        $searchValue = $request->input('search.value');
 
-        $employeesWithLicenses = Employee::whereHas('attachLicenses', function ($query) use ($period) {
-            $today = now('Asia/Karachi')->toDateString();
+        // Base query
+        $employeesQuery = Employee::query()
+            ->whereHas('attachLicenses', function ($query) use ($period) {
+                $today = now('Asia/Karachi')->toDateString();
 
-            switch ($period) {
-                case 'daily':
-                    $query->whereDate('dex', '=', $today);
-                    break;
-                case '7days':
-                    $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
-                    break;
-                case '14days':
-                    $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
-                    break;
-                case '30days':
-                    $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
-                    break;
-                case '60days':
-                    $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
-                    break;
-                case '90days':
-                    $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
-                    break;
-                default:
-                    $query->whereDate('dex', '=', $today);
-            }
-        })
+                switch ($period) {
+                    case 'daily':
+                        $query->whereDate('dex', '=', $today);
+                        break;
+                    case '7days':
+                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
+                        break;
+                    case '14days':
+                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
+                        break;
+                    case '30days':
+                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
+                        break;
+                    case '60days':
+                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
+                        break;
+                    case '90days':
+                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
+                        break;
+                    default:
+                        $query->whereDate('dex', '=', $today);
+                }
+            })
             ->with(['attachLicenses' => function ($query) use ($period) {
                 $today = now('Asia/Karachi')->toDateString();
 
@@ -190,29 +198,35 @@ class StaffReportController extends Controller
                     default:
                         $query->whereDate('dex', '=', $today);
                 }
-            }, 'position', 'department', 'user.airport'])
-            ;
+            }, 'position:id,name', 'department:id,name', 'user.airport']);
 
-
+        // Apply filters
         if ($request->exp_airport_id) {
-            $employeesWithLicenses->whereHas('user', function ($q) use ($request) {
-                $q->where('airport_id', $request->exp_airport_id);
+            $employeesQuery->whereHas('user', function ($q) use ($request) {
+                $q->whereIn('airport_id', $request->exp_airport_id);
             });
         }
 
         if ($request->department_id) {
-            $employeesWithLicenses->where('department_id', $request->department_id);
+            $employeesQuery->whereIn('department_id', $request->department_id);
         }
 
-        // Add position filter
         if ($request->position_id) {
-            $employeesWithLicenses->where('designation_id', $request->position_id);
-        }    
+            $employeesQuery->whereIn('designation_id', $request->position_id);
+        }
 
+        // Get total records count (without any filters)
+        $totalRecords = Employee::count();
 
+        // Get filtered count (with all filters applied)
+        $filteredRecords = $employeesQuery->count();
 
-        $data = $employeesWithLicenses->get()->map(function ($employee) {
-            return $employee->attachLicenses->map(function ($license) use ($employee) {  
+        // Apply pagination
+        $employees = $employeesQuery->skip($start)->take($length)->get();
+
+        // Prepare data
+        $data = $employees->map(function ($employee) {
+            return $employee->attachLicenses->map(function ($license) use ($employee) {
                 if (isset($employee->user) && !empty($employee->user->avatar)) {
                     $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
                 } else {
@@ -225,13 +239,23 @@ class StaffReportController extends Controller
 
                 $expiryStatus = 'N/A';
                 if (!empty($license->dex)) {
-                    $expiryStatus = Carbon::parse($license->dex)->diffForHumans();
+                    // $expiryStatus = Carbon::parse($license->dex)->diffForHumans();
+                    $expiryDate = Carbon::parse($license->dex);
+                    $daysLeft = $expiryDate->diffInDays(Carbon::now(), false); // false = allows negative values
+
+                    if ($daysLeft > 0) {
+                        $expiryStatus = "$daysLeft days left";
+                    } elseif ($daysLeft == 0) {
+                        $expiryStatus = "Expires today!";
+                    } else {
+                        $expiryStatus = "Expired " . abs($daysLeft) . " days ago";
+                    }
                 }
 
                 return [
-                    'profile_image' => '<img src="' . $profileImage . '" height="35px">',  
-                    'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->first_name ?? 'N/A') . '</a>',  // Added parentheses
-                    'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->last_name ?? 'N/A') . '</a>',  // Added parentheses
+                    'profile_image' => '<img src="' . $profileImage . '" height="35px">',
+                    'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->first_name ?? 'N/A') . '</a>',
+                    'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->last_name ?? 'N/A') . '</a>',
                     'user_status' => ($employee->is_active == 1 ? 'Active' : 'Inactive'),
                     'station' => $employee->user->airport->iata_code ?? 'N/A',
                     'license' => $license->license->name ?? 'N/A',
@@ -239,10 +263,14 @@ class StaffReportController extends Controller
                     'status' => $expiryStatus,
                 ];
             });
-        })->flatten(1);  
+        })->flatten(1);
 
-
-        return response()->json(['data' => $data]);
+        return response()->json([
+            'draw' => (int) $request->input('draw'),
+            'recordsTotal' => $totalRecords,
+            'recordsFiltered' => $filteredRecords,
+            'data' => $data,
+        ]);
     }
 
     public function updateLicenseDate(Request $request)
@@ -274,7 +302,9 @@ class StaffReportController extends Controller
         }
         $license->save();
 
-        return response()->json(['success' => true]);
+        Flasher::addSuccess('License date updated successfully.');
+
+        return response()->json(['success' => true, 'flasher' =>  Flasher::render(),]);
     }
 
     // Get Flight by airline
@@ -366,20 +396,20 @@ class StaffReportController extends Controller
 
         $data = $rosterServiceClients->map(function ($rosterServiceClient) {
             // Fetch flight and airline
-            $flight = Flight::where('id', $rosterServiceClient->flight_id)->select('id','flight_info','arrival_airport_id','departure_airport_id','std','atd')->first();
+            $flight = Flight::where('id', $rosterServiceClient->flight_id)->select('id', 'flight_info', 'arrival_airport_id', 'departure_airport_id', 'std', 'atd')->first();
             $flight_number = $flight->flight_info ?? '-';
             $flight_link = '<a href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
 
-            $airline = Airline::where('id', $rosterServiceClient->airline_id)->select('id','picture')->first();
+            $airline = Airline::where('id', $rosterServiceClient->airline_id)->select('id', 'picture')->first();
             $airline_logo_url = $airline ? asset('storage/airline_img/' . $airline->picture) : null;
 
             // Sector details
-            $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->select('id','iata_code')->first();
-            $departure_airport = Airport::where('id', $flight->departure_airport_id)->select('id','iata_code')->first();
-            $sector = $departure_airport->iata_code.'-'.$arrival_airport->iata_code;
+            $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->select('id', 'iata_code')->first();
+            $departure_airport = Airport::where('id', $flight->departure_airport_id)->select('id', 'iata_code')->first();
+            $sector = $departure_airport->iata_code . '-' . $arrival_airport->iata_code;
 
             // Fetech Service Type
-            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->select('id','turnaround_service','departure_service','arrival_service','abbr')->first();
+            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->select('id', 'turnaround_service', 'departure_service', 'arrival_service', 'abbr')->first();
             if ($slaService) {
                 if ($slaService->turnaround_service == 1) {
                     $service_type = 'Turnaround';
@@ -397,17 +427,17 @@ class StaffReportController extends Controller
             $atd = $flight && $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
 
             // Fetch Employee Data
-            $employee = Employee::where('id', $rosterServiceClient->employee_id)->select('id','employee_id','first_name','last_name','department_id')->first();
+            $employee = Employee::where('id', $rosterServiceClient->employee_id)->select('id', 'employee_id', 'first_name', 'last_name', 'department_id')->first();
             $staff_number = $employee->employee_id ?? '-';
             $first_name = $employee->first_name ?? '-';
             $last_name = $employee->last_name ?? '-';
 
             // Fetch Department
-            $position = Department::where('id', $employee->department_id)->select('id','name')->first();
+            $position = Department::where('id', $employee->department_id)->select('id', 'name')->first();
             $position_name = $position->name ?? '-';
 
             // Fetch Base
-            $airport = Airport::where('id', $rosterServiceClient->airport_id)->select('id','iata_code')->first();
+            $airport = Airport::where('id', $rosterServiceClient->airport_id)->select('id', 'iata_code')->first();
             if ($airport) {
                 $base = $airport->iata_code ?? '-';
             } else {
@@ -547,7 +577,7 @@ class StaffReportController extends Controller
 
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . '-' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
@@ -731,7 +761,7 @@ class StaffReportController extends Controller
             $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flightInfo . '</a>';
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . '-' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
@@ -1321,7 +1351,7 @@ class StaffReportController extends Controller
 
 
         $data = $uniqueAirlineIds->map(function ($airlineId, $index) use ($airlines, $request) {
-            $airline = Airline::where('id', $airlineId)->select('id','name', 'picture','iata','icao')->first();
+            $airline = Airline::where('id', $airlineId)->select('id', 'name', 'picture', 'iata', 'icao')->first();
 
             if (!$airline) {
                 return [
@@ -1364,7 +1394,7 @@ class StaffReportController extends Controller
 
             return [
                 'logo' => $logo,
-//                'airline' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                //                'airline' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
                 'airline' =>  $airline_name,
                 'iata' => $airline->iata,
                 'icao' => $airline->icao,
@@ -1458,7 +1488,7 @@ class StaffReportController extends Controller
 
         // Prepare the data for each unique flight
         $data = $uniqueFlightIds->map(function ($flightId) use ($flights, &$index) {
-            $flight = Flight::where('id', $flightId)->select('id','flight_info','arrival_airport_id','departure_airport_id')->first();
+            $flight = Flight::where('id', $flightId)->select('id', 'flight_info', 'arrival_airport_id', 'departure_airport_id')->first();
             if (!$flight) {
                 return [
                     'no' => '-',  // Increment the index with each iteration
@@ -1472,7 +1502,7 @@ class StaffReportController extends Controller
             $departureAirport = Airport::find($flight->departure_airport_id);
             $flight_number = $flight->flight_info ?? '-';
             $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_number . '</a>';
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . '-' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
             // Initialize planned and actual hours
             $plannedHours = 0;
@@ -1587,7 +1617,7 @@ class StaffReportController extends Controller
 
         // Prepare the data for each unique flight
         $data = $uniqueFlightIds->map(function ($flightId) use ($flights, &$index) {
-            $flight = Flight::where('id',$flightId)->select('id','flight_info','arrival_airport_id','departure_airport_id','std','atd','sta','ata')->first();
+            $flight = Flight::where('id', $flightId)->select('id', 'flight_info', 'arrival_airport_id', 'departure_airport_id', 'std', 'atd', 'sta', 'ata')->first();
             if (!$flight) {
                 return [
                     'no' => '-', // Increment the index with each iteration
@@ -1607,11 +1637,11 @@ class StaffReportController extends Controller
 
             $flight_info = $flight->flight_info;
             $flight_link = '<a class="d-inline-block w-45px" href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_info . '</a>';
-            $sector = ($departureAirport ? $departureAirport->iata_code : '-') .'-'. ($arrivalAirport ? $arrivalAirport->iata_code : '-');
+            $sector = ($departureAirport ? $departureAirport->iata_code : '-') . '-' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
             // Fetech Service Type
-            $rosterServiceClient = RosterServiceClient::where('flight_id', $flightId)->select('id','sla_id')->first();
-            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->select('id','turnaround_service','departure_service','arrival_service','abbr')->first();
+            $rosterServiceClient = RosterServiceClient::where('flight_id', $flightId)->select('id', 'sla_id')->first();
+            $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->select('id', 'turnaround_service', 'departure_service', 'arrival_service', 'abbr')->first();
             if ($slaService) {
                 if ($slaService->turnaround_service == 1) {
                     $service_type = 'Turnaround';
@@ -1859,8 +1889,8 @@ class StaffReportController extends Controller
     //expirySummaryReport
     public function getExpirySummaryData(Request $request)
     {
-        // Start query builder with optimized eager loading
-        $query = Employee::with([
+
+        $query = Employee::query()->with([
             'position:id,name',
             'department:id,name',
             'user:id,airport_id',
@@ -1884,17 +1914,17 @@ class StaffReportController extends Controller
         // Filter by airport if selected
         if ($request->exp_airport_id) {
             $query->whereHas('user', function ($q) use ($request) {
-                $q->where('airport_id', $request->exp_airport_id);
+                $q->whereIn('airport_id', $request->exp_airport_id);
             });
         }
 
-        if ($request->department_id) {
-            $query->where('department_id', $request->department_id);
+        if ($request->exp_department_id) {
+            $query->whereIn('department_id', $request->exp_department_id);
         }
 
         // Add position filter
         if ($request->position_id) {
-            $query->where('designation_id', $request->position_id);
+            $query->whereIn('designation_id', $request->position_id);
         }
 
         // Get license approvals - cache these for better performance

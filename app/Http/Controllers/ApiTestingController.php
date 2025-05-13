@@ -63,7 +63,7 @@ AA1312/1320";
 
     public function flightRadar($flightId)
     {
-        flightDiverted($flightId);
+        // flightDiverted($flightId);
         $callFrom   =   'UpdateMissingData';
         updateFlight($flightId,$callFrom);            
     }

@@ -1277,7 +1277,7 @@
                                         value="" name="acc_attachment">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
                                 <label class="w-250px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" id="acc_department"
@@ -1289,7 +1289,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
                                 <label class="w-250px">Position</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" id="acc_position"
@@ -1692,6 +1692,10 @@
                 $(".recive").select2({
                     dropdownParent: $("#addNewAsset")
                 });
+                $("#asset_location").select2({
+                    dropdownParent: $("#allocateEquipmentStaff")
+                });
+
                 applySelect2WithEllipsis(".auth", "#addNewAsset", 30);
                 applySelect2WithEllipsis(".order", "#addNewAsset", 30);
                 applySelect2WithEllipsis(".recive", "#addNewAsset", 30);
@@ -1749,6 +1753,20 @@
                 });
 
 
+                $("#acc_staff").on("change", function() {
+                    const selectedOption = $(this).find('option:selected');
+                    const departmentId = selectedOption.data('department');
+                    const PositionId = selectedOption.data('position');
+                    
+
+                    $('#acc_position')
+                        .val(PositionId)
+                        .trigger('change');
+
+                    $('#acc_department')
+                        .val(departmentId)
+                        .trigger('change')
+                });
 
 
                 const allPositions = $('#positionid option').clone();
@@ -3063,6 +3081,19 @@
                 $('.text-danger').text('');
                 $("#btnSubmit").removeClass("disabled").removeAttr("disabled");
                 $(".nextButtonasset").addClass("disabled").attr("disabled", true);
+
+            });
+            $('#addNewAsset').on('show.bs.modal', function() {
+                $('#addEditModalTitle').text('Add New Asset');
+                $('#addasset')[0].reset();
+                $('#asset_id').val('');
+                $('.order').val('').trigger('change');
+                $('.location').val('').trigger('change');
+                $('.auth').val('').trigger('change');
+                $('.recive').val('').trigger('change');
+                $('.text-danger').text('');
+                $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                $("#btnSubmit").addClass("disabled").attr("disabled", true);
 
             });
             $('#allocateStaff').on('hidden.bs.modal', function() {

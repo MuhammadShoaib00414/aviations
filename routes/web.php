@@ -118,6 +118,7 @@ use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\FlightNumberDataController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 
@@ -620,6 +621,8 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/equipment/data', [EquipmentsController::class, 'getAssignments'])->name('equipment.data');
         Route::post('/equipment.edit-document', [EquipmentsController::class, 'equipmentupdateDocument'])->name('equipment.edit.document');
         Route::post('/upload-equipment-document', [EquipmentsController::class, 'EQuploadDocument'])->name('equipment.upload.document');
+        Route::post('/upload-equipment-acc-document', [EquipmentsController::class, 'EQuploadAccDocument'])->name('equipment.upload.acc.document');
+    Route::delete('/equipment/Acc/{id}/delete-document', [EquipmentsController::class, 'deleteAccDocument'])->name('equipment.acc.delete.document');
         Route::delete('/equipment/{id}/delete-document', [EquipmentsController::class, 'deleteDocument'])->name('equipment.delete.document');
         Route::put('/new-equipment/{id}', [EquipmentsController::class, 'updateEquipment'])->name('New.Equipment.create.id');
         Route::get('/equipment/{id}/edit', [EquipmentsController::class, 'edit'])->name('equipment.assign.edit');
@@ -819,7 +822,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+//            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
@@ -888,6 +891,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/hr-attendance-report', [AttendaceController::class, 'attendanceReport']);
             Route::get('/attendance/data', [AttendaceController::class, 'getAttendanceData'])->name('attendance.data');
+            Route::get('/attendance/info/{id}', [AttendaceController::class, 'showInfo'])->name('attendance.info');
+
             //        Route::view('/Hr-attendance', 'pages.apps.attendance.index');
 
             //        Route::get('/hr/attendance/latest', [AttendaceController::class, 'getLatestAttendance'])->name('attendance.latest');
@@ -1203,6 +1208,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             //Admin Flight Numbers Begin
+            Route::get('/admin/flight-numbers/Data/Entry', [FlightNumberDataController::class, 'updateNullDirectionDistance']);
             Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('can:Flight Numbers View');
 
             //Admin Flight Numbers End
@@ -1432,7 +1438,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
+            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
 
             Route::get('flight-position', [FlightPositionController::class, 'index']);
