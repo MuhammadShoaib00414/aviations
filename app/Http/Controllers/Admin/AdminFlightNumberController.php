@@ -220,9 +220,9 @@ $data = $query->get();
                 ]);
                 if (!empty($flight_number)) {
                     $reply  =   1;
-                    Flasher::addSuccess('Flight number added successfully!');
+                    Flasher::addSuccess('Flight number added.');
                 } else {
-                    Flasher::addError('Flight number not creat!');
+                    Flasher::addError('Flight number not create.');
                 }
             } else {
                 Flasher::addError('Flight number Already exist!');
@@ -347,9 +347,9 @@ $data = $query->get();
                 ]);
                 if (!empty($flight_number)) {
                     $reply  =   1;
-                    Flasher::addSuccess('Flight number added successfully!');
+                    Flasher::addSuccess('Flight number updated');
                 } else {
-                    Flasher::addError('Flight number not creat!');
+                    Flasher::addError('Flight number not update');
                 }
                 // } else {
                 //     $msg    =   "Flight number Already exist";
@@ -391,9 +391,9 @@ $data = $query->get();
             if (!empty($FlightNumber)) {
                 $FlightNumber->delete();
                 $reply = 1;
-                Flasher::addSuccess('Flight number deleted successfully!');
+                Flasher::addSuccess('Flight number deleted');
             } else {
-                Flasher::addError('Flight number not found!');
+                Flasher::addError('Flight number not found');
             }
         } catch (\Exception $e) {
             DB::rollback();
@@ -424,7 +424,7 @@ $data = $query->get();
 
         // $flight_number->delete();
 
-        // return response()->json(['message' => 'Flight Number deleted successfully']);
+        // return response()->json(['message' => 'Flight Number deleted']);
     }
 
     public function add_flight_type(Request $request)
@@ -441,7 +441,7 @@ $data = $query->get();
         ]);
 
 
-        return response()->json(['success' => true, 'message' => 'Flight type added successfully']);
+        return response()->json(['success' => true, 'message' => 'Flight type added']);
     }
     public function delete_selected(Request $request)
     {
@@ -452,7 +452,7 @@ $data = $query->get();
         $ids = $request->input('ids');
         FlightNumber::whereIn('id', $ids)->delete();
         $reply = 1;
-        Flasher::addSuccess('Flight number deleted successfully!');
+        Flasher::addSuccess('Flight number deleted');
 
         if ($reply == 1) {
             DB::commit();

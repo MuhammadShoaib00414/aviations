@@ -1,48 +1,12 @@
 <x-default-layout>
     <style>
-        .select2-results__option {
-            font-size: 12px
-        }
 
         .select2-container .select2-selection--single .select2-selection__rendered {
             padding-left: 3px !important;
         }
 
-        .ms-options-wrap {
-            display: flex;
-            justify-content: center
-        }
-
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
-        }
-
-        .airline-option span {
-            display: inline-block;
-        }
-
-        .airline-option span.airline-option-iata {
-            width: 20px;
-        }
-
-        .airline-option span.airline-option-icao {
-            width: 27px;
-        }
-
-        .airport-option span {
-            display: inline-block;
-        }
-
-        .airport-option span.airport-option-iata {
-            width: 35px;
-        }
-
-        .airport-option span.airport-option-icao {
-            width: 30px;
-        }
-
-        .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
-            margin-top: 5px;
         }
     </style>
     @section('title')
@@ -65,48 +29,55 @@
             </ul>
         </div>
     </div>
-    <form id="FlightNumberFilterForm">
-        <div class="row mt-4">
-            <div class="col-lg-2 mt-4">
-                <label class="mb-0 w-60px ms-2">Airline</label>
-                <select autocomplete="off" class="input rounded" name="airlines_ids[]" data-close-on-select="false"
-                    data-placeholder="Select Airline" data-allow-clear="true" id="fil_airline_id" multiple="multiple">
-                    <option value="select-all" class="airline-option">select all</option>
-                    @foreach ($airlines as $airline)
-                        <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
-                            data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                            <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                            <span>{{ $airline->icao }}</span> | {{ $airline->name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-lg-2 mt-4">
-                <div>
-                    <label class=" fs-7 ms-6 mb-0 mt-1 ms-lg-9">Type</label>
-                </div>
-                <div class="d-flex">
-                    <select class="input ms-2 rounded h-25px type" id="type" name="type">
-                        <option value="all"> All </option>
-                        <option value="departure"> Departure </option>
-                        <option value="arrival"> Arrival </option>
-                    </select>
-                </div>
-            </div>
+    <div class="card my-2">
 
+        <form id="FlightNumberFilterForm">
+            <div class="card-body py-3 px-5">
 
-            <div class=" mt-2 d-flex justify-content-end">
-                <button type="button" id="FilReset"
-                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
-                    fdprocessedid="nkv37y">
-                    Reset
-                    <i class="fa-refresh  fa-solid"></i> </button>
-                <button type="submit" class="submitButton">
-                    Submit
-                </button>
+                <div class="row ">
+                    <div class="col-lg-2 mt-4">
+                        <label class="mb-0 ms-2">Airline</label>
+                        <select autocomplete="off" class="input rounded" name="airlines_ids[]"
+                            data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true"
+                            id="fil_airline_id" multiple="multiple">
+                            <option value="select-all" class="airline-option">select all</option>
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" class="airline-option"
+                                    data-icao="{{ $airline->icao }}"
+                                    data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                    <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-lg-2 mt-4">
+                        <div>
+                            <label class="mb-0 ms-2">Type</label>
+                        </div>
+                        <select class="input rounded h-25px type" id="type" name="type">
+                            <option value="all"> All </option>
+                            <option value="departure"> Departure </option>
+                            <option value="arrival"> Arrival </option>
+                        </select>
+                    </div>
+                </div>
             </div>
-        </div>
-    </form>
+            <div class="card-footer p-3">
+
+                <div class=" mt-2 d-flex justify-content-end">
+                    <button type="button" id="FilReset"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
+                        fdprocessedid="nkv37y">
+                        Reset
+                        <i class="fa-refresh  fa-solid"></i> </button>
+                    <button type="submit" class="submitButton">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
 
     @can('Flight Numbers Create')
         <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
@@ -117,7 +88,7 @@
     @endcan
 
     <div class="row mt-3">
-        <div class="col-sm-5 d-flex align-items-center">
+        <div class="col-sm-5 d-flex align-items-center ps-9">
             <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
                 type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
             <label class="fs-5" for="selectAllFNCheckbox">Select All</label>
@@ -265,21 +236,22 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="flight_type_id">Flight Type</label>
                                 <div class="input-group ">
-                                    <select class=" fs-8 h-25px input rounded" 
-                                         id="flight_type_id"
+                                    <select class=" fs-8 h-25px input rounded" id="flight_type_id"
                                         name="flight_type_id">
                                         <option value="">Select</option>
-                                        
+
                                         @foreach ($flighttypes ?? [] as $flighttype)
-                                            <option
-                                                value="{{ $flighttype->id }}"> {{ $flighttype->code }}</option>
+                                            <option value="{{ $flighttype->id }}"> {{ $flighttype->code }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="col-sm-12">
-                                <p class="text-danger fs-7 ms-5">*Note that the
+                            <div class="col-sm-12 d-flex">
+                                <div class="w-125px">
+
+                                </div>
+                                <p class="text-danger fs-7 w-325px ps-2 mt-2">*Note that the
                                     distance is calculated based on latitude and longitude points at
                                     airports and may not be precised</p>
                             </div>
@@ -349,7 +321,7 @@
                     // minimumResultsForSearch: Infinity,
                     dropdownParent: $('#addFlightNumberModal'),
                     dropdownAutoWidth: true,
-                    
+
                 });
 
                 // Format options with minimized spacing
@@ -532,9 +504,7 @@
                             },
                             {
                                 data: 'DT_RowIndex',
-                                searchable: false,
-                                // sortable: false,
-                                class: 'fw-bold w-12'
+                                searchable: false
                             },
                             {
                                 data: 'airline_name',

@@ -43,7 +43,8 @@
             <select name="direction" id="e_direction" class="input rounded" required>
                 <option value="">Select Direction</option>
                 <option {{ $flight_number->bound == 'In Bound' ? 'selected' : '' }} value="In Bound">In-Bound</option>
-                <option {{ $flight_number->bound == 'Out Bound' ? 'selected' : '' }} value="Out Bound">Out-Bound</option>
+                <option {{ $flight_number->bound == 'Out Bound' ? 'selected' : '' }} value="Out Bound">Out-Bound
+                </option>
             </select>
         </div>
     </div>
@@ -157,8 +158,11 @@
         </div>
     </div>
 
-    <div class="col-sm-12">
-        <p class="text-danger fs-7 ms-5">*Note that the
+    <div class="col-sm-12 d-flex">
+        <div class="w-125px">
+
+        </div>
+        <p class="text-danger fs-7 w-325px ps-2 mt-2">*Note that the
             distance is calculated based on latitude and longitude points at
             airports and may not be precised</p>
     </div>
