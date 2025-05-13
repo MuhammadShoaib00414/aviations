@@ -41,17 +41,67 @@ class NotificationController extends Controller
         return view('pages.apps.notification.index');
     }
 
+    // public function getUserNotifications()
+    // {
+    //     $notifications = Notification::where('user_id', auth()->id())
+    //         ->whereNull('read_at')
+    //         ->latest()
+    //         ->get();
+
+    //     $generalTitles = ['License Expiry', 'Library', 'Leave Management'];
+    //     $flightTitles = ['Flight Comm', 'Flight Chat', 'Flight Update'];
+
+    //     $generalNotifications = $notifications->filter(function ($notification) use ($generalTitles) {
+    //         return in_array($notification->title, $generalTitles);
+    //     })->values();
+
+    //     $flightNotifications = $notifications->filter(function ($notification) use ($flightTitles) {
+    //         return in_array($notification->title, $flightTitles);
+    //     })->values();
+
+    //     session()->put('general_notifications', $generalNotifications);
+    //     session()->put('flight_notifications', $flightNotifications);
+    //     return response()->json([
+    //         'general' => $generalNotifications,
+    //         'flight' => $flightNotifications,
+    //     ]);
+    // }
     public function getUserNotifications()
     {
-        $notifications = Notification::where('user_id', auth()->id())
-            ->whereNull('read_at')  // Better than ->where('read_at', null)
-            ->latest()
-            ->get();
-    
-        session()->put('new_notifications', $notifications);
-    
-        return response()->json($notifications);
+        session()->forget('general_notifications');
+        session()->forget('flight_notifications');
+        $notificationsQuery = Notification::where('user_id', auth()->id())
+            ->whereNull('read_at');
+
+        // Get all unread notifications
+        $notifications = $notificationsQuery->latest()->get();
+
+        // Get count of unread notifications
+        $unreadCount = $notifications->count();
+
+        $generalTitles = ['License Expiry', 'Library', 'Leave Management'];
+        $flightTitles = ['Flight Comm', 'Flight Chat', 'Flight Update'];
+
+        $generalNotifications = $notifications->filter(function ($notification) use ($generalTitles) {
+            return in_array($notification->title, $generalTitles);
+        })->values();
+
+        $flightNotifications = $notifications->filter(function ($notification) use ($flightTitles) {
+            return in_array($notification->title, $flightTitles);
+        })->values();
+
+        // Store in session
+        session()->put('general_notifications', $generalNotifications);
+        session()->put('flight_notifications', $flightNotifications);
+        session()->put('notifications_read', $unreadCount);
+
+        return response()->json([
+            'general' => $generalNotifications,
+            'flight' => $flightNotifications,
+            'unread_count' => $unreadCount,
+        ]);
     }
+
     public function getUnreadNotificationCount()
     {
         // session()->forget('notifications_read');

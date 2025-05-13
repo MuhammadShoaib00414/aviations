@@ -243,7 +243,7 @@ class SendLicenseReminders extends Command
                     $response = $this->firebaseService->sendNotification('License Expiry', $notificationBody, $device_token);
                     Notification::create([
                         'user_id' => $user->id,
-                        'title' => 'Leave Management',
+                        'title' => 'License Expiry',
                         'notification' => $notificationBody,
                         'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#license-approvals',
                         'document' => null,
