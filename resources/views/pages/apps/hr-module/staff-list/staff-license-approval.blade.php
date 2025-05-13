@@ -206,7 +206,7 @@
                             if (data) {
                                 return `
                                     <div class="btn-group btn-group-sx" role="group">
-                                        <button class="editBtn rounded-start" onclick="viewDocument('/uploads/attach-license-document/${data}')">View</button>
+                                        <button class="editBtn rounded-start" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
                                         <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
                                         <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
 <!--                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>-->
@@ -360,7 +360,7 @@
 
             });
         });
-        
+
 
         $(document).on('click', '.delAttachLicense', function() {
             let attachlicenseId = $(this).data('id');
@@ -585,7 +585,7 @@
         }
     }
     // View Document
-    function viewDocument(fileUrl) {
+    function viewLicenseDocument(fileUrl) {
         // Open the file in a new tab
         window.open(fileUrl, '_blank');
     }

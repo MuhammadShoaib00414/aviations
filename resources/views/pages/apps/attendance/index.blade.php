@@ -132,6 +132,8 @@
                         <th class="text-center align-middle text-nowrap px-5">Clock In</th>
                         <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
                         <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
+                        <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                        <th class="text-center align-middle text-nowrap px-5">Created At</th>
                         <th class="text-center align-middle text-nowrap px-5">Updated By</th>
                         <th class="text-center align-middle text-nowrap px-5">Updated At</th>
                         <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
