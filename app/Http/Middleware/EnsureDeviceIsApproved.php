@@ -10,6 +10,9 @@ class EnsureDeviceIsApproved
 {
     public function handle($request, Closure $next)
     {
+        if (session()->has('adminId')) {
+            return $next($request);
+        }
         $user = Auth::user();
 
         // Allow guests and login
