@@ -46,7 +46,7 @@ class AttendaceController extends Controller
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
                 'flasher' => Flasher::render(),
-                'success' => false,
+                'success' => true,
             ]);
         }
 
@@ -58,7 +58,7 @@ class AttendaceController extends Controller
                 Flasher::addError('Location is required to mark Time In..');
                 return response()->json([
                     'flasher' => Flasher::render(),
-                    'success' => false,
+                    'success' => true,
                 ]);
             }
         }
@@ -117,6 +117,7 @@ class AttendaceController extends Controller
 
 
 
+
         $attendance = StaffAttendance::where('employee_id', $employee->id)
             ->where('date', $date)
             ->orderBy('id', 'desc')
@@ -148,6 +149,7 @@ class AttendaceController extends Controller
     // Attendance Time In And Time Out in  Menu Profile
     public function timeIn(Request $request)
     {
+//        dd($request->all());
 
 
         $user = Auth::user();
@@ -166,7 +168,7 @@ class AttendaceController extends Controller
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
                 'flasher' => Flasher::render(),
-                'success' => false,
+                'error' => true,
             ]);
         }
 
@@ -179,7 +181,7 @@ class AttendaceController extends Controller
                 Flasher::addError('Unable to detect your location. Please try again.');
                 return response()->json([
                     'flasher' => Flasher::render(),
-                    'success' => false,
+                    'error' => true,
                 ]);
             }
         }
@@ -238,7 +240,7 @@ class AttendaceController extends Controller
                 Flasher::addError('Unable to detect your location. Please try again.');
                 return response()->json([
                     'flasher' => Flasher::render(),
-                    'success' => false,
+                    'error' => true,
                 ]);
             }
         }
