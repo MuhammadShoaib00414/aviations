@@ -41,7 +41,6 @@ class AttendaceController extends Controller
         $usingProxy = self::checkVpn($ip); // returns true or false
         $usedProxyStatus = $usingProxy ? 'yes' : 'no';
 
-        dd($usedProxyStatus);
 
         if ($config->attendance_proxy === 'not_allowed' && $usingProxy) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
@@ -188,10 +187,21 @@ class AttendaceController extends Controller
         }
 
 //        if($serviceData){
-//            return response()->json([
-//                'time_in_exists' => true,
-//                'status' => 'time_in'
-//            ]);
+////            return response()->json([
+////                'time_in_exists' => true,
+////                'status' => 'time_in'
+////            ]);
+//            if (!$attendance) {
+//                return response()->json([
+//                    'time_in_exists' => false, // No time in
+//                    'status' => 'no_record'
+//                ]);
+//            } elseif ($attendance->status == 'time_out') {
+//                return response()->json([
+//                    'time_in_exists' => true,
+//                    'status' => 'time_out'
+//                ]);
+//            }
 //        }
 
     }
