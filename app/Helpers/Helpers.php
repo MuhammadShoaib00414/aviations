@@ -6765,6 +6765,10 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                         dispatch(new SendFlightUpdateNotification($flight_id, 'Flight eta recived'))
                             ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                     }
+                    
+                    if (!empty($flight_data) && !empty($flight_data['route'])) {
+                        $update_data['route']   =   $flight_data['route'];
+                    }
                     //New
 
                     if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
@@ -7042,7 +7046,7 @@ if (!function_exists('notifyFlightUpdates')) {
 if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
-        $org_flight     =   Flight::with('departureAirport','arrivalAirport')->where('id', $flight_id)->first();
+        $org_flight     =   Flight::with('aircraft','departureAirport','arrivalAirport')->where('id', $flight_id)->first();
         $date   = $org_flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
         $flight_info = strtolower(str_replace([' ', '-'], '', $org_flight->flight_info));
@@ -7350,7 +7354,6 @@ if (!function_exists('updateFlight')) {
                         }
 
                         $aircraft = "";
-
                         if (empty($flight->aircraft_id) && !empty($result['aircraft_reg'])) {
                             $aircraft = registerAircraft(str_replace('-', '', $result['aircraft_reg']), $flight->airline_id);
                             if ($aircraft && !empty($aircraft->id)) {
@@ -7360,7 +7363,21 @@ if (!function_exists('updateFlight')) {
                                 $history_data['old_aircraft_id'] = $flight->aircraft_id;
                                 $history_data['is_processed'] = 0;
                             }
-                        }
+                        } elseif (!empty($flight->aircraft) && !empty($result['aircraft_reg'])) {
+                            if($flight->aircraft->name != $result['aircraft_reg']){
+                                $crawl_aircraft = Aircraft::where('name',$result['aircraft_reg'])->first();
+                                $crawl_aircraft_flight = Flight::where(['flight_info' => $flight->flight_info,'aircraft_id'=>$crawl_aircraft->id,'departure_airport_id'=>$departure_airport_id,'arrival_airport_id' => $arrival_airport_id])->first();
+                                if (!empty($crawl_aircraft_flight)) {
+                                    $update_data['aircraft_id'] = $crawl_aircraft->id;
+
+                                    $history_data['aircraft_id'] = $crawl_aircraft->id;
+                                    $history_data['old_aircraft_id'] = $flight->aircraft_id;
+                                    $history_data['is_processed'] = 0;
+                                    dispatch(new SendFlightUpdateNotification($flight->id, 'Flight aircraft registration updated.'))
+                                    ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
+                                }
+                            }
+                        } 
 
                         if (!empty($result['aircraft']) && !empty($aircraft)) {
                             $aircraft_type = AircraftType::where('airline_id', $aircraft->airline_id)
@@ -7441,6 +7458,7 @@ if (!function_exists('updateFlight')) {
                             $response = Http::get($flightRadarUrl);
                             if ($response->successful()) {
                                 $response_object = $response->object();
+                                dd($response_object);
                                 $new_callsign = $response_object->identification->callsign ?? "";
                                 $new_gate1 = $response_object->airport->origin->info->gate ?? "";
                                 $new_gate2 = $response_object->airport->destination->info->gate ?? "";
@@ -7452,18 +7470,21 @@ if (!function_exists('updateFlight')) {
                                     $history_data['call_sign'] = $new_callsign;
                                     $history_data['old_call_sign'] = $flight->call_sign;
                                 }
+                                
                                 if ($new_gate1) {
-                                    $update_data['gate'] = $new_gate1;
+                                    $update_data['gate_dep'] = $new_gate1;
 
-                                    $history_data['gate'] = $new_gate1;
-                                    $history_data['old_gate'] = $flight->gate;
-                                }
-                                if ($new_gate2) {
-                                    $update_data['gate_dep'] = $new_gate2;
-
-                                    $history_data['gate_dep'] = $new_gate2;
+                                    $history_data['gate_dep'] = $new_gate1;
                                     $history_data['old_gate_dep'] = $flight->gate_dep;
                                 }
+
+                                if ($new_gate2) {
+                                    $update_data['gate'] = $new_gate2;
+
+                                    $history_data['gate'] = $new_gate2;
+                                    $history_data['old_gate'] = $flight->gate;
+                                }
+
                                 if ($new_hex) {
                                     $update_data['hex'] = $new_hex;
 

@@ -107,6 +107,7 @@ class FlightWatchModalResource extends JsonResource
                 'city' => $this->departureAirport?->city,
                 'icao_code' => $this->departureAirport?->icao_code,
                 'iata_code' => $this->departureAirport?->iata_code,
+                'handling_airport'  =>  $this->departureAirport?->handling_airport,
                 'country' => [
                     'id' => $this->departureAirport?->country?->id,
                     'name' => $this->departureAirport?->country?->name,
@@ -119,6 +120,7 @@ class FlightWatchModalResource extends JsonResource
                 'city' => $this->arrivalAirport?->city,
                 'icao_code' => $this->arrivalAirport?->icao_code,
                 'iata_code' => $this->arrivalAirport?->iata_code,
+                'handling_airport'  =>  $this->arrivalAirport?->handling_airport,
                 'country' => [
                     'id' => $this->arrivalAirport?->country?->id,
                     'name' => $this->arrivalAirport?->country?->name,
@@ -128,6 +130,8 @@ class FlightWatchModalResource extends JsonResource
 
                 'sector_ldm'            => $this->sector_ldm ,
                 'gate'                  => $this->gate ?? '',
+                'gate_dep'              =>  $this->gate_dep?? '',
+                'route'                 =>  $this->route??"",
                 'aircraft_id'           => $this->aircraft_id ?? null,
                 'aircraft_type_id'      => $this->aircraft_type_id ?? null,
                 'id'                    => $this->id,

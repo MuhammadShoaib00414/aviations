@@ -2712,7 +2712,8 @@ class FlightWatchController extends Controller
                 'pax_inf_booked',
                 'capacity_s',
                 'capacity_m',
-                'capacity_j'
+                'capacity_j',
+                'route'
             ]);
 
         $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
@@ -3576,8 +3577,8 @@ class FlightWatchController extends Controller
             'chat_ssr',
             'sector_ldm',
             'airline:id,name,iata,icao,callsign,flag_mvt_ldm',
-            'departureAirport:id,country_id,name,city,icao_code,iata_code',
-            'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
+            'departureAirport:id,country_id,name,city,icao_code,iata_code,handling_airport',
+            'arrivalAirport:id,country_id,name,city,icao_code,iata_code,handling_airport',
             'aircraft:id,name,aircraft_type_id,config_a,config_c,config_w,config_y',
             'aircraft.aircraftType:id,icao,iata_name,airline_id',
             'departureAirport.country:id,name',
@@ -3648,6 +3649,7 @@ class FlightWatchController extends Controller
                 'cargo_in_cabin',
                 'call_sign',
                 'gate',
+                'gate_dep',
                 'pos',
                 'etot',
                 'ptd',
