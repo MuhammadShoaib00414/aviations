@@ -6324,6 +6324,10 @@ if (!function_exists('flightAware15Min')) {
                         // $eta_diff_in_minutes = Carbon::now()->diffInMinutes($eta_plus_15);
                         // dispatch(new \App\Jobs\ProcessFlightAwareJob($flight_q->id))->delay(now()->addMinutes($eta_diff_in_minutes))->onQueue('call-flight-aware-api');
                     }
+
+                    if (!empty($flight_data) && !empty($flight_data['route'])) {
+                        $update_data['route']   =   $flight_data['route'];
+                    }
                     //New
 
                     if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
