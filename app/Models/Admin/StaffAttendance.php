@@ -30,6 +30,7 @@ class StaffAttendance extends Model
         'regionName',
         'cityName',
         'zipCode',
+        'used_proxy',
         'created_by',
         'updated_by',
     ];

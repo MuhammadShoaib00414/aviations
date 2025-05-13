@@ -10,12 +10,15 @@ class EnsureDeviceIsApproved
 {
     public function handle($request, Closure $next)
     {
+        if (session()->has('adminId')) {
+            return $next($request);
+        }
         $user = Auth::user();
 
         // Allow guests and login
-        if (!$user) {
-            return $next($request);
-        }
+        // if (!$user) {
+        //     return $next($request);
+        // }
 
         // Check if user has approved device (adjust as needed)
         // $deviceApproved = UserDevice::where('user_id',$user->id)->where('device_fingerprint', session('fingerprint'))->where('device_approved', true)->exists();
