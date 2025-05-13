@@ -50,64 +50,18 @@ class AttendaceController extends Controller
             ]);
         }
 
-        // Check if location is required
-//        $location = null;
-//        if ($config->location_required === 'yes') {
-//            $location = Location::get($ip);
-//
-//            if (!$location) {
-//                Flasher::addError('Unable to detect your location. Please try again.');
-//                return response()->json([
-//                    'flasher' => Flasher::render(),
-//                    'success' => false,
-//                ]);
-//            }
-//        }
-
+        //Check if location is required
+        $location = null;
         if ($config->location_required === 'yes') {
-            if (!$request->has('browser_latitude') || !$request->has('browser_longitude')) {
-                Flasher::addError('Browser location is required for attendance. Please enable location services in your browser and try again.');
+            $location = Location::get($ip);
+            if (!$location) {
+                Flasher::addError('Location is required to mark Time In..');
                 return response()->json([
                     'flasher' => Flasher::render(),
                     'success' => false,
                 ]);
             }
-
-            // Use browser coordinates
-            $longitude = $request->browser_longitude;
-            $latitude = $request->browser_latitude;
-
-
-
-            $ipLocation = Location::get($ip);
-            if ($ipLocation) {
-                $regionName = $ipLocation->regionName;
-                $cityName = $ipLocation->cityName;
-                $zipCode = $ipLocation->zipCode;
-            } else {
-                $regionName = null;
-                $cityName = null;
-                $zipCode = null;
-            }
-        } else {
-            // Location not required, try IP based location
-            $location = Location::get($ip);
-
-            if ($location) {
-                $longitude = $location->longitude;
-                $latitude = $location->latitude;
-                $regionName = $location->regionName;
-                $cityName = $location->cityName;
-                $zipCode = $location->zipCode;
-            } else {
-                $longitude = null;
-                $latitude = null;
-                $regionName = null;
-                $cityName = null;
-                $zipCode = null;
-            }
         }
-
 
       $ip_address = null;
        if($config->ip_require === 'yes') {
@@ -133,18 +87,12 @@ class AttendaceController extends Controller
             'time_in' => $time_in,
             'status' => 'time_in',
             'device_name' => $existingDevice->device_name ?? null,
-//            'ip_address' => $ip_address ?? null,
-//            'longitude' => $location->longitude ?? null,
-//            'latitude' => $location->latitude ?? null,
-//            'regionName' => $location->regionName ?? null,
-//            'cityName' => $location->cityName ?? null,
-//            'zipCode' => $location->zipCode ?? null,
-            'ip_address' => $ip_address,
-            'longitude' => $longitude,
-            'latitude' => $latitude,
-            'regionName' => $regionName,
-            'cityName' => $cityName,
-            'zipCode' => $zipCode,
+            'ip_address' => $ip_address ?? null,
+            'longitude' => $location->longitude ?? null,
+            'latitude' => $location->latitude ?? null,
+            'regionName' => $location->regionName ?? null,
+            'cityName' => $location->cityName ?? null,
+            'zipCode' => $location->zipCode ?? null,
             'used_proxy' => $usedProxyStatus,
         ]);
 
@@ -174,40 +122,30 @@ class AttendaceController extends Controller
             ->orderBy('id', 'desc')
             ->first();
 
-        if (!$attendance) {
-            return response()->json([
-                'time_in_exists' => false, // No time in
-                'status' => 'no_record'
-            ]);
-        } elseif ($attendance->status == 'time_out') {
-            return response()->json([
-                'time_in_exists' => true,
-                'status' => 'time_out'
-            ]);
+        if($serviceData){
+            if (!$attendance) {
+                return response()->json([
+                    'time_in_exists' => false, // No time in
+                    'status' => 'no_record'
+                ]);
+            } elseif ($attendance->status == 'time_out') {
+                return response()->json([
+                    'time_in_exists' => true,
+                    'status' => 'time_out'
+                ]);
+            }
         }
 
-//        if($serviceData){
-////            return response()->json([
-////                'time_in_exists' => true,
-////                'status' => 'time_in'
-////            ]);
-//            if (!$attendance) {
-//                return response()->json([
-//                    'time_in_exists' => false, // No time in
-//                    'status' => 'no_record'
-//                ]);
-//            } elseif ($attendance->status == 'time_out') {
-//                return response()->json([
-//                    'time_in_exists' => true,
-//                    'status' => 'time_out'
-//                ]);
-//            }
-//        }
+
+//            return response()->json([
+//                'time_in_exists' => true,
+//                'status' => 'time_in'
+//            ]);
 
     }
 
 
-    // Attendance Time In And Time Out in Profile
+    // Attendance Time In And Time Out in  Menu Profile
     public function timeIn(Request $request)
     {
 
