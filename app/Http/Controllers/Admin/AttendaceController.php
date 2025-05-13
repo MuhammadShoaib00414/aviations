@@ -272,7 +272,8 @@ class AttendaceController extends Controller
     {
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
-
+        $config = ClientConfiguration::first();
+        
         $ip = $request->ip();
 
         $ip_address = null;
