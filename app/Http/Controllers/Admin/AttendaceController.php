@@ -8,6 +8,7 @@ use App\Models\ClientConfiguration;
 use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\Employee;
 use App\Models\UserDevice;
+use App\Models\HRM\RosterServiceClient;
 use App\Services\DeviceFingerprintService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Carbon;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Yajra\DataTables\Facades\DataTables;
 use Stevebauman\Location\Facades\Location;
+
 
 
 class AttendaceController extends Controller
@@ -30,31 +32,21 @@ class AttendaceController extends Controller
         $employee = Employee::where('user_id', $user->id)->first();
         $ip = $request->ip();
 
-//        $ip = '39.63.240.116';
-
-
-        $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
-        $fingerprint = $fingerprintdata['fingerprint'];
-        // Check if this fingerprint already exists for the current user
-        $existingDevice = UserDevice::where('user_id', auth()->id())
-            ->where('device_fingerprint', $fingerprint)
-            ->whereNull('deleted_at')
-            ->first();
-
-
-
+//        $ip = "51.159.225.189";
 
         $config = ClientConfiguration::first();
 
         // Check if the user is using a VPN or proxy
-        if ($config->attendance_proxy === 'not_allowed' && self::checkVpn($ip)) {
+        $usingProxy = self::checkVpn($ip); // returns true or false
+        $usedProxyStatus = $usingProxy ? 'yes' : 'no';
+
+        if ($config->attendance_proxy === 'not_allowed' && $usingProxy) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => false,
             ]);
         }
-
 
         // Check if location is required
         $location = null;
@@ -71,20 +63,22 @@ class AttendaceController extends Controller
         }
 
 
-        $ip_address = null;
+      $ip_address = null;
        if($config->ip_require === 'yes') {
            $ip_address = $ip;
         }
 
-
-
-
+       // Check User Device name
+        $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
+        $fingerprint = $fingerprintdata['fingerprint'];
+        // Check if this fingerprint already exists for the current user
+        $existingDevice = UserDevice::where('user_id', auth()->id())
+            ->where('device_fingerprint', $fingerprint)
+            ->whereNull('deleted_at')
+            ->first();
 
         $time_in = Carbon::parse($request->time_in)->format('H:i');
         $date = now()->format('Y-m-d');
-
-
-
 
 
         StaffAttendance::create([
@@ -92,12 +86,14 @@ class AttendaceController extends Controller
             'date' => $date,
             'time_in' => $time_in,
             'status' => 'time_in',
+            'device_name' => $existingDevice->device_name ?? null,
             'ip_address' => $ip_address ?? null,
             'longitude' => $location->longitude ?? null,
             'latitude' => $location->latitude ?? null,
             'regionName' => $location->regionName ?? null,
             'cityName' => $location->cityName ?? null,
             'zipCode' => $location->zipCode ?? null,
+            'used_proxy' => $usedProxyStatus,
         ]);
 
         Flasher::addSuccess('Time In recorded successfully');
@@ -110,32 +106,40 @@ class AttendaceController extends Controller
 
     public function checkTimeIn()
     {
+
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
         $date = now()->format('Y-m-d');
 
-
-        $attendance = StaffAttendance::where('employee_id', $employee->id)
+        $serviceData = RosterServiceClient::where('employee_id', $employee->id)
             ->where('date', $date)
-            ->orderBy('id', 'desc')
             ->first();
 
-        if (!$attendance) {
-            return response()->json([
-                'time_in_exists' => false, // No time in
-                'status' => 'no_record'
-            ]);
-        } elseif ($attendance->status == 'time_out') {
+
+
+//        $attendance = StaffAttendance::where('employee_id', $employee->id)
+//            ->where('date', $date)
+//            ->orderBy('id', 'desc')
+//            ->first();
+
+//        if (!$attendance) {
+//            return response()->json([
+//                'time_in_exists' => false, // No time in
+//                'status' => 'no_record'
+//            ]);
+//        } elseif ($attendance->status == 'time_out') {
+//            return response()->json([
+//                'time_in_exists' => true,
+//                'status' => 'time_out'
+//            ]);
+//        }
+
+        if($serviceData){
             return response()->json([
                 'time_in_exists' => true,
-                'status' => 'time_out'
+                'status' => 'time_in'
             ]);
         }
-
-        return response()->json([
-            'time_in_exists' => true,
-            'status' => 'time_in'
-        ]);
 
     }
 
@@ -143,27 +147,21 @@ class AttendaceController extends Controller
     // Attendance Time In And Time Out in Profile
     public function timeIn(Request $request)
     {
-        //        dd($request->all());
+
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
-
-        $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
-        $fingerprint = $fingerprintdata['fingerprint'];
-        // Check if this fingerprint already exists for the current user
-        $existingDevice = UserDevice::where('user_id', auth()->id())
-            ->where('device_fingerprint', $fingerprint)
-            ->whereNull('deleted_at')
-            ->first();
-
-        dd($existingDevice);
-
-
         $ip = $request->ip();
+
+//        $ip = "51.159.225.189";
 
         $config = ClientConfiguration::first();
 
-        if ($config->attendance_proxy === 'not_allowed' && self::checkVpn($ip)) {
+        // Check if the user is using a VPN or proxy
+        $usingProxy = self::checkVpn($ip); // returns true or false
+        $usedProxyStatus = $usingProxy ? 'yes' : 'no';
+
+        if ($config->attendance_proxy === 'not_allowed' && $usingProxy) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -191,17 +189,29 @@ class AttendaceController extends Controller
             $ip_address = $ip;
         }
 
+        // Check User Device name
+        $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
+        $fingerprint = $fingerprintdata['fingerprint'];
+        // Check if this fingerprint already exists for the current user
+        $existingDevice = UserDevice::where('user_id', auth()->id())
+            ->where('device_fingerprint', $fingerprint)
+            ->whereNull('deleted_at')
+            ->first();
+
+
         $attendance = new StaffAttendance();
         $attendance->employee_id = $employee->id;
         $attendance->date = now()->format('Y-m-d');
         $attendance->time_in = Carbon::now()->format('H:i');
         $attendance->status = 'time_in';
+        $attendance->device_name = $existingDevice->device_name ?? null;
         $attendance->ip_address = $ip_address ?? null;
         $attendance->longitude = $location->longitude ?? null;
         $attendance->latitude = $location->latitude ?? null;
         $attendance->regionName = $location->regionName ?? null;
         $attendance->cityName = $location->cityName ?? null;
         $attendance->zipCode = $location->zipCode ?? null;
+        $attendance->used_proxy = $usedProxyStatus;
         $attendance->save();
         return redirect()->back()->with('success', 'Time In recorded successfully.');
     }
@@ -211,6 +221,27 @@ class AttendaceController extends Controller
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
 
+        $ip = $request->ip();
+
+        $ip_address = null;
+        if($config->ip_require === 'yes') {
+            $ip_address = $ip;
+        }
+
+        $location = null;
+        if ($config->location_required === 'yes') {
+            $location = Location::get($ip);
+
+            if (!$location) {
+                Flasher::addError('Unable to detect your location. Please try again.');
+                return response()->json([
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ]);
+            }
+        }
+
+
 
         // Find today's attendance record
         $attendance = StaffAttendance::where('employee_id', $employee->id)
@@ -218,8 +249,24 @@ class AttendaceController extends Controller
             ->orderBy('id', 'desc')
             ->first();
 
+
+        // Check Device name
+        $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
+        $fingerprint = $fingerprintdata['fingerprint'];
+        // Check if this fingerprint already exists for the current user
+        $existingDevice = UserDevice::where('user_id', auth()->id())
+            ->where('device_fingerprint', $fingerprint)
+            ->whereNull('deleted_at')
+            ->first();
+
         $attendance->time_out = Carbon::now()->format('H:i');
         $attendance->status = 'time_out';
+        $attendance->time_out_ip = $ip_address;
+        $attendance->time_out_device = $existingDevice->device_name ?? null;
+        $attendance->time_out_longitude = $location->longitude ?? null;
+        $attendance->time_out_latitude = $location->latitude ?? null;
+        $attendance->time_out_regionName = $location->regionName ?? null;
+        $attendance->time_out_cityName = $location->cityName ?? null;
         $attendance->save();
 
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
@@ -231,9 +278,7 @@ class AttendaceController extends Controller
         $apiKey = config('services.vpn_checker.key');
         $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
 
-
         $response = Http::get($url);
-
 
         if ($response->successful()) {
             $data = $response->json();
@@ -255,7 +300,7 @@ class AttendaceController extends Controller
     }
 
 
-    // Get Airport Against Employee
+//     Get Airport Against Employee
     public function getEmployeeAirport($id)
     {
 
@@ -288,6 +333,8 @@ class AttendaceController extends Controller
             'time_out' => $request->clock_out,
             'reason' => $request->reason,
             'remarks' => $request->remarks,
+            'created_by' => Auth::user()->id,
+            'updated_by' => Auth::user()->id,
         ]);
 
         Flasher::addSuccess('Attendance record updated successfully');
@@ -465,6 +512,32 @@ class AttendaceController extends Controller
         return response()->json(['html' => $html]);
     }
 
+    // Get Attendance Info
+    public function showInfo($id)
+    {
+
+        $attendance = StaffAttendance::findOrFail($id);
+
+        return response()->json([
+            'ip_address' => $attendance->ip_address,
+            'device_name' => $attendance->device_name,
+            'used_proxy' => $attendance->used_proxy,
+            'city' => $attendance->cityName,
+            'region' => $attendance->regionName,
+            'latitude' => $attendance->latitude,
+            'longitude' => $attendance->longitude,
+            'remarks' => $attendance->remarks,
+            'reason' => $attendance->reason,
+            'time_out_ip'=> $attendance->time_out_ip,
+            'time_out_device'=> $attendance->time_out_device,
+            'time_out_latitude'=> $attendance->time_out_latitude,
+            'time_out_longitude'=> $attendance->time_out_longitude,
+            'time_out_regionName'=> $attendance->time_out_regionName,
+            'time_out_cityName'=> $attendance->time_out_cityName,
+            'time_out_used_proxy'=> $attendance->time_out_used_proxy,
+        ]);
+
+    }
 
 
 
