@@ -9,6 +9,9 @@
      ->where('date', $today)->
      orderBy('id', 'desc')->first();
 
+  $config = \App\Models\ClientConfiguration::select('location_required')->first();
+
+
 
 @endphp
 <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px" data-kt-menu="true">
@@ -86,41 +89,138 @@
 
 
     function timeIn() {
+        let locationRequired = "{{ $config->location_required }}";
 
-        $.ajax({
-            url: '/time-in',  // Define the route for time-in
-            method: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}'
-            },
+        if (locationRequired === "yes") {
+            if (!navigator.geolocation) {
+                alert("Geolocation is not supported by your browser.");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(function(position) {
+                // Location permission granted
+                let latitude = position.coords.latitude;
+                let longitude = position.coords.longitude;
+
+                $.ajax({
+                    url: '/time-in',  // Define the route for time-in
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                });
+
+
+                // Handle success response
+                location.reload(); // Reload the page
+
+            }, function(error) {
+                // Location access denied or error
+                alert("Please enable location services in your browser to mark Time In.");
+                return;
+            });
+        } else {
+
+            $.ajax({
+                url: '/time-in',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    location.reload();
+                },
+                error: function(xhr) {
+                    alert("Something went wrong while marking Time In.");
+                }
+            });
+        }
+
+        {{--$.ajax({--}}
+        {{--    url: '/time-in',  // Define the route for time-in--}}
+        {{--    method: 'POST',--}}
+        {{--    data: {--}}
+        {{--        _token: '{{ csrf_token() }}'--}}
+        {{--    },--}}
 
 
 
-        });
+        {{--});--}}
 
-        location.reload();
+        // location.reload();
     }
+
+
 
     function timeOut() {
 
-        $.ajax({
-            url: '/time-out',  // Define the route for time-out
-            method: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}'
-            },
-            // success: function (response) {
-            //     if (response.success) {
-            //         $('#flash-message-container').html(response.flasher);
-            //         // location.reload(); // Reload the page
-            //     }else{
-            //         alert('something went wrong');
-            //     }
-            // },
-            // error: function (xhr) {
-            //     alert("Error: " + xhr.responseJSON.message);
-            // }
-        });
+        let locationRequired = "{{ $config->location_required }}";
+
+        if (locationRequired === "yes") {
+            if (!navigator.geolocation) {
+                alert("Geolocation is not supported by your browser.");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(function(position) {
+                // Location permission granted
+                let latitude = position.coords.latitude;
+                let longitude = position.coords.longitude;
+
+                // Send AJAX request with location data
+
+                $.ajax({
+                    url: '/time-out',  // Define the route for time-out
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                });
+
+                // Handle success response
+                location.reload(); // Reload the page
+
+            }, function(error) {
+                // Location access denied or error
+                alert("Please enable location services in your browser to mark Time In.");
+                return;
+            });
+        }else {
+
+            $.ajax({
+                url: '/time-out',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    location.reload();
+                },
+                error: function(xhr) {
+                    alert("Something went wrong while marking Time In.");
+                }
+            });
+        }
+
+
+        {{--$.ajax({--}}
+        {{--    url: '/time-out',  // Define the route for time-out--}}
+        {{--    method: 'POST',--}}
+        {{--    data: {--}}
+        {{--        _token: '{{ csrf_token() }}'--}}
+        {{--    },--}}
+        {{--    // success: function (response) {--}}
+        {{--    //     if (response.success) {--}}
+        {{--    //         $('#flash-message-container').html(response.flasher);--}}
+        {{--    //         // location.reload(); // Reload the page--}}
+        {{--    //     }else{--}}
+        {{--    //         alert('something went wrong');--}}
+        {{--    //     }--}}
+        {{--    // },--}}
+        {{--    // error: function (xhr) {--}}
+        {{--    //     alert("Error: " + xhr.responseJSON.message);--}}
+        {{--    // }--}}
+        {{--});--}}
         location.reload();
     }
 </script>
