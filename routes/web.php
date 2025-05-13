@@ -36,6 +36,7 @@ use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\HtpasswdController;
 use App\Http\Controllers\TempFileController;
 use App\Http\Controllers\AssetsInvController;
+use App\Http\Controllers\FlightNumberDataController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DelayCodeController;
 use App\Http\Controllers\hierarchyController;
@@ -559,6 +560,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
         // Route::view('/announcement', 'pages.apps.announcement.index');
+        Route::view('/Logs', 'pages.apps.log.index');
         Route::view('/Safety', 'pages.apps.safety.index');
         Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
         Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
