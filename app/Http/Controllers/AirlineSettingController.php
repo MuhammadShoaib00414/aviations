@@ -66,6 +66,7 @@ class AirlineSettingController extends Controller
             'WCOB', 'WEAP', 'XBAG', 'YPTA'
         ];
 
+        $ssrData = null;
         // Check if the airline has any associated SSR settings
         $airlineSSRSetting = AirlineSSRSetting::where('airline_id', $id)->first();
         if ($airlineSSRSetting) {
