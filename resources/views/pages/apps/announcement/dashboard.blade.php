@@ -60,13 +60,15 @@
                                             {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('Y-m-d') }}
                                         </h4>
                                         <div class="homeshistory position-relative h-225px"
-                                            style="background:url({{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}) no-repeat">
+                                            style="{{ $announcement->card_img && file_exists(public_path('announcementFiles/card/' . $announcement->card_img))
+                                                ? 'background: url(' . asset('announcementFiles/card/' . $announcement->card_img) . ')'
+                                                : 'background: url(' . asset('storage/uploads/sample/Card-image.jpg') . ')' }};">
                                             <div class="overlay-area"></div>
                                             <div class="label-box h-100 w-100 text-start text-light position-absolute">
                                                 <h3 class="text-light fs-3 fw-bold">{{ ucwords($announcement->title) }}
                                                 </h3>
                                                 <div class="pra mt-3">
-                                                    <a href="{{ route('announcement.detail',\Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
+                                                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                                         target="_blank" class="text-light fw-semibold"><span>
                                                             Learn More
                                                         </span> <i class="learn_more_icon"></i></a>

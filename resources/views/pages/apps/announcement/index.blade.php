@@ -114,6 +114,7 @@
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Critical Announcement</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Thumbnail</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Banner Image</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Card Image</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Attachment</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
@@ -188,6 +189,17 @@
                                 </div>
                             </div>
                             <div id="ThumbnailImage">
+
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">Card Image</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                                        name="card_img" id="card_img">
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div id="CardImage">
 
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -829,6 +841,10 @@
                             name: 'banner'
                         },
                         {
+                            data: 'card',
+                            name: 'card'
+                        },
+                        {
                             data: 'attachments',
                             name: 'attachments'
                         },
@@ -907,6 +923,11 @@
                     });
                     $('#bannerImage').html(rowData.banner)
                     $('#bannerImage').css({
+                        "width": "100px",
+                        "height": "100px"
+                    });
+                    $('#CardImage').html(rowData.card)
+                    $('#CardImage').css({
                         "width": "100px",
                         "height": "100px"
                     });
