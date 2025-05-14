@@ -219,8 +219,15 @@
             <div class="col px-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">Gate</div>
                 <div class="input-group">
-                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                        value="{{ $flight_details['flight']['gate'] }}" id="gate" />
+                    @php
+                        $gate = "";
+                        if($flight_details['departure_airport']['handling_airport']){
+                            $gate = $flight_details['flight']['gate_dep'];
+                        }elseif($flight_details['arrival_airport']['handling_airport']){
+                            $gate = $flight_details['flight']['gate'];
+                        }
+                    @endphp
+                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="{{ $gate }}" id="gate" />
                 </div>
             </div>
             <div class="col px-2 mt-3">

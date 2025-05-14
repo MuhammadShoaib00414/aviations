@@ -32,7 +32,8 @@ class AttendaceController extends Controller
         $employee = Employee::where('user_id', $user->id)->first();
         $ip = $request->ip();
 
-//        $ip = "51.159.225.189";
+
+//        $ip = "51.159.225.197";
 
         $config = ClientConfiguration::first();
 
@@ -40,28 +41,27 @@ class AttendaceController extends Controller
         $usingProxy = self::checkVpn($ip); // returns true or false
         $usedProxyStatus = $usingProxy ? 'yes' : 'no';
 
+
         if ($config->attendance_proxy === 'not_allowed' && $usingProxy) {
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
                 'flasher' => Flasher::render(),
-                'success' => false,
+                'success' => true,
             ]);
         }
 
-        // Check if location is required
+        //Check if location is required
         $location = null;
         if ($config->location_required === 'yes') {
             $location = Location::get($ip);
-
             if (!$location) {
-                Flasher::addError('Unable to detect your location. Please try again.');
+                Flasher::addError('Location is required to mark Time In..');
                 return response()->json([
                     'flasher' => Flasher::render(),
-                    'success' => false,
+                    'success' => true,
                 ]);
             }
         }
-
 
       $ip_address = null;
        if($config->ip_require === 'yes') {
@@ -117,36 +117,39 @@ class AttendaceController extends Controller
 
 
 
-//        $attendance = StaffAttendance::where('employee_id', $employee->id)
-//            ->where('date', $date)
-//            ->orderBy('id', 'desc')
-//            ->first();
 
-//        if (!$attendance) {
-//            return response()->json([
-//                'time_in_exists' => false, // No time in
-//                'status' => 'no_record'
-//            ]);
-//        } elseif ($attendance->status == 'time_out') {
-//            return response()->json([
-//                'time_in_exists' => true,
-//                'status' => 'time_out'
-//            ]);
-//        }
+        $attendance = StaffAttendance::where('employee_id', $employee->id)
+            ->where('date', $date)
+            ->orderBy('id', 'desc')
+            ->first();
 
         if($serviceData){
-            return response()->json([
-                'time_in_exists' => true,
-                'status' => 'time_in'
-            ]);
+            if (!$attendance) {
+                return response()->json([
+                    'time_in_exists' => false, // No time in
+                    'status' => 'no_record'
+                ]);
+            } elseif ($attendance->status == 'time_out') {
+                return response()->json([
+                    'time_in_exists' => true,
+                    'status' => 'time_out'
+                ]);
+            }
         }
+
+
+//            return response()->json([
+//                'time_in_exists' => true,
+//                'status' => 'time_in'
+//            ]);
 
     }
 
 
-    // Attendance Time In And Time Out in Profile
+    // Attendance Time In And Time Out in  Menu Profile
     public function timeIn(Request $request)
     {
+//        dd($request->all());
 
 
         $user = Auth::user();
@@ -165,7 +168,7 @@ class AttendaceController extends Controller
             Flasher::addError('You are using a VPN or proxy. Please disable it to record your time in.');
             return response()->json([
                 'flasher' => Flasher::render(),
-                'success' => false,
+                'error' => true,
             ]);
         }
 
@@ -178,7 +181,7 @@ class AttendaceController extends Controller
                 Flasher::addError('Unable to detect your location. Please try again.');
                 return response()->json([
                     'flasher' => Flasher::render(),
-                    'success' => false,
+                    'error' => true,
                 ]);
             }
         }
@@ -220,6 +223,7 @@ class AttendaceController extends Controller
     {
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
+        $config = ClientConfiguration::first();
 
         $ip = $request->ip();
 
@@ -236,7 +240,7 @@ class AttendaceController extends Controller
                 Flasher::addError('Unable to detect your location. Please try again.');
                 return response()->json([
                     'flasher' => Flasher::render(),
-                    'success' => false,
+                    'error' => true,
                 ]);
             }
         }
@@ -275,7 +279,8 @@ class AttendaceController extends Controller
 
     public function checkVpn($ip)
     {
-        $apiKey = config('services.vpn_checker.key');
+        $apiKey = '2ca3540e548d4fa8b897a750c897dd71'; // your key
+//        $apiKey = config('services.vpn_checker.key');
         $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
 
         $response = Http::get($url);
@@ -334,7 +339,6 @@ class AttendaceController extends Controller
             'reason' => $request->reason,
             'remarks' => $request->remarks,
             'created_by' => Auth::user()->id,
-            'updated_by' => Auth::user()->id,
         ]);
 
         Flasher::addSuccess('Attendance record updated successfully');
@@ -350,14 +354,20 @@ class AttendaceController extends Controller
 
     public function getAttendanceProfileData(Request $request)
     {
-        $user_id =  $request->staff_id;
 
-        $data = StaffAttendance::with('employee')
-            ->where('employee_id', $user_id)
-            ->when(request()->has('from_date') && request()->has('to_date'), function ($query) {
-                $query->whereBetween('date', [request('from_date'), request('to_date')]);
-            })
-            ->get();
+        $user_id =  $request->staff_id;
+        $fromDate = $request->from_date;
+        $toDate = $request->to_date;
+
+
+        $query = StaffAttendance::with('employee')
+            ->where('employee_id', $user_id);
+
+        if ($fromDate && $toDate) {
+            $query->whereBetween('date', [$fromDate, $toDate]);
+        }
+        $data = $query->get();
+
 
         $totalHours = 0;
         foreach ($data as $row) {
@@ -382,9 +392,16 @@ class AttendaceController extends Controller
                 }
                 return 'N/A';
             })
+            ->addColumn('updated_by', function ($row) {
+                $emp = Employee::where('user_id', $row->updated_by)->first();
+                return $emp ? $emp->name : '';
+            })
+            ->addColumn('updated_at', function ($row) {
+                return $row->updated_at ? date('Y-m-d H:i:s', strtotime($row->updated_at)) : '';
+            })
+
             ->addColumn('attendance_info', function ($row) {
-                return '<button data-bs-toggle="modal" data-bs-target="#deviceInfo"
-                            class="outline-0 border-0 bg-transparent">
+                return '<button class="attendance-info-btn outline-0 border-0 bg-transparent" data-id="' . $row->id . '">
                             <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
                         </button>';
             })
@@ -457,6 +474,7 @@ class AttendaceController extends Controller
         $attendance->time_out = $request->clock_out;
         $attendance->reason = $request->reason;
         $attendance->remarks = $request->remarks;
+        $attendance->updated_by = Auth::user()->id;
         $attendance->save();
 
         Flasher::addSuccess('Attendance record updated successfully');

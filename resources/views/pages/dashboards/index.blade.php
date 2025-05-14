@@ -33,6 +33,7 @@
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
+        <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         @if ($CriticalAnnouncements)
@@ -2073,43 +2074,75 @@
 
 
 
+
         $("#submitTimeIn").click(function(e) {
             e.preventDefault();
 
             let timeIn = $("#time_in").val();
             let button = $(this);
 
+            // Check if time in value is provided
+            if (!timeIn) {
+                alert("Please enter Time In.");
+                return;
+            }
 
-            if (timeIn) {
-                button.prop("disabled", true).text("Processing..");
+            let locationRequired = "{{ $config->location_required }}"; // Blade variable passed from controller
 
-                $.ajax({
-                    url: "{{ route('hr.timein.store') }}", // Laravel route
-                    type: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        time_in: timeIn
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#timeInModal').modal('hide'); // Close the modal
-                            location.reload(); // Reload the page
-                        } else {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#timeInModal').modal('hide');
-                            button.prop("disabled", false).text("Time In");
-                        }
-                    },
-                    error: function(xhr) {
-                        alert("Error: " + xhr.responseJSON.message);
-                        button.prop("disabled", false).text("Time In");
-                    }
+            if (locationRequired === "yes") {
+                if (!navigator.geolocation) {
+                    alert("Geolocation is not supported by your browser.");
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    // Location permission granted
+                    let latitude = position.coords.latitude;
+                    let longitude = position.coords.longitude;
+
+                    // Send AJAX request with location data
+                    sendTimeInRequest(timeIn, latitude, longitude, button);
+                }, function(error) {
+                    // Location access denied or error
+                    alert("Please enable location services in your browser to mark Time In.");
+                    return;
                 });
             } else {
-                alert("Please enter Time In.");
+                // Location not required, send request directly
+                sendTimeInRequest(timeIn, null, null, button);
             }
         });
+
+        function sendTimeInRequest(timeIn, latitude, longitude, button) {
+            button.prop("disabled", true).text("Processing..");
+
+            $.ajax({
+                url: "{{ route('hr.timein.store') }}",
+                type: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    time_in: timeIn,
+                    latitude: latitude,
+                    longitude: longitude
+                },
+                success: function(response) {
+                    $('#flash-message-container').html(response.flasher);
+                    $('#timeInModal').modal('hide');
+
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        button.prop("disabled", false).text("Time In");
+                    }
+                },
+                error: function(xhr) {
+                    alert("Error: " + xhr.responseJSON.message);
+                    button.prop("disabled", false).text("Time In");
+                }
+            });
+        }
+
+
     });
 </script>
 

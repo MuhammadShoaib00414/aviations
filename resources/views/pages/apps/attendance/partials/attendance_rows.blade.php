@@ -10,6 +10,8 @@
         <th class="text-center align-middle text-nowrap px-5">Clock In</th>
         <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
         <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
+        <th class="text-center align-middle text-nowrap px-5">Created By
+        <th class="text-center align-middle text-nowrap px-5">Created At</th>
         <th class="text-center align-middle text-nowrap px-5">Updated By</th>
         <th class="text-center align-middle text-nowrap px-5">Updated At</th>
         <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
@@ -68,17 +70,26 @@
                     <td>{{ $attendance->time_in ?? '' }}</td>
                     <td>{{ $attendance->time_out ?? '' }}</td>
                     <td>{{ number_format($hours, 2) }}</td>
-                    <td>{{ $attendance->updated_by ?? '' }}</td>
+                    <td>
+                        @php
+                           $emp = \App\Models\HRM\Employee::where('user_id', $attendance->created_by)->first();
+                            $empName = $emp ? $emp->name : '';
+                        @endphp
+
+                        {{ $empName ?? '' }}
+                    </td>
+                    <td>{{ $attendance->created_at ?? '' }}</td>
+                    <td>
+                        @php
+                            $emp = \App\Models\HRM\Employee::where('user_id', $attendance->updated_by)->first();
+                             $empName = $emp ? $emp->name : '';
+                        @endphp
+                        {{ $empName }}</td>
                     <td>{{ $attendance->updated_at ?? '' }}</td>
                     <td class="text-center">
-{{--                        <button data-bs-toggle="modal" data-bs-target="#deviceInfo"--}}
-{{--                                class="outline-0 border-0 bg-transparent">--}}
-{{--                            <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>--}}
-{{--                        </button>--}}
                         <button class="attendance-info-btn outline-0 border-0 bg-transparent" data-id="{{ $attendance->id }}">
                             <i class="fa-solid fa-circle-info mt-3" style="color: rgb(71, 69, 69) !important"></i>
                         </button>
-
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
@@ -95,6 +106,8 @@
 
         <!-- Employee Total row after each employee's records -->
         <tr class="summary-row">
+            <td></td>
+            <td></td>
             <td></td>
             <td></td>
             <td></td>

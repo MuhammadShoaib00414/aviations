@@ -1456,21 +1456,23 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <table class="table-responsive" style="width: 11%;">
-                                    <tbody>
-                                        <tr>
-                                            <th colspan="2" class="table-heading fw-bold text-start ps-3">ROUTE
-                                            </th>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                                <table class="table-responsive" style="width: 88%;border:0px !important">
-                                    <tbody>
-                                        <tr>
-                                            <th colspan="8" class="table-heading text-danger">ROUTE</th>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                @if(!empty($flight_details['flight']['route']))
+                                    <table class="table-responsive" style="width: 11%;">
+                                        <tbody>
+                                            <tr>
+                                                <th colspan="2" class="table-heading fw-bold text-start ps-3">ROUTE
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table-responsive" style="width: 88%;border:0px !important">
+                                        <tbody>
+                                            <tr>
+                                                <th colspan="8" class="table-heading"><span class="text-danger">{{ $flight_details['departure_airport']['icao_code'] }} > {{$flight_details['flight']['route']}} > {{ $flight_details['arrival_airport']['icao_code'] }}</span></th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                @endif
                                 <div class="clearfix"></div>
                         </div>
                     </div>
