@@ -477,7 +477,7 @@ class AnnouncementController extends Controller
         $announcement->end_date = $request->end_date;
         $announcement->announcement_date = $request->announcement_date;
         $announcement->updated_by = auth()->user()->id;
-        $announcement->updated_by_time = now()->format('Y-m-d');;
+        $announcement->updated_by_time = now()->format('Y-m-d');
 
         if ($request->hasFile('thumbnail')) {
             $oldThumbnailImage = $announcement->thumbnail;
