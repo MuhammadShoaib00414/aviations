@@ -48,7 +48,7 @@ class AssetsController extends Controller
         $assetTypes = AssetType::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $department = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $position = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $employee = Employee::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
+        $employee = Employee::where('deleted_at', null)->orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $handling = airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
         return view('pages.apps.assets.index', compact('assetTypes', 'department', 'position', 'employee', 'handling'));
     }
@@ -110,10 +110,10 @@ class AssetsController extends Controller
     public function AssetTypeShow()
     {
         $assettype = AssetType::get();
-        
+
         $formattedassettype = $assettype->map(function ($assettype) {
-            $CreatedByEmployee = HRMEmployee::where("user_id",$assettype->created_by)->first(["id","name"]);
-            $UpdatedByEmployee = HRMEmployee::where("user_id",$assettype->updated_by)->first(["id","name"]);
+            $CreatedByEmployee = HRMEmployee::where("user_id", $assettype->created_by)->first(["id", "name"]);
+            $UpdatedByEmployee = HRMEmployee::where("user_id", $assettype->updated_by)->first(["id", "name"]);
             return [
                 'id' => $assettype->id,
                 'name' => $assettype->name,
@@ -517,9 +517,9 @@ class AssetsController extends Controller
             ->get()
             ->map(function ($asset) {
                 $assignment = $asset->assignment;
-                $authorisedByEmployee = HRMEmployee::find($asset->authorised_by,["id","name"]);
-                $orderByEmployee = HRMEmployee::find($asset->order_by,["id","name"]);
-                $receiveByEmployee = HRMEmployee::find($asset->receive_by,["id","name"]);
+                $authorisedByEmployee = HRMEmployee::find($asset->authorised_by, ["id", "name"]);
+                $orderByEmployee = HRMEmployee::find($asset->order_by, ["id", "name"]);
+                $receiveByEmployee = HRMEmployee::find($asset->receive_by, ["id", "name"]);
 
                 return [
                     'id' => $asset->id,
@@ -561,8 +561,8 @@ class AssetsController extends Controller
             });
 
         return datatables()->of($assets)
-        ->rawColumns(['authorised_by', 'order_by', 'receive_by','staff_id','assigned_by','employee'])
-        ->make(true);
+            ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'staff_id', 'assigned_by', 'employee'])
+            ->make(true);
     }
 
     public function updateDocument(Request $request)
