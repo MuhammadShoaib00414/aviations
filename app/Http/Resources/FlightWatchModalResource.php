@@ -24,10 +24,10 @@ class FlightWatchModalResource extends JsonResource
                                     . ($this->capacity_j ? $this->capacity_j . ' ' : '')
                                     . ($this->capacity_w ? $this->capacity_w . ' ' : '')
                                     . ($this->capacity_s ? $this->capacity_s . ' ' : '')
+                                    . ($this->capacity_r ? $this->capacity_r . ' ' : '')
                                     . ($this->capacity_y ? $this->capacity_y . ' ' : '')
                                     . ($this->capacity_m ? $this->capacity_m . ' ' : '')
-                                    . ($this->capacity_f ? $this->capacity_f . ' ' : '')
-                                    . ($this->capacity_r ? $this->capacity_r . ' ' : '');
+                                    . ($this->capacity_f ? $this->capacity_f . ' ' : '');
 
         $flight_no_with_icao = "";
         if( $this->flight_info ) {

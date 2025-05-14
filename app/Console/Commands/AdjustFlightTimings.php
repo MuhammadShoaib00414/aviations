@@ -139,7 +139,6 @@ class AdjustFlightTimings extends Command
                             // ->whereNotNull('std')
                             ->whereRaw('scheduled_arrival_time < scheduled_departure_time');
                         })
-                        ->where("id",3048)
                         ->first();
             \Log::info(json_encode($flight));
             if (!empty($flight)) {
