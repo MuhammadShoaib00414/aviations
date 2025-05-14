@@ -87,37 +87,34 @@
                 Manual Entry
             </button>
         </div>
-    </div>
-    <div class="row mt-2">
-
-                <div class="col-sm-5 mt-1 pe-4">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                            </div>
-                        </div>
+        <div class="mt-1">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                     </div>
                 </div>
+            </div>
+        </div>
     </div>
     <div class="data-table table-responsive">
         <div id="airline-service-container">
@@ -156,8 +153,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Manual Entry
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -238,8 +236,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Manual Entry
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -314,86 +313,156 @@
     </div>
     <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="deviceInfoLabel"
         aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Attendance Info
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body py-2">
 
                     <div class="row mt-2">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Clock-In Details</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <div class="table-responsive">
-                                <table class="table tableStandard">
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td><span id="modal-device"></span></td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td><span id="modal-lat"></span> <span id="modal-long"></span> Address: <span id="modal-city"></span></td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td><span id="modal-ip"></span></td>
-                                    </tr>
+                        <div class="col-6 modal-table">
+                            <div class="w-150px">
+                                <label class="serviceHeading">Clock-In Details</label>
+                            </div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Device</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-device"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Latitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-lat"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Longitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-long"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Address</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-city"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">IP</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-ip"></span>
+                                    </span>
+                                </div>
 
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Proxy Used</th>
-                                        <td id="modal-proxy"></td>
-                                    </tr>
+                                <!-- Proxy Used -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Proxy Used</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
+                                        id="modal-proxy"></span>
+                                </div>
 
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Remarks</th>
-                                        <td id="modal-remarks"></td>
-                                    </tr>
+                                <!-- Remarks -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Remarks</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id="modal-remarks"></span>
+                                </div>
 
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Reason</th>
-                                        <td id="modal-reason"></td>
-                                    </tr>
-                                </table>
-
+                                <!-- Reason -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Reason</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id="modal-reason"></span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Clock-Out Details</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <div class="table-responsive">
-                                <table class="table tableStandard">
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td><span id="time-out-device"></span></td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td><span id="time-out-lat"></span> <span id="time-out-long"></span> Address: <span id="time-out-city"></span></td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td><span id="time-out-ip"></span></td>
-                                    </tr>
 
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Proxy Used</th>
-                                        <td id="time-out-proxy"></td>
-                                    </tr>
-                                </table>
+                        <div class="col-6 modal-table" id="timeout-details">
+                            <div class="w-150px">
+                                <label class="serviceHeading">Clock-Out Details</label>
+                            </div>
+                            <div class="d-flex flex-column gap-2">
+                                <!-- Device -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Device</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-device"></span>
+                                    </span>
+                                </div>
+
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Latitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-lat"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Longitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-long"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Address</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-city"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">IP</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-ip"></span>
+                                    </span>
+                                </div>
+
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Proxy Used</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
+                                        id="time-out-proxy"></span>
+                                </div>
+                                                       <!-- Remarks -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Remarks</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id=""></span>
+                                </div>
+
+                                <!-- Reason -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Reason</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id=""></span>
+                                </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -690,26 +759,27 @@
 
                 // Get Attendance Info
 
-                $(document).on('click', '.attendance-info-btn', function () {
+                $(document).on('click', '.attendance-info-btn', function() {
                     const id = $(this).data('id');
 
                     $.ajax({
                         url: `/attendance/info/${id}`,
                         method: 'GET',
-                        success: function (data) {
+                        success: function(data) {
                             $('#modal-ip').text(data.ip_address || 'N/A');
                             $('#modal-device').text(data.device_name || 'N/A');
                             $('#modal-proxy')
                                 .text(data.used_proxy === 'yes' ? 'Yes' : 'No')
                                 .css('color', data.used_proxy === 'yes' ? 'red' : 'green');
                             $('#modal-city').text(data.city || 'N/A');
-                            $('#modal-remarks').text(data.remarks|| 'N/A');
+                            $('#modal-remarks').text(data.remarks || 'N/A');
                             $('#modal-reason').text(data.reason || 'N/A');
                             $('#modal-lat').text(data.latitude || 'N/A');
                             $('#modal-long').text(data.longitude || 'N/A');
                             $('#time-out-ip').text(data.time_out_ip || 'N/A');
                             $('#time-out-device').text(data.time_out_device || 'N/A');
-                            $('#time-out-proxy').text(data.time_out_used_proxy === 'yes' ? 'Yes' : 'No')
+                            $('#time-out-proxy').text(data.time_out_used_proxy === 'yes' ? 'Yes' :
+                                    'No')
                                 .css('color', data.time_out_used_proxy === 'yes' ? 'red' : 'green');
                             $('#time-out-city').text(data.time_out_cityName || 'N/A');
                             $('#time-out-lat').text(data.time_out_latitude || 'N/A');
@@ -717,7 +787,7 @@
 
                             $('#deviceInfo').modal('show'); // Bootstrap jQuery version
                         },
-                        error: function () {
+                        error: function() {
                             alert('Failed to fetch attendance details.');
                         }
                     });
@@ -725,9 +795,6 @@
 
             });
         </script>
-
-
-
-        @endpush
+    @endpush
 
 </x-default-layout>

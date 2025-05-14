@@ -7,6 +7,7 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\AirlineSetting;
 use App\Models\AirlineOtpSetting;
+use App\Models\Admin\AirlineSSRSetting;
 use Flasher\Laravel\Facade\Flasher; // Include the Flasher facade
 
 
@@ -56,7 +57,27 @@ class AirlineSettingController extends Controller
             ->get();
         // dd( $handling_airports);
 
-        return view('pages.apps.airlines.partials.airline.airline_setting', compact('airlineSetting', 'airline', 'handling_airports','otpSetting'));
+
+        $ssrOptions = [
+            'AVIH', 'BBSL', 'BDGP', 'BDGR', 'BIKE', 'BLDP', 'BLDR', 'BLND', 'BLSC',
+            'CBBG', 'DEAF', 'DEPA', 'DEPU', 'DIPB', 'DMAA', 'DPNA', 'ESAN', 'EXST',
+            'MAAS', 'MEDA', 'PREG', 'SMED', 'STCR', 'SVAN', 'UADT', 'UMNR',
+            'VIP', 'VVIP', 'WCBD', 'WCBW', 'WCHC', 'WCHR', 'WCHS', 'WCMP',
+            'WCOB', 'WEAP', 'XBAG', 'YPTA'
+        ];
+
+        // Check if the airline has any associated SSR settings
+        $airlineSSRSetting = AirlineSSRSetting::where('airline_id', $id)->first();
+        if ($airlineSSRSetting) {
+            $ssrData = json_decode($airlineSSRSetting->ssr_value, true);
+        }
+
+
+
+        return view('pages.apps.airlines.partials.airline.airline_setting',
+            compact('airlineSetting', 'airline',
+                'handling_airports','ssrOptions','ssrData'));
+
     }
     public function fetchAirportFields(Request $request)
     {
@@ -116,7 +137,8 @@ class AirlineSettingController extends Controller
     public function saveAirportFields(Request $request)
     {
 
-        $airlineId = $request->airline_id; 
+
+        $airlineId = $request->airline_id;
 
         $airline = \App\Models\Admin\Airline::find($airlineId);
 
@@ -176,6 +198,16 @@ class AirlineSettingController extends Controller
                     }
                 }
             }
+        }
+
+        // ssr Data
+        $ssr = $request->input('ssr', []);
+
+        if (is_array($ssr) && count($ssr) > 0) {
+            AirlineSSRSetting::updateOrCreate(
+                ['airline_id' => $request->airline_id],
+                ['ssr_value' => json_encode(array_values($ssr))]
+            );
         }
 
         Flasher::addSuccess('Settings and cabins updated successfully for selected airports!');
