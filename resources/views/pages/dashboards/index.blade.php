@@ -33,12 +33,12 @@
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
-        <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
+    <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-        @if ($CriticalAnnouncements)
-            <marquee behavior="" direction="">{{ $CriticalAnnouncements->title }}</marquee>
-        @endif
+    @if ($CriticalAnnouncements)
+        <marquee behavior="" direction="">{{ $CriticalAnnouncements->title }}</marquee>
+    @endif
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
@@ -433,8 +433,14 @@
                         <div class="d-flex align-items-center">
                             <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
-                                <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
-                                    height="40px">
+                                @if ($announcement->thumbnail != null && file_exists(asset('announcementFiles/thumbnail/' . $announcement->thumbnail)))
+                                    <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
+                                        height="40px">
+                                @else
+                                    <img src="{{ asset('assets/media/logo/logo-2.png') }}"
+                                        height="40px" width="30px">
+                                @endif
+
                             </div>
                             <div class="d-flex flex-column w-xxl-225px w-lg-200px ms-xxl-4 ms-lg-2">
                                 <div class="d-flex">
@@ -2087,7 +2093,8 @@
                 return;
             }
 
-            let locationRequired = "{{ $config->location_required }}"; // Blade variable passed from controller
+            let locationRequired =
+                "{{ $config->location_required }}"; // Blade variable passed from controller
 
             if (locationRequired === "yes") {
                 if (!navigator.geolocation) {

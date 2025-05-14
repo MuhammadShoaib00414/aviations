@@ -84,7 +84,10 @@
     <div class="row mt-5">
         <div class="col-md-12">
             <div class="innerbanner banner-overlay"
-                style="background:url({{ asset('announcementFiles/banner/' . $announcement->banner_img) }}) no-repeat 0 0;">
+                style="{{ $announcement->banner_img &&
+                file_exists(public_path('announcementFiles/banner/' . $announcement->banner_img))
+                    ? 'background:url(' . asset('announcementFiles/banner/' . $announcement->banner_img) . ') no-repeat 0 0'
+                    : '' }}">
                 <div class="container">
                     <h3 class="heading-bold text-center aos-init aos-animate">{{ ucwords($announcement->title) }}</h3>
                 </div>

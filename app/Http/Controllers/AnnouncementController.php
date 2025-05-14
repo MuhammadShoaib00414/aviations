@@ -132,12 +132,19 @@ class AnnouncementController extends Controller
 
             return DataTables::of($announcements)
                 ->addColumn('thumbnail', function ($row) {
-                    $path = asset('announcementFiles/thumbnail/' . $row->thumbnail);
+                    $thumbnailPath = public_path('announcementFiles/thumbnail/' . $row->thumbnail);
+                    $defaultLogo = asset('assets/media/logo/logo-2.png');
+
+                    $path = (isset($row->thumbnail) && file_exists($thumbnailPath))
+                        ? asset('announcementFiles/thumbnail/' . $row->thumbnail)
+                        : $defaultLogo;
+
                     return '<img src="' . $path . '" class="img-thumbnail" alt="...">';
                 })
                 ->addColumn('banner', function ($row) {
                     $path = asset('announcementFiles/banner/' . $row->banner_img);
-                    return '<img src="' . $path . '" class="img-thumbnail" alt="...">';
+                    $html = (isset($row->banner_img) && file_exists($path)) ? '<img src="' . $path . '" class="img-thumbnail" alt="...">' : '';
+                    return $html;
                 })
                 ->addColumn('thumbnail_path', function ($row) {
                     return $row->thumbnail;
@@ -177,7 +184,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->station_id);
                     $ids = array_filter((array) $ids);
                     $names = Airport::whereIn('id', $ids)->pluck('iata_code')->toArray();
-                    return implode(', ', $names);
+                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
                 })
                 ->addColumn('station_id', function ($row) {
                     return html_entity_decode($row->station_id);;
@@ -188,7 +195,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->departments_id);
                     $ids = array_filter((array) $ids);
                     $names = Department::whereIn('id', $ids)->pluck('name')->toArray();
-                    return implode(', ', $names);
+                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
                 })
 
                 ->addColumn('department_id', function ($row) {
@@ -200,7 +207,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->position_id);
                     $ids = array_filter((array) $ids);
                     $names = Position::whereIn('id', $ids)->pluck('name')->toArray();
-                    return implode(', ', $names);
+                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
                 })
 
                 ->addColumn('position_id', function ($row) {
@@ -234,7 +241,7 @@ class AnnouncementController extends Controller
                         </div>';
                 })
 
-                ->rawColumns(['station_id', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'attachments'])
+                ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'attachments'])
                 ->make(true);
         }
     }
@@ -263,8 +270,8 @@ class AnnouncementController extends Controller
             'announcement' => ['required', 'min:3'],
             'critical_announcement' => ['nullable', 'in:yes,no'],
             'department_id' => ['required', 'array'],
-            'thumbnail' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
-            'banner_image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
+            'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
             'position_id' => ['required'],
             'station_id' => ['required'],
             'announcement_date' => ['required', 'date', 'after_or_equal:today'],
@@ -298,24 +305,28 @@ class AnnouncementController extends Controller
 
         // Thumbnail & Banner Work Here
 
-        $thumbnail = $request->thumbnail;
-        $thumbnailext = $thumbnail->getClientOriginalExtension();
-        $ThumbnailImgName = time() . '.' . $thumbnailext;
-        $thumbnailPath = public_path('/announcementFiles/thumbnail/' . $ThumbnailImgName);
+        if ($request->hasFile('thumbnail')) {
+            $thumbnail = $request->thumbnail;
+            $thumbnailext = $thumbnail->getClientOriginalExtension();
+            $ThumbnailImgName = time() . '.' . $thumbnailext;
+            $thumbnailPath = public_path('/announcementFiles/thumbnail/' . $ThumbnailImgName);
 
 
 
-        $this->resizeAndSaveImage($request->thumbnail->getRealPath(), $thumbnailPath, 300, 300, 80);
+            $this->resizeAndSaveImage($request->thumbnail->getRealPath(), $thumbnailPath, 300, 300, 80);
+        }
 
 
 
-        $BannerImg = $request->banner_image;
-        $Bannerext = $BannerImg->getClientOriginalExtension();
-        $BannerImgName = time() . '.' . $Bannerext;
-        $BannerImgPath = public_path('/announcementFiles/banner/' . $BannerImgName);
+        if ($request->hasFile('banner_image')) {
+            $BannerImg = $request->banner_image;
+            $Bannerext = $BannerImg->getClientOriginalExtension();
+            $BannerImgName = time() . '.' . $Bannerext;
+            $BannerImgPath = public_path('/announcementFiles/banner/' . $BannerImgName);
 
 
-        $this->resizeAndSaveImage($request->banner_image->getRealPath(), $BannerImgPath, 800, 400, 80);
+            $this->resizeAndSaveImage($request->banner_image->getRealPath(), $BannerImgPath, 800, 400, 80);
+        }
 
 
 
@@ -324,8 +335,8 @@ class AnnouncementController extends Controller
         $announcement->title = $request->title;
         $announcement->announcement = $request->announcement;
         $announcement->critical_announcement = $request->critical_announcement ?? 'no';
-        $announcement->thumbnail = $ThumbnailImgName;
-        $announcement->banner_img = $BannerImgName;
+        $announcement->thumbnail = $ThumbnailImgName ?? null;
+        $announcement->banner_img = $BannerImgName ?? null;
         $announcement->departments_id = json_encode($request->department_id);
         $announcement->position_id = json_encode($request->position_id);
         $announcement->station_id = json_encode($request->station_id);
