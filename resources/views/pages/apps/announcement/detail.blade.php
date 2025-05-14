@@ -86,8 +86,8 @@
             <div class="innerbanner banner-overlay"
                 style="{{ $announcement->banner_img &&
                 file_exists(public_path('announcementFiles/banner/' . $announcement->banner_img))
-                    ? 'background:url(' . asset('announcementFiles/banner/' . $announcement->banner_img) . ') no-repeat 0 0'
-                    : '' }}">
+                    ? 'background: url(' . asset('announcementFiles/banner/' . $announcement->banner_img) . ')'
+                    : 'background: url(' . asset('storage/uploads/sample/Banner-image.jpg') . ')' }};">
                 <div class="container">
                     <h3 class="heading-bold text-center aos-init aos-animate">{{ ucwords($announcement->title) }}</h3>
                 </div>

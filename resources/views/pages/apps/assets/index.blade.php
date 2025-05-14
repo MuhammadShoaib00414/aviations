@@ -2157,8 +2157,6 @@
             // Upload Eqipment Acc Document
             $(document).on('click', '.EQAccuploadDocumentBtn', function() {
                 const id = $(this).data('id');
-
-
                 $('#equip_acc_id').val(id);
 
                 $('#uploadEquipmentAccDocument').modal('show');
