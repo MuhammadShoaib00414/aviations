@@ -22,10 +22,10 @@ class FlightPositionController extends Controller
         $currentDate = Carbon::now();
         $today = $currentDate->format('l, d F Y');
         $loginLocations = DB::table('flight_positions')
+        ->whereDate('created_at', $currentDate) // fetches only records created today
             ->orderByDesc('created_at')
             // ->limit(10)
             ->get();
-
         $airports = Airport::where('handling_airport', 1)->get();
         return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today','airports'));
     }

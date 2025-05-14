@@ -1855,15 +1855,18 @@
     @endpush
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Center coordinates (appears to be in Pakistan/India region based on image)
-            var centerLat = 34.5;
-            var centerLng = 74.5;
+            // Center coordinates (Frankfurt, Germany)
+            var centerLat = 50.1109;
+            var centerLng = 8.6821;
             
-            // Initialize map centered on the specified coordinates
-            var map = L.map('map').setView([centerLat, centerLng], 6);
+            // Initialize map centered on Frankfurt
+            var map = L.map('map').setView([centerLat, centerLng], 8);
             
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            // Use MapTiler or OpenStreetMap with language set to English
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png?language=en', {
                 maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                language: 'en' // Force English language for labels
             }).addTo(map);
             
             // Add range circles (100, 150, 200 miles)
@@ -1935,20 +1938,59 @@
                     }).addTo(map);
                     
                     // Popup content
-                    marker.bindPopup(`
-                        <strong>Registration:</strong> ${point.registration ?? 'N/A'}<br/>
-                        <strong>Last Updated:</strong> ${point.last_updated_date ?? 'N/A'}<br/>
-                        <strong>Event:</strong> ${point.event ?? 'Flight Position'}
-                    `);
+                    var popupContent = `
+                        <div style="background: rgba(33, 33, 33, 0.9); color: white; padding: 8px; border-radius: 4px; min-width: 120px; font-size: 12px;">
+                            <div style="font-weight: bold; margin-bottom: 3px;">${point.callsign || 'FIN15'} ${point.hex_ident || '461F09'}</div>
+                            <div>Reg: ${point.registration || 'N/A'}</div>
+                            <div>Type code: ${point.type_code || 'N/A'}</div>
+                            <div>Altitude: ${point.altitude || 'N/A'} ft</div>
+                            <div>Speed: ${point.speed || 'N/A'} kt</div>
+                            <div>Source: ${point.source || 'ADS-B'}</div>
+                            <div>RSSI: ${point.rssi || 'N/A'} dBFS</div>
+                        </div>
+                    `;
+                    
+                    var popup = L.popup({
+                        closeButton: false,
+                        autoClose: false,
+                        className: 'aircraft-popup'
+                    }).setContent(popupContent);
+                    
+                    // Show popup on hover
+                    marker.on('mouseover', function(e) {
+                        this.bindPopup(popup).openPopup();
+                    });
+                    
+                    // Keep popup open while hovering over the popup itself
+                    marker.on('mouseout', function(e) {
+                        this.closePopup();
+                    });
+                    
+                    // Add click functionality to show more details if needed
+                    marker.on('click', function(e) {
+                        // Add click behavior if needed
+                    });
                 }
             });
             
-            // Add CSS for aircraft icons
+            // Add CSS for aircraft icons and popups
             var style = document.createElement('style');
             style.textContent = `
                 .aircraft-icon {
                     background: transparent;
                     border: none;
+                }
+                .aircraft-popup .leaflet-popup-content-wrapper {
+                    padding: 0;
+                    background: transparent;
+                    box-shadow: none;
+                    border: none;
+                }
+                .aircraft-popup .leaflet-popup-tip-container {
+                    display: none;
+                }
+                .aircraft-popup .leaflet-popup-content {
+                    margin: 0;
                 }
             `;
             document.head.appendChild(style);
