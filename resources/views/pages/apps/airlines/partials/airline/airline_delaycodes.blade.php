@@ -386,6 +386,12 @@
                     $('#editdelayCodeGroupsDropdown').prop('disabled', false);
                 }
             });
+
+            $("#selectAllFNCheckbox").on("change",function(){
+                var isChecked = $(this).prop("checked");
+
+                $('.DelaySelect').prop("checked", isChecked);
+            })
         });
 
         function clearFormFields() {
@@ -504,7 +510,7 @@
                                         searchable: false,
                                         className: 'text-center',
                                         render: function(data, type, full, meta) {
-                                            return '<input type="checkbox" class="select-checkbox" data-id="' +
+                                            return '<input type="checkbox" class="select-checkbox DelaySelect" data-id="' +
                                                 data + '';
                                         }
                                     },
