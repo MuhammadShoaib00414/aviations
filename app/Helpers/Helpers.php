@@ -1330,7 +1330,7 @@ if (!function_exists('MVTHandler')) {
             return true;
         }
 
-        if ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI") {
+        if (($message->message_type == "CPM" && substr($parsedMessage['flight_info'], 0, 2) === "AI") || ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI")) {
             $aFlight = explode("/", $parsedMessage['flight_info']);
             $flightInfo = $aFlight[0];
             $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
