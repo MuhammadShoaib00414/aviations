@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Aircraft;
-use App\Models\Admin\AircraftType;
+use Carbon\Carbon;
+use App\Models\Admin\Flight;
+use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
-use App\Models\Admin\Flight;
-use App\Models\Admin\FlightDelays;
-use App\Models\Admin\FlightSequences;
+use App\Models\Admin\Aircraft;
 use App\Models\Admin\FlightStaff;
-use Illuminate\Http\Request;
-use Carbon\Carbon;
+use App\Models\Admin\AircraftType;
+use App\Models\Admin\FlightDelays;
+use Illuminate\Support\Facades\DB;
+use App\Models\Admin\FlightSequences;
 
 class OTPNetworkController extends Controller
 {
@@ -997,10 +998,22 @@ class OTPNetworkController extends Controller
             ]
         ])->toArray();
 
-
         $query = Flight::where('status', 'Active')
             ->whereNotNull('airline_id')
-            ->whereNull('deleted_at');
+            ->whereNull('deleted_at')
+            ->whereExists(function ($subQuery) {
+                $subQuery->selectRaw(1)
+                    ->from('airline_otp_settings')
+                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+                    ->where(function ($inner) {
+                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
+                            ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
+                    });
+            });
+
+        // $query = Flight::where('status', 'Active')
+        //     ->whereNotNull('airline_id')
+        //     ->whereNull('deleted_at');
 
         if (!empty($airlines) && !in_array('select-all', $airlines)) {
             $query->whereIn('airline_id', $airlines);
@@ -1521,7 +1534,7 @@ class OTPNetworkController extends Controller
                     ->implode('/'),  // Concatenate formatted delay times with '/'
 
                 'total_delay_time'      => $totalDelayTime, // Total delay time in HH:mm
-                'picture'           => $flight->airline? '<img src="/storage/airline_img/' . $flight->airline?->picture . '" class="mh-35px mw-80px" />' : '',
+                'picture'           => $flight->airline ? '<img src="/storage/airline_img/' . $flight->airline?->picture . '" class="mh-35px mw-80px" />' : '',
 
             ];
         });
