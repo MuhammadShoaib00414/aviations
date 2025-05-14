@@ -199,7 +199,7 @@ class LicenseApprovalController extends Controller
 
 
         if ($request->ajax()) {
-            $data = LicenseApproval::where('type', 'airline')->get();
+            $data = LicenseApproval::where('type', 'airline')->orderBy('name', 'ASC')->get();
             return datatables()->of($data)
                 ->addIndexColumn()
                 ->addColumn('position_name', function($row) {
@@ -258,7 +258,7 @@ class LicenseApprovalController extends Controller
             ->first();
             $data = LicenseApproval::where('type', 'airport')
             ->whereJsonContains('airport_ids', "$allowedAirportId") // Check if "337" exists inside JSON array
-            ->get();
+                ->orderBy('name', 'ASC')->get();
             return datatables()->of($data)
                 ->addIndexColumn()
                 ->addColumn('position_name', function($row) {
@@ -322,7 +322,7 @@ class LicenseApprovalController extends Controller
     {
 
         if ($request->ajax()) {
-            $data = LicenseApproval::where('type', 'others')->get();
+            $data = LicenseApproval::where('type', 'others')->orderBy('name', 'ASC')->get();
             return datatables()->of($data)
                 ->addIndexColumn()
                 ->addColumn('position_name', function($row) {
@@ -373,8 +373,13 @@ class LicenseApprovalController extends Controller
 
     public function gsrmIndex(Request $request)
     {
+
         if ($request->ajax()) {
-            $data = LicenseApproval::where('type', 'gsrm')->get();
+            $data = LicenseApproval::where('type', 'gsrm')
+                ->orderBy('name', 'ASC')
+                ->get();
+
+
             return datatables()->of($data)
                 ->addIndexColumn()
                 ->addColumn('position_name', function($row) {

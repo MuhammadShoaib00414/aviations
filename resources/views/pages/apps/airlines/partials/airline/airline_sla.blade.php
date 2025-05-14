@@ -4319,6 +4319,7 @@
             // When Click On Service Setting
             $(document).on('click', '.serviceSetting', function () {
 
+
                 let serviceName = $(".service_name").text().trim();
                 $("#serviceSettingTitle").text(serviceName);
 
@@ -4606,11 +4607,10 @@
                         }
                     });
                 } else {
-                    // $('#serviceSettingForm')[0].reset();
+                    $('#serviceSettingForm')[0].reset();
 
                     $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
                         .html('');
-
 
                     resetFields();
                     $("#editservicesSla").modal("hide");
@@ -4622,7 +4622,7 @@
             function resetFields() {
                 $('.multiselect').val(null);
                 $('#update_service').val('');
-                $("input[type='text'], input[type='number']").val("");
+                // $("input[type='text'], input[type='number']").val("");
                 $("input[type='radio']").prop("checked", false);
             }
 
