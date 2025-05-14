@@ -3616,8 +3616,8 @@ class StaffController extends Controller
         $attachLicense = new AttachLicense();
         $attachLicense->license_id = $request->license_id;
         $attachLicense->employee_id = $employee->id;
-        $attachLicense->doi = $request->doi;
-        $attachLicense->dex = $request->dex;
+        $attachLicense->doi = Carbon::parse($request->doi)->format('Y-m-d');
+        $attachLicense->dex = Carbon::parse($request->dex)->format('Y-m-d');
         $attachLicense->created_by = now();
         $attachLicense->save();
 
