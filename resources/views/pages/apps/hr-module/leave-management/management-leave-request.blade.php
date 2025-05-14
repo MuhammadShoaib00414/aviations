@@ -338,7 +338,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Leave Action
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -431,7 +431,7 @@
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white py-1 px-2">
                         <h5 class="modal-title fs-6 text-white" id="toddlersLabel"></h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -626,7 +626,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -966,7 +966,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Veronica Kusova | Annual Leave | Period: 07-Jul-24 - 15-Jul-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -1196,7 +1196,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -1339,7 +1339,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>

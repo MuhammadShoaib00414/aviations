@@ -50,7 +50,7 @@
 
     <div class="table-responsive">
         <table class="table dataTable tableStandard border-top" id="" role="grid" aria-describedby="flightMessages_info">
-            <thead class="text-center">
+            <thead class="text-center h-20px">
                 <tr>
                     <th class="text-center align-middle px-3 text-nowrap" rowspan="2">No
                     </th>

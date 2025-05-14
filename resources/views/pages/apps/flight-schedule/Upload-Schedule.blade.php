@@ -106,7 +106,7 @@
     </div>
     <div class="table-responsive ms-n3 me-3 mt-3">
         <table class="table align-middle tableStandard">
-            <thead class="text-center" id="p1">
+            <thead class="text-center h-20px" id="p1">
                 <tr class="align-middle">
                     <th rowspan="1" class="text-danger">FLT No</th>
                     <th rowspan="1" class="text-danger">EFF Date</th>

@@ -132,18 +132,18 @@ class AnnouncementController extends Controller
 
             return DataTables::of($announcements)
                 ->addColumn('thumbnail', function ($row) {
-                    $thumbnailPath = public_path('announcementFiles/thumbnail/' . $row->thumbnail);
-                    $defaultLogo = asset('assets/media/logo/logo-2.png');
-
-                    $path = (isset($row->thumbnail) && file_exists($thumbnailPath))
-                        ? asset('announcementFiles/thumbnail/' . $row->thumbnail)
-                        : $defaultLogo;
-
-                    return '<img src="' . $path . '" class="img-thumbnail" alt="...">';
+                    $path = 'announcementFiles/thumbnail/' . $row->thumbnail;
+                    $html = (isset($row->thumbnail) && file_exists(public_path($path))) ? '<img src="' . asset($path) . '" class="img-thumbnail" alt="...">' : '';
+                    return $html;
                 })
                 ->addColumn('banner', function ($row) {
-                    $path = asset('announcementFiles/banner/' . $row->banner_img);
-                    $html = (isset($row->banner_img) && file_exists($path)) ? '<img src="' . $path . '" class="img-thumbnail" alt="...">' : '';
+                    $path = 'announcementFiles/banner/' . $row->banner_img;
+                    $html = (isset($row->banner_img) && file_exists(public_path($path))) ? '<img src="' . asset($path) . '" class="img-thumbnail" alt="...">' : '';
+                    return $html;
+                })
+                ->addColumn('card', function ($row) {
+                    $path = '/announcementFiles/card/' . $row->card_img;
+                    $html = (isset($row->card_img) && file_exists(public_path($path))) ? '<img src="' . asset($path) . '" class="img-thumbnail" alt="...">' : '';
                     return $html;
                 })
                 ->addColumn('thumbnail_path', function ($row) {
@@ -151,6 +151,9 @@ class AnnouncementController extends Controller
                 })
                 ->addColumn('banner_image', function ($row) {
                     return $row->banner_img;
+                })
+                ->addColumn('card_image', function ($row) {
+                    return $row->card_img;
                 })
                 ->addColumn('attachments', function ($row) {
                     $html = '';
@@ -162,8 +165,8 @@ class AnnouncementController extends Controller
                         $html .= '
                          <div style="display: flex; flex-direction: column;">
                             <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
-                                <button class="greenBtn w-45px attachment-view-btn viewDocument rounded-start" data-url="' . $filePath . '">View</button>
-                                <button class="editBtn w-45px attachment-edit-btn editDocument" data-id="' . $fileId . '">Edit</button>
+                            <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
+                                <button class="blueBtn w-45px attachment-view-btn viewDocument" data-url="' . $filePath . '">View</button>
                                 <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
                             </div>
                          </div>';
@@ -236,12 +239,12 @@ class AnnouncementController extends Controller
                 ->addColumn('action', function ($row) {
                     $id = $row->id;
                     return '<div class="btn-group btn-group-sm" role="group">
-                            <button data-id="' . $id . '" class="editBtn announcement-edit-btn rounded-start w-45px h-20px">Edit</button>
-                            <button data-id="' . $id . '" class="deleteBtn announcement-delete-btn rounded-end w-45px h-20px">Delete</button>
+                            <button data-id="' . $id . '" class="editBtn announcement-edit-btn rounded-start w-45px">Edit</button>
+                            <button data-id="' . $id . '" class="deleteBtn announcement-delete-btn rounded-end w-45px">Delete</button>
                         </div>';
                 })
 
-                ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'attachments'])
+                ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'card', 'attachments'])
                 ->make(true);
         }
     }
@@ -272,6 +275,7 @@ class AnnouncementController extends Controller
             'department_id' => ['required', 'array'],
             'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
             'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
+            'card_img' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
             'position_id' => ['required'],
             'station_id' => ['required'],
             'announcement_date' => ['required', 'date', 'after_or_equal:today'],
@@ -316,6 +320,17 @@ class AnnouncementController extends Controller
             $this->resizeAndSaveImage($request->thumbnail->getRealPath(), $thumbnailPath, 300, 300, 80);
         }
 
+        if ($request->hasFile('card_img')) {
+            $CardImg = $request->card_img;
+            $CardImgext = $CardImg->getClientOriginalExtension();
+            $CardImgName = time() . '.' . $CardImgext;
+            $CardImagePath = public_path('/announcementFiles/card/' . $CardImgName);
+
+
+
+            $this->resizeAndSaveImage($request->card_img->getRealPath(), $CardImagePath, 300, 300, 80);
+        }
+
 
 
         if ($request->hasFile('banner_image')) {
@@ -336,6 +351,7 @@ class AnnouncementController extends Controller
         $announcement->announcement = $request->announcement;
         $announcement->critical_announcement = $request->critical_announcement ?? 'no';
         $announcement->thumbnail = $ThumbnailImgName ?? null;
+        $announcement->card_img = $CardImgName ?? null;
         $announcement->banner_img = $BannerImgName ?? null;
         $announcement->departments_id = json_encode($request->department_id);
         $announcement->position_id = json_encode($request->position_id);
@@ -418,6 +434,7 @@ class AnnouncementController extends Controller
             'department_id' => ['required', 'array'],
             'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
             'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
+            'card_img' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
             'position_id' => ['required'],
             'station_id' => ['required'],
             'announcement_date' => ['required', 'date'],
@@ -473,12 +490,32 @@ class AnnouncementController extends Controller
 
             $thumbnail = $request->thumbnail;
             $ext = $thumbnail->getClientOriginalExtension();
-            $ImageName = time() . '.' . $ext;
+            $ImageName = time() . '-'. uniqid() .'.' . $ext;
             $thumbnailImgPath = public_path('/announcementFiles/thumbnail/' . $ImageName);
 
             $this->resizeAndSaveImage($request->thumbnail->getRealPath(), $thumbnailImgPath, 300, 300, 80);
 
             $announcement->thumbnail = $ImageName;
+        }
+
+
+        if ($request->hasFile('card_img')) {
+            $oldCardImage = $announcement->card_img;
+
+            if (File::exists(public_path("announcementFiles/card/" . $oldCardImage))) {
+                File::delete(public_path("announcementFiles/card/" . $oldCardImage));
+            }
+
+
+
+            $card = $request->card_img;
+            $ext = $card->getClientOriginalExtension();
+            $ImageName = time() . '-'. uniqid() .'.' . $ext;
+            $cardImgPath = public_path('/announcementFiles/card/' . $ImageName);
+
+            $this->resizeAndSaveImage($request->card_img->getRealPath(), $cardImgPath, 300, 300, 80);
+
+            $announcement->card_img = $ImageName;
         }
 
         if ($request->hasFile('banner_image')) {
@@ -491,7 +528,7 @@ class AnnouncementController extends Controller
 
             $banner = $request->banner_image;
             $ext = $banner->getClientOriginalExtension();
-            $ImageName = time() . '.' . $ext;
+            $ImageName = time() . '-'. uniqid() .'.' . $ext;
             $bannerImgPath = public_path('/announcementFiles/banner/' . $ImageName);
 
             $this->resizeAndSaveImage($request->banner_image->getRealPath(), $bannerImgPath, 800, 400, 80);
@@ -578,6 +615,10 @@ class AnnouncementController extends Controller
 
         if (File::exists(public_path("announcementFiles/thumbnail/" . $announcement->thumbnail))) {
             File::delete(public_path("announcementFiles/thumbnail/" . $announcement->thumbnail));
+        }
+
+        if (File::exists(public_path("announcementFiles/card/" . $announcement->card_img))) {
+            File::delete(public_path("announcementFiles/card/" . $announcement->card_img));
         }
 
         if (File::exists(public_path("announcementFiles/banner/" . $announcement->banner_img))) {

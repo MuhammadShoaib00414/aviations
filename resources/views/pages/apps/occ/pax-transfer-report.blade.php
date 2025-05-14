@@ -241,9 +241,9 @@
                     <label class="my-0 ms-2">To </label>
                     <input class="datepicker input  rounded h-25px" id="input4">
                 </div>
-              
-             
-             
+
+
+
             </div>
         </div>
         <div class="card-footer p-3">
@@ -350,7 +350,7 @@
             </div>
             <div class="data-table table-responsive  ">
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="3">No</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="3">Flight Details</th>

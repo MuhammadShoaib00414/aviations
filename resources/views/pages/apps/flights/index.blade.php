@@ -186,7 +186,7 @@
                 </div>
             </div>
             <div class="card-footer p-3">
-                <div class="d-flex justify-content-end pe-3">
+                <div class="d-flex justify-content-end">
                     <button type="submit" id="reset"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
                         fdprocessedid="fqx5rw">
@@ -287,7 +287,7 @@
                         <span id="heading">Cancel</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -352,7 +352,7 @@
                         <span id="cm_heading">Cancel Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -416,7 +416,7 @@
                         <span id="remove_heading">Cancel</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -462,7 +462,7 @@
                         <span id="cm_heading">Remove Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -510,7 +510,7 @@
                         <span id="restore_heading">Restore</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -552,7 +552,7 @@
                         <span id="restore_heading">Restore Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -592,7 +592,7 @@
                         <span id="edit_heading">Edit Flight</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

@@ -197,7 +197,7 @@
 
                 <a class="mx-1 popupHbtn" href="javascript:void(0)" style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;position: absolute;" id="backFlightModal">Back</a>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close"><span class="fs-3 pt-0" aria-hidden="true">×</span>
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal" aria-label="Close"><span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
 
@@ -220,7 +220,7 @@
                     <span id="heading">Assign/edit Staff</span>
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>

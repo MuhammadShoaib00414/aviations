@@ -407,8 +407,8 @@ class AttendaceController extends Controller
             })
             ->addColumn('action', function ($row) {
                 return '<div class="btn-group btn-group-sm" role="group">
-                        <button class="editBtn editAttendanceBtn rounded-start w-45px h-20px" data-id="' . $row->id . '">Edit</button>
-                        <button class="deleteBtn delAttendanceBtn rounded-end w-45px h-20px" data-id="' . $row->id . '">Delete</button>
+                        <button class="editBtn editAttendanceBtn rounded-start w-45px" data-id="' . $row->id . '">Edit</button>
+                        <button class="deleteBtn delAttendanceBtn rounded-end w-45px" data-id="' . $row->id . '">Delete</button>
                     </div>';
             })
             ->rawColumns(['attendance_info', 'action']);

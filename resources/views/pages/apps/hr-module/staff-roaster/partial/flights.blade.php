@@ -132,7 +132,7 @@
                 <td class="px-0" style="padding: 3px 0px!important;">
                     <div class="data-table table-responsive align-top">
                         <table class="table tableStandard table-bordered border-dark align-top mb-0">
-                            <thead>
+                            <thead class="h-20px">
                                 <tr>
                                     <th rowspan="2" class="align-middle text-nowrap px-5 ">No</th>
                                     <th rowspan="2" class="align-middle text-nowrap px-5">Service</th>

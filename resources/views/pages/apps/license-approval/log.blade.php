@@ -125,8 +125,8 @@
                     <td>Dangerous Goods 9/I</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="greenBtn rounded-start w-45px">View</button>
+                            <button class="blueBtn rounded-end w-70px">Download</button>
                         </div>
                     </td>
                     <td>2025-03-01</td>
@@ -143,8 +143,8 @@
                     <td>AC Search</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="greenBtn rounded-start w-45px">View</button>
+                            <button class="blueBtn rounded-end w-70px">Download</button>
                         </div>
                     </td>
                     <td>2024-12-12</td>
@@ -161,8 +161,8 @@
                     <td>Dangerous Goods 10/LM</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="greenBtn rounded-start w-45px">View</button>
+                            <button class="blueBtn rounded-end w-70px">Download</button>
                         </div>
                     </td>
                     <td>2024-09-10</td>
@@ -193,8 +193,8 @@
                     <td>Checked Baggage</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="greenBtn rounded-start w-45px">View</button>
+                            <button class="blueBtn rounded-end w-70px">Download</button>
                         </div>
                     </td>
                     <td>2024-05-02</td>

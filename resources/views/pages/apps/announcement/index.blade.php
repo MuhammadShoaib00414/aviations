@@ -106,7 +106,7 @@
     </div>
     <div class="data-table table-responsive">
         <table class="table dataTable no-footer mt-4 tableStandard" id="AnnouncementTable">
-            <thead>
+            <thead class="h-20px">
                 <tr>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Title</th>
@@ -114,6 +114,7 @@
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Critical Announcement</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Thumbnail</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Banner Image</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Card Image</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Attachment</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
@@ -142,7 +143,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Announcement
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -188,6 +189,17 @@
                                 </div>
                             </div>
                             <div id="ThumbnailImage">
+
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">Card Image</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                                        name="card_img" id="card_img">
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div id="CardImage">
 
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -308,7 +320,7 @@
                             Edit Attachment
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -343,7 +355,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Viewer
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -647,7 +659,7 @@
 
                         var html = `<div class="col-4" id="row-image-${response.FileId}">
                      <div class="card">
-                     <input type="hidden" name="file_array[]" value="${response.FileId}">  
+                     <input type="hidden" name="file_array[]" value="${response.FileId}">
                      <img src="{{ asset('assets/media/logo/icon') }}/${icon}" class="card-img-top" alt="...">
                      <div class="card-body">
                      <span>${response.FileName}</span>
@@ -829,6 +841,10 @@
                             name: 'banner'
                         },
                         {
+                            data: 'card',
+                            name: 'card'
+                        },
+                        {
                             data: 'attachments',
                             name: 'attachments'
                         },
@@ -907,6 +923,11 @@
                     });
                     $('#bannerImage').html(rowData.banner)
                     $('#bannerImage').css({
+                        "width": "100px",
+                        "height": "100px"
+                    });
+                    $('#CardImage').html(rowData.card)
+                    $('#CardImage').css({
                         "width": "100px",
                         "height": "100px"
                     });
@@ -1081,7 +1102,7 @@
 
                     } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
                         ext == "pptx") {
-                        html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}" 
+                        html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
                 style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
                         $("#ViewerModalBody").html(html);
 

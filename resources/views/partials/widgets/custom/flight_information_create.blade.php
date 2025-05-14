@@ -1958,7 +1958,7 @@
                         Add Flight No
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -2030,7 +2030,7 @@
                             Add A/C Type
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                             data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -2081,7 +2081,7 @@
                         Add Operator
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -2120,7 +2120,7 @@
                         Add Delay Code
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -2160,7 +2160,7 @@
                         Add A/C REGN
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -2212,7 +2212,7 @@
                         DIVERSION
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -2303,7 +2303,7 @@
                         RR.
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -2347,7 +2347,7 @@
                         FR.
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                         data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -2447,7 +2447,7 @@
                     Remove Flight
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -2491,7 +2491,7 @@
                     <span id="heading">Cancel</span>
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>

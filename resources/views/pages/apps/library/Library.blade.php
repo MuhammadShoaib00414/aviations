@@ -163,7 +163,7 @@
 
                     <div class="data-table table-responsive  ">
                         <table class="table align-middle" id="kt_table_library">
-                            <thead class="text-center h-25px">
+                            <thead class="text-center h-20px">
                                 <tr class="align-middle">
 
                                     <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
@@ -244,12 +244,12 @@
                 <table class="table tableStandard" id="kt_table_airline_library" style="width: 100% !important">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th rowspan="1" class="px-5">No</th>
-                            <th rowspan="1" class="px-5">Logo</th>
-                            <th rowspan="1" class="px-5">IATA</th>
-                            <th rowspan="1" class="px-5">ICAO</th>
-                            <th rowspan="1" class="px-5">No of Documents</th>
-                            <th rowspan="1" class="px-5">Last Updated</th>
+                            <th class="px-5">No</th>
+                            <th class="px-5">Logo</th>
+                            <th class="px-5">IATA</th>
+                            <th class="px-5">ICAO</th>
+                            <th class="px-5">No of Documents</th>
+                            <th class="px-5">Last Updated</th>
                         </tr>
                     </thead>
 
@@ -266,7 +266,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Create Folder
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -331,7 +331,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Upload Library
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

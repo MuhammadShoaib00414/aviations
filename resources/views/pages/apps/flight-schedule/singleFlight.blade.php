@@ -19,7 +19,7 @@
 
                     <div class="data-table table-responsive align-middle mt-3">
                         <table class="table align-middle tableStandard">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr class="align-middle">
                                     <th rowspan="1">No</th>
                                     <th rowspan="1">Logo</th>

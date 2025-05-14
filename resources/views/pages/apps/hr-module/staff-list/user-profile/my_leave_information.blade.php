@@ -257,7 +257,7 @@
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-1 px-2">
                 <h5 class="modal-title fs-6 text-white" id="toddlersLabel"></h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -336,7 +336,7 @@
                 <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                     Marvin Kliendiem | Annual Leave | Period: 27-Mar-24 - 30-Mar-2024
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>

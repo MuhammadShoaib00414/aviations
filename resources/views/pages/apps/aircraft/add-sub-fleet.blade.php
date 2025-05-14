@@ -123,7 +123,7 @@
                     Add Operator
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                     data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>

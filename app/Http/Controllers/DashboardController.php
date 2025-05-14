@@ -119,7 +119,7 @@ class DashboardController extends Controller
             ->whereDate("end_date", ">=", $todayDate)
             ->where('critical_announcement', 'yes')
             ->latest()
-            ->first();
+            ->get();
 
 
         $config = ClientConfiguration::select('location_required')->first();

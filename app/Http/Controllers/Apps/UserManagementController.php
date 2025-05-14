@@ -63,7 +63,7 @@ class UserManagementController extends Controller
         });
 
         // Query employees with filters
-        $employees = Employee::with(['staffcompany:id,name', 'branch:id,name', 'department:id,name', 'designation:id,name', 'user:id,email,type,avatar'])
+        $employees = Employee::with(['staffcompany:id,name', 'branch:id,name', 'department:id,name', 'designation:id,name', 'user:id,email,type,avatar,airport_id'])
             ->when($request->employee_first_name, function ($query, $firstName) {
                 return $query->where('first_name', 'LIKE', "%$firstName%");
             })

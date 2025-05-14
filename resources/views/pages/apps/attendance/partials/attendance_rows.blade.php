@@ -93,8 +93,8 @@
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn editAttendanceBtn rounded-start w-45px h-20px" data-id="{{$attendance->id}}">Edit</button>
-                            <button class="deleteBtn delAttendanceBtn rounded-end w-45px h-20px" data-id="{{$attendance->id}}">Delete</button>
+                            <button class="editBtn editAttendanceBtn rounded-start w-45px" data-id="{{$attendance->id}}">Edit</button>
+                            <button class="deleteBtn delAttendanceBtn rounded-end w-45px" data-id="{{$attendance->id}}">Delete</button>
 
                         </div>
                     </td>

@@ -36,8 +36,12 @@
     <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    @if ($CriticalAnnouncements)
-        <marquee behavior="" direction="">{{ $CriticalAnnouncements->title }}</marquee>
+    @if ($CriticalAnnouncements->isNotEmpty())
+        <marquee behavior="" direction="">
+            @foreach ($CriticalAnnouncements as $announcement)
+                <span>{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} - {{ $announcement->title }} - {{ $announcement->announcement }} | </span>
+            @endforeach
+        </marquee>
     @endif
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
@@ -437,8 +441,8 @@
                                     <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
                                         height="40px">
                                 @else
-                                    <img src="{{ asset('assets/media/logo/logo-2.png') }}"
-                                        height="40px" width="30px">
+                                    <img src="{{ asset('storage/uploads/sample/ThumbnailDefault.jpg') }}"
+                                        height="40px" width="40px">
                                 @endif
 
                             </div>
@@ -1525,7 +1529,7 @@
                             Clock In
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
