@@ -388,7 +388,7 @@
                                                     src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                                                 Edit Profile
                                             </h5>
-                                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                                 data-bs-dismiss="modal" aria-label="Close">
                                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                             </button>
@@ -980,7 +980,7 @@
                                                     src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                                                 Apply for Leave
                                             </h5>
-                                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                                 data-bs-dismiss="modal" aria-label="Close">
                                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                             </button>
@@ -1556,7 +1556,7 @@
                                                         height="35px">
                                                     Assets
                                                 </h5>
-                                                <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                                     data-dismiss="modal" aria-label="Close">
                                                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                                 </button>
@@ -2846,7 +2846,7 @@
                                             height="35px">
                                         Attach License Approval
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>

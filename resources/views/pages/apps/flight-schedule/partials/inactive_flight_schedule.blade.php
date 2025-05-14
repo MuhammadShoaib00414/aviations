@@ -36,7 +36,7 @@
 <table class="table dataTable no-footer mt-4 align-middle tableStandard"
     id="kt_table_handling_inactive_flights_schedules">
 
-    <thead class="text-center h-25px">
+    <thead class="text-center h-20px">
         <tr class="align-middle">
             <th class="px-5" rowspan="2">No</th>
             <th class="px-5" class="align-middle text-center w-150px" rowspan="2">Template</th>

@@ -85,7 +85,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="devicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -145,7 +145,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="pendingDevicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -204,7 +204,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="temporaryDevicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -265,7 +265,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="rejectedDevicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
@@ -297,7 +297,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -346,7 +346,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -395,7 +395,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Temporary Register Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

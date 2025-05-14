@@ -219,7 +219,7 @@
                                             Add New Condition
                                         </h5>
                                     </div>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
@@ -939,8 +939,8 @@
                             class: 'text-end',
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
-                                        <button class="deleteBtn conditiondlt rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
+                                        <button class="deleteBtn conditiondlt rounded-end w-45px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
                     ],

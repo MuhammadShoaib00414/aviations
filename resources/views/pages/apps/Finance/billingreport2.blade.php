@@ -267,7 +267,7 @@
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="BillingReportTable"
             aria-describedby="tableFltDepartures_info">
-            <thead class="h-25px">
+            <thead class="h-20px">
                 <tr>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Date</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Station</th>
@@ -322,7 +322,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Direct Export
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

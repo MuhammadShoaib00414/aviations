@@ -60,7 +60,7 @@
                                     <div class="btn-group btn-group-sm" role="group">
                                         @can('Shifts Edit')
                                             <a href="{{ route('admin.settings.edit', $template->id) }}">
-                                                <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+                                                <button class="editBtn rounded-start w-45px">Edit</button>
                                             </a>
                                         @endcan
                                         @can('Shifts Delete')
@@ -68,7 +68,7 @@
                                                 method="POST" onsubmit="return confirm('Are you sure?');" class="d-inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="deleteBtn rounded-end w-45px h-20px border-0">
+                                                <button type="submit" class="deleteBtn rounded-end w-45px border-0">
                                                     Delete
                                                 </button>
                                             </form>

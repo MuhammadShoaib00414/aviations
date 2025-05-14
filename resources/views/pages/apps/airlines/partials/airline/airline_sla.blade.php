@@ -116,7 +116,7 @@
 </ul>
 <div class="table-responsive">
     <table class="table  mt-4 align-middle " id="kt_table_handling_airline_sla">
-        <thead class="text-center">
+        <thead class="text-center h-20px">
         <tr class="align-middle">
             <th class="align-middle text-center px-5" rowspan="2">No.</th>
             <th class="px-5" rowspan="2">Service</th>
@@ -184,7 +184,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add Services To All Airports
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -268,7 +268,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Edit SLA -<span class="service_name"></span>
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -802,7 +802,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         SLA Setting - <span id="serviceSettingTitle"></span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-toggle="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-toggle="modal"
                             data-bs-target="#editservicesSla">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -3624,7 +3624,7 @@
                             //     .id);
                             @if (auth()->user()->can('SLA Settings Edit'))
                                 actions +=
-                                '<a href="javascript:void(0);" class="editBtn-sla p-1 w-45px h-25px rounded-start" data-id="' +
+                                '<a href="javascript:void(0);" class="editBtn-sla p-1 w-45px rounded-start" data-id="' +
                                 row.id + '">Edit</a>';
                             var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}"
                                 .replace(':id',
@@ -3632,7 +3632,7 @@
                             @endif
                                 @if (auth()->user()->can('SLA Settings Delete'))
                                 actions +=
-                                '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla w-45px h-25px rounded-end" style="padding: 5.5px 6px !important;" data-url="' +
+                                '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla w-45px rounded-end" style="padding: 5.5px 6px !important;" data-url="' +
                                 deleteUrl + '">Delete</a>';
                             @endif
                                 return actions;

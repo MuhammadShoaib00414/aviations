@@ -193,7 +193,7 @@
                     </div>
                     <div class="card-footer p-3">
                         <div class="col-sm-12 mt-1 ">
-                            <div class="d-flex justify-content-end pe-3">
+                            <div class="d-flex justify-content-end">
                                 <button type="button" id="reset"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                                     fdprocessedid="nkv37y">

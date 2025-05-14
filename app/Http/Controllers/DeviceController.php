@@ -96,29 +96,29 @@ class DeviceController extends Controller
                     switch ($device->status) {
                         case 'approved':
                             $btnGroup .= '
-                                <button class="deleteBtn rounded w-45px h-20px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
+                                <button class="deleteBtn rounded w-45px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
                             ';
                             break;
 
                         case 'pending':
                             $btnGroup .= '
-                                <button class="blueBtn rounded-start w-55px h-20px registerBtn" data-id="' . $device->id . '">Register</button>
-                                <button class="greenBtn h-20px" data-bs-toggle="modal" data-bs-target="#temporaryRegisterDevice">Temporary Register</button>
-                                <button class="deleteBtn rounded-end w-55px h-20px rejectBtn" data-id="' . $device->id . '">Reject</button>
+                                <button class="blueBtn rounded-start w-55px registerBtn" data-id="' . $device->id . '">Register</button>
+                                <button class="greenBtn" data-bs-toggle="modal" data-bs-target="#temporaryRegisterDevice">Temporary Register</button>
+                                <button class="deleteBtn rounded-end w-55px rejectBtn" data-id="' . $device->id . '">Reject</button>
                             ';
                             break;
 
                         case 'temporary':
                             $btnGroup .= '
-                                <button class="editBtn rounded-start w-45px h-20px" data-bs-toggle="modal" data-bs-target="#editNewDevice">Edit</button>
-                                <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                                <button class="editBtn rounded-start w-45px" data-bs-toggle="modal" data-bs-target="#editNewDevice">Edit</button>
+                                <button class="deleteBtn rounded-end w-45px">Delete</button>
                             ';
                             break;
 
                         case 'rejected':
                             $btnGroup .= '
-                            <button class="blueBtn restoreBtn rounded-start h-20px" data-id="' . $device->id . '">Restore</button>
-                            <button class="deleteBtn rounded-end w-45px h-20px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
+                            <button class="blueBtn restoreBtn rounded-start" data-id="' . $device->id . '">Restore</button>
+                            <button class="deleteBtn rounded-end w-45px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
                         ';
                             break;
                     }
@@ -178,7 +178,7 @@ class DeviceController extends Controller
     {
         $user = auth()->user();
         $device = UserDevice::with('user')->findOrFail($id); // Ensure user relationship is loaded
-    
+
         $device->status = 'approved';
         $device->approved_by = $user->id;
         $device->device_approved = true;
@@ -186,7 +186,7 @@ class DeviceController extends Controller
         $device->approved_at = now();
         $device->rejected_at = null;
         $device->save();
-    
+
         // // Send approval email
         // if ($device->user && $device->user->email) {
         //     Mail::to($device->user->email)->send(new DeviceApprovedMail($device));
@@ -196,15 +196,15 @@ class DeviceController extends Controller
         } catch (\Exception $e) {
             \Log::error('Mail sending failed: ' . $e->getMessage());
         }
-    
+
         Flasher::addSuccess('Device approved!');
-    
+
         return response()->json([
             'success' => true,
             'flasher' => Flasher::render(),
         ], 200);
     }
-    
+
     public function reject($id)
     {
         $device = UserDevice::findOrFail($id);

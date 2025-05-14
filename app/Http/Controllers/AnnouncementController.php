@@ -162,8 +162,8 @@ class AnnouncementController extends Controller
                         $html .= '
                          <div style="display: flex; flex-direction: column;">
                             <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
-                                <button class="greenBtn w-45px attachment-view-btn viewDocument rounded-start" data-url="' . $filePath . '">View</button>
-                                <button class="editBtn w-45px attachment-edit-btn editDocument" data-id="' . $fileId . '">Edit</button>
+                            <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
+                                <button class="blueBtn w-45px attachment-view-btn viewDocument" data-url="' . $filePath . '">View</button>
                                 <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
                             </div>
                          </div>';
@@ -236,8 +236,8 @@ class AnnouncementController extends Controller
                 ->addColumn('action', function ($row) {
                     $id = $row->id;
                     return '<div class="btn-group btn-group-sm" role="group">
-                            <button data-id="' . $id . '" class="editBtn announcement-edit-btn rounded-start w-45px h-20px">Edit</button>
-                            <button data-id="' . $id . '" class="deleteBtn announcement-delete-btn rounded-end w-45px h-20px">Delete</button>
+                            <button data-id="' . $id . '" class="editBtn announcement-edit-btn rounded-start w-45px">Edit</button>
+                            <button data-id="' . $id . '" class="deleteBtn announcement-delete-btn rounded-end w-45px">Delete</button>
                         </div>';
                 })
 

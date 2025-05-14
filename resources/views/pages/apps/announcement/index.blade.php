@@ -106,7 +106,7 @@
     </div>
     <div class="data-table table-responsive">
         <table class="table dataTable no-footer mt-4 tableStandard" id="AnnouncementTable">
-            <thead>
+            <thead class="h-20px">
                 <tr>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Title</th>
@@ -142,7 +142,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Announcement
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -308,7 +308,7 @@
                             Edit Attachment
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -343,7 +343,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Viewer
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -647,7 +647,7 @@
 
                         var html = `<div class="col-4" id="row-image-${response.FileId}">
                      <div class="card">
-                     <input type="hidden" name="file_array[]" value="${response.FileId}">  
+                     <input type="hidden" name="file_array[]" value="${response.FileId}">
                      <img src="{{ asset('assets/media/logo/icon') }}/${icon}" class="card-img-top" alt="...">
                      <div class="card-body">
                      <span>${response.FileName}</span>
@@ -1081,7 +1081,7 @@
 
                     } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
                         ext == "pptx") {
-                        html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}" 
+                        html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
                 style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
                         $("#ViewerModalBody").html(html);
 

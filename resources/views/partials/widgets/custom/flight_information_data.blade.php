@@ -257,7 +257,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Delay Code
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -292,7 +292,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add A/C REGN
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -739,7 +739,7 @@
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
-                            
+
                             @if ($flight_details['flight']['capacity_s'] != null)
                                 <td class="border-0">S</td>
                             @elseif($flight_details['flight']['capacity_w'] != null)
@@ -749,7 +749,7 @@
                             @else
                                 <td class="border-0 d-none"></td>
                             @endif
-                            
+
                             @if ($flight_details['flight']['capacity_m'] != null)
                                 <td class="border-0">M</td>
                             @elseif($flight_details['flight']['capacity_y'] != null)
@@ -838,7 +838,7 @@
                                             disabled>
                                     </td>
                                 @endif
-                            
+
                             @else
                                 @if ($flight_details['flight']['capacity_s'] != null)
                                     <td class="border-0 text-center">
@@ -1734,13 +1734,13 @@
                                 <td class="border-0 text-center">
                                     <?php
                                     $actual_pax_row1_total = 0;
-                                    
+
                                     $actual_pax_row1_total += $flight_details['flight']['pax_a_actual'] != '' && $flight_details['flight']['pax_a_actual'] != '-' ? $flight_details['flight']['pax_a_actual'] : 0;
-                                    
+
                                     $actual_pax_row1_total += $flight_details['flight']['pax_c_actual'] != '' && $flight_details['flight']['pax_c_actual'] != '-' ? $flight_details['flight']['pax_c_actual'] : 0;
-                                    
+
                                     $actual_pax_row1_total += $flight_details['flight']['pax_w_actual'] != '' && $flight_details['flight']['pax_w_actual'] != '-' ? $flight_details['flight']['pax_w_actual'] : 0;
-                                    
+
                                     if ($flight_details['airline']['flag_mvt_ldm'] == 1) {
                                         $actual_pax_row1_total += $flight_details['flight']['pax_mvt_total'] != '' && $flight_details['flight']['pax_mvt_total'] != '-' ? $flight_details['flight']['pax_mvt_total'] : 0;
                                     } else {
@@ -2359,7 +2359,7 @@
                                             <input type="text" name="text" autocomplete="off"
                                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                                 value="{{ $result == 0 ? '-' : $result }}">
-                                        
+
                                         @endif
                                     </td>
                                 @else
@@ -2529,7 +2529,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
                                 height="35px"> DIVERSION
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                             data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -2652,7 +2652,7 @@
                             RR.
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                             data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -2695,7 +2695,7 @@
                             FR.
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                             data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>

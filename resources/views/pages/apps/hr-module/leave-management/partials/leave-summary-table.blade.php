@@ -1,5 +1,5 @@
 <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveSummaryTable">
-    <thead class="h-25px">
+    <thead class="h-20px">
         <tr>
             <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
             <th class="text-center align-middle text-nowrap px-3">Leave Type</th>
