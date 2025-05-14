@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\AirlineSetting;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Models\AirlineSetting;
+use App\Models\AirlineOtpSetting;
 use Flasher\Laravel\Facade\Flasher; // Include the Flasher facade
 
 
@@ -114,9 +115,30 @@ class AirlineSettingController extends Controller
 
     public function saveAirportFields(Request $request)
     {
-        // dd($request->all());
+
+        $airlineId = $request->airline_id; 
+
+        $airline = \App\Models\Admin\Airline::find($airlineId);
+
+        if (!$airline) {
+            return back()->with('error', 'Airline not found.');
+        }
+
         $selectedAirports = $request->input('selected_airports', []);
-        
+        // dd($request->all());
+        if ($request->otp_data || $request->other_Operators) {
+            AirlineOtpSetting::updateOrCreate(
+                ['airline_id' => $request->airline_id],
+                [
+                    'otp_data' => $request->otp_data ? true : false,
+                    'airport_id' => $selectedAirports,
+                    'call_sign' => $airline->icao,
+                    'call_sign_operator' => $request->other_Operators ? true : false,
+                ]
+            );
+        }
+
+
         if (empty($selectedAirports)) {
             $selectedAirports = [$request->airport_id];
         }

@@ -550,7 +550,8 @@
                 <div class="col-lg-3 col-sm-6">
                     <h4 class="mb-0">
                         <label>
-                            <input type="checkbox" name="" class="">
+                            <input type="hidden" name="otp_data" value="0">
+                            <input type="checkbox" id="otp_data" name="otp_data" value="1" class="">
                             OTP Data
                         </label>
                     </h4>
@@ -558,8 +559,9 @@
                 <div class="col-lg-3 col-sm-6">
                     <h4 class="mb-0">
                         <label>
-                            <input type="checkbox" name="" class="">
-                            OTP Data of other Operators
+                            <input type="hidden" name="other_Operators" value="0">
+                            <input type="checkbox" name="other_Operators" id="other_Operators" value="1"
+                                class=""> OTP Data of other Operators
                         </label>
                     </h4>
                 </div>
@@ -799,7 +801,8 @@
                     var delayCodes = $('#delay-codes').val();
                     var airlineOperationsType = $('#airline_operations_type').val();
                     var flightAutoCreatedBy = $('#flight_auto_created_by').val();
-
+                    var otp_data = $('#otp_data').is(':checked') ? 1 : 0;
+                    var other_Operators = $('#other_Operators').is(':checked') ? 1 : 0;
                     // Collecting cabin data
                     var categoryFirstClass = $('select[name="category_first_class[]"]').map(function() {
                         return $(this).val();
@@ -830,6 +833,8 @@
                     var settingsData = {
                         _token: '{{ csrf_token() }}',
                         airline_id: airlineId,
+                        otp_data: otp_data,
+                        other_Operators: other_Operators,
                         delay_tolerance: delayTolerance,
                         flight_numbers: flightNumbers.join(','),
                         delay_codes: delayCodes,
