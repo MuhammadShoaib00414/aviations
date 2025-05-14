@@ -51,11 +51,12 @@ class AirlineSettingController extends Controller
         // dd($request->all());
         $airlineSetting = AirlineSetting::where('airline_id', $id)->first();
         $airline = Airline::find($id);
-
+        $otpSetting = AirlineOtpSetting::where('airline_id', $id)->first();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
         // dd( $handling_airports);
+
 
         $ssrOptions = [
             'AVIH', 'BBSL', 'BDGP', 'BDGR', 'BIKE', 'BLDP', 'BLDR', 'BLND', 'BLSC',
@@ -65,6 +66,7 @@ class AirlineSettingController extends Controller
             'WCOB', 'WEAP', 'XBAG', 'YPTA'
         ];
 
+        $ssrData = null;
         // Check if the airline has any associated SSR settings
         $airlineSSRSetting = AirlineSSRSetting::where('airline_id', $id)->first();
         if ($airlineSSRSetting) {
@@ -76,6 +78,7 @@ class AirlineSettingController extends Controller
         return view('pages.apps.airlines.partials.airline.airline_setting',
             compact('airlineSetting', 'airline',
                 'handling_airports','ssrOptions','ssrData'));
+
     }
     public function fetchAirportFields(Request $request)
     {
