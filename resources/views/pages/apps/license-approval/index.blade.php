@@ -1084,7 +1084,7 @@
 
                         "columns": [{
                                 "data": "DT_RowIndex",
-                                "orderable": true,
+                                "orderable": false,
                             },
                             {
                                 "data": "name",
@@ -1710,7 +1710,7 @@
                             }
                         }
                     ],
-                    // "order": [[1, 'ASC']] // Initial sorting
+                    // "order": [1, 'asc'] // Initial sorting
                 });
                 // Export to CSV
                 $('.4exportCsv1').on('click', function() {
