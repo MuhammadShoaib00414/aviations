@@ -136,9 +136,9 @@
                     <thead class="h-25px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset ID</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Brand</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Model</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Serial Number</th>
@@ -3220,6 +3220,11 @@
                             }
                         },
                         {
+                            data: 'asset_name',
+                            name: 'asset_name',
+                            defaultContent: 'N/A'
+                        },
+                        {
                             data: 'asset_id',
                             name: 'asset_id',
                             defaultContent: 'N/A'
@@ -3229,11 +3234,7 @@
                             name: 'asset_type',
                             defaultContent: 'N/A'
                         },
-                        {
-                            data: 'asset_name',
-                            name: 'asset_name',
-                            defaultContent: 'N/A'
-                        },
+                        
                         {
                             data: 'brand',
                             name: 'brand',
