@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\AirlineSSRSetting;
 use Auth;
 use Carbon\Carbon;
 use App\Models\Arr;
@@ -846,6 +847,13 @@ class FlightCommController extends Controller
             $query->where('airport_id', $handling_airport);
         })->get();
 
+
+        // Get SSR Airline Setting
+        $ssrSetting = AirlineSSRSetting::where('airline_id', $flight_details['airline_id'])->first();
+        $ssr = $ssrSetting ? json_decode($ssrSetting->ssr_value, true) : [];
+
+
+
         return view(
             'pages.apps.flight-comms.flight-comms-detail',
             compact(
@@ -869,7 +877,7 @@ class FlightCommController extends Controller
                 'flight_airport',
                 'airportIataIcao',
                 'flight_airline_id',
-
+                'ssr',
             )
         );
     }
