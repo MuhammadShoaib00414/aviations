@@ -572,21 +572,15 @@
                 <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label>SSR for billing</label>
-                        <select name="" id="" class="input rounded h-25px">
-                            <option>AVIH
-                            </option>
-                            <option>
-                                BBSL
-                            </option>
-                            <option>
-                                BDGP
-                            </option>
-                            <option>
-                                BDGR
-                            </option>
-                            <option>
-                                BIKE
-                            </option>
+                        <select name="ssr_name[]" autocomplete="off"
+                                class="input rounded w-lg-25" id="ssr_name" multiple>
+                            @foreach ($ssrOptions as $ssr)
+                                <option value="{{ $ssr }}"
+                                    {{ isset($ssrData) && in_array($ssr, $ssrData) ? 'selected' : '' }}>
+                                    {{ $ssr }}
+                                </option>
+                            @endforeach
+
                         </select>
                     </div>
                 </div>
@@ -612,6 +606,17 @@
                     tokenSeparators: [','], // Allow comma and space as separators
                     placeholder: 'Enter flight numbers',
                     width: '100%'
+                });
+
+                $('#ssr_name').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+
+                    search: true, // Enable search
+                    selectAll: true // Enable "Select All" option
                 });
 
                 $('#flight_auto_created_by').multiselect({
@@ -795,6 +800,8 @@
                     var airportId = $('.airport-tab.active').data('airport-id');
                     var airlineId = $('.airport-tab.active').data('airline-id');
 
+                    var ssr = $('#ssr_name').val();
+
                     // Main fields
                     var delayTolerance = $('#delay-tolerance').val();
                     var flightNumbers = $('#flight-no-not-parse').val();
@@ -841,6 +848,7 @@
                         airline_operations_type: airlineOperationsType,
                         flight_auto_created_by: flightAutoCreatedBy.join(','),
                         selected_airports: selectedAirports,
+                        ssr : ssr,
 
                         category_first_class: categoryFirstClass,
                         symbol_first_class: symbolFirstClass,
