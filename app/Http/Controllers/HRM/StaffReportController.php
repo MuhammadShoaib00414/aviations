@@ -136,171 +136,6 @@ class StaffReportController extends Controller
         );
     }
 
-    // public function ExpiryReportData(Request $request)
-    // {
-
-
-    //     $period = $request->period;
-    //     $start = $request->input('start', 0);
-    //     $length = $request->input('length', 10);
-    //     $searchValue = $request->input('search.value');
-
-    //     // Base query
-    //     $employeesQuery = Employee::query()
-    //         ->whereHas('attachLicenses', function ($query) use ($period) {
-    //             $today = Carbon::today('Asia/Karachi')->startOfDay();
-
-    //             switch ($period) {
-    //                 case 'today':
-    //                     $query->whereDate('dex', $today->toDateString());
-    //                     break;
-    //                 case '7days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(7)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '14days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(14)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '30days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(30)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '60days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(60)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '90days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(90)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 default:
-    //                     $query->whereDate('dex', $today->toDateString());
-    //             }
-    //         })
-    //         ->with(['attachLicenses' => function ($query) use ($period) {
-
-    //             $today = Carbon::today('Asia/Karachi')->startOfDay();
-
-
-    //             switch ($period) {
-    //                 case 'today':
-    //                     $query->whereDate('dex', $today->toDateString());
-    //                     break;
-    //                 case '7days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(7)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '14days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(14)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '30days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(30)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '60days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(60)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 case '90days':
-    //                     $query->whereBetween('dex', [
-    //                         $today->toDateString(),
-    //                         $today->copy()->addDays(90)->toDateString()
-    //                     ]);
-    //                     break;
-    //                 default:
-    //                     $query->whereDate('dex', $today->toDateString());
-    //             }
-    //         }, 'position:id,name', 'department:id,name', 'user.airport']);
-    //     // Apply filters
-    //     if ($request->exp_airport_id) {
-    //         $employeesQuery->whereHas('user', function ($q) use ($request) {
-    //             $q->whereIn('airport_id', $request->exp_airport_id);
-    //         });
-    //     }
-
-    //     if ($request->department_id) {
-    //         $employeesQuery->whereIn('department_id', $request->department_id);
-    //     }
-
-    //     if ($request->position_id) {
-    //         $employeesQuery->whereIn('designation_id', $request->position_id);
-    //     }
-
-    //     $totalRecords = Employee::count(); 
-    //     $filteredRecords = $employeesQuery->count(); 
-
-    //     $employees = $employeesQuery->skip($start)->take($length)->get();
-
-    //     // Prepare data
-    //     $data = $employees->map(function ($employee) {
-    //         return $employee->attachLicenses->map(function ($license) use ($employee) {
-    //             if (isset($employee->user) && !empty($employee->user->avatar)) {
-    //                 $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
-    //             } else {
-    //                 if ($employee->gender === 'Female') {
-    //                     $profileImage = asset('uploads/avatar/female.jpg');
-    //                 } else {
-    //                     $profileImage = asset('uploads/avatar/male.jpg');
-    //                 }
-    //             }
-
-    //             $expiryStatus = 'N/A';
-    //             if (!empty($license->dex)) {
-    //                 $expiryDate = Carbon::parse($license->dex)->startOfDay();
-    //                 $today = Carbon::now('Asia/Karachi')->startOfDay();
-
-
-    //                 $daysLeft = $today->diffInDays($expiryDate, false);
-
-    //                 if ($daysLeft > 0) {
-    //                     $expiryStatus = "$daysLeft days left";
-    //                 } elseif ($daysLeft === 0) {
-    //                     $expiryStatus = "Expires today!";
-    //                 } else {
-    //                     $expiryStatus = "Expired " . abs($daysLeft) . " days ago";
-    //                 }
-    //             }
-
-    //             return [
-    //                 'profile_image' => '<img src="' . $profileImage . '" height="35px">',
-    //                 'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->first_name ?? 'N/A') . '</a>',
-    //                 'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->last_name ?? 'N/A') . '</a>',
-    //                 'user_status' => ($employee->is_active == 1 ? 'Active' : 'Inactive'),
-    //                 'station' => $employee->user->airport->iata_code ?? 'N/A',
-    //                 'license' => $license->license->name ?? 'N/A',
-    //                 'expiry_date' => $license->dex ?? 'N/A',
-    //                 'status' => $expiryStatus,
-    //             ];
-    //         });
-    //     })->flatten(1);
-
-    //     return response()->json([
-    //         'draw' => (int) $request->input('draw'),
-    //         'recordsTotal' => $totalRecords,
-    //         'recordsFiltered' => $filteredRecords,
-    //         'data' => $data,
-    //     ]);
-    // }
 
     public function ExpiryReportData(Request $request)
     {
@@ -311,6 +146,7 @@ class StaffReportController extends Controller
 
         
         $employeesQuery = Employee::query()
+            ->where('deleted_at', null)
             ->whereHas('attachLicenses', function ($query) {
                 $query->whereNotNull('dex'); 
             })
@@ -2042,7 +1878,7 @@ class StaffReportController extends Controller
     public function getExpirySummaryData(Request $request)
     {
 
-        $query = Employee::query()->with([
+        $query = Employee::query()->where('deleted_at', null)->with([
             'position:id,name',
             'department:id,name',
             'user:id,airport_id',

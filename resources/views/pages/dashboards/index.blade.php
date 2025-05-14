@@ -39,7 +39,7 @@
     @if ($CriticalAnnouncements->isNotEmpty())
         <marquee behavior="" direction="">
             @foreach ($CriticalAnnouncements as $announcement)
-                <span>{{ $announcement->title }} - {{ $announcement->announcement }} | </span>
+                <span>{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} - {{ $announcement->title }} - {{ $announcement->announcement }} | </span>
             @endforeach
         </marquee>
     @endif
