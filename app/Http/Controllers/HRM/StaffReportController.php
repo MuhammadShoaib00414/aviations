@@ -136,71 +136,192 @@ class StaffReportController extends Controller
         );
     }
 
+    // public function ExpiryReportData(Request $request)
+    // {
+
+
+    //     $period = $request->period;
+    //     $start = $request->input('start', 0);
+    //     $length = $request->input('length', 10);
+    //     $searchValue = $request->input('search.value');
+
+    //     // Base query
+    //     $employeesQuery = Employee::query()
+    //         ->whereHas('attachLicenses', function ($query) use ($period) {
+    //             $today = Carbon::today('Asia/Karachi')->startOfDay();
+
+    //             switch ($period) {
+    //                 case 'today':
+    //                     $query->whereDate('dex', $today->toDateString());
+    //                     break;
+    //                 case '7days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(7)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '14days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(14)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '30days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(30)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '60days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(60)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '90days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(90)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 default:
+    //                     $query->whereDate('dex', $today->toDateString());
+    //             }
+    //         })
+    //         ->with(['attachLicenses' => function ($query) use ($period) {
+
+    //             $today = Carbon::today('Asia/Karachi')->startOfDay();
+
+
+    //             switch ($period) {
+    //                 case 'today':
+    //                     $query->whereDate('dex', $today->toDateString());
+    //                     break;
+    //                 case '7days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(7)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '14days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(14)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '30days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(30)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '60days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(60)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 case '90days':
+    //                     $query->whereBetween('dex', [
+    //                         $today->toDateString(),
+    //                         $today->copy()->addDays(90)->toDateString()
+    //                     ]);
+    //                     break;
+    //                 default:
+    //                     $query->whereDate('dex', $today->toDateString());
+    //             }
+    //         }, 'position:id,name', 'department:id,name', 'user.airport']);
+    //     // Apply filters
+    //     if ($request->exp_airport_id) {
+    //         $employeesQuery->whereHas('user', function ($q) use ($request) {
+    //             $q->whereIn('airport_id', $request->exp_airport_id);
+    //         });
+    //     }
+
+    //     if ($request->department_id) {
+    //         $employeesQuery->whereIn('department_id', $request->department_id);
+    //     }
+
+    //     if ($request->position_id) {
+    //         $employeesQuery->whereIn('designation_id', $request->position_id);
+    //     }
+
+    //     $totalRecords = Employee::count(); 
+    //     $filteredRecords = $employeesQuery->count(); 
+
+    //     $employees = $employeesQuery->skip($start)->take($length)->get();
+
+    //     // Prepare data
+    //     $data = $employees->map(function ($employee) {
+    //         return $employee->attachLicenses->map(function ($license) use ($employee) {
+    //             if (isset($employee->user) && !empty($employee->user->avatar)) {
+    //                 $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+    //             } else {
+    //                 if ($employee->gender === 'Female') {
+    //                     $profileImage = asset('uploads/avatar/female.jpg');
+    //                 } else {
+    //                     $profileImage = asset('uploads/avatar/male.jpg');
+    //                 }
+    //             }
+
+    //             $expiryStatus = 'N/A';
+    //             if (!empty($license->dex)) {
+    //                 $expiryDate = Carbon::parse($license->dex)->startOfDay();
+    //                 $today = Carbon::now('Asia/Karachi')->startOfDay();
+
+
+    //                 $daysLeft = $today->diffInDays($expiryDate, false);
+
+    //                 if ($daysLeft > 0) {
+    //                     $expiryStatus = "$daysLeft days left";
+    //                 } elseif ($daysLeft === 0) {
+    //                     $expiryStatus = "Expires today!";
+    //                 } else {
+    //                     $expiryStatus = "Expired " . abs($daysLeft) . " days ago";
+    //                 }
+    //             }
+
+    //             return [
+    //                 'profile_image' => '<img src="' . $profileImage . '" height="35px">',
+    //                 'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->first_name ?? 'N/A') . '</a>',
+    //                 'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . ($employee->last_name ?? 'N/A') . '</a>',
+    //                 'user_status' => ($employee->is_active == 1 ? 'Active' : 'Inactive'),
+    //                 'station' => $employee->user->airport->iata_code ?? 'N/A',
+    //                 'license' => $license->license->name ?? 'N/A',
+    //                 'expiry_date' => $license->dex ?? 'N/A',
+    //                 'status' => $expiryStatus,
+    //             ];
+    //         });
+    //     })->flatten(1);
+
+    //     return response()->json([
+    //         'draw' => (int) $request->input('draw'),
+    //         'recordsTotal' => $totalRecords,
+    //         'recordsFiltered' => $filteredRecords,
+    //         'data' => $data,
+    //     ]);
+    // }
+
     public function ExpiryReportData(Request $request)
     {
-
-
         $period = $request->period;
         $start = $request->input('start', 0);
         $length = $request->input('length', 10);
         $searchValue = $request->input('search.value');
 
-        // Base query
+        
         $employeesQuery = Employee::query()
-            ->whereHas('attachLicenses', function ($query) use ($period) {
-                $today = now('Asia/Karachi')->toDateString();
-
-                switch ($period) {
-                    case 'daily':
-                        $query->whereDate('dex', '=', $today);
-                        break;
-                    case '7days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
-                        break;
-                    case '14days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
-                        break;
-                    case '30days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
-                        break;
-                    case '60days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
-                        break;
-                    case '90days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
-                        break;
-                    default:
-                        $query->whereDate('dex', '=', $today);
-                }
+            ->whereHas('attachLicenses', function ($query) {
+                $query->whereNotNull('dex'); 
             })
-            ->with(['attachLicenses' => function ($query) use ($period) {
-                $today = now('Asia/Karachi')->toDateString();
+            ->with([
+                'attachLicenses.license',
+                'position:id,name',
+                'department:id,name',
+                'user.airport'
+            ]);
 
-                switch ($period) {
-                    case 'today':
-                        $query->whereDate('dex', '=', $today);
-                        break;
-                    case '7days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
-                        break;
-                    case '14days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
-                        break;
-                    case '30days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
-                        break;
-                    case '60days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
-                        break;
-                    case '90days':
-                        $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
-                        break;
-                    default:
-                        $query->whereDate('dex', '=', $today);
-                }
-            }, 'position:id,name', 'department:id,name', 'user.airport']);
-
-        // Apply filters
+        // Apply filters from request
         if ($request->exp_airport_id) {
             $employeesQuery->whereHas('user', function ($q) use ($request) {
                 $q->whereIn('airport_id', $request->exp_airport_id);
@@ -215,37 +336,51 @@ class StaffReportController extends Controller
             $employeesQuery->whereIn('designation_id', $request->position_id);
         }
 
-        // Get total records count (without any filters)
-        $totalRecords = Employee::count();
+        
+        $employees = $employeesQuery->get();
 
-        // Get filtered count (with all filters applied)
-        $filteredRecords = $employeesQuery->count();
+        
+        $filteredData = $employees->flatMap(function ($employee) use ($period) {
+            return $employee->attachLicenses->filter(function ($license) use ($period) {
+                if (empty($license->dex)) return false;
 
-        // Apply pagination
-        $employees = $employeesQuery->skip($start)->take($length)->get();
+                $today = Carbon::today('Asia/Karachi')->startOfDay();
+                $expiryDate = Carbon::parse($license->dex)->startOfDay();
 
-        // Prepare data
-        $data = $employees->map(function ($employee) {
-            return $employee->attachLicenses->map(function ($license) use ($employee) {
+                switch ($period) {
+                    case 'today':
+                        return $expiryDate->isSameDay($today);
+                    case '7days':
+                        return $expiryDate->between($today, $today->copy()->addDays(7));
+                    case '14days':
+                        return $expiryDate->between($today, $today->copy()->addDays(14));
+                    case '30days':
+                        return $expiryDate->between($today, $today->copy()->addDays(30));
+                    case '60days':
+                        return $expiryDate->between($today, $today->copy()->addDays(60));
+                    case '90days':
+                        return $expiryDate->between($today, $today->copy()->addDays(90));
+                    default:
+                        return $expiryDate->isSameDay($today);
+                }
+            })->map(function ($license) use ($employee) {
+                // Handle profile image
                 if (isset($employee->user) && !empty($employee->user->avatar)) {
                     $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
                 } else {
-                    if ($employee->gender === 'Female') {
-                        $profileImage = asset('uploads/avatar/female.jpg');
-                    } else {
-                        $profileImage = asset('uploads/avatar/male.jpg');
-                    }
+                    $profileImage = asset('uploads/avatar/' . ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg'));
                 }
 
+                // Calculate expiry status
                 $expiryStatus = 'N/A';
                 if (!empty($license->dex)) {
-                    // $expiryStatus = Carbon::parse($license->dex)->diffForHumans();
-                    $expiryDate = Carbon::parse($license->dex);
-                    $daysLeft = $expiryDate->diffInDays(Carbon::now(), false); // false = allows negative values
+                    $expiryDate = Carbon::parse($license->dex)->startOfDay();
+                    $today = Carbon::now('Asia/Karachi')->startOfDay();
+                    $daysLeft = $today->diffInDays($expiryDate, false);
 
                     if ($daysLeft > 0) {
                         $expiryStatus = "$daysLeft days left";
-                    } elseif ($daysLeft == 0) {
+                    } elseif ($daysLeft === 0) {
                         $expiryStatus = "Expires today!";
                     } else {
                         $expiryStatus = "Expired " . abs($daysLeft) . " days ago";
@@ -263,13 +398,30 @@ class StaffReportController extends Controller
                     'status' => $expiryStatus,
                 ];
             });
-        })->flatten(1);
+        });
+
+        // Apply search if needed
+        if ($searchValue) {
+            $filteredData = $filteredData->filter(function ($item) use ($searchValue) {
+                return stripos($item['first_name'], $searchValue) !== false ||
+                    stripos($item['last_name'], $searchValue) !== false ||
+                    stripos($item['station'], $searchValue) !== false ||
+                    stripos($item['license'], $searchValue) !== false;
+            });
+        }
+
+        // Get total count before pagination
+        $totalRecords = $employeesQuery->count();
+        $filteredRecords = $filteredData->count();
+
+        // Apply pagination
+        $paginatedData = $filteredData->slice($start, $length)->values();
 
         return response()->json([
             'draw' => (int) $request->input('draw'),
             'recordsTotal' => $totalRecords,
             'recordsFiltered' => $filteredRecords,
-            'data' => $data,
+            'data' => $paginatedData,
         ]);
     }
 

@@ -2672,8 +2672,8 @@ class LeaveController extends Controller
     public function LeaveReport()
     {
 
-        $departments = Department::where('deleted_at', null)->select('id', 'name')->get();
-        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name','asc')->get();
+        $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code','asc')->get();
 
         return view('pages.apps.hr-module.leave-management.leave-report', compact('departments', 'handling'));
     }

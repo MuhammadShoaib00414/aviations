@@ -75,7 +75,7 @@
                                 <label class="ms-2 mb-0">Department</label>
 
                                 <select class="input rounded h-25px" id="department" name="department[]"
-                                    multiple="multiple" data-close-on-select="false"
+                                    multiple="multiple" data-allow-clear="true" data-close-on-select="false"
                                     data-placeholder="Select Department">
                                     <option value="select-all" class="department-option">Select All</option>
                                     @foreach ($departments as $department)
@@ -591,7 +591,7 @@
                         dom: 'lfrtip',
                         fixedHeader: true,
                         fixedColumns: {
-                            leftColumns: 5,
+                            leftColumns: 2,
                         },
                         scrollX: true,
                         order: [

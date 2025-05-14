@@ -62,7 +62,7 @@
 
 <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
     <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="true" data-period="daily" href="#dailyReminder" data-bs-toggle="tab"
+        <a role="tab" aria-selected="true" data-period="today" href="#dailyReminder" data-bs-toggle="tab"
             class="nav-link subNav ExpiryReportTabBtn rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
             Daily Reminder
             <span class="underline"></span>
@@ -444,7 +444,7 @@
 
             const initializedTables = new Set();
 
-            function InitializeDataTable(element, period = 'daily') {
+            function InitializeDataTable(element, period = 'today') {
 
 
                 if ($.fn.DataTable.isDataTable(element)) {
