@@ -103,21 +103,21 @@
                         Export
                     </button>
                     <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                        </div>
                     </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                    </div>
-                </div>
 
                 </div>
             </div>
@@ -181,8 +181,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Create Folder
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -248,8 +249,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Upload Library
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -439,7 +441,7 @@
                         const $tableWrapper = $('#kt_table_library').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
                     dom: 'lfrtip',
@@ -448,7 +450,9 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
-                    order: [[9, 'desc']],
+                    order: [
+                        [9, 'desc']
+                    ],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Airline-Library",
@@ -590,9 +594,12 @@
                             class: 'text-nowrap text-center',
                             render: function(data, type, row, meta) {
                                 if (data === null) {
-                                    return '<button class="rounded blueBtn w-55px h-25px" data-id="' +
+                                    return '<button class="rounded uploadBtn w-90px" data-id="' +
                                         row.id +
-                                        '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
+                                        `" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+</svg>
+Upload</button>`;
                                 } else {
                                     var viewUrl =
                                         '{{ route('admin.documents.show', ':libraryId') }}';
@@ -604,10 +611,13 @@
 
                                     return '<div class="btn-group" role="group">' +
                                         '<a href="' + viewUrl +
-                                        '" target="_blank" class="rounded-start blueBtn w-65px h-25px" style="line-height:2">View</a>' +
+                                        '" target="_blank"><button class="rounded-start blueBtn w-65px">View</button></a>' +
                                         '<a href="' + downloadUrl +
-                                        '" class=" greenBtn w-65px h-25px" style="line-height:2" download>Download</a>' +
-                                        '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
+                                        `"  download><button class=" downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>
+Download</button></a>` +
+                                        '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +
                                         '</div>';
@@ -626,7 +636,8 @@
                             searchable: false
                         }
 
-                    ], drawCallback: function(settings) {
+                    ],
+                    drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
                         var api = this.api();
                         api.column(0, {
