@@ -112,9 +112,10 @@ class DeviceFingerprintService
         $macAddress = explode(' ',trim($macAddress))[0];
         // $uuid = (string) Str::uuid();
         $os = php_uname();
+        $name = php_uname('n');
         return [
             'macAddress' => $macAddress,
-            // 'uuid' => $uuid,
+            'device_name' => $name,
             'os' => $os,
         ];
     }

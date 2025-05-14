@@ -60,7 +60,7 @@ class TwoFactorController extends Controller
             ->where('device_fingerprint', $fingerprint)
             ->whereNull('deleted_at')
             ->first();
-
+            
             if ($existingDevice) {
                 if ($existingDevice->device_approved) {
                     $reply  =   1;
@@ -73,14 +73,11 @@ class TwoFactorController extends Controller
                     $controller = app(\App\Http\Controllers\NotificationController::class);
                     $response = $controller->getUserNotifications(); // this returns a JsonResponse
                     
-                    $notifications = $response->getData();
+                    // $notifications = $response->getData();
                     
-                    // dd($notifications);
-                    // $notifications = Notification::where('user_id', auth()->id())
-                    //     ->latest()
-                    //     ->take(20) // Limit the number of notifications
-                    //     ->get();
-                    session()->put('new_notifications', $notifications);
+                    // session()->put('general_notifications', $notifications->general);
+                    // session()->put('flight_notifications', $notifications->flight);
+                    
                     $unreadCount = Notification::where('user_id', auth()->id())
                         ->whereNull('read_at') // Only count unread notifications
                         ->count();
@@ -93,7 +90,7 @@ class TwoFactorController extends Controller
                 UserDevice::create([
                     'user_id' => auth()->id(),
                     'device_fingerprint' => $fingerprint,
-                    'device_name' =>  $this->generateDeviceName($fingerprintdata['platform_data']),
+                    'device_name' => $fingerprintdata['device']['device_name'] ,
                     'device_type' => $fingerprintdata['platform_data']['device_type'],
                     'platform' => $fingerprintdata['platform_data']['platform'],
                     'platform_version' => $fingerprintdata['platform_data']['platform_version'],

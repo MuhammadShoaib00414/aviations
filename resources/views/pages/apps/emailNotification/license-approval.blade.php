@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-    License/Approvals
+        License/Approvals
     @endsection
     <style>
         .ck.ck-toolbar>.ck-toolbar__items>:not(.ck-toolbar__line-break) {
@@ -17,54 +17,46 @@
             </ul>
         </div>
     </div>
-    <div class="add-search row align-items-center mt-md-1">
-        <div class="add-button px-1 col-11 ms-2 mb-2 col-lg-2 text-center text-md-start">
-            <div class="col-sm-3">
-                <button type="submit" class="submitButton ms-0" data-bs-toggle="modal"
-                    data-bs-target="#addlicense">Create
-                </button>
-            </div>
-        </div>
-    </div>
     <div class="row ">
-        <div class="col searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search " fdprocessedid="li852g">
-            </div>
+        <div class="col">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                data-bs-target="#addlicense">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New
+            </button>
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     Export
                 </button>
-                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
                     </div>
                     <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <div class="data-table table-responsive">
-        <table class="table dataTable mt-4 tableStandard">
-            <thead class="h-25px">
+        <table class="table dataTable mt-4 tableStandard" id="licenseApproval">
+            <thead class="h-20px">
                 <tr>
                     <th class="text-nowrap align-middle px-5" rowspan="2">No</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Name</th>
@@ -78,67 +70,55 @@
                     <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
-                    <th>User</th>
-                    <th>Date</th>
-                    <th>User</th>
-                    <th>Date</th>
+                    <th class="px-3">User</th>
+                    <th class="px-3">Date</th>
+                    <th class="px-3">User</th>
+                    <th class="px-3">Date</th>
                 </tr>
                 </tr>
             </thead>
             <tbody>
                 @forelse($licenseApprovals as $index => $license)
-                <tr>
-                    <td>{{ $index + 1 }}</td>
-                    <td class="text-nowrap">{{ $license->name }}</td>
-                    <td class="text-nowrap">{{ $license->type }}</td>
-                    <td>{{ $license->email_addresses }}</td>
-                    <td>{{ $license->reminder_period_text }}</td>
-                    <td class="text-center">
-                        @if($license->daily_reminder)
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            class="bi bi-check-lg w-15px h-16px text-success" viewBox="0 0 16 16">
-                            <path
-                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z" />
-                        </svg>
-                        @else
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            class="bi bi-x-lg text-danger w-15px h-15px" viewBox="0 0 16 16">
-                            <path
-                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                        </svg>
-                        @endif
-                    </td>
-                    <td class="text-center">
-                        @if($license->disabled)
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            class="bi bi-check-lg w-15px h-16px text-success" viewBox="0 0 16 16">
-                            <path
-                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z" />
-                        </svg>
-                        @else
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            class="bi bi-x-lg text-danger w-15px h-15px" viewBox="0 0 16 16">
-                            <path
-                                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                        </svg>
-                        @endif
-                    </td>
-                    <td>{{ $license->notes }}</td>
-                    <td class="text-nowrap">{{ $license->updated_by ?? '-' }}</td>
-                    <td class="text-nowrap">{{ $license->updated_at ? $license->updated_at->format('d M y H:i') : '-' }}</td>
-                    <td class="text-nowrap">{{ $license->created_by ?? '-' }}</td>
-                    <td class="text-nowrap">{{ $license->created_at ? $license->created_at->format('d M y H:i') : '-' }}</td>
-                    <td>
-                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                            <button type="button" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editlicense" data-id="{{ $license->id }}">Edit</button>
-                            <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal" data-bs-target="#deletelicense" data-id="{{ $license->id }}">Delete</button>
-                        </div>
-                    </td>
-                </tr>
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td class="text-nowrap">{{ $license->name }}</td>
+                        <td class="text-nowrap">{{ $license->type }}</td>
+                        <td>{{ $license->email_addresses }}</td>
+                        <td>{{ $license->reminder_period_text }}</td>
+                        <td class="text-center">
+                            @if ($license->daily_reminder)
+                           ✔️
+                            @else
+                           ❌
+                            @endif
+                        </td>
+                        <td class="text-center">
+                            @if ($license->disabled)
+                             ✔️
+                            @else
+                       ❌
+                            @endif
+                        </td>
+                        <td>{{ $license->notes }}</td>
+                        <td class="text-nowrap">{{ $license->updated_by ?? '-' }}</td>
+                        <td class="text-nowrap">
+                            {{ $license->updated_at ? $license->updated_at->format('d M y H:i') : '-' }}</td>
+                        <td class="text-nowrap">{{ $license->created_by ?? '-' }}</td>
+                        <td class="text-nowrap">
+                            {{ $license->created_at ? $license->created_at->format('d M y H:i') : '-' }}</td>
+                        <td>
+                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
+                                    data-bs-target="#editlicense" data-id="{{ $license->id }}">Edit</button>
+                                <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
+                                    data-bs-target="#deletelicense" data-id="{{ $license->id }}">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
                 @empty
-                <tr>
-                    <td colspan="13" class="text-center">No license/approvals found.</td>
-                </tr>
+                    {{-- <tr> --}}
+                    {{-- <td colspan="13" class="text-center">No license/approvals found.</td> --}}
+                    {{-- </tr> --}}
                 @endforelse
             </tbody>
         </table>
@@ -153,7 +133,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -203,7 +183,9 @@
                                 <label class="w-225px">Daily Reminder</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
-                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox" role="switch" id="daily_reminder" name="daily_reminder" {{ old('daily_reminder') ? 'checked' : '' }}>
+                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox"
+                                            role="switch" id="daily_reminder" name="daily_reminder"
+                                            {{ old('daily_reminder') ? 'checked' : '' }}>
                                     </div>
                                 </div>
                             </div>
@@ -218,7 +200,9 @@
                                 <label class="w-225px">Disabled</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
-                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox" role="switch" id="disabled" name="disabled" {{ old('disabled') ? 'checked' : '' }}>
+                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox"
+                                            role="switch" id="disabled" name="disabled"
+                                            {{ old('disabled') ? 'checked' : '' }}>
                                     </div>
                                 </div>
                             </div>
@@ -226,34 +210,37 @@
                                 <label class="mb-0 w-225px">Email subject</label>
                                 <div class="input-group mb-2">
                                     <input type="text" name="email_subject" autocomplete="off"
-                                        class="input rounded" value="{{ old('email_subject', 'License Expiry Notification') }}">
+                                        class="input rounded"
+                                        value="{{ old('email_subject', 'License Expiry Notification') }}">
                                 </div>
                             </div>
                             <div class="col-sm-12 mt-2 d-flex">
                                 <label class="mb-0 w-225px">CC</label>
                                 <div class="input-group mb-2">
-                                    <input type="text" name="cc" autocomplete="off"
-                                        class="input rounded" value="{{ old('cc') }}">
+                                    <input type="text" name="cc" autocomplete="off" class="input rounded"
+                                        value="{{ old('cc') }}">
                                 </div>
                             </div>
                             <div class="col-sm-12 mt-2 d-flex">
                                 <label class="mb-0 w-225px">BCC</label>
                                 <div class="input-group mb-2">
-                                    <input type="text" name="bcc" autocomplete="off"
-                                        class="input rounded" value="{{ old('bcc') }}">
+                                    <input type="text" name="bcc" autocomplete="off" class="input rounded"
+                                        value="{{ old('bcc') }}">
                                 </div>
                             </div>
                             <div class="col-sm-12 mt-2 d-flex">
                                 <label class="mb-0 w-225px">Email Body</label>
                                 <div class="input-group mb-2">
-                                    <textarea type="text" name="email_body" autocomplete="off" class="input rounded ckeditor"
-                                        rows="3" id="editor1">{{ old('email_body', 'Dear (Employee Name)<br><br>Your license (license_name) is expiring on (expiry_date).<br><br>Kindly, Renew your license to avoid any issue<br><br>Regards<br><br>GSRM') }}</textarea>
+                                    <textarea type="text" name="email_body" autocomplete="off" class="input rounded ckeditor" rows="3"
+                                        id="editor1">{{ old('email_body', 'Dear (Employee Name)<br><br>Your license (license_name) is expiring on (expiry_date).<br><br>Kindly, Renew your license to avoid any issue<br><br>Regards<br><br>GSRM') }}</textarea>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>
@@ -269,7 +256,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -305,7 +292,8 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-225px">Reminder Period</label>
                                 <div class="input-group">
-                                    <select class="input rounded" name="reminder_period" id="edit_reminder_period" required>
+                                    <select class="input rounded" name="reminder_period" id="edit_reminder_period"
+                                        required>
                                         <option value="">Select Period</option>
                                         <option value="1">1 Days</option>
                                         <option value="7">7 Days</option>
@@ -320,7 +308,8 @@
                                 <label class="w-225px">Daily Reminder</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
-                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox" role="switch" id="edit_daily_reminder" name="daily_reminder">
+                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox"
+                                            role="switch" id="edit_daily_reminder" name="daily_reminder">
                                     </div>
                                 </div>
                             </div>
@@ -335,15 +324,16 @@
                                 <label class="w-225px">Disabled</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
-                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox" role="switch" id="edit_disabled" name="disabled">
+                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox"
+                                            role="switch" id="edit_disabled" name="disabled">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-sm-12 mt-2 d-flex">
                                 <label class="mb-0 w-225px">Email subject</label>
                                 <div class="input-group mb-2">
-                                    <input type="text" name="email_subject" id="edit_email_subject" autocomplete="off"
-                                        class="input rounded" value="">
+                                    <input type="text" name="email_subject" id="edit_email_subject"
+                                        autocomplete="off" class="input rounded" value="">
                                 </div>
                             </div>
                             <div class="col-sm-12 mt-2 d-flex">
@@ -370,7 +360,9 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Update<i class="fa-save fa-solid"></i></button>
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Update<i
+                                class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>
@@ -386,7 +378,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Delete License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -399,7 +391,9 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between align-items-center">Delete<i class="fa-trash fa-solid"></i></button>
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-red d-flex justify-content-between align-items-center">Delete<i
+                                class="fa-trash fa-solid"></i></button>
                     </div>
                 </form>
             </div>
@@ -440,12 +434,16 @@
                         .then(data => {
                             document.getElementById('edit_name').value = data.name;
                             document.getElementById('edit_type').value = data.type;
-                            document.getElementById('edit_email_addresses').value = data.email_addresses;
-                            document.getElementById('edit_reminder_period').value = data.reminder_period;
-                            document.getElementById('edit_daily_reminder').checked = data.daily_reminder;
+                            document.getElementById('edit_email_addresses').value = data
+                                .email_addresses;
+                            document.getElementById('edit_reminder_period').value = data
+                                .reminder_period;
+                            document.getElementById('edit_daily_reminder').checked = data
+                                .daily_reminder;
                             document.getElementById('edit_disabled').checked = data.disabled;
                             document.getElementById('edit_notes').value = data.notes;
-                            document.getElementById('edit_email_subject').value = data.email_subject;
+                            document.getElementById('edit_email_subject').value = data
+                                .email_subject;
                             document.getElementById('edit_cc').value = data.cc;
                             document.getElementById('edit_bcc').value = data.bcc;
 
@@ -470,50 +468,99 @@
                 });
             });
 
-            // Initialize DataTable
+
             $(document).ready(function() {
-                $('.dataTable').DataTable({
-                    "lengthMenu": [10, 25, 50, 100],
-                    "pageLength": 10,
-                    "order": [
+                licenseApproval = $('#licenseApproval').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    order: [
                         [0, "asc"]
-                    ], // Order by ID column ascending
-                    "columnDefs": [{
-                            "orderable": false,
-                            "targets": [12]
-                        } // Disable ordering for the Actions column
-                    ]
-                });
-
-                // Search functionality
-                $('#handlingAirportSearch').on('keyup', function() {
-                    $('.dataTable').DataTable().search($(this).val()).draw();
-                });
-
-                // Export buttons
-                const exportButtons = document.querySelectorAll('[data-kt-export]');
-                exportButtons.forEach(button => {
-                    button.addEventListener('click', function() {
-                        const exportType = this.getAttribute('data-kt-export');
-                        const table = $('.dataTable').DataTable();
-
-                        switch (exportType) {
-                            case 'copy':
-                                table.button('.buttons-copy').trigger();
-                                break;
-                            case 'excel':
-                                table.button('.buttons-excel').trigger();
-                                break;
-                            case 'csv':
-                                table.button('.buttons-csv').trigger();
-                                break;
-                            case 'pdf':
-                                table.button('.buttons-pdf').trigger();
-                                break;
+                    ],
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
+                    columnDefs: [{
+                        orderable: false,
+                        targets: [12]
+                    }],
+                    dom: 'lfrtip', // <-- This line now correctly belongs inside the DataTable config
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "License/Approval",
+                            filename: 'License/Approval_' + new Date().toISOString().slice(0,
+                                10),
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "License/Approval"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "License/Approval",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10];
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5',
+                            text: 'Copy to Clipboard',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
                         }
-                    });
+                    ],
+                    fixedHeader: true,
+                    scrollX: true,
+                    initComplete: function() {
+                        const $tableWrapper = $('#licenseApproval').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first();
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                 });
+
+
+                // Export to CSV
+                $('.exportCsv').on('click', function() {
+                    licenseApproval.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    licenseApproval.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    licenseApproval.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard').on('click', function() {
+                    licenseApproval.button('.buttons-copy').trigger();
+                });
+
             });
+
         });
     </script>
 </x-default-layout>

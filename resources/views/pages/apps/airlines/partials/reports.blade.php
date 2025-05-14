@@ -179,7 +179,7 @@
         </div>
     </div>
 
-    <div class="card-footer p-3">
+    <div class="card-footer py-3 px-5">
         <div class="row">
             <div class="col">
                 <div class="form-check">

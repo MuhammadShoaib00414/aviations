@@ -132,7 +132,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -330,10 +330,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Leave Action
                     </h5>
-                    <span id="modal-employee-name" class="fw-bold text-white me-3"></span>
-                    <span id="modal-employee-station" class="text-white-50"></span>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -428,7 +427,7 @@
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-1 px-2">
                     <h5 class="modal-title fs-6 text-white" id="toddlersLabel"></h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1543,8 +1542,6 @@
                             $('#total-days').text(data.total_days);
                             $('#employee-station').text(data.employee_station || '');
 
-                            $('#modal-employee-name').text(data.employee.name || '');
-                            $('#modal-employee-station').text(data.employee_station || '');
                 },
                 error: function(error) {
                     console.log(error);
@@ -1568,8 +1565,11 @@
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    alert(response.message || 'Leave approved successfully.');
-                    $('#your-datatable-id').DataTable().ajax.reload(); // Reload your table if needed
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        pendingLeaveTable.ajax.reload();
+                        allLeaveTable.ajax.reload();
+                    }
                 },
                 error: function (xhr) {
                     alert('Something went wrong. Please try again.');

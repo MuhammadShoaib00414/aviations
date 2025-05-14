@@ -39,7 +39,7 @@ class FlightNumberController extends Controller
                     ->addColumn('flight_info', function ($row) {
                         $flight_info = $row->flight_info;
                         $flight = Flight::where('master_id', $row->id)->select('id')->first();
-                    
+
                         if ($flight) {
                             return '<a href="/flight-tracker-history/' . $flight->id . '" target="_blank">' . $flight_info . '</a>';
                         } else {
@@ -49,7 +49,7 @@ class FlightNumberController extends Controller
                     ->addColumn('flight_type', function($row){
                         $flight_type = "";
                         if (!empty($row->flightType)) {
-                            $flight_type =  $row->flightType->name;
+                            $flight_type =  $row->flightType->code;
                         }
                         return  $flight_type;
                     })
@@ -180,11 +180,11 @@ class FlightNumberController extends Controller
                 ]);
                 if (!empty($flight_number)) {
                     $reply  =   1;
-                    Flasher::addSuccess('Flight number added successfully!');
+                    Flasher::addSuccess('Flight number added.');
 
 
                 } else {
-                    Flasher::addError('Flight number not creat!');
+                    Flasher::addError('Flight number not create');
 //                    $msg    =   "Flight number not creat.";
                 }
             } else {
@@ -231,14 +231,14 @@ class FlightNumberController extends Controller
 
             if ($id) {
                 FlightNumber::where('id', $id)->update($data);
-                $message = 'Flight Number updated successfully';
+                $message = 'Flight Number updated';
             } else {
                 FlightNumber::create($data);
-                $message = 'Flight Number created successfully';
+                $message = 'Flight Number created';
             }
 
 
-            return response()->json(['message' => 'Flight Number created successfully']);
+            return response()->json(['message' => 'Flight Number created']);
         } catch (\Exception $e) {
 
             return response()->json(['message' => 'Error creating record: ' . $e->getMessage()], 500);
@@ -341,9 +341,9 @@ class FlightNumberController extends Controller
                     ]);
                     if (!empty($flight_number)) {
                         $reply  =   1;
-                        Flasher::addSuccess('Flight number added successfully!');
+                        Flasher::addSuccess('Flight number updated');
                     } else {
-                        Flasher::addError('Flight number not creat!');
+                        Flasher::addError('Flight number not create');
 
                     }
 
@@ -385,7 +385,7 @@ class FlightNumberController extends Controller
             if (!empty($FlightNumber)) {
                 $FlightNumber->delete();
                 $reply = 1;
-                Flasher::addSuccess('Flight number deleted successfully!');
+                Flasher::addSuccess('Flight number deleted');
             } else {
                 Flasher::addError('Flight number not found!');
             }
@@ -421,7 +421,7 @@ class FlightNumberController extends Controller
 
         // $flight_number->delete();
 
-        // return response()->json(['message' => 'Flight Number deleted successfully']);
+        // return response()->json(['message' => 'Flight Number deleted']);
     }
 
     public function add_flight_type(Request $request)
@@ -438,7 +438,7 @@ class FlightNumberController extends Controller
         ]);
 
 
-        return response()->json(['success' => true, 'message' => 'Flight type added successfully']);
+        return response()->json(['success' => true, 'message' => 'Flight type added']);
     }
     public function delete_selected(Request $request)
     {
@@ -450,7 +450,7 @@ class FlightNumberController extends Controller
             $ids = $request->input('ids');
             FlightNumber::whereIn('id', $ids)->delete();
             $reply = 1;
-            Flasher::addSuccess('Flight number deleted successfully!');
+            Flasher::addSuccess('Flight number deleted');
         } catch (\Exception $e) {
             DB::rollback();
             Flasher::addError('Flight number not found!');
@@ -476,7 +476,7 @@ class FlightNumberController extends Controller
         /*try {
             $ids = $request->input('ids');
             FlightNumber::whereIn('id', $ids)->delete();
-            return response()->json(['success' => true, 'message' => 'Selected data deleted successfully']);
+            return response()->json(['success' => true, 'message' => 'Selected data deleted']);
         } catch (\Exception $e) {
             Log::error($e->getMessage());
             return response()->json(['success' => false, 'message' => 'Error deleting selected data']);

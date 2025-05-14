@@ -4,6 +4,9 @@
     @section('title')
         Leave Management
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -417,29 +420,7 @@
                     return new Date(dateString).toLocaleDateString(undefined, options);
                 }
 
-                $(document).on('click', '.approveSave-btn', function () {
-                    const leaveId = $(this).data('id');
 
-                    if (!confirm('Are you sure you want to approve this leave?')) return;
-
-                    $.ajax({
-                        url: '/leave/changeaction',
-                        method: 'POST',
-                        data: {
-                            leave_id: leaveId,
-                            status: 'Approved',
-
-                            _token: $('meta[name="csrf-token"]').attr('content')
-                        },
-                        success: function (response) {
-                            alert(response.message || 'Leave approved successfully.');
-                            $('#your-datatable-id').DataTable().ajax.reload(); // Reload your table if needed
-                        },
-                        error: function (xhr) {
-                            alert('Something went wrong. Please try again.');
-                        }
-                    });
-                });
 
             });
 
@@ -1316,6 +1297,34 @@
                     reloadTable('#declinedLeaveTable');
                     reloadTable('#voidLeaveTable');
                     reloadTable('#allLeaveTable');
+                });
+
+
+                $(document).on('click', '.approveSave-btn', function () {
+                    const leaveId = $(this).data('id');
+
+                    if (!confirm('Are you sure you want to approve this leave?')) return;
+
+                    $.ajax({
+                        url: '/leave/changeaction',
+                        method: 'POST',
+                        data: {
+                            leave_id: leaveId,
+                            status: 'Approved',
+
+                            _token: $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                pendingLeaveTable.ajax.reload();
+                                allLeaveTable.ajax.reload();
+                            }
+                        },
+                        error: function (xhr) {
+                            alert('Something went wrong. Please try again.');
+                        }
+                    });
                 });
 
             });

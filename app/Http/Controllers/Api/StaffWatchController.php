@@ -818,7 +818,7 @@ class StaffWatchController extends Controller
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                     "group"      => "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>",
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -906,7 +906,11 @@ class StaffWatchController extends Controller
                         'end_date'      => $unassigned_end_datetime,
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
  <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
-                        <button class='tooltip-trigger'>i</button>
+    
+    <a class='view-trigger' href='#'>
+       <i class='fa fa-user'></i>
+    </a>
+    <button class='tooltip-trigger'>i</button>
     <span class='tooltip-content tooltip-top'>
         Name: {$employee_name} <br/>
         Depart ID: {$department_id} <br/>
@@ -2694,6 +2698,19 @@ class StaffWatchController extends Controller
             return response()->json(['success' => false, 'message' => 'Services Not attached']);
         }
     }
+
+    public function sequenceServiceDragLine(Request $request)
+    {
+        $request->validate([
+            'employee_id'        => 'required',
+            'staff_sequences'    => 'required|exists:staff_sequences,id',
+        ]);
+        $employee_id         = $request->get('employee_id');
+        $staff_sequences_id  = $request->get('staff_sequences');
+        StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
+        return response()->json(['success' => true, 'message' => 'Services attached. ']);
+    }
+    
     
     
     public function sequenceServiceMultiAssign(Request $request)
@@ -2723,6 +2740,36 @@ class StaffWatchController extends Controller
             if ($serviceMatch) {
                 $success = 1;
                 $staffSequence->update(['employee_id' => $employee_id, 'row' => 0]);
+            }else{
+                $failer=1;
+            }
+        }
+        if($success==1 && $failer == 0){
+            return response()->json(['success' => true, 'message' => 'Services attached. ']);
+        }elseif ($success == 1 && $failer == 1) {
+            return response()->json(['success' => true, 'message' => 'Some services attached and some are not. ']);
+        }elseif ($success == 0 && $failer == 1) {
+            return response()->json(['success' => false, 'message' => 'Services Not attached']);
+        }
+    }
+    
+    public function sequenceServiceMultiAssignLine(Request $request)
+    {
+
+        $request->validate([
+            'line_id'       => 'required',
+            'sequences_ids' => 'required',
+        ]);
+        $line_id        = $request->get('line_id');
+        $sequences_ids  = $request->get('sequences_ids');
+        $success=0;
+        $failer=0;
+        foreach ($sequences_ids as $sequences_id) {
+            $staffSequence = StaffSequence::where('id', $sequences_id)->first();
+            
+            if ($staffSequence) {
+                $success = 1;
+                $staffSequence->update(['row' => $line_id]);
             }else{
                 $failer=1;
             }

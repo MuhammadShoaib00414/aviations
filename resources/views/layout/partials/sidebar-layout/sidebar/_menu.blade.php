@@ -479,12 +479,21 @@
                 @endphp
             </div>
             <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.licence-approval.index') ? 'active' : '' }}"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.license-approval-log') ? 'active' : '' }}"
                     href="{{ url('/License-Approval-Log') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                     </span>
                     <span class="menu-title">Licenses/Approvals Log</span>
+                </a>
+            </div>
+            <div class="menu-item pt-1">
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Logs') ? 'active' : '' }}"
+                    href="{{ url('/Logs') }}" target="_blank">
+                    <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">Logs</span>
                 </a>
             </div>
 

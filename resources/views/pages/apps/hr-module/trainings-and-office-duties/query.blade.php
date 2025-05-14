@@ -99,13 +99,12 @@
                 <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0">Roster Type</label>
                     <div class="input-group">
-                        <select name="roster_type_id[]" id="roster_type_id"
-                        class="input rounded h-25px"
-                        data-placeholder="Select Roster Type">
-                        <option value="all">All</option>
-                        <option value="1">Staff Duties</option>
-                        <option value="2">Operational Duties</option>
-                    </select>
+                        <select name="roster_type_id[]" id="roster_type_id" class="input rounded h-25px"
+                            data-placeholder="Select Roster Type">
+                            <option value="all">All</option>
+                            <option value="2">Office Duties</option>
+                            <option value="1">Operational Duties</option>
+                        </select>
                     </div>
                 </div>
                 <div class="col mt-3 px-2">
@@ -192,6 +191,10 @@
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Start Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Release Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Release Date Time</th>
+                <th class="px-5 align-middle text-center">Created_at</th>
+                <th class="px-5 align-middle text-center">Created_by</th>
+                <th class="px-5 align-middle text-center">Updated_at</th>
+                <th class="px-5 align-middle text-center">Updated_by</th>
                 <th class="px-5 align-middle text-center">Actions</th>
             </tr>
         </thead>
@@ -211,7 +214,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Edit Duty
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -282,11 +285,11 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-        $('#roster_type_id').select2({
-            placeholder: "SELECT",
-            allowClear: true,
+            $('#roster_type_id').select2({
+                placeholder: "SELECT",
+                allowClear: true,
+            });
         });
-    });
         $('#airline_field_id').select2({
             dropdownAutoWidth: true,
             templateResult: formatAirlineOption,
@@ -448,7 +451,7 @@
                     shift_id: shift_field_id,
                     start: start,
                     end: end,
-                    roster_type_id:roster_type_id,
+                    roster_type_id: roster_type_id,
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -573,18 +576,34 @@
                                 name: 'actual_time_out'
                             },
                             {
+                                data: 'created_at',
+                                name: 'created_at'
+                            },
+                            {
+                                data: 'created_by',
+                                name: 'created_by'
+                            },
+                            {
+                                data: 'updated_at',
+                                name: 'updated_at'
+                            },
+                            {
+                                data: 'updated_by',
+                                name: 'updated_by'
+                            },
+                            {
                                 data: null,
                                 render: function(data, type, row) {
                                     let buttons = '';
 
                                     @can('Query Edit')
                                         buttons +=
-                                            `<button class="editBtn editQueryModel rounded-start w-45px h-25px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
+                                            `<button class="editBtn editQueryModel rounded-start w-45px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
                                     @endcan
 
                                     @can('Query Delete')
                                         buttons +=
-                                            `<button class="deleteBtn delQueryData rounded-end w-45px h-25px" data-id="${row.id}">Delete</button>`;
+                                            `<button class="deleteBtn delQueryData rounded-end w-45px" data-id="${row.id}">Delete</button>`;
                                     @endcan
 
                                     return `<div class="btn-group btn-group-sm">${buttons}</div>`;

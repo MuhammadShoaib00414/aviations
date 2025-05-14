@@ -133,12 +133,12 @@
             </div>
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="assetTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset ID</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Brand</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Model</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Serial Number</th>
@@ -222,7 +222,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="EquipnmentTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment ID</th>
@@ -318,7 +318,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="assetTypeTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
@@ -381,7 +381,7 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="equipmentTypeTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
@@ -414,7 +414,7 @@
                             Add New Asset
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -624,7 +624,7 @@
                             Add New Equipment
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -901,7 +901,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Unassign Asset
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1006,7 +1006,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Asset Type
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1049,7 +1049,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Equipment Type
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1095,7 +1095,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Assign Asset
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1251,7 +1251,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Assign Equipment
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1277,7 +1277,7 @@
                                         value="" name="acc_attachment">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
                                 <label class="w-250px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" id="acc_department"
@@ -1289,7 +1289,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
                                 <label class="w-250px">Position</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" id="acc_position"
@@ -1441,7 +1441,7 @@
                             Document Viewer
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1462,7 +1462,7 @@
                             Edit Document
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1493,7 +1493,7 @@
                             Upload Document
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1525,7 +1525,7 @@
                             Edit Document
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1557,7 +1557,7 @@
                             Edit Document
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1590,7 +1590,7 @@
                             Upload Document
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1623,7 +1623,7 @@
                             Upload Document
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1655,7 +1655,7 @@
                             Upload Document
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1692,6 +1692,10 @@
                 $(".recive").select2({
                     dropdownParent: $("#addNewAsset")
                 });
+                $("#asset_location").select2({
+                    dropdownParent: $("#allocateEquipmentStaff")
+                });
+
                 applySelect2WithEllipsis(".auth", "#addNewAsset", 30);
                 applySelect2WithEllipsis(".order", "#addNewAsset", 30);
                 applySelect2WithEllipsis(".recive", "#addNewAsset", 30);
@@ -1749,6 +1753,20 @@
                 });
 
 
+                $("#acc_staff").on("change", function() {
+                    const selectedOption = $(this).find('option:selected');
+                    const departmentId = selectedOption.data('department');
+                    const PositionId = selectedOption.data('position');
+
+
+                    $('#acc_position')
+                        .val(PositionId)
+                        .trigger('change');
+
+                    $('#acc_department')
+                        .val(departmentId)
+                        .trigger('change')
+                });
 
 
                 const allPositions = $('#positionid option').clone();
@@ -2139,8 +2157,6 @@
             // Upload Eqipment Acc Document
             $(document).on('click', '.EQAccuploadDocumentBtn', function() {
                 const id = $(this).data('id');
-
-
                 $('#equip_acc_id').val(id);
 
                 $('#uploadEquipmentAccDocument').modal('show');
@@ -3065,6 +3081,19 @@
                 $(".nextButtonasset").addClass("disabled").attr("disabled", true);
 
             });
+            $('#addNewAsset').on('show.bs.modal', function() {
+                $('#addEditModalTitle').text('Add New Asset');
+                $('#addasset')[0].reset();
+                $('#asset_id').val('');
+                $('.order').val('').trigger('change');
+                $('.location').val('').trigger('change');
+                $('.auth').val('').trigger('change');
+                $('.recive').val('').trigger('change');
+                $('.text-danger').text('');
+                $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                $("#btnSubmit").addClass("disabled").attr("disabled", true);
+
+            });
             $('#allocateStaff').on('hidden.bs.modal', function() {
                 $('#BackBtnassign').removeClass('d-none');
                 $('#assignAssetForm')[0].reset();
@@ -3191,6 +3220,11 @@
                             }
                         },
                         {
+                            data: 'asset_name',
+                            name: 'asset_name',
+                            defaultContent: 'N/A'
+                        },
+                        {
                             data: 'asset_id',
                             name: 'asset_id',
                             defaultContent: 'N/A'
@@ -3200,11 +3234,7 @@
                             name: 'asset_type',
                             defaultContent: 'N/A'
                         },
-                        {
-                            data: 'asset_name',
-                            name: 'asset_name',
-                            defaultContent: 'N/A'
-                        },
+                        
                         {
                             data: 'brand',
                             name: 'brand',

@@ -13,21 +13,57 @@
                 position: absolute;
                 top: 25px;
                 left: 0;
-                width: 14px;
+                width: 12px;
                 height: 3px;
                 background: #bed7ff;
             }
+
+            .tree-node::after {
+                content: '';
+                position: absolute;
+                top: 1px;
+                left: 0px;
+                width: 3px;
+                height: 100%;
+                background: #3B82F6;
+            }
+
+            .tree-node:last-child::after {
+                height: 27px;
+            }
+
+            .icon-choice {
+                font-size: 24px;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .icon-choice:hover {
+                background-color: #f0f0f0;
+                border-color: #aaa;
+            }
+
 
             /* ✅ Remove horizontal line from first-level nodes */
             #treeRoot>.tree-node::before {
                 content: none;
             }
+
+            #treeRoot>.tree-node::after {
+                content: none;
+            }
+
             .shadow-sm {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
-}
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+            }
+
             .children {
-                border-left:3px solid #3B82F6;
+                /* border-left: 3px solid #3B82F6; */
                 margin-left: 20px;
+                position: relative;
             }
 
             .tree-container {
@@ -48,7 +84,31 @@
                 z-index: 999;
                 border: 1px solid #9e9e9e;
                 box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
-            }   
+            }
+
+            .color-dot {
+                cursor: pointer;
+                border: 2px solid #fff;
+                box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+                transition: transform 0.2s;
+            }
+
+            .color-dot:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+            }
+
+            .color-dot-text {
+                cursor: pointer;
+                border: 2px solid #fff;
+                box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+                transition: transform 0.2s;
+            }
+
+            .color-dot-text:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -67,13 +127,7 @@
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
-    <div class="add-button  col-11  col-lg-2 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewModule">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Module
-        </button>
-    </div>
+
     <div class="navigation mt-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
             <li class="nav-item-inner px-0" role="presentation">
@@ -96,7 +150,16 @@
         <div class="tab-pane fade show active tableStandard" id="modulesList" role="tabpanel"
             aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col-sm-12 mt-1 ">
+                <div class="col">
+                    <div class="add-button mt-1 text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                            data-bs-target="#addNewModule">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add New Module
+                        </button>
+                    </div>
+                </div>
+                <div class="col-sm-6 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -143,11 +206,161 @@
         </div>
         <!-- ------------services tab----------- -->
         <div class="tab-pane fade tableStandard" id="modulesMap" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="newModuleBtn">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-3" id="newModuleBtn">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Add New Module
             </button>
-            <ul class="tree-container" id="treeRoot"></ul>
+            <div class="row">
+                <div class="col-5">
+                    <ul class="tree-container" id="treeRoot"></ul>
+                </div>
+                <div class="col">
+                    <!-- Settings Icon (Fixed Button) -->
+                    <div id="settingsToggleBtn"
+                        class="position-fixed top-50 end-0 translate-middle-y bg-dark text-white p-2 rounded-start shadow"
+                        style="cursor:pointer; z-index: 1050;">
+                        <i class="fa fa-cog fa-lg"></i>
+                    </div>
+
+                    <!-- Right Sidebar -->
+                    <div id="settingsSidebar" class="position-fixed top-0 end-0 h-100 bg-light shadow-lg p-4"
+                        style="width: 300px; transform: translateX(100%); transition: transform 0.3s ease; z-index: 1049;">
+                        <!-- Sidebar Options Panel -->
+                        <button class="btn-close position-absolute top-0 end-0 m-3" id="closeSidebar"></button>
+
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0">Sidebar Options</h6>
+                                <button class="btn btn-dark btn-sm rounded-pill px-3" id="restoreDefault">Restore
+                                    Default</button>
+                            </div>
+
+                            <div class="border p-3 rounded shadow-sm">
+                                <p class="text-primary text-center fw-semibold mb-2">Choose Background Color</p>
+
+                                <!-- Preset Color Circles -->
+                                <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                                    <!-- First Row -->
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
+                                        data-color="#0d6efd"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
+                                        data-color="#6c757d"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
+                                        data-color="#198754"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
+                                        data-color="#ffc107"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
+                                        data-color="#dc3545"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
+                                        data-color="#f8f9fa"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
+                                        data-color="#212529"></span>
+                                    <span
+                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
+                                        style="background-color: #6f42c1;" data-color="#6f42c1"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #343a40;" data-color="#343a40"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #495057;" data-color="#495057"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #adb5bd;" data-color="#adb5bd"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
+                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #ffffff; border: 1px solid #ccc;"
+                                        data-color="#ffffff"></span>
+                                </div>
+
+                                <!-- Custom Color Picker -->
+                                <div class="text-center mt-3">
+                                    <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
+                                    <div class="d-flex justify-content-center mb-3">
+                                        <input type="color" id="customColor"
+                                            class="form-control form-control-color rounded-circle border h-30px w-30px"
+                                            value="#ffffff"
+                                            title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border p-3 rounded shadow-sm mt-3">
+                                <p class="text-primary text-center fw-semibold mb-2">Choose Text Color</p>
+
+                                <!-- Preset Color Circles -->
+                                <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                                    <!-- First Row -->
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
+                                        data-color="#0d6efd"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
+                                        data-color="#6c757d"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
+                                        data-color="#198754"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
+                                        data-color="#ffc107"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
+                                        data-color="#dc3545"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
+                                        data-color="#f8f9fa"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
+                                        data-color="#212529"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
+                                        style="background-color: #6f42c1;" data-color="#6f42c1"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #343a40;" data-color="#343a40"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #495057;" data-color="#495057"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #adb5bd;" data-color="#adb5bd"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
+                                    <span
+                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                        style="background-color: #ffffff; border: 1px solid #ccc;"
+                                        data-color="#ffffff"></span>
+                                </div>
+
+                                <!-- Custom Color Picker -->
+                                <div class="text-center mt-3">
+                                    <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
+                                    <div class="d-flex justify-content-center mb-3">
+                                        <input type="color" id="customTextColor"
+                                            class="form-control form-control-color rounded-circle border h-30px w-30px"
+                                            value="#ffffff"
+                                            title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
         </div>
     </div>
     <div class="modal fade" id="addNewModule" tabindex="-1" role="dialog" aria-hidden="true">
@@ -158,7 +371,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Module
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -290,7 +503,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Module
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -380,7 +593,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Permissions
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -424,7 +637,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Permission
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -454,12 +667,54 @@
             </div>
         </div>
     </div>
+    <!-- Icon Picker Modal -->
+    <div class="modal fade" id="iconPickerModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Select an Icon
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn close-icon-picker"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        <!-- List of icons -->
+                        <span class="icon-choice fa fa-user"></span>
+                        <span class="icon-choice fa fa-lock"></span>
+                        <span class="icon-choice fa fa-home"></span>
+                        <span class="icon-choice fa fa-envelope"></span>
+                        <span class="icon-choice fa fa-phone"></span>
+                        <span class="icon-choice fa fa-globe"></span>
+                        <span class="icon-choice fa fa-heart"></span>
+                        <span class="icon-choice fa fa-camera"></span>
+                        <span class="icon-choice fa fa-car"></span>
+                        <span class="icon-choice fa fa-cloud"></span>
+                        <span class="icon-choice fa fa-edit"></span>
+                        <span class="icon-choice fa fa-eye"></span>
+                        <span class="icon-choice fa fa-map"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     @push('scripts')
         <script>
             function createNode(level = 1) {
+
                 const node = $('<li class="tree-node p-3 cursor-move position-relative"></li>');
 
-                const wrapper = $('<div style="display: inline-flex; align-items: center;" class="p-2 shadow-sm"></div>');
+                const wrapper = $(
+                    '<div style="display: inline-flex; align-items: center;" class="p-2 shadow-sm bg-light"></div>');
+                const toggleIcon = $('<span class="toggle-icon me-2" style="cursor:pointer;">&#9654;</span>');
+                toggleIcon.hide(); // Initially hidden
+
                 const input = $(
                     '<input type="text" class="w-200px mx-1 px-2 py-1 input rounded bg-light dragInput" value="New input">');
 
@@ -501,63 +756,28 @@
             `);
 
                 const tooltip = $(
-                    `          <div class="custom-tooltip w-400px p-2 rounded bg-white position-absolute">
+                    `          <div class="custom-tooltip w-550px p-2 rounded bg-white position-absolute">
                 <div class="row align-items-center">
-                    <div class="col-sm-6 d-flex align-items-center">
-                        <p class="w-100px mb-0">Module:</p>
-                        <div class="form-check form-switch float-end">
+                    <div class="col-sm-4 d-flex align-items-center ps-6">
+                        <p class="w-75px mb-0">Module:</p>
+                        <div class="form-check form-switch float-end mt-1">
                             <input type="checkbox" class="form-check-input" value="1">
                             <label class="form-check-label mt-1">On</label>
                         </div>
                     </div>
-                    <div class="col-sm-6 d-flex align-items-center">
-                        <label class="w-60px">URL</label>
-                        <div class="input-group w-125px">
-                            <input type="text" class="input rounded w-125px h-25px" placeholder="">
-                        </div>
-                    </div>
-                    <div class="col-sm-6 d-flex align-items-center mt-4">
-                        <label class="w-75px">Quick Links</label>
-                        <div class="input-group form-check w-50px">
+                    <div class="col-sm-3 d-flex align-items-center">
+                        <label class="w-95px mb-0">Quick Links</label>
+                        <div class="input-group form-check w-50px h-15px mb-0 ps-3 mt-1">
                             <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox" id="quicklinks">
                         </div>
                     </div>
-                    <div class="col-sm-6 d-flex align-items-center mt-4">
-                        <label class="w-60px">Icon</label>
-                        <div class="input-group w-125px">
-                            <select class="input rounded multiselect w-125px h-25px">
-                                <option value="">Select an icon</option>
-                                <option value="fa fa-user">fa fa-user</option>
-                                <option value="fa fa-lock">fa fa-lock</option>
-                                <option value="fa fa-home">fa fa-home</option>
-                                <option value="fa fa-envelope">fa fa-envelope</option>
-                                <option value="fa fa-phone">fa fa-phone</option>
-                                <option value="fa fa-globe">fa fa-globe</option>
-                                <option value="fa fa-heart">fa fa-heart</option>
-                                <option value="fa fa-camera">fa fa-camera</option>
-                                <option value="fa fa-car">fa fa-car</option>
-                                <option value="fa fa-cloud">fa fa-cloud</option>
-                                <option value="fa fa-credit-card">fa fa-credit-card</option>
-                                <option value="fa fa-desktop">fa fa-desktop</option>
-                                <option value="fa fa-download">fa fa-download</option>
-                                <option value="fa fa-edit">fa fa-edit</option>
-                                <option value="fa fa-eye">fa fa-eye</option>
-                                <option value="fa fa-flag">fa fa-flag</option>
-                                <option value="fa fa-folder">fa fa-folder</option>
-                                <option value="fa fa-gift">fa fa-gift</option>
-                                <option value="fa fa-key">fa fa-key</option>
-                                <option value="fa fa-leaf">fa fa-leaf</option>
-                                <option value="fa fa-lightbulb">fa fa-lightbulb</option>
-                                <option value="fa fa-map">fa fa-map</option>
-                                <option value="fa fa-microphone">fa fa-microphone</option>
-                                <option value="fa fa-music">fa fa-music</option>
-                                <option value="fa fa-paper-plane">fa fa-paper-plane</option>
-                                <option value="fa fa-paw">fa fa-paw</option>
-                                <option value="fa fa-pencil">fa fa-pencil</option>
-                                <option value="fa fa-play">fa fa-play</option>
-                                <option value="fa fa-plus">fa fa-plus</option>
-                            </select>
-                        </div>
+                    <div class="col-sm-5 d-flex align-items-center">
+                        <label class="w-50px mb-0">Icon</label>
+                    <div class="input-group w-200px">
+                        <input type="text" readonly class="icon-input input rounded bg-light cursor-pointer w-100px" placeholder="Choose icon" />
+                        <button type="button" class="btn btn-sm btn-secondary icon-picker-btn ms-1">🔍</button>
+                    </div>
+
                     </div>
                 </div>
             </div>`
@@ -566,6 +786,18 @@
                 const childrenContainer = $('<ul class="children tree-container"></ul>');
 
                 iconGroup.append(editIcon, addBtn, removeBtn);
+                wrapper.append(toggleIcon);
+                toggleIcon.on('click', function() {
+                    const isExpanded = childrenContainer.is(':visible');
+                    if (isExpanded) {
+                        childrenContainer.slideUp();
+                        toggleIcon.html('&#9654;'); // Right arrow
+                    } else {
+                        childrenContainer.slideDown();
+                        toggleIcon.html('&#9660;'); // Down arrow
+                    }
+                });
+
                 wrapper.append(input, iconGroup, tooltip);
 
                 node.append(wrapper);
@@ -581,15 +813,21 @@
                 // Add new child node
                 addBtn.on('click', function() {
                     const childNode = createNode(getNodeLevel(node) + 1);
-                    childrenContainer.append(childNode);
+                    childrenContainer.append(childNode).slideDown();
+                    toggleIcon.html('&#9660;').show(); // Show down arrow
                     refreshSortable();
                     updateNodeLevels($('#treeRoot'), 1);
                 });
+
 
                 // Remove current node
                 removeBtn.on('click', function() {
                     node.remove();
                     updateNodeLevels($('#treeRoot'), 1);
+                    if (childrenContainer.children().length === 0) {
+                        toggleIcon.hide();
+                    }
+
                 });
 
                 return node;
@@ -659,6 +897,71 @@
 
                 refreshSortable();
                 updateNodeLevels($('#treeRoot'), 1);
+                let currentIconInput = null;
+
+                $(document).on('click', '.icon-picker-btn, .icon-input', function() {
+                    currentIconInput = $(this).closest('.input-group').find('.icon-input');
+                    const iconModal = new bootstrap.Modal(document.getElementById('iconPickerModal'));
+                    iconModal.show();
+
+                });
+
+                $(document).on('click', '.icon-choice', function() {
+                    const selectedClass = $(this).attr('class').replace('icon-choice ', '');
+                    if (currentIconInput) {
+                        currentIconInput.val(selectedClass);
+                        currentIconInput.prev('.icon-preview').remove(); // Optional: remove old preview
+                        currentIconInput.before(
+                            `<span class="icon-preview ${selectedClass} me-2 mt-2"></span>`
+                        ); // Show selected icon
+                    }
+                    bootstrap.Modal.getInstance(document.getElementById('iconPickerModal')).hide();
+
+                });
+
+                $('.close-icon-picker').on('click', function() {
+                    bootstrap.Modal.getInstance(document.getElementById('iconPickerModal')).hide();
+
+                });
+
+            });
+            $(document).ready(function() {
+                // Apply preset color
+                $('.color-dot').on('click', function() {
+                    const color = $(this).data('color');
+                    $('body').css('background-color', color);
+                });
+
+                // Custom color picker
+                $('#customColor').on('input', function() {
+                    $('body').css('background-color', $(this).val());
+                });
+
+                // Restore Default
+                $('#restoreDefault').on('click', function() {
+                    $('body').css('background-color', '#ffffff'); // or any default
+                    $('body').css('color', '#00000'); // or any default
+                });
+                // Apply preset color
+                $('.color-dot-text').on('click', function() {
+                    const color = $(this).data('color');
+                    $('body').css('color', color);
+                });
+
+                // Custom color picker
+                $('#customTextColor').on('input', function() {
+                    $('body').css('color', $(this).val());
+                });
+                // Toggle sidebar open/close
+                $('#settingsToggleBtn').on('click', function() {
+                    $('#settingsSidebar').css('transform', function(i, current) {
+                        return current === 'translateX(0%)' ? 'translateX(100%)' : 'translateX(0%)';
+                    });
+                });
+                $('#closeSidebar').on('click', function() {
+                    $('#settingsSidebar').css('transform', 'translateX(100%)');
+                });
+
             });
         </script>
 
@@ -1351,8 +1654,3 @@
         </script>
     @endpush
 </x-default-layout>
-<style>
-    td.text-center.text-nowrap.m_title {
-        text-transform: capitalize;
-    }
-</style>

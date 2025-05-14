@@ -103,7 +103,7 @@
                         Add Airport Number
                     </h5>
                 </div>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -343,20 +343,26 @@
             $(document).on('click', '.addMoreTerminal2', function() {
                 var row = $(this).closest('.modal-body').find('.newAirports2').last();
                 var row_clone = row.clone();
-                row_clone.find('input').val('');
+
+                // Clear values and update names for new terminals
+                row_clone.find('input').val('').attr('name', 'new_terminals[]');
+
+                // Remove any existing terminal ID (for new entries)
+                row_clone.find('input').removeAttr('id');
+
                 row.after(row_clone);
+
                 if ($('.terminals2').length > 1) {
-                    $('.t-lable').closest('col-sm-12').addClass('d-flex');
+                    $('.t-lable').closest('.col-sm-12').addClass('d-flex');
                     $('.t-lable').removeClass('w-175px');
                     $('.removeTerminal2').css('display', 'block');
                 }
             });
 
             $(document).on('click', '.removeTerminal2', function() {
-
                 $(this).closest('.row').remove();
                 if ($('.terminals2').length < 2) {
-                    $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');
+                    $('.t-lable').closest('.row').find('.col-sm-12').removeClass('d-flex');
                     $('.t-lable').addClass('w-175px');
                     $('.removeTerminal2').css('display', 'none');
                 }

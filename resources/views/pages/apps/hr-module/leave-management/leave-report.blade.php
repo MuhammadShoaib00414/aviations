@@ -75,7 +75,7 @@
                                 <label class="ms-2 mb-0">Department</label>
 
                                 <select class="input rounded h-25px" id="department" name="department[]"
-                                    multiple="multiple" data-close-on-select="false"
+                                    multiple="multiple" data-allow-clear="true" data-close-on-select="false"
                                     data-placeholder="Select Department">
                                     <option value="select-all" class="department-option">Select All</option>
                                     @foreach ($departments as $department)
@@ -193,7 +193,7 @@
                     </div>
                     <div class="card-footer p-3">
                         <div class="col-sm-12 mt-1 ">
-                            <div class="d-flex justify-content-end pe-3">
+                            <div class="d-flex justify-content-end">
                                 <button type="button" id="reset"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                                     fdprocessedid="nkv37y">
@@ -591,7 +591,7 @@
                         dom: 'lfrtip',
                         fixedHeader: true,
                         fixedColumns: {
-                            leftColumns: 5,
+                            leftColumns: 2,
                         },
                         scrollX: true,
                         order: [

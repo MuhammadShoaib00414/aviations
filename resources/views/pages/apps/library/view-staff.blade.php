@@ -48,11 +48,11 @@
             <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
                 <thead class="text-center">
                     <tr class="align-middle">
-                        <th rowspan="1" class="px-1" style="width: 7%">No</th>
-                        <th rowspan="1">Staff</th>
-                        <th rowspan="1">Station</th>
-                        <th rowspan="1">Last Viewed</th>
-                        <th rowspan="1">Viewed & Signed</th>
+                        <th class="px-1" style="width: 7%">No</th>
+                        <th>Staff</th>
+                        <th>Station</th>
+                        <th>Last Viewed</th>
+                        <th>Viewed & Signed</th>
                     </tr>
                 </thead>
             </table>

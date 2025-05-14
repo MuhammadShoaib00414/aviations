@@ -165,6 +165,7 @@ class Flight extends Model
         'terminal_destination',
         'codeshares',
         'codeshares_iata',
+        'route',
         'is_processed',
         'etd_sta',
         'comment',

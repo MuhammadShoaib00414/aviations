@@ -15,8 +15,14 @@
     #pc-dt-simple tr {
         background-color: white !important
     }
-</style>
+    #readAndSignTable tr {
+        background: white !important
+    }
 
+    #readAndSignTable td {
+        border: 1px solid #ddd !important
+    }
+</style>
 
 <div class="row">
     <div class="col-xl-12">

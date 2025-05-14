@@ -6,7 +6,7 @@
             Add A/C Type
         </h5>
 
-        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
             aria-label="Close">
             <span class="fs-3 pt-0" aria-hidden="true">×</span>
         </button>
@@ -22,7 +22,7 @@
                     <select class="input rounded h-25px fs-8 required" data-control="select2"
                         data-close-on-select="true"
                         style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; "
-                        data-placeholder="Select Aircraft Type" 
+                        data-placeholder="Select Aircraft Type"
                         id="aircraft_type" name="aircraft_type">
                         <option value=""></option>
                         @foreach ($master_aircraftTypes as $item)
@@ -45,4 +45,3 @@
         </div>
     </div>
 </form>
-    

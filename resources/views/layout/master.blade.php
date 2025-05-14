@@ -3,7 +3,9 @@
 
 <head>
     <base href="" />
-    <title>@yield('title') - {{ config('app.name', 'Laravel') }}</title>
+    <title>@yield('title')
+        {{-- - {{ config('app.name', 'Laravel') }} --}}
+    </title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta charset="utf-8" />
     <meta name="description" content="" />
@@ -14,7 +16,7 @@
         var baseUrl = "{{ url('/') }}";
     </script>
     {{-- {!! includeFavicon() !!} --}}
-    <link rel="icon" href="{{image('logo/logo-2.png')}}" />
+    <link rel="icon" href="{{ image('logo/favicon.png') }}" sizes="180x180" />
     {!! includeFonts() !!}
     @foreach (getGlobalAssets('css') as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
@@ -62,7 +64,7 @@
     </div>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-    <script src="{{ asset('assets/js/custom/autologout/autologout.js')}}"></script>
+    <script src="{{ asset('assets/js/custom/autologout/autologout.js') }}"></script>
     <script class="flasher-js">
         (function() {
             var rootScript = 'https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.js';
@@ -205,10 +207,15 @@
         onMessage(messaging, (payload) => {
             // console.log("Message received:", payload);
             // toastr.success(payload.notification.body, payload.notification.title);
+            let type = 'success';
 
+            // Check if the notification title matches 'License Expiry' to set the type as 'warning'
+            if (payload.notification.title === 'License Expiry') {
+                type = 'warning';
+            }
 
             renderFlasher(
-                'success', // Type (success/error/warning/info)
+                type, // Type (success/error/warning/info)
                 payload.notification.title, // Title
                 payload.notification.body // Message
             );
@@ -234,7 +241,6 @@
         };
     </script>
     <script>
-       
         //     let inactivityTime = function () {
         //     if (window.location.pathname === '/login') return;
 

@@ -413,7 +413,7 @@
                     <div class="data-table table-responsive  ">
                         <table id="rosterHoursReportTable"
                             class="table dataTable tableStandard table-bordered border-dark mt-0 align-middle">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr>
                                     {{--                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th> --}}
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
@@ -492,7 +492,7 @@
                     <div class="data-table table-responsive  ">
                         <table id="staffExportRosterTable"
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr>
                                     <th rowspan="2" class="px-5 align-middle no-wrap">Flight Number
                                         (Sector)
@@ -560,7 +560,7 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                             id="staffAllocationTable">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr>
                                     <th class="px-5 no-wrap">Flight Number (Sector)</th>
                                     <th class="px-5" nowrap="nowrap">STD</th>
@@ -618,7 +618,7 @@
                     <div class="data-table table-responsive  ">
                         <table id="byStaffTable"
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">No</th>
                                     <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Staff No</th>
@@ -731,7 +731,7 @@
                     <div class="data-table table-responsive  ">
                         <table id="officeDutyTable"
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff No</th>
@@ -805,7 +805,7 @@
                     <div class="data-table table-responsive  ">
                         <table id="airlineDataTable"
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
                                     <th class="px-5 align-middle" nowrap="nowrap">Logo</th>
