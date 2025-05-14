@@ -22,7 +22,25 @@ class OTPNetworkController extends Controller
         $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
         $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')
-            // ->whereYear('scheduled_arrival_time', Carbon::now()->year)
+            ->where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereExists(function ($subQuery) {
+                $subQuery->selectRaw(1)
+                    ->from('airline_otp_settings')
+                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+                    ->where(function ($inner) {
+                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
+                            ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
+                    })
+                    ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                            ->orWhere(function ($q) {
+                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+                            });
+                    });
+            })
             ->get();
         // dd($flights);
         // Precompute unique years and months directly in the query
@@ -668,7 +686,27 @@ class OTPNetworkController extends Controller
         $airlines = Airline::select('id', 'iata', 'icao', 'name')->orderby('name', 'asc')->get();
         $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
-        $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')->get();
+        $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')
+            ->where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereExists(function ($subQuery) {
+                $subQuery->selectRaw(1)
+                    ->from('airline_otp_settings')
+                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+                    ->where(function ($inner) {
+                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
+                            ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
+                    })
+                    ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                            ->orWhere(function ($q) {
+                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+                            });
+                    });
+            })
+            ->get();
         return view(
             'pages.apps.occ.punctuality.otp-network',
             compact('airlines', 'airports', 'itineraries', 'flights')
@@ -1008,6 +1046,13 @@ class OTPNetworkController extends Controller
                     ->where(function ($inner) {
                         $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
                             ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
+                    })
+                    ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                            ->orWhere(function ($q) {
+                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+                            });
                     });
             });
 
@@ -1308,22 +1353,53 @@ class OTPNetworkController extends Controller
 
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
-
         $flights = Flight::query()
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',
                 'arrivalAirport:id,iata_code',
                 'aircraft.aircraftType:id,icao',
-                // 'aircraft',
                 'flightDelays',
                 'airline:id,name,picture',
                 'chat_ssr',
                 'flight_comm_ckin',
-                // 'hrm_emp',
                 'flightSequence:id,paired_id,flight_id',
                 'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
-            ]);
+            ])
+            ->where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereExists(function ($subQuery) {
+                $subQuery->selectRaw(1)
+                    ->from('airline_otp_settings')
+                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+                    ->where(function ($inner) {
+                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
+                            ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
+                    })
+                    ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                            ->orWhere(function ($q) {
+                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+                            });
+                    });
+            });
+        // $flights = Flight::query()
+        //     ->with([
+        //         'flightNumber:id,flight_number',
+        //         'departureAirport:id,iata_code',
+        //         'arrivalAirport:id,iata_code',
+        //         'aircraft.aircraftType:id,icao',
+        //         // 'aircraft',
+        //         'flightDelays',
+        //         'airline:id,name,picture',
+        //         'chat_ssr',
+        //         'flight_comm_ckin',
+        //         // 'hrm_emp',
+        //         'flightSequence:id,paired_id,flight_id',
+        //         'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
+        //     ]);
 
         $flights->whereIn('departure_airport_id', $handlingAirportIds);
 

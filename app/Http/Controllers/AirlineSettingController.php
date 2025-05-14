@@ -50,13 +50,13 @@ class AirlineSettingController extends Controller
         // dd($request->all());
         $airlineSetting = AirlineSetting::where('airline_id', $id)->first();
         $airline = Airline::find($id);
-
+        $otpSetting = AirlineOtpSetting::where('airline_id', $id)->first();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
         // dd( $handling_airports);
 
-        return view('pages.apps.airlines.partials.airline.airline_setting', compact('airlineSetting', 'airline', 'handling_airports'));
+        return view('pages.apps.airlines.partials.airline.airline_setting', compact('airlineSetting', 'airline', 'handling_airports','otpSetting'));
     }
     public function fetchAirportFields(Request $request)
     {

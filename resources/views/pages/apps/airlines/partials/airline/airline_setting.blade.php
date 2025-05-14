@@ -546,22 +546,26 @@
             </div>
             <hr class="my-1">
             <div class="row">
-                <h3 class="mb-3">OTP Configration</h3>
+                <h3 class="mb-3">OTP Configuration</h3>
+
                 <div class="col-lg-3 col-sm-6">
                     <h4 class="mb-0">
                         <label>
                             <input type="hidden" name="otp_data" value="0">
-                            <input type="checkbox" id="otp_data" name="otp_data" value="1" class="">
+                            <input type="checkbox" id="otp_data" name="otp_data" value="1"
+                                {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}>
                             OTP Data
                         </label>
                     </h4>
                 </div>
+
                 <div class="col-lg-3 col-sm-6">
                     <h4 class="mb-0">
                         <label>
                             <input type="hidden" name="other_Operators" value="0">
                             <input type="checkbox" name="other_Operators" id="other_Operators" value="1"
-                                class=""> OTP Data of other Operators
+                                {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }}>
+                            OTP Data of other Operators
                         </label>
                     </h4>
                 </div>
