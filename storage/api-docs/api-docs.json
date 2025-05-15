@@ -129,6 +129,84 @@
                     }
                 ]
             }
+        },
+        "/api/v1/flight-comm-get-flights": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Get Flights",
+                "description": "Get Flights",
+                "operationId": "Get Flights",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "date"
+                                ],
+                                "properties": {
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-05-15"
+                                    },
+                                    "type": {
+                                        "description": "Filter flights by type",
+                                        "type": "string",
+                                        "enum": [
+                                            "all",
+                                            "arrival",
+                                            "departure",
+                                            "cancelled"
+                                        ],
+                                        "example": "all"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Flights Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Flights Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -145,6 +223,10 @@
         {
             "name": "Authentication",
             "description": "Authentication"
+        },
+        {
+            "name": "Flight Comm",
+            "description": "Flight Comm"
         }
     ]
 }
