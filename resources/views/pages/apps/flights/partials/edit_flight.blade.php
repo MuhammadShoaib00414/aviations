@@ -42,8 +42,8 @@
             </select>
         </div>
     </div>
-    <div class="d-flex col-lg-3 col-sm-6 align-items-center justify-content-between pe-5">
-        <label class="">Manual Flt No</label>
+    <div class="d-flex col-lg-3 col-sm-6 align-items-center pe-5">
+        <label class="me-5">Manual Flight No</label>
         <div class="input-group w-25px">
             <input  type="checkbox" name="manualFlightNo" id="manualFlightNo" autocomplete="off" class="input rounded h-20px" value="">
         </div>
@@ -52,23 +52,25 @@
 </div>
 
 <div id="toggleInput" style="display:none;">
-    <div class="row justify-content-end pe-lg-6">
+    <div class="row">
 
         <div class="col-md-3 d-flex mt-4 ">
-            <label class=" w-250px text-danger">New Flight Number</label>
-            <div class="input-group w-150px">
+        </div>
+        <div class="col-md-3 d-flex mt-4 ">
+            <label class="w-125px text-nowrap text-danger">New Flight Number</label>
+            <div class="input-group w-150px ps-1">
                 <input  type="text" name="new_flight_number" id="new_flight_number" autocomplete="off" class="input rounded h-25px w-125px" value="">
             </div>
         </div>
 
-        <div class="d-flex col-lg-2 col-sm-6 align-items-center ms-4">
+        <div class="d-flex col-lg-2 mt-4 col-sm-6 align-items-center">
             <label class="w-lg-90px w-sm-150px me-4">From</label>
             <div class="input-group w-150px">
                 <input  type="text" name="departure_airport" id="departure_airport" autocomplete="off" class="input rounded h-25px w-125px" value="">
             </div>
         </div>
 
-        <div class="d-flex col-lg-2 col-sm-6 align-items-center ms-5 me-lg-14 me-md-0">
+        <div class="d-flex col-lg-2 mt-4 col-sm-6 align-items-center ms-5">
             <label class="w-lg-90px w-sm-150px me-4">To</label>
             <div class="input-group w-150px">
                 <input  type="text" name="arrival_airport" id="arrival_airport" autocomplete="off" class="input rounded h-25px w-125px" value="">

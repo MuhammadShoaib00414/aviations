@@ -35,7 +35,7 @@
     .text-white{color: #ffff !important}
     .dtfh-floatingparenthead {top: 0px !important;}
     .tableStandard td, #tabgeneral td, .airlineDetailsTable td{padding: 3px 11px !important;}
-    #flightMessagesTab_1 tr{height: 30px !important;}
+    #flightMessagesTab_1 tr{height: 35px !important;}
     .row_fixed.fixed {position: fixed !important;top: 0 !important;left: 160px !important;z-index: 100 !important;}
 
     .flight_number_box_right,.flight_number_box_left{width:30%!important;display: flex;place-items: center;}

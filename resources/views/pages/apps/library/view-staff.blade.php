@@ -39,10 +39,11 @@
             {{-- <a href="{{ route('admin.documents.show', $library->id) }}"
                 class="blueBtn text-center rounded-start w-75px">View</a> --}}
                 <a href="{{ route('admin.documents.show', $library->id) }}"
-                    class="blueBtn text-center rounded-start w-75px"
-                    target="_blank">View</a>
-            <button class="downloadBtn greenBtn rounded-end w-75px"
-                data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
+                    target="_blank"><button class="blueBtn text-center rounded-start w-100px">View</button></a>
+            <button class="downloadBtns downloadBtn greenBtn rounded-end w-100px"
+                data-document="{{ asset('storage/attachment/' . $library->document) }}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>Download</button>
         </div>
         <div class="data-table table-responsive align-middle mt-1">
             <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
@@ -122,7 +123,7 @@
                 ReadAndSignTableStaff.search(this.value).draw();
             });
 
-            $(document).on('click', '.downloadBtn', function() {
+            $(document).on('click', '.downloadBtns', function() {
                 var fileUrl = $(this).data('document');
                 var link = document.createElement('a');
                 link.href = fileUrl;
