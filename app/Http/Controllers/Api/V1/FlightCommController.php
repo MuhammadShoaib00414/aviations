@@ -18,48 +18,57 @@ class FlightCommController extends Controller
 
     // Get Flights in Flight Comm
     /**
-     * @OA\Post(
-     *     path="/api/v1/flight-comm-get-flights",
-     *     operationId="Get Flights",
-     *     tags={"Flight Comm"},
-     *     summary="Get Flights",
-     *     description="Get Flights",
-     *     security={{ "bearerAuth": {} }},
-     *     @OA\RequestBody(
-     *          required=true,
-     *          @OA\JsonContent(
-     *              required={"date"},
-     *              @OA\Property(property="date", type="string", format="date", example="2025-05-15"),
-     *              @OA\Property(
-     *                   property="type",
-     *                   type="string",
-     *                   enum={"all", "arrival", "departure", "cancelled"},
-     *                   description="Filter flights by type",
-     *                   example="all"
-     *               )
-     *          )
-     *      ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="Flights Get Successfully",
-     *         @OA\JsonContent()
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="Flights Get Successfully",
-     *         @OA\JsonContent()
-     *     ),
-     *     @OA\Response(
-     *         response=422,
-     *         description="Unprocessable Entity",
-     *         @OA\JsonContent()
-     *     ),
-     *     @OA\Response(response=400, description="Bad request"),
-     *     @OA\Response(response=404, description="Resource Not Found"),
-     * )
-     */
+ * @OA\Post(
+ *     path="/api/v1/flight-comm/all-flights",
+ *     operationId="AllFlights",
+ *     tags={"Flight Comm"},
+ *     summary="All Flights",
+ *     description="All Flights",
+ *     security={{ "bearerAuth": {} }},
+ *     @OA\RequestBody(
+ *         required=true,
+ *         @OA\MediaType(
+ *             mediaType="application/x-www-form-urlencoded",
+ *             @OA\Schema(
+ *                 required={"date"},
+ *                 @OA\Property(
+ *                     property="date",
+ *                     type="string",
+ *                     format="date",
+ *                     example="2025-05-15"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="type",
+ *                     type="string",
+ *                     enum={"all", "arrival", "departure", "cancelled"},
+ *                     description="Filter flights by type",
+ *                     example="all"
+ *                 )
+ *             )
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=200,
+ *         description="Flights Get Successfully",
+ *         @OA\JsonContent()
+ *     ),
+ *     @OA\Response(
+ *         response=201,
+ *         description="Flights Get Successfully",
+ *         @OA\JsonContent()
+ *     ),
+ *     @OA\Response(
+ *         response=422,
+ *         description="Unprocessable Entity",
+ *         @OA\JsonContent()
+ *     ),
+ *     @OA\Response(response=400, description="Bad request"),
+ *     @OA\Response(response=404, description="Resource Not Found"),
+ * )
+ */
 
-    public function getFlights(Request $request)
+
+    public function allFlights(Request $request)
     {
         $validator = Validator::make($request->all(),[
             'date' => 'required|date',

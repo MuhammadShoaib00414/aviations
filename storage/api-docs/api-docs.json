@@ -130,18 +130,18 @@
                 ]
             }
         },
-        "/api/v1/flight-comm-get-flights": {
+        "/api/v1/flight-comm/all-flights": {
             "post": {
                 "tags": [
                     "Flight Comm"
                 ],
-                "summary": "Get Flights",
-                "description": "Get Flights",
-                "operationId": "Get Flights",
+                "summary": "All Flights",
+                "description": "All Flights",
+                "operationId": "AllFlights",
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application/x-www-form-urlencoded": {
                             "schema": {
                                 "required": [
                                     "date"
@@ -170,7 +170,7 @@
                     }
                 },
                 "responses": {
-                    "201": {
+                    "200": {
                         "description": "Flights Get Successfully",
                         "content": {
                             "application/json": {
@@ -178,7 +178,7 @@
                             }
                         }
                     },
-                    "200": {
+                    "201": {
                         "description": "Flights Get Successfully",
                         "content": {
                             "application/json": {
