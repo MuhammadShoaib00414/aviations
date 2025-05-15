@@ -560,9 +560,9 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                             id="staffAllocationTable">
-                            <thead class="text-center h-20px">
+                            <thead class="text-center">
                                 <tr>
-                                    <th class="px-5 no-wrap">Flight Number (Sector)</th>
+                                    <th class="px-5 text-nowrap">Flight Number (Sector)</th>
                                     <th class="px-5" nowrap="nowrap">STD</th>
                                     <th nowrap="nowrap" class="px-5">STA</th>
 

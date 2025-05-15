@@ -75,7 +75,7 @@
 <div class="card p-5">
     <div class="row mt-2 justify-content-between">
         <div class="col">
-            <div class="my-2 ">
+            <div class="my-2 ps-7">
                 <label class="form-check form-switch">
                     <span class="form-check-label pe-20">Edit Airline Services</span>
                     <input class="form-check-input" type="checkbox" id="toggleEditBtn">

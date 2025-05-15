@@ -34,12 +34,12 @@
                             <th class="align-middle px-5">Abbr</th>
                             <th class="align-middle px-5">DOI</th>
                             <th class="align-middle px-5">DEX</th>
-                            <th class="align-middle px-5">Status</th>
                             <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Upload</th>
                             <th class="align-middle px-5">Created</th>
                             <th class="align-middle px-5">Updated</th>
                             <th class="align-middle px-5">History</th>
+                            <th class="align-middle px-5">Status</th>
                             <th class="align-middle px-5">Actions</th>
                         </tr>
                     </thead>
@@ -59,8 +59,9 @@
                                 <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                                 Attach License/Approval
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                                aria-label="Close">
+                            <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
                         </div>
@@ -135,7 +136,7 @@
                 $('#attachLicensesTable').DataTable().destroy();
             }
 
-            attachLicensesTable =  $('#attachLicensesTable').DataTable({
+            attachLicensesTable = $('#attachLicensesTable').DataTable({
                 processing: true,
                 searching: true,
                 paging: true,
@@ -152,13 +153,18 @@
                 },
                 ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
                 columns: [
-                // {
-                //     data: 'no',
-                //     name: 'no',
-                //     orderable: false,   // disables sorting
-                //     searchable: false   // disables searching
-                // },
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    // {
+                    //     data: 'no',
+                    //     name: 'no',
+                    //     orderable: false,   // disables sorting
+                    //     searchable: false   // disables searching
+                    // },
+                    {
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
                     {
                         data: 'license_name',
                         name: 'license_name',
@@ -193,14 +199,7 @@
                                 '';
                         }
                     },
-                    {
-                        data: 'status',
-                        name: 'status',
-                        render: function(data, type, row) {
-                            let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
-                            return `<button class="${statusClass} rounded">${data}</button>`;
-                        }
-                    },
+
 
                     {
                         data: 'actions',
@@ -239,11 +238,19 @@
                         render: function(data, type, row) {
                             return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
                         }
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        render: function(data, type, row) {
+                            let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
+                            return `<button class="${statusClass} rounded">${data}</button>`;
+                        }
                     }
                 ]
             });
 
-    }
+        }
 
 
 
@@ -310,13 +317,13 @@
         });
 
         $(document).on('click', '#attachLicenseBtn', function() {
-                $("#attachLicenseApproval").modal("show");
+            $("#attachLicenseApproval").modal("show");
 
-                // Initialize Select2 with search enabled (default behavior)
-                $('#license').select2({
-                    dropdownParent: $(
-                        '#attachLicenseApproval') // Make sure this matches the modal's ID
-                });
+            // Initialize Select2 with search enabled (default behavior)
+            $('#license').select2({
+                dropdownParent: $(
+                    '#attachLicenseApproval') // Make sure this matches the modal's ID
+            });
         });
 
         $('#attachBtn').on('click', function(event) {
@@ -359,7 +366,7 @@
                     // location.reload();
                 },
 
-                complete: function () {
+                complete: function() {
                     $btn.prop('disabled', false).text('Attach');
                 }
 

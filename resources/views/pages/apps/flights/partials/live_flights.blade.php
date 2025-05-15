@@ -46,7 +46,7 @@
             <tr class="align-middle">
                 <th nowrap="nowrap" class="px-5" rowspan="2">Sel</th>
                 <th nowrap="nowrap" class="px-5" class="align-middle text-center" rowspan="2">No.</th>
-                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
+
                 <th nowrap="nowrap" class="px-5" rowspan="2">Flight</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Call sign</th>
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">
@@ -71,7 +71,7 @@
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
                 </th>
-
+                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
             </tr>
             <tr>
                 <th nowrap="nowrap" class="px-13">STD
@@ -227,12 +227,7 @@
                         sortable: false,
                         class: 'fw-bold'
                     },
-                    {
-                        data: 'actions',
-                        class: 'py-1 text-start text-nowrap',
-                        searchable: false,
-                        sortable: false
-                    },
+
                     {
                         data: 'flight',
                         class: 'py-1 text-start text-nowrap',
@@ -327,16 +322,22 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
+                    {
+                        data: 'actions',
+                        class: 'py-1 text-start text-nowrap',
+                        searchable: false,
+                        sortable: false
+                    }
                 ],
                 drawCallback: function(settings) {
-                        // Force renumbering after every draw (sorting, pagination, etc.)
-                        var api = this.api();
-                        api.column(1, {
-                            page: 'current'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    },
+                    // Force renumbering after every draw (sorting, pagination, etc.)
+                    var api = this.api();
+                    api.column(1, {
+                        page: 'current'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                },
             });
             // Export to CSV
             $('.exportCsv').on('click', function() {
