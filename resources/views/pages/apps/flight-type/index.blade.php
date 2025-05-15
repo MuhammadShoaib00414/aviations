@@ -85,7 +85,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Add Flight Type</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -129,7 +129,7 @@
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
                             <button type="submit"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save
                                 <i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
@@ -149,7 +149,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Edit Flight Type</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -161,7 +161,7 @@
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
                             <button type="submit"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1 me-0">Save
                                 Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>

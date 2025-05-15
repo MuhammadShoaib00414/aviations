@@ -190,7 +190,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Edit
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -577,11 +577,11 @@
                                 let buttons = '';
 
                                 @can('Query Edit')
-                                    buttons += `<button class="editBtn editQueryModel rounded-start w-45px h-25px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
+                                    buttons += `<button class="editBtn editQueryModel rounded-start w-45px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
                                 @endcan
 
                                 @can('Query Delete')
-                                    buttons += `<button class="deleteBtn delQueryData rounded-end w-45px h-25px" data-id="${row.id}">Delete</button>`;
+                                    buttons += `<button class="deleteBtn delQueryData rounded-end w-45px" data-id="${row.id}">Delete</button>`;
                                 @endcan
 
                                 return `<div class="btn-group btn-group-sm">${buttons}</div>`;

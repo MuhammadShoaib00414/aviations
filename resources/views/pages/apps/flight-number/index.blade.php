@@ -132,18 +132,18 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightNumberTable">
             <thead class="text-center">
                 <tr>
-                    <th class="px-0 w-1">Sel</th>
-                    <th class="px-5 align-middle text-center">No.</th>
-                    <th class="px-5">Airline</th>
-                    <th class="px-5">Flight Number</th>
-                    <th class="px-5">Flight Type</th>
-                    <th class="px-5">Call Sign</th>
-                    <th class="px-5">Departure Airport</th>
-                    <th class="px-5">Arrival Airport</th>
-                    <th class="px-5">Direction</th>
-                    <th class="px-5">Duration</th>
-                    <th class="px-5">Distance (km)</th>
-                    <th class="px-5">Actions</th>
+                    <th class="px-0">Sel</th>
+                    <th class="px-5 align-middle">No.</th>
+                    <th class="px-5 align-middle">Airline</th>
+                    <th class="px-5 align-middle">Flight Number</th>
+                    <th class="px-5 align-middle">Flight Type</th>
+                    <th class="px-5 align-middle">Call Sign</th>
+                    <th class="px-5 align-middle">Departure Airport</th>
+                    <th class="px-5 align-middle">Arrival Airport</th>
+                    <th class="px-5 align-middle">Direction</th>
+                    <th class="px-5 align-middle">Duration</th>
+                    <th class="px-5 align-middle">Distance (km)</th>
+                    <th class="px-5 align-middle">Actions</th>
                 </tr>
             </thead>
         </table>
@@ -159,7 +159,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Flight Number
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -280,7 +280,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Edit
                         Flight Number
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

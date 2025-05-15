@@ -251,7 +251,7 @@
             </div>
             <div class="table-responsive">
                 <table class="table tableStandard mt-2">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">First Name</th>

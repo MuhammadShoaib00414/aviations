@@ -63,7 +63,7 @@
                     <div class="data-table table-responsive align-middle mt-1">
                         <table class="table align-middle tableStandard"
                                id="kt_table_read_and_sign_library_filter">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                             <tr class="align-middle">
                                 <th rowspan="2" class="px-5">No</th>
                                 <th rowspan="2" class="px-5">Library</th>

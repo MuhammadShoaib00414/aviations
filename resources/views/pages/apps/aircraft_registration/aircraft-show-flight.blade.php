@@ -57,7 +57,7 @@
     </div>
     <div class="data-table table-responsive  ">
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="kt_table_aircraft">
-            <thead class="text-center">
+            <thead class="text-center h-20px">
                 <tr>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flight</th>

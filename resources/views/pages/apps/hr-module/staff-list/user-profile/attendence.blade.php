@@ -43,7 +43,7 @@
 
             @foreach($groupedByDate as $date => $services)
                 @foreach($services as $index => $roster)
-                    <tr>
+                    <tr class="h-20px">
                         @if($loop->first)
                             <td rowspan="{{ count($services) }}">{{ $loop->parent->iteration }}</td>
                             <td rowspan="{{ count($services) }}">{{ $date ?? 'N/A' }}</td>

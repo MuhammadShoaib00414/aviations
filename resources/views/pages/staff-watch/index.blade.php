@@ -420,13 +420,11 @@
                 position: fixed;
                 z-index: 100000;
                 height: 100vh;
-                display: flex;
-                justify-content:center;
-                align-items: center;
                 width: 100%;
                 top: 0px;
                 backdrop-filter: blur(3px);
                 left: 0;
+                display: none;
             }
 
             .w-190 {
@@ -434,12 +432,20 @@
             }
 
             .stLoader {
-                background: url("{{ asset('assets/media/logo/preloader.gif') }}");
-                    background-position: center;
-    background-size: contain;
-    height: 50%;
-    width: 100%;
-    background-repeat: no-repeat;
+                width: 85px;
+                padding: 17px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: #3378b9;
+                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+                -webkit-mask: var(--_m);
+                mask: var(--_m);
+                -webkit-mask-composite: source-out;
+                mask-composite: subtract;
+                animation: l3 1s infinite linear;
+                margin: auto;
+                position: relative;
+                top: 50%;
             }
 
 
@@ -503,8 +509,9 @@
                             <span id="heading">Assign/edit Staff</span>
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -527,8 +534,9 @@
                             <span id="heading">view</span>
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>

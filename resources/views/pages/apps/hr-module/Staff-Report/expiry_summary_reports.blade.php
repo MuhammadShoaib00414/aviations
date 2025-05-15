@@ -81,7 +81,7 @@
 
 <div class="table-responsive">
     <table class="table mt-4 tableStandard" id="expirySummaryTable">
-        <thead class="text-center h-25px">
+        <thead class="text-center h-20px">
             <tr>
                 <th class="px-5 align-middle text-center" rowspan="2">No.</th>
                 <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">First Name</th>
@@ -561,7 +561,7 @@
                         console.log(response.flasher);
                         expirySummaryDataTable.ajax.reload(null,
                             false);
-                        
+
                     },
                     error: function(xhr, status, error) {
                         console.error('Error:', error);

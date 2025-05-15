@@ -92,7 +92,7 @@
                     </div> --}}
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                 id="kt_table_aircraft_registration">
-                <thead class="text-center">
+                <thead class="text-center h-20px">
                     <tr>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAll"> Sel</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>

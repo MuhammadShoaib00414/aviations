@@ -183,7 +183,7 @@
             <div class="table-responsive">
                 <table class="table mt-4 align-middle tableStandard"
                        id="kt_table_handling_aircraft_registration">
-                    <thead class="text-center h-25px">
+                    <thead class="text-center h-20px">
                     <tr>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAll"> Sel</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
@@ -329,7 +329,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Edit Aircraft Registration
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>

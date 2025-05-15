@@ -162,17 +162,17 @@
                         <td class="text-center">
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 @can('Departments Public Holiday Edit')
-                                    <button type="button" class="editBtn w-45px h-25px rounded-start" data-bs-toggle="modal"
+                                    <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
                                 @endcan
                                 @can('Departments Public Holiday Delete')
-                                    {{-- <button type="button" class="deleteBtn w-45px h-25px rounded-end" data-bs-toggle="modal"
+                                    {{-- <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
                                         data-bs-target="#confirmDelete{{ $data->id }}">Delete</button> --}}
                                     <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" method="POST"
                                         onsubmit="return confirm('Are you sure you want to delete public holiday \'{{ $data->name }}\'?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="deleteBtn w-45px h-25px rounded-end">Delete</button>
+                                        <button type="submit" class="deleteBtn w-45px rounded-end">Delete</button>
                                     </form>
                                 @endcan
                             </div>
@@ -193,7 +193,7 @@
                                             height="35px">
                                         Confirm Delete
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
@@ -228,7 +228,7 @@
                                             height="35px">
                                         Edit Holiday
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
@@ -326,7 +326,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Holiday
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>

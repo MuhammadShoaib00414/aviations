@@ -289,7 +289,7 @@
 
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table id="PtsTable" class="table  dataTable no-footer mt-4 align-middle tableStandard">
-            <thead class="h-25px">
+            <thead class="h-20px">
                 <tr>
                     {{-- <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th> --}}
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">Date</th>

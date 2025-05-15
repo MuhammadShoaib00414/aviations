@@ -43,11 +43,10 @@
 
 <div class="data-table table-responsive align-middle tableStandard ">
     <table class="table dataTable align-middle" id="kt_table_cancel_flights">
-        <thead class="text-center h-25px">
+        <thead class="text-center h-20px">
             <tr class="align-middle">
                 <th nowrap="nowrap" class="px-5" rowspan="2">Sel</th>
                 <th nowrap="nowrap" class="px-5" class="align-middle text-center" rowspan="2">No.</th>
-                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Flight</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Call sign</th>
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">
@@ -72,6 +71,7 @@
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
                 </th>
+                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
 
             </tr>
             <tr>
@@ -219,11 +219,7 @@
                         sortable: false,
                         class: 'fw-bold'
                     },
-                    {
-                        data: 'actions',
-                        searchable: false,
-                        sortable: false
-                    },
+
                     {
                         data: 'flight',
                         class: 'text-start text-nowrap'
@@ -312,6 +308,11 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
+                        {
+                        data: 'actions',
+                        searchable: false,
+                        sortable: false
+                    }
                 ],
                 drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)

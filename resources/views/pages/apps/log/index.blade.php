@@ -68,7 +68,7 @@
         </div>
         <div class="table-responsive">
             <table class="table mt-4 tableStandard" id="LogTable">
-                <thead class="text-center h-25px">
+                <thead class="text-center h-20px">
                     <tr>
                         <th class="px-3 align-middle text-center" rowspan="2">S.No</th>
                         <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Module</th>

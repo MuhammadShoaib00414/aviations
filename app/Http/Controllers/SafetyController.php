@@ -28,8 +28,8 @@ class SafetyController extends Controller
                 ->addColumn('action', function ($row) {
                     $id = $row->id;
                     return '<div class="btn-group btn-group-sm" role="group">
-                            <button data-id="' . $id . '" class="editBtn rounded-start w-45px h-20px">Edit</button>
-                            <button data-id="' . $id . '" class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                            <button data-id="' . $id . '" class="editBtn rounded-start w-45px">Edit</button>
+                            <button data-id="' . $id . '" class="deleteBtn rounded-end w-45px">Delete</button>
                         </div>';
                 })->rawColumns(['action'])->make(true);
         }
@@ -73,7 +73,7 @@ class SafetyController extends Controller
 
 
 
-    
+
     public function update(Request $request, string $id)
     {
         $safety = Safety::find($id);
@@ -117,7 +117,7 @@ class SafetyController extends Controller
 
     }
 
-    
+
     public function destroy(Request $request)
     {
 
@@ -141,6 +141,6 @@ class SafetyController extends Controller
             "flasher" => Flasher::render(),
         ]);
 
-        
+
     }
 }

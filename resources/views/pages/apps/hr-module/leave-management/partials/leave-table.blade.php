@@ -1,6 +1,6 @@
 @if ($data['periodType'] == 'monthly')
     <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
-        <thead class="h-25px">
+        <thead class="h-20px">
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
@@ -104,7 +104,7 @@
     </table>
 @elseif ($data['periodType'] == 'weekly')
     <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
-        <thead class="h-25px">
+        <thead class="h-20px">
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
@@ -298,7 +298,7 @@
     </table>
 @elseif ($data['periodType'] == 'yearly')
     <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
-        <thead class="h-25px">
+        <thead class="h-20px">
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>

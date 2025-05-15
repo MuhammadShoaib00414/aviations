@@ -36,13 +36,24 @@
     <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    @if ($CriticalAnnouncements->isNotEmpty())
-        <marquee behavior="" direction="">
-            @foreach ($CriticalAnnouncements as $announcement)
-                <span>{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} - {{ $announcement->title }} - {{ $announcement->announcement }} | </span>
-            @endforeach
-        </marquee>
-    @endif
+@if ($CriticalAnnouncements->isNotEmpty())
+    <marquee class="text-dark bg-warning py-3"
+        behavior="scroll"
+        direction="left"
+        onmouseover="this.stop();"
+        onmouseout="this.start();"
+    >
+        @foreach ($CriticalAnnouncements as $announcement)
+            <span>
+                {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} -
+                {{ $announcement->title }} -
+                {{ $announcement->announcement }}
+            </span>
+            <div class="w-150px d-inline-block"></div>
+        @endforeach
+    </marquee>
+@endif
+
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
@@ -446,7 +457,7 @@
                                 @endif
 
                             </div>
-                            <div class="d-flex flex-column w-xxl-225px w-lg-200px ms-xxl-4 ms-lg-2">
+                            <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
                                 <div class="d-flex">
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                         class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
@@ -1529,7 +1540,7 @@
                             Clock In
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>

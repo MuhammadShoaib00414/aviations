@@ -677,7 +677,7 @@
                                             <div class="data-table table-responsive align-top">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-top mb-0">
-                                                    <thead>
+                                                    <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
                                                                 No</th>
@@ -1079,7 +1079,7 @@
                                             <div class="data-table table-responsive align-middle">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-middle mb-0">
-                                                    <thead>
+                                                    <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
                                                                 No</th>
@@ -1401,7 +1401,7 @@
                                             <div class="data-table table-responsive align-middle">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-middle mb-0">
-                                                    <thead>
+                                                    <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
                                                                 No</th>
@@ -1802,7 +1802,7 @@
                                             <div class="data-table table-responsive align-middle">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-middle mb-0">
-                                                    <thead>
+                                                   <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
                                                                 No</th>
@@ -2126,7 +2126,7 @@
                                             <div class="data-table table-responsive align-middle">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-middle mb-0">
-                                                    <thead>
+                                                    <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
                                                                 No</th>
@@ -2529,7 +2529,7 @@
                                             <div class="data-table table-responsive align-top">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-top mb-0">
-                                                    <thead>
+                                                  <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2"
                                                                 class="align-middle text-nowrap px-5">No</th>
@@ -2925,7 +2925,7 @@
                                             <div class="data-table table-responsive align-top">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-top mb-0">
-                                                    <thead>
+                                                 <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2"
                                                                 class="align-middle text-nowrap px-5">No</th>
@@ -3315,7 +3315,7 @@
                                             <div class="data-table table-responsive align-top">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-top mb-0">
-                                                    <thead>
+                                                   <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2"
                                                                 class="align-middle text-nowrap px-5">No</th>
@@ -3634,7 +3634,7 @@
                                             <div class="data-table table-responsive align-top">
                                                 <table
                                                     class="table tableStandard table-bordered border-dark align-top mb-0">
-                                                    <thead>
+                                                    <thead class="h-20px">
                                                         <tr>
                                                             <th rowspan="2"
                                                                 class="align-middle text-nowrap px-5">No</th>

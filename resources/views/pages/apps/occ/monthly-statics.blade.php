@@ -161,7 +161,7 @@
 
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table id="monthlyStaticsTable" class="table  dataTable mt-4 tableStandard">
-            <thead>
+            <thead class="h-20px">
                 <tr>
                     <th rowspan="3" class="px-4 align-middle">Date</th>
                     <th rowspan="3" class="px-4 align-middle text-nowrap">Station</th>

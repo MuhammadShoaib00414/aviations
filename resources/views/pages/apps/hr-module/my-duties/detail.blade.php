@@ -1026,9 +1026,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-footer p-3">
+                    <div class="card-footer py-3 px-5">
                         <div class="col-sm-12 mt-1 ">
-                            <div class="d-flex justify-content-end pe-6">
+                            <div class="d-flex justify-content-end">
                                 <button id="ResetButton" type="button"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                                     Reset
@@ -1053,7 +1053,7 @@
                     <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px inputTimeTitle">
 
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1151,7 +1151,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Break Time
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
