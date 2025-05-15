@@ -129,7 +129,7 @@
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
                             <button type="submit"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save
                                 <i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
@@ -161,7 +161,7 @@
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
                             <button type="submit"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1 me-0">Save
                                 Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
