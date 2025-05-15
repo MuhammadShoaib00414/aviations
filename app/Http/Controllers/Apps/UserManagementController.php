@@ -48,6 +48,73 @@ class UserManagementController extends Controller
 
     //     return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles' , 'departments'));
     // }
+    // public function userAdminList(Request $request)
+    // {
+    //     $departments = Cache::remember('departments', 60, function () {
+    //         return Department::all();
+    //     });
+
+    //     $roles = Cache::remember('roles', 60, function () {
+    //         return Role::all();
+    //     });
+
+    //     $filteredRoles = $roles->filter(function ($role) {
+    //         return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+    //     });
+
+    //     // Query employees with filters
+    //     $employees = Employee::with(['staffcompany:id,name', 'branch:id,name', 'department:id,name', 'designation:id,name', 'user:id,email,type,avatar,airport_id'])
+    //         ->when($request->employee_first_name, function ($query, $firstName) {
+    //             return $query->where('first_name', 'LIKE', "%$firstName%");
+    //         })
+    //         ->when($request->employee_last_name, function ($query, $lastName) {
+    //             return $query->where('last_name', 'LIKE', "%$lastName%");
+    //         })
+    //         ->when($request->department, function ($query, $department) {
+    //             return $query->where('department_id', $department);
+    //         })
+    //         ->when($request->employee_role, function ($query, $roleId) use ($roles) {
+    //             $role = $roles->firstWhere('id', $roleId);
+    //             if ($role) {
+    //                 return $query->whereHas('user', function ($userQuery) use ($role) {
+    //                     $userQuery->where('type', $role->name);
+    //                 });
+    //             }
+    //         })
+    //         ->select([
+    //             'hrm_employees.id',
+    //             'hrm_employees.first_name',
+    //             'hrm_employees.last_name',
+    //             'hrm_employees.gender',
+    //             'hrm_employees.department_id',
+    //             'hrm_employees.branch_id',
+    //             'hrm_employees.designation_id',
+    //             'hrm_employees.company_id',
+    //             'hrm_employees.user_id' ,
+    //             'hrm_employees.is_active',
+
+    //         ])
+    //         ->get();
+
+    //     foreach ($employees as $employee) {
+    //         // Default image logic based on avatar or gender
+    //         if (isset($employee->user) && !empty($employee->user->avatar)) {
+    //             $employee->profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+    //         } else {
+    //             if ($employee->gender === 'Male') {
+    //                 $employee->profileImage = asset('uploads/avatar/male.jpg');
+    //             } elseif ($employee->gender === 'Female') {
+    //                 $employee->profileImage = asset('uploads/avatar/female.jpg');
+    //             } else {
+    //                 $employee->profileImage = asset('uploads/avatar/male.jpg'); // Default image
+    //             }
+    //         }
+    //     }
+
+
+    //     return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles', 'departments'));
+    // }
+
     public function userAdminList(Request $request)
     {
         $departments = Cache::remember('departments', 60, function () {
@@ -63,7 +130,7 @@ class UserManagementController extends Controller
         });
 
         // Query employees with filters
-        $employees = Employee::with(['staffcompany:id,name', 'branch:id,name', 'department:id,name', 'designation:id,name', 'user:id,email,type,avatar,airport_id'])
+        $employees = Employee::with(['staffcompany', 'branch', 'department', 'designation', 'user'])
             ->when($request->employee_first_name, function ($query, $firstName) {
                 return $query->where('first_name', 'LIKE', "%$firstName%");
             })
@@ -81,21 +148,8 @@ class UserManagementController extends Controller
                     });
                 }
             })
-            ->select([
-                'hrm_employees.id',
-                'hrm_employees.first_name',
-                'hrm_employees.last_name',
-                'hrm_employees.gender',
-                'hrm_employees.department_id',
-                'hrm_employees.branch_id',
-                'hrm_employees.designation_id',
-                'hrm_employees.company_id',
-                'hrm_employees.user_id' ,
-                'hrm_employees.is_active',
-
-            ])
+            ->select('hrm_employees.*') // Select only necessary columns
             ->get();
-
         foreach ($employees as $employee) {
             // Default image logic based on avatar or gender
             if (isset($employee->user) && !empty($employee->user->avatar)) {

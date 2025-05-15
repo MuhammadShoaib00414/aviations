@@ -3,11 +3,11 @@
         Library Settings
     @endsection
     <style>
-        #kt_table_airline_library thead{
+        #kt_table_airline_library thead {
             position: sticky !important;
-                top: 5.3rem;
-                z-index: 89;
-                left: 0;
+            top: 5.3rem;
+            z-index: 89;
+            left: 0;
         }
     </style>
     <div id="flash-message-container">
@@ -27,7 +27,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
-                    {{$logo->company_name}}
+                    {{ $logo->company_name }}
                 </a>
             </li>
         @endcan
@@ -266,8 +266,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Create Folder
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -331,8 +332,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Upload Library
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -536,7 +538,9 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    order: [[9, 'desc']],
+                    order: [
+                        [9, 'desc']
+                    ],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "GSRM-Library",
@@ -687,8 +691,11 @@
                             @can('Attach')
                                 render: function(data, type, row, meta) {
                                     if (data === null) {
-                                        return '<button class="blueBtn h-25px rounded" data-id="' + row.id +
-                                            '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
+                                        return '<button class="uploadBtn w-90px rounded" data-id="' +
+                                            row.id +
+                                            `" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+</svg>Upload</button>`;
                                     } else {
                                         var viewUrl =
                                             '{{ route('admin.documents.show', ':libraryId') }}';
@@ -698,13 +705,17 @@
 
                                         return '<div class="btn-group" role="group">' +
                                             '<a href="' + viewUrl +
-                                            '" target="_blank" class="rounded-start blueBtn px-2 w-65px h-25px" style="line-height:2">View</a>' +
-                                            '<button class="downloadBtn greenBtn px-2 w-65px h-25px" data-document="' +
-                                            downloadUrl + '">Download</button>' +
-                                            '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
+                                            '" target="_blank" class="rounded-start blueBtn px-2 w-65px" style="line-height:2">View</a>' +
+                                            '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
+                                            downloadUrl + '">' +
+                                            '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +
+                                            '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />' +
+                                            '</svg>Download</button>' +
+                                            '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
                                             ')">Delete</button>' +
                                             '</div>';
+
                                     }
                                 }
                             @endcan
@@ -917,7 +928,9 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
-                order: [[1, 'asc']],
+                order: [
+                    [1, 'asc']
+                ],
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Airline-Library",
@@ -1004,13 +1017,13 @@
 
                 ],
                 drawCallback: function(settings) {
-                        var api = this.api();
-                        api.column(0, {
-                            page: 'current'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    },
+                    var api = this.api();
+                    api.column(0, {
+                        page: 'current'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                },
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {
@@ -1035,14 +1048,14 @@
                 LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
             });
 
-            $('#kt_table_airline_library').on('draw.dt', function () {
+            $('#kt_table_airline_library').on('draw.dt', function() {
                 $('[data-bs-toggle="tooltip"]').tooltip();
             });
 
 
 
             // Download Document
-            $(document).on('click', '.downloadBtn', function() {
+            $(document).on('click', '.downloadBtns', function() {
                 var fileUrl = $(this).data('document');
                 var link = document.createElement('a');
                 link.href = fileUrl;
