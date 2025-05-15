@@ -30,7 +30,7 @@
                             <th class="align-middle px-5">DOI</th>
                             <th class="align-middle px-5">DEX</th>
                             <th class="align-middle px-5">Document</th>
-                            <th class="align-middle px-5">Upload</th>
+                            {{-- <th class="align-middle px-5">Upload</th> --}}
                             <th class="align-middle px-5">Created</th>
                             <th class="align-middle px-5">Updated</th>
                             <th class="align-middle px-5">History</th>
@@ -184,19 +184,6 @@
                     },
 
                     {
-                        data: 'remove',
-                        name: 'remove',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            return data ?
-                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
-                                '';
-                        }
-                    },
-
-
-                    {
                         data: 'actions',
                         name: 'actions',
                         orderable: false,
@@ -205,20 +192,24 @@
                             if (data) {
                                 return `
                                     <div class="btn-group btn-group-sx" role="group">
-                                        <button class="editBtn rounded-start" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
-                                        <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
-                                        <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
+                                        <button class="blueBtn w-65px rounded-start" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
+                                        <button onclick="downloadDocument('/uploads/attach-license-document/${data}')"class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>Download</button>
+                                        <button class="removeBtn w-65px rounded-end" onclick="removeDocument(${row.remove})">Remove</button>
 <!--                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>-->
                                     </div>
                                 `;
                             }
-                            return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
+                            return `<button class="uploadBtn w-90px rounded" onclick="triggerFileUpload(${row.remove})"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+</svg>Upload</button>`;
                         }
                     },
-                    {
-                        data: 'document',
-                        name: 'document'
-                    },
+                    // {
+                    //     data: 'document',
+                    //     name: 'document'
+                    // },
                     {
                         data: 'created_at',
                         name: 'created_at'
@@ -227,7 +218,7 @@
                         data: 'updated_at',
                         name: 'updated_at'
                     },
-                    {
+                                        {
                         data: 'history',
                         name: 'history',
                         render: function(data, type, row) {
@@ -240,6 +231,17 @@
                         render: function(data, type, row) {
                             let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
                             return `<button class="${statusClass} rounded">${data}</button>`;
+                        }
+                    },
+                    {
+                        data: 'remove',
+                        name: 'remove',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            return data ?
+                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
+                                '';
                         }
                     }
                 ]

@@ -1268,7 +1268,7 @@ class FlightWatchController extends Controller
                     'flight_id'         => $schedule->id,
                     'notes'             => ($schedule->flight?->status == "Cancelled")?"Cancelled":"",
                     'logo'              => $airline_picture,
-                    'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
+                    'ac_registration'   => '<div class="w-100px d-flex justify-content-between"><div>'.$aircraft_regisration . '</div><div> ' . $aircraft_type_icao .'</div></div>',
                     'fltflt_no'         => '<a href="/flight-tracker-history/' . $schedule->flight_id . '" target="_blank">' . $flight_info . '</a>',
                     'adep'              => $departureAirport,
                     'ades'              => $arrivalAirport,
