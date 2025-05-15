@@ -157,7 +157,7 @@
                             <th colspan="4" class="text-center align-middle text-nowrap px-5">Accountability</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Status</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                            <th colspan="4" class="text-center align-middle text-nowrap px-5">Assigned to</th>
+                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Assigned to</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Assignment Date</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Review Date </th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
@@ -169,8 +169,8 @@
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Employee</th>
                             <th class="text-center align-middle text-nowrap px-5">Document</th>
-                            <th class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Position</th>
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th class="text-center align-middle text-nowrap px-5">Position</th> --}}
                             <th class="text-center align-middle text-nowrap px-5">Employee</th>
                             <th class="text-center align-middle text-nowrap px-5">Document</th>
                         </tr>
@@ -225,7 +225,7 @@
                     <thead class="h-20px">
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
-                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment ID</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment Name</th>
 
                             <th class="text-center align-middle text-nowrap px-5" colspan="12">Equipment
                                 Identification
@@ -241,9 +241,9 @@
 
                         </tr>
                         <tr>
+                            <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
                             <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Model</th>
                             <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
                             <th class="text-center align-middle text-nowrap px-5">Registration Number</th>
@@ -410,7 +410,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <div class="d-flex align-items-center">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="addAssetEditModalTitle">
                             Add New Asset
                         </h5>
                     </div>
@@ -540,11 +540,15 @@
                                 <label class="w-250px">Authorised By</label>
                                 <div class="input-group">
 
-                                    <select autocomplete="off" class="input rounded h-25px auth"
-                                        name="authorised_by">
+                                    <select autocomplete="off" class="input rounded h-25px auth" name="authorised_by"
+                                        id="AssetAuthorisedBy">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -553,10 +557,15 @@
                                 <label class="w-250px">Ordered By</label>
                                 <div class="input-group">
 
-                                    <select autocomplete="off" class="input rounded h-25px order" name="order_by">
+                                    <select autocomplete="off" class="input rounded h-25px order" id="AssetOrderBy"
+                                        name="order_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -566,10 +575,15 @@
                                 <label class="w-250px">Received By</label>
                                 <div class="input-group">
 
-                                    <select autocomplete="off" class="input rounded h-25px recive" name="receive_by">
+                                    <select autocomplete="off" class="input rounded h-25px recive"
+                                        id="AssetReceiveBy" name="receive_by">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -737,7 +751,11 @@
                                                 name="authorised_by" id="authselect2">
                                                 <option value="" selected disabled>Select Staff</option>
                                                 @foreach ($employee as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                    <option value="{{ $item->id }}"
+                                                        data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                        data-name="{{ $item->name }}">
+                                                        {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -751,7 +769,11 @@
                                                 id="orderselect2">
                                                 <option value="" selected disabled>Select Staff</option>
                                                 @foreach ($employee as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                    <option value="{{ $item->id }}"
+                                                        data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                        data-name="{{ $item->name }}">
+                                                        {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -766,7 +788,11 @@
                                                 id="reciveselect2">
                                                 <option value="" selected disabled>Select Staff</option>
                                                 @foreach ($employee as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                    <option value="{{ $item->id }}"
+                                                        data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                        data-name="{{ $item->name }}">
+                                                        {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -840,9 +866,19 @@
                                             <div class="col-sm-12 d-flex mt-4">
                                                 <label class="w-250px">Asset Life Span</label>
                                                 <div class="input-group">
-                                                    <input type="text" autocomplete="off"
+                                                    <select class="input rounded h-25px" name="asset_life_span"
+                                                        id="asset_life_span">
+                                                        <option value="" selected disabled>Select Life Span
+                                                        </option>
+                                                        <option value="1">1 Year</option>
+                                                        <option value="2">2 Years</option>
+                                                        <option value="3">3 Years</option>
+                                                        <option value="4">4 Years</option>
+                                                        <option value="5">5 Years</option>
+                                                    </select>
+                                                    {{-- <input type="text" autocomplete="off"
                                                         class="AssetLifeSpan  input rounded" value=""
-                                                        name="asset_life_span" id="asset_life_span">
+                                                        name="asset_life_span" id="asset_life_span"> --}}
                                                 </div>
                                             </div>
                                         </div>
@@ -932,7 +968,7 @@
                                         value="" name="return_attachment">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            {{-- <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Department Returned to</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px dep" name="department_id"
@@ -957,7 +993,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Employee Returned To</label>
                                 <div class="input-group">
@@ -966,7 +1002,10 @@
                                         <option value="" selected disabled>Select employee</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}"
-                                                data-position="{{ $item->designation_id }}">{{ $item->name }}
+                                                data-position="{{ $item->designation_id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -1121,7 +1160,7 @@
                                         value="" name="attachmentD">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            {{-- <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" id="department_id"
@@ -1136,9 +1175,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Position</label>
                                 <div class="input-group">
-                                    {{-- <select autocomplete="off" class="input rounded h-25px" id="position_id" name="position_id" disabled>
-                                        <option value="" selected disabled>Select Position</option>
-                                    </select> --}}
+                                    
                                     <select autocomplete="off" class="input rounded h-25px" id="position_id"
                                         name="position_id">
                                         <option value="" selected disabled>Select Postion</option>
@@ -1149,7 +1186,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Accountable (Staff)</label>
                                 <div class="input-group">
@@ -1162,7 +1199,10 @@
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}"
-                                                data-position="{{ $item->designation_id }}">{{ $item->name }}
+                                                data-position="{{ $item->designation_id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -1196,11 +1236,16 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Employee</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" id="employee_id"
-                                        name="employee_id" value="">
-                                        <option value="" selected disabled>Select Employee</option>
+                                    <select autocomplete="off" class="input rounded h-25px"
+                                        id="AssetAssigEmployeeId" name="employee_id[]"
+                                        data-placeholder="Select Employee" data-close-on-select="false"
+                                        data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($employee as $item)
-                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            <option data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}" value="{{ $item->id }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1312,7 +1357,10 @@
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}"
-                                                data-position="{{ $item->designation_id }}">{{ $item->name }}
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}"
+                                                data-position="{{ $item->designation_id }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -1398,8 +1446,10 @@
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}"
                                                 data-position="{{ $item->designation_id }}"
-                                                data-department="{{ $item->department_id }}">
-                                                {{ $item->name }}</option>
+                                                data-department="{{ $item->department_id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
                                         @endforeach
                                     </select>
                                     {{-- <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
@@ -1679,26 +1729,62 @@
     @push('scripts')
         {{-- Equipment Js Code Here --}}
         <script>
+            function ApplyEmployeeSelect2WithAirportCode(element, dropDownParent, placeholder) {
+
+                $(element).select2({
+                    dropdownParent: $(dropDownParent),
+                    placeholder: placeholder,
+                    allowClear: true,
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const name = $(option.element).data('name');
+
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 30px 5px 200px 5px 2fr; gap: 4px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+
+                </div>`
+                    );
+                }
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const name = $(option.element).data('name');
+
+
+                    return `${iata} | ${name}`;
+                }
+            }
             $(document).ready(function() {
                 $(".location").select2({
                     dropdownParent: $("#addNewAsset"),
                 });
-                $(".auth").select2({
-                    dropdownParent: $("#addNewAsset")
-                });
-                $(".order").select2({
-                    dropdownParent: $("#addNewAsset")
-                });
-                $(".recive").select2({
-                    dropdownParent: $("#addNewAsset")
-                });
+                // $(".auth").select2({
+                //     dropdownParent: $("#addNewAsset")
+                // });
+                // $(".order").select2({
+                //     dropdownParent: $("#addNewAsset")
+                // });
+                // $(".recive").select2({
+                //     dropdownParent: $("#addNewAsset")
+                // });
                 $("#asset_location").select2({
                     dropdownParent: $("#allocateEquipmentStaff")
                 });
 
-                applySelect2WithEllipsis(".auth", "#addNewAsset", 30);
-                applySelect2WithEllipsis(".order", "#addNewAsset", 30);
-                applySelect2WithEllipsis(".recive", "#addNewAsset", 30);
+                ApplyEmployeeSelect2WithAirportCode(".auth", "#addNewAsset", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode(".order", "#addNewAsset", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode(".recive", "#addNewAsset", "Select Staff");
 
 
 
@@ -1734,11 +1820,12 @@
                     allowClear: true,
                 });
 
-                $('#acc_staff').select2({
-                    dropdownParent: $('#allocateEquipmentStaff'),
-                    placeholder: "Select Employee",
-                    allowClear: true,
-                });
+                ApplyEmployeeSelect2WithAirportCode('#acc_staff', '#allocateEquipmentStaff', "Select Employee");
+                // $('#acc_staff').select2({
+                //     dropdownParent: $('#allocateEquipmentStaff'),
+                //     placeholder: "Select Employee",
+                //     allowClear: true,
+                // });
 
                 $('#acc_position').select2({
                     dropdownParent: $('#allocateEquipmentStaff'),
@@ -1828,9 +1915,10 @@
                     });
                 }
 
-                InitializeMultiSelect('#Assemployeeid')
+
                 InitializeMultiSelect('#Asspositionid')
                 InitializeMultiSelect('#Assdepartmentid')
+
 
 
 
@@ -1889,78 +1977,83 @@
                     placeholder: "Select Position",
                     allowClear: true,
                 });
-                $('#e_id').select2({
-                    dropdownParent: $("#UnassignStaff"),
-                    placeholder: "Select Employee",
-                    allowClear: true,
-                });
+
+                ApplyEmployeeSelect2WithAirportCode('#e_id', "#UnassignStaff", "Select Employee")
+                // $('#e_id').select2({
+                //     dropdownParent: $("#UnassignStaff"),
+                //     placeholder: "Select Employee",
+                //     allowClear: true,
+                // });
 
 
 
-                const allPositions = $('#p_id option').clone();
-                const allEmployees = $('#e_id option').clone();
+                // const allPositions = $('#p_id option').clone();
+                // const allEmployees = $('#e_id option').clone();
 
 
-                $('#d_id').on('change', function() {
-                    const departmentId = $(this).val();
+                // $('#d_id').on('change', function() {
+                //     const departmentId = $(this).val();
 
-                    const filteredPositions = allPositions.filter(function() {
-                        return $(this).data('department') == departmentId || $(this).val() === "";
-                    });
-
-
-                    $('#p_id')
-                        .html(filteredPositions)
-                        .val("")
-                        .trigger('change');
-
-                    $('#e_id')
-                        .html('<option value="" selected disabled>Select Employee</option>')
-                        .val("")
-                        .trigger('change')
-                        .prop('disabled', true);
-                });
+                //     const filteredPositions = allPositions.filter(function() {
+                //         return $(this).data('department') == departmentId || $(this).val() === "";
+                //     });
 
 
-                $('#p_id').on('change', function() {
-                    const positionId = $(this).val();
+                //     $('#p_id')
+                //         .html(filteredPositions)
+                //         .val("")
+                //         .trigger('change');
 
-                    const filteredEmployees = allEmployees.filter(function() {
-                        return $(this).data('position') == positionId || $(this).val() === "";
-                    });
+                //     $('#e_id')
+                //         .html('<option value="" selected disabled>Select Employee</option>')
+                //         .val("")
+                //         .trigger('change')
+                //         .prop('disabled', true);
+                // });
 
 
-                    $('#e_id')
-                        .html(filteredEmployees)
-                        .val("")
-                        .trigger('change')
-                        .prop('disabled', false);
-                });
+                // $('#p_id').on('change', function() {
+                //     const positionId = $(this).val();
+
+                //     const filteredEmployees = allEmployees.filter(function() {
+                //         return $(this).data('position') == positionId || $(this).val() === "";
+                //     });
+
+
+                //     $('#e_id')
+                //         .html(filteredEmployees)
+                //         .val("")
+                //         .trigger('change')
+                //         .prop('disabled', false);
+                // });
             });
 
             $(document).ready(function() {
-                $('#authselect2').select2({
-                    dropdownParent: $('#addNewEquipment'),
-                    allowClear: true
-                });
+                // $('#authselect2').select2({
+                //     dropdownParent: $('#addNewEquipment'),
+                //     allowClear: true
+                // });
 
-                $('#orderselect2').select2({
-                    dropdownParent: $('#addNewEquipment'),
-                    allowClear: true
-                });
+                // $('#orderselect2').select2({
+                //     dropdownParent: $('#addNewEquipment'),
+                //     allowClear: true
+                // });
 
-                $('#reciveselect2').select2({
-                    dropdownParent: $('#addNewEquipment'),
-                    allowClear: true
-                });
+                // $('#reciveselect2').select2({
+                //     dropdownParent: $('#addNewEquipment'),
+                //     allowClear: true
+                // });
 
-                applySelect2WithEllipsis("#authselect2", "#addNewEquipment", 20);
-                applySelect2WithEllipsis("#orderselect2", "#addNewEquipment", 20);
-                applySelect2WithEllipsis("#reciveselect2", "#addNewEquipment", 20);
+                ApplyEmployeeSelect2WithAirportCode("#authselect2", "#addNewEquipment", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode("#orderselect2", "#addNewEquipment", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode("#reciveselect2", "#addNewEquipment", "Select Staff");
             });
 
 
             $(document).ready(function() {
+
+
+
 
                 $('#department_id').select2({
                     dropdownParent: $('#allocateStaff'),
@@ -1972,51 +2065,52 @@
                     placeholder: "Select Position",
                     allowClear: true,
                 });
-                $('#staff_id').select2({
-                    dropdownParent: $('#allocateStaff'),
-                    placeholder: "Select staff",
-                    allowClear: true,
-                });
+                ApplyEmployeeSelect2WithAirportCode('#staff_id', '#allocateStaff', 'Select Employee');
+                // $('#staff_id').select2({
+                //     dropdownParent: $('#allocateStaff'),
+                //     placeholder: "Select staff",
+                //     allowClear: true,
+                // });
                 $('#employee_id').select2({
                     dropdownParent: $('#allocateStaff'),
                     placeholder: "Select Employee",
                     allowClear: true,
                 });
 
-                const allPositions = $('#position_id option').clone();
-                const allEmployees = $('#staff_id option').clone();
+                // const allPositions = $('#position_id option').clone();
+                // const allEmployees = $('#staff_id option').clone();
 
-                $('#department_id').on('change', function() {
-                    const departmentId = $(this).val();
+                // $('#department_id').on('change', function() {
+                //     const departmentId = $(this).val();
 
-                    const filteredPositions = allPositions.filter(function() {
-                        return $(this).data('department') == departmentId || $(this).val() === "";
-                    });
+                //     const filteredPositions = allPositions.filter(function() {
+                //         return $(this).data('department') == departmentId || $(this).val() === "";
+                //     });
 
-                    $('#position_id')
-                        .html(filteredPositions)
-                        .val("")
-                        .trigger('change');
+                //     $('#position_id')
+                //         .html(filteredPositions)
+                //         .val("")
+                //         .trigger('change');
 
-                    $('#staff_id')
-                        .html('<option value="" selected disabled>Select Employee</option>')
-                        .val("")
-                        .trigger('change')
-                        .prop('disabled', true);
-                });
+                //     $('#staff_id')
+                //         .html('<option value="" selected disabled>Select Employee</option>')
+                //         .val("")
+                //         .trigger('change')
+                //         .prop('disabled', true);
+                // });
 
-                $('#position_id').on('change', function() {
-                    const positionId = $(this).val();
-                    const filteredEmployees = allEmployees.filter(function() {
-                        return $(this).data('position') == positionId || $(this).val() === "";
-                    });
+                // $('#position_id').on('change', function() {
+                //     const positionId = $(this).val();
+                //     const filteredEmployees = allEmployees.filter(function() {
+                //         return $(this).data('position') == positionId || $(this).val() === "";
+                //     });
 
-                    $('#staff_id')
-                        .html(filteredEmployees)
-                        .val("")
-                        .trigger('change')
-                        .prop('disabled', false);
-                });
+                //     $('#staff_id')
+                //         .html(filteredEmployees)
+                //         .val("")
+                //         .trigger('change')
+                //         .prop('disabled', false);
+                // });
             });
 
             $(document).ready(function() {
@@ -2047,9 +2141,11 @@
 
                     }
                 });
-                $('#assignToStaff').on('click', function() {
-                    $('#BackBtnassign').addClass('d-none');
+
+                $(document).on('click', '#assignToStaff', function() {
+                    $('#assignAssetForm #BackBtnassign').removeClass('d-flex').addClass('d-none');
                 });
+
                 $('#addAssetType').on('click', function() {
                     $('#typeBackBtn').addClass('d-none');
                 });
@@ -2083,28 +2179,35 @@
                 //     // $('#addNewAsset').addClass('d-none');
                 //     // $('#typeBackBtn').removeClass('d-none');
                 // });
+
+                $('#asset_life_span').select2({
+                    dropdownParent: $('#addNewEquipment'),
+
+                });
             });
 
 
-            // Asset Life Span DateTime Here
+            // Asset Life Span Select 2 Here
 
-            $(".AssetLifeSpan").datetimepicker({
-                format: 'Y',
-                timepicker: false,
-                datepicker: true,
-                closeOnDateSelect: true,
-                step: 5,
-                startView: 'year',
-                minView: 'year',
-                todayButton: false,
-                minDate: new Date(),
-                onChangeMonth: function() {
-                    return false;
-                },
-                onChangeYear: function() {
-                    return false;
-                }
-            });
+
+
+            // $(".AssetLifeSpan").datetimepicker({
+            //     format: 'Y',
+            //     timepicker: false,
+            //     datepicker: true,
+            //     closeOnDateSelect: true,
+            //     step: 5,
+            //     startView: 'year',
+            //     minView: 'year',
+            //     todayButton: false,
+            //     minDate: new Date(),
+            //     onChangeMonth: function() {
+            //         return false;
+            //     },
+            //     onChangeYear: function() {
+            //         return false;
+            //     }
+            // });
 
 
 
@@ -2152,6 +2255,17 @@
                         }
                     });
                 }
+            });
+
+            $('#uploadEquipmentAccDocument').on('hidden.bs.modal', function() {
+                $('#uploadEquipmentAccDocumentForm')[0].reset();
+                $("#EquipAccModalTitle").html("Upload Document");
+            });
+            $('#EQuploadDocumentModal').on('hidden.bs.modal', function() {
+                $('#uploadDocumentFormEQ')[0].reset();
+            });
+            $('#editDocumentModalEQ').on('hidden.bs.modal', function() {
+                $('#editDocumentFormEQ')[0].reset();
             });
 
             // Upload Eqipment Acc Document
@@ -2337,6 +2451,11 @@
                             }
                         },
                         {
+                            data: 'equipment_name',
+                            name: 'equipment_name',
+                            defaultContent: 'N/A'
+                        },
+                        {
                             data: 'equipment_id',
                             name: 'equipment_id',
                             defaultContent: 'N/A'
@@ -2349,11 +2468,6 @@
                         {
                             data: 'company_name',
                             name: 'company_name',
-                            defaultContent: 'N/A'
-                        },
-                        {
-                            data: 'equipment_name',
-                            name: 'equipment_name',
                             defaultContent: 'N/A'
                         },
                         {
@@ -2694,6 +2808,90 @@
                     });
                 });
 
+                function EquipInitializeMultiSelect(element) {
+                    $(`${element}`).select2({
+                        dropdownAutoWidth: true,
+                        dropdownParent: $('#allocateEquipmentStaff'),
+                        templateResult: formatOption,
+                        templateSelection: formatSelection,
+                        closeOnSelect: false,
+                    })
+
+                    function formatOption(option) {
+                        if (!option.id) {
+                            return option.text;
+                        }
+                        if (option.text === "Select All") {
+                            return $('<div class="airport-option">Select All</div>');
+                        } else {
+                            return $(
+                                '<div class="airport-option">' +
+                                '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                                '</span> | ' +
+                                '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
+                                '</div>'
+                            );
+                        }
+                    }
+
+
+                    function formatSelection(option) {
+                        if (!option.id) {
+                            return option.text;
+                        }
+                        if (option.text === "Select All") {
+                            return "Select All";
+                        } else {
+                            return option.element.dataset.iata + ' | ' + option.element.dataset.name;
+                        }
+                    }
+
+                    $(`${element}`).on('select2:select', function(e) {
+                        const selectedValue = e.params.data.id;
+                        const $select = $(this);
+                        if (selectedValue === "select-all") {
+
+                            $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                                'selected',
+                                true);
+                            $select.trigger('change');
+                            $select.select2("close");
+                        }
+                    });
+
+                    $(`${element}`).on('change', function() {
+                        const $select = $(this);
+                        const allOptions = $select.find('option:not([value="select-all"])');
+                        const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                            .length;
+                        const allSelected = selectedOptions === allOptions.length;
+
+                        if (allSelected) {
+                            $select.find('option[value="select-all"]').prop('selected', true).text(
+                                "Select All");
+                        } else {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
+
+                        const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                        if (anyOptionUnselected) {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
+
+                        if (selectedOptions > 0) {
+                            $select.next('span.select2').find('ul').html(
+                                `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                            );
+                        } else {
+                            $select.next('span.select2').find('ul').html('');
+                        }
+                    });
+                }
+
+                EquipInitializeMultiSelect('#Assemployeeid')
                 $('#BackBtn').click(function() {
                     let savedData = sessionStorage.getItem('equipFormData');
 
@@ -2979,6 +3177,105 @@
                     });
                 });
             });
+
+
+            $('#uploadDocumentModal').on('hidden.bs.modal', function() {
+                $('#uploadDocumentForm')[0].reset();
+            })
+            $('#editDocumentModal').on('hidden.bs.modal', function() {
+                $('#editDocumentForm')[0].reset();
+            })
+            $('#uploadDocumentModalE').on('hidden.bs.modal', function() {
+                $('#uploadDocumentFormE')[0].reset();
+            })
+            $('#editDocumentModalE').on('hidden.bs.modal', function() {
+                $('#editDocumentFormE')[0].reset();
+            })
+
+            function AssetInitializeMultiSelect(element) {
+                $(`${element}`).select2({
+                    dropdownAutoWidth: true,
+                    dropdownParent: $('#allocateStaff'),
+                    templateResult: formatOption,
+                    templateSelection: formatSelection,
+                    closeOnSelect: false,
+                })
+
+                function formatOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return $('<div class="airport-option">Select All</div>');
+                    } else {
+                        return $(
+                            '<div class="airport-option">' +
+                            '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
+                            '</div>'
+                        );
+                    }
+                }
+
+
+                function formatSelection(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    if (option.text === "Select All") {
+                        return "Select All";
+                    } else {
+                        return option.element.dataset.iata + ' | ' + option.element.dataset.name;
+                    }
+                }
+
+                $(`${element}`).on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                            'selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $(`${element}`).on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                        .length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text(
+                            "Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+            }
+
+            AssetInitializeMultiSelect('#AssetAssigEmployeeId');
             // Grab Horizontally Scroll Function Here
             function enableHorizontalScrollOnDrag($wrapper) {
                 let isDragging = false;
@@ -3013,8 +3310,10 @@
                     try {
                         let assetData = JSON.parse(savedData);
                         console.log(assetData);
+                        $('#addAssetEditModalTitle').text('Add New Asset');
 
                         $('#assetTypeDropdown').val(assetData.asset_type);
+                        $('#asset_id').val(assetData.asset_id);
                         $('#asset_name').val(assetData.asset_name);
                         $('#brand').val(assetData.brand);
                         $('#model').val(assetData.model);
@@ -3073,7 +3372,7 @@
 
 
             $('#addNewAsset').on('hidden.bs.modal', function() {
-                $('#addEditModalTitle').text('Add New Asset');
+                $('#addAssetEditModalTitle').text('Add New Asset');
                 $('#addasset')[0].reset();
                 $('#asset_id').val('');
                 $('.order').val('').trigger('change');
@@ -3081,23 +3380,11 @@
                 $('.auth').val('').trigger('change');
                 $('.recive').val('').trigger('change');
                 $('.text-danger').text('');
-                $("#btnSubmit").removeClass("disabled").removeAttr("disabled");
-                $(".nextButtonasset").addClass("disabled").attr("disabled", true);
-
-            });
-            $('#addNewAsset').on('show.bs.modal', function() {
-                $('#addEditModalTitle').text('Add New Asset');
-                $('#addasset')[0].reset();
-                $('#asset_id').val('');
-                $('.order').val('').trigger('change');
-                $('.location').val('').trigger('change');
-                $('.auth').val('').trigger('change');
-                $('.recive').val('').trigger('change');
-                $('.text-danger').text('');
-                $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
                 $("#btnSubmit").addClass("disabled").attr("disabled", true);
+                $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
 
             });
+
             $('#allocateStaff').on('hidden.bs.modal', function() {
                 $('#BackBtnassign').removeClass('d-none');
                 $('#assignAssetForm')[0].reset();
@@ -3126,12 +3413,14 @@
 
             $('#nextAssetButton').click(function() {
                 let savedData = sessionStorage.getItem('assignAssetData');
+                console.log('savedata', savedData);
 
                 if (savedData) {
                     try {
                         let assetData = JSON.parse(savedData);
                         console.log('assetdata', assetData);
-                        $('#employee_id').val(assetData.employee_id).trigger('change');
+                        let AssetAssigEmpId = JSON.parse(assetData.employee_id);
+                        $('#AssetAssigEmployeeId').val(AssetAssigEmpId).trigger('change');
                         $('#department_id').val(assetData.department_id).trigger('change');
                         $('#position_id').val(assetData.position_id).trigger('change');
                         $('#staff_id').val(assetData.staff_id).trigger('change');
@@ -3346,16 +3635,16 @@
                             name: 'assigned_by',
                             defaultContent: 'N/A'
                         },
-                        {
-                            data: 'department',
-                            name: 'department',
-                            defaultContent: 'N/A'
-                        },
-                        {
-                            data: 'position',
-                            name: 'position',
-                            defaultContent: 'N/A'
-                        },
+                        // {
+                        //     data: 'department',
+                        //     name: 'department',
+                        //     defaultContent: 'N/A'
+                        // },
+                        // {
+                        //     data: 'position',
+                        //     name: 'position',
+                        //     defaultContent: 'N/A'
+                        // },
                         {
                             data: 'employee',
                             name: 'employee',
@@ -3439,7 +3728,8 @@
             });
 
             function loadAssetData(storedAssetId) {
-                $('#addEditModalTitle').text('Edit Asset');
+                $('#addAssetEditModalTitle').text('Edit Asset');
+
 
                 $.ajax({
                     url: `/assets/${storedAssetId}`,
@@ -3448,7 +3738,7 @@
                         console.log('resposne', response)
                         $('#assetId').val(response.id);
                         $('select[name="asset_type"]').val(response.asset_type).trigger('change');
-                        $('input[name="asset"]').val(response.asset_id);
+                        $('input[name="asset"]').val(response.asset);
                         $('input[name="asset_name"]').val(response.asset_name);
                         $('input[name="brand"]').val(response.brand);
                         $('input[name="model"]').val(response.model);
@@ -3485,7 +3775,7 @@
                 sessionStorage.setItem('tempAssetId', $(this).data('id'));
 
 
-                $('#addEditModalTitle').text('Edit Asset');
+                $('#addAssetEditModalTitle').text('Edit Asset');
 
                 $.ajax({
                     url: `/assets/${assetId}`,
@@ -3591,7 +3881,10 @@
                             .trigger('change');
                         $('#allocateStaff').find('select[name="staff_id"]').val(rowData.staff_id_uni || '')
                             .trigger('change');
-                        $('#allocateStaff').find('select[name="employee_id"]').val(rowData.employee_id || '')
+                        let jsonString = JSON.stringify(rowData.employee_id);
+                        let AssetAssigEmpId = JSON.parse(jsonString);
+                        console.log('AssetAssigEmpId', AssetAssigEmpId);
+                        $('#allocateStaff').find('select[name="employee_id[]"]').val(AssetAssigEmpId || '')
                             .trigger('change');
                         $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.assignment_date ||
                             '');
@@ -3669,9 +3962,10 @@
                 $('#UnassignStaff').on('hidden.bs.modal', function() {
                     // Reset the form
                     $('#returnForm')[0].reset();
-                    $('#p_id').empty();
-                    $('#d_id').empty();
-                    $('#e_id').empty();
+                    $('#e_id').val('').trigger('change');
+                    // $('#p_id').empty();
+                    // $('#d_id').empty();
+                    // $('#e_id').empty();
                     // Clear specific fields if needed
                     $('#returnForm input[type="hidden"]').val('');
                     $('#returnForm select').prop('selectedIndex', 0);
