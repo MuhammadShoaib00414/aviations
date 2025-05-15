@@ -35,9 +35,12 @@ Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
 });
 
 Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group(function () {
-    Route::post('logout',        [AuthController::class, 'logout']);
-    Route::post('flight-comm-get-flights', [FlightCommController::class, 'getFlights']);
- });
+   Route::post('logout',        [AuthController::class, 'logout']);
+   
+   Route::prefix('flight-comm')->group(function () {
+      Route::post('all-flights', [FlightCommController::class, 'allFlights']);
+   });
+});
 
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();
