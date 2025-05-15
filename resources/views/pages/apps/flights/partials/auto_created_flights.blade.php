@@ -47,7 +47,6 @@
             <tr class="align-middle">
                 <th nowrap="nowrap" class="px-5" rowspan="2">Sel</th>
                 <th nowrap="nowrap" class="px-5" class="align-middle text-center" rowspan="2">No.</th>
-                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Flight</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Call sign</th>
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">
@@ -72,6 +71,7 @@
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
                 </th>
+                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
 
             </tr>
             <tr>
@@ -221,12 +221,7 @@
                         sortable: false,
                         class: 'fw-bold'
                     },
-                    {
-                        data: 'actions',
-                        searchable: false,
-                        sortable: false,
-                        class: 'text-start text-nowrap'
-                    },
+
                     {
                         data: 'flight',
                         class: 'text-start text-nowrap'
@@ -315,6 +310,12 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
+                      {
+                        data: 'actions',
+                        searchable: false,
+                        sortable: false,
+                        class: 'text-start text-nowrap'
+                    }
                 ],
                 drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)

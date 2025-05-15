@@ -132,18 +132,18 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightNumberTable">
             <thead class="text-center">
                 <tr>
-                    <th class="px-0 w-1">Sel</th>
-                    <th class="px-5 align-middle text-center">No.</th>
-                    <th class="px-5">Airline</th>
-                    <th class="px-5">Flight Number</th>
-                    <th class="px-5">Flight Type</th>
-                    <th class="px-5">Call Sign</th>
-                    <th class="px-5">Departure Airport</th>
-                    <th class="px-5">Arrival Airport</th>
-                    <th class="px-5">Direction</th>
-                    <th class="px-5">Duration</th>
-                    <th class="px-5">Distance (km)</th>
-                    <th class="px-5">Actions</th>
+                    <th class="px-0">Sel</th>
+                    <th class="px-5 align-middle">No.</th>
+                    <th class="px-5 align-middle">Airline</th>
+                    <th class="px-5 align-middle">Flight Number</th>
+                    <th class="px-5 align-middle">Flight Type</th>
+                    <th class="px-5 align-middle">Call Sign</th>
+                    <th class="px-5 align-middle">Departure Airport</th>
+                    <th class="px-5 align-middle">Arrival Airport</th>
+                    <th class="px-5 align-middle">Direction</th>
+                    <th class="px-5 align-middle">Duration</th>
+                    <th class="px-5 align-middle">Distance (km)</th>
+                    <th class="px-5 align-middle">Actions</th>
                 </tr>
             </thead>
         </table>

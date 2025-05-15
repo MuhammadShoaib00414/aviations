@@ -7,17 +7,22 @@
     </script>
 @endpush
 
+@php
+  $User = \App\Models\User::where('id', $employee->user_id)->select('type')->first();
+@endphp
 
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
             @can('staff-list-license-approvals-create')
-                <div class="row">
-                    <div class="col ps-8">
-                        <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
-                        </button>
+                @if($User->type == 'super admin')
+                    <div class="row">
+                        <div class="col ps-8">
+                            <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
+                            </button>
+                        </div>
                     </div>
-                </div>
+                 @endif
             @endcan
             <div class="data-table table-responsive  ">
                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable"
@@ -29,12 +34,12 @@
                             <th class="align-middle px-5">Abbr</th>
                             <th class="align-middle px-5">DOI</th>
                             <th class="align-middle px-5">DEX</th>
-                            <th class="align-middle px-5">Status</th>
                             <th class="align-middle px-5">Document</th>
-                            <th class="align-middle px-5">Upload</th>
+                            {{-- <th class="align-middle px-5">Upload</th> --}}
                             <th class="align-middle px-5">Created</th>
                             <th class="align-middle px-5">Updated</th>
                             <th class="align-middle px-5">History</th>
+                            <th class="align-middle px-5">Status</th>
                             <th class="align-middle px-5">Actions</th>
                         </tr>
                     </thead>
@@ -54,8 +59,9 @@
                                 <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                                 Attach License/Approval
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                                aria-label="Close">
+                            <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
                         </div>
@@ -130,7 +136,7 @@
                 $('#attachLicensesTable').DataTable().destroy();
             }
 
-            attachLicensesTable =  $('#attachLicensesTable').DataTable({
+            attachLicensesTable = $('#attachLicensesTable').DataTable({
                 processing: true,
                 searching: true,
                 paging: true,
@@ -147,13 +153,18 @@
                 },
                 ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
                 columns: [
-                // {
-                //     data: 'no',
-                //     name: 'no',
-                //     orderable: false,   // disables sorting
-                //     searchable: false   // disables searching
-                // },
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    // {
+                    //     data: 'no',
+                    //     name: 'no',
+                    //     orderable: false,   // disables sorting
+                    //     searchable: false   // disables searching
+                    // },
+                    {
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
                     {
                         data: 'license_name',
                         name: 'license_name',
@@ -178,14 +189,45 @@
                     },
 
                     {
-                        data: 'remove',
-                        name: 'remove',
+                        data: 'actions',
+                        name: 'actions',
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
-                            return data ?
-                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
-                                '';
+                            if (data) {
+                                return `
+                                    <div class="btn-group btn-group-sx" role="group">
+                                        <button class="blueBtn w-65px rounded-start" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
+                                        <button onclick="downloadDocument('/uploads/attach-license-document/${data}')"class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>Download</button>
+                                        <button class="removeBtn w-65px rounded-end" onclick="removeDocument(${row.remove})">Remove</button>
+<!--                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>-->
+                                    </div>
+                                `;
+                            }
+                            return `<button class="uploadBtn w-90px rounded" onclick="triggerFileUpload(${row.remove})"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+</svg>Upload</button>`;
+                        }
+                    },
+                    // {
+                    //     data: 'document',
+                    //     name: 'document'
+                    // },
+                    {
+                        data: 'created_at',
+                        name: 'created_at'
+                    },
+                    {
+                        data: 'updated_at',
+                        name: 'updated_at'
+                    },
+                                        {
+                        data: 'history',
+                        name: 'history',
+                        render: function(data, type, row) {
+                            return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
                         }
                     },
                     {
@@ -196,49 +238,21 @@
                             return `<button class="${statusClass} rounded">${data}</button>`;
                         }
                     },
-
                     {
-                        data: 'actions',
-                        name: 'actions',
+                        data: 'remove',
+                        name: 'remove',
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
-                            if (data) {
-                                return `
-                                    <div class="btn-group btn-group-sx" role="group">
-                                        <button class="editBtn rounded-start" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
-                                        <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
-                                        <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
-<!--                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>-->
-                                    </div>
-                                `;
-                            }
-                            return `<button class="greenBtn rounded" onclick="triggerFileUpload(${row.remove})">Upload</button>`;
-                        }
-                    },
-                    {
-                        data: 'document',
-                        name: 'document'
-                    },
-                    {
-                        data: 'created_at',
-                        name: 'created_at'
-                    },
-                    {
-                        data: 'updated_at',
-                        name: 'updated_at'
-                    },
-                    {
-                        data: 'history',
-                        name: 'history',
-                        render: function(data, type, row) {
-                            return `<a class="text-danger text-nowrap" href="${data}">Show History</a>`;
+                            return data ?
+                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
+                                '';
                         }
                     }
                 ]
             });
 
-    }
+        }
 
 
 
@@ -305,13 +319,13 @@
         });
 
         $(document).on('click', '#attachLicenseBtn', function() {
-                $("#attachLicenseApproval").modal("show");
+            $("#attachLicenseApproval").modal("show");
 
-                // Initialize Select2 with search enabled (default behavior)
-                $('#license').select2({
-                    dropdownParent: $(
-                        '#attachLicenseApproval') // Make sure this matches the modal's ID
-                });
+            // Initialize Select2 with search enabled (default behavior)
+            $('#license').select2({
+                dropdownParent: $(
+                    '#attachLicenseApproval') // Make sure this matches the modal's ID
+            });
         });
 
         $('#attachBtn').on('click', function(event) {
@@ -354,7 +368,7 @@
                     // location.reload();
                 },
 
-                complete: function () {
+                complete: function() {
                     $btn.prop('disabled', false).text('Attach');
                 }
 

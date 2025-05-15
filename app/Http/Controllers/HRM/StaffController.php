@@ -42,6 +42,7 @@ use App\Models\HRM\StaffBreak;
 use Illuminate\Validation\Rule;
 use App\Exports\EmployeesExport;
 use App\Imports\EmployeesImport;
+use App\Mail\NewUserAccountMail;
 use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\DB;
@@ -62,11 +63,11 @@ use App\Models\HRM\Leave as LocalLeave;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\AttachLicenseHistory;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
-use Illuminate\Support\Facades\Validator;
 
 class StaffController extends Controller
 {
@@ -1233,6 +1234,8 @@ class StaffController extends Controller
             ]
         );
         $user->save();
+        Mail::to($user->email)
+            ->queue((new NewUserAccountMail($user))->onQueue('user_email'));
         // $user->assignRole('Employee');
         // } else {
         //     return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
@@ -4273,6 +4276,7 @@ class StaffController extends Controller
 
         $staffData = Excel::toArray(new StaffImport, $request->file('file'));
 
+
         foreach ($staffData[0] as $key => $row) {
 
             if ($key == 0) {
@@ -4286,6 +4290,7 @@ class StaffController extends Controller
             if (is_numeric($row[4])) { // DOJ - Date of Joining
                 $row[4] = Date::excelToDateTimeObject($row[4])->format('Y-m-d'); // Convert to 'Y-m-d' format
             }
+
 
             $staffData[0][$key] = $row;
 

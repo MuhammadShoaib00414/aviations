@@ -63,7 +63,7 @@ $data = $query->get();
                     ->addColumn('airline_name', function ($row) {
                         $airline_name = "";
                         if (!empty($row->airline)) {
-                            $airline_name =  '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . $row->airline->iata . ' | ' . $row->airline->icao . ' | '  . $row->airline->name . '</a>';
+                            $airline_name =  '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank"><div class="d-flex"><p class="w-25px mb-0">' . $row->airline->iata . '</p> | <p class="w-35px mb-0 ps-1">' . $row->airline->icao . ' </p> | '  . $row->airline->name . '</div></a>';
                         }
                         return  $airline_name;
                     })
