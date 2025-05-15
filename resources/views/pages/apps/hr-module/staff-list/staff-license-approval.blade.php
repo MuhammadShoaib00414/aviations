@@ -7,17 +7,22 @@
     </script>
 @endpush
 
+@php
+  $User = \App\Models\User::where('id', $employee->user_id)->select('type')->first();
+@endphp
 
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
             @can('staff-list-license-approvals-create')
-                <div class="row">
-                    <div class="col ps-8">
-                        <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
-                        </button>
+                @if($User->type == 'super admin')
+                    <div class="row">
+                        <div class="col ps-8">
+                            <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
+                            </button>
+                        </div>
                     </div>
-                </div>
+                 @endif
             @endcan
             <div class="data-table table-responsive  ">
                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable"
