@@ -52,8 +52,7 @@
     @if ($flight_number->bound == 'In Bound')
         <!-- Departure Airport Dropdown -->
         <div class="col-sm-12 d-flex mt-4">
-            <label class="w-175px" for="e_departure_airport">Departure Airport
-                {{ $flight_number->departure_airport_id }}</label>
+            <label class="w-175px" for="e_departure_airport">Departure Airport</label>
             <div class="input-group">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
                     data-placeholder="Select" id="e_departure_airport" name="departure_airport" required>

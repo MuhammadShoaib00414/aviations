@@ -3,11 +3,45 @@
         Library Settings
     @endsection
     <style>
-        #kt_table_airline_library thead{
+        #kt_table_airline_library thead {
             position: sticky !important;
-                top: 5.3rem;
-                z-index: 89;
-                left: 0;
+            top: 5.3rem;
+            z-index: 89;
+            left: 0;
+        }
+
+        .csv-preview-container {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            background: white;
+        }
+
+        #csvTable {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        #csvTable th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        #csvTable tr:hover td {
+            background-color: #f8f9fa !important;
+        }
+
+        #csvTable td {
+            border: 1px solid #ececec;
+            vertical-align: top;
+        }
+
+        .csv-info {
+            padding: 6px 12px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
         }
     </style>
     <div id="flash-message-container">
@@ -27,7 +61,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
-                    {{$logo->company_name}}
+                    {{ $logo->company_name }}
                 </a>
             </li>
         @endcan
@@ -266,8 +300,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Create Folder
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -331,8 +366,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Upload Library
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -355,6 +391,31 @@
                     <button type="button" class="submitButton" id="uploadSubmit"
                         onclick="upload_document()">Upload</button>
 
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="viewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Viewer
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex my-5" id="ViewerModalBody">
+
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -536,7 +597,9 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    order: [[9, 'desc']],
+                    order: [
+                        [9, 'desc']
+                    ],
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "GSRM-Library",
@@ -687,18 +750,17 @@
                             @can('Attach')
                                 render: function(data, type, row, meta) {
                                     if (data === null) {
-                                        return '<button class="blueBtn h-25px rounded" data-id="' + row.id +
+                                        return '<button class="blueBtn h-25px rounded" data-id="' + row
+                                            .id +
                                             '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                     } else {
-                                        var viewUrl =
-                                            '{{ route('admin.documents.show', ':libraryId') }}';
-                                        viewUrl = viewUrl.replace(':libraryId', row.id);
+                                        var viewUrl = data ? data : '';
 
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<a href="' + viewUrl +
-                                            '" target="_blank" class="rounded-start blueBtn px-2 w-65px h-25px" style="line-height:2">View</a>' +
+                                            '<button data-url="' + viewUrl +
+                                            '" class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px h-25px" style="line-height:2">View</button>' +
                                             '<button class="downloadBtn greenBtn px-2 w-65px h-25px" data-document="' +
                                             downloadUrl + '">Download</button>' +
                                             '<button type="button" class="rounded-end deleteBtn w-65px h-25px" data-id="' +
@@ -763,6 +825,122 @@
                 });
 
 
+                // Document Viewer Here
+
+                $(document).on("click", ".LibraryDocumentViewBtn", function() {
+                    let FileName = $(this).data("url");
+                    let ext = FileName.split('.').pop().toLowerCase();
+                    let html = "";
+                    let fileUrl = FileName ? `{{ asset('storage/attachment/${FileName}') }}` :
+                        null;
+
+                    if (ext == "pdf") {
+                        html = `<object class="pdfViewer" data="" type="application/pdf"
+                 style="width: 100%; height: 550px;">
+              </object>`;
+                        $("#ViewerModalBody").html(html);
+                        $('.pdfViewer').attr('data', fileUrl);
+
+                    } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif") {
+                        html =
+                            `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
+                        $("#ViewerModalBody").html(html);
+
+                    } else if (ext == "txt") {
+                        html =
+                            `<div class="txt-preview-container" style="width: 100%; height: 550px; overflow: auto; white-space: pre-wrap; padding: 10px; background: #f8f9fa; border: 1px solid #ddd;"></div>`;
+                        $("#ViewerModalBody").html(html);
+
+                        $.ajax({
+                            url: fileUrl,
+                            dataType: "text",
+                            success: function(data) {
+                                $(".txt-preview-container").text(data);
+                            },
+                            error: function() {
+                                $(".txt-preview-container").text(
+                                    "Error: File could not be loaded.");
+                            }
+                        });
+
+                    } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
+                        ext == "pptx") {
+                        html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
+                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+                        $("#ViewerModalBody").html(html);
+
+                    } else if (ext == "csv") {
+                        html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
+              <table class="table table-striped table-hover table-bordered" id="csvTable">
+                  <thead class="thead-dark"></thead>
+                  <tbody></tbody>
+              </table>
+              <div class="csv-info mt-2 text-muted small"></div>
+            </div>`;
+                        $("#ViewerModalBody").html(html);
+
+                        $.ajax({
+                            url: fileUrl,
+                            dataType: "text",
+                            success: function(data) {
+                                let lines = data.split('\n').filter(line => line.trim() !== '');
+                                let tableHead = '';
+                                let tableBody = '';
+                                let rowCount = 0;
+                                let colCount = 0;
+
+                                if (lines.length > 0) {
+                                    // Process headers
+                                    let headers = lines[0].split(',');
+                                    colCount = headers.length;
+                                    tableHead += '<tr>';
+                                    headers.forEach(header => {
+                                        tableHead +=
+                                            `<th style="position: sticky; top: 0; background: #7DD7FF; color: white; min-width: 120px;">${header.trim()}</th>`;
+                                    });
+                                    tableHead += '</tr>';
+
+                                    // Process rows
+                                    for (let i = 1; i < lines.length; i++) {
+                                        let cells = lines[i].split(',');
+                                        if (cells.length === colCount) { // Only add complete rows
+                                            rowCount++;
+                                            tableBody += '<tr>';
+                                            cells.forEach(cell => {
+                                                tableBody +=
+                                                    `<td style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;" title="${cell.trim()}">${cell.trim()}</td>`;
+                                            });
+                                            tableBody += '</tr>';
+                                        }
+                                    }
+                                }
+
+                                $("#csvTable thead").html(tableHead);
+                                $("#csvTable tbody").html(tableBody);
+                                $(".csv-info").html(
+                                    `Showing ${rowCount} rows × ${colCount} columns`);
+
+                                // Apply additional styling after table is loaded
+                                $("#csvTable").css('width', '100%');
+                                $("#csvTable td, #csvTable th").css('padding', '8px 12px');
+                                $("#csvTable").addClass('table-sm'); // For more compact view
+                            },
+                            error: function() {
+                                $("#csvTable").html(
+                                    '<tr><td colspan="10" class="text-center text-danger">Error loading CSV file</td></tr>'
+                                );
+                            }
+                        });
+                    } else {
+                        html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
+                  <h4>Preview not available for .${ext} files</h4>
+                </div>`;
+                        $("#ViewerModalBody").html(html);
+                    }
+
+                    $("#viewDocument").modal("show");
+                });
+
 
 
 
@@ -793,14 +971,14 @@
                     return;
                 }
 
-                const allowedType = 'application/pdf';
-                const allowedExt = /\.pdf$/i;
+                // const allowedType = 'application/pdf';
+                // const allowedExt = /\.pdf$/i;
 
-                if (documentFile.type !== allowedType || !allowedExt.test(documentFile.name)) {
-                    alert('❌ Only PDF files are allowed.');
-                    $('#document').val(''); // reset input
-                    return;
-                }
+                // if (documentFile.type !== allowedType || !allowedExt.test(documentFile.name)) {
+                //     alert('❌ Only PDF files are allowed.');
+                //     $('#document').val(''); // reset input
+                //     return;
+                // }
 
                 $.ajax({
                     type: 'POST',
@@ -917,7 +1095,9 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 dom: 'lfrtip',
-                order: [[1, 'asc']],
+                order: [
+                    [1, 'asc']
+                ],
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Airline-Library",
@@ -1004,13 +1184,13 @@
 
                 ],
                 drawCallback: function(settings) {
-                        var api = this.api();
-                        api.column(0, {
-                            page: 'current'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    },
+                    var api = this.api();
+                    api.column(0, {
+                        page: 'current'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                },
             });
             // Export to CSV
             $('.exportCsv2').on('click', function() {
@@ -1035,7 +1215,7 @@
                 LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
             });
 
-            $('#kt_table_airline_library').on('draw.dt', function () {
+            $('#kt_table_airline_library').on('draw.dt', function() {
                 $('[data-bs-toggle="tooltip"]').tooltip();
             });
 

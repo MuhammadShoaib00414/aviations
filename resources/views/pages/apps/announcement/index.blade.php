@@ -136,7 +136,7 @@
 
     <div class="modal fade" id="addNewAnnouncement" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold" id="ModelTitle">
@@ -160,7 +160,7 @@
                                 <div class="input-group">
                                     <input required="" name="title" id="title" type="text"
                                         autocomplete="off" class="input rounded" value="">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -168,7 +168,7 @@
                                 <div class="input-group">
                                     <textarea required="" name="announcement" id="announcement" type="text" autocomplete="off"
                                         class="input rounded" rows="2" value=""></textarea>
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -185,7 +185,7 @@
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
                                         name="thumbnail" id="thumbnail">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div id="ThumbnailImage">
@@ -196,7 +196,7 @@
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
                                         name="card_img" id="card_img">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div id="CardImage">
@@ -207,7 +207,7 @@
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
                                         name="banner_image" id="banner_image">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div id="bannerImage">
@@ -235,14 +235,14 @@
                                     <select autocomplete="off" name="station_id[]" id="station_id"
                                         class="input rounded h-25px" data-close-on-select="false"
                                         data-placeholder="Select Airport" data-allow-clear="true"
-                                        multiple="multiple">
+                                        multiple="multiple" required>
                                         <option value="select-all">Select All</option>
                                         @foreach ($airports as $airport)
                                             <option value={{ $airport->id }}>{{ $airport->iata_code }}</option>
                                         @endforeach
                                     </select>
+                                    <span class="error-span"></span>
                                 </div>
-                                <span></span>
 
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -251,13 +251,13 @@
                                     <select autocomplete="off" multiple="multiple" name="department_id[]"
                                         id="department_id" class="input rounded h-25px"
                                         data-placeholder="Select Department" data-close-on-select="false"
-                                        data-allow-clear="true">
+                                        data-allow-clear="true" required>
                                         <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}">{{ $department->name }}</option>
                                         @endforeach
                                     </select>
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -266,7 +266,7 @@
                                     <select autocomplete="off" disabled multiple="multiple" name="position_id[]"
                                         id="position_id" class="input rounded h-25px" style="display:none;"
                                         data-placeholder="Select Position" data-close-on-select="false"
-                                        data-allow-clear="true">
+                                        data-allow-clear="true" required>
                                         <option value="select-all" data-department="select-all">Select All</option>
 
                                         @foreach ($positions as $position)
@@ -276,7 +276,7 @@
                                             </option>
                                         @endforeach
                                     </select>
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
 
@@ -286,7 +286,7 @@
                                     <input required="" type="text" name="announcement_date"
                                         id="announcement_date" autocomplete="off" class="input rounded datepicker"
                                         value="">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -294,7 +294,7 @@
                                 <div class="input-group">
                                     <input required="" type="text" name="end_date" id="end_date"
                                         autocomplete="off" class="input rounded datepicker" value="">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
 
@@ -348,8 +348,6 @@
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
-                <form method="POST" action="{{ route('admin.airlines.store') }}">
-                    @csrf
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-bold">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
@@ -367,7 +365,6 @@
                             </div>
                         </div>
                     </div>
-                </form>
             </div>
         </div>
     </div>
@@ -731,7 +728,7 @@
                                 $.each(errors, function(key, value) {
                                     let inputField = $(`[id=${key}]`);
                                     inputField.addClass('is-invalid');
-                                    inputField.siblings('span').addClass('text-danger')
+                                    inputField.siblings('span.error-span').addClass('text-danger')
                                         .text(value[0]);
                                 });
                             }
