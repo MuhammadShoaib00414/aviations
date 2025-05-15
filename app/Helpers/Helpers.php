@@ -7612,7 +7612,8 @@ if (!function_exists("createFlightByFlightRadar")) {
                 'airline_id' => $airline_id,
                 'flight_day' => intval($my_date),
                 'departure_airport_id' => $departure_airport_id ?? 0,
-                'arrival_airport_id' => $arrival_airport_id ?? 0
+                'arrival_airport_id' => $arrival_airport_id ?? 0,
+                "creation_source"   =>  "createFlightByFlightRadar",
             ];
 
             if (!empty($fr_result['aircraft_reg'])) {
@@ -7783,7 +7784,8 @@ if (!function_exists("flightDiverted")) {
                             'airline_id' => $airline_id,
                             'flight_day' => intval($my_date),
                             'departure_airport_id' => $departure_airport_id ?? 0,
-                            'arrival_airport_id' => $arrival_airport_id ?? 0
+                            'arrival_airport_id' => $arrival_airport_id ?? 0,
+                            "creation_source"    =>  "flightDiverted"
                         ];
 
                         if (!empty($datum['aircraft_reg'])) {
