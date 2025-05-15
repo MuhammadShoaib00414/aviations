@@ -84,7 +84,8 @@ class FlightController extends Controller
                     'flight_datetime',
                     'scheduled_departure_time',
                     'call_sign',
-                    'created_by_email'
+                    'created_by_email',
+                    'updated_by_id'
                 ]);
 
             return DataTables::of($query)
@@ -743,6 +744,8 @@ class FlightController extends Controller
                 "aircraft_type_id"  =>  $request->aircraft_type_id ?? 0,
                 "flight_info"       =>  $flight_info,
                 "master_id"         =>  $master_id,
+                "updated_by_id"     =>  auth()->id(),
+                'updated_at'        =>  now(),
                 "departure_airport_id" => $departure_airport_id,
                 "arrival_airport_id" => $arrival_airport_id,
                 "ata"               =>  $request->ata ?? null,

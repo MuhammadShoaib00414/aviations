@@ -436,7 +436,7 @@
                                         <option value="" selected disabled>Select</option>
                                         <option value="airline">Airline</option>
                                         <option value="airport">Airport</option>
-                                        <option value="gsrm">Gsrm</option>
+                                        <option value="{{$logo->company_name}}">{{$logo->company_name}}</option>
                                         <option value="others">Others</option>
                                     </select>
                                 </div>
@@ -543,7 +543,7 @@
                                         <option value="" selected disabled>Select</option>
                                         <option value="airline">Airline</option>
                                         <option value="airport">Airport</option>
-                                        <option value="gsrm">Gsrm</option>
+                                        <option value="{{$logo->company_name}}">{{$logo->company_name}}</option>
                                         <option value="others">Others</option>
                                     </select>
                                 </div>
