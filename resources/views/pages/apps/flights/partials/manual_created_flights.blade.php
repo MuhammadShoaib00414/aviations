@@ -8,7 +8,7 @@
             <button type="button" class="deleteBtn rounded h-30px fs-7 py-1 ms-4">Cancel selected flights</button>
         </div>
         <div class="col-sm-6 mt-1 m-t-1 pe-0">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
