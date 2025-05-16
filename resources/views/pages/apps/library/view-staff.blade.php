@@ -74,7 +74,7 @@
         <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
 
             <a href="javascript:void(0)" data-name="{{ $library->name }}" data-url="{{ $library->document }}"
-                class="document-view-btn blueBtn text-center rounded-start w-100px">View</a>
+                class="document-view-btn blueBtn text-center rounded-start w-100px pt-1">View</a>
             <button class="downloadBtns downloadBtn greenBtn rounded-end w-100px"
                 data-document="{{ asset('storage/attachment/' . $library->document) }}"><svg
                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
