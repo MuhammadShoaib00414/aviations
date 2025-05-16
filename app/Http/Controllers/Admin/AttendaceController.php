@@ -27,13 +27,13 @@ class AttendaceController extends Controller
     //
     public function storeTimeIn(Request $request)
     {
-//        dd($request->all());
+        //        dd($request->all());
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
         $ip = $request->ip();
 
 
-//        $ip = "51.159.225.197";
+        //        $ip = "51.159.225.197";
 
         $config = ClientConfiguration::first();
 
@@ -63,12 +63,12 @@ class AttendaceController extends Controller
             }
         }
 
-      $ip_address = null;
-       if($config->ip_require === 'yes') {
-           $ip_address = $ip;
+        $ip_address = null;
+        if ($config->ip_require === 'yes') {
+            $ip_address = $ip;
         }
 
-       // Check User Device name
+        // Check User Device name
         $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
         $fingerprint = $fingerprintdata['fingerprint'];
         // Check if this fingerprint already exists for the current user
@@ -98,10 +98,9 @@ class AttendaceController extends Controller
 
         Flasher::addSuccess('Time In recorded successfully');
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
             'success' => true,
         ]);
-
     }
 
     public function checkTimeIn()
@@ -123,7 +122,7 @@ class AttendaceController extends Controller
             ->orderBy('id', 'desc')
             ->first();
 
-        if($serviceData){
+        if ($serviceData) {
             if (!$attendance) {
                 return response()->json([
                     'time_in_exists' => false, // No time in
@@ -138,10 +137,10 @@ class AttendaceController extends Controller
         }
 
 
-//            return response()->json([
-//                'time_in_exists' => true,
-//                'status' => 'time_in'
-//            ]);
+        //            return response()->json([
+        //                'time_in_exists' => true,
+        //                'status' => 'time_in'
+        //            ]);
 
     }
 
@@ -149,14 +148,14 @@ class AttendaceController extends Controller
     // Attendance Time In And Time Out in  Menu Profile
     public function timeIn(Request $request)
     {
-//        dd($request->all());
+        //        dd($request->all());
 
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
         $ip = $request->ip();
 
-//        $ip = "51.159.225.189";
+        //        $ip = "51.159.225.189";
 
         $config = ClientConfiguration::first();
 
@@ -188,7 +187,7 @@ class AttendaceController extends Controller
 
 
         $ip_address = null;
-        if($config->ip_require === 'yes') {
+        if ($config->ip_require === 'yes') {
             $ip_address = $ip;
         }
 
@@ -228,7 +227,7 @@ class AttendaceController extends Controller
         $ip = $request->ip();
 
         $ip_address = null;
-        if($config->ip_require === 'yes') {
+        if ($config->ip_require === 'yes') {
             $ip_address = $ip;
         }
 
@@ -280,7 +279,7 @@ class AttendaceController extends Controller
     public function checkVpn($ip)
     {
         $apiKey = '2ca3540e548d4fa8b897a750c897dd71'; // your key
-//        $apiKey = config('services.vpn_checker.key');
+        //        $apiKey = config('services.vpn_checker.key');
         $url = "https://vpnapi.io/api/{$ip}?key={$apiKey}";
 
         $response = Http::get($url);
@@ -298,14 +297,14 @@ class AttendaceController extends Controller
 
     public function attendanceReport(Request $request)
     {
-        $employees = Employee::select('id', 'name')->get();
+        $employees = Employee::where('deleted_at', null)->select('id', 'name')->get();
         $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
-//        dd($airports);
-        return view('pages.apps.attendance.index',compact('employees','airports'));
+        //        dd($airports);
+        return view('pages.apps.attendance.index', compact('employees', 'airports'));
     }
 
 
-//     Get Airport Against Employee
+    //     Get Airport Against Employee
     public function getEmployeeAirport($id)
     {
 
@@ -318,8 +317,6 @@ class AttendaceController extends Controller
                 'airport_id' => $employee->airport_id,
                 'iata' => $employee->airport->iata_code
             ]);
-
-
         }
         return response()->json(['airport' => 'Not found'], 404);
     }
@@ -343,7 +340,7 @@ class AttendaceController extends Controller
 
         Flasher::addSuccess('Attendance record updated successfully');
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
             'success' => true,
         ]);
     }
@@ -418,7 +415,6 @@ class AttendaceController extends Controller
         ]);
 
         return $result->toJson();
-
     }
 
     public function deleteProfileAttendance($id)
@@ -432,7 +428,7 @@ class AttendaceController extends Controller
         $attendance->delete();
         Flasher::addSuccess('Attendance record deleted successfully');
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
             'success' => true,
         ]);
     }
@@ -479,20 +475,18 @@ class AttendaceController extends Controller
 
         Flasher::addSuccess('Attendance record updated successfully');
         return response()->json([
-            'flasher' =>Flasher::render(),
+            'flasher' => Flasher::render(),
             'success' => true,
         ]);
-
-
     }
 
-    public function getAttendanceData(Request $request) {
+    public function getAttendanceData(Request $request)
+    {
 
-        $query = StaffAttendance::
-        with([
-            'employee:id,name',
-            'station:id,iata_code'
-        ])
+        $query = StaffAttendance::with([
+                'employee:id,name',
+                'station:id,iata_code'
+            ])
             ->orderBy('date', 'asc')
             ->orderBy('employee_id', 'asc');
 
@@ -516,13 +510,13 @@ class AttendaceController extends Controller
 
 
 
-//        $attendances = StaffAttendance::with('employee')
-//            ->orderBy('date', 'asc')
-//            ->orderBy('employee_id', 'asc')
-//            ->get()
-//            ->groupBy(function ($attendance) {
-//                return $attendance->date . '_' . $attendance->employee_id;
-//            });
+        //        $attendances = StaffAttendance::with('employee')
+        //            ->orderBy('date', 'asc')
+        //            ->orderBy('employee_id', 'asc')
+        //            ->get()
+        //            ->groupBy(function ($attendance) {
+        //                return $attendance->date . '_' . $attendance->employee_id;
+        //            });
 
         // Pass the data to the view
         $html = view('pages.apps.attendance.partials.attendance_rows', compact('attendances'))->render();
@@ -546,19 +540,13 @@ class AttendaceController extends Controller
             'longitude' => $attendance->longitude,
             'remarks' => $attendance->remarks,
             'reason' => $attendance->reason,
-            'time_out_ip'=> $attendance->time_out_ip,
-            'time_out_device'=> $attendance->time_out_device,
-            'time_out_latitude'=> $attendance->time_out_latitude,
-            'time_out_longitude'=> $attendance->time_out_longitude,
-            'time_out_regionName'=> $attendance->time_out_regionName,
-            'time_out_cityName'=> $attendance->time_out_cityName,
-            'time_out_used_proxy'=> $attendance->time_out_used_proxy,
+            'time_out_ip' => $attendance->time_out_ip,
+            'time_out_device' => $attendance->time_out_device,
+            'time_out_latitude' => $attendance->time_out_latitude,
+            'time_out_longitude' => $attendance->time_out_longitude,
+            'time_out_regionName' => $attendance->time_out_regionName,
+            'time_out_cityName' => $attendance->time_out_cityName,
+            'time_out_used_proxy' => $attendance->time_out_used_proxy,
         ]);
-
     }
-
-
-
-
-
 }

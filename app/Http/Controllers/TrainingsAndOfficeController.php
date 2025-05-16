@@ -35,7 +35,7 @@ class TrainingsAndOfficeController extends Controller
             ->with('airline')
             ->orderBy('flight_info')
             ->get();
-        $employees = Employee::select('id', 'first_name', 'last_name', 'user_id') // always include 'id' for relationships
+        $employees = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'user_id') // always include 'id' for relationships
             ->with(['user' => function ($q) {
                 $q->select('id', 'name', 'airport_id'); // include 'airport_id' for the airport relation
             }, 'user.airport' => function ($q) {

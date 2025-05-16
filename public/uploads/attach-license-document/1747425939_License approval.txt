@@ -1,0 +1,31 @@
+Saim
+
+May 15
+
+License approval :
+
+1 add column of created and updated date in all tabs (Done)
+
+Profile /license approval :
+
+1 view button pop-up show in the same window (Done)
+2 date format is wrong (Fixed)
+
+Admin /flight type :
+
+1- add created by ,updated by and date column (Done)
+2- initialize the add pop-up when close the pop-up (Done)
+
+Admin /flight number :
+
+1- on edit flight number departure airport Id is showing (Done) 
+
+
+Admin /Announcement :
+
+1- in announcement station ,department fields are not showing when we save without giving values (Done)
+
+Library :
+
+1- view button pop-up show in the same window  (Done)
+2-  Error on viewing the documents(admin and airline library) (Done)

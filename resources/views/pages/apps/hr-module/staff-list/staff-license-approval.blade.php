@@ -153,7 +153,7 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="viewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="LicenseApprovalviewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
@@ -257,7 +257,7 @@
                             if (data) {
                                 return `
                                     <div class="btn-group btn-group-sx" role="group">
-                                        <button class="blueBtn w-65px rounded-start viewLicenseDocument" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
+                                        <button class="blueBtn w-65px rounded-start viewLicenseDocument" data-name="${row.license.name}" data-url="${data}">View</button>
                                         <button onclick="downloadDocument('/uploads/attach-license-document/${data}')"class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
 </svg>Download</button>
@@ -676,18 +676,18 @@
             html = `<object class="pdfViewer" data="" type="application/pdf"
                  style="width: 100%; height: 550px;">
               </object>`;
-            $("#ViewerModalBody").html(html);
+            $("#LicenseApprovalviewDocument #ViewerModalBody").html(html);
             $('.pdfViewer').attr('data', fileUrl);
 
         } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif") {
             html =
                 `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
-            $("#ViewerModalBody").html(html);
+            $("#LicenseApprovalviewDocument #ViewerModalBody").html(html);
 
         } else if (ext == "txt") {
             html =
                 `<div class="txt-preview-container" style="width: 100%; height: 550px; overflow: auto; white-space: pre-wrap; padding: 10px; background: #f8f9fa; border: 1px solid #ddd;"></div>`;
-            $("#ViewerModalBody").html(html);
+            $("#LicenseApprovalviewDocument #ViewerModalBody").html(html);
 
             $.ajax({
                 url: fileUrl,
@@ -705,7 +705,7 @@
             ext == "pptx") {
             html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
                 style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
-            $("#ViewerModalBody").html(html);
+            $("#LicenseApprovalviewDocument #ViewerModalBody").html(html);
 
         } else if (ext == "csv") {
             html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
@@ -715,7 +715,7 @@
               </table>
               <div class="csv-info mt-2 text-muted small"></div>
             </div>`;
-            $("#ViewerModalBody").html(html);
+            $("#LicenseApprovalviewDocument #ViewerModalBody").html(html);
 
             $.ajax({
                 url: fileUrl,
@@ -773,10 +773,10 @@
             html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
                   <h4>Preview not available for .${ext} files</h4>
                 </div>`;
-            $("#ViewerModalBody").html(html);
+            $("#LicenseApprovalviewDocument #ViewerModalBody").html(html);
         }
 
-        $("#viewDocument").modal("show");
+        $("#LicenseApprovalviewDocument").modal("show");
     });
 
     // Download document
