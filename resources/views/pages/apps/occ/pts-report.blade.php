@@ -24,6 +24,9 @@
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+          #tableContainer .dataTables_length {
+                padding-right: 1.25rem !important
+            }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -205,14 +208,14 @@
             </div>
             <div class="card-footer p-3">
                 <div class="col-sm-12 mt-1 ">
-                    <div class="d-flex justify-content-end pe-6">
+                    <div class="d-flex justify-content-end">
                         <button id="reset" type="button"
                             class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                             fdprocessedid="vg8z6f">
                             Reset
                             <i class="fa-refresh  fa-solid"></i> </button>
                         <button type="submit"
-                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
                             Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
                                 viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
                                 preserveAspectRatio="xMidYMid meet">
@@ -257,7 +260,7 @@
 
     <div class="row mt-2">
         <div class="col mt-1 ">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
