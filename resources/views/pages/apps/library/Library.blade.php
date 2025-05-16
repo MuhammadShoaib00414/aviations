@@ -402,7 +402,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Viewer
+                        <span id="ViewerTitle"></span>
                     </h5>
                     <button type="button"
                         class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -759,7 +759,7 @@
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<button data-url="' + viewUrl +
+                                            '<button data-name="' + row.name + '" data-url="' + viewUrl +
                                             '" class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px h-25px" style="line-height:2">View</button>' +
                                             '<button class="downloadBtn greenBtn px-2 w-65px h-25px" data-document="' +
                                             downloadUrl + '">Download</button>' +
@@ -829,6 +829,8 @@
 
                 $(document).on("click", ".LibraryDocumentViewBtn", function() {
                     let FileName = $(this).data("url");
+                    let title = $(this).data("name");
+                    $("#ViewerTitle").text(title);
                     let ext = FileName.split('.').pop().toLowerCase();
                     let html = "";
                     let fileUrl = FileName ? `{{ asset('storage/attachment/${FileName}') }}` :

@@ -160,7 +160,7 @@
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-bold">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Viewer
+                    <span id="ViewerTitle"></span>
                 </h5>
                 <button type="button"
                     class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -270,7 +270,7 @@
                             if (data) {
                                 return `
                                     <div class="btn-group btn-group-sx" role="group">
-                                        <button class="editBtn rounded-start viewLicenseDocument" data-url="${data}" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
+                                        <button class="editBtn rounded-start viewLicenseDocument" data-name="${row.license.name}" data-url="${data}" onclick="viewLicenseDocument('/uploads/attach-license-document/${data}')">View</button>
                                         <button class="blueBtn" onclick="downloadDocument('/uploads/attach-license-document/${data}')">Download</button>
                                         <button class="deleteBtn" onclick="removeDocument(${row.remove})">Remove</button>
 <!--                                        <button class="greenBtn rounded-end" onclick="triggerFileUpload(${row.remove})">Upload</button>-->
@@ -664,6 +664,8 @@
 
     $(document).on("click", ".viewLicenseDocument", function() {
         let FileName = $(this).data("url");
+        let FileNameTitle = $(this).data("name");
+        $("#ViewerTitle").text(FileNameTitle);
         let ext = FileName.split('.').pop().toLowerCase();
         let html = "";
         let fileUrl = FileName ? `{{ asset('uploads/attach-license-document/${FileName}') }}` : null;
