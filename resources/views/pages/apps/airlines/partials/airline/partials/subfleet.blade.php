@@ -1,14 +1,4 @@
 <div class="row">
-    {{-- <div class="col ms-0 searchCol">
-                <div class="d-flex align-items-center position-relative my-1">
-                    <i>
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    <input type="text" data-kt-docs-filter="search" name="datatables-search"
-                        class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
-                </div>
-            </div> --}}
     <div class="col mt-1 m-t-1">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px"

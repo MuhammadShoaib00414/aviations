@@ -34,8 +34,8 @@
     </style>
 @endpush
 
-<div class="row mt-4">
-    <div class="col-12 mt-4 ">
+<div class="row">
+    <div class="col-12 mt-2 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">

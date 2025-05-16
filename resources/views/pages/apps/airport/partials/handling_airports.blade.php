@@ -58,7 +58,7 @@
                 <th class="text-nowrap px-5 align-middle">Staff Locations</th>
                 <th class="text-nowrap px-5 align-middle">Flight Watch</th>
                 <th class="text-nowrap px-5 align-middle">Email Forwarding</th>
-                <th class="no_export" class="text-nowrap px-5 align-middle">Actions</th>
+                <th class="text-nowrap px-5 align-middle no_export">Actions</th>
             </tr>
         </thead>
         <tbody></tbody>

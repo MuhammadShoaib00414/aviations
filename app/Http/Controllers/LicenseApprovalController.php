@@ -473,13 +473,13 @@ class LicenseApprovalController extends Controller
 
                         // Check if the user has permission to edit
                         if (auth()->user()->can('Airline Detail Licence Approval Edit')) {
-                            $editButton = '<button id="' . $editBtnId . '" class="px-2 py-1 w-45px rounded-start editLicenseBtn editBtn" ' .
+                            $editButton = '<button id="' . $editBtnId . '" class="px-2 py-1 w-125px rounded-start editLicenseBtn editBtn" ' .
                            'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id. '">Edit/Attach Licenses</button>';
                         }
 
                         // Check if the user has permission to delete
                         if (auth()->user()->can('Airline Detail Licence Approval Delete')) {
-                            $deleteButton = '<button id="' . $deleteBtnId . '" class="px-2 py-1 w-45px rounded-end deleteBtn deleteLicenseBtn" ' .
+                            $deleteButton = '<button id="' . $deleteBtnId . '" class="px-2 py-1 w-125px rounded-end deleteBtn deleteLicenseBtn" ' .
                                 'data-id="' . $row->services?->id . '">Detach All Licenses</button>';
                         }
 

@@ -115,12 +115,19 @@
     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="datePickerModalLabel">Select Date</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-ligh" id="datePickerModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Select
+                    Date
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
             </div>
             <div class="modal-body">
-                <input type="text" id="selectedDate" class="form-control" placeholder="Select Date"
+                <input type="text" id="selectedDate" class="input rounded" placeholder="Select Date"
                     autocomplete="off">
                 <input type="hidden" id="licenseId">
                 <input type="hidden" id="employeeId">

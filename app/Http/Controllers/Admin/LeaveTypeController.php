@@ -228,7 +228,7 @@ class LeaveTypeController extends Controller
                     </a>';
                 }
 
-                return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
+                return '<div class="'.$class.' text-light text-center rounded w-75px h-15px pb-5" data-bs-toggle="modal"
                 data-bs-target="#pendingInfoLeavesDetails" data-leave-id="'.$row->id.'">'.$status.'</div>';
             })
 
