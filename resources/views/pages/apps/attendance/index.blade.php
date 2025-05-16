@@ -14,6 +14,9 @@
         #attendanceTable td {
             border: 1px solid #ddd !important
         }
+         #attendanceTable_wrapper .dataTables_length {
+                padding-right: 1.25rem !important
+            }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -65,13 +68,13 @@
             </div>
             <div class="card-footer p-3">
                 <div class="col-sm-12 mt-1 ">
-                    <div class="d-flex justify-content-end pe-6">
+                    <div class="d-flex justify-content-end">
                         <button type="submit"
                             class="submitButton resetForm h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                             Reset
                             <i class="fa-refresh  fa-solid"></i> </button>
                         <button type="submit"
-                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
                             Search <i class="fa-search  fa-solid"></i>
                         </button>
                     </div>
@@ -88,7 +91,7 @@
             </button>
         </div>
         <div class="mt-1">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">

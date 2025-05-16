@@ -17,6 +17,10 @@
                 position: absolute;
                 transform: translateY(-90%) !important;
             }
+
+            #queryTable_wrapper .dataTables_length {
+                padding-right: 1.25rem !important
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -219,7 +223,8 @@
                                             Add New Condition
                                         </h5>
                                     </div>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                    <button type="button"
+                                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
