@@ -1569,7 +1569,7 @@ class RosterController extends Controller
      */
     public function getEmployeesByAirport(Request $request)
     {
-        $employees = Employee::with([
+        $employees = Employee::where('deleted_at', null)->with([
             'user' => function ($query) {
                 $query->select('id', 'name', 'airport_id')
                     ->with(['airport' => function ($airportQuery) {

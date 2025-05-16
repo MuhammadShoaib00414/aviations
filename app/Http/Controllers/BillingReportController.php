@@ -24,6 +24,7 @@ class BillingReportController extends Controller
             ->get();
 
         $airlines = DB::table('airline')
+            ->where('deleted_at', null)
             ->select('id', 'name', 'icao', 'iata')
             ->orderBy('name', 'asc') // Ascending order
             ->get();
@@ -262,6 +263,7 @@ class BillingReportController extends Controller
             ->get();
 
         $airlines = DB::table('airline')
+            ->where('deleted_at', null)
             ->select('id', 'name', 'icao', 'iata')
             ->orderBy('name', 'asc') // Ascending order
             ->get();

@@ -5953,7 +5953,7 @@ class AirlineController extends Controller
         if ($request->ajax()) {
             $isEdit = $request->isEdit;
 
-            $employees = Employee::with([
+            $employees = Employee::where('deleted_at', null)->with([
                 'user',
                 'staffAirports' => function ($query) use ($airline_id, $isEdit) {
                     $query->with([
