@@ -130,14 +130,14 @@
         </div>
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
-                <div class="d-flex justify-content-end pe-6">
+                <div class="d-flex justify-content-end">
                     <button type="button"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
                         id="resetBtn">
                         Reset <i class="fa-refresh fa-solid"></i>
                     </button>
                     <button type="submit" id="generateBtn"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
                         Generate <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
                             viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
                             preserveAspectRatio="xMidYMid meet">
