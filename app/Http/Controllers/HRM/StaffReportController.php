@@ -144,11 +144,11 @@ class StaffReportController extends Controller
         $length = $request->input('length', 10);
         $searchValue = $request->input('search.value');
 
-        
+
         $employeesQuery = Employee::query()
             ->where('deleted_at', null)
             ->whereHas('attachLicenses', function ($query) {
-                $query->whereNotNull('dex'); 
+                $query->whereNotNull('dex');
             })
             ->with([
                 'attachLicenses.license',
@@ -172,10 +172,10 @@ class StaffReportController extends Controller
             $employeesQuery->whereIn('designation_id', $request->position_id);
         }
 
-        
+
         $employees = $employeesQuery->get();
 
-        
+
         $filteredData = $employees->flatMap(function ($employee) use ($period) {
             return $employee->attachLicenses->filter(function ($license) use ($period) {
                 if (empty($license->dex)) return false;
@@ -308,7 +308,7 @@ class StaffReportController extends Controller
     // Roster Hours Report
     public function getRosterHoursReport(Request $request)
     {
-
+        // dd($request->all());
         $query = RosterServiceClient::where('is_active', 1)
             ->where('roster_type_id', 1);
 
@@ -319,7 +319,15 @@ class StaffReportController extends Controller
         if ($request->filled('airport_id')) {
             $query->where('airport_id', $request->airport_id);
         }
+        if ($request->filled('department_id')) {
+            $departmentIds = array_filter($request->department_id, function ($id) {
+                return $id !== 'select-all';
+            });
 
+            if (!empty($departmentIds)) {
+                $query->whereIn('department_id', $departmentIds);
+            }
+        }
         if ($request->filled(['airline_id', 'airport_id', 'sla_service_id'])) {
             $slaIds = Sla::where('airport_id', $request->airport_id)
                 ->whereIn('airline_id', $request->airline_id)
@@ -379,7 +387,6 @@ class StaffReportController extends Controller
             }
         }
         $rosterServiceClients = $query->get();
-
 
 
         $data = $rosterServiceClients->map(function ($rosterServiceClient) {
@@ -1213,6 +1220,8 @@ class StaffReportController extends Controller
             $department = Department::where('id', $employee->department_id)->first();
             $departmentName = $department->name ?? '-';
 
+            $postion = Position::where('id', $employee->designation_id)->first();
+            $postionname = $postion->name ?? '-';
             //Get Company
             $company = Company::where('id', $employee->company_id)->first();
             $companyName = $company->name ?? '-';
@@ -1246,7 +1255,7 @@ class StaffReportController extends Controller
                 'staff_no' => $employee->employee_id ?? '-',
                 'first_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $first_name . '</a>',
                 'last_name' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $last_name . '</a>',
-                'position' => $departmentName,
+                'position' => $postionname,
                 'cost_center' => $employee->cost_center ?? '-',
                 'company' => $companyName,
                 'base' => $base,
