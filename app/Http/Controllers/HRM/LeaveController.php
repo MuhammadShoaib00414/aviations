@@ -1931,7 +1931,7 @@ class LeaveController extends Controller
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="editBtn text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="editBtn h-15px pb-5 text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $status . '
@@ -2141,7 +2141,7 @@ class LeaveController extends Controller
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="editBtn text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="editBtn h-15px pb-5 text-light text-center rounded w-75px cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2268,7 +2268,7 @@ class LeaveController extends Controller
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="greenBtn text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="greenBtn text-light text-center rounded w-75px h-15px pb-5 cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2404,7 +2404,7 @@ class LeaveController extends Controller
                                   See Approval
                                 </div>',
 
-                'status' => '<div class="deleteBtn text-light text-center rounded w-75px cursor-pointer"
+                'status' => '<div class="deleteBtn text-light text-center rounded w-75px h-15px pb-5 cursor-pointer"
                                 data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                 data-leave-id="' . $leave->id . '">'
                     . $leaveApproval->status . '
@@ -2593,14 +2593,14 @@ class LeaveController extends Controller
             $status = $leaveApproval->status;
 
             if ($final_approver && $leaveApproval->level == 1 && $status == 'Approved') {
-                $statusBadge = '<div class="editBtn text-light text-center rounded w-75px cursor-pointer"
+                $statusBadge = '<div class="editBtn h-15px pb-5 text-light text-center rounded w-75px cursor-pointer"
                             data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Pending</div>';
             } else {
                 $statusBadge = match ($status) {
-                    'Approved' => '<div class="greenBtn text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'Declined' => '<div class="deleteBtn text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Approved' => '<div class="greenBtn text-light text-center rounded w-75px h-15px pb-5 cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Declined' => '<div class="deleteBtn text-light text-center rounded w-75px h-15px pb-5 cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
                     'Cancelled' => '<div class="bg-danger text-center text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'Pending' => '<div class="editBtn text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
+                    'Pending' => '<div class="editBtn h-15px pb-5 text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
                     'review-required' => '<div class="bg-info text-center text-light px-2 rounded text-nowrap" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Review Required</div>',
                     default => '<div class="bg-secondary text-light text-center rounded w-75px cursor-pointer">Unknown</div>',
                 };

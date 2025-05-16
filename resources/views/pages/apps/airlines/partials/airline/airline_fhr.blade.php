@@ -34,9 +34,8 @@
         display: flex;
         justify-content: center
     }
-
-    #tabreports .select2-container--bootstrap5 .select2-selection__clear {
-        right: 1rem !important;
+      #tableContainer .dataTables_length {
+        padding-right: 1.25rem !important;
     }
 </style>
 <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
@@ -190,7 +189,7 @@
                                 Reset
                                 <i class="fa-refresh  fa-solid"></i> </button>
                             <button type="submit" id="generate_fhr"
-                                class="submitButton h-30px d-flex justify-content-between align-items-center ms-0 w-95px"
+                                class="submitButton h-30px d-flex justify-content-between align-items-center mx-0 w-95px"
                                 fdprocessedid="69pauh">
                                 Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
                                     viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
@@ -257,7 +256,7 @@
 
 <div class="row mt-2">
     <div class="col-12 mt-1">
-        <div class="d-flex justify-content-end exportBtns">
+        <div class="d-flex justify-content-end exportBtns pe-5">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                 <i class="ki-duotone ki-exit-up fs-2">

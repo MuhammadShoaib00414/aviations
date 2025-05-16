@@ -34,12 +34,12 @@
             <div class="my-3 d-flex justify-content-end align-items-center">
                 <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                     @if ($imagePath)
-                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn bg-transparent"
                             onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
                             data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                             data-bs-title="Click here to upload image" src="{{ $imagePath }}" alt="Uploaded Image">
                     @else
-                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn bg-transparent"
                             onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
                             data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                             data-bs-title="Click here to upload image" src="/path/to/default-image.png"
@@ -576,8 +576,8 @@
                 <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label>SSR for billing</label>
-                        <select name="ssr_name[]" autocomplete="off"
-                                class="input rounded w-lg-25" id="ssr_name" multiple>
+                        <select name="ssr_name[]" autocomplete="off" class="input rounded w-lg-25" id="ssr_name"
+                            multiple>
                             @foreach ($ssrOptions as $ssr)
                                 <option value="{{ $ssr }}"
                                     {{ isset($ssrData) && in_array($ssr, $ssrData) ? 'selected' : '' }}>
@@ -587,6 +587,11 @@
 
                         </select>
                     </div>
+                </div>
+                <div class="col-lg-9 col-sm-6">
+                    <button id="save-changes"
+                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end">Save
+                        Changes <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -852,7 +857,7 @@
                         airline_operations_type: airlineOperationsType,
                         flight_auto_created_by: flightAutoCreatedBy.join(','),
                         selected_airports: selectedAirports,
-                        ssr : ssr,
+                        ssr: ssr,
 
                         category_first_class: categoryFirstClass,
                         symbol_first_class: symbolFirstClass,

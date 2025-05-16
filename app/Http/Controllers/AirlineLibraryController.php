@@ -547,7 +547,7 @@ class AirlineLibraryController extends Controller
     public function upload_document(Request $request)
     {
         $request->validate([
-            'document' => 'required|mimes:pdf,doc,docx,xlsx,xls,jpg,jpeg,png|max:2048',
+            'document' => 'required',
             'library_id' => 'required|exists:library,id',
         ]);
 

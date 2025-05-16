@@ -82,7 +82,7 @@
 
     <div class="delete-data fw-medium fs-5 dc-desk row">
         @can('Delay Codes Delete')
-            <div class="col-sm-7 d-flex ps-4 align-items-center mt-1">
+            <div class="col-sm-7 d-flex ps-4 align-items-center mt-1 ps-10">
                 <input class=" border border-1 border-black me-2 select-all-checkbox h-15px w-15px " type="checkbox"
                     id="selectAllCheckbox" aria-label="Select All">
                 <p class="mb-0">Select All</p>

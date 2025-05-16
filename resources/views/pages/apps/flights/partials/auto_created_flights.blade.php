@@ -1,10 +1,10 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-        <div class="col-sm-6 ps-lg-6 d-flex align-items-center">
+        <div class="col-sm-6 ps-lg-10 d-flex align-items-center">
             <input
                 class=" border border-1 border-black me-0 select-all-checkbox h-15px w-15px selectAllCheckbox AutoCreated-selectAllCheckbox"
                 flight-for="AutoCreated" type="checkbox" id="selectAutoCreatedAllCheckbox" aria-label="Select All">
-            <label class="fs-5 mt-n3" for="selectAutoCreatedAllCheckbox">Select All</label>
+            <label class="fs-5 mt-n2" for="selectAutoCreatedAllCheckbox">Select All</label>
             <button type="button" class="deleteBtn rounded h-30px fs-7 py-1 cancelFlightMultiple ms-9"
                 action-from="AutoCreated">Cancel selected flights</button>
             <button type="button" class="editBtn rounded h-30px fs-7 py-1 removeFlightMultiple ms-4"
