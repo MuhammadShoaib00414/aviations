@@ -329,11 +329,13 @@ class StaffReportController extends Controller
             }
         }
         if ($request->filled(['airline_id', 'airport_id', 'sla_service_id'])) {
-            $slaIds = Sla::where('airport_id', $request->airport_id)
+            $slaservice = Sla::where('airport_id', $request->airport_id)
                 ->whereIn('airline_id', $request->airline_id)
                 ->whereIn('service_id', $request->sla_service_id)
                 ->pluck('id');
+            $slaIds = AirlineSlaService::whereIn('airline_sla_id', $slaservice)->pluck('id');
             $query->whereIn('sla_id', $slaIds);
+            // dd($slaIds);
         }
 
         if ($request->filled('flight_id')) {
