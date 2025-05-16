@@ -33,8 +33,7 @@ class FlightPositionController extends Controller
             ->get();
         
         $airports = Airport::where('handling_airport', 1)->get();
-        return view('pages.apps.airport-map-view.index', compact('loginLocat    
-        [09ions', 'today','airports'));
+        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today','airports'));
     }
 
 
