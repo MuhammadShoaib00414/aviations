@@ -761,6 +761,7 @@ class LibraryController extends Controller
     {
         $positionIds = $request->input('position_ids');
         $employees = DB::table('hrm_employees')
+            ->where('deleted_at', null)
             ->whereIn('designation_id', $positionIds)
             ->select('id as id', 'name')
             ->get();
