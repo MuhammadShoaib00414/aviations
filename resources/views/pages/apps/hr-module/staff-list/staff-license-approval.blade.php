@@ -8,21 +8,56 @@
 @endpush
 
 @php
-  $User = \App\Models\User::where('id', $employee->user_id)->select('type')->first();
+    $User = \App\Models\User::where('id', $employee->user_id)->select('type')->first();
 @endphp
 
+<style>
+    .csv-preview-container {
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        background: white;
+    }
+
+    #csvTable {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    #csvTable th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    #csvTable tr:hover td {
+        background-color: #f8f9fa !important;
+    }
+
+    #csvTable td {
+        border: 1px solid #ececec;
+        vertical-align: top;
+    }
+
+    .csv-info {
+        padding: 6px 12px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
+</style>
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
             @can('staff-list-license-approvals-create')
-                @if($User->type == 'super admin')
+                @if ($User->type == 'super admin')
                     <div class="row">
                         <div class="col ps-8">
                             <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
                             </button>
                         </div>
                     </div>
-                 @endif
+                @endif
             @endcan
             <div class="data-table table-responsive  ">
                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable"
@@ -115,6 +150,31 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="viewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    <span id="ViewerTitle"></span>
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-2">
+                <div class="row">
+                    <div class="col-sm-12 d-flex my-5" id="ViewerModalBody">
+
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -216,11 +276,11 @@
                     //     name: 'document'
                     // },
                     {
-                        data: 'created_at',
+                        data: 'created',
                         name: 'created_at'
                     },
                     {
-                        data: 'updated_at',
+                        data: 'updated',
                         name: 'updated_at'
                     },
                                         {
@@ -599,10 +659,125 @@
         }
     }
     // View Document
-    function viewLicenseDocument(fileUrl) {
-        // Open the file in a new tab
-        window.open(fileUrl, '_blank');
-    }
+    // function viewLicenseDocument(fileUrl) {
+    //     // Open the file in a new tab
+    //     window.open(fileUrl, '_blank');
+    // }
+
+    $(document).on("click", ".viewLicenseDocument", function() {
+        let FileName = $(this).data("url");
+        let FileNameTitle = $(this).data("name");
+        $("#ViewerTitle").text(FileNameTitle);
+        let ext = FileName.split('.').pop().toLowerCase();
+        let html = "";
+        let fileUrl = FileName ? `{{ asset('uploads/attach-license-document/${FileName}') }}` : null;
+
+        if (ext == "pdf") {
+            html = `<object class="pdfViewer" data="" type="application/pdf"
+                 style="width: 100%; height: 550px;">
+              </object>`;
+            $("#ViewerModalBody").html(html);
+            $('.pdfViewer').attr('data', fileUrl);
+
+        } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif") {
+            html =
+                `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
+            $("#ViewerModalBody").html(html);
+
+        } else if (ext == "txt") {
+            html =
+                `<div class="txt-preview-container" style="width: 100%; height: 550px; overflow: auto; white-space: pre-wrap; padding: 10px; background: #f8f9fa; border: 1px solid #ddd;"></div>`;
+            $("#ViewerModalBody").html(html);
+
+            $.ajax({
+                url: fileUrl,
+                dataType: "text",
+                success: function(data) {
+                    $(".txt-preview-container").text(data);
+                },
+                error: function() {
+                    $(".txt-preview-container").text(
+                        "Error: File could not be loaded.");
+                }
+            });
+
+        } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
+            ext == "pptx") {
+            html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
+                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+            $("#ViewerModalBody").html(html);
+
+        } else if (ext == "csv") {
+            html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
+              <table class="table table-striped table-hover table-bordered" id="csvTable">
+                  <thead class="thead-dark"></thead>
+                  <tbody></tbody>
+              </table>
+              <div class="csv-info mt-2 text-muted small"></div>
+            </div>`;
+            $("#ViewerModalBody").html(html);
+
+            $.ajax({
+                url: fileUrl,
+                dataType: "text",
+                success: function(data) {
+                    let lines = data.split('\n').filter(line => line.trim() !== '');
+                    let tableHead = '';
+                    let tableBody = '';
+                    let rowCount = 0;
+                    let colCount = 0;
+
+                    if (lines.length > 0) {
+                        // Process headers
+                        let headers = lines[0].split(',');
+                        colCount = headers.length;
+                        tableHead += '<tr>';
+                        headers.forEach(header => {
+                            tableHead +=
+                                `<th style="position: sticky; top: 0; background: #7DD7FF; color: white; min-width: 120px;">${header.trim()}</th>`;
+                        });
+                        tableHead += '</tr>';
+
+                        // Process rows
+                        for (let i = 1; i < lines.length; i++) {
+                            let cells = lines[i].split(',');
+                            if (cells.length === colCount) { // Only add complete rows
+                                rowCount++;
+                                tableBody += '<tr>';
+                                cells.forEach(cell => {
+                                    tableBody +=
+                                        `<td style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;" title="${cell.trim()}">${cell.trim()}</td>`;
+                                });
+                                tableBody += '</tr>';
+                            }
+                        }
+                    }
+
+                    $("#csvTable thead").html(tableHead);
+                    $("#csvTable tbody").html(tableBody);
+                    $(".csv-info").html(
+                        `Showing ${rowCount} rows × ${colCount} columns`);
+
+                    // Apply additional styling after table is loaded
+                    $("#csvTable").css('width', '100%');
+                    $("#csvTable td, #csvTable th").css('padding', '8px 12px');
+                    $("#csvTable").addClass('table-sm'); // For more compact view
+                },
+                error: function() {
+                    $("#csvTable").html(
+                        '<tr><td colspan="10" class="text-center text-danger">Error loading CSV file</td></tr>'
+                    );
+                }
+            });
+        } else {
+            html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
+                  <h4>Preview not available for .${ext} files</h4>
+                </div>`;
+            $("#ViewerModalBody").html(html);
+        }
+
+        $("#viewDocument").modal("show");
+    });
 
     // Download document
     function downloadDocument(fileUrl) {

@@ -3547,10 +3547,10 @@ class StaffController extends Controller
             })
 
             ->addColumn('created', function ($row) {
-                return $row->created_at ? $row->created_at->format('d-M-Y H:i') : '-';
+                return $row->created_at ? Carbon::parse($row->created_at)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('updated', function ($row) {
-                return $row->updated_at ? $row->updated_at->format('d-M-Y H:i') : '-';
+                return $row->updated_at ? Carbon::parse($row->updated_at)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('history', function ($row) {
                 return url('hr/attach-licenses/history', $row->id);
