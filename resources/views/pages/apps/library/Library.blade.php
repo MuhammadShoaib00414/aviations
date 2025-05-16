@@ -762,7 +762,7 @@
 
                                         return '<div class="btn-group" role="group">' +
                                             '<a href="' + viewUrl +
-                                            '" target="_blank" class="rounded-start blueBtn px-2 w-65px" style="line-height:2">View</a>' +
+                                            '" target="_blank" class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2">View</a>' +
                                             '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
                                             downloadUrl + '">' +
                                             '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +
