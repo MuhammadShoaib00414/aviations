@@ -302,7 +302,17 @@ class LeaveTypeController extends Controller
     public function calculateTotalDays(Request $request) {
         $start = Carbon::parse($request->start_date);
         $end = Carbon::parse($request->end_date);
-        $employeeId = $request->staff_id;
+
+        $user = Auth::user()->id;
+        $staff_id = $request->staff_id;
+
+        if($staff_id){
+            $employeeId = $request->staff_id;
+        }else{
+            $employee = Employee::where('user_id', $user)->select('id')->first();
+            $employeeId = $employee->id;
+        }
+
 
         $employee = Employee::where('id', $employeeId)->select('user_id')->first();
         $user_id = $employee->user_id;
