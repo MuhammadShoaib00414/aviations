@@ -7,6 +7,9 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
+               div.dataTables_wrapper div.dataTables_length {
+            padding-right: 1.25rem !important
+        }
     </style>
     @section('title')
         Flight Numbers
@@ -99,7 +102,7 @@
             @endcan
         </div>
         <div class="col-lg-7 col-sm-6 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">

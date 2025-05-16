@@ -50,7 +50,7 @@
         </div>
 
 
-        <ul class="nav nav-tabs nav-line-tabs ms-3" role="tablist">
+        <ul class="nav nav-tabs nav-line-tabs ms-3 mb-3" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
                     data-bs-toggle="tab" href="#general-tab" role="tab">General</a>
