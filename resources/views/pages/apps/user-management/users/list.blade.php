@@ -191,10 +191,10 @@
                                 {{ $employee->last_name }}
                             </a>
                         </td>
-                        <td class="align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
+                        <td class="align-middle text-nowrap px-5">{{ $employee->email }}</td>
                         <td class="align-middle text-nowrap px-5">
                             @php
-                                $airport_name = DB::table('airports')
+                                $airport_name = DB::table('airports')->select('iata_code')
                                     ->where('id', $employee->user?->airport_id)
                                     ->first();
                                 if ($airport_name) {

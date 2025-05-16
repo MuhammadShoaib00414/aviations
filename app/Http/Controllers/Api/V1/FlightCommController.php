@@ -222,11 +222,13 @@ class FlightCommController extends Controller
             'arrivalAirport:id,iata_code',
             'aircraft:id,name,aircraft_type_id',
             'aircraft.aircraftType:id,icao',
+            'trcsData:id,flight_id,name,mobile,remarks,crew,pantry,captain,dow,doi_trc,mtow,rtow,taxi,block,trip,eet,take_off,uplifted,altn,before_arrival,before_departure,after_departure',
+            'ckin:id,flight_id,ckin_staff_names,gate_staff_names,gate_spvr_staff_names,spvr_names,desk_no,desk_used,ckin_opened,ckin_closed,gate_opened,gate_closed,bdg_started,bdg_completed,secured_at_ckin,secured_at_gate',
         ])->select(
             'id', 'flight_info', 'aircraft_id', 'aircraft_type_id', 'airline_id',
             'atd','sta','ata','std','departure_airport_id', 'arrival_airport_id', 'capacity_f',
             'capacity_c', 'capacity_j', 'capacity_s', 'capacity_y','capacity_m','gate','pos','pax_a_actual',
-            'pax_c_actual','pax_w_actual','pax_y_actual','pax_inf_actual'
+            'pax_c_actual','pax_w_actual','pax_y_actual','pax_inf_actual','call_sign','baggage'
         )->where('id', $flight_id)->first();
 
 

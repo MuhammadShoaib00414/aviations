@@ -348,7 +348,7 @@ Route::get('get-duesseldorf-airport-data', function () {
 
     // arrivals
     //departures
-    $flights = getDuesseldorfAirportData("2025-03-25", "EI698", "arrival");
+    $flights = getDuesseldorfAirportData("2025-05-06", "BWA230", "arrival");
 
     // echo "<pre>";
     return ($flights);

@@ -211,6 +211,13 @@
                 fixedColumns: {
                     leftColumns: 2,
                 },
+                      initComplete: function() {
+                        const $tableWrapper = $('#attachLicensesTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
                 columns: [
                     // {
@@ -251,6 +258,7 @@
                     {
                         data: 'actions',
                         name: 'actions',
+                        class: 'text-center',
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
@@ -295,7 +303,7 @@
                         name: 'status',
                         render: function(data, type, row) {
                             let statusClass = data === 'Valid' ? 'greenBtn' : 'deleteBtn';
-                            return `<button class="${statusClass} rounded">${data}</button>`;
+                            return `<button class="${statusClass} rounded w-70px">${data}</button>`;
                         }
                     },
                     {

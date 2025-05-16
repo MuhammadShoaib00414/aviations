@@ -69,8 +69,8 @@
             @endforeach
         </div>
         <!-- Save Changes Button -->
-        <button id="save-changes"
-            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
+        <button
+            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes">Save
             Changes <i class="fa-save fa-solid"></i></button>
     </ul>
 
@@ -589,8 +589,8 @@
                     </div>
                 </div>
                 <div class="col-lg-9 col-sm-6">
-                    <button id="save-changes"
-                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end">Save
+                    <button
+                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end save-changes">Save
                         Changes <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
@@ -804,7 +804,7 @@
                 }
 
                 // Handle the form submission (Save Changes)
-                $('#save-changes').on('click', function() {
+                $('.save-changes').on('click', function() {
                     var selectedAirports = $('#selected_handling_airports').val();
                     var airportId = $('.airport-tab.active').data('airport-id');
                     var airlineId = $('.airport-tab.active').data('airline-id');
@@ -884,12 +884,12 @@
                                     $('#flash-message-container').html(flasherHtml);
                                 });
                             }
-                            $('#save-changes').prop('disabled', false);
+                            $('.save-changes').prop('disabled', false);
                         },
                         error: function(xhr) {
                             console.error("Error saving changes:", xhr.responseText);
                             alert('Error saving changes.');
-                            $('#save-changes').prop('disabled', false);
+                            $('.save-changes').prop('disabled', false);
                         }
                     });
                 });
