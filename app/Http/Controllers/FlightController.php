@@ -106,10 +106,12 @@ class FlightController extends Controller
                 ->addColumn('etd', fn($row) => isset($row->etd) ? Carbon::parse($row->etd)->format('Y-m-d H:i') : '-')
                 ->addColumn('atd', fn($row) => isset($row->atd) ? Carbon::parse($row->atd)->format('Y-m-d H:i') : '-')
                 ->addColumn('abn', fn($row) => isset($row->abn) ? Carbon::parse($row->abn)->format('Y-m-d H:i') : '-')
+                ->addColumn('dep_otp', fn($row) => isset($row->std) && isset($row->atd) ? Carbon::parse($row->std)->diffInMinutes(Carbon::parse($row->atd)) . "min" : '-')
                 ->addColumn('sta', fn($row) => isset($row->sta) ? Carbon::parse($row->sta)->format('Y-m-d H:i') : '-')
                 ->addColumn('eta', fn($row) => isset($row->eta) ? Carbon::parse($row->eta)->format('Y-m-d H:i') : '-')
                 ->addColumn('tdn', fn($row) => isset($row->tdn) ? Carbon::parse($row->tdn)->format('Y-m-d H:i') : '-')
                 ->addColumn('ata', fn($row) => isset($row->ata) ? Carbon::parse($row->ata)->format('Y-m-d H:i') : '-')
+                ->addColumn('arr_otp', fn($row) => isset($row->sta) && isset($row->ata) ? Carbon::parse($row->sta)->diffInMinutes(Carbon::parse($row->ata)) . "min" : '-')
                 ->addColumn('flight', function ($row) {
                     $flight_number = $row->flight_info ?? '-';
                     return '<a href="' . url('/flight-tracker-history/' . $row->id) . '" target="_blank">' . e($flight_number) . '</a>';
