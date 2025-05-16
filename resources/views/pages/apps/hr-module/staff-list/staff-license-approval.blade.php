@@ -675,7 +675,7 @@
     $(document).on("click", ".viewLicenseDocument", function() {
         let FileName = $(this).data("url");
         let FileNameTitle = $(this).data("name");
-        $("#ViewerTitle").text(FileNameTitle);
+        $("#LicenseApprovalviewDocument #ViewerTitle").text(FileNameTitle);
         let ext = FileName.split('.').pop().toLowerCase();
         let html = "";
         let fileUrl = FileName ? `{{ asset('uploads/attach-license-document/${FileName}') }}` : null;
