@@ -52,7 +52,7 @@
                 @endcan
             @endif
             @can('Trainigs And Office Dutie')
-                <li class="nav-item-inner" role="presentation">
+                <li class="nav-item-inner ms-3" role="presentation">
                     <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         Trainings and Office Duties
@@ -60,7 +60,7 @@
                 </li>
             @endcan
             @can('Load And Publish')
-                <li class="nav-item-inner" role="presentation">
+                <li class="nav-item-inner ms-3" role="presentation">
                     <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish"
                         data-bs-toggle="tab"
                         class="{{ request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
