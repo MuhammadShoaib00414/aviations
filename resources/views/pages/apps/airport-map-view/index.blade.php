@@ -1920,8 +1920,11 @@
             //     ];
             // }
             
+            console.log('flightData',flightData);
             // Place aircraft icons on the map
             flightData.forEach(function(point, index) {
+            console.log('point',point);
+
                 if (point.lat && point.long) {
                     // Alternate between different colored icons
                     var icon;
@@ -1940,9 +1943,12 @@
                     // Popup content
                     var popupContent = `
                         <div style="background: rgba(33, 33, 33, 0.9); color: white; padding: 8px; border-radius: 4px; min-width: 120px; font-size: 12px;">
-                            <div style="font-weight: bold; margin-bottom: 3px;">${point.callsign || 'FIN15'} ${point.hex_ident || '461F09'}</div>
+                           <div>Flight Info: ${point.flight_info || 'N/A'}</div>
                             <div>Reg: ${point.registration || 'N/A'}</div>
-                            <div>Type code: ${point.type_code || 'N/A'}</div>
+                            <div>Type code: ${point.type || 'N/A'}</div>
+                         
+                            <div>Flight Number: ${point.flight_number_id || 'N/A'}</div>
+                         
                             <div>Altitude: ${point.altitude || 'N/A'} ft</div>
                             <div>Speed: ${point.speed || 'N/A'} kt</div>
                             <div>Source: ${point.source || 'ADS-B'}</div>

@@ -21,13 +21,20 @@ class FlightPositionController extends Controller
     {
         $currentDate = Carbon::now();
         $today = $currentDate->format('l, d F Y');
+        
+        // Join flight_positions with flights table to get flight information
         $loginLocations = DB::table('flight_positions')
-        ->whereDate('created_at', $currentDate) // fetches only records created today
-            ->orderByDesc('created_at')
-            // ->limit(10)
+            ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
+            ->select('flight_positions.*', 'flights.flight_info', 'flights.flight_number_id', 
+                    'flights.scheduled_arrival_time', 'flights.scheduled_departure_time')
+            ->whereDate('flight_positions.created_at', $currentDate)
+            ->orderByDesc('flight_positions.created_at')
+           
             ->get();
+        
         $airports = Airport::where('handling_airport', 1)->get();
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today','airports'));
+        return view('pages.apps.airport-map-view.index', compact('loginLocat    
+        [09ions', 'today','airports'));
     }
 
 
@@ -93,9 +100,12 @@ class FlightPositionController extends Controller
 
     public function syncFlightPosition()
     {
-        // $flightsPositions = FlightPosition::all();
-
-        $flightsPositions = DB::table('flight_positions')->get();
+        // Join flight_positions with flights table to get flight information
+        $flightsPositions = DB::table('flight_positions')
+            ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
+            ->select('flight_positions.*', 'flights.flight_info', 'flights.flight_number_id', 
+                    'flights.scheduled_arrival_time', 'flights.scheduled_departure_time')
+            ->get();
         
         return response()->json([
             'flightspositions' => $flightsPositions

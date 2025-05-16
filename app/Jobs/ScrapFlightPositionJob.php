@@ -24,12 +24,12 @@ class ScrapFlightPositionJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    protected $icao_code;
+    protected $name;
     protected $flightId;
 
-    public function __construct($icao_code, $flightId = null)
+    public function __construct($name, $flightId = null)
     {
-        $this->icao_code = $icao_code;
+        $this->name = $name;
         $this->flightId = $flightId;
     }
 
@@ -39,10 +39,10 @@ class ScrapFlightPositionJob implements ShouldQueue
 
     public function handle()
     {
-        // dd($this->icao_code);
+        // dd($this->name);
         set_time_limit(0);
 
-        // Log::info('Starting aircraft scrape for: ' . $this->icao_code);
+        // Log::info('Starting aircraft scrape for: ' . $this->name);
 
         $userAgents = [
             'Mozilla/5.0 ...',
@@ -59,7 +59,7 @@ class ScrapFlightPositionJob implements ShouldQueue
             mkdir($tempUserDataDir, 0755, true);
         }
 
-        // Log::info('Using temp directory: ' . $tempUserDataDir);
+        Log::info('Using temp directory: ' . $tempUserDataDir);
 
         $options = (new ChromeOptions)->addArguments([
             '--headless',
@@ -81,27 +81,27 @@ class ScrapFlightPositionJob implements ShouldQueue
         // Verify ChromeDriver endpoint
         $chromeDriverUrl = 'http://localhost:9515';
         // $chromeDriverUrl = 'http://localhost:9515/wd/hub';
-        // Log::info('Connecting to ChromeDriver at: ' . $chromeDriverUrl);
+        Log::info('Connecting to ChromeDriver at: ' . $chromeDriverUrl);
 
         $driver = RemoteWebDriver::create($chromeDriverUrl, $capabilities);
         $browser = new Browser($driver);
         $rand = rand(1000, 9999);
 
         // Take initial screenshot
-        $this->takeScreenshot($driver, 'initial', $this->icao_code);
+        $this->takeScreenshot($driver, 'initial', $this->name);
 
 
         try {
             $browser->visit('https://globe.adsbexchange.com');
-            $this->takeScreenshot($driver, 'page-loaded', $this->icao_code);
+            $this->takeScreenshot($driver, 'page-loaded', $this->name);
 
-            for ($i = 0; $i < 8; $i++) {
+            for ($i = 0; $i < 10; $i++) {
                 $browser->waitFor('.ol-zoom-out', 5000)->press('.ol-zoom-out');
             }
-            $this->takeScreenshot($driver, 'zoomed-out', $this->icao_code);
+            $this->takeScreenshot($driver, 'zoomed-out', $this->name);
 
             $browser->waitFor('#tabs', 5000)->press('#ui-id-3');
-            $this->takeScreenshot($driver, 'column-tab', $this->icao_code);
+            $this->takeScreenshot($driver, 'column-tab', $this->name);
 
             $browser->waitFor('#column_registration_cb', 5000)->click('#column_registration_cb');
             $browser->waitFor('#column_squawk_cb', 5000)->click('#column_squawk_cb');
@@ -117,17 +117,17 @@ class ScrapFlightPositionJob implements ShouldQueue
 
             $browser->waitFor('#column_data_source_cb', 5000)->click('#column_data_source_cb');
             $browser->waitFor('#column_military_cb', 5000)->click('#column_military_cb');
-            $this->takeScreenshot($driver, 'columns-configured', $this->icao_code);
+            $this->takeScreenshot($driver, 'columns-configured', $this->name);
 
             $browser->waitFor('#tabs', 5000)->press('#ui-id-2');
             $browser->waitFor('#planesTable', 5000);
-            $this->takeScreenshot($driver, 'planes-table', $this->icao_code);
+            $this->takeScreenshot($driver, 'planes-table', $this->name);
 
-            $browser->type('#filters_registration_input', $this->icao_code)
+            $browser->type('#filters_registration_input', $this->name)
                 ->press('#filters_registration button[type="submit"]');
-            $this->takeScreenshot($driver, 'filter-applied', $this->icao_code);
+            $this->takeScreenshot($driver, 'filter-applied', $this->name);
             $browser->waitFor('#expand_sidebar_button', 5000)->press('#expand_sidebar_button');
-            $this->takeScreenshot($driver, 'expand_sidebar_button', $this->icao_code);
+            $this->takeScreenshot($driver, 'expand_sidebar_button', $this->name);
             $data = $browser->script("
                 return Array.from(document.querySelectorAll('#planesTable > tbody > tr')).map(row => {
                     const cols = row.querySelectorAll('td');
@@ -154,7 +154,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                     };
                 });
             ");
-            $this->takeScreenshot($driver, 'data-captured', $this->icao_code);
+            $this->takeScreenshot($driver, 'data-captured', $this->name);
 
             foreach ($data[0] as $row) {
                 FlightPosition::updateOrCreate(
@@ -164,6 +164,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                     ],
                     [
                         'callsign' => $row['callsign'],
+                        'hex_id' => $row['hex_id'],
                         'registration' => $row['registration'],
                         'type' => $row['type'],
                         'squawk' => $row['squawk'],
@@ -185,10 +186,10 @@ class ScrapFlightPositionJob implements ShouldQueue
                     ]
                 );
             }
-            $this->takeScreenshot($driver, 'process-complete', $this->icao_code);
+            $this->takeScreenshot($driver, 'process-complete', $this->name);
 
         } catch (\Exception $e) {
-            $this->takeScreenshot($driver, 'error-occurred', $this->icao_code);
+            $this->takeScreenshot($driver, 'error-occurred', $this->name);
             Log::error("Error scraping aircraft: " . $e->getMessage());
         } finally {
             $browser->quit();
@@ -212,7 +213,7 @@ class ScrapFlightPositionJob implements ShouldQueue
         }
 
         $driver->takeScreenshot($publicScreenshotPath);
-        // Log::info("Screenshot saved for step '{$step}': " . $publicScreenshotPath);
+        Log::info("Screenshot saved for step '{$step}': " . $publicScreenshotPath);
     }
 
     protected function recursiveRemoveDir($dir)
