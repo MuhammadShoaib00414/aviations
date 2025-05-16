@@ -38,23 +38,23 @@
         id="terminateStaffTable">
         <thead class="text-center">
             <tr>
-                <th style="line-height:2" class="text-dark px-3">No</th>
-                <th style="line-height:2" class="text-dark px-5">Picture</th>
-                <th style="line-height:2" class="text-dark px-5" nowrap="nowrap">First Name</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Last Name</th>
-                <th style="line-height:2" class="text-dark px-5">Location</th>
-                <th style="line-height:2" class="text-dark px-5">Station</th>
-                <th style="line-height:2" class="text-dark px-5">Company</th>
-                <th style="line-height:2" class="text-dark px-5">Department</th>
-                <th style="line-height:2" class="text-dark px-5">Position</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Staff No</th>
-                <th style="line-height:2" class="text-dark px-5">Email</th>
-                <th style="line-height:2" class="text-dark px-5">DOJ</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Min Hrs</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Max Hrs</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Annual Leave</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Date Of Termination</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Reason</th>
+                <th class="text-dark px-5 align-middle text-nowrap">No</th>
+                <th class="text-dark px-5 align-middle">Picture</th>
+                <th class="text-dark px-5 align-middle" nowrap="nowrap">First Name</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Last Name</th>
+                <th class="text-dark px-5 align-middle">Location</th>
+                <th class="text-dark px-5 align-middle">Station</th>
+                <th class="text-dark px-5 align-middle">Company</th>
+                <th class="text-dark px-5 align-middle">Department</th>
+                <th class="text-dark px-5 align-middle">Position</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Staff No</th>
+                <th class="text-dark px-5 align-middle">Email</th>
+                <th class="text-dark px-5 align-middle">DOJ</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Min Hrs</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Max Hrs</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Annual Leave</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Date Of Termination</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Reason</th>
 
             </tr>
 
@@ -88,6 +88,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                           initComplete: function() {
+                    const $tableWrapper = $('#terminateStaffTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     fixedColumns: {

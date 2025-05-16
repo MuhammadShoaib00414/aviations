@@ -116,7 +116,7 @@
 
                     </tr>
                     <tr>
-                        <th nowrap="nowrap" class="px-5">Name</th>
+                        <th nowrap="nowrap" class="px-5 pt-1">Name</th>
                         <th nowrap="nowrap" class="px-5">IATA</th>
                         <th nowrap="nowrap" class="px-5">ICAO</th>
                         <th nowrap="nowrap" class="px-5">Subfleet</th>

@@ -26,14 +26,14 @@
                     }
                 </script>
                 <div class="row mb-3 align-items-center">
-                    <div class="col-2 no-left-padding">
+                    <div class="col-2 ps-0">
                         <div class="input-group">
                             <input type="text" name="abbr" id="abbr" autocomplete="off" class="input rounded" value=""
                                  oninput="capitalizeInput(this)">
                             <label class="user-label" for="abbr">Abbrivation*</label>
                         </div>
                     </div>
-                    <div class="col-3 no-left-padding">
+                    <div class="col-3">
                         <div class="input-group">
                             <input type="text" name="name" id="name" autocomplete="off" class="input rounded" value=""
                                  oninput="capitalizeInput(this)">
@@ -53,12 +53,12 @@
                             <label class="form-check-label serviceLabel" for="no">No</label>
                         </div>
                     </div>
-                    <div class="col-1">
+                    <div class="col-1 pe-0">
                         <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0" type="button" id="btnsla">Save <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
-                    <div class="col no-left-padding">
+                    <div class="col">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
                                 <label class="serviceHeading">Arrival Services</label>
@@ -77,7 +77,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="arr_staff_req" autocomplete="off" class="input rounded w-250px"  value="" >
                                     <label class="user-label">Staff Required</label>
@@ -109,7 +109,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="arr_staff_min" autocomplete="off" class="input rounded w-250px" value="" >
                                     <label class="user-label">Staff Minimum</label>
@@ -147,7 +147,7 @@
                 </div>
 
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
-                    <div class="col no-left-padding">
+                    <div class="col">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
                                 <label class="serviceHeading">Turnaround Services</label>
@@ -168,7 +168,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="turn_staff_req" autocomplete="off" class="input rounded w-250px" value="" >
                                     <label class="user-label">Staff Required</label>
@@ -201,7 +201,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="turn_staff_min" autocomplete="off" class="input rounded w-250px"
                                         value="" >
@@ -241,7 +241,7 @@
                 </div>
 
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
-                    <div class="col no-left-padding">
+                    <div class="col">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
                                 <label class="serviceHeading">Departure Services</label>
@@ -261,7 +261,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="dep_staff_req" autocomplete="off" class="input rounded w-250px" value="" >
                                     <label class="user-label">Staff Required</label>
@@ -294,7 +294,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="dep_staff_min" autocomplete="off" class="input rounded w-250px" value="" >
                                     <label class="user-label">Staff Minimum</label>
@@ -332,7 +332,7 @@
                 </div>
             </form>
 
-            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0" type="button" id="btnsla">Save <i class="fa-save fa-solid"></i></button>
+            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-n3" type="button" id="btnsla">Save <i class="fa-save fa-solid"></i></button>
 
         </div>
     </div>

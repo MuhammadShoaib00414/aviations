@@ -67,6 +67,10 @@
                     <th class="px-5 align-middle">Description</th>
                     <th class="px-5 align-middle">Application</th>
                     <th class="px-5 align-middle">Content</th>
+                    <th class="px-5 align-middle">Created By</th>
+                    <th class="px-5 align-middle">Created By Time</th>
+                    <th class="px-5 align-middle">Updated By</th>
+                    <th class="px-5 align-middle">Updated By Time</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
             </thead>
@@ -260,6 +264,22 @@
                         },
                         {
                             "data": "content",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "created_by",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "created_by_time",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "updated_by",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "updated_by_time",
                             "class": "text-nowrap text-start"
                         },
                         {

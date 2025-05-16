@@ -14,7 +14,12 @@ class Flighttype extends Model
        'code',
        'description',
        'application',
-       'content'
+       'content',
+       'created_by',
+       'created_by_time',
+       'updated_by',
+       'updated_by_time',
+
     ];
 
     public function flighttype()

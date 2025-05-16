@@ -77,7 +77,7 @@ class StaffLocationController extends Controller
                 ->addColumn('actions', function ($row) {
                     if ($row->status == "Active") {
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" class="btn btn-danger btn-disable btn-sm p-2" 
+                                    <button type="button" class="removeBtn rounded"
                                         data-url="' . route('admin.airport.update_stafflocation', ['staff_locations' => 'Inactive', 'airport' => $row->id]) . '">
                                         Remove
                                     </button>
@@ -105,10 +105,10 @@ class StaffLocationController extends Controller
     ]);
 
     $airport = Airport::findOrFail($request->airport_id);
-    $airport->staff_locations = 'Active'; 
+    $airport->staff_locations = 'Active';
     $airport->save();
 
-    Flasher::addSuccess("Staff location added successfully!");
+    Flasher::addSuccess("Staff location added.");
 
     return response()->json([
         'status' => true,
@@ -121,7 +121,7 @@ class StaffLocationController extends Controller
         $airport->staff_locations = $staff_locations;
         $airport->save();
 
-        Flasher::addSuccess("Staff location remove successfully!");
+        Flasher::addSuccess("Staff location remove.");
 
         return response()->json([
             'status' => true,

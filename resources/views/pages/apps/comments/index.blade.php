@@ -665,6 +665,7 @@
                     {
                         data: 'document',
                         name: 'document',
+                        class: 'text-center',
                         render: function(data, type, row) {
                             if (row.resource_name && data && data !== 'N/A') {
                                 return `

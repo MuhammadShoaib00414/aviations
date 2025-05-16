@@ -81,6 +81,10 @@
                 width: 20%;
             }
         }
+
+        div.dataTables_wrapper div.dataTables_length {
+            padding-right: 1.25rem !important
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -390,7 +394,7 @@
                     aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1 pe-lg-3">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -467,7 +471,7 @@
                 <div class="tab-pane fade" id="Export-Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1 pe-lg-3">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -504,7 +508,7 @@
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center h-20px">
                                 <tr>
-                                    <th rowspan="2" class="px-5 align-middle no-wrap">Flight Number
+                                    <th rowspan="2" class="px-5 align-middle text-nowrap">Flight Number
                                         (Sector)
                                     </th>
                                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
@@ -535,7 +539,7 @@
                     aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -593,7 +597,7 @@
                 <div class="tab-pane fade " id="By-Staff" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -706,7 +710,7 @@
                 <div class="tab-pane fade " id="Office-Duties" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -780,7 +784,7 @@
                 <div class="tab-pane fade " id="By-Airline" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -815,7 +819,7 @@
                     <div class="data-table table-responsive  ">
                         <table id="airlineDataTable"
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                            <thead class="text-center h-20px">
+                            <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
                                     <th class="px-5 align-middle" nowrap="nowrap">Logo</th>
@@ -838,7 +842,7 @@
                 <div class="tab-pane fade " id="By-Flight" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -893,7 +897,7 @@
                 <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">

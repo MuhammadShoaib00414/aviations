@@ -112,13 +112,13 @@
             <thead class="text-center">
                 <tr class="h-20px">
                     <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
+                    <th rowspan="1" class="px-5 pt-1 align-middle" colspan="4">Aircraft Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                     <th rowspan="2" class="px-5 align-middle">Body Type</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
                 <tr class="h-20px">
-                    <th class="px-5 align-middle" nowrap="nowrap">Name</th>
+                    <th class="px-5 pt-1 align-middle" nowrap="nowrap">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Count</th>
@@ -630,7 +630,6 @@
 
                 $(document).on('click', '#addAircraftType', function(e) {
                     $("#modalLable").text("Add Aircraft Type");
-                    $("#actionBtn").text("Save");
                     $("#addAircraftTypeModal").modal('show');
                 });
 

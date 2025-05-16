@@ -24,14 +24,14 @@
                     }
                 </script>
                 <div class="row mb-3 align-items-center">
-                    <div class="col-2 no-left-padding">
+                    <div class="col-2 ps-0">
                         <div class="input-group">
                             <input type="text" name="abbr" autocomplete="off" class="input rounded"
                                 value="{{ $service->abbr }}" required="" oninput="capitalizeInput(this)">
                             <label class="user-label">Abbrivation*</label>
                         </div>
                     </div>
-                    <div class="col-3 no-left-padding">
+                    <div class="col-3">
                         <div class="input-group">
                             <input type="text" name="name" autocomplete="off" class="input rounded"
                                 value="{{ $service->name }}" required="" oninput="capitalizeInput(this)">
@@ -53,7 +53,7 @@
                             <label class="form-check-label serviceLabel" for="no">No</label>
                         </div>
                     </div>
-                    <div class="col-1">
+                    <div class="col-1 pe-0">
                         <button
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0"
                         type="button" id="btnsla">Save Changes<i class="fa-save fa-solid"></i></button>
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
-                    <div class="col no-left-padding">
+                    <div class="col">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
                                 <label class="serviceHeading">Arrival Services</label>
@@ -85,7 +85,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="arr_staff_req" autocomplete="off" class="input rounded"
                                         value="{{ $service->arr_staff_req }}">
@@ -125,7 +125,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="arr_staff_min" autocomplete="off"
                                         class="input rounded" value="{{ $service->arr_staff_min }}">
@@ -169,7 +169,7 @@
                 </div>
 
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
-                    <div class="col no-left-padding">
+                    <div class="col">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
                                 <label class="serviceHeading">Turnaround Services</label>
@@ -194,7 +194,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="turn_staff_req" autocomplete="off"
                                         class="input rounded" value="{{ $service->turn_staff_req }}">
@@ -233,7 +233,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="turn_staff_min" autocomplete="off"
                                         class="input rounded" value="{{ $service->turn_staff_min }}">
@@ -277,7 +277,7 @@
                 </div>
 
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
-                    <div class="col no-left-padding">
+                    <div class="col">
                         <div class="serviceHead d-flex mb-2">
                             <div class="w-150px">
                                 <label class="serviceHeading">Departure Services</label>
@@ -301,7 +301,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="dep_staff_req" autocomplete="off"
                                         class="input rounded" value="{{ $service->dep_staff_req }}">
@@ -340,7 +340,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3 no-left-padding">
+                            <div class="col-3">
                                 <div class="input-group">
                                     <input type="number" name="dep_staff_min" autocomplete="off"
                                         class="input rounded" value="{{ $service->dep_staff_min }}">
@@ -386,7 +386,7 @@
         </form>
         <div class="d-flex justify-content-end">
             <button
-                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0"
+                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-n3"
                 type="button" id="btnsla">Save Changes<i class="fa-save fa-solid"></i></button>
         </div>
 

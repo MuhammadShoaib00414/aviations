@@ -166,7 +166,7 @@ class AnnouncementController extends Controller
                          <div style="display: flex; flex-direction: column;">
                             <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
                             <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
-                                <button class="blueBtn w-45px attachment-view-btn viewDocument" data-url="' . $filePath . '">View</button>
+                                <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="'.$row->title.'" data-url="' . $filePath . '">View</button>
                                 <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
                             </div>
                          </div>';
