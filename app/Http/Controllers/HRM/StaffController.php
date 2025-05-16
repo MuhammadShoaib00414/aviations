@@ -104,6 +104,7 @@ class StaffController extends Controller
             'first_name',
             'last_name',
             'branch_id',
+            'company',
             'company_doj',
             'min_hours',
             'max_hours',
@@ -116,7 +117,9 @@ class StaffController extends Controller
             'user_id',
             'gender',
             'address',
-            'designation_id'
+            'designation_id',
+            'staff_no'
+
         ])
             ->with([
                 'staffcompany:id,name',
@@ -205,6 +208,9 @@ class StaffController extends Controller
                 $actionButtons .= "</div>";
             }
 
+
+
+
             return [
                 'no' => $key + 1,
                 'picture' => $picture,
@@ -212,10 +218,11 @@ class StaffController extends Controller
                 'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
-                'company' => $employee->staffcompany?->name ?? '',
+                'company' => $company = $employee->staffcompany?->name ?? $employee->company,
                 'department' => $employee->department?->name ?? '',
                 'position' => $employee->position?->name ?? '',
-                'staff_no' => '#EMP00' . $employee->id,
+//                'staff_no' => '#EMP00' . $employee->id,
+                'staff_no' => $employee->staff_no ?? '',
                 'email' => "<span>{$employee->user?->email}<br>
                         <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
                     </span>",
