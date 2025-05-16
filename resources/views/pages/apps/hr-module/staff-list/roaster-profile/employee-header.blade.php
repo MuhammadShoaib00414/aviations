@@ -161,7 +161,7 @@
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
-                        <img id="blah" width="100" class="uploadBtn w-150px"
+                        <img id="blah" width="100" class="uploadBtn w-150px bg-transparent"
                              onclick="document.getElementById('fileInput').click();"
                              data-bs-toggle="tooltip" data-bs-placement="bottom"
                              data-bs-custom-class="custom-tooltip"
@@ -313,7 +313,7 @@
                     </a>
                 </li>
                 @endcan
-              
+
 
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/my-leave/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
@@ -322,7 +322,7 @@
                     </a>
                 </li>
 
-               
+
 
             </ul>
         </div>
@@ -583,7 +583,7 @@
                                 avatarPreview.src = canvas.toDataURL('image/png');
                                 avatarPreview.style.display = 'block';
                                 $('#imageEditorModal').modal('hide');
-                                
+
                             } else {
 
                             }

@@ -97,6 +97,9 @@
             span.airport-option-icao {
                 width: 35px;
             }
+              div.dataTables_wrapper div.dataTables_length {
+            padding-right: 1.25rem !important
+        }
         </style>
     @endpush
     <div id="loader">

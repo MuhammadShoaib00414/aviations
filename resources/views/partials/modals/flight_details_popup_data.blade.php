@@ -19,7 +19,6 @@
                                     <a style="padding-left:7px;font-size: 13px;margin-top:0.4rem" href="#"
                                         id="aircraft-reg">
                                         {{ $flight_details['aircraft_aircraft_gate'] }}
-
                                     </a>
                                 </div>
                             </td>
@@ -559,6 +558,8 @@
                                             <td class="y-row text-start ps-2" style="width: 25%;">S</td>
                                         @elseif($flight_details['flight']['capacity_w'] != null)
                                             <td class="y-row text-start ps-2" style="width: 25%;">W</td>
+                                        @elseif($flight_details['flight']['capacity_r'] != null)
+                                            <td class="y-row text-start ps-2 pax-ldm-capacity-r">R</td>
                                         @else
                                             <td class="y-row text-start ps-2" style="width: 25%;"></td>
                                         @endif

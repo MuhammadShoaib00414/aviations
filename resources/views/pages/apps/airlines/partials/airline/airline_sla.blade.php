@@ -71,7 +71,7 @@
             <div class="col-2">
                 <div class="d-flex justify-content-end">
                     <a href="{{ url('/sla_setting') }}"
-                       class="submitButton submitButton-info float-end w-100px pt-3 ps-3">
+                       class="submitButton submitButton-info float-end w-100px pt-3 ps-3 me-1">
                         SLA Settings
                     </a>
                 </div>

@@ -142,12 +142,12 @@
                                                     <table class="table tableStandard" id="documentsTable">
                                                         <thead>
                                                             <tr>
-                                                                <th class="text-nowrap px-2">No</th>
-                                                                <th class="text-nowrap px-2">Name</th>
-                                                                <th class="text-nowrap px-2">Edition No</th>
-                                                                <th class="text-nowrap px-2">Document</th>
-                                                                <th class="text-nowrap px-2">Issue Date</th>
-                                                                <th class="text-nowrap px-2">Status</th>
+                                                                <th class="text-nowrap px-2 align-middle">No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Name</th>
+                                                                <th class="text-nowrap px-2 align-middle">Edition No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Document</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
+                                                                <th class="text-nowrap px-2 align-middle">Status</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -194,12 +194,12 @@
                                                     <table class="table tableStandard" id="readSignTable">
                                                         <thead>
                                                             <tr>
-                                                                <th class="text-nowrap px-2">No</th>
-                                                                <th class="text-nowrap px-2">Name</th>
-                                                                <th class="text-nowrap px-2">Document</th>
-                                                                <th class="text-nowrap px-2">Issue Date</th>
-                                                                <th class="text-nowrap px-2">Viewed at</th>
-                                                                <th class="text-nowrap px-2">Signed at</th>
+                                                                <th class="text-nowrap px-2 align-middle">No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Name</th>
+                                                                <th class="text-nowrap px-2 align-middle">Document</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
+                                                                <th class="text-nowrap px-2 align-middle">Viewed at</th>
+                                                                <th class="text-nowrap px-2 align-middle">Signed at</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>

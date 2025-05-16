@@ -68,7 +68,7 @@ class Kernel extends ConsoleKernel
 
 
 
-        // $schedule->command('app:send-atd-email')->everyTwoMinutes();
+        $schedule->command('app:send-atd-email')->everyTwoMinutes();
         $schedule->command('app:flight-data-by-aircraft-reg-7-days')->everyThreeMinutes(); //7-03-2025 Done
 
         // $schedule->command('app:update-schedule-missing-data')->everyMinute(); //7-03-2025
@@ -87,7 +87,7 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
-        // $schedule->command('send:delay-notifications')->everyMinute();
+        $schedule->command('send:delay-notifications')->everyMinute();
 
 
     }

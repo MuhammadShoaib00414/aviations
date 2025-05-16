@@ -81,6 +81,10 @@
                 width: 20%;
             }
         }
+
+        div.dataTables_wrapper div.dataTables_length {
+            padding-right: 1.25rem !important
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -175,8 +179,18 @@
 
                             <div class="col-lg-2_5 col-sm-6 mt-4 ps-10">
                                 <label class="mb-0 ms-2">Department</label>
-                                <select class="input rounded h-25px" id="department_id">
+                                {{-- <select class="input rounded h-25px" id="department_id" multiple>
                                     <option value="" selected disabled>Select Department</option>
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}" data-name=" {{ $department->name }}">
+                                            {{ $department->name }}
+                                        </option>
+                                    @endforeach
+                                </select> --}}
+                                <select class="input rounded h-25px" id="department_id" multiple="multiple"
+                                    data-close-on-select="false" data-allow-clear="true"
+                                    data-placeholder="Select Department">
+                                    <option value="select-all">Select All</option>
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->id }}" data-name=" {{ $department->name }}">
                                             {{ $department->name }}
@@ -380,7 +394,7 @@
                     aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1 pe-lg-3">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -457,7 +471,7 @@
                 <div class="tab-pane fade" id="Export-Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1 pe-lg-3">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -494,7 +508,7 @@
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center h-20px">
                                 <tr>
-                                    <th rowspan="2" class="px-5 align-middle no-wrap">Flight Number
+                                    <th rowspan="2" class="px-5 align-middle text-nowrap">Flight Number
                                         (Sector)
                                     </th>
                                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
@@ -525,7 +539,7 @@
                     aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -560,9 +574,9 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                             id="staffAllocationTable">
-                            <thead class="text-center h-20px">
+                            <thead class="text-center">
                                 <tr>
-                                    <th class="px-5 no-wrap">Flight Number (Sector)</th>
+                                    <th class="px-5 text-nowrap">Flight Number (Sector)</th>
                                     <th class="px-5" nowrap="nowrap">STD</th>
                                     <th nowrap="nowrap" class="px-5">STA</th>
 
@@ -583,7 +597,7 @@
                 <div class="tab-pane fade " id="By-Staff" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -696,7 +710,7 @@
                 <div class="tab-pane fade " id="Office-Duties" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -770,7 +784,7 @@
                 <div class="tab-pane fade " id="By-Airline" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -805,7 +819,7 @@
                     <div class="data-table table-responsive  ">
                         <table id="airlineDataTable"
                             class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                            <thead class="text-center h-20px">
+                            <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle w-1">No</th>
                                     <th class="px-5 align-middle" nowrap="nowrap">Logo</th>
@@ -828,7 +842,7 @@
                 <div class="tab-pane fade " id="By-Flight" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -883,7 +897,7 @@
                 <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mt-4">
                         <div class="col-12 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns s9">
+                            <div class="d-flex justify-content-end exportBtns pe-5 s9">
                                 <button type="button" class="btn btn-primary btn-sm  w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -1103,24 +1117,60 @@
                     return `${iata} | ${icao}`;
                 }
 
+                MultiSelect2('#department_id');
 
-                $('#department_id').select2({
-                    minimumResultsForSearch: Infinity,
-                    placeholder: 'Select Department',
-                    dropdownAutoWidth: true,
-                    templateResult: formatdepartmentOption,
-                    templateSelection: formatdepartmentSelection
-                });
+                function MultiSelect2(element) {
+                    $(element).select2({
+                        dropdownAutoWidth: true,
+                        closeOnSelect: false,
+                        templateSelection: function(data) {
+                            if (data.id === 'select-all') return data.text; // don't show × for select-all
+                            return data.text;
+                        }
+                    });
 
-                function formatdepartmentOption(option) {
-                    if (!option.id) return option.text;
-                    const name = $(option.element).data('name');
-                    return $(`<div><span>${name}</span></div>`);
-                }
+                    $(element).on('select2:select', function(e) {
+                        const selectedValue = e.params.data.id;
+                        const $select = $(this);
 
-                function formatdepartmentSelection(option) {
-                    if (!option.id) return option.text;
-                    return `1 selected`;
+                        if (selectedValue === "select-all") {
+                            $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                                true);
+                            $select.trigger('change');
+                            $select.select2("close");
+                        }
+                    });
+
+                    $(element).on('change', function() {
+                        const $select = $(this);
+                        const allOptions = $select.find('option:not([value="select-all"])');
+                        const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                            .length;
+                        const allSelected = selectedOptions === allOptions.length;
+
+                        if (allSelected) {
+                            $select.find('option[value="select-all"]').prop('selected', true).text(
+                                "Select All");
+                        } else {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
+
+                        const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                        if (anyOptionUnselected) {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
+
+                        // Show count like "3 selected"
+                        if (selectedOptions > 0) {
+                            $select.next('span.select2').find('ul').html(
+                                `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                            );
+                        } else {
+                            $select.next('span.select2').find('ul').html('');
+                        }
+                    });
                 }
 
                 $('#department_id').on('change', function() {
@@ -1295,8 +1345,10 @@
                 $(this).multiselect('reset'); // Reset the multiselect using its API
             });
             $('#airport_id').val(null).trigger('change');
+            $('#airline_id').val(null).trigger('change');
             $('#department_id').val(null).trigger('change');
             $('#monthSelect').val(null).trigger('change');
+            $('#flight_id').val(null).trigger('change');
 
             // Reset the stored form data for all tabs
             $('a[data-bs-toggle="tab"]').each(function() {

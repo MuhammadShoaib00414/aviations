@@ -7,6 +7,10 @@
         .ck.ck-toolbar>.ck-toolbar__items>:not(.ck-toolbar__line-break) {
             margin-right: 0px !important;
         }
+
+        .ck.ck-reset.ck-editor.ck-rounded-corners {
+            width: 100% !important;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -87,16 +91,16 @@
                         <td>{{ $license->reminder_period_text }}</td>
                         <td class="text-center">
                             @if ($license->daily_reminder)
-                           ✔️
+                                ✔️
                             @else
-                           ❌
+                                ❌
                             @endif
                         </td>
                         <td class="text-center">
                             @if ($license->disabled)
-                             ✔️
+                                ✔️
                             @else
-                       ❌
+                                ❌
                             @endif
                         </td>
                         <td>{{ $license->notes }}</td>
@@ -133,8 +137,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -256,8 +261,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -378,8 +384,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Delete License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>

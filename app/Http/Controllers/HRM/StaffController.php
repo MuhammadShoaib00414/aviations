@@ -42,6 +42,7 @@ use App\Models\HRM\StaffBreak;
 use Illuminate\Validation\Rule;
 use App\Exports\EmployeesExport;
 use App\Imports\EmployeesImport;
+use App\Mail\NewUserAccountMail;
 use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\DB;
@@ -62,11 +63,11 @@ use App\Models\HRM\Leave as LocalLeave;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\AttachLicenseHistory;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
-use Illuminate\Support\Facades\Validator;
 
 class StaffController extends Controller
 {
@@ -103,6 +104,7 @@ class StaffController extends Controller
             'first_name',
             'last_name',
             'branch_id',
+            'company',
             'company_doj',
             'min_hours',
             'max_hours',
@@ -115,7 +117,9 @@ class StaffController extends Controller
             'user_id',
             'gender',
             'address',
-            'designation_id'
+            'designation_id',
+            'staff_no'
+
         ])
             ->with([
                 'staffcompany:id,name',
@@ -193,16 +197,19 @@ class StaffController extends Controller
 
             if ($isActive && $canEdit) {
                 $actionButtons .= "
-                <a href='{$editRoutes[$employee->id]}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2'>Edit</a>
+                <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>
                 <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
                     " . csrf_field() . method_field('DELETE') . "
-                    <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px h-25px text-center'
+                    <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
                             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
                             data-form-id='{$employee->id}' title='Delete'>Delete</button>
                 </form>
             ";
                 $actionButtons .= "</div>";
             }
+
+
+
 
             return [
                 'no' => $key + 1,
@@ -211,10 +218,11 @@ class StaffController extends Controller
                 'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
-                'company' => $employee->staffcompany?->name ?? '',
+                'company' => $company = $employee->staffcompany?->name ?? $employee->company,
                 'department' => $employee->department?->name ?? '',
                 'position' => $employee->position?->name ?? '',
-                'staff_no' => '#EMP00' . $employee->id,
+//                'staff_no' => '#EMP00' . $employee->id,
+                'staff_no' => $employee->staff_no ?? '',
                 'email' => "<span>{$employee->user?->email}<br>
                         <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
                     </span>",
@@ -358,12 +366,12 @@ class StaffController extends Controller
     //                $buttons = "<div class='btn-group btn-group-sm p-0' role='group'>";
     //                if ($isActive) {
     //                    if (auth()->user()->can('Staff List')) {
-    //                        $buttons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
+    //                        $buttons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
     //                    }
     //                    if (auth()->user()->can('Staff List')) {
     //                        $buttons .= "<form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
     //                                        " . csrf_field() . method_field('DELETE') . "
-    //                                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 w-50px h-25px text-center' style='line-height:2.2'
+    //                                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 w-50px text-center' style='line-height:2.2'
     //                                                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
     //                                                data-form-id='{$employee->id}' data-bs-original-title='Delete'>
     //                                            Delete
@@ -458,13 +466,13 @@ class StaffController extends Controller
 
     //         if ($isActive) {
     //             if (auth()->user()->can('Staff List')) {
-    //                 $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
+    //                 $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
     //             }
 
     //             if (auth()->user()->can('Staff List')) {
     //                 $actionButtons .= "<form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
     //                                     " . csrf_field() . method_field('DELETE') . "
-    //                                     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px h-25px text-center'
+    //                                     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
     //                                             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
     //                                             data-form-id='{$employee->id}' title='Delete'>Delete</button>
     //                                 </form>";
@@ -597,10 +605,10 @@ class StaffController extends Controller
 
             if ($isActive && $canEdit) {
                 $actionButtons .= "
-                <a href='{$editRoutes[$employee->id]}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2'>Edit</a>
+                <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>
                 <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
                     " . csrf_field() . method_field('DELETE') . "
-                    <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px h-25px text-center'
+                    <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
                             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
                             data-form-id='{$employee->id}' title='Delete'>Delete</button>
                 </form>
@@ -849,13 +857,13 @@ class StaffController extends Controller
 
     //             if ($isActive) {
     //                 if (auth()->user()->can('Staff List')) {
-    //                     $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
+    //                     $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded-start w-50px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
     //                 }
 
     //                 if (auth()->user()->can('Staff List')) {
     //                     $actionButtons .= "<form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
     //                                     " . csrf_field() . method_field('DELETE') . "
-    //                                     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px h-25px text-center'
+    //                                     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
     //                                             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
     //                                             data-form-id='{$employee->id}' title='Delete'>Delete</button>
     //                                 </form>";
@@ -1233,6 +1241,8 @@ class StaffController extends Controller
             ]
         );
         $user->save();
+        Mail::to($user->email)
+            ->queue((new NewUserAccountMail($user))->onQueue('user_email'));
         // $user->assignRole('Employee');
         // } else {
         //     return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
@@ -3544,10 +3554,10 @@ class StaffController extends Controller
             })
 
             ->addColumn('created', function ($row) {
-                return $row->created_at ? $row->created_at->format('d-M-Y H:i') : '-';
+                return $row->created_at ? Carbon::parse($row->created_at)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('updated', function ($row) {
-                return $row->updated_at ? $row->updated_at->format('d-M-Y H:i') : '-';
+                return $row->updated_at ? Carbon::parse($row->updated_at)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('history', function ($row) {
                 return url('hr/attach-licenses/history', $row->id);
@@ -4273,6 +4283,7 @@ class StaffController extends Controller
 
         $staffData = Excel::toArray(new StaffImport, $request->file('file'));
 
+
         foreach ($staffData[0] as $key => $row) {
 
             if ($key == 0) {
@@ -4286,6 +4297,7 @@ class StaffController extends Controller
             if (is_numeric($row[4])) { // DOJ - Date of Joining
                 $row[4] = Date::excelToDateTimeObject($row[4])->format('Y-m-d'); // Convert to 'Y-m-d' format
             }
+
 
             $staffData[0][$key] = $row;
 

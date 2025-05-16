@@ -13,6 +13,7 @@ use App\Http\Controllers\FlightPositionController;
 
 //For APIs
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\FlightCommController;
 //
 
 /*
@@ -34,8 +35,13 @@ Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
 });
 
 Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group(function () {
-    Route::post('logout',        [AuthController::class, 'logout']);
- });
+   Route::post('logout',        [AuthController::class, 'logout']);
+
+   Route::prefix('flight-comm')->group(function () {
+      Route::post('all-flights', [FlightCommController::class, 'allFlights']);
+      Route::post('get-flight-details', [FlightCommController::class, 'flightDetails']);
+   });
+});
 
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();

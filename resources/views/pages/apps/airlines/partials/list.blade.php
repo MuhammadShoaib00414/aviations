@@ -142,7 +142,7 @@
     <div class="card mt-5">
         <div class="card-body">
             <div class="main">
-                <div class="row justify-content-between align-items-center">
+                <div class="row justify-content-between">
                     <div class="col-lg-2 col-sm-6">
                         {{-- @php
                             $id = request('id');
@@ -160,7 +160,7 @@
                                     : asset('storage/airline_img/Upload.jpg');
                         @endphp
 
-                        <div class="my-3 d-flex justify-content-center align-items-center flex-column">
+                        <div class="d-flex justify-content-center align-items-center flex-column">
                             <div
                                 class="logo-container position-relative w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 <!-- Main Image -->
@@ -240,7 +240,7 @@
                         @can('Airline Setting')
                             @if ($mode === 'edit')
                                 <a href="{{ url('/airline_setting/' . $airline->id) }}" target="_blank"
-                                    class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
+                                    class="btn BlueBg text-white rounded setting py-1 px-3 d-flex float-end"><svg
                                         xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-25px w-25px">
                                         <path stroke-linecap="round" stroke-linejoin="round"

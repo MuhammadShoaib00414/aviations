@@ -10,10 +10,9 @@
     </style>
 @endpush
 
-<div class="col ms-0 searchCol">
     @can('Airline Detail Flight Numbers Create')
         @if ($mode === 'edit')
-            <div class="d-flex align-items-center position-relative my-1">
+            <div class="row">
                 <div class="add-button px-1 col-11 col-lg-4 text-md-start">
                     <button id="addFlightNumberButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -23,45 +22,42 @@
             </div>
         @endif
     @endCan
-</div>
 
 @can('Airline Detail Flight Numbers Delete')
     @if ($mode === 'edit')
-        <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-            <div class="row">
-                <div class="col-sm-5 d-flex align-items-center ps-9">
-                    <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
-                        type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                    <label class="fs-5" for="selectAllFNCheckbox">Select All</label>
-                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
-                        selected flight numbers</button>
-                </div>
-                <div class="col mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboardFlight">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcelFlight">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsvFlight">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdfFlight">Export to PDF</button>
-                            </div>
+        <div class="row mt-2">
+            <div class="col-sm-5 d-flex align-items-center ps-9">
+                <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                    type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+                <label class="fs-5 mt-n2" for="selectAllFNCheckbox">Select All</label>
+                <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
+                    selected flight numbers</button>
+            </div>
+            <div class="col mt-1 m-t-1">
+                <div class="d-flex justify-content-end exportBtns">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardFlight">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelFlight">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvFlight">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfFlight">Export to PDF</button>
                         </div>
                     </div>
                 </div>
@@ -101,8 +97,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Flight Number
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -216,8 +213,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Edit
                     Flight Number
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -314,8 +312,7 @@
                 }
                 FlightNumberTable = $('#kt_table_flightNum').DataTable({
                     fixedColumns: {
-                        leftColumns: 3,
-                        rightColumns: 1
+                        leftColumns: 3
                     },
                     processing: true,
                     searching: true,

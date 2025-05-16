@@ -171,6 +171,7 @@ class Flight extends Model
         'comment',
         'c_next_week',
         'atd_email_send',
+        'creation_source',
     ];
 
     protected static function boot()

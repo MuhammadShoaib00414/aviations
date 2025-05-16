@@ -50,12 +50,14 @@
         </div>
 
 
-        <ul class="nav nav-tabs nav-fill px-4 mt-2 mb-5" role="tablist">
-            <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" href="#general-tab" role="tab">General</a>
+        <ul class="nav nav-tabs nav-line-tabs ms-3 mb-3" role="tablist">
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                    data-bs-toggle="tab" href="#general-tab" role="tab">General</a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#flights-tab" role="tab">Flights</a>
+            <li class="nav-item-inner ms-2" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#flights-tab" role="tab">Flights</a>
             </li>
         </ul>
 
@@ -82,7 +84,7 @@
             </div>
 
             <div class="d-flex flex-center pt-7 pb-3">
-                <a href="{{ url('/notifications') }}" class="submitButton submitButton-info text-center pt-3">
+                <a href="{{ url('/notifications') }}" class="submitButton submitButton-info text-center pt-3" target="_blank">
                     See All
                 </a>
             </div>
@@ -188,7 +190,7 @@
             // Check and render general notifications
             if (data.general && data.general.length > 0) {
                 const latestGeneralId = data.general[0].id;
-                console.log(latestGeneralId,lastGeneralId);
+                console.log(latestGeneralId, lastGeneralId);
 
                 if (latestGeneralId !== lastGeneralId) {
                     renderNotifications(data.general, '#general-tab');

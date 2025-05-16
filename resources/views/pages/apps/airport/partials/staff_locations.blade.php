@@ -1,24 +1,13 @@
 <div id="flash-message-container">
     {!! Flasher::render() !!}
 </div>
-<div class="add-button  col-11  col-lg-2  text-md-start mt-2">
-    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-        data-bs-target="#addStaffLocation">
-        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-        Add Staff Location
-    </button>
-</div>
-
 <div class="row mt-2">
     <div class="col searchCol">
-        <div class="d-flex align-items-center position-relative my-1">
-            <i>
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>
-            {{-- <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                class="input rounded py-2 w-250px ps-4" placeholder="Search "> --}}
-        </div>
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+            data-bs-target="#addStaffLocation">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+            Add Staff Location
+        </button>
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
@@ -53,17 +42,17 @@
     <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_stafflocations">
         <thead>
             <tr>
-                <th class="px-5 text-nowrap">No.</th>
-                <th class="px-5 text-nowrap">Name</th>
-                <th class="px-5 text-nowrap">IATA</th>
-                <th class="px-5 text-nowrap">ICAO</th>
-                <th class="px-5 text-nowrap">City</th>
+                <th class="px-5 text-nowrap align-middle">No.</th>
+                <th class="px-5 text-nowrap align-middle">Name</th>
+                <th class="px-5 text-nowrap align-middle">IATA</th>
+                <th class="px-5 text-nowrap align-middle">ICAO</th>
+                <th class="px-5 text-nowrap align-middle">City</th>
 
-                <th class="px-5 text-nowrap">Country</th>
-                <th class="px-5 text-nowrap">Time-zone</th>
-                <th class="px-5 text-nowrap">Handling Airports</th>
-                <th class="px-5 text-nowrap">Email Forwarding</th>
-                <th class="no_export" class="px-5 text-nowrap">Actions</th>
+                <th class="px-5 text-nowrap align-middle">Country</th>
+                <th class="px-5 text-nowrap align-middle">Time-zone</th>
+                <th class="px-5 text-nowrap align-middle">Handling Airports</th>
+                <th class="px-5 text-nowrap align-middle">Email Forwarding</th>
+                <th class="px-5 text-nowrap align-middle no_export">Actions</th>
             </tr>
         </thead>
         <tbody></tbody>
@@ -79,8 +68,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add New Staff Location
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close" fdprocessedid="bwar4">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close" fdprocessedid="bwar4">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -101,7 +91,9 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="submitButton submitButton-green">Save</button>
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
+                            data-dismiss="modal">Save <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </form>
@@ -284,6 +276,7 @@
                     {
                         data: 'actions',
                         name: 'actions',
+                        class:'text-center',
                         orderable: false,
                         searchable: false
                     },

@@ -7,6 +7,9 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
+               div.dataTables_wrapper div.dataTables_length {
+            padding-right: 1.25rem !important
+        }
     </style>
     @section('title')
         Flight Numbers
@@ -99,7 +102,7 @@
             @endcan
         </div>
         <div class="col-lg-7 col-sm-6 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -132,18 +135,18 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightNumberTable">
             <thead class="text-center">
                 <tr>
-                    <th class="px-0 w-1">Sel</th>
-                    <th class="px-5 align-middle text-center">No.</th>
-                    <th class="px-5">Airline</th>
-                    <th class="px-5">Flight Number</th>
-                    <th class="px-5">Flight Type</th>
-                    <th class="px-5">Call Sign</th>
-                    <th class="px-5">Departure Airport</th>
-                    <th class="px-5">Arrival Airport</th>
-                    <th class="px-5">Direction</th>
-                    <th class="px-5">Duration</th>
-                    <th class="px-5">Distance (km)</th>
-                    <th class="px-5">Actions</th>
+                    <th class="px-0">Sel</th>
+                    <th class="px-5 align-middle">No.</th>
+                    <th class="px-5 align-middle">Airline</th>
+                    <th class="px-5 align-middle">Flight Number</th>
+                    <th class="px-5 align-middle">Flight Type</th>
+                    <th class="px-5 align-middle">Call Sign</th>
+                    <th class="px-5 align-middle">Departure Airport</th>
+                    <th class="px-5 align-middle">Arrival Airport</th>
+                    <th class="px-5 align-middle">Direction</th>
+                    <th class="px-5 align-middle">Duration</th>
+                    <th class="px-5 align-middle">Distance (km)</th>
+                    <th class="px-5 align-middle">Actions</th>
                 </tr>
             </thead>
         </table>

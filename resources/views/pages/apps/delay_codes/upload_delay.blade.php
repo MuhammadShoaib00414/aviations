@@ -15,7 +15,7 @@
     <form>
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <div class="row">
-            <div class="col-sm-8 d-flex mt-4 ms-4 align-items-center">
+            <div class="col-sm-8 d-flex mt-4 align-items-center">
                 <label class="w-175px">Excel File</label>
                 <div class="input-group me-6">
                     <input id="file" name="file" type="file" accept=".xlsx, .xls"

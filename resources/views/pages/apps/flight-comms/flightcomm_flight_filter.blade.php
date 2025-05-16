@@ -51,7 +51,7 @@
                                                         }
 
                                                         $outbound_html .= '<div class="text-dark w-28px align-items">
-                                                            <div class="badge '.$obo_color.'">'.$obo_title.'</div>
+                                                            <div class="badge h-15px '.$obo_color.'">'.$obo_title.'</div>
                                                         </div>
                                                         <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$obo_time.'</div>';
 
@@ -114,7 +114,7 @@
                                                         }
 
                                                         $inbound_html .= '<div class="text-dark w-28px align-items">
-                                                            <div class="badge '.$ibo_color.'">'.$ibo_title.'</div>
+                                                            <div class="badge h-15px '.$ibo_color.'">'.$ibo_title.'</div>
                                                         </div>
                                                         <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$ibo_time.'</div>';
 
@@ -125,7 +125,7 @@
                                                 @endphp
 
                                                 <div class="timeline-item  {{($item['messages_count'] > 0)?"leftPanelItem":""}} min-h-45px pb-1">
-                                                    
+
                                                     {{-- <div class="badge redBtn" style="position: absolute;">FLIGHT CANCELLED</div> --}}
 
                                                     <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">
@@ -135,7 +135,7 @@
                                                             <img class="mh-25px mw-30px" src="{{asset('assets/images/icon/inbound.png')}}">
                                                         @endif
                                                     </div>
-                                                    
+
                                                     <div class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
                                                         <div class="m-0  d-flex">
                                                             <div class="w-70px">

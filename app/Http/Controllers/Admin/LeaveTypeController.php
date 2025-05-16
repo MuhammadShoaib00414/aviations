@@ -228,7 +228,7 @@ class LeaveTypeController extends Controller
                     </a>';
                 }
 
-                return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
+                return '<div class="'.$class.' text-light text-center rounded w-75px h-15px pb-5" data-bs-toggle="modal"
                 data-bs-target="#pendingInfoLeavesDetails" data-leave-id="'.$row->id.'">'.$status.'</div>';
             })
 
@@ -256,9 +256,9 @@ class LeaveTypeController extends Controller
                     <a href="' . $fileUrl . '" download title="Download">
                         <i class="fa fa-download" style="margin-right: 5px;"></i>
                     </a>
-                    <a href="' . $fileUrl . '" target="_blank" title="View">
+                    <button class="viewDocumentBtn" data-name="'. $row->employees?->name . '" data-url="' . $row->leave_attachment . '"  title="View">
                         <i class="fa fa-eye"></i>
-                    </a>';
+                    </button>';
                 }
 
                 return '<span>N/A</span>';

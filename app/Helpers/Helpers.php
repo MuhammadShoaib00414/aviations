@@ -1073,6 +1073,7 @@ if (!function_exists('LDMHandler')) {
                 'pax_y_actual' => $pax_y,
                 'pax_w_actual' => $pax_w,
                 'pax_a_actual' => $pax_f,
+                'creation_source'   =>  'LDM',
                 'created_at' => now()->toDateString(),
             ]);
 
@@ -1330,7 +1331,7 @@ if (!function_exists('MVTHandler')) {
             return true;
         }
 
-        if ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI") {
+        if (($message->message_type == "CPM" && substr($parsedMessage['flight_info'], 0, 2) === "AI") || ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI")) {
             $aFlight = explode("/", $parsedMessage['flight_info']);
             $flightInfo = $aFlight[0];
             $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
@@ -1810,6 +1811,7 @@ if (!function_exists('MVTHandler')) {
                 'baggage_pcs' => $baggage_pieces,
                 // 'pax_y_actual'          => $pax_mvt_total,
                 'pax_inf_actual' => $pax_mvt_inf,
+                'creation_source'   =>  'MVT',
                 'created_at' => $flightDate,
             ]);
         }
@@ -2195,6 +2197,7 @@ if (!function_exists('PNLHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'   =>  'PNL',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -2417,6 +2420,7 @@ if (!function_exists('PRLHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'   =>  'PRL',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -2667,6 +2671,7 @@ if (!function_exists('PALHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'  => 'PAL',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -2901,6 +2906,7 @@ if (!function_exists('CALHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'   =>  'CAL',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -3124,6 +3130,7 @@ if (!function_exists('PSMHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'   =>  'PSM',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -3345,6 +3352,7 @@ if (!function_exists('PTMHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'   =>  'PTM',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -3565,6 +3573,7 @@ if (!function_exists('TPMHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'   =>  'TPM',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -3711,6 +3720,7 @@ if (!function_exists('LIRHandler')) {
                 'eta' => null,
                 'tdn' => null,
                 'ata' => null,
+                'creation_source'   =>  'LIR',
                 'created_at' => Carbon::now()->toDateTimeString(),
             ]);
             $master_id = __get_flight_number($flight);
@@ -3957,6 +3967,7 @@ if (!function_exists('DIVHandler')) {
                 $duplicate->departure_airport_id = $final_destination_airport_id;
                 $duplicate->arrival_airport_id = $destination_airport_id;
                 $duplicate->arrival_date = $arrival_date;
+                $duplicate->creation_source = "DIV";
                 if ($eta) {
                     $duplicate->eta = $eta;
                 }
@@ -7601,7 +7612,8 @@ if (!function_exists("createFlightByFlightRadar")) {
                 'airline_id' => $airline_id,
                 'flight_day' => intval($my_date),
                 'departure_airport_id' => $departure_airport_id ?? 0,
-                'arrival_airport_id' => $arrival_airport_id ?? 0
+                'arrival_airport_id' => $arrival_airport_id ?? 0,
+                "creation_source"   =>  "createFlightByFlightRadar",
             ];
 
             if (!empty($fr_result['aircraft_reg'])) {
@@ -7772,7 +7784,8 @@ if (!function_exists("flightDiverted")) {
                             'airline_id' => $airline_id,
                             'flight_day' => intval($my_date),
                             'departure_airport_id' => $departure_airport_id ?? 0,
-                            'arrival_airport_id' => $arrival_airport_id ?? 0
+                            'arrival_airport_id' => $arrival_airport_id ?? 0,
+                            "creation_source"    =>  "flightDiverted"
                         ];
 
                         if (!empty($datum['aircraft_reg'])) {
@@ -11576,7 +11589,8 @@ if (!function_exists('insertCRFFlight')) {
                                 'airline_id' => $airline_id,
                                 'flight_day' => intval($my_date),
                                 'departure_airport_id' => $departure_airport_id ?? 0,
-                                'arrival_airport_id' => $arrival_airport_id ?? 0
+                                'arrival_airport_id' => $arrival_airport_id ?? 0,
+                                'creation_source'   =>  'CRF',
                             ];
 
                             // if($message->source == "scrapper"){

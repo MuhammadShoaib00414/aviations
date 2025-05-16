@@ -110,7 +110,7 @@
         // }
 
         $outbound_html .=
-            '<div class="text-dark w-28px align-items"><div class="badge ' .
+            '<div class="text-dark w-28px align-items"><div class="badge h-15px ' .
             $obo_color .
             '">' .
             $obo_title .
@@ -225,7 +225,7 @@
         // }
 
         $inbound_html .=
-            '<div class="text-dark w-28px align-items"><div class="badge ' .
+            '<div class="text-dark w-28px align-items"><div class="badge h-15px ' .
             $ibo_color .
             '">' .
             $ibo_title .
@@ -281,9 +281,9 @@
 
             <div
                 class="timeline-desc mt-1 w-370px {{ $item->status == 'Cancelled' ? 'cancelled' : '' }} {{ $leftLine }}">
-                <div class="favorite-icon" 
-                data-id="{{ $item->id }}" 
-                onclick="toggleFavorite(this)" 
+                <div class="favorite-icon"
+                data-id="{{ $item->id }}"
+                onclick="toggleFavorite(this)"
                 style="position: absolute; top: 8px; right: 8px; cursor: pointer; z-index: 10;">
                @if ($item->is_favorite)
                    <i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>
@@ -329,15 +329,15 @@
     function toggleFavorite(elem) {
     const flightId = elem.getAttribute('data-id');
     const wasFavorite = elem.innerHTML.includes('bi-star-fill');
-    
+
     // Immediate UI update (optimistic update)
-    elem.innerHTML = wasFavorite 
+    elem.innerHTML = wasFavorite
         ? '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>'
         : '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>';
-    
+
     // Disable the button during request to prevent rapid clicks
     elem.style.pointerEvents = 'none';
-    
+
     fetch(`/flights/${flightId}/toggle-favorite`, {
         method: 'POST',
         headers: {

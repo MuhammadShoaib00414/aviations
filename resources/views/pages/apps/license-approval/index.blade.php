@@ -46,7 +46,7 @@
                     <button
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
-                        {{$logo->company_name}}</button>
+                        {{ $logo->company_name }}</button>
                 </li>
             @endcan
 
@@ -117,7 +117,9 @@
                                 <th class="text-center align-middle text-nowrap px-5">Service</th>
                                 <th class="text-center align-middle text-nowrap px-5">Notification</th>
                                 <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                                <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
                                 <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+                                <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
                                 <th class="text-center align-middle text-nowrap px-5">Action</th>
                             </tr>
                         </thead>
@@ -181,7 +183,9 @@
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
                             <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -203,14 +207,11 @@
                     </div>
                 @endcan
                 <ul class="nav nav-tabs nav-line-tabs ps-8" role="tablist">
-                    @foreach($handling as $index => $airport)
+                    @foreach ($handling as $index => $airport)
                         <li class="nav-item-inner ms-{{ $index === 0 ? '0' : '3' }}" role="presentation">
-                            <a role="tab"
-                               aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
-                               href="#tabInnerAirport"
-                               data-bs-toggle="tab"
-                               id="airport_tab_{{ $airport->id }}"
-                               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center {{ $index === 0 ? 'active' : '' }}">
+                            <a role="tab" aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                                href="#tabInnerAirport" data-bs-toggle="tab" id="airport_tab_{{ $airport->id }}"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center {{ $index === 0 ? 'active' : '' }}">
                                 {{ $airport->iata_code }}
                                 <span class="underline"></span>
                             </a>
@@ -260,7 +261,9 @@
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
                             <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -323,7 +326,9 @@
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
                             <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -386,7 +391,9 @@
                             <th class="text-center align-middle text-nowrap px-5">Service</th>
                             <th class="text-center align-middle text-nowrap px-5">Notification</th>
                             <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
@@ -406,8 +413,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -436,7 +444,7 @@
                                         <option value="" selected disabled>Select</option>
                                         <option value="airline">Airline</option>
                                         <option value="airport">Airport</option>
-                                        <option value="gsrm">Gsrm</option>
+                                        <option value="{{ $logo->company_name }}">{{ $logo->company_name }}</option>
                                         <option value="others">Others</option>
                                     </select>
                                 </div>
@@ -512,8 +520,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit License/Approval
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -543,7 +552,7 @@
                                         <option value="" selected disabled>Select</option>
                                         <option value="airline">Airline</option>
                                         <option value="airport">Airport</option>
-                                        <option value="gsrm">Gsrm</option>
+                                        <option value="{{ $logo->company_name }}">{{ $logo->company_name }}</option>
                                         <option value="others">Others</option>
                                     </select>
                                 </div>
@@ -613,9 +622,9 @@
 
     @push('scripts')
         <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                document.querySelectorAll('.abbr').forEach(function (input) {
-                    input.addEventListener('input', function () {
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('.abbr').forEach(function(input) {
+                    input.addEventListener('input', function() {
                         this.value = this.value.toUpperCase();
                     });
                 });
@@ -938,10 +947,17 @@
                             "class": "text-nowrap"
                         },
                         {
+                            "data": "created_by_time",
+                            "class": "text-nowrap"
+                        },
+                        {
                             "data": "updated_by",
                             "class": "text-nowrap"
                         },
-
+                        {
+                            "data": "updated_by_time",
+                            "class": "text-nowrap"
+                        },
                         {
                             "data": null,
                             "class": "text-nowrap text-center",
@@ -1129,7 +1145,15 @@
                                 "class": "text-nowrap"
                             },
                             {
+                                "data": "created_by_time",
+                                "class": "text-nowrap"
+                            },
+                            {
                                 "data": "updated_by",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "updated_by_time",
                                 "class": "text-nowrap"
                             },
 
@@ -1331,10 +1355,17 @@
                                 "class": "text-nowrap"
                             },
                             {
+                                "data": "created_by_time",
+                                "class": "text-nowrap"
+                            },
+                            {
                                 "data": "updated_by",
                                 "class": "text-nowrap"
                             },
-
+                            {
+                                "data": "updated_by_time",
+                                "class": "text-nowrap"
+                            },
                             {
                                 "data": null,
                                 "class": "text-nowrap text-center",
@@ -1416,7 +1447,7 @@
                         const $tableWrapper = $('#otherTypeTable').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
                     buttons: [{
@@ -1514,7 +1545,15 @@
                             "class": "text-nowrap"
                         },
                         {
+                            "data": "created_by_time",
+                            "class": "text-nowrap"
+                        },
+                        {
                             "data": "updated_by",
+                            "class": "text-nowrap"
+                        },
+                        {
+                            "data": "updated_by_time",
                             "class": "text-nowrap"
                         },
                         {
@@ -1675,7 +1714,15 @@
                             "class": "text-nowrap"
                         },
                         {
+                            "data": "created_by_time",
+                            "class": "text-nowrap"
+                        },
+                        {
                             "data": "updated_by",
+                            "class": "text-nowrap"
+                        },
+                        {
+                            "data": "updated_by_time",
                             "class": "text-nowrap"
                         },
                         {
@@ -1850,13 +1897,13 @@
 
                 // Edit License/Approval
 
-                $(document).on('click', '.editLicense', function () {
+                $(document).on('click', '.editLicense', function() {
                     let id = $(this).data('id');
 
                     $.ajax({
                         url: '/license-approval/edit/' + id,
                         type: 'GET',
-                        success: function (response) {
+                        success: function(response) {
                             let license = response.license;
 
                             $('#license_id').val(license.id);
@@ -1865,8 +1912,10 @@
                             $('#edit_type').val(response.license.type).trigger('change');
 
                             // Set Airport select
-                            if (response.license.airport_ids && response.license.airport_ids.length > 0) {
-                                $('#edit_airport').val(response.license.airport_ids).trigger('change');
+                            if (response.license.airport_ids && response.license.airport_ids
+                                .length > 0) {
+                                $('#edit_airport').val(response.license.airport_ids).trigger(
+                                    'change');
                                 $('#Airport_container2').show();
                             } else {
                                 $('#edit_airport').val(null).trigger('change');
@@ -1875,21 +1924,26 @@
 
                             // Fill and set positions
                             $('#edit_position_id').empty();
-                            $.each(response.positions, function (i, pos) {
-                                $('#edit_position_id').append(`<option value="${pos.id}">${pos.name}</option>`);
+                            $.each(response.positions, function(i, pos) {
+                                $('#edit_position_id').append(
+                                    `<option value="${pos.id}">${pos.name}</option>`);
                             });
                             $('#edit_position_id').val(license.position_id).trigger('change');
-                            $('#edit_positionCheckBox').prop('checked', license.position_id.length > 0);
+                            $('#edit_positionCheckBox').prop('checked', license.position_id.length >
+                                0);
 
                             // Fill and set services
                             $('#edit_service_id').empty();
-                            $.each(response.services, function (i, svc) {
-                                $('#edit_service_id').append(`<option value="${svc.id}">${svc.abbr}</option>`);
+                            $.each(response.services, function(i, svc) {
+                                $('#edit_service_id').append(
+                                    `<option value="${svc.id}">${svc.abbr}</option>`);
                             });
                             $('#edit_service_id').val(license.service_id).trigger('change');
-                            $('#edit_serviceCheckBox').prop('checked', license.service_id.length > 0);
+                            $('#edit_serviceCheckBox').prop('checked', license.service_id.length >
+                                0);
 
-                            $('#edit_notificationCheckBox').prop('checked', license.notification == 1);
+                            $('#edit_notificationCheckBox').prop('checked', license.notification ==
+                                1);
 
                             initializeEditModalSelect2s();
                             $('#editLicenseModal').modal('show');
