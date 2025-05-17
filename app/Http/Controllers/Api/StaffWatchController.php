@@ -1558,7 +1558,6 @@ class StaffWatchController extends Controller
                     ->update(['row' => $rowNumber]);
             }
             
-            return
         $rowNumber= $rowNumber+1;
         DB::table('staff_sequences')->where('left_out', 1)->where('date', $date)->where('airport_id', $airport_id)->update(['row' => $rowNumber]);
 
