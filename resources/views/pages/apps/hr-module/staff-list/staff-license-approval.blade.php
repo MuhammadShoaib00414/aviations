@@ -313,7 +313,7 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return data ?
-                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
+                                `<button class="deleteBtn delAttachLicense rounded w-70px" data-id="${data}">Delete</button>` :
                                 '';
                         }
                     }
