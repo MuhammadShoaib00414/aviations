@@ -166,6 +166,19 @@
                         </div>
                     </div>
                     <div class="col mx-4 mt-4">
+                        <label class="mb-0 w-60px ms-2">OTP</label>
+                        <div class="input-group">
+                            <select class="input rounded h-25px type" id="otp" name="otp">
+                                <option value="" disabled selected>Select OTP</option>
+                                <option value="on_time">On Time</option>
+                                <option value="within_15">Within 15 mins</option>
+                                <option value="within_30">Within 30 mins</option>
+                                <option value="within_60">Within 60 mins</option>
+                                <option value="above_60">Above 60 mins</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col mx-4 mt-4">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="from_date">From</label>
                         </div>

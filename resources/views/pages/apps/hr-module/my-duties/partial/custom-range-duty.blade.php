@@ -90,7 +90,7 @@
                         </h5>
                         <div class="d-flex align-items-center mt-5 ms-2">
                             <button type="button"
-                                class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
+                                class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
                                 data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
                                 data-employee="{{ $EmployeeId }}"
                                 data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
@@ -169,14 +169,14 @@
                             }
                         @endphp
                         <div class="col-lg-2 col-sm-6 my-5">
-                            <div
-                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                            <div data-id="{{ $duty->id }}"
+                                class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
                                          {{-- {{ $cardClass == 'markedDuties' ? 'mt-1' : ' ' }}  --}}
-                                          {{ $roster->type == 2 ? 'px-1' : '' }}">
-                                        <div class="d-flex  {{ $roster->type == 2 ? 'd-none mt-n1' : '' }}">
+                                          {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
+                                        <div class="d-flex  {{ $duty->roster_type_id == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
                                                 <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                     style="margin-top: 3px"> T </span>
@@ -195,9 +195,9 @@
                                             @endif
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
-                                            @if ($roster->type == 1)
+                                            @if ($duty->roster_type_id == 1)
                                                 {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
-                                            @elseif($roster->type == 2)
+                                            @elseif($duty->roster_type_id == 2)
                                                 {{ $condition_name }}
                                             @endif
                                         </p>

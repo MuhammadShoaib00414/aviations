@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
+    <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-9">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal" data-bs-target="#addNewAsset"
             id="addAssetBtn">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
