@@ -50,10 +50,14 @@
                 }
             }
 
-            @if(request()->has('key'))
-            [data-kt-app-sidebar-fixed=true] .app-wrapper {
-                margin: 0 !important;
+            #rosterTable_wrapper .dataTables_length {
+                padding-right: 1.25rem !important
             }
+
+            @if (request()->has('key'))
+                [data-kt-app-sidebar-fixed=true] .app-wrapper {
+                    margin: 0 !important;
+                }
             @endif
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -67,7 +71,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">HR</a></li>
-                <li><a href="#" class="secondStep w-250px">Roster Load And Publish</a></li>
+                <li><a href="#" class="secondStep w-275px">Roster Load And Publish</a></li>
             </ul>
         </div>
     </div>
@@ -115,14 +119,14 @@
             </div>
             <div class="card-footer p-3">
                 <div class="col-sm-12 mt-1 ">
-                    <div class="d-flex justify-content-end pe-6">
+                    <div class="d-flex justify-content-end">
                         <button type="reset"
                             class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                             Reset
                             <i class="fa-refresh fa-solid"></i>
                         </button>
                         <button type="submit"
-                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
                             Search <i class="fa-search fa-solid"></i>
                         </button>
                     </div>
@@ -132,7 +136,7 @@
         </div>
         <div class="row mt-2">
             <div class="col-12 mt-1 ">
-                <div class="d-flex justify-content-end exportBtns mt-1">
+                <div class="d-flex justify-content-end exportBtns mt-1 me-5">
                     <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
@@ -166,7 +170,7 @@
         </div>
         <div class="table-responsive">
             <table class="table dataTable no-footer mt-4 tableStandard" id="rosterTable">
-                <thead>
+                <thead class="h-20px">
                     <tr>
                         <th rowspan="2" class="text-center align-middle text-nowrap px-2 w-1">No</th>
                         <th rowspan="2" class="text-center align-middle text-nowrap px-2">Roster Id</th>

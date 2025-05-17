@@ -1,17 +1,17 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-        <div class="col-sm-6 ps-lg-6 d-flex align-items-center">
+        <div class="col-sm-6 ps-lg-10 d-flex align-items-center">
             <input
                 class=" border border-1 border-black me-0 select-all-checkbox h-15px w-15px selectAllCheckbox AutoCreated-selectAllCheckbox"
                 flight-for="AutoCreated" type="checkbox" id="selectAutoCreatedAllCheckbox" aria-label="Select All">
-            <label class="fs-5 mt-n3" for="selectAutoCreatedAllCheckbox">Select All</label>
+            <label class="fs-5 mt-n2" for="selectAutoCreatedAllCheckbox">Select All</label>
             <button type="button" class="deleteBtn rounded h-30px fs-7 py-1 cancelFlightMultiple ms-9"
                 action-from="AutoCreated">Cancel selected flights</button>
             <button type="button" class="editBtn rounded h-30px fs-7 py-1 removeFlightMultiple ms-4"
                 action-from="AutoCreated">Remove selected flights</button>
         </div>
         <div class="col-sm-6 mt-1 m-t-1 pe-0">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -43,11 +43,10 @@
 
 <div class="data-table table-responsive align-middle tableStandard">
     <table class="table dataTable align-middle" id="kt_table_auto_created_flights">
-        <thead class="text-center h-25px">
+        <thead class="text-center h-20px">
             <tr class="align-middle">
                 <th nowrap="nowrap" class="px-5" rowspan="2">Sel</th>
                 <th nowrap="nowrap" class="px-5" class="align-middle text-center" rowspan="2">No.</th>
-                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Flight</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Call sign</th>
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">
@@ -72,6 +71,7 @@
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
                 </th>
+                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
 
             </tr>
             <tr>
@@ -221,12 +221,7 @@
                         sortable: false,
                         class: 'fw-bold'
                     },
-                    {
-                        data: 'actions',
-                        searchable: false,
-                        sortable: false,
-                        class: 'text-start text-nowrap'
-                    },
+
                     {
                         data: 'flight',
                         class: 'text-start text-nowrap'
@@ -315,6 +310,12 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
+                      {
+                        data: 'actions',
+                        searchable: false,
+                        sortable: false,
+                        class: 'text-start text-nowrap'
+                    }
                 ],
                 drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)

@@ -34,22 +34,22 @@
     <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable" id="employeeTable">
         <thead class="text-center">
             <tr>
-                <th style="line-height:2" class="text-dark px-3">No</th>
-                <th style="line-height:2" class="text-dark px-5">Picture</th>
-                <th style="line-height:2" class="text-dark px-5" nowrap="nowrap">First Name</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Last Name</th>
-                <th style="line-height:2" class="text-dark px-5">Location</th>
-                <th style="line-height:2" class="text-dark px-5">Station</th>
-                <th style="line-height:2" class="text-dark px-5">Company</th>
-                <th style="line-height:2" class="text-dark px-5">Department</th>
-                <th style="line-height:2" class="text-dark px-5">Position</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Staff No</th>
-                <th style="line-height:2" class="text-dark px-5">Email</th>
-                <th style="line-height:2" class="text-dark px-5">DOJ</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Min Hrs</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Max Hrs</th>
-                <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Annual Leave</th>
-                <th style="line-height:2" class="text-dark px-5">Actions</th>
+                <th class="text-dark px-5 align-middle text-nowrap">No</th>
+                <th class="text-dark px-5 align-middle">Picture</th>
+                <th class="text-dark px-5 align-middle" nowrap="nowrap">First Name</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Last Name</th>
+                <th class="text-dark px-5 align-middle">Location</th>
+                <th class="text-dark px-5 align-middle">Station</th>
+                <th class="text-dark px-5 align-middle">Company</th>
+                <th class="text-dark px-5 align-middle">Department</th>
+                <th class="text-dark px-5 align-middle">Position</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Staff No</th>
+                <th class="text-dark px-5 align-middle">Email</th>
+                <th class="text-dark px-5 align-middle">DOJ</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Min Hrs</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Max Hrs</th>
+                <th nowrap="nowrap" class="text-dark px-5 align-middle">Annual Leave</th>
+                <th class="text-dark px-5 align-middle">Actions</th>
             </tr>
 
         </thead>
@@ -88,7 +88,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Are you sure?
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>

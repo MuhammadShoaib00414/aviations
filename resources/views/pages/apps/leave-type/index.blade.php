@@ -66,7 +66,9 @@
                                 <td>{{ $i++ }}</td>
                                 <td>{{ $leavetype->title }}</td>
                                 <td>{{ $leavetype->days }}</td>
-                                <td class="d-flex justify-content-center"><div class="h-25px w-25px" style="background-color: {{ $leavetype->color }};"></div></td>
+                                <td class="d-flex justify-content-center">
+                                    <div class="h-25px w-25px" style="background-color: {{ $leavetype->color }};"></div>
+                                </td>
                                 <td class="Action text-center">
                                     <span>
                                         <div class="btn-group btn-group-sx">
@@ -87,8 +89,8 @@
 
 
                             <!-- Edit leave type modal -->
-                            <div class="modal fade" id="editLeaveType{{ $leavetype->id }}" tabindex="-1" role="dialog"
-                                aria-hidden="true">
+                            <div class="modal fade" id="editLeaveType{{ $leavetype->id }}" tabindex="-1"
+                                role="dialog" aria-hidden="true">
                                 <div class="modal-dialog" role="document">
                                     <div class="modal-content bg-light">
                                         <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -97,7 +99,8 @@
                                                     height="35px">
                                                 Edit Leave Type
                                             </h5>
-                                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                            <button type="button"
+                                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                                 data-bs-dismiss="modal" aria-label="Close">
                                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                             </button>
@@ -127,7 +130,8 @@
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Color</label>
                                                         <div class="input-group w-75">
-                                                             <input type="color" name="color" id="color" value="{{ $leavetype->color }}">
+                                                            <input type="color" name="color" id="color"
+                                                                value="{{ $leavetype->color }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -160,7 +164,8 @@
                                     height="35px">
                                 Create Leave Types
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -185,7 +190,7 @@
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-175px">Color</label>
                                     <div class="input-group w-75">
-                                         <input type="color" name="color" id="color">
+                                        <input type="color" name="color" id="color">
                                     </div>
                                 </div>
 
@@ -193,8 +198,9 @@
                         </div>
 
                         <div class="modal-footer pt-2">
-                            <input type="submit" value="{{ __('Save') }}"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"></button>
+                            <button type="submit"
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
                 </div>

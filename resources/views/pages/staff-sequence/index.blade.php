@@ -392,7 +392,7 @@
                 top: 0px;
                 backdrop-filter: blur(3px);
                 left: 0;
-                display: none;                
+                display: none;
             }
             .w-190{
                 width: 190px;
@@ -446,6 +446,7 @@
             }
         </style>
     @endpush
+
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
         <div class="col-md-12 col-lg-12 col-xl-12 col-xxl-12 mb-md-5 mb-xl-12 clearfix">
             <div class="card">
@@ -471,7 +472,7 @@
                             <span id="heading"></span>
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                                 aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -494,7 +495,7 @@
                             <span id="heading">view</span>
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                                 aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -630,16 +631,21 @@
                         let dataEleme = opt.$trigger
                         let employeeId = opt.$trigger.attr('data-employee_id');
                         let sequencesId = opt.$trigger.attr('data-staff_sequences');
+                        let isLineService = opt.$trigger.attr('associate') === "item-line";
 
 
                         if (key === "cut") {
+
+                            if (isLineService) { isLineServiceBox = true; }
+                            else { isLineServiceBox = false; }
+
                             isSidebarItem = false;
                             selectedIds.push(sequencesId);
                             $(dataEleme).addClass("copied");
                             console.log("options", opt.$trigger, selectedIds)
                         }
 
-                        
+
                         if (key === "clear") {
                             let newArr = selectedIds.filter(item => item !== sequencesId);
                                 selectedIds = newArr;
@@ -648,6 +654,8 @@
 
 
                         if(key === "paste") {
+                            $('#loader').hide();
+
                             let payload = {
                                 employee_id: employeeId,
                                 sequences_ids: selectedIds
@@ -659,18 +667,22 @@
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
-                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                    } else {
+                                        toastr.error(`${response.message}`);
                                     }
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 },
                                 error: function (error) {
                                     console.error("Error:", error);
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 }
                             });
                         }
 
-                        
+
                         if (key === "swap") {
                             let staff_sequences_id = $(this).attr('data-staff_sequences');
                             let row = $(this).attr('id');
@@ -770,7 +782,7 @@
                             selectedIds.push(dataId);
                             $(".color-green").removeClass("copied");
                             $(dataEleme).addClass("copied");
-                            
+
                             selectedPayload = extractSidebarData(dataEleme[0]);
                             console.log("Cut: element ID:", dataId, selectedIds, selectedPayload, dataEleme[0]);
                         }
@@ -781,29 +793,76 @@
                             $(dataEleme).removeClass("copied");
                             console.log("Clear: element ID:", dataId, selectedIds);
                         }
-                        
+
                         if (key === "paste") {
                             console.log("API called with IDs:", selectedIds);
-
-                            if(isSidebarItem === false ) {
+                            $('#loader').hide();
+                            if(isSidebarItem === false || isLineServiceBox === true) {
                                 isLineItem = false;
                             }
 
+
+                            if(isLineServiceBox) {
+
+                                let fromItemPayLoad = {
+                                    isLineItem: isLineItem,
+                                    isSidebarItem: isSidebarItem,
+                                    line_id: dataId,
+                                    sequences_ids: selectedIds,
+                                }
+
+                                let pastePayload = {
+                                    airport_id: $("#airport").val(),
+                                    department_id: $("#group_id").val(),
+                                    date: $(".dateFilter").val(),
+                                    ...fromItemPayLoad,
+                                    test: "box-to-line"
+                                };
+
+                                $.ajax({
+                                    url: "{{url('api/sequence-service-multi-assign-line')}}",
+                                    method: 'POST',
+                                    data: pastePayload,
+                                    success: function(response) {
+                                        if (response.success) {
+                                            toastr.success("Success", `${response.message}`, 'Success');
+                                        } else {
+                                            toastr.error(`${response.message}`);
+                                        }
+                                        activeElementSidebar = null;
+                                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr) {
+                                        console.log("err", xhr)
+                                        toastr.error(`${xhr.responseJSON.message}`);
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    }
+                                });
+
+                                return
+                                // do nothing
+                            }
+
+
+
                             if(isLineItem === true || isSidebarItem === true) {
-                                
+
                                 let fromItemPayLoad = {
                                     isLineItem: isLineItem,
                                     isSidebarItem: isSidebarItem,
                                     employee_id: dataId,
                                     line_id: selectedIds[(selectedIds.length - 1)]
                                 }
-                                
+
                                 let payload = {
                                     airport_id: $("#airport").val(),
                                     department_id: $("#group_id").val(),
                                     date: $(".dateFilter").val(),
                                     ...fromItemPayLoad,
-                                    test: "member-to-line"
+                                    test: "member-to-line (sidebar only)"
                                 };
 
                                 $.ajax({
@@ -812,20 +871,26 @@
                                     data: payload,
                                     success: function (response) {
                                         if (response.success) {
-                                            toastr.success("Success", "updated successfully.", 'Success');
+                                            toastr.success("Success", `${response.message}`, 'Success');
+                                        } else {
+                                            toastr.error(`${response.message}`);
                                         }
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     },
                                     error: function (error) {
                                         console.error("Error:", error);
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     }
                                 });
-                                
+
                             } else {
-                             let fromItemPayLoad = {
+                                // cut from services box and paste on sidebar
+                                let fromItemPayLoad = {
                                     isLineItem: isLineItem,
                                     isSidebarItem: isSidebarItem,
+                                    isLineServiceBox: isLineServiceBox,
                                     employee_id: dataId,
                                     sequences_ids: selectedIds,
                                 }
@@ -835,7 +900,7 @@
                                     department_id: $("#group_id").val(),
                                     date: $(".dateFilter").val(),
                                     ...fromItemPayLoad,
-                                    test: "line-to-member"
+                                    test: "line-to-member 1"
                                 };
 
                                 $.ajax({
@@ -844,18 +909,20 @@
                                     data: pastePayload,
                                     success: function(response) {
                                         if (response.success) {
-                                            toastr.success("Success", "Updated successfully.", 'Success');
+                                            toastr.success("Success", `${response.message}`, 'Success');
                                         } else {
-                                            toastr.error('Failed to update');
+                                            toastr.error(`${response.message}`);
                                         }
                                         activeElementSidebar = null;
                                         MOVED_CAN_CALL_API_SIDEBAR = false;
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     },
                                     error: function(xhr) {
                                         console.log("err", xhr)
-                                        toastr.error('Failed to update');
+                                        toastr.error(`${xhr.responseJSON.message}`);
                                         resetSequenceClipboard();
+                                        $('#loader').hide();
                                     }
                                 });
 
@@ -920,8 +987,12 @@
                         let employeeId = opt.$trigger.attr('data-employee_id');
                         let sequencesId = opt.$trigger.attr('data-staff_sequences');
 
+                        let isServiceBox = opt.$trigger.attr('associate') === "item-line";
+                        if(isServiceBox) { isLineServiceBox = true; }
+                        else { isLineServiceBox = false; }
+
                         if (key === "cut") {
-                            
+
                             isSidebarItem = false;
 
                             selectedIds.push(sequencesId);
@@ -937,6 +1008,7 @@
 
 
                         if (key === "paste") {
+                            $('#loader').hide();
 
                             let payload = {
                                 employee_id: employeeId,
@@ -949,16 +1021,20 @@
                                 data: payload,
                                 success: function (response) {
                                     if (response.success) {
-                                        toastr.success("Success", "Updated successfully.", 'Success');
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                    } else {
+                                        toastr.error(`${response.message}`);
                                     }
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 },
                                 error: function (error) {
                                     console.error("Error:", error);
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
                                 }
                             });
- 
+
                         }
 
 

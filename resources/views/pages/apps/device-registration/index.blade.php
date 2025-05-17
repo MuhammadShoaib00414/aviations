@@ -85,13 +85,13 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="devicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
@@ -145,13 +145,13 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="pendingDevicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -204,14 +204,14 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="temporaryDevicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -265,13 +265,13 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="rejectedDevicesTable">
-                    <thead class="h-25px">
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Airport</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -297,7 +297,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -346,7 +346,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -395,7 +395,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Temporary Register Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -547,13 +547,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         // {
                         //     data: 'device_fingerprint'
@@ -571,7 +571,7 @@
                             <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
                             <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
                             <option value="Active" ${data === 'Active' ? 'selected' : ''}>Active</option>
-                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Deactivate</option>
                             </select>
                             `;
                             }
@@ -682,13 +682,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         {
                             data: 'device_name'
@@ -803,13 +803,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         {
                             data: 'device_name'
@@ -927,13 +927,13 @@
                             data: 'user_name'
                         },
                         {
+                            data: 'airport'
+                        },
+                        {
                             data: 'department'
                         },
                         {
                             data: 'position'
-                        },
-                        {
-                            data: 'airport'
                         },
                         {
                             data: 'device_name'

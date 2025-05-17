@@ -4852,17 +4852,17 @@ class AirlineController extends Controller
 
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Edit')) {
-                        $actions .= '<a target="_blank" tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn w-45px h-25px rounded-start text-white" style=" padding:1px 5px;line-height:2">Edit</a>';
+                        $actions .= '<a target="_blank" tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn w-45px rounded-start text-white" style=" padding:1px 5px;line-height:2">Edit</a>';
                     }
 
                     if (auth()->user()->can('Airline View')) {
-                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="blueBtn text-light w-45px h-25px" style=" padding:1px 4px;line-height:2">View</a>';
+                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="blueBtn text-light w-45px" style=" padding:1px 4px;line-height:2">View</a>';
                     }
 
 
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Delete')) {
-                        $actions .= '<a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn w-45px h-25px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
+                        $actions .= '<a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn w-45px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
                     }
 
                     $actions .= '</div>';
@@ -4891,18 +4891,18 @@ class AirlineController extends Controller
             'iata' => 'required|string|max:3',
         ]);
 
-       $airline = Airline::withTrashed()
-       ->where('icao', $request->icao)
-       ->where('iata',$request->iata)
-       ->first();
-       if($airline){
-        $airline->restore();
-       }else{
-        Airline::create([
-            'icao' => $request->icao,
-            'iata' => $request->iata,
-        ]);
-       }
+        $airline = Airline::withTrashed()
+            ->where('icao', $request->icao)
+            ->where('iata', $request->iata)
+            ->first();
+        if ($airline) {
+            $airline->restore();
+        } else {
+            Airline::create([
+                'icao' => $request->icao,
+                'iata' => $request->iata,
+            ]);
+        }
         return redirect()->route('admin.airlines.index')->with('success', 'Airline successfully created.');
     }
 
@@ -5088,7 +5088,7 @@ class AirlineController extends Controller
             $engines = Engine::all();
             $generalInfo = ContactGeneral::where('airline_id', $id)->get();
             $airlineId = Airline::where('id', $id)->first(['id', 'name']);
-            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture','active','founded','frequent_flyer','fleet_size','destinations','key_people','headquarters','employees','commenced','hubs','parent_company','website','slogan','operating_bases')->get();
+            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active', 'founded', 'frequent_flyer', 'fleet_size', 'destinations', 'key_people', 'headquarters', 'employees', 'commenced', 'hubs', 'parent_company', 'website', 'slogan', 'operating_bases')->get();
             $airline = Airline::where('id', $id)->first();
             $airline_code = Airline::select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
             $airline_name = Airline::select('name')->where('id', $airline->id)->first();
@@ -5177,8 +5177,8 @@ class AirlineController extends Controller
             $emailNotificationGroups = EmailNotificationGroup::all();
             $contact_airline = AirlineContact::where('airline_id', $id)->get();
             $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
-            ->whereNotNull('name') // Exclude records where name is NULL
-            ->get();
+                ->whereNotNull('name') // Exclude records where name is NULL
+                ->get();
 
             $staffAirlineSlaIds = DB::table('staff_airport')
                 ->where('airline_id', $id)
@@ -5220,7 +5220,7 @@ class AirlineController extends Controller
                 ->get();
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
 
-            $master_aircraft_types = MasterAircraftType::select('id','name','iata','icao')->get();
+            $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
 
             return view(
                 'pages.apps.airlines.partials.list',
@@ -5269,8 +5269,8 @@ class AirlineController extends Controller
         $emailNotificationGroups = EmailNotificationGroup::all();
         $contact_airline = ContactGeneral::where('airline_id', $id)->get();
         $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)
-        ->whereNotNull('name') // Exclude records where name is NULL
-        ->get();
+            ->whereNotNull('name') // Exclude records where name is NULL
+            ->get();
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
             ->where('airline_id', $id)
             ->groupBy('staff_id')
@@ -5408,7 +5408,7 @@ class AirlineController extends Controller
     public function airline_service(Request $request)
     {
         $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
-        $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST' ,'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC',  'SECS', 'ASVC' ,'SECG' , 'ACCS'];
+        $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC',  'SECS', 'ASVC', 'SECG', 'ACCS'];
 
         $orderByCase = "CASE ";
         foreach ($selectedServices as $index => $service) {
@@ -5430,61 +5430,60 @@ class AirlineController extends Controller
         $records = [];
         $rowIndex = 0;
         $airportCount = 0;
-        if($direction == 'airline'){
-        foreach ($airlines as $airline) {
-            $validAirportRows = [];
-            $first = true;
-            foreach ($airports as $airport) {
-                if ($first) {
-                    $airportCount++;
-                }
-                $row = [
-                    'DT_RowIndex' => '',
-                    'id' => null,
-                    'name' => $airline->name,
-                    'iata' => $airline->iata,
-                    'icao' => $airline->icao,
-                    'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
-                    'picture' => null,
-                    'rowspan' => 0
-                ];
-                $first = false;
-                $hasAssignedService = false;
+        if ($direction == 'airline') {
+            foreach ($airlines as $airline) {
+                $validAirportRows = [];
+                $first = true;
+                foreach ($airports as $airport) {
+                    if ($first) {
+                        $airportCount++;
+                    }
+                    $row = [
+                        'DT_RowIndex' => '',
+                        'id' => null,
+                        'name' => $airline->name,
+                        'iata' => $airline->iata,
+                        'icao' => $airline->icao,
+                        'airport' => '<div class="d-flex"><p class="w-30px">' . $airport->iata_code . '</p> | <p class="ms-1">' . $airport->icao_code . '</p></div>',
+                        'picture' => null,
+                        'rowspan' => 0
+                    ];
+                    $first = false;
+                    $hasAssignedService = false;
 
-                // Add checkboxes for each service and check if any service is assigned
-                foreach ($services as $service) {
-                    $assigned = $airline->airlineSlas()
-                        ->where('service_id', $service->id)
-                        ->where('airport_id', $airport->id)
-                        ->exists();
-                    $row['service_' . $service->id] = $assigned ? true : false;
+                    // Add checkboxes for each service and check if any service is assigned
+                    foreach ($services as $service) {
+                        $assigned = $airline->airlineSlas()
+                            ->where('service_id', $service->id)
+                            ->where('airport_id', $airport->id)
+                            ->exists();
+                        $row['service_' . $service->id] = $assigned ? true : false;
 
-                    if ($assigned) {
-                        $hasAssignedService = true;
+                        if ($assigned) {
+                            $hasAssignedService = true;
+                        }
+                    }
+
+                    // Only add the row if at least one service is assigned
+                    if ($hasAssignedService) {
+                        $validAirportRows[] = $row;
                     }
                 }
 
-                // Only add the row if at least one service is assigned
-                if ($hasAssignedService) {
-                    $validAirportRows[] = $row;
+                if (count($validAirportRows) > 0) {
+                    $rowIndex++;
+                    $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
+                    $validAirportRows[0]['id'] = $airline->id;
+                    // $validAirportRows[0]['name'] = $airline->name;
+                    $validAirportRows[0]['iata'] = $airline->iata;
+                    $validAirportRows[0]['icao'] = $airline->icao;
+                    $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+                    $validAirportRows[0]['rowspan'] = count($validAirportRows);
+
+                    $records = array_merge($records, $validAirportRows);
                 }
             }
-
-            if (count($validAirportRows) > 0) {
-                $rowIndex++;
-                $validAirportRows[0]['DT_RowIndex'] = $rowIndex;
-                $validAirportRows[0]['id'] = $airline->id;
-                // $validAirportRows[0]['name'] = $airline->name;
-                $validAirportRows[0]['iata'] = $airline->iata;
-                $validAirportRows[0]['icao'] = $airline->icao;
-                $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
-                $validAirportRows[0]['rowspan'] = count($validAirportRows);
-
-                $records = array_merge($records, $validAirportRows);
-            }
-
-        }
-        }else{
+        } else {
             foreach ($airlines as $airline) {
                 $validAirportRows = [];
                 $first = true;
@@ -5546,7 +5545,7 @@ class AirlineController extends Controller
                     $rowIndex += count($validAirportRows); // Update rowIndex for next airline
                 }
             }
-    }
+        }
 
 
         // dd($records);
@@ -5893,7 +5892,7 @@ class AirlineController extends Controller
             ->pluck('employee_id')
             ->toArray();
 
-        $employees = Employee::select('id', 'first_name', 'last_name', 'user_id')
+        $employees = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'user_id')
             ->with('user.airport')
             ->whereNotIn('id', $staffAirlineSla)
             ->get()
@@ -5954,25 +5953,25 @@ class AirlineController extends Controller
         if ($request->ajax()) {
             $isEdit = $request->isEdit;
 
-            $employees = Employee::with([
-                    'user',
-                    'staffAirports' => function ($query) use ($airline_id,$isEdit) {
-                        $query->with([
-                            'airport:id,iata_code,icao_code',
-                            'staffAirlineSlas' => function ($q) use ($airline_id) {
-                                $q->where('airline_id', $airline_id);
-                            }
-                        ])
+            $employees = Employee::where('deleted_at', null)->with([
+                'user',
+                'staffAirports' => function ($query) use ($airline_id, $isEdit) {
+                    $query->with([
+                        'airport:id,iata_code,icao_code',
+                        'staffAirlineSlas' => function ($q) use ($airline_id) {
+                            $q->where('airline_id', $airline_id);
+                        }
+                    ])
                         ->where('airline_id', $airline_id)
                         ->when($isEdit == 0, function ($query) use ($airline_id) {
                             // Only apply this whereHas if isEdit = 0
                             $query->whereHas('staffAirlineSlas', function ($q) use ($airline_id) {
                                 $q->whereColumn('staff_airline_slas.airport_id', 'staff_airport.airport_id')
-                                  ->where('staff_airline_slas.airline_id', $airline_id);
+                                    ->where('staff_airline_slas.airline_id', $airline_id);
                             });
                         });
-                    }
-                ])
+                }
+            ])
                 ->get();
 
             $checkedServices = DB::table('staff_airline_slas')
@@ -5996,7 +5995,7 @@ class AirlineController extends Controller
                 ->orderByRaw("CASE {$orderByQuery} ELSE 99 END")
                 ->get();
 
-            $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('employees', 'services', 'airline_id', 'isEdit','checkedServices'))->render();
+            $tableHtml = view('pages.apps.airlines.table.approved_staff_listing', compact('employees', 'services', 'airline_id', 'isEdit', 'checkedServices'))->render();
             return response()->json(['html' => $tableHtml]);
         }
     }

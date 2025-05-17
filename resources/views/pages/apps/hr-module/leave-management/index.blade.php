@@ -237,13 +237,13 @@
                             if (response.leaveDetails && response.leaveDetails.length > 0) {
                                 response.leaveDetails.forEach(function(detail, index) {
                                     var statusClass =
-                                        'greenBtn text-light text-center rounded w-75px';
+                                        'greenBtn text-light text-center rounded w-75px h-15px pb-5';
                                     var statusText = detail
                                         .status; // Default to the status value
 
                                     if (detail.status === 'Pending') {
                                         statusClass =
-                                            'editBtn text-center text-light rounded w-75px';
+                                            'editBtn text-center text-light rounded w-75px h-15px pb-5';
                                     } else if (detail.status === 'review-required') {
                                         statusClass =
                                             'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
@@ -251,7 +251,7 @@
                                             'Review Required'; // Show "Review Required" instead of "review-required"
                                     } else if (detail.status === 'Declined') {
                                         statusClass =
-                                            'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
+                                            'action-btn deleteBtn text-center text-light rounded w-75px h-15px pb-5 fs-8';
                                         statusText =
                                             'Declined'; // Show "Declined" instead of "Reject"
                                     } else if (detail.status === 'Cancelled') {
@@ -323,16 +323,16 @@
                             if (response.leaveDetails.length > 0) {
                                 response.leaveDetails.forEach(function(detail, index) {
                                     var statusClass =
-                                        'greenBtn text-light text-center rounded w-75px';
+                                        'greenBtn text-light text-center rounded w-75px h-15px pb-5';
                                     if (detail.status === 'Pending') {
                                         statusClass =
-                                            'editBtn text-center text-light rounded w-75px';
+                                            'editBtn text-center text-light rounded w-75px h-15px pb-5';
                                     } else if (detail.status === 'Review Required') {
                                         statusClass =
                                             'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                                     } else if (detail.status === 'Declined') {
                                         statusClass =
-                                            'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
+                                            'action-btn deleteBtn text-center text-light rounded w-75px h-15px pb-5 fs-8';
                                     } else if (detail.status === 'Cancelled') {
                                         statusClass =
                                             'bg-danger text-center text-light rounded w-75px fs-8';
@@ -340,7 +340,7 @@
                                             'Cancelled'; // Show "Declined" instead of "Reject"
                                     } else if (detail.status === 'Rejected') {
                                         statusClass =
-                                            'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
+                                            'action-btn deleteBtn text-center text-light rounded w-75px h-15px pb-5 fs-8';
                                         statusText =
                                             'Declined'; // Show "Declined" instead of "Reject"
                                     }

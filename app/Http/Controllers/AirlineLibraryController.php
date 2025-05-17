@@ -118,12 +118,12 @@ class AirlineLibraryController extends Controller
 
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Detail Library Edit')) {
-                        $buttons .= '<button class="editBtn h-25px w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                        $buttons .= '<button class="editBtn w-65px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
                     }
 
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Detail Library Delete')) {
-                        $buttons .= '<button class="deleteBtn h-25px w-45px rounded-end w-45px" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                        $buttons .= '<button class="deleteBtn w-65px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                     }
 
                     return $buttons;
@@ -547,7 +547,7 @@ class AirlineLibraryController extends Controller
     public function upload_document(Request $request)
     {
         $request->validate([
-            'document' => 'required|mimes:pdf,doc,docx,xlsx,xls,jpg,jpeg,png|max:2048',
+            'document' => 'required',
             'library_id' => 'required|exists:library,id',
         ]);
 

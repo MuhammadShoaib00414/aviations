@@ -1227,7 +1227,8 @@
         <div class="col-lg-6 col-sm-6 px-lg-0">
             <div class="mainHead darkbluebgs text-center p-4 text-light">
                 <h2 class="text-light">
-                    Germany - Frankfurt am Main International Airport - FRA | EDDF
+                    {{ $airports->first()->name }} - {{ $airports->first()->iata_code }} | {{ $airports->first()->icao_code }}
+                  
                 </h2>
                 <p>weather updated 22m ago - more info</p>
                 <div class="row align-items-center">
@@ -1514,17 +1515,17 @@
             $(document).ready(function () {
                 anyChange();
 
-                // Set default airport ID to 337 (FRA) if no airport_id in URL
+                // Set default airport ID to 2738 (FRA) if no airport_id in URL
                 let urlAirportId = getQueryParam('airport_id');
                 if (!urlAirportId) {
                     let currentUrl = window.location.href;
                     let url = new URL(currentUrl);
-                    url.searchParams.set('airport_id', '337');
+                    url.searchParams.set('airport_id', '2738');
                     window.history.replaceState(null, null, url);
 
                     // Mark FRA as active
                     $('.airport-link').removeClass('fw-bold text-primary');
-                    $('.airport-link[data-airport-id="337"]').addClass('fw-bold text-primary');
+                    $('.airport-link[data-airport-id="2738"]').addClass('fw-bold text-primary');
                 }
 
                 $('#btn_prev_date').off('click').on('click', function () {
@@ -1721,9 +1722,9 @@
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
                 console.log(airport_id);
-                // If no airport_id is set, default to FRA (337)
+                // If no airport_id is set, default to FRA (2738)
                 if (!airport_id) {
-                    airport_id = '337';
+                    airport_id = '2738';
                 }
 
                 $.ajax({
@@ -1854,15 +1855,18 @@
     @endpush
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Center coordinates (appears to be in Pakistan/India region based on image)
-            var centerLat = 34.5;
-            var centerLng = 74.5;
+            // Center coordinates (Frankfurt, Germany)
+            var centerLat = 50.1109;
+            var centerLng = 8.6821;
             
-            // Initialize map centered on the specified coordinates
-            var map = L.map('map').setView([centerLat, centerLng], 6);
+            // Initialize map centered on Frankfurt
+            var map = L.map('map').setView([centerLat, centerLng], 8);
             
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            // Use MapTiler or OpenStreetMap with language set to English
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png?language=en', {
                 maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                language: 'en' // Force English language for labels
             }).addTo(map);
             
             // Add range circles (100, 150, 200 miles)
@@ -1907,17 +1911,20 @@
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
             
             // Add some sample flights to match the image if no data
-            if (!flightData.length) {
-                flightData = [
-                    {lat: 34.7, long: 74.8, registration: 'ABC123', event: 'En Route'},
-                    {lat: 33.9, long: 73.2, registration: 'DEF456', event: 'En Route'},
-                    {lat: 35.1, long: 75.8, registration: 'GHI789', event: 'En Route'},
-                    // Add more sample points as needed
-                ];
-            }
+            // if (!flightData.length) {
+            //     flightData = [
+            //         {lat: 34.7, long: 74.8, registration: 'ABC123', event: 'En Route'},
+            //         {lat: 33.9, long: 73.2, registration: 'DEF456', event: 'En Route'},
+            //         {lat: 35.1, long: 75.8, registration: 'GHI789', event: 'En Route'},
+            //         // Add more sample points as needed
+            //     ];
+            // }
             
+            console.log('flightData',flightData);
             // Place aircraft icons on the map
             flightData.forEach(function(point, index) {
+            console.log('point',point);
+
                 if (point.lat && point.long) {
                     // Alternate between different colored icons
                     var icon;
@@ -1934,20 +1941,62 @@
                     }).addTo(map);
                     
                     // Popup content
-                    marker.bindPopup(`
-                        <strong>Registration:</strong> ${point.registration ?? 'N/A'}<br/>
-                        <strong>Last Updated:</strong> ${point.last_updated_date ?? 'N/A'}<br/>
-                        <strong>Event:</strong> ${point.event ?? 'Flight Position'}
-                    `);
+                    var popupContent = `
+                        <div style="background: rgba(33, 33, 33, 0.9); color: white; padding: 8px; border-radius: 4px; min-width: 120px; font-size: 12px;">
+                           <div>Flight Info: ${point.flight_info || 'N/A'}</div>
+                            <div>Reg: ${point.registration || 'N/A'}</div>
+                            <div>Type code: ${point.type || 'N/A'}</div>
+                         
+                            <div>Flight Number: ${point.flight_number_id || 'N/A'}</div>
+                         
+                            <div>Altitude: ${point.altitude || 'N/A'} ft</div>
+                            <div>Speed: ${point.speed || 'N/A'} kt</div>
+                            <div>Source: ${point.source || 'ADS-B'}</div>
+                            <div>RSSI: ${point.rssi || 'N/A'} dBFS</div>
+                        </div>
+                    `;
+                    
+                    var popup = L.popup({
+                        closeButton: false,
+                        autoClose: false,
+                        className: 'aircraft-popup'
+                    }).setContent(popupContent);
+                    
+                    // Show popup on hover
+                    marker.on('mouseover', function(e) {
+                        this.bindPopup(popup).openPopup();
+                    });
+                    
+                    // Keep popup open while hovering over the popup itself
+                    marker.on('mouseout', function(e) {
+                        this.closePopup();
+                    });
+                    
+                    // Add click functionality to show more details if needed
+                    marker.on('click', function(e) {
+                        // Add click behavior if needed
+                    });
                 }
             });
             
-            // Add CSS for aircraft icons
+            // Add CSS for aircraft icons and popups
             var style = document.createElement('style');
             style.textContent = `
                 .aircraft-icon {
                     background: transparent;
                     border: none;
+                }
+                .aircraft-popup .leaflet-popup-content-wrapper {
+                    padding: 0;
+                    background: transparent;
+                    box-shadow: none;
+                    border: none;
+                }
+                .aircraft-popup .leaflet-popup-tip-container {
+                    display: none;
+                }
+                .aircraft-popup .leaflet-popup-content {
+                    margin: 0;
                 }
             `;
             document.head.appendChild(style);

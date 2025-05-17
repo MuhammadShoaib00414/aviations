@@ -117,12 +117,12 @@
                     }
                 ],
                 initComplete: function() {
-                        const $tableWrapper = $('#kt_table_handling_airline_service').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    }
+                    const $tableWrapper = $('#kt_table_handling_airline_service').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                }
             });
 
             $.ajax({
@@ -177,7 +177,8 @@
                                 pageSize: 'A2',
                                 customize: (doc) => {
                                     doc.pageMargins = [10, 10, 10,
-                                    10]; // Reduce margins
+                                        10
+                                    ]; // Reduce margins
                                     doc.content[1].layout = {
                                         hLineWidth: () => 0.5,
                                         vLineWidth: () => 0.1,
@@ -210,28 +211,38 @@
                             }
                         ],
                         initComplete: function() {
-                    // Add order event listener for the Airport column (index 4)
-                    this.api().on('order.dt', (e, settings, order) => {
-                        const columnIndex = order[0].col; // Index of the sorted column
-                        // console.log(columnIndex);
-                        if (order[0].col >= 4) { // Check if sorted by Airport column
-                            const sortColumn = 'airport';
-                            const direction = order[0].dir; // 'asc' or 'desc'
-                            fetchSortedAirportData(direction , sortColumn); // Fetch sorted data
-                            console.log(direction , sortColumn);
-                        }
-                    });
-                },
-                //         initComplete: function() {
-                //     // Add order event listener for the Airport column (index 4)
-                //     this.api().on('order.dt', (e, settings, order) => {
-                //         if (order[0].col === 4) { // Check if sorted by Airport column
-                //             const direction = order[0].dir; // 'asc' or 'desc'
-                //             fetchSortedAirportData(direction); // Fetch sorted data
-                //             console.log(direction);
-                //         }
-                //     });
-                // },
+                            // Add order event listener for the Airport column (index 4)
+                            this.api().on('order.dt', (e, settings, order) => {
+                                const columnIndex = order[0]
+                                    .col; // Index of the sorted column
+                                // console.log(columnIndex);
+                                if (order[0].col >=
+                                    4) { // Check if sorted by Airport column
+                                    const sortColumn = 'airport';
+                                    const direction = order[0]
+                                        .dir; // 'asc' or 'desc'
+                                    fetchSortedAirportData(direction,
+                                        sortColumn); // Fetch sorted data
+                                    console.log(direction, sortColumn);
+                                }
+                            });
+                            const $tableWrapper = $('#kt_table_handling_airline_service')
+                                .closest(
+                                    '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
+                        //         initComplete: function() {
+                        //     // Add order event listener for the Airport column (index 4)
+                        //     this.api().on('order.dt', (e, settings, order) => {
+                        //         if (order[0].col === 4) { // Check if sorted by Airport column
+                        //             const direction = order[0].dir; // 'asc' or 'desc'
+                        //             fetchSortedAirportData(direction); // Fetch sorted data
+                        //             console.log(direction);
+                        //         }
+                        //     });
+                        // },
 
                     });
                 },
@@ -265,21 +276,21 @@
             });
         });
 
-        function fetchSortedAirportData(direction ,sortColumn) {
-    $.ajax({
-        url: "{{ route('admin.airline-service.index') }}",
-        method: 'GET',
-        data: {
-            sort_column: sortColumn, // Tell server to sort by airport
-            sort_direction: direction // 'asc' or 'desc'
-        },
-        beforeSend: function() {
-            $('#loader').show();
-        },
-        success: function(response) {
-            // Clear existing data and redraw table
-            $('#airline-service-container').html(response.html);
-            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+        function fetchSortedAirportData(direction, sortColumn) {
+            $.ajax({
+                url: "{{ route('admin.airline-service.index') }}",
+                method: 'GET',
+                data: {
+                    sort_column: sortColumn, // Tell server to sort by airport
+                    sort_direction: direction // 'asc' or 'desc'
+                },
+                beforeSend: function() {
+                    $('#loader').show();
+                },
+                success: function(response) {
+                    // Clear existing data and redraw table
+                    $('#airline-service-container').html(response.html);
+                    if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                         $('#kt_table_handling_airline_service').DataTable().destroy();
                     }
                     Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
@@ -321,7 +332,8 @@
                                 pageSize: 'A2',
                                 customize: (doc) => {
                                     doc.pageMargins = [10, 10, 10,
-                                    10]; // Reduce margins
+                                        10
+                                    ]; // Reduce margins
                                     doc.content[1].layout = {
                                         hLineWidth: () => 0.5,
                                         vLineWidth: () => 0.1,
@@ -354,44 +366,53 @@
                             }
                         ],
                         initComplete: function() {
-                    // Add order event listener for the Airport column (index 4)
-                    this.api().on('order.dt', (e, settings, order) => {
-                        const columnIndex = order[0].col; // Index of the sorted column
-                        // console.log(columnIndex);
-                        if (order[0].col <= 3) { // Check if sorted by Airport column
-                            const sortColumn = 'airline';
-                            const direction = order[0].dir; // 'asc' or 'desc'
-                            fetchSortedAirlineData(direction , sortColumn); // Fetch sorted data
-                            console.log(direction , sortColumn);
-                        }
-                    });
-                },
+                            // Add order event listener for the Airport column (index 4)
+                            this.api().on('order.dt', (e, settings, order) => {
+                                const columnIndex = order[0]
+                                    .col; // Index of the sorted column
+                                // console.log(columnIndex);
+                                if (order[0].col <=
+                                    3) { // Check if sorted by Airport column
+                                    const sortColumn = 'airline';
+                                    const direction = order[0].dir; // 'asc' or 'desc'
+                                    fetchSortedAirlineData(direction,
+                                        sortColumn); // Fetch sorted data
+                                    console.log(direction, sortColumn);
+                                }
+                            });
+                            const $tableWrapper = $('#kt_table_handling_airline_service').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
 
                     });
                 },
-        error: function(error) {
-            console.error("Error fetching sorted data", error);
-        },
-        complete: function() {
-            $('#loader').hide();
+                error: function(error) {
+                    console.error("Error fetching sorted data", error);
+                },
+                complete: function() {
+                    $('#loader').hide();
+                }
+            });
         }
-    });
-}
-function fetchSortedAirlineData(direction ,sortColumn) {
-    $.ajax({
-        url: "{{ route('admin.airline-service.index') }}",
-        method: 'GET',
-        data: {
-            sort_column: sortColumn, // Tell server to sort by airport
-            sort_direction: direction // 'asc' or 'desc'
-        },
-        beforeSend: function() {
-            $('#loader').show();
-        },
-        success: function(response) {
-            // Clear existing data and redraw table
-            $('#airline-service-container').html(response.html);
-            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+
+        function fetchSortedAirlineData(direction, sortColumn) {
+            $.ajax({
+                url: "{{ route('admin.airline-service.index') }}",
+                method: 'GET',
+                data: {
+                    sort_column: sortColumn, // Tell server to sort by airport
+                    sort_direction: direction // 'asc' or 'desc'
+                },
+                beforeSend: function() {
+                    $('#loader').show();
+                },
+                success: function(response) {
+                    // Clear existing data and redraw table
+                    $('#airline-service-container').html(response.html);
+                    if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                         $('#kt_table_handling_airline_service').DataTable().destroy();
                     }
                     Airline_Service_tables = $('#kt_table_handling_airline_service').DataTable({
@@ -433,7 +454,8 @@ function fetchSortedAirlineData(direction ,sortColumn) {
                                 pageSize: 'A2',
                                 customize: (doc) => {
                                     doc.pageMargins = [10, 10, 10,
-                                    10]; // Reduce margins
+                                        10
+                                    ]; // Reduce margins
                                     doc.content[1].layout = {
                                         hLineWidth: () => 0.5,
                                         vLineWidth: () => 0.1,
@@ -466,28 +488,36 @@ function fetchSortedAirlineData(direction ,sortColumn) {
                             }
                         ],
                         initComplete: function() {
-                    // Add order event listener for the Airport column (index 4)
-                    this.api().on('order.dt', (e, settings, order) => {
-                        const columnIndex = order[0].col; // Index of the sorted column
-                        // console.log(columnIndex);
-                        if (order[0].col >= 4) { // Check if sorted by Airport column
-                            const sortColumn = 'airport';
-                            const direction = order[0].dir; // 'asc' or 'desc'
-                            fetchSortedAirportData(direction , sortColumn); // Fetch sorted data
-                            console.log(direction , sortColumn);
-                        }
-                    });
-                },
+                            // Add order event listener for the Airport column (index 4)
+                            this.api().on('order.dt', (e, settings, order) => {
+                                const columnIndex = order[0]
+                                    .col; // Index of the sorted column
+                                // console.log(columnIndex);
+                                if (order[0].col >=
+                                    4) { // Check if sorted by Airport column
+                                    const sortColumn = 'airport';
+                                    const direction = order[0].dir; // 'asc' or 'desc'
+                                    fetchSortedAirportData(direction,
+                                        sortColumn); // Fetch sorted data
+                                    console.log(direction, sortColumn);
+                                }
+                            });
+                            const $tableWrapper = $('#kt_table_handling_airline_service').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
 
                     });
                 },
-        error: function(error) {
-            console.error("Error fetching sorted data", error);
-        },
-        complete: function() {
-            $('#loader').hide();
+                error: function(error) {
+                    console.error("Error fetching sorted data", error);
+                },
+                complete: function() {
+                    $('#loader').hide();
+                }
+            });
         }
-    });
-}
     </script>
 @endpush

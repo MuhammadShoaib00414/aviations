@@ -48,56 +48,189 @@ class UserManagementController extends Controller
 
     //     return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles' , 'departments'));
     // }
+    // public function userAdminList(Request $request)
+    // {
+    //     $departments = Cache::remember('departments', 60, function () {
+    //         return Department::all();
+    //     });
+
+    //     $roles = Cache::remember('roles', 60, function () {
+    //         return Role::all();
+    //     });
+
+    //     $filteredRoles = $roles->filter(function ($role) {
+    //         return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+    //     });
+
+    //     // Query employees with filters
+    //     $employees = Employee::with(['staffcompany:id,name', 'branch:id,name', 'department:id,name', 'designation:id,name', 'user:id,email,type,avatar,airport_id'])
+    //         ->when($request->employee_first_name, function ($query, $firstName) {
+    //             return $query->where('first_name', 'LIKE', "%$firstName%");
+    //         })
+    //         ->when($request->employee_last_name, function ($query, $lastName) {
+    //             return $query->where('last_name', 'LIKE', "%$lastName%");
+    //         })
+    //         ->when($request->department, function ($query, $department) {
+    //             return $query->where('department_id', $department);
+    //         })
+    //         ->when($request->employee_role, function ($query, $roleId) use ($roles) {
+    //             $role = $roles->firstWhere('id', $roleId);
+    //             if ($role) {
+    //                 return $query->whereHas('user', function ($userQuery) use ($role) {
+    //                     $userQuery->where('type', $role->name);
+    //                 });
+    //             }
+    //         })
+    //         ->select([
+    //             'hrm_employees.id',
+    //             'hrm_employees.first_name',
+    //             'hrm_employees.last_name',
+    //             'hrm_employees.gender',
+    //             'hrm_employees.department_id',
+    //             'hrm_employees.branch_id',
+    //             'hrm_employees.designation_id',
+    //             'hrm_employees.company_id',
+    //             'hrm_employees.user_id' ,
+    //             'hrm_employees.is_active',
+
+    //         ])
+    //         ->get();
+
+    //     foreach ($employees as $employee) {
+    //         // Default image logic based on avatar or gender
+    //         if (isset($employee->user) && !empty($employee->user->avatar)) {
+    //             $employee->profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+    //         } else {
+    //             if ($employee->gender === 'Male') {
+    //                 $employee->profileImage = asset('uploads/avatar/male.jpg');
+    //             } elseif ($employee->gender === 'Female') {
+    //                 $employee->profileImage = asset('uploads/avatar/female.jpg');
+    //             } else {
+    //                 $employee->profileImage = asset('uploads/avatar/male.jpg'); // Default image
+    //             }
+    //         }
+    //     }
+
+
+    //     return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles', 'departments'));
+    // }
+
     public function userAdminList(Request $request)
     {
-        $departments = Cache::remember('departments', 60, function () {
+//        $departments = Cache::remember('departments', 60, function () {
+//            return Department::all();
+//        });
+//
+//        $roles = Cache::remember('roles', 60, function () {
+//            return Role::select('id', 'name')->get();
+//        });
+//
+//        $filteredRoles = $roles->filter(function ($role) {
+//            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+//        });
+//
+//        // Query employees with filters
+//        $employees = Employee::select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id','designation_id', 'gender', 'user_id','is_active')
+//            ->with(['department:id,name', 'position:id,name', 'user:id,type,avatar,airport_id'])
+//            ->when($request->employee_first_name, function ($query, $firstName) {
+//                return $query->where('first_name', 'LIKE', "%$firstName%");
+//            })
+//            ->when($request->employee_last_name, function ($query, $lastName) {
+//                return $query->where('last_name', 'LIKE', "%$lastName%");
+//            })
+//            ->when($request->department, function ($query, $department) {
+//                return $query->where('department_id', $department);
+//            })
+//            ->when($request->employee_role, function ($query, $roleId) use ($roles) {
+//                $role = $roles->firstWhere('id', $roleId);
+//                if ($role) {
+//                    return $query->whereHas('user', function ($userQuery) use ($role) {
+//                        $userQuery->where('type', $role->name);
+//                    });
+//                }
+//            })
+//
+//            ->get();
+//        foreach ($employees as $employee) {
+//            // Default image logic based on avatar or gender
+//            if (isset($employee->user) && !empty($employee->user->avatar)) {
+//                $employee->profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+//            } else {
+//                if ($employee->gender === 'Male') {
+//                    $employee->profileImage = asset('uploads/avatar/male.jpg');
+//                } elseif ($employee->gender === 'Female') {
+//                    $employee->profileImage = asset('uploads/avatar/female.jpg');
+//                } else {
+//                    $employee->profileImage = asset('uploads/avatar/male.jpg'); // Default image
+//                }
+//            }
+//
+////            dd($employee);
+//        }
+
+//        dd($employees);
+
+        $departments = Cache::remember('departments', 300, function () {
             return Department::all();
         });
-    
-        $roles = Cache::remember('roles', 60, function () {
-            return Role::all();
-        });
-    
-        $filteredRoles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+
+        $roles = Cache::remember('roles', 300, function () {
+            return Role::select('id', 'name')->get();
         });
 
-        // Query employees with filters
-        $employees = Employee::with(['staffcompany', 'branch', 'department', 'designation', 'user'])
-        ->when($request->employee_first_name, function ($query, $firstName) {
-            return $query->where('first_name', 'LIKE', "%$firstName%");
-        })
-        ->when($request->employee_last_name, function ($query, $lastName) {
-            return $query->where('last_name', 'LIKE', "%$lastName%");
-        })
-        ->when($request->department, function ($query, $department) {
-            return $query->where('department_id', $department);
-        })
-        ->when($request->employee_role, function ($query, $roleId) use ($roles) {
+        // Pre-filter roles once before passing to view
+        $filteredRoles = $roles->reject(function ($role) {
+            return preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) || $role->name === 'Super Admin';
+        });
+
+        // Build efficient query with eager loading
+        $query = Employee::select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender', 'user_id', 'is_active')
+            ->with([
+                'department:id,name',
+                'position:id,name',
+                'user:id,type,avatar,airport_id'
+            ]);
+
+        // Apply filters conditionally
+        if ($request->filled('employee_first_name')) {
+            $query->where('first_name', 'LIKE', '%' . $request->employee_first_name . '%');
+        }
+
+        if ($request->filled('employee_last_name')) {
+            $query->where('last_name', 'LIKE', '%' . $request->employee_last_name . '%');
+        }
+
+        if ($request->filled('department')) {
+            $query->where('department_id', $request->department);
+        }
+
+        if ($request->filled('employee_role')) {
+            $roleId = $request->employee_role;
             $role = $roles->firstWhere('id', $roleId);
             if ($role) {
-                return $query->whereHas('user', function ($userQuery) use ($role) {
+                $query->whereHas('user', function ($userQuery) use ($role) {
                     $userQuery->where('type', $role->name);
                 });
             }
-        })
-        ->select('hrm_employees.*') // Select only necessary columns
-        ->get();
-            foreach ($employees as $employee) {
-                // Default image logic based on avatar or gender
-                if (isset($employee->user) && !empty($employee->user->avatar)) {
-                    $employee->profileImage = asset('uploads/avatar/' . $employee->user->avatar);
-                } else {
-                    if ($employee->gender === 'Male') {
-                        $employee->profileImage = asset('uploads/avatar/male.jpg');
-                    } elseif ($employee->gender === 'Female') {
-                        $employee->profileImage = asset('uploads/avatar/female.jpg');
-                    } else {
-                        $employee->profileImage = asset('uploads/avatar/male.jpg'); // Default image
-                    }
-                }
+        }
+
+        $employees = $query->get();
+
+        // Define image paths once
+        $maleDefaultImage = asset('uploads/avatar/male.jpg');
+        $femaleDefaultImage = asset('uploads/avatar/female.jpg');
+        $avatarPath = 'uploads/avatar/';
+
+        // Process employee profile images
+        foreach ($employees as $employee) {
+            if (isset($employee->user) && !empty($employee->user->avatar)) {
+                $employee->profileImage = asset($avatarPath . $employee->user->avatar);
+            } else {
+                $employee->profileImage = ($employee->gender === 'Female')
+                    ? $femaleDefaultImage
+                    : $maleDefaultImage;
             }
-        
+        }
 
         return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles', 'departments'));
     }
@@ -109,15 +242,15 @@ class UserManagementController extends Controller
     {
         $roleId = $request->role_id;
         $employeeId = $request->employee_id;
-    
+
         $employee = Employee::with('user')->find($employeeId);
         $user = $employee->user;
-    
+
         $baseRole = Role::find($roleId);
-    
+
         $customRoleName = $baseRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
         $customRole = Role::where('name', $customRoleName)->first();
-    
+
         $role_has_permissions = [];
         if ($customRole) {
             $role_has_permissions = DB::table('role_has_permissions')
@@ -130,17 +263,17 @@ class UserManagementController extends Controller
                 ->pluck('permission_id')
                 ->toArray();
         }
-    
+
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         $permissionsByModule = [];
-    
+
         foreach ($modules as $module) {
             $moduleRow = [
                 "name"          => $module->subname,
                 "permission_id" => $module->permission ? $module->permission->id : "",
                 "row_span"      => 0,
             ];
-    
+
             $childrenLinks = [];
             foreach ($module->childModules as $child) {
                 $subLinks = [];
@@ -150,7 +283,7 @@ class UserManagementController extends Controller
                     foreach ($child->childModules as $child1) {
                         $subLinks1 = [];
                         $child1RowSpan = 0;
-    
+
                         if ($child1->childModules->isNotEmpty()) {
                             foreach ($child1->childModules as $child2) {
                                 $permissions = [];
@@ -162,7 +295,7 @@ class UserManagementController extends Controller
                                         ];
                                     }
                                 }
-    
+
                                 $subLinks1[] = [
                                     "name"          => $child2->subname,
                                     "permission_id" => $child2->permission ? $child2->permission->id : "",
@@ -181,7 +314,7 @@ class UserManagementController extends Controller
                                     ];
                                 }
                             }
-    
+
                             $subLinks1[] = [
                                 "name"          => "",
                                 "permission_id" => "",
@@ -190,7 +323,7 @@ class UserManagementController extends Controller
                             ];
                             $child1RowSpan += 1;
                         }
-    
+
                         $subLinks[] = [
                             "name"          => $child1->subname,
                             "permission_id" => $child1->permission ? $child1->permission->id : "",
@@ -209,24 +342,24 @@ class UserManagementController extends Controller
                             ];
                         }
                     }
-    
+
                     $subLinks1[] = [
                         "name"          => "",
                         "permission_id" => "",
                         "children"      => $permissions,
                         "row_span"      => 1,
                     ];
-    
+
                     $subLinks[] = [
                         "name"          => "",
                         "permission_id" => "",
                         "children"      => $subLinks1,
                         "row_span"      => 1,
                     ];
-    
+
                     $childRowSpan = 1;
                 }
-    
+
                 $childrenLinks[] = [
                     "name"          => $child->subname,
                     "permission_id" => $child->permission ? $child->permission->id : "",
@@ -235,11 +368,11 @@ class UserManagementController extends Controller
                 ];
                 $moduleRow['row_span'] += $childRowSpan;
             }
-    
+
             $moduleRow['children'] = $childrenLinks;
             $permissionsByModule[] = $moduleRow;
         }
-    
+
         return response()->json([
             'success' => true,
             'permissionsByModule' => $permissionsByModule,
@@ -250,39 +383,39 @@ class UserManagementController extends Controller
     public function updateUserType(Request $request, $id)
     {
         $employee = Employee::findOrFail($id);
-       
+
         $roleId = $request->input('privilege');
         $permissions = $request->input('permissions', []);
-    
+
         // Ensure permissions are valid
         $permissions = array_filter($permissions, function ($permission) {
             return is_numeric($permission) && Permission::find($permission);
         });
         $permissions = $permissions ?: []; // Default to empty array
-    
+
         // Validate role
         if (!$roleId) {
             Flasher::addError('No valid role selected.');
             return response()->json(['success' => false, 'flash' => true]);
         }
-    
+
         $role = Role::find($roleId);
         if (!$role) {
             Flasher::addError('Invalid role selected.');
             return response()->json(['success' => false, 'flash' => true]);
         }
-    
+
         // Check if permissions have changed
         $currentPermissions = $role->permissions->pluck('id')->toArray();
         $permissionsChanged = !empty(array_diff($permissions, $currentPermissions)) ||
             !empty(array_diff($currentPermissions, $permissions));
-    
+
         if (!$permissionsChanged) {
             $user = $employee->user;
             $user->type = $role->name;
             $user->syncRoles([$role->name]);
             $user->save();
-    
+
             Flasher::addSuccess('Existing role assigned successfully.');
             return response()->json(['success' => true, 'flash' => true]);
         }
@@ -295,7 +428,7 @@ class UserManagementController extends Controller
         $user->type = $role->name;
         $user->syncRoles([$newRole->name]);
         $user->save();
-    
+
         Flasher::addSuccess('New role created and assigned successfully.');
         return response()->json([
             'success' => true,
@@ -357,7 +490,7 @@ class UserManagementController extends Controller
             $employee->bypass_proxy = 1;
             $employee->save();
             Flasher::addSuccess('Bypass Proxy activated successfully.');
-        } 
+        }
 
         return response()->json(['success' => true, 'flash' => true]);
     }
@@ -375,7 +508,7 @@ class UserManagementController extends Controller
     public function showLoginMap()
     {
         $thirtyMinutesAgo = now()->subMinutes(30);
-    
+
         $loginLocations = DB::table('user_logs as l1')
             ->join('users', 'l1.user_id', '=', 'users.id')
             ->select(
@@ -385,27 +518,27 @@ class UserManagementController extends Controller
                 'l1.event',
                 'users.name as user_name',
                 DB::raw('(
-                    SELECT event 
-                    FROM user_logs as l2 
-                    WHERE l2.user_id = l1.user_id 
-                    ORDER BY l2.created_at DESC 
+                    SELECT event
+                    FROM user_logs as l2
+                    WHERE l2.user_id = l1.user_id
+                    ORDER BY l2.created_at DESC
                     LIMIT 1
                 ) as last_event')
             )
             ->whereNotNull('l1.latitude')
             ->whereNotNull('l1.longitude')
-            ->where(function($query) use ($thirtyMinutesAgo) {
+            ->where(function ($query) use ($thirtyMinutesAgo) {
                 $query->where('l1.event', '=', 'login')
-                      ->orWhere(function($q) use ($thirtyMinutesAgo) {
-                          $q->where('l1.event', '=', 'logout')
+                    ->orWhere(function ($q) use ($thirtyMinutesAgo) {
+                        $q->where('l1.event', '=', 'logout')
                             ->where('l1.created_at', '>=', $thirtyMinutesAgo);
-                      });
+                    });
             })
             ->get();
-                
+
         return view('login-map', compact('loginLocations'));
     }
-    
+
 
     private function deleteUserSessions($employee)
     {
@@ -442,15 +575,15 @@ class UserManagementController extends Controller
     public function showUserLogs($id)
     {
         $logs = DB::table('user_logs as l')
-        ->join('users as u', 'l.user_id', '=', 'u.id') 
-        ->select(
-            'l.*', 
-            'u.name as user_name' 
-        )
-        ->where('l.user_id', $id)
-        ->orderBy('l.created_at', 'desc')
-        ->get();
-    
+            ->join('users as u', 'l.user_id', '=', 'u.id')
+            ->select(
+                'l.*',
+                'u.name as user_name'
+            )
+            ->where('l.user_id', $id)
+            ->orderBy('l.created_at', 'desc')
+            ->get();
+
         return view('pages.user-logs', compact('logs'));
     }
 

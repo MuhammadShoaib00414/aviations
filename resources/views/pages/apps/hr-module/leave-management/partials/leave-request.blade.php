@@ -16,10 +16,10 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-sm-6">
-                        <div class="d-flex">
-                            <button type="submit" class="submitButton submitButton h-25px">Submit</button>
+                        <div class="d-flex mt-2">
                             <button type="button" id="resetFilters"
-                                class="submitButton submitButton-orange h-25px ms-2">Reset</button>
+                                class="submitButton submitButton-orange h-25px mt-0 ms-2">Reset</button>
+                            <button type="submit" class="submitButton submitButton h-25px mt-0">Submit</button>
                         </div>
                     </div>
                 </div>
@@ -294,7 +294,7 @@
                         </h5>
                         <span id="modal-employee-name" class="fw-bold text-white me-3"></span>
                         <span id="modal-employee-station" class="text-white-50"></span>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -389,7 +389,7 @@
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white py-1 px-2">
                         <h5 class="modal-title fs-6 text-white" id="toddlersLabel"></h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>

@@ -17,6 +17,10 @@
                 position: absolute;
                 transform: translateY(-90%) !important;
             }
+
+            #queryTable_wrapper .dataTables_length {
+                padding-right: 1.25rem !important
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -116,8 +120,9 @@
                                     <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
                                     <th class="px-5 align-middle text-nowrap">RMKS</th>
                                     <th class="px-5 align-middle text-nowrap">Created at</th>
+                                    <th class="px-5 align-middle text-nowrap">Created by</th>
                                     <th class="px-5 align-middle text-nowrap">Updated at</th>
-
+                                    <th class="px-5 align-middle text-nowrap">Updated by</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -218,7 +223,8 @@
                                             Add New Condition
                                         </h5>
                                     </div>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                    <button type="button"
+                                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
@@ -456,8 +462,16 @@
                                 name: 'created_at'
                             },
                             {
+                                data: 'created_by',
+                                name: 'created_by'
+                            },
+                            {
                                 data: 'updated_at',
                                 name: 'updated_at'
+                            },
+                            {
+                                data: 'updated_by',
+                                name: 'updated_by'
                             }
                         ],
                         drawCallback: function(settings) {
@@ -930,8 +944,8 @@
                             class: 'text-end',
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px h-25px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
-                                        <button class="deleteBtn conditiondlt rounded-end w-45px h-25px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
+                                        <button class="deleteBtn conditiondlt rounded-end w-45px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
                             }
                         }
                     ],

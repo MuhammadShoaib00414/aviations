@@ -58,7 +58,7 @@
                 <th class="text-nowrap px-5 align-middle">Staff Locations</th>
                 <th class="text-nowrap px-5 align-middle">Flight Watch</th>
                 <th class="text-nowrap px-5 align-middle">Email Forwarding</th>
-                <th class="no_export" class="text-nowrap px-5 align-middle">Actions</th>
+                <th class="text-nowrap px-5 align-middle no_export">Actions</th>
             </tr>
         </thead>
         <tbody></tbody>
@@ -75,7 +75,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="addTerminalTitle">Add New Terminal</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -132,7 +132,7 @@
                         Add Airport Number
                     </h5>
                 </div>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>

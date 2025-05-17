@@ -160,7 +160,7 @@
         <div class="row w-100">
             <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
-                    <div class="badge {{ $time_label_color }}" style="font-size:12px!important">{{ $time_label }}
+                    <div class="badge h-20px {{ $time_label_color }}" style="font-size:12px!important">{{ $time_label }}
                     </div>
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
                     <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
@@ -261,7 +261,7 @@
                     data-kt-scroll-offset="5px">
 
                     <div class="container">
-                        <div class="content container-fluid bootstrap snippets bootdey">
+                        <div class="content container-fluid bootstrap snippets bootdey w-100 p-0 min-w-100">
                             <div class="row row-broken">
 
                                 <div class="col-sm-12 col-xs-12 chat" tabindex="5001">
@@ -799,7 +799,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Attachment
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -844,7 +844,7 @@
                         Catering
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1484,7 +1484,7 @@
                         Attachment
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1507,7 +1507,7 @@
                         Attachment
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1538,7 +1538,7 @@
                         <span id="heading">Assign/edit Staff</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

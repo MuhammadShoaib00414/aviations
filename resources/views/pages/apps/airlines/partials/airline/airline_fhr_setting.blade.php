@@ -22,7 +22,7 @@
         @endphp
 
         <div class="my-3 d-flex justify-content-end align-items-center">
-            <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+            <div class="w-115px symbol symbol-120px symbol-lg-130px flex-column">
                 @if ($imagePath)
                     <img class="logo-img w-100 h-100 uploadBtn" src="{{ $imagePath }}">
                 @else

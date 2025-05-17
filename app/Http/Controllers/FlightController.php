@@ -84,13 +84,14 @@ class FlightController extends Controller
                     'flight_datetime',
                     'scheduled_departure_time',
                     'call_sign',
-                    'created_by_email'
+                    'created_by_email',
+                    'updated_by_id'
                 ]);
 
             return DataTables::of($query)
                 ->addColumn('sel', function ($row) {
-                    return '<input type="checkbox" flight-for="' . request('flightsFor') . '" 
-                       class="' . request('flightsFor') . '-select-checkbox select-checkbox" 
+                    return '<input type="checkbox" flight-for="' . request('flightsFor') . '"
+                       class="' . request('flightsFor') . '-select-checkbox select-checkbox"
                        value="' . $row->id . '">';
                 })
                 ->addIndexColumn()
@@ -105,14 +106,16 @@ class FlightController extends Controller
                 ->addColumn('etd', fn($row) => isset($row->etd) ? Carbon::parse($row->etd)->format('Y-m-d H:i') : '-')
                 ->addColumn('atd', fn($row) => isset($row->atd) ? Carbon::parse($row->atd)->format('Y-m-d H:i') : '-')
                 ->addColumn('abn', fn($row) => isset($row->abn) ? Carbon::parse($row->abn)->format('Y-m-d H:i') : '-')
+                ->addColumn('dep_otp', fn($row) => isset($row->std) && isset($row->atd) ? Carbon::parse($row->std)->diffInMinutes(Carbon::parse($row->atd)) . "min" : '-')
                 ->addColumn('sta', fn($row) => isset($row->sta) ? Carbon::parse($row->sta)->format('Y-m-d H:i') : '-')
                 ->addColumn('eta', fn($row) => isset($row->eta) ? Carbon::parse($row->eta)->format('Y-m-d H:i') : '-')
                 ->addColumn('tdn', fn($row) => isset($row->tdn) ? Carbon::parse($row->tdn)->format('Y-m-d H:i') : '-')
                 ->addColumn('ata', fn($row) => isset($row->ata) ? Carbon::parse($row->ata)->format('Y-m-d H:i') : '-')
+                ->addColumn('arr_otp', fn($row) => isset($row->sta) && isset($row->ata) ? Carbon::parse($row->sta)->diffInMinutes(Carbon::parse($row->ata)) . "min" : '-')
                 ->addColumn('flight', function ($row) {
                     $flight_number = $row->flight_info ?? '-';
                     return '<a href="' . url('/flight-tracker-history/' . $row->id) . '" target="_blank">' . e($flight_number) . '</a>';
-                })               
+                })
                 ->addColumn('svc_type', fn($row) => '-')
                 ->addColumn('departure', fn($row) => optional($row->departureAirport)->iata_code ?? '-')
                 ->addColumn('arrival', fn($row) => optional($row->arrivalAirport)->iata_code ?? '-')
@@ -195,8 +198,8 @@ class FlightController extends Controller
             ];
 
             return sprintf(
-                '<span class="py-2 label %s">%s <span class="badge badge-primary rounded-pill">%s</span></span>',
-                $classes[$message->message_type] ?? 'bg-color-gray',
+                '<span class="py-1 label %s">%s <span class="badge badge-primary rounded-pill">%s</span></span>',
+                $classes[$message->message_type] ?? 'bg-color-purple',
                 $message->message_type . ($message->message_type === 'MVT' ? ($message->is_arrival ? ' A' : ' D') : ''),
                 $message->count
             );
@@ -207,62 +210,62 @@ class FlightController extends Controller
     {
         if (request()->has('flightsFor') && request('flightsFor') == 'Cancel') {
             return '<div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                        <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" 
-                            data-id="'.$row->id.'" 
-                            data-date="'.$row->flight_datetime.'" 
-                            restore-from="'.request('flightsFor').'" 
+                        <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight"
+                            data-id="'.$row->id.'"
+                            data-date="'.$row->flight_datetime.'"
+                            restore-from="'.request('flightsFor').'"
                             flight-info="'.$row->flight_info.'">Restore</button>
-                        <button type="button" class="editBtn h-25px w-60px rounded-end removeFlight" 
-                            data-id="'.$row->id.'" 
-                            data-date="'.$row->flight_datetime.'" 
-                            remove-from="'.request('flightsFor').'" 
+                        <button type="button" class="editBtn h-25px w-60px rounded-end removeFlight"
+                            data-id="'.$row->id.'"
+                            data-date="'.$row->flight_datetime.'"
+                            remove-from="'.request('flightsFor').'"
                             flight-info="'.$row->flight_info.'">Remove</button>
                     </div>';
         } elseif (request()->has('flightsFor') && request('flightsFor') == 'Remove') {
             return '<div class="btn-group btn-group-sx p-0" role="group">
-                        <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" 
-                            data-id="'.$row->id.'" 
-                            data-date="'.$row->flight_datetime.'" 
-                            restore-from="'.request('flightsFor').'" 
+                        <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight"
+                            data-id="'.$row->id.'"
+                            data-date="'.$row->flight_datetime.'"
+                            restore-from="'.request('flightsFor').'"
                             flight-info="'.$row->flight_info.'">Restore</button>
-                        <button type="button" class="deleteBtn h-25px w-60px rounded-end cancelFlight" 
-                            data-id="'.$row->id.'" 
-                            data-date="'.$row->flight_datetime.'" 
-                            cancel-from="'.request('flightsFor').'" 
+                        <button type="button" class="deleteBtn h-25px w-60px rounded-end cancelFlight"
+                            data-id="'.$row->id.'"
+                            data-date="'.$row->flight_datetime.'"
+                            cancel-from="'.request('flightsFor').'"
                             flight-info="'.$row->flight_info.'">Cancel</button>
                     </div>';
         } else {
             $actions = '<div class="btn-group btn-group-sx p-0" role="group">';
-    
+
             if ($row->status == "Removed" || $row->status == "Cancelled") {
-                $actions .= '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" 
-                                data-id="'.$row->id.'" 
-                                data-date="'.$row->flight_datetime.'" 
-                                restore-from="'.request('flightsFor').'" 
+                $actions .= '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight"
+                                data-id="'.$row->id.'"
+                                data-date="'.$row->flight_datetime.'"
+                                restore-from="'.request('flightsFor').'"
                                 flight-info="'.$row->flight_info.'">Restore</button>';
             } else {
-                $actions .= '<button type="button" class="py-1 greenBtn h-25px w-60px rounded-start editFlight" 
-                                data-id="'.$row->id.'" 
-                                edit-from="'.request('flightsFor').'" 
+                $actions .= '<button type="button" class="py-1 greenBtn h-25px w-60px rounded-start editFlight"
+                                data-id="'.$row->id.'"
+                                edit-from="'.request('flightsFor').'"
                                 flight-info="'.$row->flight_info.'">Edit</button>';
             }
-    
+
             if ($row->status != "Cancelled") {
-                $actions .= '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  
-                                data-id="'.$row->id.'" 
-                                data-date="'.$row->flight_datetime.'" 
-                                cancel-from="'.request('flightsFor').'" 
+                $actions .= '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"
+                                data-id="'.$row->id.'"
+                                data-date="'.$row->flight_datetime.'"
+                                cancel-from="'.request('flightsFor').'"
                                 flight-info="'.$row->flight_info.'">Cancel</button>';
             }
-    
+
             if ($row->status != "Removed") {
-                $actions .= '<button type="button" class="editBtn h-25px w-60px rounded-end removeFlight" 
-                                data-id="'.$row->id.'" 
-                                data-date="'.$row->flight_datetime.'" 
-                                remove-from="'.request('flightsFor').'" 
+                $actions .= '<button type="button" class="editBtn h-25px w-60px rounded-end removeFlight"
+                                data-id="'.$row->id.'"
+                                data-date="'.$row->flight_datetime.'"
+                                remove-from="'.request('flightsFor').'"
                                 flight-info="'.$row->flight_info.'">Remove</button>';
             }
-    
+
             $actions .= '</div>';
             return $actions;
         }
@@ -743,6 +746,8 @@ class FlightController extends Controller
                 "aircraft_type_id"  =>  $request->aircraft_type_id ?? 0,
                 "flight_info"       =>  $flight_info,
                 "master_id"         =>  $master_id,
+                "updated_by_id"     =>  auth()->id(),
+                'updated_at'        =>  now(),
                 "departure_airport_id" => $departure_airport_id,
                 "arrival_airport_id" => $arrival_airport_id,
                 "ata"               =>  $request->ata ?? null,

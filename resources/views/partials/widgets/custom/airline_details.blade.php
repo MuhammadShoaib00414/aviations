@@ -142,7 +142,7 @@
                             <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
                                 <div class="data-table table-responsive align-middle">
                                     <table class="table table-bordered border-dark mt-4 align-middle" id="aircraft-type-table">
-                                        <thead class="text-center">
+                                        <thead class="text-center h-20px">
                                         <tr class="align-middle">
                                             <th class="align-middle text-center" scope="col" rowspan="2">No.</th>
                                             <th class="text-center" scope="col" rowspan="2">Name</th>
@@ -180,7 +180,7 @@
                             <div class="tab-pane fade" id="tabsubfleet" role="tabpanel" aria-labelledby="flightsTab-tab">
                                 <div class="data-table table-responsive align-middle">
                                     <table class="table table-bordered border-dark mt-4 align-middle" id="sub-fleet-table">
-                                        <thead class="text-center">
+                                        <thead class="text-center h-20px">
                                         <tr class="align-middle">
                                             <th class="align-middle text-center" scope="col" rowspan="2">No.</th>
                                             <th class="text-center" scope="col" rowspan="2">Name</th>
@@ -218,7 +218,7 @@
                             <div class="tab-pane fade" id="tabreg" role="tabpanel" aria-labelledby="flightsTab-tab">
                                 <div class="data-table table-responsive align-middle">
                                     <table class="table table-bordered border-dark mt-4 align-middle" id="aircraft-table">
-                                        <thead class="text-center">
+                                        <thead class="text-center h-20px">
                                         <tr class="align-middle">
                                             <th class="text-center" scope="col" rowspan="2">No.</th>
                                             <th class="text-center" scope="col" rowspan="2">A/C Reg</th>

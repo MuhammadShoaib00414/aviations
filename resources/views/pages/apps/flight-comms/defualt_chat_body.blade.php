@@ -80,7 +80,7 @@
                     data-kt-scroll-offset="5px">
 
                     <div class="container">
-                        <div class="content container-fluid bootstrap snippets bootdey">
+                        <div class="content container-fluid bootstrap snippets bootdey w-100 p-0 min-w-100">
                             <div class="row row-broken">
 
                                 <div class="col-sm-12 col-xs-12 chat" tabindex="5001">

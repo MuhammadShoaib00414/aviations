@@ -37,6 +37,13 @@
             font-weight: bold;
             cursor: pointer;
         }
+
+        #tableContainer .dataTables_length {
+            padding-right: 1.25rem !important;
+        }
+        #LeaveSummaryTable_wrapper .dataTables_length {
+            padding-right: 1.25rem !important;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -75,7 +82,7 @@
                                 <label class="ms-2 mb-0">Department</label>
 
                                 <select class="input rounded h-25px" id="department" name="department[]"
-                                    multiple="multiple" data-close-on-select="false"
+                                    multiple="multiple" data-allow-clear="true" data-close-on-select="false"
                                     data-placeholder="Select Department">
                                     <option value="select-all" class="department-option">Select All</option>
                                     @foreach ($departments as $department)
@@ -193,7 +200,7 @@
                     </div>
                     <div class="card-footer p-3">
                         <div class="col-sm-12 mt-1 ">
-                            <div class="d-flex justify-content-end pe-3">
+                            <div class="d-flex justify-content-end">
                                 <button type="button" id="reset"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                                     fdprocessedid="nkv37y">
@@ -234,7 +241,7 @@
                         <div class="tab-pane fade show active" id="january">
                             <div class="row mt-2">
                                 <div class="col mt-1 ">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-5">
                                         <button type="button" class="btn btn-primary btn-sm w-95px"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-up fs-2">
@@ -287,7 +294,7 @@
                     </div>
                     <div class="row mt-2">
                         <div class="col mt-1 ">
-                            <div class="d-flex justify-content-end exportBtns">
+                            <div class="d-flex justify-content-end exportBtns pe-5">
                                 <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -591,7 +598,7 @@
                         dom: 'lfrtip',
                         fixedHeader: true,
                         fixedColumns: {
-                            leftColumns: 5,
+                            leftColumns: 2,
                         },
                         scrollX: true,
                         order: [

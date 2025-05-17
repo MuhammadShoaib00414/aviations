@@ -32,7 +32,7 @@
 @endcan
 <div class="row align-items-center mt-4">
     @can('All Airport Delete')
-        <div class="col-lg-5 col-sm-6 d-flex align-items-center">
+        <div class="col-lg-5 col-sm-6 d-flex align-items-center ps-10">
             <input
                 class="form-check-input border border-1 border-black me-0 select-all-checkbox h-15px w-15px aaSelectAllCheckbox"
                 flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
@@ -75,17 +75,17 @@
     <table class="table align-middle tableStandard" id="kt_table_all_airports">
         <thead>
             <tr>
-                <th class="text-nowrap px-5 w-1">Sel</th>
-                <th class="text-nowrap px-5 w-1">No</th>
-                <th class="text-nowrap px-5">Name</th>
-                <th class="text-nowrap px-5">IATA</th>
-                <th class="text-nowrap px-5">ICAO</th>
-                <th class="text-nowrap px-5">LID</th>
-                <th class="text-nowrap px-5">Elevation</th>
-                <th class="text-nowrap px-5">City</th>
-                <th class="text-nowrap px-5">Country</th>
-                <th class="text-nowrap px-5">Time-zone</th>
-                <th class="no_export" class="text-nowrap px-5">Actions</th>
+                <th class="text-nowrap align-middle px-5 w-1">Sel</th>
+                <th class="text-nowrap align-middle px-5 w-1">No</th>
+                <th class="text-nowrap align-middle px-5">Name</th>
+                <th class="text-nowrap align-middle px-5">IATA</th>
+                <th class="text-nowrap align-middle px-5">ICAO</th>
+                <th class="text-nowrap align-middle px-5">LID</th>
+                <th class="text-nowrap align-middle px-5">Elevation</th>
+                <th class="text-nowrap align-middle px-5">City</th>
+                <th class="text-nowrap align-middle px-5">Country</th>
+                <th class="text-nowrap align-middle px-5">Time-zone</th>
+                <th class="text-nowrap align-middle px-5 no_export">Actions</th>
             </tr>
         </thead>
         {{-- <tbody></tbody> --}}
@@ -103,7 +103,7 @@
                         Add Airport Number
                     </h5>
                 </div>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -343,20 +343,26 @@
             $(document).on('click', '.addMoreTerminal2', function() {
                 var row = $(this).closest('.modal-body').find('.newAirports2').last();
                 var row_clone = row.clone();
-                row_clone.find('input').val('');
+
+                // Clear values and update names for new terminals
+                row_clone.find('input').val('').attr('name', 'new_terminals[]');
+
+                // Remove any existing terminal ID (for new entries)
+                row_clone.find('input').removeAttr('id');
+
                 row.after(row_clone);
+
                 if ($('.terminals2').length > 1) {
-                    $('.t-lable').closest('col-sm-12').addClass('d-flex');
+                    $('.t-lable').closest('.col-sm-12').addClass('d-flex');
                     $('.t-lable').removeClass('w-175px');
                     $('.removeTerminal2').css('display', 'block');
                 }
             });
 
             $(document).on('click', '.removeTerminal2', function() {
-
                 $(this).closest('.row').remove();
                 if ($('.terminals2').length < 2) {
-                    $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');
+                    $('.t-lable').closest('.row').find('.col-sm-12').removeClass('d-flex');
                     $('.t-lable').addClass('w-175px');
                     $('.removeTerminal2').css('display', 'none');
                 }

@@ -1,23 +1,22 @@
 <style>
-.dataTables_wrapper {
-    overflow: visible !important;
-}
+    .dataTables_wrapper {
+        overflow: visible !important;
+    }
 </style>
 <div class="row mt-2">
     @can('Aircraft Type Create')
-    <div class="add-button col-11 mt-1 col-lg-4 text-md-start">
+        <div class="add-button col-11 mt-1 col-lg-4 text-md-start ps-8">
 
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
-                    <span class="rounded me-1 text-white pb-1 px-2 greenBtn"
-                          style="padding-top: 0.15rem !important;">+</span>
-            Add Aircraft Type
-        </button>
-    </div>
-@endCan
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
+                <span class="rounded me-1 text-white pb-1 px-2 greenBtn" style="padding-top: 0.15rem !important;">+</span>
+                Add Aircraft Type
+            </button>
+        </div>
+    @endCan
     <div class="col mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                 <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
@@ -25,8 +24,8 @@
                 Export
             </button>
             <div id="kt_datatable_export_menu"
-                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                 data-kt-menu="true">
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
                 <div class="menu-item px-3">
                     <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                         clipboard</a>
@@ -50,31 +49,32 @@
 
 <div class="data-table   ">
     <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="kt_table_handling_aircraft">
-        <thead class="text-center sticky-top-52" >
-        <tr class="h-25px">
-            <th rowspan="2" class="px-1 align-middle">Id</th>
-            <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
-            <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-            <th rowspan="1" class="px-5 align-middle" colspan="{{ count($symbols) ?: 1 }}">Default Configuration</th>
-            <th rowspan="2" class="px-5 align-middle">Body Type</th>
-            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
-        </tr>
-        <tr class="h-25px">
-            <th class="px-5 align-middle" nowrap="nowrap">Name</th>
-            <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-            <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Count</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
-            <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-            <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+        <thead class="text-center sticky-top-52">
+            <tr class="h-20px">
+                <th rowspan="2" class="px-1 align-middle">Id</th>
+                <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
+                <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
+                <th rowspan="1" class="px-5 align-middle" colspan="{{ count($symbols) ?: 1 }}">Default Configuration
+                </th>
+                <th rowspan="2" class="px-5 align-middle">Body Type</th>
+                <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
+            </tr>
+            <tr class="h-20px">
+                <th class="px-5 align-middle" nowrap="nowrap">Name</th>
+                <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                <th class="px-5 align-middle" nowrap="nowrap">Count</th>
+                <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
 
-            @forelse($symbols as $item)
-                <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
-            @empty
-                <th class="px-5 align-middle" nowrap="nowrap">-</th>
-            @endforelse
+                @forelse($symbols as $item)
+                    <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
+                @empty
+                    <th class="px-5 align-middle" nowrap="nowrap">-</th>
+                @endforelse
 
-        </tr>
+            </tr>
         </thead>
         <tbody>
 
@@ -86,7 +86,7 @@
 
 <!-- Add Modal Begin-->
 <div class="modal fade" id="addAircraftTypeModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-     aria-hidden="true">
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -94,8 +94,8 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     <span id="modalLable">Aircraft Type</span>
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
+                    aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -104,14 +104,14 @@
                     <div class="row">
                         <div class="col-sm-12 d-flex mb-4">
                             <label class="w-200px" for="airline_id">Airline</label>
-                            <input type="hidden" id="sel_airline_id" value="{{$id}}">
+                            <input type="hidden" id="sel_airline_id" value="{{ $id }}">
                             <div class="input-group">
                                 <select class="input rounded h-25px" id="type_airline_id" name="airline_id"
-                                        data-allow-clear="true" data-placeholder="Select airline">
+                                    data-allow-clear="true" data-placeholder="Select airline">
                                     <option value=""></option>
                                     @foreach ($airlines as $airline)
                                         <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
-                                                data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                            data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
                                             {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
                                         </option>
                                     @endforeach
@@ -123,9 +123,9 @@
                             <label class="w-200px" for="aircraft_type_master_id">Master Aircraft Type</label>
                             <div class="input-group">
                                 <select class="input rounded h-25px" data-control="select2"
-                                        data-close-on-select="true" data-placeholder="Select Master Aircraft Type"
-                                        data-allow-clear="true" id="aircraft_type_master_id"
-                                        name="aircraft_type_master_id">
+                                    data-close-on-select="true" data-placeholder="Select Master Aircraft Type"
+                                    data-allow-clear="true" id="aircraft_type_master_id"
+                                    name="aircraft_type_master_id">
                                     <option value=""></option>
                                     @foreach ($master_aircraft_types as $master_aircraft_type)
                                         @php
@@ -135,9 +135,9 @@
                                         }*/
                                         @endphp
                                         <option value="{{ $master_aircraft_type->id }}"
-                                                data-icao="{{ $master_aircraft_type->icao }}"
-                                                data-iata="{{ $master_aircraft_type->iata }}"
-                                                data-name="{{ $name }}">
+                                            data-icao="{{ $master_aircraft_type->icao }}"
+                                            data-iata="{{ $master_aircraft_type->iata }}"
+                                            data-name="{{ $name }}">
                                             {{ $master_aircraft_type->icao }} |
                                             {{ empty($master_aircraft_type->iata) ? ' ' : $master_aircraft_type->iata }}
                                             | {{ $name }}
@@ -151,8 +151,8 @@
                             <label class="w-200px" for="sub_fleet_id">Sub Fleet</label>
                             <div class="input-group" style="width: 415px;">
                                 <select class="input rounded  h-25px" data-control="select2"
-                                        data-close-on-select="true" data-placeholder="Select Sub Fleet"
-                                        data-allow-clear="true" id="sub_fleet_id" name="sub_fleet_id">
+                                    data-close-on-select="true" data-placeholder="Select Sub Fleet"
+                                    data-allow-clear="true" id="sub_fleet_id" name="sub_fleet_id">
                                     <option value=""></option>
                                 </select>
                             </div>
@@ -175,13 +175,13 @@
                                 <label class="w-200px" for="sub_fleet_name">Sub Fleet Name</label>
                                 <div class="input-group" style="width: 415px;">
                                     <input type="text" class="rounded input" id="sub_fleet_name"
-                                           name="sub_fleet_name">
+                                        name="sub_fleet_name">
                                 </div>
 
                                 <div class="d-flex align-items-center">
                                     <button type="button" id="saveSubFleet" style="margin-left: 2px;"
-                                            class="rounded text-white py-1 px-2 greenBtn"><i class="fas fa-save"
-                                                                                             style="color: white;"></i></button>
+                                        class="rounded text-white py-1 px-2 greenBtn"><i class="fas fa-save"
+                                            style="color: white;"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -197,43 +197,42 @@
                             <label class="w-200px" for="iataInput">IATA</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="iataInput" maxlength="3"
-                                       pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
+                                    pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-200px" for="icaoInput">ICAO</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="icaoInput" maxlength="4"
-                                       pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
+                                    pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
                             </div>
                         </div>
 
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-150px"><b>Default Configuration</b></label>
                         </div>
-
-                        @forelse($symbols as $item)
-                            <label class="w-150px" for="{{ strtolower($item['symbol']) }}Input">{{ $item['symbol'] }}</label>
-                            <div class="input-group">
-                                <input type="number"
-                                       class="rounded input w-85px me-2 config-input"
-                                       id="{{ strtolower($item['type']) }}"
-                                       name="config[{{ strtolower($item['symbol']) }}]"
-                                       data-symbol="{{ $item['type'] }}">
-                            </div>
-                        @empty
-                            <label class="w-150px">-</label>
-
-                        @endforelse
-
+                        <div class="col-sm-12 d-flex mt-4 justify-content-between">
+                            @forelse($symbols as $item)
+                                <label class="w-25px"
+                                    for="{{ strtolower($item['symbol']) }}Input">{{ $item['symbol'] }}</label>
+                                <div class="input-group w-90px">
+                                    <input type="number" class="rounded input w-85px me-2 config-input"
+                                        id="{{ strtolower($item['type']) }}"
+                                        name="config[{{ strtolower($item['symbol']) }}]"
+                                        data-symbol="{{ $item['type'] }}">
+                                </div>
+                            @empty
+                                <label class="w-150px">-</label>
+                            @endforelse
+                        </div>
 
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-200px">FCM Requirements</label>
                             <div class="input-group d-flex">
                                 <input type="number" class="rounded w-150px input" id="fcmMinInput"
-                                       placeholder="minimum">
+                                    placeholder="minimum">
                                 <input type="number" class="rounded w-150px ms-4 input" id="fcmPolicyInput"
-                                       placeholder="policy">
+                                    placeholder="policy">
                             </div>
                         </div>
                         <input type="hidden" id="editAircraftTypeId">
@@ -241,9 +240,9 @@
                             <label class="w-200px">CCM Requirements</label>
                             <div class="input-group d-flex">
                                 <input type="number" class="rounded w-150px input" id="ccmMinInput"
-                                       placeholder="minimum">
+                                    placeholder="minimum">
                                 <input type="number" class="rounded w-150px ms-4 input" id="ccmPolicyInput"
-                                       placeholder="policy">
+                                    placeholder="policy">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -253,14 +252,14 @@
                             <label class="w-200px" for=" ">Crew</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="crew" maxlength="4"
-                                       pattern=" ">
+                                    pattern=" ">
                             </div>
                         </div>
                         <div class="col-sm-6 d-flex mt-4">
                             <label class="w-200px" for=" ">Passengers</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="passenger" maxlength="4"
-                                       pattern="">
+                                    pattern="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -270,35 +269,35 @@
                             <label class="w-200px" for=" ">Speed</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="speed" maxlength="4"
-                                       pattern=" ">
+                                    pattern=" ">
                             </div>
                         </div>
                         <div class="col-sm-6 d-flex mt-4">
                             <label class="w-200px" for=" ">Ceiling</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="ceiling" maxlength="4"
-                                       pattern="">
+                                    pattern="">
                             </div>
                         </div>
                         <div class="col-sm-6 d-flex mt-4">
                             <label class="w-200px" for=" ">Range</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="range" maxlength="4"
-                                       pattern="">
+                                    pattern="">
                             </div>
                         </div>
                         <div class="col-sm-6 d-flex mt-4">
                             <label class="w-200px" for=" ">MTOW</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="mtow" maxlength="4"
-                                       pattern="">
+                                    pattern="">
                             </div>
                         </div>
                         <div class="col-sm-6 d-flex mt-4">
                             <label class="w-200px" for=" ">Landing Weight</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="landing_weight" maxlength="4"
-                                       pattern="">
+                                    pattern="">
                             </div>
                         </div>
                     </div>
@@ -306,8 +305,10 @@
             </div>
             <div class="modal-footer pt-0">
                 <div class="d-flex">
-                    <button class="submitButton submitButton-green w-100px" id="actionBtn"
-                            onclick="Aircrafttype_save()">Save</button>
+                    <button
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
+                        id="actionBtn" onclick="Aircrafttype_save()">Save<i class="fa-save fa-solid"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -420,7 +421,7 @@
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 $('#kt_table_handling_aircraft').DataTable().ajax.reload();
-                            }else{
+                            } else {
                                 alert('could not delete aircraft type');
                             }
 
@@ -435,7 +436,6 @@
 
             $(document).on('click', '#addAircraftType', function(e) {
                 $("#modalLable").text("Add Aircraft Type");
-                $("#actionBtn").text("Save");
                 $("#addAircraftTypeModal").modal('show');
             });
 
@@ -547,62 +547,61 @@
         });
 
         function editAircraftType(id) {
-                $.ajax({
-                    url: '/aircraft-type/edit/' + id,
-                    type: 'GET',
-                    success: function(response) {
-                        $('#editAircraftTypeId').val(response.id);
-                        $("#type_airline_id").val(response.airline_id).trigger('change');
-                        $("#aircraft_type_master_id").val(response.aircraft_type_master_id).trigger('change');
-                        $("#sub_fleet_id").val(response.sub_fleet_id).trigger('change');
-                        $('#nameInput').val(response.name);
-                        $('#iataInput').val(response.iata_name);
-                        $('#icaoInput').val(response.icao);
+            $.ajax({
+                url: '/aircraft-type/edit/' + id,
+                type: 'GET',
+                success: function(response) {
+                    $('#editAircraftTypeId').val(response.id);
+                    $("#type_airline_id").val(response.airline_id).trigger('change');
+                    $("#aircraft_type_master_id").val(response.aircraft_type_master_id).trigger('change');
+                    $("#sub_fleet_id").val(response.sub_fleet_id).trigger('change');
+                    $('#nameInput').val(response.name);
+                    $('#iataInput').val(response.iata_name);
+                    $('#icaoInput').val(response.icao);
 
-                        console.log('Config symbols:', response.config);
-
-
-                        $('.config-input').val('');
-
-                        // Properly map the config data to the inputs
-                        if (response.config) {
-                            $('.config-input').each(function () {
-                                const inputId = $(this).attr('id');
-                                const configKey = inputId.replace('Input', '');
-
-                                if (response.config.hasOwnProperty(configKey)) {
-                                    $(this).val(response.config[configKey]);
-                                }
-                            });
-                        }
-
-                        // $('#fInput').val(response.config_a);
-                        // $('#cInput').val(response.config_c);
-                        // $('#wInput').val(response.config_w);
-                        // $('#yInput').val(response.config_y);
+                    console.log('Config symbols:', response.config);
 
 
-                        $('#fcmMinInput').val(response.min_fcm);
-                        $('#fcmPolicyInput').val(response.policy_fcm);
-                        $('#ccmMinInput').val(response.min_ccm);
-                        $('#ccmPolicyInput').val(response.policy_ccm);
-                        $('#crew').val(response.crew);
-                        $('#passenger').val(response.passenger);
-                        $('#speed').val(response.speed);
-                        $('#ceiling').val(response.ceiling);
-                        $('#range').val(response.range);
-                        $('#mtow').val(response.mtow);
-                        $('#landing_weight').val(response.landing_weight);
-                        $("#modalLable").text("Edit Aircraft Type")
-                        $("#actionBtn").text("Save Changes");
+                    $('.config-input').val('');
 
-                        $('#addAircraftTypeModal').modal('show');
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Error fetching aircraft type:', error);
+                    // Properly map the config data to the inputs
+                    if (response.config) {
+                        $('.config-input').each(function() {
+                            const inputId = $(this).attr('id');
+                            const configKey = inputId.replace('Input', '');
+
+                            if (response.config.hasOwnProperty(configKey)) {
+                                $(this).val(response.config[configKey]);
+                            }
+                        });
                     }
-                });
-            }
+
+                    // $('#fInput').val(response.config_a);
+                    // $('#cInput').val(response.config_c);
+                    // $('#wInput').val(response.config_w);
+                    // $('#yInput').val(response.config_y);
+
+
+                    $('#fcmMinInput').val(response.min_fcm);
+                    $('#fcmPolicyInput').val(response.policy_fcm);
+                    $('#ccmMinInput').val(response.min_ccm);
+                    $('#ccmPolicyInput').val(response.policy_ccm);
+                    $('#crew').val(response.crew);
+                    $('#passenger').val(response.passenger);
+                    $('#speed').val(response.speed);
+                    $('#ceiling').val(response.ceiling);
+                    $('#range').val(response.range);
+                    $('#mtow').val(response.mtow);
+                    $('#landing_weight').val(response.landing_weight);
+                    $("#modalLable").text("Edit Aircraft Type")
+
+                    $('#addAircraftTypeModal').modal('show');
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error fetching aircraft type:', error);
+                }
+            });
+        }
 
         function Aircrafttype_save() {
             const id = document.getElementById('editAircraftTypeId').value;
@@ -693,7 +692,7 @@
                         $(this).find('input').val('');
                         $('#kt_table_handling_aircraft').DataTable().ajax.reload();
 
-                    }else{
+                    } else {
                         alert('could not save aircraft type');
                     }
 
@@ -704,6 +703,5 @@
                 // }
             });
         }
-
     </script>
 @endpush

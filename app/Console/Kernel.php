@@ -24,11 +24,17 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-sequences '.$today->copy()->subDays(2)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->subDay(1)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->toDateString())->everyTwoMinutes();
-        // $schedule->command('send:license-reminders')->daily();
+        $schedule->command('send:license-reminders')->daily();
         // $schedule->command('send:license-reminders')->everyFiveMinutes();
-        // $schedule->command('auto-timeout:employees')->hourly();
+        $schedule->command('auto-timeout:employees')->hourly();
         $schedule->command('email:check')->everyTwoMinutes();
         $schedule->command('update:expired-announcements')->daily();
+
+        // Schedule aircraft scraping command to run once daily
+        $schedule->command('aircraft:scrape-planes-table')->daily();
+        
+        // Schedule flight position scraping to run every 45 minutes
+        $schedule->command('flight:scrape-flight-position')->hourly();
 
         $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
@@ -48,21 +54,21 @@ class Kernel extends ConsoleKernel
             $schedule->command('app:flight-aware-s-a-t15-min')->everyTwoMinutes();
         } else {
 
-            
+
             $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
             $schedule->command('app:update-missing-data-easyjet')->everyFiveMinutes();
         }
-        
+
         $schedule->command('app:update-missing-data')->everyMinute();
         $schedule->command('app:update-flight-s-t-d15-min-data')->everyMinute();
         $schedule->command('app:update-std-one-hour-data')->everyThreeMinutes();
         $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
-        
+
         $schedule->command('app:flight-data-by-aircraft-reg')->everyTwoMinutes();
 
 
 
-        // $schedule->command('app:send-atd-email')->everyTwoMinutes();
+        $schedule->command('app:send-atd-email')->everyTwoMinutes();
         $schedule->command('app:flight-data-by-aircraft-reg-7-days')->everyThreeMinutes(); //7-03-2025 Done
 
         // $schedule->command('app:update-schedule-missing-data')->everyMinute(); //7-03-2025
@@ -81,7 +87,7 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
-        // $schedule->command('send:delay-notifications')->everyMinute();
+        $schedule->command('send:delay-notifications')->everyMinute();
 
 
     }

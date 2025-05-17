@@ -16,13 +16,8 @@
             padding-left: 3px !important;
         }
 
-        .ms-options-wrap {
-            display: flex;
-            justify-content: center
-        }
-
-        #tabreports .select2-container--bootstrap5 .select2-selection__clear {
-            right: 1rem !important;
+        #optnetworkTable_wrapper .dataTables_length {
+            padding-right: 1.25rem !important
         }
     </style>
 
@@ -88,7 +83,7 @@
                     var target = $(e.target).attr("href"); // Get the current tab's href
                     $(target).css('display', 'block').addClass('active'); // Show the target tab's content
                     $('.tab-content > .tab-pane').not(target).css('display', 'none').removeClass(
-                    'active'); // Hide other tab contents
+                        'active'); // Hide other tab contents
                 });
             });
         </script>

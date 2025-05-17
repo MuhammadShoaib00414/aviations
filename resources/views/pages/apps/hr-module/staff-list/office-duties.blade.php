@@ -21,7 +21,7 @@
                         <div class="col-lg-3 col-sm-6">
                             <div class="my-3 d-flex justify-content-center align-items-center">
                                 <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
-                                    <img id="blah" width="100" onclick="document.getElementById('fileInput').click();" class="uploadBtn w-150px" data-bs-toggle="tooltip"  data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('storage/uploads/avatar/' . $userDetail->user->avatar) : asset('storage/uploads/avatarmalewali_1725455279.png') }}"/>
+                                    <img id="blah" width="100" onclick="document.getElementById('fileInput').click();" class="uploadBtn h-150px w-150px bg-transparent" data-bs-toggle="tooltip"  data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('storage/uploads/avatar/' . $userDetail->user->avatar) : asset('storage/uploads/avatarmalewali_1725455279.png') }}"/>
                                     <input type="file" name="profile" id="fileInput" style="display: none;" />
                                     <button class="deleteBtn rounded px-0 mt-2" >
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 h-20px w-20px">

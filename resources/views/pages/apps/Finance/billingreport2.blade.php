@@ -35,10 +35,9 @@
             display: flex;
             justify-content: center
         }
-
-        #tabreports .select2-container--bootstrap5 .select2-selection__clear {
-            right: 1rem !important;
-        }
+       #tableContainer .dataTables_length {
+        padding-right: 1.25rem !important;
+    }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -229,7 +228,7 @@
 
     <div class="row">
         <div class="col-12 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns pe-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -267,7 +266,7 @@
     <div class="data-table table-responsive" id="tableContainer" style="display: none;">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="BillingReportTable"
             aria-describedby="tableFltDepartures_info">
-            <thead class="h-25px">
+            <thead class="h-20px">
                 <tr>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Date</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Station</th>
@@ -322,7 +321,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Direct Export
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

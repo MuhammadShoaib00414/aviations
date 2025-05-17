@@ -14,6 +14,9 @@
         #attendanceTable td {
             border: 1px solid #ddd !important
         }
+         #attendanceTable_wrapper .dataTables_length {
+                padding-right: 1.25rem !important
+            }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -65,13 +68,13 @@
             </div>
             <div class="card-footer p-3">
                 <div class="col-sm-12 mt-1 ">
-                    <div class="d-flex justify-content-end pe-6">
+                    <div class="d-flex justify-content-end">
                         <button type="submit"
                             class="submitButton resetForm h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                             Reset
                             <i class="fa-refresh  fa-solid"></i> </button>
                         <button type="submit"
-                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
                             Search <i class="fa-search  fa-solid"></i>
                         </button>
                     </div>
@@ -87,37 +90,34 @@
                 Manual Entry
             </button>
         </div>
-    </div>
-    <div class="row mt-2">
-
-        {{--        <div class="col-sm-5 mt-1 pe-4"> --}}
-        {{--            <div class="d-flex justify-content-end exportBtns"> --}}
-        {{--                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" --}}
-        {{--                    data-kt-menu-placement="bottom-end"> --}}
-        {{--                    <i class="ki-duotone ki-exit-up fs-2"> --}}
-        {{--                        <span class="path1"></span> --}}
-        {{--                        <span class="path2"></span> --}}
-        {{--                    </i> --}}
-        {{--                    Export --}}
-        {{--                </button> --}}
-        {{--                <div id="kt_datatable_export_menu" --}}
-        {{--                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" --}}
-        {{--                    data-kt-menu="true"> --}}
-        {{--                    <div class="menu-item px-3"> --}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a> --}}
-        {{--                    </div> --}}
-        {{--                    <div class="menu-item px-3"> --}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a> --}}
-        {{--                    </div> --}}
-        {{--                    <div class="menu-item px-3"> --}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a> --}}
-        {{--                    </div> --}}
-        {{--                    <div class="menu-item px-3"> --}}
-        {{--                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a> --}}
-        {{--                    </div> --}}
-        {{--                </div> --}}
-        {{--            </div> --}}
-        {{--        </div> --}}
+        <div class="mt-1">
+            <div class="d-flex justify-content-end exportBtns me-5">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="data-table table-responsive">
         <div id="airline-service-container">
@@ -132,6 +132,8 @@
                         <th class="text-center align-middle text-nowrap px-5">Clock In</th>
                         <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
                         <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
+                        <th class="text-center align-middle text-nowrap px-5">Created By</th>
+                        <th class="text-center align-middle text-nowrap px-5">Created At</th>
                         <th class="text-center align-middle text-nowrap px-5">Updated By</th>
                         <th class="text-center align-middle text-nowrap px-5">Updated At</th>
                         <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
@@ -154,8 +156,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Manual Entry
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -236,8 +239,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Manual Entry
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -310,81 +314,158 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="deviceInfoLabel"
         aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Attendance Info
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body py-2">
-                    {{-- <div class="row">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Attendance Type</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                           By Admin
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                          Biometric
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                           Manual Input
-                        </div>
-                    </div> --}}
-                    <div class="row mt-2">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Clock-In Details</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <div class="table-responsive">
-                                <table class="table tableStandard">
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td>19034474840234</td>
-                                    </tr>
-                                </table>
 
+                    <div class="row mt-2">
+                        <div class="col-6 modal-table">
+                            <div class="w-150px">
+                                <label class="serviceHeading">Clock-In Details</label>
+                            </div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Device</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-device"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Latitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-lat"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Longitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-long"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Address</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-city"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">IP</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="modal-ip"></span>
+                                    </span>
+                                </div>
+
+                                <!-- Proxy Used -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Proxy Used</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
+                                        id="modal-proxy"></span>
+                                </div>
+
+                                <!-- Remarks -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Remarks</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id="modal-remarks"></span>
+                                </div>
+
+                                <!-- Reason -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Reason</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id="modal-reason"></span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Clock-Out Details</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <div class="table-responsive">
-                                <table class="table tableStandard">
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td>19034474840234</td>
-                                    </tr>
-                                </table>
+
+                        <div class="col-6 modal-table" id="timeout-details">
+                            <div class="w-150px">
+                                <label class="serviceHeading">Clock-Out Details</label>
+                            </div>
+                            <div class="d-flex flex-column gap-2">
+                                <!-- Device -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Device</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-device"></span>
+                                    </span>
+                                </div>
+
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Latitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-lat"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Longitude</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-long"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Address</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-city"></span>
+                                    </span>
+                                </div>
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">IP</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
+                                        <span id="time-out-ip"></span>
+                                    </span>
+                                </div>
+
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Proxy Used</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
+                                        id="time-out-proxy"></span>
+                                </div>
+                                                       <!-- Remarks -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Remarks</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id=""></span>
+                                </div>
+
+                                <!-- Reason -->
+                                <div class="d-flex border-bottom pb-1">
+                                    <p class="fw-semibold w-125px my-2">Reason</p>
+                                    <span
+                                        class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
+                                        id=""></span>
+                                </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -498,7 +579,7 @@
                                 fixedHeader: true,
                                 scrollX: true,
                                 fixedColumns: {
-                                    leftColumns: 3
+                                    leftColumns: 4
                                 },
                                 ordering: true,
                                 order: [],
@@ -676,6 +757,43 @@
                             }
                         });
                     }
+                });
+
+
+                // Get Attendance Info
+
+                $(document).on('click', '.attendance-info-btn', function() {
+                    const id = $(this).data('id');
+
+                    $.ajax({
+                        url: `/attendance/info/${id}`,
+                        method: 'GET',
+                        success: function(data) {
+                            $('#modal-ip').text(data.ip_address || 'N/A');
+                            $('#modal-device').text(data.device_name || 'N/A');
+                            $('#modal-proxy')
+                                .text(data.used_proxy === 'yes' ? 'Yes' : 'No')
+                                .css('color', data.used_proxy === 'yes' ? 'red' : 'green');
+                            $('#modal-city').text(data.city || 'N/A');
+                            $('#modal-remarks').text(data.remarks || 'N/A');
+                            $('#modal-reason').text(data.reason || 'N/A');
+                            $('#modal-lat').text(data.latitude || 'N/A');
+                            $('#modal-long').text(data.longitude || 'N/A');
+                            $('#time-out-ip').text(data.time_out_ip || 'N/A');
+                            $('#time-out-device').text(data.time_out_device || 'N/A');
+                            $('#time-out-proxy').text(data.time_out_used_proxy === 'yes' ? 'Yes' :
+                                    'No')
+                                .css('color', data.time_out_used_proxy === 'yes' ? 'red' : 'green');
+                            $('#time-out-city').text(data.time_out_cityName || 'N/A');
+                            $('#time-out-lat').text(data.time_out_latitude || 'N/A');
+                            $('#time-out-long').text(data.time_out_longitude || 'N/A');
+
+                            $('#deviceInfo').modal('show'); // Bootstrap jQuery version
+                        },
+                        error: function() {
+                            alert('Failed to fetch attendance details.');
+                        }
+                    });
                 });
 
             });

@@ -87,6 +87,8 @@
                     <th class="text-center align-middle text-nowrap px-5">Clock In</th>
                     <th class="text-center align-middle text-nowrap px-5">Clock Out</th>
                     <th class="text-center align-middle text-nowrap px-5">Total Hours</th>
+                    <th class="text-center align-middle text-nowrap px-5">Updated By</th>
+                    <th class="text-center align-middle text-nowrap px-5">Updated At</th>
                     <th class="text-center align-middle text-nowrap px-5">Attendance Info</th>
                     <th class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
@@ -113,7 +115,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Manual Entry
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -182,98 +184,123 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Attendance Info
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+    <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="deviceInfoLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Attendance Info
+                </h5>
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    {{-- <div class="row">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Attendance Type</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                           By Admin
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                          Biometric
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                           Manual Input
-                        </div>
-                    </div> --}}
-                    <div class="row mt-2">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Clock-In Details</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <div class="table-responsive">
-                                <table class="table tableStandard">
-                                    <tr >
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td>19034474840234</td>
-                                    </tr>
-                                </table>
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-2">
 
-                            </div>
+                <div class="row mt-2">
+                    <div class="w-150px">
+                        <label class="serviceHeading">Clock-In Details</label>
+                    </div>
+                    <div class="col-sm-12 d-flex mt-4">
+                        <div class="table-responsive">
+                            <table class="table tableStandard">
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
+                                    <td><span id="modal-device"></span></td>
+                                </tr>
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
+                                    <td><span id="modal-lat"></span> <span id="modal-long"></span> Address: <span id="modal-city"></span></td>
+                                </tr>
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
+                                    <td><span id="modal-ip"></span></td>
+                                </tr>
+
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Proxy Used</th>
+                                    <td id="modal-proxy"></td>
+                                </tr>
+
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Remarks</th>
+                                    <td id="modal-remarks"></td>
+                                </tr>
+
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Reason</th>
+                                    <td id="modal-reason"></td>
+                                </tr>
+                            </table>
+
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="w-150px">
-                            <label class="serviceHeading">Clock-Out Details</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <div class="table-responsive">
-                                <table class="table tableStandard">
-                                    <tr >
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
-                                        <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64)</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
-                                        <td>41.719276093852535|-86.19034474840234 Address: undefined</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
-                                        <td>19034474840234</td>
-                                    </tr>
-                                </table>
-                            </div>
+                </div>
+                <div class="row">
+                    <div class="w-150px">
+                        <label class="serviceHeading">Clock-Out Details</label>
+                    </div>
+                    <div class="col-sm-12 d-flex mt-4">
+                        <div class="table-responsive">
+                            <table class="table tableStandard">
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Device </th>
+                                    <td><span id="time-out-device"></span></td>
+                                </tr>
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Lat/Lng</th>
+                                    <td><span id="time-out-lat"></span> <span id="time-out-long"></span> Address: <span id="time-out-city"></span></td>
+                                </tr>
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">IP</th>
+                                    <td><span id="time-out-ip"></span></td>
+                                </tr>
+
+                                <tr>
+                                    <th class="px-4 text-nowrap" style="text-align:start !important ">Proxy Used</th>
+                                    <td id="time-out-proxy"></td>
+                                </tr>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
 <script>
 
     $(document).ready(function() {
 
+        $('.datetimepicker-input').datetimepicker({
+            format: 'Y-m-d',
+            timepicker: false,
+            closeOnDateSelect: true,
+
+        });
+
+        $('#searchFilter').on('click', function () {
+            let fromDate = $('#from_date').val();
+            let toDate = $('#to_date').val();
+
+            fetchAttendanceData(fromDate, toDate);
+
+        });
+
+        // // Initialize Table with default data
+        // fetchAttendanceData('', '', '', '');
+
         var attendanceTable;
 
         $(document).on('click','#attendanceTab',function(){
-            initializeattendanceDataTable();
+            fetchAttendanceData('', '');
         });
 
-        function initializeattendanceDataTable() {
+        function fetchAttendanceData(fromDate, toDate) {
             if ($.fn.DataTable.isDataTable('#attendanceTable')) {
                 $('#attendanceTable').DataTable().destroy();
             }
@@ -294,10 +321,13 @@
                     leftColumns: 2
                 },
                 scrollX: true,
+                type: 'GET',
                 ajax: {
                     url: '/attendance-data',
                     data: function (d) {
                         d.staff_id = "{{ $edit_user_id }}";
+                        d.from_date = fromDate;
+                        d.to_date = toDate;
                     },
                 },
                 columns: [
@@ -307,6 +337,8 @@
                     { data: 'clock_in', name: 'clock_in', className: 'text-center' },
                     { data: 'clock_out', name: 'clock_out', className: 'text-center' },
                     { data: 'total_hours', name: 'total_hours', className: 'text-center' },
+                    { data: 'updated_by', name: 'updated_by', className: 'text-center' },
+                    { data: 'updated_at', name: 'updated_at', className: 'text-center' },
                     { data: 'attendance_info', name: 'attendance_info', className: 'text-center', orderable: false, searchable: false },
                     { data: 'action', name: 'action', className: 'text-center', orderable: false, searchable: false }
                 ],
@@ -343,24 +375,14 @@
         }
 
 
-        $('#searchFilter').on('click', function () {
-            let fromDate = $('#from_date').val();
-            let toDate = $('#to_date').val();
 
-            // Ensure DataTable is initialized
-            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
-                attendanceTable.ajax.reload();
-            }
-        });
 
         // Reset Button Click
         $('#resetFilter').on('click', function () {
             $('#from_date').val('');
             $('#to_date').val('');
 
-            if ($.fn.DataTable.isDataTable('#attendanceTable')) {
-                $('#attendanceTable').DataTable().ajax.reload();
-            }
+            fetchAttendanceData('', '');
         });
 
         // Delete Button Click
@@ -459,6 +481,39 @@
             dateFormat: "H:i",
             time_24hr: true,
 
+        });
+
+        $(document).on('click', '.attendance-info-btn', function () {
+            const id = $(this).data('id');
+
+            $.ajax({
+                url: `/attendance/info/${id}`,
+                method: 'GET',
+                success: function (data) {
+                    $('#modal-ip').text(data.ip_address || 'N/A');
+                    $('#modal-device').text(data.device_name || 'N/A');
+                    $('#modal-proxy')
+                        .text(data.used_proxy === 'yes' ? 'Yes' : 'No')
+                        .css('color', data.used_proxy === 'yes' ? 'red' : 'green');
+                    $('#modal-city').text(data.city || 'N/A');
+                    $('#modal-remarks').text(data.remarks|| 'N/A');
+                    $('#modal-reason').text(data.reason || 'N/A');
+                    $('#modal-lat').text(data.latitude || 'N/A');
+                    $('#modal-long').text(data.longitude || 'N/A');
+                    $('#time-out-ip').text(data.time_out_ip || 'N/A');
+                    $('#time-out-device').text(data.time_out_device || 'N/A');
+                    $('#time-out-proxy').text(data.time_out_used_proxy === 'yes' ? 'Yes' : 'No')
+                        .css('color', data.time_out_used_proxy === 'yes' ? 'red' : 'green');
+                    $('#time-out-city').text(data.time_out_cityName || 'N/A');
+                    $('#time-out-lat').text(data.time_out_latitude || 'N/A');
+                    $('#time-out-long').text(data.time_out_longitude || 'N/A');
+
+                    $('#deviceInfo').modal('show'); // Bootstrap jQuery version
+                },
+                error: function () {
+                    alert('Failed to fetch attendance details.');
+                }
+            });
         });
 
 

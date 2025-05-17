@@ -1,0 +1,31 @@
+License approval :
+
+1 add coulumn of created and updated date in all tabs (Complete)
+
+Profile /license approval :
+
+1 view button pop-up show in the same window (Complete)
+2 date formate is wrong (Complete)
+
+Admin /flight type :
+
+1- add created by ,updated by and date column (Complete)
+2- intialize the add pop-up when close the pop-up (Complete)
+
+Admin /flight number :
+
+1- on edit flight number departure airport Id is showing (Complete) 
+
+Admin /flight :
+
+3- add two columns of delay one should be arrival and other is departure (Saim)
+4- Add fliter of delays (on time, within 15 mis, withing 30 mins, within 60mins, above 60 mins)
+
+Admin /Announcment :
+
+1- in announcments station ,department fields are not showing when we save without giving values (Complete)
+
+Library :
+
+1- view button pop-up show in the same window  (Complete)
+2-  Error on viewing the documents(admin and airline library) (Complete)

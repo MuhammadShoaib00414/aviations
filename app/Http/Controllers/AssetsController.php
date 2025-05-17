@@ -48,7 +48,7 @@ class AssetsController extends Controller
         $assetTypes = AssetType::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $department = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $position = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $employee = Employee::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
+        $employee = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with('airport:id,name,iata_code')->get();
         $handling = airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
         return view('pages.apps.assets.index', compact('assetTypes', 'department', 'position', 'employee', 'handling'));
     }
@@ -110,10 +110,10 @@ class AssetsController extends Controller
     public function AssetTypeShow()
     {
         $assettype = AssetType::get();
-        
+
         $formattedassettype = $assettype->map(function ($assettype) {
-            $CreatedByEmployee = HRMEmployee::where("user_id",$assettype->created_by)->first(["id","name"]);
-            $UpdatedByEmployee = HRMEmployee::where("user_id",$assettype->updated_by)->first(["id","name"]);
+            $CreatedByEmployee = HRMEmployee::where("user_id", $assettype->created_by)->first(["id", "name"]);
+            $UpdatedByEmployee = HRMEmployee::where("user_id", $assettype->updated_by)->first(["id", "name"]);
             return [
                 'id' => $assettype->id,
                 'name' => $assettype->name,
@@ -254,10 +254,11 @@ class AssetsController extends Controller
                     'receive_by' => $request->input('receive_by'),
                     'asset_status' => 'In Hand',
                 ]);
-            } else {
-                $asset = session(['first_model_data' => array_merge($validatedData, ['asset_id' => $asset_id])]);
-                $firstModelData = session('first_model_data');
             }
+            //  else {
+            //     $asset = session(['first_model_data' => array_merge($validatedData, ['asset_id' => $asset_id])]);
+            //     $firstModelData = session('first_model_data');
+            // }
             if ($request->allocate_now) {
                 return response()->json([
                     'success' => true,
@@ -339,6 +340,7 @@ class AssetsController extends Controller
             'order_by' => $validatedData['order_by'] ?? null,
             'receive_by' => $validatedData['receive_by'] ?? null,
         ]);
+
         $assetassign = AssetAssignment::where('asset_id', $id)->first();
 
         if ($request->allocate_now) {
@@ -366,6 +368,20 @@ class AssetsController extends Controller
         ], 200);
     }
 
+    public function GetSpecificAssignAsset(int $assetId)
+    {
+        $assetassign = AssetAssignment::where('asset_id', $assetId)->first();
+            return response()->json([
+                'success' => true,
+                'staff_id' => $assetassign->staff_id ?? null,
+                'employee_id' => $assetassign->employee_id ?? null,
+                'assigning_date' => $assetassign->assigning_date ?? null,
+                'review_date' => $assetassign->review_date ?? null,
+                'usage_purpose' => $assetassign->usage_purpose ?? null,
+                'message' => 'Asset updated successfully!',
+            ]);
+    }
+
     public function assignAsset(Request $request)
     {
         // dd($request->all());
@@ -376,8 +392,6 @@ class AssetsController extends Controller
                 'asset_id' => 'nullable',
                 'flexCheckAccountability' => 'nullable',
                 'attachmentD' => 'nullable|file|mimes:jpg,png,pdf',
-                'department_id' => 'nullable|string',
-                'position_id' => 'nullable|string',
                 'staff_id' => 'nullable|exists:hrm_employees,id',
                 'flexCheckstaff' => 'nullable',
                 'attachmentE' => 'nullable|file|mimes:jpg,png,pdf',
@@ -396,16 +410,16 @@ class AssetsController extends Controller
             $emp_position = null;
 
             // Fetch employee details
-            if ($validated['employee_id']) {
-                $employee = Employee::select('designation_id', 'department_id')
-                    ->where('id', $validated['employee_id'])
-                    ->first();
+            // if ($validated['employee_id']) {
+            //     $employee = Employee::select('designation_id', 'department_id')
+            //         ->where('id', $validated['employee_id'])
+            //         ->first();
 
-                if ($employee) {
-                    $emp_department = $employee->department_id;
-                    $emp_position = $employee->designation_id;
-                }
-            }
+            //     if ($employee) {
+            //         $emp_department = $employee->department_id;
+            //         $emp_position = $employee->designation_id;
+            //     }
+            // }
             // dd($emp_department);
             // Handle file uploads
             if ($request->hasFile('attachmentD')) {
@@ -421,34 +435,37 @@ class AssetsController extends Controller
                 $validated['attachmentE'] = 'attachments/' . $filename;
             }
 
-            $firstModelData = session('first_model_data', []); // Ensure it's always an array
-            $filteredData = Arr::except($firstModelData, ['allocate_now']);
+            // $firstModelData = session('first_model_data', []); // Ensure it's always an array
+            // $filteredData = Arr::except($firstModelData, ['allocate_now']);
 
-            if (!empty($filteredData)) {
-                $firstModel = Asset::updateOrCreate($filteredData);
+            // if (!empty($filteredData)) {
+            //     $firstModel = Asset::updateOrCreate($filteredData);
 
-                // $firstModel = $firstModel->id;
-                // dd($firstModel);
+            //     // $firstModel = $firstModel->id;
+            //     // dd($firstModel);
 
-            } else {
-                $firstModel = null;
-            }
+            // } else {
+            //     $firstModel = null;
+            // }
 
-            $asset_id = $validated['asset_id'] ?? ($firstModel && isset($firstModel->id) ? $firstModel->id : null);
+
+            $asset_id = $validated['asset_id'] ?? null;
             // dd($asset_id);
             if ($request->flexCheckAccountability && $request->flexCheckstaff) {
                 // Both checked
+                $Accedemployee = Employee::where('id', $validated['staff_id'])->first();
+
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
-                        'department_id' => $validated['department_id'],
-                        'position_id' => $validated['position_id'],
+                        'department_id' => $Accedemployee->department_id,
+                        'position_id' => $Accedemployee->designation_id,
                         'staff_id' => $validated['staff_id'] ?? null,
                         'attachmentE' => $validated['attachmentE'] ?? null,
-                        'employee_id' => $validated['employee_id'],
-                        'emp_department_id' => $emp_department,
-                        'emp_position_id' => $emp_position,
+                        'employee_id' => json_encode($validated['employee_id']),
+                        'emp_department_id' => null,
+                        'emp_position_id' => null,
                         'assigning_date' => $validated['assigning_date'],
                         'review_date' => $validated['review_date'],
                         'usage_purpose' => $validated['usage_purpose'],
@@ -461,12 +478,13 @@ class AssetsController extends Controller
                 Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             } elseif ($request->flexCheckAccountability) {
                 // Only Accountability checked
+                $Accedemployee = Employee::where('id', $validated['staff_id'])->first();
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
-                        'department_id' => $validated['department_id'],
-                        'position_id' => $validated['position_id'],
+                        'department_id' => $Accedemployee->department_id,
+                        'position_id' => $Accedemployee->designation_id,
                         'staff_id' => $validated['staff_id'] ?? null,
                         'assigned_by' => auth()->user()->id,
                         'is_assigned' => false,
@@ -477,13 +495,15 @@ class AssetsController extends Controller
                 Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to Department']);
             } elseif ($request->flexCheckstaff) {
                 // Only Staff checked
+
+
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
                     [
                         'attachmentE' => $validated['attachmentE'] ?? null,
-                        'employee_id' => $validated['employee_id'],
-                        'emp_department_id' => $emp_department,
-                        'emp_position_id' => $emp_position,
+                        'employee_id' => json_encode($validated['employee_id']),
+                        'emp_department_id' => null,
+                        'emp_position_id' => null,
                         'assigning_date' => $validated['assigning_date'],
                         'review_date' => $validated['review_date'],
                         'usage_purpose' => $validated['usage_purpose'],
@@ -517,10 +537,28 @@ class AssetsController extends Controller
             ->get()
             ->map(function ($asset) {
                 $assignment = $asset->assignment;
-                $authorisedByEmployee = HRMEmployee::find($asset->authorised_by,["id","name"]);
-                $orderByEmployee = HRMEmployee::find($asset->order_by,["id","name"]);
-                $receiveByEmployee = HRMEmployee::find($asset->receive_by,["id","name"]);
+                $authorisedByEmployee = HRMEmployee::find($asset->authorised_by, ["id", "name"]);
+                $orderByEmployee = HRMEmployee::find($asset->order_by, ["id", "name"]);
+                $receiveByEmployee = HRMEmployee::find($asset->receive_by, ["id", "name"]);
+                
+                
 
+
+                $employeeLinks = [];
+                if ($assignment && $assignment->employee_id) {
+                    $employeeIds = json_decode($assignment->employee_id, true);
+
+                    if (is_array($employeeIds)) {
+                        $employees = Employee::whereIn('id', $employeeIds)->get();
+
+                        foreach ($employees as $emp) {
+                            $employeeLinks[] = '<div style="display: flex; flex-direction: column;"><a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($emp->id)]) . '" target="_blank">' . $emp->name . '</a></div>';
+                        }
+                    }
+                }
+
+                $acc_employee = !empty($employeeLinks) ? implode($employeeLinks) : 'N/A';
+                   
                 return [
                     'id' => $asset->id,
                     'asset_id' => $asset->asset_id,
@@ -541,17 +579,17 @@ class AssetsController extends Controller
                     'department_id' => $assignment->department->id ?? null,
                     'department_acc' => $assignment->department->name ?? null,
                     'position_id' => $assignment->position->id ?? null,
-                    'position' => $assignment->position->name ?? null,
-                    'staff_id_uni' => $assignment->staff->id ?? null,
-                    'staff_id' => $assignment->staff ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->staff->id)]) . '" target="_blank">' . $assignment->staff->name . '</a>' : '',
+                    'position_acc' => $assignment->position->name ?? null,
+                    'staff_id_uni' => $assignment?->staff->id ?? null,
+                    'staff_id' => $assignment?->staff ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->staff->id)]) . '" target="_blank">' . $assignment->staff->name . '</a>' : '',
                     'documentD' => $assignment->attachmentD ?? null,
                     'department' => $assignment->empdepdartment->name ?? null,
                     'position' => $assignment->emppostion->name ?? null,
-                    'employee_id' => $assignment->employee->id ?? null,
-                    'employee' => $assignment->employee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->employee->id)]) . '" target="_blank">' . $assignment->employee->name . '</a>' : '',
+                    'employee_id' => $assignment ? json_decode($assignment->employee_id, true) : null,
+                    'employee' => $assignment ? $acc_employee  : '',
                     'documentE' => $assignment->attachmentE ?? '',
                     'asset_status' => $asset->asset_status ?? '',
-                    'assigned_by' => $assignment->assignedBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->assignedBy->id)]) . '" target="_blank">' . $assignment->assignedBy->name . '</a>' : '',
+                    'assigned_by' => $assignment?->assignedBy ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->assignedBy->id)]) . '" target="_blank">' . $assignment->assignedBy->name . '</a>' : '',
                     'assignment_date' => $assignment->assigning_date ?? '',
                     'review_date' => $assignment->review_date ?? '',
                     'usage_purpose' => $assignment->usage_purpose ?? '',
@@ -561,8 +599,8 @@ class AssetsController extends Controller
             });
 
         return datatables()->of($assets)
-        ->rawColumns(['authorised_by', 'order_by', 'receive_by','staff_id','assigned_by','employee'])
-        ->make(true);
+            ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'staff_id', 'assigned_by', 'employee'])
+            ->make(true);
     }
 
     public function updateDocument(Request $request)
@@ -810,11 +848,7 @@ class AssetsController extends Controller
             'asset_name' => 'required|exists:assets,asset_name',
             'returned_from' => 'required|string',
             'return_attachment' => 'nullable|file|mimes:jpg,png,pdf',
-            'department_id' => 'required|exists:departments,id',
-            'position_id' => 'required|exists:positions,id',
             'employee_id' => 'required|exists:hrm_employees,id',
-            'Return_Date' => 'required|string',
-            'Return_Reason' => 'required|string',
         ]);
         if ($request->hasFile('attachmentE')) {
             $file = $request->file('attachmentE');
@@ -829,16 +863,19 @@ class AssetsController extends Controller
             $file->move(public_path('attachments'), $filename);
             $validated['return_attachment'] = 'attachments/' . $filename;
         }
+
+        $Employee = Employee::where('id', $validated['employee_id'])->first();
+
         AssetReturn::create([
             'asset_id' => $validated['asset_id'],
             'asset_name' => $validated['asset_name'],
             'returned_from' => $validated['returned_from'],
             'attachment' => $validated['return_attachment'] ?? null,
-            'department_return_to' => $validated['department_id'],
-            'position_return_to' => $validated['position_id'],
+            'department_return_to' => $Employee->department_id,
+            'position_return_to' => $Employee->designation_id,
             'employee_return_to' => $validated['employee_id'],
-            'return_date' => $validated['Return_Date'],
-            'reason_of_return' => $validated['Return_Reason'],
+            'return_date' => $request->Return_Date ?? null,
+            'reason_of_return' => $request->Return_Reason ?? null,
         ]);
 
         $Assignment = AssetAssignment::where('asset_id', $validated['asset_id'])->firstOrFail();

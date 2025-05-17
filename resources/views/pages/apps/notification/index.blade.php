@@ -10,21 +10,8 @@
             </ul>
         </div>
     </div>
-    {{-- <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewDevice">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Device
-                </button>
-
-            </div> --}}
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 ">
+        <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -63,35 +50,9 @@
                     <th class="text-center align-middle text-nowrap px-5">Ttile</th>
                     <th class="text-center align-middle text-nowrap px-5">Notification</th>
                     <th class="text-center align-middle text-nowrap px-5">Date time</th>
-
-                    {{-- <th class="text-center align-middle text-nowrap px-5">Status</th> --}}
-                    {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
                 </tr>
             </thead>
             <tbody>
-                {{-- <tr>
-                    <td class="">1</td>
-                    <td class="">New Read and Sign Added</td>
-                    <td class="">2025-03-26 10:26</td>
-                    <td class="">Jane Moris</td>
-
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded h-20px">View</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">2</td>
-                    <td class="">New Appication Recieved</td>
-                    <td class="">2025-03-24 15:30</td>
-                    <td class="">Alex Norph</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded h-20px">View</button>
-                        </div>
-                    </td>
-                </tr> --}}
             </tbody>
         </table>
     </div>
@@ -105,7 +66,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -143,26 +104,42 @@
             </div>
         </div>
     </div> --}}
-    
-@push('scripts')
-<script>
-$(document).ready(function() {
-    $('#notifications-table').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('admin.notifications.index') }}",
-        columns: [
-            { data: 'id', name: 'id' },
-            { data: 'title', name: 'title' },
-            { data: 'notification', name: 'notification' },
-            { data: 'created_at', name: 'datetime' },
 
-            // { data: 'document', name: 'document', orderable: false, searchable: false },
-            // { data: 'actions', name: 'actions', orderable: false, searchable: false }
-        ]
-    });
-});
-</script>
-@endpush
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#notifications-table').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    ajax: "{{ route('admin.notifications.index') }}",
+                    columns: [{
+                            data: 'id',
+                            name: 'id'
+                        },
+                        {
+                            data: 'title',
+                            name: 'title'
+                        },
+                        {
+                            data: 'notification',
+                            name: 'notification'
+                        },
+                        {
+                            data: 'created_at',
+                            name: 'datetime'
+                        }
+                    ]
+                });
+            });
+        </script>
+    @endpush
 
 </x-default-layout>

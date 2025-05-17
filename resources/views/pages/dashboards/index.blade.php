@@ -16,12 +16,14 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .textWrap2{
+
+        .textWrap2 {
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        .d-contents{
+
+        .d-contents {
             display: contents;
         }
     </style>
@@ -31,8 +33,26 @@
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
+    <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+@if ($CriticalAnnouncements->isNotEmpty())
+    <marquee class="text-dark bg-warning py-3"
+        behavior="scroll"
+        direction="left"
+        onmouseover="this.stop();"
+        onmouseout="this.start();"
+    >
+        @foreach ($CriticalAnnouncements as $announcement)
+            <span>
+                {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} -
+                {{ $announcement->title }} -
+                {{ $announcement->announcement }}
+            </span>
+            <div class="w-150px d-inline-block"></div>
+        @endforeach
+    </marquee>
+@endif
 
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
@@ -46,7 +66,6 @@
 
     </div>
     <div class="row g-5 g-xl-3 pb-10">
-
 
 
         <!--begin::Col-->
@@ -221,12 +240,13 @@
                     <p class="card-label fw-bold text-gray-900">Total Flights</p>
                     <p class="text-gray-500 mt-1 fw-semibold fs-6">01 Mar 2025 - 31 Mar 2025</p>
                 </h3>
-                <div class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
+                <div
+                    class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
                     <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
                         <li class="nav-item-inner" role="presentation">
-                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
-                                class="active" tabindex="-1"> <button type="button"
+                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab" class="active"
+                                tabindex="-1"> <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
                                 </button>
                             </a>
@@ -393,7 +413,8 @@
                 <!--begin::Body-->
                 <div class="card-body px-6 py-1 max-height-scrool">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
-                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to
+                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first
+                        Dreamliner to
                         China
                         since 2019: flight data</span>
                     <p>A 787-9 for Juneyao Airlines, a privately owned Chinese carrier, took off from Everett Paine
@@ -412,7 +433,8 @@
                 <div class="card-header flex-nowrap pt-0 px-5">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's Announcement</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's
+                            Announcement</span>
                         {{-- <span class="mt-1 fw-semibold fs-7" style="color: ">0.12,045 USD for 1 DOGE</span> --}}
                     </h3>
                     <!--end::Title-->
@@ -426,12 +448,19 @@
                         <div class="d-flex align-items-center">
                             <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
-                                <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
-                                    height="40px">
+                                @if ($announcement->thumbnail != null && file_exists(asset('announcementFiles/thumbnail/' . $announcement->thumbnail)))
+                                    <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
+                                        height="40px">
+                                @else
+                                    <img src="{{ asset('storage/uploads/sample/ThumbnailDefault.jpg') }}"
+                                        height="40px" width="40px">
+                                @endif
+
                             </div>
-                            <div class="d-flex flex-column w-xxl-225px w-lg-200px ms-xxl-4 ms-lg-2">
+                            <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
                                 <div class="d-flex">
-                                    <a href="{{ route('announcement.detail',\Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
+                                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
+                                        class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
                                         {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
                                     </span>
@@ -546,7 +575,7 @@
                 <div class="card-header px-5 pt-0">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column">
-                            <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
                     </div>
                     <!--end::Title-->
                 </div>
@@ -1380,9 +1409,7 @@
                                         class="input rounded h-25px select">
                                         <option value="">{{ __('Select Leave Type') }}</option>
                                         @foreach ($leavetypes as $leave)
-                                            <option value="{{ $leave->id }}">{{ $leave->title }} (<p
-                                                    class="float-right pr-5">
-                                                    {{ $leave->days }}</p>)</option>
+                                            <option value="{{ $leave->id }}">{{ $leave->title }} </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -1413,7 +1440,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
-                                    <input type="text" id="total_days_show" class="input rounded h-25px" readonly>
+                                    <input type="text" id="total_days_show" name="total_leave_days" class="input rounded h-25px" readonly>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -1511,7 +1538,7 @@
                             Clock In
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -2066,43 +2093,76 @@
 
 
 
+
         $("#submitTimeIn").click(function(e) {
             e.preventDefault();
 
             let timeIn = $("#time_in").val();
             let button = $(this);
 
+            // Check if time in value is provided
+            if (!timeIn) {
+                alert("Please enter Time In.");
+                return;
+            }
 
-            if (timeIn) {
-                button.prop("disabled", true).text("Processing..");
+            let locationRequired =
+                "{{ $config->location_required }}"; // Blade variable passed from controller
 
-                $.ajax({
-                    url: "{{ route('hr.timein.store') }}", // Laravel route
-                    type: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        time_in: timeIn
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#timeInModal').modal('hide'); // Close the modal
-                            location.reload(); // Reload the page
-                        } else {
-                            $('#flash-message-container').html(response.flasher);
-                            $('#timeInModal').modal('hide');
-                            button.prop("disabled", false).text("Time In");
-                        }
-                    },
-                    error: function(xhr) {
-                        alert("Error: " + xhr.responseJSON.message);
-                        button.prop("disabled", false).text("Time In");
-                    }
+            if (locationRequired === "yes") {
+                if (!navigator.geolocation) {
+                    alert("Geolocation is not supported by your browser.");
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    // Location permission granted
+                    let latitude = position.coords.latitude;
+                    let longitude = position.coords.longitude;
+
+                    // Send AJAX request with location data
+                    sendTimeInRequest(timeIn, latitude, longitude, button);
+                }, function(error) {
+                    // Location access denied or error
+                    alert("Please enable location services in your browser to mark Time In.");
+                    return;
                 });
             } else {
-                alert("Please enter Time In.");
+                // Location not required, send request directly
+                sendTimeInRequest(timeIn, null, null, button);
             }
         });
+
+        function sendTimeInRequest(timeIn, latitude, longitude, button) {
+            button.prop("disabled", true).text("Processing..");
+
+            $.ajax({
+                url: "{{ route('hr.timein.store') }}",
+                type: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    time_in: timeIn,
+                    latitude: latitude,
+                    longitude: longitude
+                },
+                success: function(response) {
+                    $('#flash-message-container').html(response.flasher);
+                    $('#timeInModal').modal('hide');
+
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        button.prop("disabled", false).text("Time In");
+                    }
+                },
+                error: function(xhr) {
+                    alert("Error: " + xhr.responseJSON.message);
+                    button.prop("disabled", false).text("Time In");
+                }
+            });
+        }
+
+
     });
 </script>
 
@@ -2119,53 +2179,41 @@
         }, 100);
 
         // Set current date for datepickers
-        var now = new Date();
-        var month = (now.getMonth() + 1);
-        var day = now.getDate();
-        if (month < 10) month = "0" + month;
-        if (day < 10) day = "0" + day;
-        var today = now.getFullYear() + '-' + month + '-' + day;
-        $('.current_date').val(today);
+
 
         // Initialize datetimepicker
         $('.datetimepicker-input').datetimepicker({
             format: 'Y-m-d', // Format adjusted for the datetimepicker library
             timepicker: false,
-            onSelectDate: function(current_date) {
-                if ($(this).attr('id') === "start_dates") {
-                    $("#end_dates").datetimepicker("option", "minDate", current_date);
-                    calculateTotalDays();
-                } else if ($(this).attr('id') === "end_dates") {
-                    calculateTotalDays();
-                }
+            onSelectDate: function() {
+                calculateTotalDays(); // Run function when a date is selected
             }
         });
 
-        $('#start_dates').val(today); // Set start date to today's date
 
         // Calculate total days function
         function calculateTotalDays() {
-            var startDate = $('#start_dates').val();
-            var endDate = $('#end_dates').val();
+            let startDate = $('#start_dates').val();
+            let endDate = $('#end_dates').val();
 
             if (startDate && endDate) {
-                var start = new Date(startDate);
-                var end = new Date(endDate);
-
-                if (!isNaN(start) && !isNaN(end) && end >= start) {
-                    var timeDiff = end - start;
-                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
-                    $('#total_days_show').val(daysDiff);
-                } else {
-                    $('#total_days_show').val(''); // Reset if invalid dates
-                }
-            } else {
-                $('#total_days_show').val(''); // Reset if dates are not filled
+                $.ajax({
+                    url: '/calculate-total-days',
+                    type: 'POST',
+                    data: {
+                        start_date: startDate,
+                        end_date: endDate,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        $('#total_days_show').val(response.total_days);
+                    },
+                    error: function(xhr) {
+                        $('#total_days_show').val('');
+                    }
+                });
             }
         }
-
-        // Trigger total days calculation when dates change
-        $('#start_dates, #end_dates').on('change', calculateTotalDays);
     });
 </script>
 <style>

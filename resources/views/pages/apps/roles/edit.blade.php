@@ -115,7 +115,7 @@
                             <td style="padding:3px !important">
                                 <div class="data-table table-responsive">
                                     <table class="table tableStandard table-striped table-sm mb-0">
-                                        <thead>
+                                        <thead class="h-20px">
                                             <tr>
                                                 <th>Sub Modules</th>
                                                 <th>Links</th>

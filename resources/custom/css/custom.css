@@ -450,30 +450,47 @@ table.dataTable thead tr > .dtfc-fixed-left {
 .serviceLabel {
     color: black !important;
 }
+.downloadBtn {
+    background-color:#cccc30;
+    color: rgb(0, 0, 0);
+    border: none;
+    height: 27px;
+}
+.uploadBtn {
+    background-color:#00a4d8;
+    color: white;
+    border: none;
+    height: 27px;
+}
 .editBtn {
     background-color: rgb(240, 160, 11);
     color: white;
     border: none;
+    height: 27px;
 }
 .blueBtn {
     background-color: rgb(13, 100, 214);
     color: white;
     border: none;
+    height: 27px;
 }
 .deleteBtn {
     background-color: red;
     color: white;
     border: none;
+    height: 27px;
 }
 .removeBtn {
-    background-color: #F0484F;
+    background-color: #f0484f;
     color: white;
     border: none;
+    height: 27px;
 }
 .greenBtn {
     background-color: rgb(12, 175, 85);
     color: white !important;
     border: none;
+     height: 27px;
 }
 .skyColor {
     background-color: aliceblue;
@@ -797,7 +814,7 @@ input[type="file"]::file-selector-button {
     --bs-border-radius: 0.275rem;
 }
 .table > :not(caption) > * > * {
-    padding: 0.25rem;
+    padding: 0.07rem;
 }
 .rounded {
     border-radius: 0.3rem !important;
@@ -1324,7 +1341,9 @@ div.dataTables_wrapper div.dataTables_filter label {
     background-color: #f1faff !important;
 }
 .select2-container .select2-selection--single .select2-selection__rendered {
+    color: black !important;
     padding-top: 2px;
+    font-size: 13px !important;
 }
 .airline-option span {
     display: inline-block;
@@ -1350,16 +1369,21 @@ div.dataTables_wrapper div.dataTables_filter label {
     .select2-search__field {
     margin-top: 5px;
 }
+.select2-container--bootstrap5
+    .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg)
+    .select2-search__field::placeholder {
+    color: black !important;
+}
 .airline-option {
     width: 220px;
 }
 .nav-tabs .nav-item-inner:first-child .nav-link {
     margin-left: 0 !important;
 }
-.nav-tabs .nav-link.subNav.active{
+.nav-tabs .nav-link.subNav.active {
     background-color: transparent !important;
 }
-.nav-tabs .nav-link.subNav{
+.nav-tabs .nav-link.subNav {
     margin-top: 8px !important;
     margin-bottom: 0px !important;
 }
@@ -1379,9 +1403,15 @@ a.active .filterBtn {
     background-color: #3378b9 !important;
     color: white !important;
 }
-.btn.btn-primary.btn-sm.w-95px{
+.btn.btn-primary.btn-sm.w-95px {
     background-color: #00bec1;
 }
-.seeApproval{
+.seeApproval {
     background-color: #001c68;
+}
+.select2-container--bootstrap5
+    .select2-selection--single
+    .select2-selection__placeholder {
+    color: black !important;
+    font-size: 13px !important;
 }

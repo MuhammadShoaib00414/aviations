@@ -163,7 +163,7 @@
 
                                         <table class="table tableStandard table-bordered border-dark align-middle mb-0">
 
-                                            <thead>
+                                            <thead class="h-20px">
                                                 <tr>
                                                     <th rowspan="2" class="align-middle text-nowrap px-5">No</th>
                                                     <th rowspan="2" class="align-middle text-nowrap px-5">Shift</th>
@@ -441,29 +441,29 @@
                                                                                     $roster->service->service_id,
                                                                                 )
                                                                                 ->first();
-                                                                            $flightsArrivalTime = 
+                                                                            $flightsArrivalTime =
                                                                                 $service && $service->arrival_service == 1
                                                                                     ? \Carbon\Carbon::parse($flight->sta)
                                                                                     : \Carbon\Carbon::parse($flight->std);
-                                                                                    
+
                                                                             $depReportTime = $service ? intval($service->dep_report_time) : 0;
                                                                             $depReleaseTime = $service ? intval($service->dep_release_time) : 0;
-                                                                            
+
                                                                             $depReportInterval = CarbonInterval::minutes($depReportTime);
                                                                             $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
-                                                                            
+
                                                                             $endTime = $depReleaseTime && $depReleaseTime != 0
                                                                                 ? $flightsArrivalTime->copy()->addMinutes($depReleaseTime)
                                                                                 : $flightsArrivalTime;
-                                                                                
+
                                                                             $durationDifference = $startTime && $endTime
                                                                                 ? $endTime->diff($startTime)->format('%H:%I')
                                                                                 : 'N/A';
-                                                                                
+
                                                                             $formattedStartTime = $startTime
                                                                                 ? $startTime->format('j-M-y H:i')
                                                                                 : 'N/A';
-                                                                                
+
                                                                             $formattedEndTime = $endTime
                                                                                 ? $endTime->format('j-M-y H:i')
                                                                                 : 'N/A';

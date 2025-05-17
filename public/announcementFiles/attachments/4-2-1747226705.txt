@@ -1,0 +1,23 @@
+Saim
+
+May 14
+
+1- Remove attachments check from announcements (Complete)
+2- Show critical announcements on dashboard (Complete)
+3- Recheck leave report calculation (Complete)
+4- Set expiry report data (Complete)
+
+
+Admin/ Assets
+
+1- multiple user selection both in assets and equipment
+2- Staff assets is not saving
+3- Buttons colour issue
+4- on edit document insert save icon
+5- error on uploading document
+6- make the reason of return non-mendatory
+7- remove deleted staff from dropdown
+8- on add and edit equipment assets life span only picking year not date
+9- error on saving equipment
+10- initialize the upload when we delete any document
+11- move assets and equipment name column on Third

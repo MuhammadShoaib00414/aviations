@@ -26,7 +26,7 @@ class TrainingsAndOfficeController extends Controller
     public function index(Request $request)
     {
 
-        $conditions = Condition::orderBy('name')->get()->map(function ($item) {
+        $conditions = Condition::where('deleted_at', null)->orderBy('name')->get()->map(function ($item) {
             $item->name = strtoupper($item->name);
             return $item;
         });
@@ -35,7 +35,7 @@ class TrainingsAndOfficeController extends Controller
             ->with('airline')
             ->orderBy('flight_info')
             ->get();
-        $employees = Employee::select('id', 'first_name', 'last_name', 'user_id') // always include 'id' for relationships
+        $employees = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'user_id') // always include 'id' for relationships
             ->with(['user' => function ($q) {
                 $q->select('id', 'name', 'airport_id'); // include 'airport_id' for the airport relation
             }, 'user.airport' => function ($q) {
@@ -43,7 +43,7 @@ class TrainingsAndOfficeController extends Controller
             }])->orderBy('first_name')
             ->get();
         $shifts = Shift::orderBy('shift_name')->get();
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
+        $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
 
         $sla = DB::table('services')->select('abbr', 'id')->orderBy('abbr')->get();
 

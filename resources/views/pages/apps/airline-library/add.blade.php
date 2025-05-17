@@ -94,7 +94,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-9 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Abbr</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -102,7 +102,7 @@
                     </div>
 
                 </div>
-                <div class="col-sm-5 d-flex mt-4">
+                <div class="col-sm-12 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
@@ -123,10 +123,8 @@
                             @endforeach
                         </select>
                     </div>
-                </div>
-                <div class=" col-sm-6 d-flex mt-4">
-                    <label class=" w-350px">New Folder</label>
-                    <div class="input-group">
+                    <label class=" w-150px">New Folder</label>
+                    <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
                             value="" id="new_folder">
                     </div>
@@ -196,7 +194,7 @@
                                     height="35px">
                                 Assign Document
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -369,7 +367,7 @@
                 if (isChecked === true) {
                     var department_id = $('#departmentSelect').val();
                     var position_id = $('#positionSelect').val(); // This returns an array
-                    var employee_id = $('#employeeSelect').val(); // This returns an array      
+                    var employee_id = $('#employeeSelect').val(); // This returns an array
                 } else {
                     department_id = null;
                     position_id = null;

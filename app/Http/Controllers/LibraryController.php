@@ -97,10 +97,10 @@ class LibraryController extends Controller
 
                     $action = '';
                     //                    if (auth()->user()->can('Library List Edit')) {
-                    $action = '<button class="editBtn h-25px w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                    $action = '<button class="editBtn w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
                     //                    }
                     //                    if (auth()->user()->can('Library List Delete')) {
-                    $action .= '<button class="deleteBtn h-25px w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                    $action .= '<button class="deleteBtn w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                     //                    }
                     return $action;
                 })
@@ -119,7 +119,7 @@ class LibraryController extends Controller
         Document::where('library_id', $id)->delete();
         $library->delete();
 
-        Flasher::addSuccess('Library deleted successfully!');
+        Flasher::addSuccess('Library deleted.');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -193,10 +193,10 @@ class LibraryController extends Controller
                     }
                 }
 
-                Flasher::addSuccess('Folder updated successfully!');
+                Flasher::addSuccess('Folder updated.');
             } else {
                 $folder = LibraryClosure::create($validatedData);
-                Flasher::addSuccess('Folder created successfully!');
+                Flasher::addSuccess('Folder created.');
             }
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -249,7 +249,7 @@ class LibraryController extends Controller
         $library->uploaded_by_user = $user->name;
         $library->save();
 
-        Flasher::addSuccess('Document Uploaded successfully!');
+        Flasher::addSuccess('Document Uploaded.');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -312,7 +312,7 @@ class LibraryController extends Controller
             $library->save();
 
 
-            Flasher::addSuccess('Document Removed successfully!');
+            Flasher::addSuccess('Document Removed.');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -451,7 +451,7 @@ class LibraryController extends Controller
 
         //        return redirect()->route('admin.library.index_main')->with('success', 'Library added successfully');
 
-        Flasher::addSuccess('Library added successfully!');
+        Flasher::addSuccess('Library added.');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -500,7 +500,7 @@ class LibraryController extends Controller
 
             $this->deleteFolderRecursive($folder);
 
-            Flasher::addSuccess('Folder Deleted successfully!');
+            Flasher::addSuccess('Folder Deleted.');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -761,6 +761,7 @@ class LibraryController extends Controller
     {
         $positionIds = $request->input('position_ids');
         $employees = DB::table('hrm_employees')
+            ->where('deleted_at', null)
             ->whereIn('designation_id', $positionIds)
             ->select('id as id', 'name')
             ->get();

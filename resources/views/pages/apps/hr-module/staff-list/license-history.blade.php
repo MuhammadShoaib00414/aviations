@@ -42,10 +42,10 @@
             @foreach($attachLicenseHistory as $history)
                 <tr>
                     <td>License</td>
-                    <td>{{$history->previous}}
-                    <td>{{$history->new}}
-                    <td>{{$history->employee->name}}
-                    <td>{{date('d-M-Y', strtotime($history->date))}}
+                    <td>{{$history->previous}} </td>
+                    <td>{{$history->new}} </td>
+                    <td>{{$history->employee->name}} </td>
+                    <td>{{date('d-M-Y', strtotime($history->date))}}  {{date('H:i', strtotime($history->created_at))}} </td>
                 </tr>
             @endforeach
             </tbody>

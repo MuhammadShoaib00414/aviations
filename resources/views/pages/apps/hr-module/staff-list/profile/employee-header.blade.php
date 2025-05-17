@@ -175,7 +175,7 @@
                                     }
                                 }
                             @endphp
-                            <img id="blah" width="100" class="uploadBtn w-150px"
+                            <img id="blah" width="100" class="uploadBtn h-150px w-150px bg-transparent"
                                 onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
                                 data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                                 data-bs-title="Click here to upload image"

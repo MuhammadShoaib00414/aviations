@@ -228,7 +228,7 @@ class LeaveTypeController extends Controller
                     </a>';
                 }
 
-                return '<div class="'.$class.' text-light text-center rounded w-75px" data-bs-toggle="modal"
+                return '<div class="'.$class.' text-light text-center rounded w-75px h-15px pb-5" data-bs-toggle="modal"
                 data-bs-target="#pendingInfoLeavesDetails" data-leave-id="'.$row->id.'">'.$status.'</div>';
             })
 
@@ -256,9 +256,9 @@ class LeaveTypeController extends Controller
                     <a href="' . $fileUrl . '" download title="Download">
                         <i class="fa fa-download" style="margin-right: 5px;"></i>
                     </a>
-                    <a href="' . $fileUrl . '" target="_blank" title="View">
+                    <button class="viewDocumentBtn" data-name="'. $row->employees?->name . '" data-url="' . $row->leave_attachment . '"  title="View">
                         <i class="fa fa-eye"></i>
-                    </a>';
+                    </button>';
                 }
 
                 return '<span>N/A</span>';
@@ -302,7 +302,17 @@ class LeaveTypeController extends Controller
     public function calculateTotalDays(Request $request) {
         $start = Carbon::parse($request->start_date);
         $end = Carbon::parse($request->end_date);
-        $employeeId = $request->staff_id;
+
+        $user = Auth::user()->id;
+        $staff_id = $request->staff_id;
+
+        if($staff_id){
+            $employeeId = $request->staff_id;
+        }else{
+            $employee = Employee::where('user_id', $user)->select('id')->first();
+            $employeeId = $employee->id;
+        }
+
 
         $employee = Employee::where('id', $employeeId)->select('user_id')->first();
         $user_id = $employee->user_id;

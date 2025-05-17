@@ -189,7 +189,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <div class="editBtn text-light text-center rounded w-75px"
+                                                    <div class="editBtn text-light text-center rounded w-75px h-15px pb-5"
                                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         {{ $leaveApproval->status }}
@@ -262,7 +262,7 @@
                                                 </td>
                                                 <td>
                                                     @if ($leaveApproval->status == 'Approved' || $leaveApproval->status == 'Declined')
-                                                        <div class="editBtn text-light text-center rounded w-75px"
+                                                        <div class="editBtn text-light text-center rounded w-75px h-15px pb-5"
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#pendingLeavesDetails"
                                                             data-leave-id="{{ $leave->id }}">
@@ -338,7 +338,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Leave Action
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -431,7 +431,7 @@
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white py-1 px-2">
                         <h5 class="modal-title fs-6 text-white" id="toddlersLabel"></h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -626,7 +626,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -723,7 +723,7 @@
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="editBtn text-light text-center rounded w-75px"
+                                        <div class="editBtn text-light text-center rounded w-75px h-15px pb-5"
                                             data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             {{ $leaveApproval->status }}
@@ -966,7 +966,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Veronica Kusova | Annual Leave | Period: 07-Jul-24 - 15-Jul-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -1196,7 +1196,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -1339,7 +1339,7 @@
                             <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                                 Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -1450,13 +1450,13 @@
                                     <td>
                                         @if ($final_approver)
                                             @if ($leaveApproval->level == 1 && $leaveApproval->status == 'Approved')
-                                                <div class="editBtn text-light text-center rounded w-75px"
+                                                <div class="editBtn text-light text-center rounded w-75px h-15px pb-5"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     Pending
                                                 </div>
                                             @elseif($leaveApproval->level == 1 && $leaveApproval->status == 'Declined')
-                                                <div class="editBtn text-light text-center rounded w-75px"
+                                                <div class="editBtn text-light text-center rounded w-75px h-15px pb-5"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     Pending
@@ -1492,7 +1492,7 @@
                                                 @endif
 
                                                 @if ($leaveApproval->status == 'Pending')
-                                                    <div class="editBtn text-light text-center rounded w-75px"
+                                                    <div class="editBtn text-light text-center rounded w-75px h-15px pb-5"
                                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         {{ $leaveApproval->status }}
@@ -1525,7 +1525,7 @@
                                             @endif
 
                                             @if ($leaveApproval->status == 'Pending')
-                                                <div class="editBtn text-light text-center rounded w-75px"
+                                                <div class="editBtn text-light text-center rounded w-75px h-15px pb-5"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $leave->id }}">
                                                     {{ $leaveApproval->status }}
@@ -1764,16 +1764,16 @@
                     if (response.leaveDetails.length > 0) {
                         response.leaveDetails.forEach(function(detail, index) {
                             var statusClass =
-                                'greenBtn text-light text-center rounded w-75px';
+                                'greenBtn text-light text-center rounded w-75px h-15px pb-5';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'editBtn text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px h-15px pb-5';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
                                     'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px h-15px pb-5 fs-8';
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
                                     'bg-danger text-center text-light rounded w-75px fs-8';
@@ -1781,7 +1781,7 @@
                                     'Cancelled'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Rejected') {
                                 statusClass =
-                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px h-15px pb-5 fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             }
@@ -1836,13 +1836,13 @@
                     if (response.leaveDetails && response.leaveDetails.length > 0) {
                         response.leaveDetails.forEach(function(detail, index) {
                             var statusClass =
-                                'greenBtn text-light text-center rounded w-75px';
+                                'greenBtn text-light text-center rounded w-75px h-15px pb-5';
                             var statusText = detail
                                 .status; // Default to the status value
 
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'editBtn text-center text-light rounded w-75px';
+                                    'editBtn text-center text-light rounded w-75px h-15px pb-5';
                             } else if (detail.status === 'review-required') {
                                 statusClass =
                                     'bg-info text-light px-2 text-center rounded text-nowrap w-115px';
@@ -1850,7 +1850,7 @@
                                     'Review Required'; // Show "Review Required" instead of "review-required"
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn deleteBtn text-center text-light rounded w-75px fs-8';
+                                    'action-btn deleteBtn text-center text-light rounded w-75px h-15px pb-5 fs-8';
                                 statusText =
                                     'Declined'; // Show "Declined" instead of "Reject"
                             } else if (detail.status === 'Cancelled') {

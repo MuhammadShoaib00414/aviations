@@ -156,14 +156,14 @@
                         </div>
                     </div>
                     <div class="col-lg-10 col-sm-6 mt-1">
-                        <div class="d-flex justify-content-end pe-4">
+                        <div class="d-flex justify-content-end">
                             <button type="button" onclick="resetForm()"
                                 class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                                 Reset
                                 <i class="fa-refresh fa-solid"></i>
                             </button>
                             <button type="submit" id="generateButton"
-                                class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                                class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
                                 Search
                                 <i class="fa-search fa-solid"></i>
                             </button>

@@ -4,7 +4,7 @@
     }
 </style>
 <div class="row">
-    <div class="col ms-0 searchCol">
+    <div class="col ms-0 searchCol ps-0">
         @can('Airline Detail Delay Codes Create')
             @if ($mode === 'edit')
                 <div class="d-flex align-items-center position-relative my-1">
@@ -52,7 +52,7 @@
 @if ($mode === 'edit')
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-center">
         @can('Airline Detail Delay Codes Delete')
-            <div class="col-sm-7 d-flex ps-3">
+            <div class="col-sm-7 d-flex ps-10">
                 <div class="w-100 d-flex align-items-center">
                     <div class="col-sm-1 w-90px d-flex">
                         <input class="border border-1 border-black mt-2 select-all-checkbox h-15px w-15px" flight-for="Live"
@@ -112,7 +112,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Delay for {{ $airline_name->name }}
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -221,7 +221,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Group
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -253,7 +253,7 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Update Delay for {{ $airline_name->name }}
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -386,6 +386,12 @@
                     $('#editdelayCodeGroupsDropdown').prop('disabled', false);
                 }
             });
+
+            $("#selectAllFNCheckbox").on("change",function(){
+                var isChecked = $(this).prop("checked");
+
+                $('.DelaySelect').prop("checked", isChecked);
+            })
         });
 
         function clearFormFields() {
@@ -504,7 +510,7 @@
                                         searchable: false,
                                         className: 'text-center',
                                         render: function(data, type, full, meta) {
-                                            return '<input type="checkbox" class="select-checkbox" data-id="' +
+                                            return '<input type="checkbox" class="select-checkbox DelaySelect" data-id="' +
                                                 data + '';
                                         }
                                     },
