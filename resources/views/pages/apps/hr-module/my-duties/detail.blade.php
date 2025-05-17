@@ -423,7 +423,7 @@
                 <div class="mt-5 ms-2 d-flex align-items-center">
                     @if ($todayDuties->isNotEmpty())
                         <button type="button"
-                            class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
+                            class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
                             data-date="{{ $todayDate }}" data-employee="{{ $EmployeeId }}"
                             data-start-time="{{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}"
                             data-end-time="{{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}">Add
@@ -541,11 +541,11 @@
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div
-                                class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
-                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $roster->type == 2 ? 'px-1' : '' }}">
-                                        <div class="d-flex  {{ $roster->type == 2 ? 'd-none mt-n1' : '' }}">
+                                        class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
+                                        <div class="d-flex  {{ $duty->roster_type_id == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> T </span>
                                                 <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
@@ -558,9 +558,9 @@
                                             @endif
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
-                                            @if ($roster->type == 1)
+                                            @if ($duty->roster_type_id == 1)
                                                 {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
-                                            @elseif($roster->type == 2)
+                                            @elseif($duty->roster_type_id == 2)
                                                 {{ $condition_name }}
                                             @endif
                                         </p>
@@ -576,12 +576,12 @@
                                             PLN -
                                             {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                         </p>
-                                      <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
+                                        <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
                                             ACT -
                                             @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
                                                 {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
-                                                @endif
-                                            </p>
+                                            @endif
+                                        </p>
                                     </div>
                                 </div>
                                 @if ($ActualTimeIn == null && $ActualTimeOut == null)
@@ -781,7 +781,7 @@
 
                                     <div class="d-flex align-items-center mt-5 ms-2">
                                         <button type="button"
-                                            class="submitButton BreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
+                                            class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
                                             data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
                                             data-employee="{{ $EmployeeId }}"
                                             data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
@@ -866,14 +866,14 @@
                                     @endphp
                                     <div class="col-lg-2 col-sm-6 my-5">
                                         <div
-                                            class="card position-relative p-0 h-55px rounded {{ $roster->type == 1 ? $cardClass . ' text-light' : ($roster->type == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                            class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
                                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
                                                      {{-- {{ $cardClass == 'markedDuties' ? 'mt-1' : ' ' }} --}}
-                                                       {{ $roster->type == 2 ? 'px-1' : '' }}">
+                                                       {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
                                                     <div
-                                                        class="d-flex  {{ $roster->type == 2 ? 'd-none mt-n1' : '' }}">
+                                                        class="d-flex  {{ $duty->roster_type_id == 2 ? 'd-none mt-n1' : '' }}">
                                                         @if ($slaService && $slaService->turnaround_service == 1)
                                                             <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                                 style="margin-top: 3px"> T </span>
@@ -893,9 +893,9 @@
                                                     </div>
                                                     <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px"
                                                         style="margin-top:2px">
-                                                        @if ($roster->type == 1)
+                                                        @if ($duty->roster_type_id == 1)
                                                             {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
-                                                        @elseif($roster->type == 2)
+                                                        @elseif($duty->roster_type_id == 2)
                                                             {{ $condition_name }}
                                                         @endif
                                                     </p>
@@ -912,12 +912,12 @@
                                                         PLN -
                                                         {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }}-{{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                                     </p>
-                                                   <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
+                                                    <p class="mb-0 fs-7 text-nowrap rounded text-start mt-n1 ps-5">
                                                         ACT -
                                                         @if ($ActualTimeIn !== null && $ActualTimeOut !== null)
                                                             {{ \Carbon\Carbon::parse($ActualTimeIn)->format('H:i') }}-{{ \Carbon\Carbon::parse($ActualTimeOut)->format('H:i') }}
-                                                            @endif
-                                                        </p>
+                                                        @endif
+                                                    </p>
                                                 </div>
                                             </div>
 
@@ -1053,8 +1053,9 @@
                     <h5 class="modal-title fs-6 text-white fw-bold d-flex align-items-center w-150px inputTimeTitle">
 
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1151,8 +1152,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Break Time
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -1399,7 +1401,7 @@
 
 
 
-                $(document).on("click", ".BreakTimeBtn", function() {
+                $(document).on("click", ".AddBreakTimeBtn", function() {
                     let date = $(this).data("date")
                     let employeeId = $(this).data("employee")
                     let StartTime = $(this).data("start-time")
