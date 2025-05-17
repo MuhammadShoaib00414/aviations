@@ -313,7 +313,7 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return data ?
-                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
+                                `<button class="deleteBtn delAttachLicense rounded w-70px" data-id="${data}">Delete</button>` :
                                 '';
                         }
                     }
@@ -675,7 +675,7 @@
     $(document).on("click", ".viewLicenseDocument", function() {
         let FileName = $(this).data("url");
         let FileNameTitle = $(this).data("name");
-        $("#ViewerTitle").text(FileNameTitle);
+        $("#LicenseApprovalviewDocument #ViewerTitle").text(FileNameTitle);
         let ext = FileName.split('.').pop().toLowerCase();
         let html = "";
         let fileUrl = FileName ? `{{ asset('uploads/attach-license-document/${FileName}') }}` : null;
