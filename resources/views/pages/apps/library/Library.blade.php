@@ -397,7 +397,7 @@
     </div>
     <div class="modal fade" id="viewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
@@ -761,7 +761,7 @@
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<a href="javascript:void(0)" data-name="' + row.name + '"  data-url="' + viewUrl + '"  class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2">View</a>' +
+                                            '<a href="javascript:void(0)" data-name="' + row.name + '"  data-url="' + viewUrl + '"  class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
                                             '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
                                             downloadUrl + '">' +
                                             '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +

@@ -50,14 +50,14 @@
     <div class="col-xl-12">
         <div class="card p-5">
             @can('staff-list-license-approvals-create')
-                @if ($User->type == 'super admin')
+
                     <div class="row">
                         <div class="col ps-8">
                             <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
                             </button>
                         </div>
                     </div>
-                @endif
+
             @endcan
             <div class="data-table table-responsive  ">
                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable"
@@ -313,7 +313,7 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return data ?
-                                `<button class="deleteBtn delAttachLicense rounded" data-id="${data}">Delete</button>` :
+                                `<button class="deleteBtn delAttachLicense rounded w-70px" data-id="${data}">Delete</button>` :
                                 '';
                         }
                     }
