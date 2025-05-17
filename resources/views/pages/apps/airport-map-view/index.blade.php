@@ -1163,6 +1163,36 @@
             .numInputWrapper span:after {
                 right: 1px !important;
             }
+
+            .search-control {
+                margin-top: 10px;
+            }
+            .custom-zoom-control {
+                margin-top: 10px;
+            }
+            .zoom-button {
+                background: white;
+                border-radius: 4px;
+                box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                width: 30px;
+                height: 30px;
+                text-align: center;
+                line-height: 30px;
+            }
+            .zoom-btn {
+                background: none;
+                border: none;
+                font-size: 18px;
+                font-weight: bold;
+                cursor: pointer;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                outline: none;
+            }
+            .zoom-btn:hover {
+                background-color: #f4f4f4;
+            }
         </style>
     @endpush
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
@@ -1855,40 +1885,61 @@
     @endpush
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Center coordinates (Frankfurt, Germany)
-            var centerLat = 50.1109;
-            var centerLng = 8.6821;
+            // Center coordinates for Gulf of Saint Lawrence region
+            var centerLat = 48.3;
+            var centerLng = -60.5;
             
-            // Initialize map centered on Frankfurt
-            var map = L.map('map').setView([centerLat, centerLng], 8);
+            // Initialize map centered on Gulf of Saint Lawrence
+            var map = L.map('map', {
+                attributionControl: false // We'll add our own attribution control
+            }).setView([centerLat, centerLng], 6);
             
-            // Use MapTiler or OpenStreetMap with language set to English
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png?language=en', {
-                maxZoom: 18,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                language: 'en' // Force English language for labels
-            }).addTo(map);
+            // Add OSMap branding and attribution
+            var attribution = L.control.attribution({position: 'topright'});
+            attribution.addTo(map);
+            attribution.setPrefix('');
+            attribution.addAttribution('<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
             
-            // Add range circles (100, 150, 200 miles)
-            var circleOptions = {
-                color: '#333',
-                fillColor: 'transparent',
-                fillOpacity: 0,
-                weight: 1
+            // Add OSMap title in top right
+            var osMapTitle = L.control({position: 'topright'});
+            osMapTitle.onAdd = function(map) {
+                var div = L.DomUtil.create('div', 'osmap-title');
+                div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
+                return div;
             };
+            osMapTitle.addTo(map);
             
-            // Add circles at 100, 150, and 200 miles
-            L.circle([centerLat, centerLng], {radius: 160934, ...circleOptions}).addTo(map); // 100 miles in meters
-            L.circle([centerLat, centerLng], {radius: 241401, ...circleOptions}).addTo(map); // 150 miles in meters
-            L.circle([centerLat, centerLng], {radius: 321869, ...circleOptions}).addTo(map); // 200 miles in meters
-            
-            // Center marker
-            L.circleMarker([centerLat, centerLng], {
-                color: '#fff',
-                fillColor: '#fff',
-                fillOpacity: 1,
-                radius: 5
+            // Use OpenStreetMap with light styling
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
+            
+            // Add zoom controls
+            // Remove default zoom controls
+            map.removeControl(map.zoomControl);
+            
+            // Add custom single zoom control
+            var customZoomControl = L.control({position: 'topleft'});
+            customZoomControl.onAdd = function(map) {
+                var div = L.DomUtil.create('div', 'custom-zoom-control');
+                div.innerHTML = '<div class="zoom-button" title="Zoom">' +
+                                '<button class="zoom-btn" id="zoom-btn">+</button>' +
+                                '</div>';
+                
+                // Add event listener after the control is added to the map
+                setTimeout(function() {
+                    document.getElementById('zoom-btn').addEventListener('click', function() {
+                        map.setZoom(map.getZoom() + 1);
+                    });
+                }, 100);
+                
+                return div;
+            };
+            customZoomControl.addTo(map);
+            
+            // Search control
+            // var searchControl = L.control({position: 'topleft'});
             
             // Create aircraft icon function
             function createAircraftIcon(color) {
@@ -1910,21 +1961,8 @@
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
             
-            // Add some sample flights to match the image if no data
-            // if (!flightData.length) {
-            //     flightData = [
-            //         {lat: 34.7, long: 74.8, registration: 'ABC123', event: 'En Route'},
-            //         {lat: 33.9, long: 73.2, registration: 'DEF456', event: 'En Route'},
-            //         {lat: 35.1, long: 75.8, registration: 'GHI789', event: 'En Route'},
-            //         // Add more sample points as needed
-            //     ];
-            // }
-            
-            console.log('flightData',flightData);
-            // Place aircraft icons on the map
+            // Add aircraft markers to the map
             flightData.forEach(function(point, index) {
-            console.log('point',point);
-
                 if (point.lat && point.long) {
                     // Alternate between different colored icons
                     var icon;
@@ -1943,12 +1981,10 @@
                     // Popup content
                     var popupContent = `
                         <div style="background: rgba(33, 33, 33, 0.9); color: white; padding: 8px; border-radius: 4px; min-width: 120px; font-size: 12px;">
-                           <div>Flight Info: ${point.flight_info || 'N/A'}</div>
+                            <div>Flight Info: ${point.flight_info || 'N/A'}</div>
                             <div>Reg: ${point.registration || 'N/A'}</div>
                             <div>Type code: ${point.type || 'N/A'}</div>
-                         
                             <div>Flight Number: ${point.flight_number_id || 'N/A'}</div>
-                         
                             <div>Altitude: ${point.altitude || 'N/A'} ft</div>
                             <div>Speed: ${point.speed || 'N/A'} kt</div>
                             <div>Source: ${point.source || 'ADS-B'}</div>
@@ -1967,14 +2003,9 @@
                         this.bindPopup(popup).openPopup();
                     });
                     
-                    // Keep popup open while hovering over the popup itself
+                    // Hide popup on mouseout
                     marker.on('mouseout', function(e) {
                         this.closePopup();
-                    });
-                    
-                    // Add click functionality to show more details if needed
-                    marker.on('click', function(e) {
-                        // Add click behavior if needed
                     });
                 }
             });
@@ -1997,6 +2028,42 @@
                 }
                 .aircraft-popup .leaflet-popup-content {
                     margin: 0;
+                }
+                .osmap-title {
+                    background: white;
+                    padding: 4px 8px;
+                    border-radius: 4px;
+                    margin: 10px;
+                    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                }
+                .search-control {
+                    margin-top: 10px;
+                }
+                .custom-zoom-control {
+                    margin-top: 10px;
+                }
+                .zoom-button {
+                    background: white;
+                    border-radius: 4px;
+                    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                    width: 30px;
+                    height: 30px;
+                    text-align: center;
+                    line-height: 30px;
+                }
+                .zoom-btn {
+                    background: none;
+                    border: none;
+                    font-size: 18px;
+                    font-weight: bold;
+                    cursor: pointer;
+                    padding: 0;
+                    width: 100%;
+                    height: 100%;
+                    outline: none;
+                }
+                .zoom-btn:hover {
+                    background-color: #f4f4f4;
                 }
             `;
             document.head.appendChild(style);
