@@ -192,7 +192,7 @@
                                                 aria-label="Basic example">
 
                                                 @can('Department Organization View')
-                                                    <a href="{{ url('organisation-department/' . $department->id) }}">
+                                                    <a target="_blank" href="{{ url('organisation-hierarchy?department_id=' . $department->id) }}">
                                                         <button type="button"
                                                             class="blueBtn h-25px rounded-start">Organisation</button>
                                                     </a>

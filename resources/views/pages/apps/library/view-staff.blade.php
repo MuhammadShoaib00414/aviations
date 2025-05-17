@@ -74,7 +74,7 @@
         <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
 
             <a href="javascript:void(0)" data-name="{{ $library->name }}" data-url="{{ $library->document }}"
-                class="document-view-btn blueBtn text-center rounded-start w-100px">View</a>
+                class="document-view-btn blueBtn text-center rounded-start w-100px pt-1">View</a>
             <button class="downloadBtns downloadBtn greenBtn rounded-end w-100px"
                 data-document="{{ asset('storage/attachment/' . $library->document) }}"><svg
                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -101,7 +101,7 @@
     </main>
     <div class="modal fade" id="viewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
