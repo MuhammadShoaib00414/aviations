@@ -3091,7 +3091,7 @@ class StaffController extends Controller
         $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id')->where('id', $id)->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->get();
+        $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'iata', 'icao')->get();
 
         // Get Attach License IDs against current Employee
 

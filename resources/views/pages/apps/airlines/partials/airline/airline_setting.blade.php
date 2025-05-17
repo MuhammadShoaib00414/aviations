@@ -553,7 +553,8 @@
                         <label>
                             <input type="hidden" name="otp_data" value="0">
                             <input type="checkbox" id="otp_data" name="otp_data" value="1"
-                                {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}>
+                                {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}
+                                >
                             OTP Data
                         </label>
                     </h4>
