@@ -167,11 +167,12 @@ class ScrapeAircraftDataJob implements ShouldQueue
             $browser->quit();
 
             // Clean up the temporary directory
-            // if (file_exists($tempUserDataDir) && is_dir($tempUserDataDir)) {
-            //     $this->recursiveRemoveDir($tempUserDataDir);
-            //     Log::info('Cleaned up temp directory: ' . $tempUserDataDir);
-            // }
+            if (file_exists($tempUserDataDir) && is_dir($tempUserDataDir)) {
+                $this->recursiveRemoveDir($tempUserDataDir);
+                Log::info('Cleaned up temp directory: ' . $tempUserDataDir);
+            }
         }
+       
     }
 
     /**

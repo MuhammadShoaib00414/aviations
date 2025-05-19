@@ -26,8 +26,9 @@ class SyncAircraftData extends Command
      */
     public function handle()
     {
+       
         // Dispatch the job
-        SyncAircraftDataJob::dispatch()->onQueue('update-aircraft-scraping');
+        SyncAircraftDataJob::dispatch()->onQueue('update-aircraft-data');
         $this->info('Aircraft sync job dispatched.');
     }
 
