@@ -602,7 +602,6 @@
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
         <!-- <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script> -->
         <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@1.1.1/dist/flasher.min.js"></script>
-        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
 
 
