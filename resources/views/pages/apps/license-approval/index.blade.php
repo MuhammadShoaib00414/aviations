@@ -1649,7 +1649,7 @@
                         enableExport: true,
                         scrollX: true,
                         paging: true,
-                        reportName: "Export Airline Handling Airports",
+                        reportName: "Export GSRM Airports",
                         pageLength: 500,
                         initComplete: function() {
                             const $tableWrapper = $('#gsrmTable').closest(
