@@ -220,6 +220,8 @@ class SendLicenseReminders extends Command
                 ])->exists();
 
                 if ($license->daily_reminder || !$alreadySent) {
+                    $this->info("daily");
+
                     // Replace placeholders and send email
                     $emailBody = str_replace(
                         ['(Employee Name)', '(license_name)', '(expiry_date)'],
@@ -239,7 +241,7 @@ class SendLicenseReminders extends Command
                     $employee_id = Employee::where('id', $expiringLicense->employee_id)->first();
                     $user = User::where('id', $employee_id->user_id)->first();
                     $device_token = $user->fcm_token;
-                    Log::info("user name {$user->name}");
+                    $this->info("{$user->name}");
 
                     $response = $this->firebaseService->sendNotification('License Expiry', $notificationBody, $device_token);
                     Notification::create([
@@ -249,16 +251,6 @@ class SendLicenseReminders extends Command
                         'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#license-approvals',
                         'document' => null,
                     ]);
-
-
-                    // Log only if not daily
-                    if (!$license->daily_reminder && !$alreadySent) {
-                        LicenseReminderLog::create([
-                            'employee_id' => $expiringLicense->employee_id,
-                            'license_id' => $license->id,
-                            'expiry_date' => \Carbon\Carbon::createFromFormat('d-M-Y', $expiringLicense->expiry_date)->toDateString(),
-                        ]);
-                    }
                     // Email to additional recipients
                     $emails = explode(';', $license->email_addresses);
                     foreach ($emails as $email) {
@@ -279,9 +271,52 @@ class SendLicenseReminders extends Command
                             ]))->onQueue('license-reminders')
                         );
                     }
-                    $this->info('License reminders sent successfully.');
-                    Log::info('License reminders sent successfully.');
                 }
+                // Log only if not daily
+                if (!$license->daily_reminder && !$alreadySent) {
+                    $this->info("not daily");
+
+                    LicenseReminderLog::create([
+                        'employee_id' => $expiringLicense->employee_id,
+                        'license_id' => $license->id,
+                        'expiry_date' => \Carbon\Carbon::createFromFormat('d-M-Y', $expiringLicense->expiry_date)->toDateString(),
+                    ]);
+                    $employee_id = Employee::where('id', $expiringLicense->employee_id)->first();
+                    $user = User::where('id', $employee_id->user_id)->first();
+                    $device_token = $user->fcm_token;
+
+                    $response = $this->firebaseService->sendNotification('License Expiry', $notificationBody, $device_token);
+                    Notification::create([
+                        'user_id' => $user->id,
+                        'title' => 'License Expiry',
+                        'notification' => $notificationBody,
+                        'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#license-approvals',
+                        'document' => null,
+                    ]);
+                    // Email to additional recipients
+                    $emails = explode(';', $license->email_addresses);
+                    foreach ($emails as $email) {
+                        $emailBody = str_replace(
+                            ['(Employee Name)', '(license_name)', '(expiry_date)'],
+                            ['Recipient', $expiringLicense->license_name, $reminderEnd],
+                            $license->email_body
+                        );
+                        $emailBody = strip_tags($emailBody);
+
+                        $this->info("Sending email to CC recipient: {$email}");
+                        Log::info("Sending CC email to: {$email}");
+
+                        Mail::to($email)->queue(
+                            (new LicenseReminderMail([
+                                'email_subject' => $license->email_subject,
+                                'email_body' => $emailBody,
+                            ]))->onQueue('license-reminders')
+                        );
+                    }
+                }
+
+                $this->info('License reminders sent successfully.');
+                Log::info('License reminders sent successfully.');
             }
         }
     }
