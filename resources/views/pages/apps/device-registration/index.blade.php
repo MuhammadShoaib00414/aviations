@@ -15,14 +15,14 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab"
+            <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab" id="tab-registered"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
                 tabindex="-1">Registered Devices
                 <span class="underline"></span>
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="airline_info"
+            <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="tab-pending"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 tabindex="-1">
                 Pending Devices
@@ -30,7 +30,7 @@
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#TemporaryDevices" data-bs-toggle="tab" id="airline_info"
+            <a role="tab" aria-selected="false" href="#TemporaryDevices" data-bs-toggle="tab" id="tab-temp"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 tabindex="-1">
                 Temporary Registered
@@ -38,7 +38,7 @@
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#RejectedDevices" data-bs-toggle="tab" id="airline_info"
+            <a role="tab" aria-selected="false" href="#RejectedDevices" data-bs-toggle="tab" id="tab-rejected"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
                 tabindex="-1">
                 Rejected Devices
@@ -66,33 +66,33 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcel1">Export to Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsv1">Export to CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdf1">Export to PDF</button>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="devicesTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -104,27 +104,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- <tr>
-                            <td class="">1</td>
-                            <td class="">Jane Moris</td>
-                            <td class="">Techno Camon 19</td>
-                            <td class="">023145</td>
-                            <td class="">Android</td>
-                            <td class="d-flex justify-content-center align-items-center">
-                                <p
-                                    class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
-                                    Active</p>
-                            </td>
-                            <td class="">Eugenio Manzano</td>
-                            <td class="">2024-12-10 13:22</td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px h-20px"data-bs-toggle="modal"
-                                        data-bs-target="#editNewDevice">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                </div>
-                            </td>
-                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -147,33 +126,33 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="pendingDevicesTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
@@ -184,44 +163,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- <tr>
-                            <td class="">1</td>
-                            <td class="">Jane Moris</td>
-                            <td class="">Techno Camon 19</td>
-                            <td class="">023145</td>
-                            <td class="">Android</td>
-                            <td class="">Eugenio Manzano</td>
-                            <td class="">2024-12-10 13:22</td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="blueBtn rounded-start h-20px">
-                                        Register
-                                    </button>
-                                    <button class="deleteBtn rounded-end h-20px">Reject</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">Alex Norph</td>
-                            <td class="">Apple iPhone X</td>
-                            <td class="">03154</td>
-                            <td class="">IOS</td>
-                            <td class="">Eugenio Manzano</td>
-                            <td class="">2024-12-10 13:22</td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="blueBtn rounded-start h-20px">
-                                        Register
-                                    </button>
-                                    <button class="greenBtn h-20px" data-bs-toggle="modal"
-                                        data-bs-target="#temporaryRegisterDevice">
-                                        Temporary Register
-                                    </button>
-                                    <button class="deleteBtn rounded-end h-20px">Reject</button>
-                                </div>
-                            </td>
-                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -244,33 +185,33 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="temporaryDevicesTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -282,48 +223,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- <tr>
-                            <td class="">1</td>
-                            <td class="">Jane Moris</td>
-                            <td class="">Techno Camon 19</td>
-                            <td class="">023145</td>
-                            <td class="">Android</td>
-                            <td class="d-flex justify-content-center align-items-center">
-                                <p
-                                    class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
-                                    Valid</p>
-                            </td>
-                            <td class="">Eugenio Manzano</td>
-                            <td class="">2024-12-10 13:22</td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="deleteBtn rounded h-20px">
-                                        Cancel
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">Alex Norph</td>
-                            <td class="">Apple iPhone X</td>
-                            <td class="">03154</td>
-                            <td class="">IOS</td>
-                            <td class="d-flex justify-content-center align-items-center">
-                                <p
-                                    class="label-red text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">
-                                    Expired</p>
-                            </td>
-                            <td class="">Eugenio Manzano</td>
-                            <td class="">2024-12-10 13:22</td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start h-20px"data-bs-toggle="modal"
-                                        data-bs-target="#temporaryRegisterDevice">Edit</button>
-                                    <button class="deleteBtn rounded-end h-20px">Cancel</button>
-                                </div>
-                            </td>
-                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -346,16 +245,17 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcel4">Export to Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsv4">Export to CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdf4">Export to PDF</button>
                             </div>
                         </div>
 
@@ -365,14 +265,14 @@
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
                 <table class="table dataTable no-footer mt-4 tableStandard" id="rejectedDevicesTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device ID</th> --}}
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
                             <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
@@ -383,40 +283,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- <tr>
-                            <td class="">1</td>
-                            <td class="">Jane Moris</td>
-                            <td class="">Techno Camon 19</td>
-                            <td class="">023145</td>
-                            <td class="">Android</td>
-                            <td class="">Eugenio Manzano</td>
-                            <td class="">2024-12-10 13:22</td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group"> <button
-                                        class="greenBtn rounded-start h-20px">
-                                        Restore
-                                    </button>
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">Alex Norph</td>
-                            <td class="">Apple iPhone X</td>
-                            <td class="">03154</td>
-                            <td class="">IOS</td>
-                            <td class="">Eugenio Manzano</td>
-                            <td class="">2024-12-10 13:22</td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="blueBtn rounded-start h-20px">
-                                        Register
-                                    </button>
-                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
-                                </div>
-                            </td>
-                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -431,7 +297,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -480,7 +346,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -529,7 +395,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Temporary Register Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -568,175 +434,549 @@
     </div>
     @push('scripts')
         <script>
-            $('#devicesTable').DataTable({
-                ajax: '/user-devices?status=approved',
-                processing: true,
-                serverSide: false,
-                columns: [{
-                        data: 'id'
+            let initializedTabs = {
+                registered: false,
+                pending: false,
+                temporary: false,
+                rejected: false
+            };
+
+            // Run the default one immediately on page load
+            $(document).ready(function() {
+                initializeDevicesTable(); // default
+                initializedTabs.registered = true;
+            });
+
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+                const target = $(e.target).attr('href');
+
+                switch (target) {
+                    case '#RegisteredDevices':
+                        if (!initializedTabs.registered) {
+                            initializeDevicesTable();
+                            initializedTabs.registered = true;
+                        }
+                        break;
+                    case '#PendingDevices':
+                        if (!initializedTabs.pending) {
+                            initializePendingDevicesTable();
+                            initializedTabs.pending = true;
+                        }
+                        break;
+                    case '#TemporaryDevices':
+                        if (!initializedTabs.temporary) {
+                            initializetemporaryDevicesTable();
+                            initializedTabs.temporary = true;
+                        }
+                        break;
+                    case '#RejectedDevices':
+                        if (!initializedTabs.rejected) {
+                            initializerejectedDevicesTable();
+                            initializedTabs.rejected = true;
+                        }
+                        break;
+                }
+            });
+            // $(window).on('load', function() {
+            function initializeDevicesTable() {
+
+                devicesTable = $('#devicesTable').DataTable({
+                    ajax: '/user-devices?status=approved',
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
                     },
-                    {
-                        data: 'user_name'
+                    fixedHeader: true,
+                    dom: 'lfrtip',
+                    initComplete: function() {
+                        const $tableWrapper = $('#devicesTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    {
-                        data: 'device_name'
-                    },
-                    {
-                        data: 'department'
-                    },
-                    {
-                        data: 'position'
-                    },
-                    // {
-                    //     data: 'device_fingerprint'
-                    // },
-                    {
-                        data: 'device_type'
-                    },
-                    {
-                        data: 'device_status',
-                        render: function(data, type, row) {
-                            return `
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Registered-Devices",
+                            filename: 'Registered-Devices_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Registered-Devices"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Registered-Devices",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    columns: [{
+                            data: 'DT_RowIndex'
+                        },
+                        {
+                            data: 'user_name'
+                        },
+                        {
+                            data: 'airport'
+                        },
+                        {
+                            data: 'department'
+                        },
+                        {
+                            data: 'position'
+                        },
+                        // {
+                        //     data: 'device_fingerprint'
+                        // },
+                        {
+                            data: 'device_name'
+                        },
+                        {
+                            data: 'device_type'
+                        },
+                        {
+                            data: 'device_status',
+                            render: function(data, type, row) {
+                                return `
                             <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
                             <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
                             <option value="Active" ${data === 'Active' ? 'selected' : ''}>Active</option>
-                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Deactivate</option>
                             </select>
                             `;
+                            }
+                        },
+                        {
+                            data: 'approved_by'
+                        },
+                        {
+                            data: 'approved_at'
+                        },
+                        {
+                            data: 'actions',
+                            orderable: false,
+                            searchable: false
                         }
-                    },
-                    {
-                        data: 'approved_by'
-                    },
-                    {
-                        data: 'approved_at'
-                    },
-                    {
-                        data: 'actions',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-            $('#pendingDevicesTable').DataTable({
-                ajax: '/user-devices?status=pending',
-                processing: true,
-                serverSide: false,
-                columns: [{
-                        data: 'id'
-                    },
-                    {
-                        data: 'user_name'
-                    },
-                    {
-                        data: 'device_name'
-                    },
-                    {
-                        data: 'department'
-                    },
-                    {
-                        data: 'position'
-                    },
-                    // {
-                    //     data: 'device_fingerprint'
-                    // },
-                    {
-                        data: 'device_type'
-                    },
-                    {
-                        data: 'updated_by'
-                    },
-                    // { data: 'requested_at' },
-                    {
-                        data: 'approved_at'
-                    },
-                    {
-                        data: 'actions',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-            $('#temporaryDevicesTable').DataTable({
-                ajax: '/user-devices?status=temporary',
-                processing: true,
-                serverSide: false,
-                columns: [{
-                        data: 'id'
-                    },
-                    {
-                        data: 'user_name'
-                    },
-                    {
-                        data: 'device_name'
-                    },
-                    {
-                        data: 'department'
-                    },
-                    {
-                        data: 'position'
-                    },
-                    // {
-                    //     data: 'device_fingerprint'
-                    // },
-                    {
-                        data: 'device_type'
-                    },
-                    {
-                        data: 'updated_by'
-                    },
-                    {
-                        data: 'requested_at'
-                    },
-                    {
-                        data: 'approved_at'
-                    },
+                    ]
+                });
+                // Export to CSV
+                $('.exportCsv1').on('click', function() {
+                    devicesTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
 
-                    {
-                        data: 'actions',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-            $('#rejectedDevicesTable').DataTable({
-                ajax: '/user-devices?status=rejected',
-                processing: true,
-                serverSide: false,
-                columns: [{
-                        data: 'id'
+                // Export to Excel
+                $('.exportExcel1').on('click', function() {
+                    devicesTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf1').on('click', function() {
+                    devicesTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard1').on('click', function() {
+                    devicesTable.button('.buttons-copy').trigger();
+                });
+
+            }
+
+
+            function initializePendingDevicesTable() {
+
+
+                pendingDevicesTable = $('#pendingDevicesTable').DataTable({
+                    ajax: '/user-devices?status=pending',
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
                     },
-                    {
-                        data: 'user_name'
+                    fixedHeader: true,
+                    dom: 'lfrtip',
+                    initComplete: function() {
+                        const $tableWrapper = $('#pendingDevicesTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    {
-                        data: 'device_name'
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Pending-Devices",
+                            filename: 'Pending-Devices_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Pending-Devices"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Pending-Devices",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    columns: [{
+                            data: 'DT_RowIndex'
+                        },
+                        {
+                            data: 'user_name'
+                        },
+                        {
+                            data: 'airport'
+                        },
+                        {
+                            data: 'department'
+                        },
+                        {
+                            data: 'position'
+                        },
+                        {
+                            data: 'device_name'
+                        },
+                        // {
+                        //     data: 'device_fingerprint'
+                        // },
+                        {
+                            data: 'device_type'
+                        },
+                        {
+                            data: 'updated_by'
+                        },
+                        // { data: 'requested_at' },
+                        {
+                            data: 'approved_at'
+                        },
+                        {
+                            data: 'actions',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ]
+                });
+                // Export to CSV
+                $('.exportCsv2').on('click', function() {
+                    pendingDevicesTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel2').on('click', function() {
+                    pendingDevicesTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf2').on('click', function() {
+                    pendingDevicesTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard2').on('click', function() {
+                    pendingDevicesTable.button('.buttons-copy').trigger();
+                });
+            }
+
+            function initializetemporaryDevicesTable() {
+
+                temporaryDevicesTable = $('#temporaryDevicesTable').DataTable({
+                    ajax: '/user-devices?status=temporary',
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
                     },
-                    {
-                        data: 'department'
+                    fixedHeader: true,
+                    dom: 'lfrtip',
+                    initComplete: function() {
+                        const $tableWrapper = $('#temporaryDevicesTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    {
-                        data: 'position'
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Temporary-Devices",
+                            filename: 'Temporary-Devices_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Temporary-Devices"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Temporary-Devices",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    columns: [{
+                            data: 'DT_RowIndex'
+                        },
+                        {
+                            data: 'user_name'
+                        },
+                        {
+                            data: 'airport'
+                        },
+                        {
+                            data: 'department'
+                        },
+                        {
+                            data: 'position'
+                        },
+                        {
+                            data: 'device_name'
+                        },
+                        // {
+                        //     data: 'device_fingerprint'
+                        // },
+                        {
+                            data: 'device_type'
+                        },
+                        {
+                            data: 'updated_by'
+                        },
+                        {
+                            data: 'requested_at'
+                        },
+                        {
+                            data: 'approved_at'
+                        },
+
+                        {
+                            data: 'actions',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ]
+                });
+                // Export to CSV
+                $('.exportCsv3').on('click', function() {
+                    temporaryDevicesTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel3').on('click', function() {
+                    temporaryDevicesTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf3').on('click', function() {
+                    temporaryDevicesTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard3').on('click', function() {
+                    temporaryDevicesTable.button('.buttons-copy').trigger();
+                });
+            }
+
+            function initializerejectedDevicesTable() {
+
+                rejectedDevicesTable = $('#rejectedDevicesTable').DataTable({
+                    ajax: '/user-devices?status=rejected',
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
                     },
-                    // {
-                    //     data: 'device_fingerprint'
-                    // },
-                    {
-                        data: 'device_type'
+                    fixedHeader: true,
+                    dom: 'lfrtip',
+                    initComplete: function() {
+                        const $tableWrapper = $('#rejectedDevicesTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
                     },
-                    {
-                        data: 'approved_by'
-                    },
-                    {
-                        data: 'rejected_at'
-                    },
-                    {
-                        data: 'actions',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Rejected-Devices",
+                            filename: 'Rejected-Devices_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Rejected-Devices"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Rejected-Devices",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    columns: [{
+                            data: 'DT_RowIndex'
+                        },
+                        {
+                            data: 'user_name'
+                        },
+                        {
+                            data: 'airport'
+                        },
+                        {
+                            data: 'department'
+                        },
+                        {
+                            data: 'position'
+                        },
+                        {
+                            data: 'device_name'
+                        },
+                        // {
+                        //     data: 'device_fingerprint'
+                        // },
+                        {
+                            data: 'device_type'
+                        },
+                        {
+                            data: 'approved_by'
+                        },
+                        {
+                            data: 'rejected_at'
+                        },
+                        {
+                            data: 'actions',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ]
+                });
+                $('.exportCsv4').on('click', function() {
+                    rejectedDevicesTable.button('.buttons-csv').trigger(); // Trigger CSV export
+                });
+
+                // Export to Excel
+                $('.exportExcel4').on('click', function() {
+                    rejectedDevicesTable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
+
+                // Export to PDF
+                $('.exportPdf4').on('click', function() {
+                    rejectedDevicesTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
+
+                // Trigger Copy to Clipboard
+                $('.copyToClipboard4').on('click', function() {
+                    rejectedDevicesTable.button('.buttons-copy').trigger();
+                });
+            }
+            // });
 
             $(document).on('click', '.restoreBtn', function() {
                 let id = $(this).data('id');
@@ -783,7 +1023,6 @@
                     }
                 });
             });
-
 
             $(document).on('click', '.rejectBtn', function() {
                 const id = $(this).data('id');

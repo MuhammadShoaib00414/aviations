@@ -1,12 +1,12 @@
 @if ($data['periodType'] == 'monthly')
     <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
-        <thead class="h-25px">
+        <thead class="h-20px">
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
 
                 @php
                     $days = $data['periodData'];
@@ -15,19 +15,25 @@
 
                 @foreach ($days as $day)
                     <th colspan="1" class="text-center align-middle text-nowrap px-2">
-                        {{ $day['day_name'] }}
+                        {{ \Carbon\Carbon::parse($day['date'])->format('D') }}
                     </th>
                 @endforeach
 
                 @if (!empty($types))
                     @foreach ($types as $type)
                         <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
-                            style="background-color: {{ $type->color }} !important">Total
+                            style="background-color: {{ $type->color }} !important">
                             {{ ucwords($type->title) }}
                             Days
                         </th>
                     @endforeach
                 @endif
+                @if ($data['status'] == 'approved-pending')
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
+                        style="background-color: rgb(255, 0, 0) !important">Pending Leaves
+                    </th>
+                @endif
+
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
                 </th>
@@ -51,10 +57,11 @@
             @foreach ($leavesData as $leaveData)
                 <tr>
                     <td class="text-center">{{ $count }}</td>
-                    <td>{{ $leaveData['employee_name'] }}</td>
+                    <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
+                            target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
+                    <td>{{ $leaveData['station'] }}</td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
-                    <td>{{ $leaveData['station'] }}</td>
                     @foreach ($leaveData['date_wise_leaves'] as $date => $leaveTypeId)
                         <td class="text-center">
                             @if (!is_null($leaveTypeId))
@@ -75,10 +82,10 @@
                                     }
 
                                     if ($isPending) {
-                                        $leaveColor = 'orange';
+                                        $leaveColor = 'red';
                                     }
                                 @endphp
-                                <div class="w-35px h-25px" style="background-color: {{ $leaveColor }}"></div>
+                                <div class="w-20px h-20px" style="background-color: {{ $leaveColor }}"></div>
                             @endif
                         </td>
                     @endforeach
@@ -86,7 +93,9 @@
                     @foreach ($leaveData['leave_type_stats'] as $typeId => $stats)
                         <td class="text-center">{{ $stats['used_days'] }}</td>
                     @endforeach
-
+                    @if ($data['status'] == 'approved-pending')
+                        <td class="text-center">{{ $leaveData['totalPendingLeaves'] }}</td>
+                    @endif
                     <td class="text-center">{{ $leaveData['total_remaining_days'] }}</td>
                 </tr>
                 @php $count++; @endphp
@@ -95,13 +104,13 @@
     </table>
 @elseif ($data['periodType'] == 'weekly')
     <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
-        <thead class="h-25px">
+        <thead class="h-20px">
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
 
                 @php
                     $month = $data['periodData'];
@@ -118,11 +127,16 @@
                 @if (!empty($types))
                     @foreach ($types as $type)
                         <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
-                            style="background-color: {{ $type->color }} !important">Total
+                            style="background-color: {{ $type->color }} !important">
                             {{ ucwords($type->title) }}
                             Days
                         </th>
                     @endforeach
+                @endif
+                @if ($data['status'] == 'approved-pending')
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
+                        style="background-color: rgb(255, 0, 0) !important">Pending Leaves
+                    </th>
                 @endif
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
@@ -149,10 +163,11 @@
             @foreach ($leavesData as $leaveData)
                 <tr>
                     <td class="text-center">{{ $count }}</td>
-                    <td>{{ $leaveData['employee_name'] }}</td>
+                    <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
+                            target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
+                    <td>{{ $leaveData['station'] }}</td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
-                    <td>{{ $leaveData['station'] }}</td>
 
                     @foreach ($leaveData['date_wise_leaves'] as $weekKey => $leaveTypes)
                         <td class="text-center">
@@ -161,6 +176,9 @@
                                 @php
                                     $type = $leaveTypes[0];
                                     $dates = $leaveData['weekly_details'][$weekKey][$type]['dates'] ?? [];
+                                    usort($dates, function ($a, $b) {
+                                        return strtotime($a) - strtotime($b);
+                                    });
                                     $tooltipText = !empty($dates)
                                         ? implode(
                                             ', ',
@@ -195,11 +213,11 @@
                                         }
 
                                         if ($isPending) {
-                                            $leaveColor = 'orange';
+                                            $leaveColor = 'red';
                                         }
                                     @endphp
                                     <div data-bs-toggle="tooltip" data-bs-placement="top"
-                                        data-bs-title="{{ $tooltipText }}" class="w-35px h-25px"
+                                        data-bs-title="{{ $tooltipText }}" class="w-20px h-20px"
                                         style="background-color: {{ $leaveColor }}"></div>
                                 @endif
                             @elseif (is_array($leaveTypes) && count($leaveTypes) > 1)
@@ -207,11 +225,14 @@
                                     @foreach ($leaveTypes as $type)
                                         @php
                                             $dates = $leaveData['weekly_details'][$weekKey][$type]['dates'] ?? [];
+                                            usort($dates, function ($a, $b) {
+                                                return strtotime($a) - strtotime($b);
+                                            });
                                             $tooltipText = !empty($dates)
                                                 ? implode(
                                                     ', ',
                                                     array_map(
-                                                        fn($date) => \Carbon\Carbon::parse($date)->format('d-M-y'),
+                                                        fn($date) => \Carbon\Carbon::parse($date)->format('d M'),
                                                         $dates,
                                                     ),
                                                 )
@@ -245,11 +266,11 @@
                                                 }
 
                                                 if ($isPending) {
-                                                    $leaveColor = 'orange';
+                                                    $leaveColor = 'red';
                                                 }
                                             @endphp
                                             <div data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="{{ $tooltipText }}" class="w-35px h-25px"
+                                                data-bs-title="{{ $tooltipText }}" class="w-20px h-20px"
                                                 style="background-color: {{ $leaveColor }}">
                                             </div>
                                         @endif
@@ -264,7 +285,9 @@
                     @foreach ($leaveData['leave_type_stats'] as $typeId => $stats)
                         <td class="text-center">{{ $stats['used_days'] }}</td>
                     @endforeach
-
+                    @if ($data['status'] == 'approved-pending')
+                        <td class="text-center">{{ $leaveData['totalPendingLeaves'] }}</td>
+                    @endif
                     <td class="text-center">{{ $leaveData['total_remaining_days'] }}</td>
                 </tr>
                 @php
@@ -275,13 +298,13 @@
     </table>
 @elseif ($data['periodType'] == 'yearly')
     <table class="table dataTable no-footer mt-4 tableStandard" id="LeaveTable">
-        <thead class="h-25px">
+        <thead class="h-20px">
             <tr>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Employee</th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
 
                 @php
                     $month = $data['periodData'];
@@ -297,11 +320,16 @@
                 @if (!empty($types))
                     @foreach ($types as $type)
                         <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-success"
-                            style="background-color: {{ $type->color }} !important">Total
+                            style="background-color: {{ $type->color }} !important">
                             {{ ucwords($type->title) }}
                             Days
                         </th>
                     @endforeach
+                @endif
+                @if ($data['status'] == 'approved-pending')
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
+                        style="background-color: rgb(255, 0, 0) !important">Pending Leaves
+                    </th>
                 @endif
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5 bg-orange text-light"
                     style="background-color: rgb(0, 136, 255) !important">Leave Balance
@@ -316,6 +344,7 @@
         <tbody>
             @php
                 $leavesData = $data['leavesData']['report_data'];
+                $status = $data['status'];
                 $leaveTypesArr = $data['leavesData']['leave_types'];
                 $count = 1;
             @endphp
@@ -323,10 +352,11 @@
             @foreach ($leavesData as $leaveData)
                 <tr>
                     <td class="text-center">{{ $count }}</td>
-                    <td>{{ $leaveData['employee_name'] }}</td>
+                    <td><a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leaveData['employee_id'])]) }}"
+                            target="_blank"> {{ $leaveData['employee_name'] }} </a></td>
+                    <td>{{ $leaveData['station'] }}</td>
                     <td>{{ $leaveData['department'] }}</td>
                     <td>{{ $leaveData['position'] }}</td>
-                    <td>{{ $leaveData['station'] }}</td>
 
                     @foreach ($leaveData['date_wise_leaves'] as $monthKey => $leaveTypes)
                         <td class="text-center">
@@ -356,6 +386,9 @@
                         <td class="text-center">{{ $stats['used_days'] }}</td>
                     @endforeach
 
+                    @if ($status == 'approved-pending')
+                        <td class="text-center">{{ $leaveData['totalPendingLeaves'] }}</td>
+                    @endif
                     <td class="text-center">{{ $leaveData['total_remaining_days'] }}</td>
                 </tr>
                 @php

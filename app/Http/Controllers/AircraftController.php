@@ -167,6 +167,7 @@ class AircraftController extends Controller
 
     public function applyBulkChange(Request $request)
     {
+//        dd($request->all());
         try {
 
             $ids = $request->input('ids');
@@ -174,10 +175,31 @@ class AircraftController extends Controller
             $aircraftType = $request->input('aircraft_type');
             $owner_operator_id = $request->input('owner_operator_id');
             $body_type = $request->input('body_type');
+
+            $config = $request->input('config');
+
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
+            ];
+
+            $configValues = [
+                'config_a' => null,
+                'config_c' => null,
+                'config_w' => null,
+                'config_y' => null,
+            ];
+
+
+
             $fInput = $request->input('f_input');
             $cInput = $request->input('c_input');
             $wInput = $request->input('w_input');
             $yInput = $request->input('y_input');
+
+
             $flexiConfig = $request->input('flexi_config');
 
             foreach ($ids as $id) {
@@ -203,20 +225,37 @@ class AircraftController extends Controller
                     if($body_type !=null) {
                         $aircraft->body_type = $body_type;
                     }
-                    if($fInput !=null) {
-                        $aircraft->config_a = $fInput;
+
+                    if ($config) {
+                        foreach ($config as $item) {
+                            if (isset($item['type'], $item['value']) && isset($typeMap[$item['type']])) {
+                                $field = $typeMap[$item['type']];
+                                $configValues[$field] = $item['value'];
+                            }
+                        }
+
+                        $aircraft->config_a = $configValues['config_a'];
+                        $aircraft->config_c = $configValues['config_c'];
+                        $aircraft->config_w = $configValues['config_w'];
+                        $aircraft->config_y = $configValues['config_y'];
+                    } else {
+                        if($fInput !=null) {
+                            $aircraft->config_a = $fInput;
+                        }
+
+                        if($cInput !=null) {
+                            $aircraft->config_c = $cInput;
+                        }
+                        if($wInput !=null) {
+                            $aircraft->config_w = $wInput;
+                        }
+
+                        if($yInput !=null) {
+                            $aircraft->config_y = $yInput;
+                        }
                     }
 
-                    if($cInput !=null) {
-                        $aircraft->config_c = $cInput;
-                    }
-                    if($wInput !=null) {
-                        $aircraft->config_w = $wInput;
-                    }
 
-                    if($yInput !=null) {
-                        $aircraft->config_y = $yInput;
-                    }
 
                     if($flexiConfig !=null) {
                         $aircraft->flexi_config = $flexiConfig;
@@ -782,7 +821,7 @@ class AircraftController extends Controller
                 continue;  // Skip the header row
             }
 
-            $iata =  'VS';
+            $iata =  'AC';
 
            // Replace - with empty string  N-266JB to this N266JB
             $aircraft_name = $row['A'];
@@ -850,9 +889,17 @@ class AircraftController extends Controller
             $config_y = $matchY[1] ?? 0;
 
 
+//            $aircraft_type_check = AircraftType::firstOrNew([
+//                'name' => $aircraft_type,
+//                'airline_id' => $airline_id
+//            ]);
+//
+//            $aircraft_type_check->aircraft_type_master_id = $master_aircraft->id;
+//            $aircraft_type_check->save();
 
             $aircraft_type_check = AircraftType::firstOrNew([
-                'name' => $aircraft_type
+                'name' => $aircraft_type,
+                'airline_id' => $airline_id
             ]);
 
             $aircraft_type_check->airline_id = $airline_id;
@@ -866,7 +913,10 @@ class AircraftController extends Controller
 
 
             Aircraft::updateOrCreate(
-                ['name' => $aircraft_name],
+                ['name' => $aircraft_name,
+                'airline_id' => $airline_id
+
+                ],
                 [
                     'prefix_id' => $air_prefix_reg,
                     'name' => $aircraft_name,
@@ -880,6 +930,7 @@ class AircraftController extends Controller
                     'config_c' => $config_c,
                     'config_w' => $config_w,
                     'config_y' => $config_y,
+                    'airframe_status' => 1,
 
                 ]
             );
@@ -897,6 +948,236 @@ class AircraftController extends Controller
 
     }
 
-
+//    public function storeUploadAircraft(Request $request)
+//    {
+//
+//
+//
+//        // Validate if a file is uploaded
+//        $file = $request->file('file');
+//        if (!$file) {
+//            return response()->json(['error' => 'No file uploaded'], 400);
+//        }
+//
+//        $spreadsheet = IOFactory::load($file->getPathname());
+//        $sheetData = $spreadsheet->getActiveSheet()->toArray(null, true, true, true);
+//
+////        dd($sheetData);
+//
+//
+//        $aircraft = [];
+//        foreach ($sheetData as $key => $row) {
+//            if ($key == 1) {
+//                continue;  // Skip the header row
+//            }
+//
+//            $name = $row['A'];
+//            $iata = $row['C'];
+//            $icao = $row['B'];
+//            $subfleet = $row['D'];
+//            $aircraft_class = $row['E'];
+//            $body_type =  $row['F'];
+//            $hex_code = $row['G'];
+//            $aircraft_model = $row['H'];
+//            $aircraft_technical = $row['I'];
+//            $airline = $row['L'];
+//            $cabin_type = $row['N'];
+//            $cabin_configuration = $row['O'];
+//            $engine = $row['P'];
+//            $data_registered = $row['Q'];
+//            $msn = $row['R'];
+//            $acars = $row['S'];
+//            $adsb = $row['T'];
+//            $built = $row['U'];
+//            $wtc =  $row['V'];
+//            $approach_category = $row['W'];
+//
+//
+//
+//
+//            // Get Airline ID
+//            $airline_id = Airline::where('name', 'LIKE', "%{$airline}%")->value('id');
+//
+//            // Get Subfleet ID
+//            $subfleet_id = SubFleet::where('name', 'LIKE', "%{$subfleet}%")->value('id');
+//            if (!$subfleet_id) {
+//                $subfleet_id = SubFleet::create([
+//                    'name' => $subfleet,
+//                    'airline_id' => $airline_id,
+//                ])->id;
+//            }
+//
+//            // Get Engine ID
+//            $engine_id = Engine::where('name', 'LIKE', "%{$engine}%")->value('id');
+//            if (!$engine_id) {
+//                $engine_id = Engine::create([
+//                    'name' => $engine,
+//                ])->id;
+//            }
+//
+//            // Get the first letter of the aircraft code
+//            $getFirstLetter = substr($row['A'], 0, 1);
+//            $air_prefix_reg = DB::table('aircraft_registration_prefix')
+//                ->where('prefix', $getFirstLetter)
+//                ->value('id');
+//            if (!$air_prefix_reg) {
+//                $air_prefix_reg = DB::table('aircraft_registration_prefix')->insertGetId([
+//                    'prefix' => $getFirstLetter
+//                ]);
+//            }
+//
+//            // Master Aircraft Type
+//            $master_aircraft_id = MasterAircraftType::updateOrCreate(
+//                ['iata' => $iata], // Condition to find an existing record
+//                ['icao' => $icao]  // Fields to update or insert
+//            );
+//
+//            // Aircraft Type
+//
+//            // Get Flexi Config Value
+//            $flexi_config = stripos($cabin_type, 'fix') === 0 ? 1 : 0;
+//
+//            //  Configurations
+//            preg_match('/F(\d+)/', $cabin_configuration, $matchA);
+//            preg_match('/J(\d+)/', $cabin_configuration, $matchB);
+//            preg_match('/C(\d+)/', $cabin_configuration, $matchC);
+//            preg_match('/W(\d+)/', $cabin_configuration, $matchW);
+//            preg_match('/M(\d+)/', $cabin_configuration, $matchY);
+//
+//
+//            $config_a = $matchA[1] ?? 0;
+//            $config_c = $matchB[1] ?? $matchC[1] ?? 0;
+//            $config_w = $matchW[1] ?? 0;
+//            $config_y = $matchY[1] ?? 0;
+//
+//
+//
+////            $aircraft_type = AircraftType::updateOrCreate(
+////                ['iata_name' => $iata],
+////                [
+////                    'airline_id' => $airline_id,
+////                    'aircraft_type_master_id' => $master_aircraft_id->id,
+////                    'iata_name' => $iata,
+////                    'icao' => $icao,
+////                    'sub_fleet_id' => $subfleet_id,
+////                    'flexi_config' => $flexi_config,
+////                    'config_a' => $config_a,
+////                    'config_c' => $config_c,
+////                    'config_w' => $config_w,
+////                    'config_y' => $config_y,
+////                    'type'    =>  $body_type,
+////                    'acars'   => $acars,
+////                    'adsb'    => $adsb,
+////                    'built'   => $built,
+////                    'wtc'     => $wtc,
+////                    'approach_category' => $approach_category,
+////                    'A/C Class' => $aircraft_class,
+////                    'A/C Model' => $aircraft_model,
+////                    'A/C Technical' => $aircraft_technical,
+////                    'data_registered' => $data_registered,
+////                    'cabin_configuration' => $cabin_configuration,
+////                ]
+////            );
+//
+//            $aircraft_type = AircraftType::updateOrCreate(
+//                [
+//                    'iata_name' => $iata,
+//                    'airline_id' => $airline_id
+//                ],
+//                [
+//                    'aircraft_type_master_id' => $master_aircraft_id->id,
+//                    'icao' => $icao,
+//                    'flexi_config' => $flexi_config,
+//                    'config_a' => $config_a,
+//                    'config_c' => $config_c,
+//                    'config_w' => $config_w,
+//                    'config_y' => $config_y,
+//                    'type' => $body_type,
+//                    'acars' => $acars,
+//                    'adsb' => $adsb,
+//                    'built' => $built,
+//                    'wtc' => $wtc,
+//                    'approach_category' => $approach_category,
+//                    'aircraft_class' => $aircraft_class,
+//                    'aircraft_model' => $aircraft_model,
+//                    'aircraft_technical' => $aircraft_technical,
+//                    'data_registered' => $data_registered,
+//                    'cabin_configuration' => $cabin_configuration,
+//                ]
+//            );
+//
+//
+//
+//            // Aircraft Registration
+//
+//
+//            $mvt_name = str_replace('-', '', $name);
+//
+//
+//
+//            Aircraft::updateOrCreate(
+//                ['name' => $name,
+//                'airline_id' => $airline_id
+//
+//                ], // Search condition (Use a unique field like 'name' or 'hex_code')
+//                [
+//                    'prefix_id' => $air_prefix_reg,
+//                    'name' => $name,
+//                    'iata_code' => $iata,
+//                    'icao_code' => $icao,
+//                    'airline_id' => $airline_id,
+//                    'mvt_name' => $mvt_name,
+//                    'hex_code' =>  $hex_code,
+//                    'aircraft_type_id' => $aircraft_type->id,
+//                    'engine_id' => $engine_id,
+//                    'flexi_config' => $flexi_config,
+//                    'config_a' => $config_a,
+//                    'config_c' => $config_c,
+//                    'config_w' => $config_w,
+//                    'config_y' => $config_y,
+//                    'msn'     => $msn,
+//                    'type'    =>  $body_type,
+//                    'acars'   => $acars,
+//                    'adsb'    => $adsb,
+//                    'built'   => $built,
+//                    'wtc'     => $wtc,
+//                    'approach_category' => $approach_category,
+//                    'A/C Class' => $aircraft_class,
+//                    'A/C Model' => $aircraft_model,
+//                    'A/C Technical' => $aircraft_technical,
+//                    'data_registered' => $data_registered,
+//                    'cabin_configuration' => $cabin_configuration,
+//                    'airframe_status' => 1,
+//                    'body_type' => $body_type,
+//                ]
+//            );
+//            $aircraft[] = [
+//                'name' => $name ?? '',
+//                'iata' => $iata ?? '',
+//                'icao' => $icao ?? '',
+//                'subfleet' => $subfleet ?? '',
+//                'aircraft_class' => $aircraft_class ?? '',
+//                'body_type' => $body_type ?? '',
+//                'hex_code' => $hex_code ?? '',
+//                'aircraft_model' => $aircraft_model ?? '',
+//                'aircraft_technical' => $aircraft_technical ?? '',
+//                'airline' => $airline ?? '',
+//                'cabin_type' => $cabin_type ?? '',
+//                'cabin_configuration' => $cabin_configuration ?? '',
+//                'engine' => $engine ?? '',
+//                'data_registered' => $data_registered ?? '',
+//                'msn' => $msn ?? '',
+//                'acars' => $acars ?? '',
+//                'adsb' => $adsb ?? '',
+//                'built' => $built ?? '',
+//                'wtc' => $wtc ?? '',
+//                'approach_category' => $approach_category ?? '',
+//            ];
+//        }
+//
+//        return response()->json(['data' => $aircraft]);
+//
+//
+//    }
 
 }

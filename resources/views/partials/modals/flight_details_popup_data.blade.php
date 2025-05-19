@@ -12,22 +12,22 @@
                                             href="#" id="flight-number">
                                             {{ $flight_details['flight']['flight_info'] }}
                                         </a>
-                                        <p class="text-danger mb-0 fw-bold ms-2">
+                                        <p class="text-danger mb-0 fw-bold ms-2 mt-n2">
                                             {{ $flight_details['flight']['call_sign'] }}
                                         </p>
                                     </div>
-                                    <a style="padding-left:7px;font-size: 13px;margin-top:0.4rem" href="#" id="aircraft-reg">
-                                        {{ $flight_details['aircraft']['name'] }} ({{ $flight_details['aircraftType']['icao'] }})
-
+                                    <a style="padding-left:7px;font-size: 13px;margin-top:0.4rem" href="#"
+                                        id="aircraft-reg">
+                                        {{ $flight_details['aircraft_aircraft_gate'] }}
                                     </a>
                                 </div>
                             </td>
                             <td style="text-align: end;">
-                                <div class="mt-n4">
+                                <div class="mt-n4 me-n6">
                                     <a class="flightCommBtn popupHbtn mx-1" target="_blank"
                                         href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($flight_details['flight_datetime'])->format('d-M-Y') . '&flight_id=' . $flight_details['id'] . '&tab=' . $tab) }}"
                                         style="color:black;padding:5px;border-radius:3px;background-color: lightgrey;font-size: 0.8rem;margin-left:45px">
-                                        <i class="fa-solid fa-plane-up" style="color: black"></i> Flight Comms
+                                       Flight Comms
                                     </a>
                                     <a class="popupHbtn" target="_blank" href="#"
                                         style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
@@ -38,20 +38,24 @@
                                         style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
                                         Flight Aware
                                     </a>
-                                    <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
+                                    {{-- <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
 
-                                    <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a>
+                                    <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a> --}}
 
-                                    <a href="javascript:void(0);" class="flightDataApiResponses"
+
+                                </div>
+                            </td>
+                            <td class="d-flex justify-content-end align-items-end pe-2">
+                                <div class="d-flex justify-content-end align-items-center flex-column">
+                                    <button type="button"
+                                        class="close w-20px h-20px d-flex justify-content-center align-items-center rounded-circle deleteBtn mt-1"
+                                        data-bs-dismiss="modal" aria-label="Close">
+                                        <span class="fs-2 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                    <a href="javascript:void(0);" class="flightDataApiResponses h-15px"
                                         data-id="{{ $flight_details['id'] }}"><i class="fa fa-eye" style="color:#032E66"
                                             aria-hidden="true"></i></a>
                                 </div>
-                            </td>
-                            <td class="d-flex justify-content-end">
-                                <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                    data-bs-dismiss="modal" aria-label="Close">
-                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                </button>
                             </td>
                         </tr>
                     </tbody>
@@ -61,10 +65,12 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-1 pe-0 w-60px">
-                    <h3 id="m_dep_airport" style="font-weight: revert;">
+                    <h3 id="m_dep_airport" style="font-weight: revert;" class="my-0">
                         {{ $flight_details['departure_airport']['iata_code'] }}</h3>
-                    <p class="text-danger mb-0 fw-bold">
+                    <p class="text-danger mb-0 fw-bold mt-n1">
                         {{ $flight_details['departure_airport']['icao_code'] }}</p>
+                    <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>UTC -4:00</I></p>
+
                 </div>
                 <div class="col p-0">
                     <div class="ata d-flex justify-content-between">
@@ -74,10 +80,10 @@
                                     $flight_details['flight']['std']['time'] != '--')
                                 <span
                                     style="color: black; font-size: 10px">{{ $flight_details['flight']['std']['time'] }}</span>
-                                <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['std']['date'] }}</span>
+                                <span class="text-dark fw-lighter">{{ $flight_details['flight']['std']['date'] }}</span>
                             @endif
                         </div>
+                        <p class="text-danger fw-lighter mb-0 fs-9"><I>(All times shown are UTC)</I></p>
                         <div class="fw-bolder me-6 pe-6" style="font-size:10px;color:black" id="sta-heading">STA
                             @if (isset($flight_details['flight']['sta']['time']) and
                                     !empty($flight_details['flight']['sta']['time']) and
@@ -85,7 +91,7 @@
                                 <span
                                     style="color: black; font-size: 10px">{{ $flight_details['flight']['sta']['time'] }}</span>
                                 <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['sta']['date'] }}</span>
+                                    class="text-dark fw-lighter">{{ $flight_details['flight']['sta']['date'] }}</span>
                             @endif
                         </div>
                     </div>
@@ -93,29 +99,31 @@
                     <img src="{{ asset('assets/media/1.png') }}" alt=""
                         style="width: 4%;height: auto;margin-top:-16px">
                     <div class="ata d-flex justify-content-between" style="margin-top: -15px">
-                        <div class="fw-bolder" style="font-size:10px;color:black" id="bottom-departure">
-                            @if (isset($flight_details['flight']['atd']['time']) and
-                                    !empty($flight_details['flight']['atd']['time']) and
-                                    $flight_details['flight']['atd']['time'] != '--')
-                                ATD <span
-                                    style="color: black; font-size: 10px">{{ $flight_details['flight']['atd']['time'] }}</span>
-                                <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['atd']['date'] }}</span>
-                            @elseif(isset($flight_details['flight']['etd']['time']) and
-                                    !empty($flight_details['flight']['etd']['time']) and
-                                    $flight_details['flight']['etd']['time'] != '--')
-                                ETD <span
-                                    style="color: black; font-size: 10px">{{ $flight_details['flight']['etd']['time'] }}</span>
-                                <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['etd']['date'] }}</span>
-                            @elseif(isset($flight_details['flight']['ptd']['time']) and
-                                    !empty($flight_details['flight']['ptd']['time']) and
-                                    $flight_details['flight']['ptd']['time'] != '--')
-                                PTD <span
-                                    style="color: black; font-size: 10px">{{ $flight_details['flight']['ptd']['time'] }}</span>
-                                <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['ptd']['date'] }}</span>
-                            @endif
+                        <div class="d-flex flex-column">
+                            <div class="fw-bolder" style="font-size:10px;color:black" id="bottom-departure">
+                                @if (isset($flight_details['flight']['atd']['time']) and
+                                        !empty($flight_details['flight']['atd']['time']) and
+                                        $flight_details['flight']['atd']['time'] != '--')
+                                    ATD <span
+                                        style="color: black; font-size: 10px">{{ $flight_details['flight']['atd']['time'] }}</span>
+                                    <span
+                                        class="text-dark fw-lighter">{{ $flight_details['flight']['atd']['date'] }}</span>
+                                @elseif(isset($flight_details['flight']['etd']['time']) and
+                                        !empty($flight_details['flight']['etd']['time']) and
+                                        $flight_details['flight']['etd']['time'] != '--')
+                                    ETD <span
+                                        style="color: black; font-size: 10px">{{ $flight_details['flight']['etd']['time'] }}</span>
+                                    <span
+                                        class="text-dark fw-lighter">{{ $flight_details['flight']['etd']['date'] }}</span>
+                                @elseif(isset($flight_details['flight']['ptd']['time']) and
+                                        !empty($flight_details['flight']['ptd']['time']) and
+                                        $flight_details['flight']['ptd']['time'] != '--')
+                                    PTD <span
+                                        style="color: black; font-size: 10px">{{ $flight_details['flight']['ptd']['time'] }}</span>
+                                    <span
+                                        class="text-dark fw-lighter">{{ $flight_details['flight']['ptd']['date'] }}</span>
+                                @endif
+                            </div>
                         </div>
                         <div class="fw-bolder me-6 pe-6" style="font-size:10px;color:black" id="bottom-arrival">
                             @if (isset($flight_details['flight']['ata']['time']) and
@@ -124,32 +132,33 @@
                                 ATA <span
                                     style="color: black; font-size: 10px">{{ $flight_details['flight']['ata']['time'] }}</span>
                                 <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['ata']['date'] }}</span>
+                                    class="text-dark fw-lighter">{{ $flight_details['flight']['ata']['date'] }}</span>
                             @elseif(isset($flight_details['flight']['eta']['time']) and
                                     !empty($flight_details['flight']['eta']['time']) and
                                     $flight_details['flight']['eta']['time'] != '--')
                                 ETA <span
                                     style="color: black; font-size: 10px">{{ $flight_details['flight']['eta']['time'] }}</span>
                                 <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['eta']['date'] }}</span>
+                                    class="text-dark fw-lighter">{{ $flight_details['flight']['eta']['date'] }}</span>
                             @elseif(isset($flight_details['flight']['pta']['time']) and
                                     !empty($flight_details['flight']['pta']['time']) and
                                     $flight_details['flight']['pta']['time'] != '--')
                                 PTA <span
                                     style="color: black; font-size: 10px">{{ $flight_details['flight']['pta']['time'] }}</span>
                                 <span
-                                    style="font-weight: lighter; color: #000">{{ $flight_details['flight']['pta']['date'] }}</span>
+                                    class="text-dark fw-lighter">{{ $flight_details['flight']['pta']['date'] }}</span>
                             @endif
                         </div>
                     </div>
                 </div>
                 <div class="col-md-1 pe-2 ps-0 w-55px">
                     <div class="d-flex flex-column ps-1">
-                        <h3 id="m_arrv_airport" style="float: right;font-weight: revert;">
+                        <h3 id="m_arrv_airport" style="float: right;font-weight: revert;" class="my-0">
                             {{ $flight_details['arrival_airport']['iata_code'] }}</h3>
-                        <p class="text-danger mb-0 fw-bold ps-1">
+                        <p class="text-danger mb-0 fw-bold mt-n1">
                             {{ $flight_details['arrival_airport']['icao_code'] }}
                         </p>
+                          <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>UTC -2:00</I></p>
                     </div>
                 </div>
             </div>
@@ -168,7 +177,7 @@
                         <p class="text-danger mb-0 fw-bold">{{ $flight_details['flight']['note_2'] }}</p>
                     @endif
                 </div>
-                <div class="col-md-4 pe-2 cityInfo" style="text-align:end">
+                <div class="col-md-4 pe-4 cityInfo" style="text-align:end">
                     <div class="city" style="font-weight: 900;color:black" id="arrv-city-country">
                         {{ $flight_details['arrival_airport']['city'] }},
                         {{ $flight_details['arrival_airport']['country']['name'] }}</div>
@@ -185,7 +194,7 @@
             </div>
             <ul class="nav nav-tabs nav-line-tabs mb-0 fs-6 popupNav w-100 px-0 pt-1" id="popupNav_id"
                 role="tablist">
-                <li class="nav-item" role="presentation">
+                <li class="nav-item ms-0" role="presentation">
                     <a class="nav-link active" data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                         role="tab">FLT</a>
                 </li>
@@ -273,11 +282,13 @@
                                 id="flight-details-table">
                                 <tbody>
                                     <tr>
-                                        <th colspan="4" class="table-heading border-3 border-white border-end">
+                                        <th colspan="4"
+                                            class="table-heading border-3 border-white border-end border-start-0">
                                             FLIGHT DETAILS</th>
                                     </tr>
                                     <tr>
-                                        <th colspan="2" class="table-heading border-3 border-white border-end">
+                                        <th colspan="2"
+                                            class="table-heading border-3 border-white border-end border-start-0">
                                             DEPARTURE</th>
                                         <th colspan="2" class="table-heading">ARRIVAL</th>
                                     </tr>
@@ -547,6 +558,8 @@
                                             <td class="y-row text-start ps-2" style="width: 25%;">S</td>
                                         @elseif($flight_details['flight']['capacity_w'] != null)
                                             <td class="y-row text-start ps-2" style="width: 25%;">W</td>
+                                        @elseif($flight_details['flight']['capacity_r'] != null)
+                                            <td class="y-row text-start ps-2 pax-ldm-capacity-r">R</td>
                                         @else
                                             <td class="y-row text-start ps-2" style="width: 25%;"></td>
                                         @endif
@@ -795,6 +808,8 @@
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w">W</td>
                                         @elseif($flight_details['flight']['capacity_s'] != null)
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w">S</td>
+                                        @elseif($flight_details['flight']['capacity_r'] != null)
+                                            <td class="y-row text-start ps-2 pax-ldm-capacity-r">R</td>
                                         @else
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w"></td>
                                         @endif
@@ -1047,7 +1062,7 @@
                             <table class="table-responsive"style="width: 24%;">
                                 <tbody>
                                     <tr>
-                                        <th colspan="1" class="table-heading"></th>
+                                        <th colspan="1" class="table-heading fw-bold text-start ps-3">PAYLOAD</th>
                                         <th colspan="2" class="table-heading">CARGO PCs/WT</th>
                                     </tr>
                                     <tr>
@@ -1341,13 +1356,13 @@
                             <table class="table-responsive" style="width: 11%;margin-bottom:17px;">
                                 <tbody>
                                     <tr>
-                                        <th colspan="2" class="table-heading">FUEL INFO</th>
+                                        <th colspan="2" class="table-heading fw-bold text-start ps-3">OPS INFO</th>
                                     </tr>
                                 </tbody>
                                 <table class="table-responsive fuel-table" style="width: 11%;">
                                     <tbody>
                                         <tr>
-                                            <th colspan="2" class="table-heading">BLOCK</th>
+                                            <th colspan="2" class="table-heading">BLOCK FUEL</th>
                                         </tr>
                                         <tr>
                                             @php
@@ -1372,7 +1387,7 @@
                                 <table class="table-responsive" style="width: 11%;margin-left: -5px;">
                                     <tbody>
                                         <tr>
-                                            <th colspan="2" class="table-heading">TAXI </th>
+                                            <th colspan="2" class="table-heading">TAXI FUEL</th>
                                         </tr>
                                         <tr>
                                             <td class="g-row">{{ $flight_details['flight']['trcs']['taxi'] }}</td>
@@ -1382,7 +1397,7 @@
                                 <table class="table-responsive" style="width: 13.5%;margin-left: -5px;">
                                     <tbody>
                                         <tr>
-                                            <th colspan="2" class="table-heading">TAKE-OFF FUEL</th>
+                                            <th colspan="2" class="table-heading">T/OFF FUEL</th>
                                         </tr>
                                         <tr>
                                             <td class="g-row">{{ $flight_details['flight']['trcs']['tof_fuel'] }}
@@ -1442,20 +1457,23 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                                <table class="table-responsive" style="width: 11%;">
-                                    <tbody>
-                                        <tr>
-                                            <th colspan="2" class="table-heading">ROUTE</th>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                                <table class="table-responsive" style="width: 88%;border:0px !important">
-                                    <tbody>
-                                        <tr>
-                                            <th colspan="8" class="table-heading text-danger">ROUTE</th>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                @if(!empty($flight_details['flight']['route']))
+                                    <table class="table-responsive" style="width: 11%;">
+                                        <tbody>
+                                            <tr>
+                                                <th colspan="2" class="table-heading fw-bold text-start ps-3">ROUTE
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="table-responsive" style="width: 88%;border:0px !important">
+                                        <tbody>
+                                            <tr>
+                                                <th colspan="8" class="table-heading"><span class="text-danger">{{ $flight_details['departure_airport']['icao_code'] }} > {{$flight_details['flight']['route']}} > {{ $flight_details['arrival_airport']['icao_code'] }}</span></th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                @endif
                                 <div class="clearfix"></div>
                         </div>
                     </div>

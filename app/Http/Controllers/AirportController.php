@@ -160,20 +160,20 @@ class AirportController extends Controller
 
                     $actions .= '<div class="btn-group btn-group-sm" role="group">';
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn text-nowrap editAirportBtn w-45px">Edit</button>';
+                        $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn h-25px text-nowrap editAirportBtn w-65px">Edit</button>';
                     }
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="blueBtn text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
+                        $actions .= '<button type="button" class="blueBtn h-25px text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Create')) {
-                        $actions .= '<button type="button" class="greenBtn text-nowrap licenseApprovalBtn"
+                        $actions .= '<button type="button" class="greenBtn h-25px text-nowrap licenseApprovalBtn"
                                      data-id="' . $row->id . '"
                                      data-iata="' . $row->iata_code . '">Licenses Approvals</button>';
                     }
 
                     if (auth()->user()->can('Hanling Airport Delete')) {
-                        $actions .= '<button type="button" class="deleteBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
+                        $actions .= '<button type="button" class="removeBtn h-25px removeHandlingAirport btn-disable text-nowrap rounded-end w-65px" data-url="' . route('admin.airport.remove_handling') . '" data-id="' . $row->id . '">Remove</button>';
                     }
 
                     // End the button group
@@ -190,7 +190,8 @@ class AirportController extends Controller
                 ->make();
         }
 
-        $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
+        // $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
+        $airports = Airport::where('handling_airport', 1)->get();
 
         return view('pages.apps.airport.index', compact('airports'));
     }
@@ -214,7 +215,7 @@ class AirportController extends Controller
                     $name = !empty($row->name) ? $row->name : '--';
 
                     $name = $iata . $icao . $name;
-//                    $name =  $icao. $iata . $name;
+                    //                    $name =  $icao. $iata . $name;
 
                     return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;" target="_blank">' . $name . '</a>';
                 })
@@ -228,7 +229,6 @@ class AirportController extends Controller
                             $airline = $row;
                             $airportTerminals = $h_airport->airportTerminals;
                             $handling_airports[] = view('pages.apps.airport.partials.airport_terminals_checkboxes', compact('h_airport', 'airportTerminals', 'airline'))->render();
-
                         } else {
                             $hAirports = $row->airlineHandlingAirports;
 
@@ -385,7 +385,6 @@ class AirportController extends Controller
                 ->rawColumns(['sel', 'name', 'city', 'timezone', 'country', 'actions'])
                 ->make(true);
         }
-
     }
 
     public function editAirportForm($id)
@@ -449,6 +448,7 @@ class AirportController extends Controller
                     'email_hub' => $request->email_hub ? 1 : NULL,
                     'stop_emails' => $request->stop_emails ? 1 : NULL,
                 ]);
+                // dd($request->old_terminals, $request->new_terminals);
 
                 if (isset($request->old_terminals) && count($request->old_terminals) > 0) {
                     $old_terminal_ids = [];
@@ -464,6 +464,17 @@ class AirportController extends Controller
                     }
                     $existing_at_ids = AirportTerminal::where('airport_id', $request->id)->pluck('id')->toArray();
                     AirportTerminal::whereIn('id', array_diff($existing_at_ids, $old_terminal_ids))->delete();
+                }
+                if (isset($request->new_terminals) && count($request->new_terminals) > 0) {
+                    foreach ($request->new_terminals as $key => $terminal) {
+                        if (!empty($terminal)) {
+                            AirportTerminal::create([
+                                'airport_id' => $request->id,
+                                'terminal_name' => 'T-' . $terminal,
+                                'created_by_id' => Auth::user()->id ?? 0,
+                            ]);
+                        }
+                    }
                 }
 
                 if (isset($request->terminals) && count($request->terminals) > 0) {
@@ -484,12 +495,12 @@ class AirportController extends Controller
                 //     'success' => true,
                 //     'flasher' =>Flasher::render(),
                 // ]);
-//                Flasher::addSuccess('Airport update successfully!');
-////                $msg = "Airport update successfully.";
-//                $reply = 1;
+                //                Flasher::addSuccess('Airport update successfully!');
+                ////                $msg = "Airport update successfully.";
+                //                $reply = 1;
             } else {
-                Flasher::addError('No airport found!');
-//                $msg = "No airport found.";
+                Flasher::addError('No Airport found');
+                //                $msg = "No airport found.";
             }
 
             DB::commit();
@@ -505,7 +516,7 @@ class AirportController extends Controller
                 'flasher' => Flasher::render(),
                 'error' => true,
             ]);
-//            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            //            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
@@ -516,14 +527,14 @@ class AirportController extends Controller
                 'flasher' => Flasher::render(),
                 'success' => true,
             ]);
-//            return ajax_form_response($data, true, $msg);
+            //            return ajax_form_response($data, true, $msg);
         } else {
             DB::rollback();
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
             ]);
-//            return ajax_form_response($msg, false, 'error_exception');
+            //            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -599,21 +610,18 @@ class AirportController extends Controller
                     }
                 }
 
-                Flasher::addSuccess('Airport added successfully!');
+                Flasher::addSuccess('Airport Added');
 
                 $reply = 1;
             } else {
-                Flasher::addError('Airport not added!');
-
+                Flasher::addError('Airport not added');
             }
-
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
             ]);
-
         }
 
         if ($reply == 1) {
@@ -652,18 +660,17 @@ class AirportController extends Controller
             $airport = Airport::where('id', $request->id)->first();
             if (!empty($airport)) {
                 $airport->delete();
-                Flasher::addSuccess('Airport delete successfully!');
-//                $msg = "Airport delete successfully.";
+                Flasher::addSuccess('Airport delete');
+                //                $msg = "Airport delete successfully.";
                 $reply = 1;
             }
-
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
             ]);
-//            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            //            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
@@ -672,14 +679,14 @@ class AirportController extends Controller
                 'flasher' => Flasher::render(),
                 'success' => true,
             ]);
-//            return ajax_form_response($data, true, $msg);
+            //            return ajax_form_response($data, true, $msg);
         } else {
             DB::rollback();
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
             ]);
-//            return ajax_form_response($msg, false, 'error_exception');
+            //            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -704,7 +711,6 @@ class AirportController extends Controller
             Airport::whereIn('id', $request->airport_ids)->delete();
             $msg = "Airports deleted successfully.";
             $reply = 1;
-
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -739,10 +745,10 @@ class AirportController extends Controller
         try {
             Airport::where('id', $request->id)->update(['handling_airport' => 0]);
             $reply = 1;
-            Flasher::addSuccess('Airport remove from handling airports!');
+            Flasher::addSuccess('Airport remove from handling airports');
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('An error occur!');
+            Flasher::addError('An error occur');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
@@ -757,7 +763,7 @@ class AirportController extends Controller
             ]);
         } else {
             DB::rollback();
-            Flasher::addError('An error occur!');
+            Flasher::addError('An error occur');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
@@ -807,10 +813,10 @@ class AirportController extends Controller
                 }
             }
             $reply = 1;
-            Flasher::addSuccess('Airport terminals added!');
+            Flasher::addSuccess('Airport terminals added');
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('Flight number not creat!');
+            Flasher::addError('Flight number not create');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
@@ -823,10 +829,9 @@ class AirportController extends Controller
                 'flasher' => Flasher::render(),
                 'success' => true,
             ]);
-
         } else {
             DB::rollback();
-            Flasher::addError('Flight number not creat!');
+            Flasher::addError('Flight number not create');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'error' => true,
@@ -915,19 +920,17 @@ class AirportController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
-            $instance = AircraftType::where('airline_id', $id)->
-            orderBy('id', 'DESC')->get();
+            $instance = AircraftType::where('airline_id', $id)->orderBy('id', 'DESC')->get();
 
             $symbols = getCabinSymbolsByAirline($id);
-            $symbolMap = [
-                'F' => 'config_a',
-                'J' => 'config_c',
-                'C' => 'config_c',
-                'J/C' => 'config_c',
-                'W' => 'config_w',
-                'Y' => 'config_y',
-                'M' => 'config_y',
+
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
             ];
+
 
 
             $dataTables = DataTables::of($instance)
@@ -948,7 +951,7 @@ class AirportController extends Controller
                     $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
                     $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
 
-                    return $icao . '
+                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>
                     <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
                         <i class="fas fa-plane-departure text-success"></i>
                     </a>
@@ -1005,31 +1008,24 @@ class AirportController extends Controller
             if (empty($symbols)) {
                 $dataTables->addColumn('config_placeholder', fn() => '-');
             } else {
-                foreach ($symbols as $symbol) {
-                    $columnKey = 'config_' . $symbol;
+                foreach ($symbols as $item) {
+                    $type = $item['type'];
+                    $columnKey = $typeMap[$type] ?? null;
 
-                    $dataTables->addColumn($columnKey, function ($row) use ($symbol, $symbolMap) {
-//                        dd($symbol, $symbolMap);
-
-                        $mapKey = $symbolMap[$symbol] ?? null;
-//
-
-
-                        // Access the attribute directly using getAttribute method
-                        return $mapKey && isset($row->$mapKey) ? $row->getAttribute($mapKey) : '-';
-
-                    });
+                    if ($columnKey) {
+                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                            return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+                        });
+                    }
                 }
             }
+
 
 
             return $dataTables
                 ->rawColumns(['icao', 'body_type', 'action'])
                 ->make(true);
-
-
         }
-
     }
 
     public function subFleet(Request $request, $id)
@@ -1040,7 +1036,16 @@ class AirportController extends Controller
             $instance = AircraftType::where('airline_id', $id)
                 ->where('sub_fleet_id', '!=', null)->with('sub_fleet')->get();
 
-            return DataTables::of($instance)
+            $symbols = getCabinSymbolsByAirline($id);
+
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
+            ];
+
+            $dataTables =   DataTables::of($instance)
                 ->addIndexColumn()
                 ->editColumn('name', function ($row) {
                     return $row->name ?: '--';
@@ -1056,7 +1061,6 @@ class AirportController extends Controller
 
                     if (!empty($row->sub_fleet)) {
                         $sub_fleet = $row->sub_fleet->name;
-
                     }
                     return $sub_fleet;
                 })
@@ -1080,13 +1084,28 @@ class AirportController extends Controller
                     <button type="button" class="deleteBtn">Delete</button>
                 </div>
             </td>';
+                });
 
-                })
-                ->rawColumns(['id', 'actions'])
-                ->make();
+            if (empty($symbols)) {
+                $dataTables->addColumn('config_placeholder', fn() => '-');
+            } else {
+                foreach ($symbols as $item) {
+                    $type = $item['type'];
+                    $columnKey = $typeMap[$type] ?? null;
 
+                    if ($columnKey) {
+                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                            return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
+                        });
+                    }
+                }
+            }
+
+
+            return $dataTables
+                ->rawColumns(['id', 'action'])
+                ->make(true);
         }
-
     }
 
     public function aircraftRegistration(Request $request, $id)
@@ -1097,22 +1116,38 @@ class AirportController extends Controller
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
                 ->with(['airline:id,name,iata,icao', 'aircraft_type.sub_fleet', 'engine:id,name'])
-                ->select('id', 'name', 'airline_id', 'aircraft_type_id', 'engine_id', 'mvt_name',
-                    'hex_code', 'delivery_date', 'line_number', 'first_flight', 'msn',
-                    'config_a', 'config_c', 'config_w', 'config_y', 'flexi_config', 'airframe_status',
-                    'body_type', 'email_recipients', 'stop_emails')
+                ->select(
+                    'id',
+                    'name',
+                    'airline_id',
+                    'aircraft_type_id',
+                    'engine_id',
+                    'mvt_name',
+                    'hex_code',
+                    'delivery_date',
+                    'line_number',
+                    'first_flight',
+                    'msn',
+                    'config_a',
+                    'config_c',
+                    'config_w',
+                    'config_y',
+                    'flexi_config',
+                    'airframe_status',
+                    'body_type',
+                    'email_recipients',
+                    'stop_emails'
+                )
                 ->whereNull('type')
                 ->get();
 
             $symbols = getCabinSymbolsByAirline($id);
-            $symbolMap = [
-                'F' => 'config_a',
-                'J' => 'config_c',
-                'C' => 'config_c',
-                'J/C' => 'config_c',
-                'W' => 'config_w',
-                'Y' => 'config_y',
-                'M' => 'config_y',
+
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
             ];
 
             $dataTables = DataTables::of($instance)
@@ -1144,14 +1179,14 @@ class AirportController extends Controller
                     $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
                     $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
 
-                    return $icao . '
-                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-                            <i class="fas fa-plane-departure text-success"></i>
-                        </a>
-                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
-                            <i class="fas fa-tachometer-alt text-primary"></i>
-                        </a>
-                    ';
+                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>
+                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                        <i class="fas fa-plane-departure text-success"></i>
+                    </a>
+                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                        <i class="fas fa-tachometer-alt text-primary"></i>
+                    </a>
+                ';
                 })
                 ->addColumn('type_subfleet', function ($row) {
                     return $row->aircraft_type && $row->aircraft_type->sub_fleet
@@ -1174,22 +1209,24 @@ class AirportController extends Controller
                     return $row->body_type ? $row->body_type : '';
                 });
 
-                if (empty($symbols)) {
-                    $dataTables->addColumn('config_placeholder', fn() => '-');
-                } else {
-                    foreach ($symbols as $symbol) {
-                        $columnKey = 'config_' . $symbol;
-                        $dataTables->addColumn($columnKey, function ($row) use ($symbol, $symbolMap) {
-                            $mapKey = $symbolMap[$symbol] ?? null;
-                            return $mapKey && isset($row->$mapKey) ? $row->getAttribute($mapKey) : '-';
+            if (empty($symbols)) {
+                $dataTables->addColumn('config_placeholder', fn() => '-');
+            } else {
+                foreach ($symbols as $item) {
+                    $type = $item['type'];
+                    $columnKey = $typeMap[$type] ?? null;
+
+                    if ($columnKey) {
+                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                            return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
                         });
                     }
                 }
+            }
 
             return $dataTables
                 ->rawColumns(['id', 'aircraft_name', 'icao', 'actions'])
                 ->make();
-
         }
     }
 
@@ -1200,18 +1237,15 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
-                ->with('aircraft_type.sub_fleet', 'engine')->
-                where('type', 'operator')->get();
+                ->with('aircraft_type.sub_fleet', 'engine')->where('type', 'operator')->get();
 
             $symbols = getCabinSymbolsByAirline($id);
-            $symbolMap = [
-                'F' => 'config_a',
-                'J' => 'config_c',
-                'C' => 'config_c',
-                'J/C' => 'config_c',
-                'W' => 'config_w',
-                'Y' => 'config_y',
-                'M' => 'config_y',
+            //            dd($symbols);
+            $typeMap = [
+                'First class' => 'config_a',
+                'Business class' => 'config_c',
+                'Premium economy' => 'config_w',
+                'Economy class' => 'config_y',
             ];
 
             $dataTables =  DataTables::of($instance)
@@ -1262,23 +1296,25 @@ class AirportController extends Controller
                     return $row->engine ? $row->engine->name : '';
                 });
 
-                if (empty($symbols)) {
-                    $dataTables->addColumn('config_placeholder', fn() => '-');
-                } else {
-                    foreach ($symbols as $symbol) {
-                        $columnKey = 'config_' . $symbol;
-                        $dataTables->addColumn($columnKey, function ($row) use ($symbol, $symbolMap) {
-                            $mapKey = $symbolMap[$symbol] ?? null;
-                            return $mapKey && isset($row->$mapKey) ? $row->getAttribute($mapKey) : '-';
+            if (empty($symbols)) {
+                $dataTables->addColumn('config_placeholder', fn() => '-');
+            } else {
+                foreach ($symbols as $item) {
+                    $type = $item['type'];
+                    $columnKey = $typeMap[$type] ?? null;
+
+                    if ($columnKey) {
+                        $dataTables->addColumn($columnKey, function ($row) use ($columnKey) {
+                            return isset($row->$columnKey) ? $row->getAttribute($columnKey) : '-';
                         });
                     }
                 }
+            }
 
 
-                return $dataTables
+            return $dataTables
                 ->rawColumns(['id', 'aircraft_name', 'actions'])
                 ->make();
-
         }
     }
 
@@ -1420,6 +1456,4 @@ class AirportController extends Controller
             return response()->json(null);
         }
     }
-
-
 }

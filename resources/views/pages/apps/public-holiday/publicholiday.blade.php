@@ -162,17 +162,17 @@
                         <td class="text-center">
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 @can('Departments Public Holiday Edit')
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                    <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
                                 @endcan
                                 @can('Departments Public Holiday Delete')
-                                    {{-- <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
+                                    {{-- <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
                                         data-bs-target="#confirmDelete{{ $data->id }}">Delete</button> --}}
                                     <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" method="POST"
                                         onsubmit="return confirm('Are you sure you want to delete public holiday \'{{ $data->name }}\'?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="deleteBtn rounded-end">Delete</button>
+                                        <button type="submit" class="deleteBtn w-45px rounded-end">Delete</button>
                                     </form>
                                 @endcan
                             </div>
@@ -193,7 +193,7 @@
                                             height="35px">
                                         Confirm Delete
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
@@ -228,7 +228,7 @@
                                             height="35px">
                                         Edit Holiday
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
@@ -301,7 +301,7 @@
                                         </div>
                                         <div class="modal-footer px-0">
                                             <button type="submit"
-                                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                                class="submitButton me-0 h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                                                 Changes<i class="fa-save fa-solid"></i></button>
                                         </div>
                                     </form>
@@ -326,7 +326,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Holiday
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>

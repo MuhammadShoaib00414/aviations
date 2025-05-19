@@ -35,6 +35,9 @@
         .toggleTable table {
             background-color: white
         }
+        #userTable_wrapper .dataTables_length {
+        padding-right: 2.15rem !important;
+    }
     </style>
 
 
@@ -98,7 +101,7 @@
             </div>
             <div class="card-footer p-3">
                 <div class="row">
-                    <div class="col-12 mt-1 px-1 d-flex justify-content-end pe-lg-6">
+                    <div class="col-12 mt-1 px-1 d-flex justify-content-end pe-lg-7">
                         <a href="{{ route('admin-list') }}">
                             <button type="button"
                                 class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
@@ -119,8 +122,8 @@
 
     <div class="row mt-2">
         <div class="col-12 mt-1">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+            <div class="d-flex justify-content-end exportBtns pe-lg-9">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
@@ -188,10 +191,10 @@
                                 {{ $employee->last_name }}
                             </a>
                         </td>
-                        <td class="align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
+                        <td class="align-middle text-nowrap px-5">{{ $employee->email }}</td>
                         <td class="align-middle text-nowrap px-5">
                             @php
-                                $airport_name = DB::table('airports')
+                                $airport_name = DB::table('airports')->select('iata_code')
                                     ->where('id', $employee->user?->airport_id)
                                     ->first();
                                 if ($airport_name) {

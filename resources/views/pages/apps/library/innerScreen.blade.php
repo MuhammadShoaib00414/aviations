@@ -57,8 +57,8 @@
                 </div>
                 <div class="data-table table-responsive align-middle mt-1">
                     <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_filter">
-                        <thead class="text-center">
-                            <tr class="align-middle">
+                        <thead class="text-center h-25px">
+                            <tr class="align-middle h-20px">
                                 <th rowspan="2" class="px-5">No</th>
                                 <th rowspan="2" class="px-5">Library</th>
                                 <th rowspan="2" class="px-5">Station</th>
@@ -91,6 +91,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_read_and_sign_library_filter').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -197,7 +204,7 @@
 
 
                 order: [
-                    [1, 'asc']
+                    [8, 'desc']
                 ],
                 rowCallback: function(row, data, index) {
                     // Indexing starts from 1, so we add 1 to the index for correct numbering

@@ -14,6 +14,7 @@
         "php": "^8.0.2",
         "ext-zip": "*",
         "barryvdh/laravel-dompdf": "^3.1",
+        "darkaonline/l5-swagger": "*",
         "diglactic/laravel-breadcrumbs": "^8.1",
         "google/apiclient": "^2.18",
         "guzzlehttp/guzzle": "^7.9",

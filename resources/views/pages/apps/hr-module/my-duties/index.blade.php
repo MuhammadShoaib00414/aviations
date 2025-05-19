@@ -32,7 +32,7 @@
             </div>
             <div class="col-sm-6 mt-1">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary w-95px btn-sm" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
@@ -66,7 +66,7 @@
     </form>
     <div class="table-responsive">
         <table id="myDutyTable" class="table mt-4 tableStandard">
-            <thead class="text-center h-25px">
+            <thead class="text-center h-20px">
             <tr>
                 <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
                 <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
@@ -314,7 +314,7 @@
                             serviceName
                         </div>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

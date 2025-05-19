@@ -3,13 +3,16 @@
         #emailGroupsTable_filter {
             display: none;
         }
-        #kt_table_read_and_sign_library_staff .bg-whitee{
+
+        #kt_table_read_and_sign_library_staff .bg-whitee {
             background-color: white !important
         }
-        #kt_table_read_and_sign_library_staff .bg-successs{
+
+        #kt_table_read_and_sign_library_staff .bg-successs {
             background-color: rgb(1 155 129 / 21%) !important
         }
-        #kt_table_read_and_sign_library_staff .bg-dangerr{
+
+        #kt_table_read_and_sign_library_staff .bg-dangerr {
             background-color: rgba(255, 0, 0, 0.053) !important
         }
     </style>
@@ -27,30 +30,33 @@
         <div class="row">
             <div class="col-12 my-2">
                 <a class="oceanBg text-white py-1 px-3 fs-6 rounded my-2" data-bs-toggle="tab" aria-selected="true"
-                   role="tab" tabindex="-1">{{ $library->name }} </a>
+                    role="tab" tabindex="-1">{{ $library->name }} </a>
             </div>
         </div>
         <h5>
             Created On {{ date('d M y H:i', strtotime($library->created_at)) }}
         </h5>
         <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-
-            <a href="{{ route('admin.documents.show', $library->id) }}"
-               class="greenBtn text-center rounded-start w-75px">View</a>
-
-            <button class="downloadBtn blueBtn  rounded-end w-75px"
-                    data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
+            <a href="javascript:void(0)" data-name="{{ $library->name }}" data-url="{{ $library->document }}"
+                class="document-view-btn blueBtn text-center rounded-start w-100px pt-1">View</a>
+            <button class="downloadBtns downloadBtn rounded-end w-100px"
+                data-document="{{ asset('storage/attachment/' . $library->document) }}"><svg
+                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="h-20px">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>Download</button>
         </div>
         <div class="data-table table-responsive align-middle mt-1">
             <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
                 <thead class="text-center">
-                <tr class="align-middle">
-                    <th rowspan="1" class="px-1" style="width: 7%">No</th>
-                    <th rowspan="1">Staff</th>
-                    <th rowspan="1">Station</th>
-                    <th rowspan="1">Last Viewed</th>
-                    <th rowspan="1">Viewed & Signed</th>
-                </tr>
+                    <tr class="align-middle">
+                        <th class="px-1" style="width: 7%">No</th>
+                        <th>Staff</th>
+                        <th>Station</th>
+                        <th>Last Viewed</th>
+                        <th>Viewed & Signed</th>
+                    </tr>
                 </thead>
             </table>
         </div>
@@ -76,11 +82,11 @@
                     type: "GET",
                 },
                 columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
                     {
                         data: 'staff',
                         name: 'staff',
@@ -119,7 +125,7 @@
                 ReadAndSignTableStaff.search(this.value).draw();
             });
 
-            $(document).on('click', '.downloadBtn', function() {
+            $(document).on('click', '.downloadBtns', function() {
                 var fileUrl = $(this).data('document');
                 var link = document.createElement('a');
                 link.href = fileUrl;

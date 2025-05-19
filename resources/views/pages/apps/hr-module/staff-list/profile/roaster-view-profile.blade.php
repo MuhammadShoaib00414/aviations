@@ -163,11 +163,11 @@
                                        {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
                                </div>
                            </div>
-                           
+
                         </div>
-                       
+
                     </div>
-                    
+
                 </div>
                 @include('pages.apps.hr-module.staff-list.roaster-profile.not_work_days', [
                                 'employeenotavailability' => $employeenotavailability,
@@ -175,7 +175,7 @@
                             ])
             </div>
             </div>
-              
+
             </div>
             <!-- Add more sections as needed -->
         </div>

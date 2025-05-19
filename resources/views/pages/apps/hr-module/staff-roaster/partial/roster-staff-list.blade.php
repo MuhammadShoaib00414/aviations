@@ -3,7 +3,7 @@
     use Carbon\CarbonInterval;
 @endphp
 <table class="table tableStandards table-bordered border-dark align-middle mb-0" >
-    <thead>
+    <thead class="h-20px">
         <tr>
             <th rowspan="2" class="align-middle text-nowrap px-5">No</th>
             <th rowspan="2" class="align-middle text-nowrap px-5">Shift</th>
@@ -238,7 +238,7 @@
     @php
     $indexData++;
     @endphp
-   
+
     @endforeach
     </thead>
 </table>

@@ -14,6 +14,7 @@ class LeaveType extends Model
     protected $fillable = [
         'title',
         'days',
+        'color',
         'created_by',
         'deleted_at'
     ];

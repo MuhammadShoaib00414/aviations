@@ -179,7 +179,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Comment
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -665,16 +665,19 @@
                     {
                         data: 'document',
                         name: 'document',
+                        class: 'text-center',
                         render: function(data, type, row) {
                             if (row.resource_name && data && data !== 'N/A') {
                                 return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="greenBtn rounded-start w-45px viewDocument" data-url="${data}" data-comment="${row.comment}">View</button>
-                              <button class="editBtn w-45px editDocument" data-id="${row.id}">Edit</button>
-                              <button class="deleteBtn w-45px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
+                              <button class="blueBtn rounded-start w-70px viewDocument" data-url="${data}" data-comment="${row.comment}">View</button>
+                              <button class="editBtn w-70px editDocument" data-id="${row.id}">Edit</button>
+                              <button class="deleteBtn w-70px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
                             } else if (row.resource_name) {
-                                return `<button class="blueBtn rounded uploadDocument" data-id="${row.id}">Upload</button>`;
+                                return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+</svg>Upload</button>`;
                             } else {
                                 return ''; // Return empty string if employee data is null
                             }

@@ -1,3 +1,4 @@
+
 @php
     $time_label = '';
     $date_time = '';
@@ -124,6 +125,11 @@
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
+            <input type="hidden" id="flight_airport_id"  value="{{$flight_airport}}">
+            <input type="hidden" id="airportIataIcao"  value="{{$airportIataIcao}}">
+            <input type="hidden" id="flight_airline_id"  value="{{$flight_airline_id}}">
+
+
             <div class="col-lg-9 ps-5">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
@@ -154,7 +160,7 @@
         <div class="row w-100">
             <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
-                    <div class="badge {{ $time_label_color }}" style="font-size:12px!important">{{ $time_label }}
+                    <div class="badge h-20px {{ $time_label_color }}" style="font-size:12px!important">{{ $time_label }}
                     </div>
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
                     <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
@@ -255,7 +261,7 @@
                     data-kt-scroll-offset="5px">
 
                     <div class="container">
-                        <div class="content container-fluid bootstrap snippets bootdey">
+                        <div class="content container-fluid bootstrap snippets bootdey w-100 p-0 min-w-100">
                             <div class="row row-broken">
 
                                 <div class="col-sm-12 col-xs-12 chat" tabindex="5001">
@@ -618,37 +624,47 @@
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
-            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-                [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171
+            <div class="min-h-100px fs-8 m-3 mb-2">
+            @forelse($flight_messages->where('message_type','LIR') as $message)
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+            @empty
+                <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
+            @endforelse
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_8">
-            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-                [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171
+            <div class="min-h-100px fs-8 m-3 mb-2">
+                @forelse($flight_messages->where('message_type','LDS') as $message)
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        <pre class="bg-transparent fs-8">{!! $message['message'] !!}</pre>
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 lds-body p-3 mb-2">No LDS data available</div>
+                @endforelse
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_9">
@@ -669,20 +685,25 @@
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_10">
-            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
-                [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171
+            <div class="min-h-100px fs-8 m-3 mb-2">
+                @forelse($flight_messages->where('message_type','CPM') as $message)
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 cpm-body p-3 mb-2">No CPM data available</div>
+                @endforelse
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_11">
@@ -778,7 +799,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Attachment
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -823,7 +844,7 @@
                         Catering
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1463,7 +1484,7 @@
                         Attachment
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1486,7 +1507,7 @@
                         Attachment
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -1517,13 +1538,22 @@
                         <span id="heading">Assign/edit Staff</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
 
+                    <select  id="airport" style="display: none;">
+                        <option value="{{$flight_airport}}" selected ></option>
+                    </select>
+
+                    <input type="hidden" id="sendChat" value="1">
+
                 <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
+
+
+
 
                 </div>
 
@@ -2645,13 +2675,19 @@
         $(document).on('click', '#loadFlightCommsSOD', function(e) {
             e.preventDefault();
             var flight_id = getQueryParam('flight_id');
+            var urlParams = new URLSearchParams(window.location.search);
+            var date = urlParams.get('date');
+            var airport_id = $('#flight_airport_id').val();
+
 
             let url = 'flight-comm/get_sod_form'; // Update this to your correct route.
             $.ajax({
                 url: url,
                 type: 'GET',
                 data: {
-                    flight_id: flight_id
+                    flight_id: flight_id,
+                    'airport_id': airport_id,
+                    'date': date
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -2718,43 +2754,96 @@
         // Click On Staff Tab
         $(document).on('click', '#staffTab', function() {
             var flightId = getQueryParam('flight_id');
+            var urlParams = new URLSearchParams(window.location.search);
+            var date = urlParams.get('date');
+            var airport_id = $('#flight_airport_id').val();
+            var airline_id = $('#flight_airline_id').val();
+            var airport_name = $('#airportIataIcao').val();
 
             $.ajax({
-                type: 'GET',
-
-                url: '/flight-comm/addStaffData', // Adjust the URL as necessary
-                // url: '/api/staff-watch/add-new-form-popup?flight_id=54627&airport_id=337&airport_name=%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20FRA%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20EDDF%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20&airline_id=43&date=20-Apr-2025', // Adjust the URL as necessary
-
+                url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                method: 'GET',
                 data: {
-                    flight_id: flightId,
-
+                    'flight_id': flight_id,
+                    'airport_id': airport_id,
+                    'airport_name': airport_name,
+                    'airline_id': airline_id,
+                    'date': date
                 },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-
-                success: function(response) {
-                    $("#addNewStaffFormBody").html(response); // Populate the modal body
-                    $("#addNewStaffModalMain").modal('show'); // Show the modal
-
-                    initDateTimePicker();
-
-                    $('.staff_employees').multiselect({
-                        columns: 1,
-                        texts: {
-                            placeholder: 'Select',
-                            search: 'Search'
-                        },
-                        width: '100%',
-                        search: true, // Enable search
-                        selectAll: true // Enable "Select All" option
+                success: function (data) {
+                    // Handle success
+                    $('#loader').hide();
+                    $("#addNewStaffFormBody").html(data);
+                    $("#addNewStaffModalMain").modal('show');
+                    $('select[data-control="select2"]').each(function () {
+                        $(this).select2({
+                            dropdownParent: $('.addNewStaffModalMain'),
+                            closeOnSelect: $(this).data('close-on-select') === true,
+                            placeholder: $(this).data('placeholder'),
+                            allowClear: $(this).data('allow-clear') === true
+                        });
                     });
+                    $('.dmyDatepicker').datetimepicker({
+                        format: 'd-M-Y',
+                        timepicker: false
+                    });
+                    initDateTimePicker();
                 },
-                error: function(xhr, status, error) {
-                    alert("Failed to fetch staff data. Please try again.");
+                error: function (xhr, status, error) {
+                    $('#loader').hide();
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
-
             });
+
+            {{--$.ajax({--}}
+            {{--    type: 'GET',--}}
+            {{--    url: "{{url('api/staff-watch/add-new-form-popup')}}",--}}
+
+            {{--    data: {--}}
+            {{--        flight_id: flightId,--}}
+            {{--        date : date,--}}
+            {{--        airport_id : airport_id,--}}
+            {{--        airline_id : airline_id,--}}
+            {{--        airport_name : airport_name,--}}
+
+            {{--    },--}}
+
+
+            {{--    success: function(response) {--}}
+            {{--        $("#addNewStaffFormBody").html(response); // Populate the modal body--}}
+            {{--        $("#addNewStaffModalMain").modal('show'); // Show the modal--}}
+            {{--        $('select[data-control="select2"]').each(function () {--}}
+            {{--            $(this).select2({--}}
+            {{--                dropdownParent: $('.addNewStaffModalMain'),--}}
+            {{--                closeOnSelect: $(this).data('close-on-select') === true,--}}
+            {{--                placeholder: $(this).data('placeholder'),--}}
+            {{--                allowClear: $(this).data('allow-clear') === true--}}
+            {{--            });--}}
+            {{--        });--}}
+            {{--        $('.dmyDatepicker').datetimepicker({--}}
+            {{--            format: 'd-M-Y',--}}
+            {{--            timepicker: false--}}
+            {{--        });--}}
+
+            {{--        initDateTimePicker();--}}
+
+            {{--        // $('.staff_employees').multiselect({--}}
+            {{--        //     columns: 1,--}}
+            {{--        //     texts: {--}}
+            {{--        //         placeholder: 'Select',--}}
+            {{--        //         search: 'Search'--}}
+            {{--        //     },--}}
+            {{--        //     width: '100%',--}}
+            {{--        //     search: true, // Enable search--}}
+            {{--        //     selectAll: true // Enable "Select All" option--}}
+            {{--        // });--}}
+            {{--    },--}}
+            {{--    error: function(xhr, status, error) {--}}
+            {{--        alert("Failed to fetch staff data. Please try again.");--}}
+            {{--    }--}}
+
+            {{--});--}}
 
         });
 
@@ -2874,6 +2963,49 @@
     document.querySelectorAll('.std-input, .spcl-input, .f-input, .c-input, .w-input, .y-input, .inf-input')
         .forEach(input => input.addEventListener('input', calculateCateringTotal));
     // End Zone Seating Total Calculation
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Function to copy time
+        function copyTime(sourceClass, targetClass, _this) {
+            var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
+            var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
+            if (sourceElement && targetElement) {
+                var sourceValue = sourceElement.value;
+                if (sourceValue) {
+                    targetElement.value = sourceValue;
+                    console.log(`${targetClass} value set to: ${sourceValue}`);
+                } else {
+                    console.log(`${sourceClass} is empty, nothing to copy`);
+                }
+            } else {
+                console.log(`Source or target element not found`);
+            }
+        }
+
+        // Event delegation for cloning and newly added elements
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('copy_sla_start_time')) {
+                // Copy SLA Start Time to PLN Start Time
+                copyTime('start_time_sla', 'start_time_pln', e.target);
+            }
+
+            if (e.target.classList.contains('copy_sla_release_time')) {
+                // Copy SLA Release Time to PLN Release Time
+                copyTime('release_time_sla', 'release_time_pln', e.target);
+            }
+
+            if (e.target.classList.contains('copy_act_start_time')) {
+                // Copy PLN Start Time to ACT Start Time
+                copyTime('start_time_pln', 'start_time_act', e.target);
+            }
+
+            if (e.target.classList.contains('copy_act_release_time')) {
+                // Copy PLN Release Time to ACT Release Time
+                copyTime('release_time_pln', 'release_time_act', e.target);
+            }
+        });
+    });
 </script>
 
 <style>

@@ -2,15 +2,21 @@
 
 namespace App\Models\HRM;
 
+use App\Models\User;
 use App\Models\Admin\Sla;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Flight;
+use App\Models\Admin\AirlineSlaService;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class RosterServiceClient extends Model
 {
     use HasFactory;
+    use SoftDeletes;
     protected $table = 'roster_service_employee';
+    protected $dates = ['deleted_at'];
+
     protected $fillable = [
         'roster_id',
         'roster_service_id',
@@ -39,9 +45,40 @@ class RosterServiceClient extends Model
         'roster_type_id',
         'created_at',
         'shift_id',
-        'updated_at'
+        'updated_at',
+        'created_by',
+        'updated_by',
     ];
+    public function createdByUser()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
 
+    public function updatedByUser()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+    
+    public function servicesairline()
+    {
+        return $this->belongsTo(AirlineSlaService::class, 'sla_id', 'id');
+    }
+    public function airlineSla()
+    {
+        return $this->belongsTo(Sla::class, 'sla_id');
+    }
+
+    public function airlineSlaService()
+    {
+        return $this->hasOneThrough(
+            Service::class,
+            Sla::class,
+            'id',          // Foreign key on airline_sla
+            'id',          // Foreign key on services
+            'sla_id',      // Local key on roster_service_employee
+            'service_id'   // Local key on airline_sla
+        );
+    }
     public function roasterService()
     {
         return $this->belongsTo(RosterService::class);
@@ -85,12 +122,12 @@ class RosterServiceClient extends Model
         return $this->belongsTo(Service::class, 'sla_id');
     }
 
-    
+
     public function service()
     {
         return $this->belongsTo(RosterService::class, 'roster_service_id');
     }
-    
+
     public function getEmployee()
     {
         return $this->belongsTo(Employee::class, 'employee_id', 'id');

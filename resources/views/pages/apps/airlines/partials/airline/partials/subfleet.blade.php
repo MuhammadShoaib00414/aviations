@@ -1,14 +1,4 @@
 <div class="row">
-    {{-- <div class="col ms-0 searchCol">
-                <div class="d-flex align-items-center position-relative my-1">
-                    <i>
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    <input type="text" data-kt-docs-filter="search" name="datatables-search"
-                        class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
-                </div>
-            </div> --}}
     <div class="col mt-1 m-t-1">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px"
@@ -44,13 +34,13 @@
 </div>
 <div class="data-table table-responsive align-middle">
     <table class="table mt-4 align-middle" id="kt_table_handling_subfleet">
-        <thead class="text-center">
+        <thead class="text-center h-20px">
         <tr>
             <th rowspan="2" class="px-1 align-middle">Id</th>
             <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
             <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
-            <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+            <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap" >Configuration</th>
             <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
             <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
             <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
@@ -63,10 +53,11 @@
             <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
             <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
             <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-            <th class="px-5 align-middle" nowrap="nowrap">F</th>
-            <th class="px-5 align-middle" nowrap="nowrap">C</th>
-            <th class="px-5 align-middle" nowrap="nowrap">W</th>
-            <th class="px-5 align-middle" nowrap="nowrap">Y</th>
+            @forelse($symbols as $item)
+                <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
+            @empty
+                <th class="px-5 align-middle" nowrap="nowrap">-</th>
+            @endforelse
             <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
             <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
             <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>

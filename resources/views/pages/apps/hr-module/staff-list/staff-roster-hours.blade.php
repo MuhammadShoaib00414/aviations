@@ -176,8 +176,8 @@
                     <div class="row">
                         <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -242,8 +242,8 @@
                     <div class="row">
                         <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -482,6 +482,13 @@
                 fixedColumns: {
                     leftColumns: 3
                 },
+                initComplete: function() {
+                    const $tableWrapper = $('#rosterTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Roster-Hours-Duties",
@@ -631,6 +638,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#totalDutiesTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     ajax: {

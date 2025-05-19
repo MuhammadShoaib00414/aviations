@@ -125,8 +125,10 @@
                     <td>Dangerous Goods 9/I</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="blueBtn rounded-start w-90px">View</button>
+                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>Download</button>
                         </div>
                     </td>
                     <td>2025-03-01</td>
@@ -143,8 +145,10 @@
                     <td>AC Search</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="blueBtn rounded-start w-90px">View</button>
+                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>Download</button>
                         </div>
                     </td>
                     <td>2024-12-12</td>
@@ -161,8 +165,10 @@
                     <td>Dangerous Goods 10/LM</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="blueBtn rounded-start w-90px">View</button>
+                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>Download</button>
                         </div>
                     </td>
                     <td>2024-09-10</td>
@@ -193,8 +199,10 @@
                     <td>Checked Baggage</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="greenBtn rounded-start w-45px h-20px">View</button>
-                            <button class="blueBtn rounded-end w-70px h-20px">Download</button>
+                            <button class="blueBtn rounded-start w-90px">View</button>
+                            <button class="downloadBtn rounded-end w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+</svg>Download</button>
                         </div>
                     </td>
                     <td>2024-05-02</td>

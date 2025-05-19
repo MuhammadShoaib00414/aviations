@@ -82,7 +82,24 @@ var KTSigninGeneral = function () {
                                     }
                                 });
                             }
-
+                            // if (response.data == "dashboard") {
+                            //     window.location.href = '/dashboard';
+                            // } else if(response.data == "failed"){
+                            //     Swal.fire({
+                            //         text: "Validation failed.",
+                            //         icon: "error",
+                            //         buttonsStyling: false,
+                            //         confirmButtonText: "Ok, got it!",
+                            //         customClass: {
+                            //             confirmButton: "btn btn-primary"
+                            //         }
+                            //     });
+                            // } else {
+                            //     const redirectUrl = form.getAttribute('data-kt-redirect-url');
+                            //     if (redirectUrl) {
+                            //         location.href = redirectUrl;
+                            //     }
+                            // }
                         } else {
                             Swal.fire({
                                 text: "Sorry, the email or password is incorrect, please try again.",

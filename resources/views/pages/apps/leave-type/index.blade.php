@@ -53,6 +53,7 @@
                             <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Leave Type') }}</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Days / Year') }}</th>
+                            <th class="text-center align-middle text-nowrap px-5">{{ __('Color') }}</th>
                             <th class="text-center align-middle text-nowrap px-5">{{ __('Action') }}</th>
                         </tr>
                     </thead>
@@ -65,17 +66,20 @@
                                 <td>{{ $i++ }}</td>
                                 <td>{{ $leavetype->title }}</td>
                                 <td>{{ $leavetype->days }}</td>
+                                <td class="d-flex justify-content-center">
+                                    <div class="h-25px w-25px" style="background-color: {{ $leavetype->color }};"></div>
+                                </td>
                                 <td class="Action text-center">
                                     <span>
                                         <div class="btn-group btn-group-sx">
                                             <button type="button" class="editBtn rounded-start w-45px"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
-                                            <form action="{{ route('hr.leave-type.destroy', $leavetype->id) }}"
+                                            <form action="{{ route('hr.leave-type-delete', $leavetype->id) }}"
                                                 method="POST" class="d-inline"
                                                 onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
                                                 @csrf
-                                                @method('DELETE')
+                                                @method('GET')
                                                 <button type="submit" class="deleteBtn rounded-end">Delete</button>
                                             </form>
                                         </div>
@@ -85,8 +89,8 @@
 
 
                             <!-- Edit leave type modal -->
-                            <div class="modal fade" id="editLeaveType{{ $leavetype->id }}" tabindex="-1" role="dialog"
-                                aria-hidden="true">
+                            <div class="modal fade" id="editLeaveType{{ $leavetype->id }}" tabindex="-1"
+                                role="dialog" aria-hidden="true">
                                 <div class="modal-dialog" role="document">
                                     <div class="modal-content bg-light">
                                         <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -95,16 +99,17 @@
                                                     height="35px">
                                                 Edit Leave Type
                                             </h5>
-                                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                            <button type="button"
+                                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                                 data-bs-dismiss="modal" aria-label="Close">
                                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                             </button>
                                         </div>
                                         <div class="modal-body py-2">
-                                            <form action="{{ route('hr.leave-type.update', $leavetype->id) }}"
+                                            <form action="{{ route('hr.leaveType-update', $leavetype->id) }}"
                                                 method="POST">
                                                 @csrf
-                                                @method('PUT')
+
                                                 <div class="row">
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Name</label>
@@ -120,6 +125,13 @@
                                                             <input type="number" name="days" class="input rounded"
                                                                 value="{{ $leavetype->days }}"
                                                                 placeholder="Enter Days / Year" min="0" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Color</label>
+                                                        <div class="input-group w-75">
+                                                            <input type="color" name="color" id="color"
+                                                                value="{{ $leavetype->color }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -141,7 +153,7 @@
         </div>
 
         {{-- add leave --}}
-        <form action="{{ route('hr.leave-type.store') }}" method="POST">
+        <form action="{{ route('hr.leave-type-add') }}" method="POST">
             @csrf
             <div class="modal fade" id="addNewLeaveType" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="modal-dialog" role="document">
@@ -152,7 +164,8 @@
                                     height="35px">
                                 Create Leave Types
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -174,13 +187,20 @@
 
                                     </div>
                                 </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Color</label>
+                                    <div class="input-group w-75">
+                                        <input type="color" name="color" id="color">
+                                    </div>
+                                </div>
 
                             </div>
                         </div>
 
                         <div class="modal-footer pt-2">
-                            <input type="submit" value="{{ __('Save') }}"
-                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"></button>
+                            <button type="submit"
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
                 </div>

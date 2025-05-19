@@ -30,16 +30,16 @@
             @endphp
         @else
             @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
-        @endif    
+        @endif
             @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
-            
+
             <div class="col-sm-3 mt-2">
                 <div class="row justify-content-center">
                     <div class="col-12 fs-6">{{dateTimeFormate($times['startTime'],'H:i')}} - {{ dateTimeFormate($times['endTime'],'H:i') }}</div>
                 </div>
                 <div class="row justify-content-center mb-2">
                     <div class="col-12 text-start">
-                     
+
                         <div class="{{ $flight->abbr }} text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}-{{ ($flight->dep_staff_req??0) + ($flight->arr_staff_req??0) + ($flight->turn_staff_req??0) }}</div>
                     </div>
                 </div>
@@ -52,9 +52,9 @@
                             foreach ($rosterServiceEmps as $rosterServiceEmp){
                                 $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
                                 $empname=$rosterServiceEmp->get_employee->name??'';
-                                 
+
                                 $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$empname.'</span><br>';
-                           
+
                             }
                             $excludedEmployeeIds = array_unique($excludedEmployeeIds);
                                 $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
@@ -63,7 +63,7 @@
                             ?>
                             <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ timeDiff($times['startTime'],$times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-turnaround_service="{{ $flight->turnaround_service }}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @foreach ($filteredEmployees as $employee)
-                                    @if ($employee->staffAirlineServices()->where('service_id', $flight->airline_sla_service_id)->where('airline_id', $flights[0]->airline_id)->exists()) 
+                                    @if ($employee->staffAirlineServices()->where('service_id', $flight->airline_sla_service_id)->where('airline_id', $flights[0]->airline_id)->exists())
                                         <option value="{{ $employee->id }}" data-department_id="{{ $employee->department_id??0 }}">{{ $employee->first_name??'' }} {{ $employee->last_name??'' }}</option>
                                     @endif
                                 @endforeach
@@ -176,7 +176,7 @@
                                 <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
                             </div>
                             <a class="pt-1 greenBtn h-25px w-60px rounded-end" style="align-content: center; font-size: 10px !important;">
-                                {{ timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out) }} 
+                                {{ timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out) }}
                             </a>
                         </div>
                     </div>
@@ -503,6 +503,9 @@
                     $.ajax({
                         url: '{{ route('admin.assignEmployee') }}',
                         type: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
                         data: {
                             _token                          : '{{ csrf_token() }}',
                             airport_id                      : $('#airport').find(":selected").val(),
@@ -513,6 +516,8 @@
                             flight_scheduled_departure_time : $('.flight_scheduled_departure_time').val(),
                             services                        : services,
                             serviceTimes                    : serviceTimes,
+                            sendChat                        : $('#sendChat').val(),
+
                         },
                         success: function (response) {
 

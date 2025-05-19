@@ -1,3 +1,6 @@
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
 <form id="queryDataForm">
     <div class="card my-2">
         <div class="card-body py-3 px-5">
@@ -22,32 +25,38 @@
                 <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Staff</label>
                     <div class="input-group">
-                        <select name="staff_ids[]" class="staff_field_id input rounded h-25px" id="staff_field_id"
-                            multiple>
+                        <select name="staff_ids[]" id="staff_field_id" data-close-on-select="false"
+                            data-allow-clear="true" multiple="multiple" class="input rounded h-25px "
+                            data-placeholder="Select Staff">
+                            <option value="select-all">Select All</option>
                             @foreach ($employees as $employee)
                                 <option value="{{ $employee->id }}">
                                     {{ $employee->first_name }} {{ $employee->last_name }}
                                 </option>
                             @endforeach
                         </select>
+
                     </div>
                 </div>
                 <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Condition</label>
                     <div class="input-group d-flex">
-                        <select name="condition_ids[]" id="condition_field_id"
-                            class="condition_field_id input rounded h-25px" multiple>
+                        <select name="condition_ids[]" id="condition_field_id" data-close-on-select="false"
+                            data-allow-clear="true" multiple="multiple" class="input rounded h-25px "
+                            data-placeholder="Select Condition">
+                            <option value="select-all">Select All</option>
                             @foreach ($conditions as $condition)
                                 <option value="{{ $condition->id }}">{{ $condition->name }}</option>
                             @endforeach
-
                         </select>
                     </div>
                 </div>
                 <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">SLA</label>
                     <div class="input-group">
-                        <select name="sla_ids[]" id="sla_field_id" class="sla_field_id input rounded h-25px" multiple>
+                        <select name="sla_ids[]" id="sla_field_id" data-close-on-select="false" data-allow-clear="true"
+                            multiple="multiple" class="input rounded h-25px " data-placeholder="Select SLA">
+                            <option value="select-all">Select All</option>
                             @foreach ($sla as $service)
                                 <option value="{{ $service->id }}">{{ $service->abbr }}</option>
                             @endforeach
@@ -75,9 +84,10 @@
                 <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Shift</label>
                     <div class="input-group">
-
-                        <select name="shift_ids[]" id="shift_field_id" class="shift_field_id input rounded h-25px"
-                            multiple>
+                        <select name="shift_ids[]" id="shift_field_id" data-close-on-select="false"
+                            data-allow-clear="true" multiple="multiple" class="input rounded h-25px "
+                            data-placeholder="Select Shift">
+                            <option value="select-all">Select All</option>
                             @foreach ($shifts as $shift)
                                 <option value="{{ $shift->id }}">{{ $shift->shift_name }}</option>
                             @endforeach
@@ -87,17 +97,28 @@
                     </div>
                 </div>
                 <div class="col mt-3 px-2">
+                    <label class="ps-2 mb-0">Roster Type</label>
+                    <div class="input-group">
+                        <select name="roster_type_id[]" id="roster_type_id" class="input rounded h-25px"
+                            data-placeholder="Select Roster Type">
+                            <option value="all">All</option>
+                            <option value="2">Office Duties</option>
+                            <option value="1">Operational Duties</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">Start Date</label>
                     <div class="input-group">
                         <input id="startTime" name="text" autocomplete="off"
-                            class="input rounded h-25px datetimepicker-input" value="">
+                            class="input rounded h-25px dmyDatepicker" value="">
                     </div>
                 </div>
                 <div class="col mt-3 px-2">
                     <label class="ps-2 mb-0 w-75px">End Date</label>
                     <div class="input-group">
                         <input id="endTime" name="text" autocomplete="off"
-                            class="input rounded h-25px datetimepicker-input" value="">
+                            class="input rounded h-25px dmyDatepicker" value="">
                     </div>
                 </div>
 
@@ -125,7 +146,7 @@
 
 <div class="row mt-2">
     <div class="col mt-1 ">
-        <div class="d-flex justify-content-end exportBtns">
+        <div class="d-flex justify-content-end exportBtns me-5">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
@@ -170,6 +191,10 @@
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Start Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Release Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Release Date Time</th>
+                <th class="px-5 align-middle text-center">Created_at</th>
+                <th class="px-5 align-middle text-center">Created_by</th>
+                <th class="px-5 align-middle text-center">Updated_at</th>
+                <th class="px-5 align-middle text-center">Updated_by</th>
                 <th class="px-5 align-middle text-center">Actions</th>
             </tr>
         </thead>
@@ -181,16 +206,15 @@
 
 
 
-<div class="modal fade" id="EditQuery" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+<div class="modal fade" id="EditQuery" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-bold">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Edit
+                    Edit Duty
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -260,6 +284,12 @@
 
 @push('scripts')
     <script>
+        $(document).ready(function() {
+            $('#roster_type_id').select2({
+                placeholder: "SELECT",
+                allowClear: true,
+            });
+        });
         $('#airline_field_id').select2({
             dropdownAutoWidth: true,
             templateResult: formatAirlineOption,
@@ -315,122 +345,87 @@
         });
 
 
-        $('#airport_field_id').select2({
-            dropdownAutoWidth: true,
-            templateResult: formatAirportOption,
-            templateSelection: formatAirportSelection,
-            closeOnSelect: false
+        const selectFields = [
+            '#airport_field_id',
+            '#staff_field_id',
+            '#condition_field_id',
+            '#sla_field_id',
+            '#shift_field_id'
+        ];
+
+        // Initialize Select2
+        selectFields.forEach(fieldId => {
+            const options = {
+                dropdownAutoWidth: true,
+                closeOnSelect: false
+            };
+
+            // Only for airport: use templates
+            if (fieldId === '#airport_field_id') {
+                options.templateResult = formatAirportOption;
+                options.templateSelection = formatAirportSelection;
+            }
+
+            $(fieldId).select2(options);
         });
 
+        // Handle select-all logic
+        selectFields.forEach(fieldId => {
+            $(fieldId).on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+
+                if (selectedValue === "select-all") {
+                    $select.find('option')
+                        .not(':selected')
+                        .not('[value="select-all"]')
+                        .prop('selected', true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $(fieldId).on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
+
+                $select.find('option[value="select-all"]')
+                    .prop('selected', allSelected)
+                    .text(allSelected ? "Unselect All" : "Select All");
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                }
+            });
+        });
+
+        // Custom formatting for airport options
         function formatAirportOption(option) {
-            if (!option.id) {
-                return option.text;
-            }
+            if (!option.id) return option.text;
+
             if (option.text === "Select All") {
                 return $('<div class="airport-option">Select All</div>');
             } else {
-                return $(
-                    '<div class="airport-option">' +
-                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
-                    '</span> | ' +
-                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-                    '</div>'
-                );
+                return $(`
+            <div class="airport-option">
+                <span class="airport-option-iata">${option.element.dataset.iata || ' '}</span> |
+                <span class="airport-option-icao">${option.element.dataset.icao}</span>
+            </div>
+        `);
             }
         }
-
 
         function formatAirportSelection(option) {
-            if (!option.id) {
-                return option.text;
-            }
-            if (option.text === "Select All") {
-                return "Select All";
-            } else {
-                return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
-            }
+            if (!option.id) return option.text;
+
+            return option.text === "Select All" ?
+                "Select All" :
+                `${option.element.dataset.iata} | ${option.element.dataset.icao}`;
         }
-
-
-        $('#airport_field_id').on('select2:select', function(e) {
-            const selectedValue = e.params.data.id;
-            const $select = $(this);
-            if (selectedValue === "select-all") {
-
-                $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
-                    true);
-                $select.trigger('change');
-                $select.select2("close");
-            }
-        });
-
-
-        $('#airport_field_id').on('change', function() {
-            const $select = $(this);
-            const allOptions = $select.find('option:not([value="select-all"])');
-            const selectedOptions = $select.val()?.length || 0;
-            const allSelected = selectedOptions === allOptions.length;
-
-            if (allSelected) {
-                $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
-            } else {
-                $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-            }
-
-            if (selectedOptions > 0) {
-                $select.next('span.select2').find('ul').html(
-                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
-            }
-        });
-
-
-        $(document).ready(function() {
-            $('.staff_field_id').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-            $('.condition_field_id').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-            $('.sla_field_id').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-            $('.airport_field_id').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-            $('.shift_field_id').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-        });
 
         // var queryDataTable = $('#queryTable').DataTable({});
         $(document).on('click', '#searchBtn', function() {
@@ -442,6 +437,7 @@
             const shift_field_id = $('#shift_field_id').val();
             const start = $('#startTime').val();
             const end = $('#endTime').val();
+            const roster_type_id = $('#roster_type_id').val();
 
             $.ajax({
                 url: '{{ url('querySearchReport') }}',
@@ -454,7 +450,8 @@
                     airline_id: airline_field_id,
                     shift_id: shift_field_id,
                     start: start,
-                    end: end
+                    end: end,
+                    roster_type_id: roster_type_id,
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -475,6 +472,13 @@
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]
                         ],
+                        initComplete: function() {
+                            const $tableWrapper = $('#queryTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first();
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
                         dom: 'lfrtip',
                         fixedColumns: {
                             leftColumns: 3
@@ -572,34 +576,52 @@
                                 name: 'actual_time_out'
                             },
                             {
+                                data: 'created_at',
+                                name: 'created_at'
+                            },
+                            {
+                                data: 'created_by',
+                                name: 'created_by'
+                            },
+                            {
+                                data: 'updated_at',
+                                name: 'updated_at'
+                            },
+                            {
+                                data: 'updated_by',
+                                name: 'updated_by'
+                            },
+                            {
                                 data: null,
                                 render: function(data, type, row) {
-                                let buttons = '';
+                                    let buttons = '';
 
-                                @can('Query Edit')
-                                    buttons += `<button class="editBtn editQueryModel rounded-start w-45px h-25px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
-                                @endcan
+                                    @can('Query Edit')
+                                        buttons +=
+                                            `<button class="editBtn editQueryModel rounded-start w-45px" data-bs-toggle="modal" data-id="${row.id}">Edit</button>`;
+                                    @endcan
 
-                                @can('Query Delete')
-                                    buttons += `<button class="deleteBtn delQueryData rounded-end w-45px h-25px" data-id="${row.id}">Delete</button>`;
-                                @endcan
+                                    @can('Query Delete')
+                                        buttons +=
+                                            `<button class="deleteBtn delQueryData rounded-end w-45px" data-id="${row.id}">Delete</button>`;
+                                    @endcan
 
-                                return `<div class="btn-group btn-group-sm">${buttons}</div>`;
-                            }
+                                    return `<div class="btn-group btn-group-sm">${buttons}</div>`;
+                                }
                             }
                         ],
                         drawCallback: function() {
                             // Event listeners for dynamically added elements
-                            $('.editBtn').on('click', function() {
-                                const id = $(this).data('id');
-                                prefillEditModal(id);
-                            });
+                            // $('.editBtn').on('click', function() {
+                            //     const id = $(this).data('id');
+                            //     prefillEditModal(id);
+                            // });
 
-                            $('.deleteBtn').on('click', function() {
-                                const id = $(this).data('id');
-                                console.log('Delete button clicked for ID:', id);
-                                // Add delete logic here if needed
-                            });
+                            // $('.deleteBtn').on('click', function() {
+                            //     const id = $(this).data('id');
+                            //     console.log('Delete button clicked for ID:', id);
+                            //     // Add delete logic here if needed
+                            // });
                         }
                     });
                 },
@@ -637,6 +659,7 @@
                 url: `/query/${id}/edit`, // Endpoint to fetch data
                 method: 'GET',
                 success: function(data) {
+                    $('#EditQuery').modal('show'); // Open the modal
 
                     $('#query_id').val(data.id);
                     $('#staff_id').val(data.staff);
@@ -653,7 +676,6 @@
                     ).val(data.sla_ids).trigger('change');
                     $('#slas_id').select2();
 
-
                     $('#airlines_id').empty().append(
                         data.airlines.map(airline =>
                             `<option value="${airline.id}">${airline.iata} | ${airline.icao}</option>`
@@ -668,10 +690,15 @@
                     $('#shift_ids').select2();
 
                     $('#start_time').val(data.start);
+                    console.log(data.start);
                     $('#end_time').val(data.end);
 
-
-                    $('#EditQuery').modal('show'); // Open the modal
+                    // const modalElement = document.getElementById('EditQuery');
+                    // const modalInstance = new bootstrap.Modal(modalElement, {
+                    //     backdrop: 'static', // or true/false
+                    //     keyboard: true
+                    // });
+                    // modalInstance.show();
                 },
                 error: function() {
                     alert('Failed to load data. Please try again.');
@@ -706,8 +733,14 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
-                    $('#EditQuery').modal('hide');
-                    toastr.success(response.message);
+                    $('#flash-message-container').html(response.flasher);
+                    $('#EditQuery').modal('hide'); // Open the modal
+
+                    // const modalInstance = bootstrap.Modal.getInstance(document.getElementById(
+                    //     'EditQuery'));
+                    // modalInstance.hide();
+                    // $('.modal-backdrop').remove();
+                    // $('body').removeClass('modal-open');
                     $("#searchBtn").click();
                 },
                 error: function() {
@@ -730,8 +763,7 @@
                             'content') // CSRF token for security
                     },
                     success: function(response) {
-                        // Reload DataTable and show a success message
-                        toastr.success(response.message);
+                        $('#flash-message-container').html(response.flasher);
                         $("#searchBtn").click();
                     },
                     error: function() {

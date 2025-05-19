@@ -21,12 +21,12 @@ class SyncAircraftDataJob implements ShouldQueue
 
     public function handle()
     {
-        $response = Http::get(url('/sync-aircraft-data'));
-    
+        $response = Http::get('https://dh.avsysdev.com/api/sync-aircraft-data');
+        // dd($response);  
         if ($response->successful()) {
             $data = $response->json();
     
-            // Step 1: Sync Aircraft Types
+            // Step 1: Sync Aircraft Types ,g,,g,g
             foreach ($data['aircraft_types'] as $type) {
                 $aircraft_type_master = MasterAircraftType::updateOrCreate(
                     ['icao' => $type['icao']],

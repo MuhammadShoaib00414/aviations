@@ -24,7 +24,7 @@
             <hr class="mt-0">
             <ul class="menu flex-column" role="tablist">
                 <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
-                        href="{{ url('/gsrm-library') }}" aria-selected="true" target="_blank" role="tab"
+                        href="{{ url('/gsrm-library') }}" aria-selected="true" role="tab"
                         tabindex="-1" class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-3"
                             fill="white">
@@ -142,12 +142,12 @@
                                                     <table class="table tableStandard" id="documentsTable">
                                                         <thead>
                                                             <tr>
-                                                                <th class="text-nowrap px-2">No</th>
-                                                                <th class="text-nowrap px-2">Name</th>
-                                                                <th class="text-nowrap px-2">Edition No</th>
-                                                                <th class="text-nowrap px-2">Document</th>
-                                                                <th class="text-nowrap px-2">Issue Date</th>
-                                                                <th class="text-nowrap px-2">Status</th>
+                                                                <th class="text-nowrap px-2 align-middle">No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Name</th>
+                                                                <th class="text-nowrap px-2 align-middle">Edition No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Document</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
+                                                                <th class="text-nowrap px-2 align-middle">Status</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -194,12 +194,12 @@
                                                     <table class="table tableStandard" id="readSignTable">
                                                         <thead>
                                                             <tr>
-                                                                <th class="text-nowrap px-2">No</th>
-                                                                <th class="text-nowrap px-2">Name</th>
-                                                                <th class="text-nowrap px-2">Document</th>
-                                                                <th class="text-nowrap px-2">Issue Date</th>
-                                                                <th class="text-nowrap px-2">Viewed at</th>
-                                                                <th class="text-nowrap px-2">Signed at</th>
+                                                                <th class="text-nowrap px-2 align-middle">No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Name</th>
+                                                                <th class="text-nowrap px-2 align-middle">Document</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
+                                                                <th class="text-nowrap px-2 align-middle">Viewed at</th>
+                                                                <th class="text-nowrap px-2 align-middle">Signed at</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>

@@ -34,12 +34,12 @@
             <div class="my-3 d-flex justify-content-end align-items-center">
                 <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                     @if ($imagePath)
-                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn bg-transparent"
                             onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
                             data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                             data-bs-title="Click here to upload image" src="{{ $imagePath }}" alt="Uploaded Image">
                     @else
-                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                        <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn bg-transparent"
                             onclick="document.getElementById('secondFileInput').click();" data-bs-toggle="tooltip"
                             data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                             data-bs-title="Click here to upload image" src="/path/to/default-image.png"
@@ -69,8 +69,8 @@
             @endforeach
         </div>
         <!-- Save Changes Button -->
-        <button id="save-changes"
-            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
+        <button
+            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes">Save
             Changes <i class="fa-save fa-solid"></i></button>
     </ul>
 
@@ -546,19 +546,26 @@
             </div>
             <hr class="my-1">
             <div class="row">
-                <h3 class="mb-3">OTP Configration</h3>
+                <h3 class="mb-3">OTP Configuration</h3>
+
                 <div class="col-lg-3 col-sm-6">
                     <h4 class="mb-0">
                         <label>
-                            <input type="checkbox" name="" class="">
+                            <input type="hidden" name="otp_data" value="0">
+                            <input type="checkbox" id="otp_data" name="otp_data" value="1"
+                                {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}
+                                >
                             OTP Data
                         </label>
                     </h4>
                 </div>
+
                 <div class="col-lg-3 col-sm-6">
                     <h4 class="mb-0">
                         <label>
-                            <input type="checkbox" name="" class="">
+                            <input type="hidden" name="other_Operators" value="0">
+                            <input type="checkbox" name="other_Operators" id="other_Operators" value="1"
+                                {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }}>
                             OTP Data of other Operators
                         </label>
                     </h4>
@@ -570,23 +577,22 @@
                 <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label>SSR for billing</label>
-                        <select name="" id="" class="input rounded h-25px">
-                            <option>AVIH
-                            </option>
-                            <option>
-                                BBSL
-                            </option>
-                            <option>
-                                BDGP
-                            </option>
-                            <option>
-                                BDGR
-                            </option>
-                            <option>
-                                BIKE
-                            </option>
+                        <select name="ssr_name[]" autocomplete="off" class="input rounded w-lg-25" id="ssr_name"
+                            multiple>
+                            @foreach ($ssrOptions as $ssr)
+                                <option value="{{ $ssr }}"
+                                    {{ isset($ssrData) && in_array($ssr, $ssrData) ? 'selected' : '' }}>
+                                    {{ $ssr }}
+                                </option>
+                            @endforeach
+
                         </select>
                     </div>
+                </div>
+                <div class="col-lg-9 col-sm-6">
+                    <button
+                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end save-changes">Save
+                        Changes <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -610,6 +616,17 @@
                     tokenSeparators: [','], // Allow comma and space as separators
                     placeholder: 'Enter flight numbers',
                     width: '100%'
+                });
+
+                $('#ssr_name').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+
+                    search: true, // Enable search
+                    selectAll: true // Enable "Select All" option
                 });
 
                 $('#flight_auto_created_by').multiselect({
@@ -788,10 +805,12 @@
                 }
 
                 // Handle the form submission (Save Changes)
-                $('#save-changes').on('click', function() {
+                $('.save-changes').on('click', function() {
                     var selectedAirports = $('#selected_handling_airports').val();
                     var airportId = $('.airport-tab.active').data('airport-id');
                     var airlineId = $('.airport-tab.active').data('airline-id');
+
+                    var ssr = $('#ssr_name').val();
 
                     // Main fields
                     var delayTolerance = $('#delay-tolerance').val();
@@ -799,7 +818,8 @@
                     var delayCodes = $('#delay-codes').val();
                     var airlineOperationsType = $('#airline_operations_type').val();
                     var flightAutoCreatedBy = $('#flight_auto_created_by').val();
-
+                    var otp_data = $('#otp_data').is(':checked') ? 1 : 0;
+                    var other_Operators = $('#other_Operators').is(':checked') ? 1 : 0;
                     // Collecting cabin data
                     var categoryFirstClass = $('select[name="category_first_class[]"]').map(function() {
                         return $(this).val();
@@ -830,12 +850,15 @@
                     var settingsData = {
                         _token: '{{ csrf_token() }}',
                         airline_id: airlineId,
+                        otp_data: otp_data,
+                        other_Operators: other_Operators,
                         delay_tolerance: delayTolerance,
                         flight_numbers: flightNumbers.join(','),
                         delay_codes: delayCodes,
                         airline_operations_type: airlineOperationsType,
                         flight_auto_created_by: flightAutoCreatedBy.join(','),
                         selected_airports: selectedAirports,
+                        ssr: ssr,
 
                         category_first_class: categoryFirstClass,
                         symbol_first_class: symbolFirstClass,
@@ -862,12 +885,12 @@
                                     $('#flash-message-container').html(flasherHtml);
                                 });
                             }
-                            $('#save-changes').prop('disabled', false);
+                            $('.save-changes').prop('disabled', false);
                         },
                         error: function(xhr) {
                             console.error("Error saving changes:", xhr.responseText);
                             alert('Error saving changes.');
-                            $('#save-changes').prop('disabled', false);
+                            $('.save-changes').prop('disabled', false);
                         }
                     });
                 });

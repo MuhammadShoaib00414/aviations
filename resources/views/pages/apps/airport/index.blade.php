@@ -29,7 +29,7 @@
         @endcan
         @can('Staff Location')
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"data-bs-toggle="tab" href="#kt_tab_staff_locations" aria-selected="false" role="tab" tabindex="-1">Staff Locations</button>
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"data-bs-toggle="tab" href="#kt_tab_staff_locations" aria-selected="false" id="staffAirportTab" role="tab" tabindex="-1">Staff Locations</button>
         </li>
         @endcan
         @can('All Airport')
@@ -48,14 +48,12 @@
 
         <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
 
-            <div class="d-flex justify-content-end" >
-                <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 195px;">
-                    <label class="form-check-label fw-medium" for="ahaSwitch" style="color: var(--bs-body-color); margin-right: 55px;">
+                <div class="form-check form-switch d-flex align-items-center ms-7 mt-3" style="position: absolute;top: 195px;">
+                    <input class="form-check-input ms-0" type="checkbox" role="switch" id="ahaSwitch">
+                    <label class="form-check-label fw-medium fs-6" for="ahaSwitch" style="color: var(--bs-body-color); margin-right: 55px;">
                         Edit Airline Handling Airport
                     </label>
-                    <input class="form-check-input" style="margin-bottom: 7px;" type="checkbox" role="switch" id="ahaSwitch">
                 </div>
-            </div>
             @can('Hanling Airlines')
             <div id="viewAHA">
                 @include('pages.apps.airport.partials.handling_airlines')
@@ -87,7 +85,7 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add New Airport
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>

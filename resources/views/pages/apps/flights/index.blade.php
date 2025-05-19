@@ -97,6 +97,9 @@
             span.airport-option-icao {
                 width: 35px;
             }
+              div.dataTables_wrapper div.dataTables_length {
+            padding-right: 1.25rem !important
+        }
         </style>
     @endpush
     <div id="loader">
@@ -156,9 +159,22 @@
                         <label class="mb-0 w-60px ms-2">Type</label>
                         <div class="input-group">
                             <select class="input rounded h-25px type" id="type" name="type">
+                                <option value="all">All</option>
                                 <option value="departure_airport_id"> Departure </option>
                                 <option value="arrival_airport_id"> Arrival </option>
-                                <option value="all"> All </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col mx-4 mt-4">
+                        <label class="mb-0 w-60px ms-2">OTP</label>
+                        <div class="input-group">
+                            <select class="input rounded h-25px type" id="otp" name="otp">
+                                <option value="" disabled selected>Select OTP</option>
+                                <option value="on_time">On Time</option>
+                                <option value="within_15">Within 15 mins</option>
+                                <option value="within_30">Within 30 mins</option>
+                                <option value="within_60">Within 60 mins</option>
+                                <option value="above_60">Above 60 mins</option>
                             </select>
                         </div>
                     </div>
@@ -186,7 +202,7 @@
                 </div>
             </div>
             <div class="card-footer p-3">
-                <div class="d-flex justify-content-end pe-3">
+                <div class="d-flex justify-content-end">
                     <button type="submit" id="reset"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
                         fdprocessedid="fqx5rw">
@@ -287,7 +303,7 @@
                         <span id="heading">Cancel</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -352,7 +368,7 @@
                         <span id="cm_heading">Cancel Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -416,7 +432,7 @@
                         <span id="remove_heading">Cancel</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -462,7 +478,7 @@
                         <span id="cm_heading">Remove Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -510,7 +526,7 @@
                         <span id="restore_heading">Restore</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -552,7 +568,7 @@
                         <span id="restore_heading">Restore Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -592,7 +608,7 @@
                         <span id="edit_heading">Edit Flight</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

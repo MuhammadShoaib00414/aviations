@@ -90,7 +90,7 @@
         <div class="tab-pane fade show active" id="Active" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive align-middle">
                 <table class="table align-middle">
-                    <thead class="text-center">
+                    <thead class="text-center h-20px">
                         <tr class="align-middle">
                             <th rowspan="2">No</th>
                             <th class="align-middle text-center w-150px" rowspan="2">Template</th>
@@ -202,7 +202,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Create Schedule
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

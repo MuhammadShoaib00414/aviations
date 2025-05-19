@@ -905,19 +905,19 @@ class StaffWatchController extends Controller
                         'start_date'    => $start_datetime,
                         'end_date'      => $unassigned_end_datetime,
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
- <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
-    
-    <a class='view-trigger' href='#'>
-       <i class='fa fa-user'></i>
-    </a>
-    <button class='tooltip-trigger'>i</button>
-    <span class='tooltip-content tooltip-top'>
-        Name: {$employee_name} <br/>
-        Depart ID: {$department_id} <br/>
-        Email: alex@gmail.com
-    </span>
-  </span>
-  ",
+                            <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
+                                
+                                <a class='view-trigger' href='#'>
+                                <i class='fa fa-user'></i>
+                                </a>
+                                <button class='tooltip-trigger'>i</button>
+                                <span class='tooltip-content tooltip-top'>
+                                    Name: {$employee_name} <br/>
+                                    Depart ID: {$department_id} <br/>
+                                    Email: alex@gmail.com
+                                </span>
+                            </span>
+                            ",
                         'className'     => "unassigned",
                         'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
@@ -1558,7 +1558,6 @@ class StaffWatchController extends Controller
                     ->update(['row' => $rowNumber]);
             }
             
-            return
         $rowNumber= $rowNumber+1;
         DB::table('staff_sequences')->where('left_out', 1)->where('date', $date)->where('airport_id', $airport_id)->update(['row' => $rowNumber]);
 

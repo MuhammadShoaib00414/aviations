@@ -1163,6 +1163,36 @@
             .numInputWrapper span:after {
                 right: 1px !important;
             }
+
+            .search-control {
+                margin-top: 10px;
+            }
+            .custom-zoom-control {
+                margin-top: 10px;
+            }
+            .zoom-button {
+                background: white;
+                border-radius: 4px;
+                box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                width: 30px;
+                height: 30px;
+                text-align: center;
+                line-height: 30px;
+            }
+            .zoom-btn {
+                background: none;
+                border: none;
+                font-size: 18px;
+                font-weight: bold;
+                cursor: pointer;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                outline: none;
+            }
+            .zoom-btn:hover {
+                background-color: #f4f4f4;
+            }
         </style>
     @endpush
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
@@ -1227,7 +1257,8 @@
         <div class="col-lg-6 col-sm-6 px-lg-0">
             <div class="mainHead darkbluebgs text-center p-4 text-light">
                 <h2 class="text-light">
-                    Germany - Frankfurt am Main International Airport - FRA | EDDF
+                    {{ $airports->first()->name }} - {{ $airports->first()->iata_code }} | {{ $airports->first()->icao_code }}
+                  
                 </h2>
                 <p>weather updated 22m ago - more info</p>
                 <div class="row align-items-center">
@@ -1514,17 +1545,17 @@
             $(document).ready(function () {
                 anyChange();
 
-                // Set default airport ID to 337 (FRA) if no airport_id in URL
+                // Set default airport ID to 2738 (FRA) if no airport_id in URL
                 let urlAirportId = getQueryParam('airport_id');
                 if (!urlAirportId) {
                     let currentUrl = window.location.href;
                     let url = new URL(currentUrl);
-                    url.searchParams.set('airport_id', '337');
+                    url.searchParams.set('airport_id', '2738');
                     window.history.replaceState(null, null, url);
 
                     // Mark FRA as active
                     $('.airport-link').removeClass('fw-bold text-primary');
-                    $('.airport-link[data-airport-id="337"]').addClass('fw-bold text-primary');
+                    $('.airport-link[data-airport-id="2738"]').addClass('fw-bold text-primary');
                 }
 
                 $('#btn_prev_date').off('click').on('click', function () {
@@ -1721,9 +1752,9 @@
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
                 console.log(airport_id);
-                // If no airport_id is set, default to FRA (337)
+                // If no airport_id is set, default to FRA (2738)
                 if (!airport_id) {
-                    airport_id = '337';
+                    airport_id = '2738';
                 }
 
                 $.ajax({
@@ -1854,37 +1885,61 @@
     @endpush
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Center coordinates (appears to be in Pakistan/India region based on image)
-            var centerLat = 34.5;
-            var centerLng = 74.5;
+            // Center coordinates for Gulf of Saint Lawrence region
+            var centerLat = 48.3;
+            var centerLng = -60.5;
             
-            // Initialize map centered on the specified coordinates
-            var map = L.map('map').setView([centerLat, centerLng], 6);
+            // Initialize map centered on Gulf of Saint Lawrence
+            var map = L.map('map', {
+                attributionControl: false // We'll add our own attribution control
+            }).setView([centerLat, centerLng], 6);
             
+            // Add OSMap branding and attribution
+            var attribution = L.control.attribution({position: 'topright'});
+            attribution.addTo(map);
+            attribution.setPrefix('');
+            attribution.addAttribution('<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+            
+            // Add OSMap title in top right
+            var osMapTitle = L.control({position: 'topright'});
+            osMapTitle.onAdd = function(map) {
+                var div = L.DomUtil.create('div', 'osmap-title');
+                div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
+                return div;
+            };
+            osMapTitle.addTo(map);
+            
+            // Use OpenStreetMap with light styling
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
             
-            // Add range circles (100, 150, 200 miles)
-            var circleOptions = {
-                color: '#333',
-                fillColor: 'transparent',
-                fillOpacity: 0,
-                weight: 1
+            // Add zoom controls
+            // Remove default zoom controls
+            map.removeControl(map.zoomControl);
+            
+            // Add custom single zoom control
+            var customZoomControl = L.control({position: 'topleft'});
+            customZoomControl.onAdd = function(map) {
+                var div = L.DomUtil.create('div', 'custom-zoom-control');
+                div.innerHTML = '<div class="zoom-button" title="Zoom">' +
+                                '<button class="zoom-btn" id="zoom-btn">+</button>' +
+                                '</div>';
+                
+                // Add event listener after the control is added to the map
+                setTimeout(function() {
+                    document.getElementById('zoom-btn').addEventListener('click', function() {
+                        map.setZoom(map.getZoom() + 1);
+                    });
+                }, 100);
+                
+                return div;
             };
+            customZoomControl.addTo(map);
             
-            // Add circles at 100, 150, and 200 miles
-            L.circle([centerLat, centerLng], {radius: 160934, ...circleOptions}).addTo(map); // 100 miles in meters
-            L.circle([centerLat, centerLng], {radius: 241401, ...circleOptions}).addTo(map); // 150 miles in meters
-            L.circle([centerLat, centerLng], {radius: 321869, ...circleOptions}).addTo(map); // 200 miles in meters
-            
-            // Center marker
-            L.circleMarker([centerLat, centerLng], {
-                color: '#fff',
-                fillColor: '#fff',
-                fillOpacity: 1,
-                radius: 5
-            }).addTo(map);
+            // Search control
+            // var searchControl = L.control({position: 'topleft'});
             
             // Create aircraft icon function
             function createAircraftIcon(color) {
@@ -1906,17 +1961,7 @@
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
             
-            // Add some sample flights to match the image if no data
-            if (!flightData.length) {
-                flightData = [
-                    {lat: 34.7, long: 74.8, registration: 'ABC123', event: 'En Route'},
-                    {lat: 33.9, long: 73.2, registration: 'DEF456', event: 'En Route'},
-                    {lat: 35.1, long: 75.8, registration: 'GHI789', event: 'En Route'},
-                    // Add more sample points as needed
-                ];
-            }
-            
-            // Place aircraft icons on the map
+            // Add aircraft markers to the map
             flightData.forEach(function(point, index) {
                 if (point.lat && point.long) {
                     // Alternate between different colored icons
@@ -1934,20 +1979,91 @@
                     }).addTo(map);
                     
                     // Popup content
-                    marker.bindPopup(`
-                        <strong>Registration:</strong> ${point.registration ?? 'N/A'}<br/>
-                        <strong>Last Updated:</strong> ${point.last_updated_date ?? 'N/A'}<br/>
-                        <strong>Event:</strong> ${point.event ?? 'Flight Position'}
-                    `);
+                    var popupContent = `
+                        <div style="background: rgba(33, 33, 33, 0.9); color: white; padding: 8px; border-radius: 4px; min-width: 120px; font-size: 12px;">
+                            <div>Flight Info: ${point.flight_info || 'N/A'}</div>
+                            <div>Reg: ${point.registration || 'N/A'}</div>
+                            <div>Type code: ${point.type || 'N/A'}</div>
+                            <div>Flight Number: ${point.flight_number_id || 'N/A'}</div>
+                            <div>Altitude: ${point.altitude || 'N/A'} ft</div>
+                            <div>Speed: ${point.speed || 'N/A'} kt</div>
+                            <div>Source: ${point.source || 'ADS-B'}</div>
+                            <div>RSSI: ${point.rssi || 'N/A'} dBFS</div>
+                        </div>
+                    `;
+                    
+                    var popup = L.popup({
+                        closeButton: false,
+                        autoClose: false,
+                        className: 'aircraft-popup'
+                    }).setContent(popupContent);
+                    
+                    // Show popup on hover
+                    marker.on('mouseover', function(e) {
+                        this.bindPopup(popup).openPopup();
+                    });
+                    
+                    // Hide popup on mouseout
+                    marker.on('mouseout', function(e) {
+                        this.closePopup();
+                    });
                 }
             });
             
-            // Add CSS for aircraft icons
+            // Add CSS for aircraft icons and popups
             var style = document.createElement('style');
             style.textContent = `
                 .aircraft-icon {
                     background: transparent;
                     border: none;
+                }
+                .aircraft-popup .leaflet-popup-content-wrapper {
+                    padding: 0;
+                    background: transparent;
+                    box-shadow: none;
+                    border: none;
+                }
+                .aircraft-popup .leaflet-popup-tip-container {
+                    display: none;
+                }
+                .aircraft-popup .leaflet-popup-content {
+                    margin: 0;
+                }
+                .osmap-title {
+                    background: white;
+                    padding: 4px 8px;
+                    border-radius: 4px;
+                    margin: 10px;
+                    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                }
+                .search-control {
+                    margin-top: 10px;
+                }
+                .custom-zoom-control {
+                    margin-top: 10px;
+                }
+                .zoom-button {
+                    background: white;
+                    border-radius: 4px;
+                    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                    width: 30px;
+                    height: 30px;
+                    text-align: center;
+                    line-height: 30px;
+                }
+                .zoom-btn {
+                    background: none;
+                    border: none;
+                    font-size: 18px;
+                    font-weight: bold;
+                    cursor: pointer;
+                    padding: 0;
+                    width: 100%;
+                    height: 100%;
+                    outline: none;
+                }
+                .zoom-btn:hover {
+                    background-color: #f4f4f4;
                 }
             `;
             document.head.appendChild(style);

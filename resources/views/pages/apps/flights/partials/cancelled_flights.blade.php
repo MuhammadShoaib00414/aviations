@@ -1,17 +1,17 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-        <div class="col-sm-6 ps-lg-8 d-flex align-items-center">
+        <div class="col-sm-6 ps-lg-10 d-flex align-items-center">
             <input
                 class=" border border-1 border-black me-0 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox"
                 flight-for="Cancel" type="checkbox" id="selectCancelAllCheckbox" aria-label="Select All">
-            <label class="fs-5 mt-n3" for="selectCancelAllCheckbox">Select All</label>
+            <label class="fs-5 mt-n2" for="selectCancelAllCheckbox">Select All</label>
             <button type="button" class="blueBtn rounded h-30px fs-7 py-1 restoreFlightMultiple ms-9"
                 action-from="Cancel">Restore selected flights</button>
             <button type="button" class="editBtn rounded h-30px fs-7 py-1 removeFlightMultiple ms-4"
                 action-from="Cancel">Remove selected flights</button>
         </div>
         <div class="col-sm-6 mt-1 m-t-1 pe-0">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -43,11 +43,10 @@
 
 <div class="data-table table-responsive align-middle tableStandard ">
     <table class="table dataTable align-middle" id="kt_table_cancel_flights">
-        <thead class="text-center h-25px">
+        <thead class="text-center h-20px">
             <tr class="align-middle">
                 <th nowrap="nowrap" class="px-5" rowspan="2">Sel</th>
                 <th nowrap="nowrap" class="px-5" class="align-middle text-center" rowspan="2">No.</th>
-                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Flight</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Call sign</th>
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">
@@ -58,10 +57,10 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">A/C Type</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Aircraft</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">SVC Type</th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
                     Departure Time
                 </th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
                     Arrival Time
                 </th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Messages</th>
@@ -72,6 +71,7 @@
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
                 </th>
+                <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
 
             </tr>
             <tr>
@@ -84,6 +84,8 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">ABN
                 </th>
+                <th nowrap="nowrap" class="px-13">OTP
+                </th>
                 <th nowrap="nowrap" class="px-13">STA
                 </th>
                 <!-- <th nowrap="nowrap" class="px-13">PTA</th> -->
@@ -92,6 +94,8 @@
                 <th nowrap="nowrap" class="px-13">TDN
                 </th>
                 <th nowrap="nowrap" class="px-13">ATA
+                </th>
+                <th nowrap="nowrap" class="px-13">OTP
                 </th>
                 <th nowrap="nowrap" class="px-13">User
                 </th>
@@ -162,6 +166,7 @@
                         d.from_date = $('[name="from_date"]').val();
                         d.to_date = $('[name="to_date"]').val();
                         d.flight = $('[name="flight"]').val();
+                        d.otp = $('[name="otp"]').val();
                         d.search = $("#cancel-flight-search").val();
                     },
                     error: function(error) {
@@ -219,11 +224,7 @@
                         sortable: false,
                         class: 'fw-bold'
                     },
-                    {
-                        data: 'actions',
-                        searchable: false,
-                        sortable: false
-                    },
+
                     {
                         data: 'flight',
                         class: 'text-start text-nowrap'
@@ -268,6 +269,10 @@
                         class: 'text-nowrap'
                     },
                     {
+                        data: 'dep_otp',
+                        class: 'text-nowrap'
+                    },
+                    {
                         data: 'sta',
                         class: 'text-nowrap'
                     },
@@ -282,6 +287,10 @@
                     },
                     {
                         data: 'ata',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'arr_otp',
                         class: 'text-nowrap'
                     },
                     {
@@ -312,6 +321,11 @@
                         data: 'created_at',
                         class: 'text-nowrap py-1'
                     },
+                        {
+                        data: 'actions',
+                        searchable: false,
+                        sortable: false
+                    }
                 ],
                 drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)

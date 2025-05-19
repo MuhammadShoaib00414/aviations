@@ -21,6 +21,7 @@ use App\Models\User;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
 use App\Models\Pts;
+use App\Models\CKIN;
 
 class Flight extends Model
 {
@@ -165,11 +166,13 @@ class Flight extends Model
         'terminal_destination',
         'codeshares',
         'codeshares_iata',
+        'route',
         'is_processed',
         'etd_sta',
         'comment',
         'c_next_week',
         'atd_email_send',
+        'creation_source',
     ];
 
     protected static function boot()
@@ -261,6 +264,16 @@ class Flight extends Model
     public function trcs()
     {
         return $this->hasOne(TRC::class, 'flight_id', 'id');
+    }
+
+    public function trcsData()
+    {
+        return $this->hasOne(TRC::class, 'flight_id', 'id')->latest('created_at');
+    }
+
+    public function ckin()
+    {
+        return $this->hasOne(Ckin::class, 'flight_id', 'id')->latest('created_at');
     }
     public function airline(): BelongsTo
     {

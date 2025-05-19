@@ -10,10 +10,9 @@
     </style>
 @endpush
 
-<div class="col ms-0 searchCol">
     @can('Airline Detail Flight Numbers Create')
         @if ($mode === 'edit')
-            <div class="d-flex align-items-center position-relative my-1">
+            <div class="row">
                 <div class="add-button px-1 col-11 col-lg-4 text-md-start">
                     <button id="addFlightNumberButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -23,47 +22,42 @@
             </div>
         @endif
     @endCan
-</div>
 
 @can('Airline Detail Flight Numbers Delete')
     @if ($mode === 'edit')
-        <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-            <div class="w-100 d-flex ">
-                <div class="col-sm-1 w-90px ps-1 d-flex">
-                    <input class="border border-1 border-black mt-6 me-0 select-all-checkbox h-15px w-15px" flight-for="Live"
-                        type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                    <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
-                </div>
-                <div class="col-sm-4 ps-1 mt-4">
-                    <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected
-                        flight numbers</button>
-                </div>
-                <div class="col mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboardFlight">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcelFlight">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsvFlight">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdfFlight">Export to PDF</button>
-                            </div>
+        <div class="row mt-2">
+            <div class="col-sm-5 d-flex align-items-center ps-9">
+                <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                    type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+                <label class="fs-5 mt-n2" for="selectAllFNCheckbox">Select All</label>
+                <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
+                    selected flight numbers</button>
+            </div>
+            <div class="col mt-1 m-t-1">
+                <div class="d-flex justify-content-end exportBtns">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardFlight">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelFlight">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvFlight">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfFlight">Export to PDF</button>
                         </div>
                     </div>
                 </div>
@@ -80,7 +74,7 @@
                 {{-- <th class="px-5" scope="col">Airline</th> --}}
                 <th class="px-5" scope="col">Flight Number</th>
                 <th class="px-5" scope="col">Flight Type</th>
-                <th class="px-5" scope="col">ATC CIS</th>
+                <th class="px-5" scope="col">Call Sign</th>
                 <th class="px-5" scope="col">Departure Airport</th>
                 <th class="px-5" scope="col">Arrival Airport</th>
                 <th class="px-5" scope="col">Direction</th>
@@ -94,8 +88,8 @@
     </table>
 </div>
 
-<div class="modal fade" id="addFlightNumberModal" data-bs-backdrop="static" aria-hidden="true"
-    aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+<div class="modal fade" id="addFlightNumberModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+    tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -103,8 +97,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Flight Number
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -132,14 +127,14 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="flight_number">Flight Number</label>
                             <div class="input-group">
-                                <input name="flight_number" id="flight_number" class="input rounded" />
+                                <input name="flight_number" id="flight_number" class="input rounded" required />
                             </div>
                         </div>
 
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="direction">Direction</label>
                             <div class="input-group">
-                                <select name="direction" id="direction" class="input rounded">
+                                <select name="direction" id="direction" class="input rounded" required>
                                     <option value="">Select Direction</option>
                                     <option value="In Bound">In-Bound</option>
                                     <option value="Out Bound">Out-Bound</option>
@@ -151,7 +146,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="departure_airport">Departure Airport</label>
                             <div class="input-group">
-                                <select class="fs-8 h-25px input rounded" data-close-on-select="true"
+                                <select class="fs-8 h-25px input rounded" data-close-on-select="true" required
                                     data-placeholder="Select" id="departure_airport"
                                     name="departure_airport"></select>
                             </div>
@@ -161,7 +156,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="arrival_airport">Arrival Airport</label>
                             <div class="input-group">
-                                <select class="fs-8 h-25px input rounded" data-close-on-select="true"
+                                <select class="fs-8 h-25px input rounded" data-close-on-select="true" required
                                     data-placeholder="Select" id="arrival_airport" name="arrival_airport"></select>
                             </div>
                         </div>
@@ -169,7 +164,8 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="distance">Distance (km)</label>
                             <div class="input-group">
-                                <input type="number" name="distance" id="distance" class="input rounded" />
+                                <input type="number" name="distance" id="distance" class="input rounded"
+                                    required />
                             </div>
                         </div>
 
@@ -178,17 +174,20 @@
                             <div class="input-group ">
                                 <select class=" fs-8 h-25px input rounded" data-control="select2"
                                     data-close-on-select="true" data-placeholder="Select" id="flight_type_id"
-                                    name="flight_type_id">
+                                    name="flight_type_id" required>
                                     <option value="">Select</option>
                                     @foreach ($flighttypes ?? [] as $flighttype)
-                                        <option value="{{ $flighttype->id }}"> {{ $flighttype->name }}</option>
+                                        <option value="{{ $flighttype->id }}"> {{ $flighttype->code }}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
 
-                        <div class="col-sm-12">
-                            <p class="text-danger fs-7 ms-5">*Note that the
+                        <div class="col-sm-12 d-flex">
+                            <div class="w-125px">
+
+                            </div>
+                            <p class="text-danger fs-7 w-325px ps-2 mt-2">*Note that the
                                 distance is calculated based on latitude and longitude points at
                                 airports and may not be precised</p>
                         </div>
@@ -205,8 +204,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="editFlightNumberModal" data-bs-backdrop="static" aria-hidden="true"
-    aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+<div class="modal fade" id="editFlightNumberModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+    tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -214,8 +213,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Edit
                     Flight Number
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -290,6 +290,14 @@
             }
         });
 
+        $("#addFlightNumberModal").on("show.bs.modal", function() {
+            $('#addFlightNumberForm')[0].reset();
+            $('#direction').val('').trigger('change');
+            $('#departure_airport').val('').trigger('change');
+            $('#arrival_airport').val('').trigger('change');
+            $('#flight_type_id').val('').trigger('change');
+        })
+
         $(document).ready(function() {
             $(document).on('click', ".addFlightType", function() {
                 $(".flight_type_fields").css("display", "block");
@@ -304,8 +312,7 @@
                 }
                 FlightNumberTable = $('#kt_table_flightNum').DataTable({
                     fixedColumns: {
-                        leftColumns: 3,
-                        rightColumns: 1
+                        leftColumns: 3
                     },
                     processing: true,
                     searching: true,
@@ -320,7 +327,7 @@
                         const $tableWrapper = $('#kt_table_flightNum').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
                     dom: 'lfrtip',
@@ -383,9 +390,7 @@
                         },
                         {
                             data: 'DT_RowIndex',
-                            searchable: false,
-                            // sortable: false,
-                            class: 'fw-bold w-1'
+                            searchable: false
                         },
                         // {
                         //     data: 'airline_name',
@@ -400,7 +405,7 @@
                             class: 'text-nowrap'
                         },
                         {
-                            data: 'cs',
+                            data: 'call_sign',
                             class: 'text-nowrap'
                         },
                         {
@@ -753,30 +758,6 @@
                 var arrival_airport = $("#arrival_airport").val();
                 var distance = $("#distance").val();
 
-                if (airline_id == "") {
-                    flag = false;
-                    toastr.error("", "Airline is required.", '');
-                }
-
-                if (flight_number == "") {
-                    flag = false;
-                    toastr.error("", "Flight number is required.", '');
-                }
-
-                if (direction == "") {
-                    flag = false;
-                    toastr.error("", "Direction is required.", '');
-                }
-
-                if (departure_airport == "") {
-                    flag = false;
-                    toastr.error("", "Departure airport is required.", '');
-                }
-
-                if (arrival_airport == "") {
-                    flag = false;
-                    toastr.error("", "Arrival airport is required.", '');
-                }
 
                 if (flag == true) {
                     var requestData = {

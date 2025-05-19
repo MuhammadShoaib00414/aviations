@@ -5,6 +5,55 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/basic.css"
         integrity="sha512-+Vla3mZvC+lQdBu1SKhXLCbzoNCl0hQ8GtCK8+4gOJS/PN9TTn0AO6SxlpX8p+5Zoumf1vXFyMlhpQtVD5+eSw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .dataTables_scrollBody {
+            overflow-x: auto;
+            overflow-y: hidden;
+            cursor: grab;
+            user-select: none;
+            white-space: nowrap;
+            padding-bottom: 10px;
+        }
+
+        .dataTables_scrollBody.dragging {
+            cursor: grabbing;
+        }
+
+        /* CSV Preview Specific Styles */
+        .csv-preview-container {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            background: white;
+        }
+
+        #csvTable {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        #csvTable th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        #csvTable tr:hover td {
+            background-color: #f8f9fa !important;
+        }
+
+        #csvTable td {
+            border: 1px solid #ececec;
+            vertical-align: top;
+        }
+
+        .csv-info {
+            padding: 6px 12px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
     </div>
@@ -57,13 +106,15 @@
     </div>
     <div class="data-table table-responsive">
         <table class="table dataTable no-footer mt-4 tableStandard" id="AnnouncementTable">
-            <thead>
+            <thead class="h-20px">
                 <tr>
-                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Title</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Critical Announcement</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Thumbnail</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Banner Image</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Card Image</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Attachment</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
@@ -85,14 +136,14 @@
 
     <div class="modal fade" id="addNewAnnouncement" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold" id="ModelTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Announcement
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -109,7 +160,7 @@
                                 <div class="input-group">
                                     <input required="" name="title" id="title" type="text"
                                         autocomplete="off" class="input rounded" value="">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -117,18 +168,38 @@
                                 <div class="input-group">
                                     <textarea required="" name="announcement" id="announcement" type="text" autocomplete="off"
                                         class="input rounded" rows="2" value=""></textarea>
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <input class="h-15px w-15px" type="checkbox" name="critical_announcement"
+                                    id="critical_announcement" value="yes">
+                                <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
+                                    for="critical_announcement">
+                                    Critical Announcement
+                                </label>
+                            </div>
+
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-200px">Thumbnail</label>
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
                                         name="thumbnail" id="thumbnail">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div id="ThumbnailImage" style="width: 100px; height: 100px;">
+                            <div id="ThumbnailImage">
+
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">Card Image</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                                        name="card_img" id="card_img">
+                                    <span class="error-span"></span>
+                                </div>
+                            </div>
+                            <div id="CardImage">
 
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -136,10 +207,10 @@
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
                                         name="banner_image" id="banner_image">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div id="bannerImage" style="width: 100px; height: 100px;">
+                            <div id="bannerImage">
 
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -164,14 +235,14 @@
                                     <select autocomplete="off" name="station_id[]" id="station_id"
                                         class="input rounded h-25px" data-close-on-select="false"
                                         data-placeholder="Select Airport" data-allow-clear="true"
-                                        multiple="multiple">
+                                        multiple="multiple" required>
                                         <option value="select-all">Select All</option>
                                         @foreach ($airports as $airport)
                                             <option value={{ $airport->id }}>{{ $airport->iata_code }}</option>
                                         @endforeach
                                     </select>
+                                    <span class="error-span"></span>
                                 </div>
-                                <span></span>
 
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -180,13 +251,13 @@
                                     <select autocomplete="off" multiple="multiple" name="department_id[]"
                                         id="department_id" class="input rounded h-25px"
                                         data-placeholder="Select Department" data-close-on-select="false"
-                                        data-allow-clear="true">
+                                        data-allow-clear="true" required>
                                         <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}">{{ $department->name }}</option>
                                         @endforeach
                                     </select>
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -195,7 +266,7 @@
                                     <select autocomplete="off" disabled multiple="multiple" name="position_id[]"
                                         id="position_id" class="input rounded h-25px" style="display:none;"
                                         data-placeholder="Select Position" data-close-on-select="false"
-                                        data-allow-clear="true">
+                                        data-allow-clear="true" required>
                                         <option value="select-all" data-department="select-all">Select All</option>
 
                                         @foreach ($positions as $position)
@@ -205,7 +276,7 @@
                                             </option>
                                         @endforeach
                                     </select>
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
 
@@ -215,7 +286,7 @@
                                     <input required="" type="text" name="announcement_date"
                                         id="announcement_date" autocomplete="off" class="input rounded datepicker"
                                         value="">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -223,7 +294,7 @@
                                 <div class="input-group">
                                     <input required="" type="text" name="end_date" id="end_date"
                                         autocomplete="off" class="input rounded datepicker" value="">
-                                    <span></span>
+                                    <span class="error-span"></span>
                                 </div>
                             </div>
 
@@ -249,7 +320,7 @@
                             Edit Attachment
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -277,14 +348,12 @@
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
-                <form method="POST" action="{{ route('admin.airlines.store') }}">
-                    @csrf
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-bold">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Viewer
+                            <span id="ViewerTitle"></span>
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
@@ -296,7 +365,6 @@
                             </div>
                         </div>
                     </div>
-                </form>
             </div>
         </div>
     </div>
@@ -403,6 +471,10 @@
                     }
                 });
 
+
+
+
+
                 $('#position_id').select2({
                     dropdownParent: $('#addNewAnnouncement'),
                 })
@@ -450,20 +522,23 @@
                 // Delete Temp File Here
 
                 function DeleteTemFile(fileId) {
-                    $.ajax({
-                        url: "{{ route('tempfile.delete') }}",
-                        type: "DELETE",
-                        data: {
-                            fileId: tempFileId,
-                            _token: $('meta[name="csrf-token"]').attr('content')
-                        },
-                        success: function(response) {
-                            tempFileId = [];
-                        },
-                        error: function(xhr) {
-                            console.error('AJAX error:', xhr.responseText);
-                        }
-                    });
+                    if (tempFileId.lenght > 0) {
+                        $.ajax({
+                            url: "{{ route('tempfile.delete') }}",
+                            type: "DELETE",
+                            data: {
+                                fileId: tempFileId,
+                                _token: $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                tempFileId = [];
+                            },
+                            error: function(xhr) {
+                                console.error('AJAX error:', xhr.responseText);
+                            }
+                        });
+                    }
+
 
 
                 }
@@ -475,9 +550,18 @@
                     $('#AnnouncementId').val('');
                     $('#department_id').val('').change();
                     $('#station_id').val('').change();
+                    $('#critical_announcement').prop('checked', false);
                     $('#position_id').val('').change()
                     $('#ThumbnailImage').html("");
+                    $('#ThumbnailImage').css({
+                        "width": "0px",
+                        "height": "0px"
+                    });
                     $('#bannerImage').html("")
+                    $('#bannerImage').css({
+                        "width": "0px",
+                        "height": "0px"
+                    });
                     $('#tempFileContainer').html("");
                     $('#position_id').removeAttr('data-selected-positions');
                     $('#ModelTitle').html(function(_, html) {
@@ -518,6 +602,7 @@
 
                 const allPositions = $('#position_id option').clone();
 
+
                 $('#department_id').on('change', function() {
                     const departmentIds = $(this).val();
 
@@ -543,34 +628,11 @@
                     }
                 });
 
-                // Grab Horizontally Scroll Function Here
-                function enableHorizontalScrollOnDrag($wrapper) {
-                    let isDragging = false;
-                    let startX;
-                    let scrollLeft;
 
-                    $wrapper.on('mousedown', function(e) {
-                        isDragging = true;
-                        startX = e.pageX - $wrapper.offset().left;
-                        scrollLeft = $wrapper.scrollLeft();
-                        $wrapper.addClass('dragging');
-                    });
 
-                    $(document).on('mouseup', function() {
-                        isDragging = false;
-                        $wrapper.removeClass('dragging');
-                    });
-
-                    $(document).on('mousemove', function(e) {
-                        if (!isDragging) return;
-                        e.preventDefault();
-                        const x = e.pageX - $wrapper.offset().left;
-                        const walk = (x - startX) * 1.5;
-                        $wrapper.scrollLeft(scrollLeft - walk);
-                    });
-                }
 
                 // Multiple File Upload Using Dropzone here
+
 
                 const dropzone = $("#attachment").dropzone({
                     url: "{{ route('temp.store') }}",
@@ -624,6 +686,9 @@
                     $('#row-image-' + id).remove();
                 });
 
+
+
+
                 // Announcement Store And Update Here
                 $("#AnnouncementForm").submit(function(event) {
                     event.preventDefault();
@@ -663,7 +728,7 @@
                                 $.each(errors, function(key, value) {
                                     let inputField = $(`[id=${key}]`);
                                     inputField.addClass('is-invalid');
-                                    inputField.siblings('span').addClass('text-danger')
+                                    inputField.siblings('span.error-span').addClass('text-danger')
                                         .text(value[0]);
                                 });
                             }
@@ -674,19 +739,40 @@
 
                 })
 
+                // Grab Horizontally Scroll Function Here
+                function enableHorizontalScrollOnDrag($wrapper) {
+                    let isDragging = false;
+                    let startX;
+                    let scrollLeft;
+
+                    $wrapper.on('mousedown', function(e) {
+                        isDragging = true;
+                        startX = e.pageX - $wrapper.offset().left;
+                        scrollLeft = $wrapper.scrollLeft();
+                        $wrapper.addClass('dragging');
+                    });
+
+                    $(document).on('mouseup', function() {
+                        isDragging = false;
+                        $wrapper.removeClass('dragging');
+                    });
+
+                    $(document).on('mousemove', function(e) {
+                        if (!isDragging) return;
+                        e.preventDefault();
+                        const x = e.pageX - $wrapper.offset().left;
+                        const walk = (x - startX) * 1.5;
+                        $wrapper.scrollLeft(scrollLeft - walk);
+                    });
+                }
+
                 AnnouncementTable = $('#AnnouncementTable').DataTable({
                     processing: true,
                     serverSide: true,
                     dom: "lfrtip",
                     scrollX: true,
                     autoWidth: true,
-                    initComplete: function() {
-                        const $tableWrapper = $('#AnnouncementTable').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
+
                     ajax: '{{ route('announcement.getAnnouncementData') }}',
                     buttons: [{
                             extend: 'excelHtml5',
@@ -737,8 +823,11 @@
                         },
                         {
                             data: 'announcement',
-                            name: 'announcement',
-                            class:'text-wrap min-w-300px'
+                            name: 'announcement'
+                        },
+                        {
+                            data: 'critical_announcement',
+                            name: 'critical_announcement',
                         },
                         {
                             data: 'thumbnail',
@@ -747,6 +836,10 @@
                         {
                             data: 'banner',
                             name: 'banner'
+                        },
+                        {
+                            data: 'card',
+                            name: 'card'
                         },
                         {
                             data: 'attachments',
@@ -758,13 +851,11 @@
                         },
                         {
                             data: 'departments',
-                            name: 'departments',
-                            class:'text-wrap min-w-300px'
+                            name: 'departments'
                         },
                         {
                             data: 'positions',
-                            name: 'positions',
-                            class:'text-wrap min-w-300px'
+                            name: 'positions'
                         },
                         {
                             data: 'announcement_date',
@@ -789,7 +880,11 @@
                             orderable: false,
                             searchable: false
                         }
-                    ]
+                    ],
+                    initComplete: function() {
+                        const $scrollBody = $('.dataTables_scrollBody');
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {
@@ -819,7 +914,20 @@
                     $('#title').val(rowData.title);
                     $('#announcement').val(rowData.announcement);
                     $('#ThumbnailImage').html(rowData.thumbnail);
+                    $('#ThumbnailImage').css({
+                        "width": "100px",
+                        "height": "100px"
+                    });
                     $('#bannerImage').html(rowData.banner)
+                    $('#bannerImage').css({
+                        "width": "100px",
+                        "height": "100px"
+                    });
+                    $('#CardImage').html(rowData.card)
+                    $('#CardImage').css({
+                        "width": "100px",
+                        "height": "100px"
+                    });
                     $('#announcement_date').val(rowData.announcement_date_input);
                     $('#end_date').val(rowData.end_date_input);
                     $('#AnnouncementId').val(rowData.id);
@@ -830,7 +938,9 @@
 
                     $('#department_id').val(departmentIds).trigger('change');
                     $('#station_id').val(stationIds).trigger('change');
-
+                    if (rowData.critical_announcement == "yes") {
+                        $('#critical_announcement').prop('checked', true);
+                    }
 
 
 
@@ -951,35 +1061,121 @@
 
 
                 })
-                // Attachment Viewer Here
+
                 $(document).on("click", ".attachment-view-btn", function() {
                     let FileName = $(this).data("url");
-                    let ext = FileName.split('.').pop().toLowerCase()
+                    let Name = $(this).data("name");
+                    $("#ViewerTitle").text(Name);
+                    let ext = FileName.split('.').pop().toLowerCase();
                     let html = "";
+                    let fileUrl = FileName ? `{{ asset('announcementFiles/attachments/${FileName}') }}` : null;
 
                     if (ext == "pdf") {
-
                         html = `<object class="pdfViewer" data="" type="application/pdf"
-                                 style="width: 100%; height: 550px;">
-                                </object>`
-
+                 style="width: 100%; height: 550px;">
+              </object>`;
                         $("#ViewerModalBody").html(html);
-
-                        fileUrl = FileName ? `{{ asset('announcementFiles/attachments/${FileName}') }}` : null
                         $('.pdfViewer').attr('data', fileUrl);
 
                     } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif") {
                         html =
-                            `<img src="{{ asset('announcementFiles/attachments/${FileName}') }}" alt="Attachment File" style="width: 100%; height: 550px;">`
+                            `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
                         $("#ViewerModalBody").html(html);
 
+                    } else if (ext == "txt") {
+                        html =
+                            `<div class="txt-preview-container" style="width: 100%; height: 550px; overflow: auto; white-space: pre-wrap; padding: 10px; background: #f8f9fa; border: 1px solid #ddd;"></div>`;
+                        $("#ViewerModalBody").html(html);
+
+                        $.ajax({
+                            url: fileUrl,
+                            dataType: "text",
+                            success: function(data) {
+                                $(".txt-preview-container").text(data);
+                            },
+                            error: function() {
+                                $(".txt-preview-container").text(
+                                    "Error: File could not be loaded.");
+                            }
+                        });
+
+                    } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
+                        ext == "pptx") {
+                        html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
+                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+                        $("#ViewerModalBody").html(html);
+
+                    } else if (ext == "csv") {
+                        html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
+              <table class="table table-striped table-hover table-bordered" id="csvTable">
+                  <thead class="thead-dark"></thead>
+                  <tbody></tbody>
+              </table>
+              <div class="csv-info mt-2 text-muted small"></div>
+            </div>`;
+                        $("#ViewerModalBody").html(html);
+
+                        $.ajax({
+                            url: fileUrl,
+                            dataType: "text",
+                            success: function(data) {
+                                let lines = data.split('\n').filter(line => line.trim() !== '');
+                                let tableHead = '';
+                                let tableBody = '';
+                                let rowCount = 0;
+                                let colCount = 0;
+
+                                if (lines.length > 0) {
+                                    // Process headers
+                                    let headers = lines[0].split(',');
+                                    colCount = headers.length;
+                                    tableHead += '<tr>';
+                                    headers.forEach(header => {
+                                        tableHead +=
+                                            `<th style="position: sticky; top: 0; background: #7DD7FF; color: white; min-width: 120px;">${header.trim()}</th>`;
+                                    });
+                                    tableHead += '</tr>';
+
+                                    // Process rows
+                                    for (let i = 1; i < lines.length; i++) {
+                                        let cells = lines[i].split(',');
+                                        if (cells.length === colCount) { // Only add complete rows
+                                            rowCount++;
+                                            tableBody += '<tr>';
+                                            cells.forEach(cell => {
+                                                tableBody +=
+                                                    `<td style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;" title="${cell.trim()}">${cell.trim()}</td>`;
+                                            });
+                                            tableBody += '</tr>';
+                                        }
+                                    }
+                                }
+
+                                $("#csvTable thead").html(tableHead);
+                                $("#csvTable tbody").html(tableBody);
+                                $(".csv-info").html(
+                                    `Showing ${rowCount} rows × ${colCount} columns`);
+
+                                // Apply additional styling after table is loaded
+                                $("#csvTable").css('width', '100%');
+                                $("#csvTable td, #csvTable th").css('padding', '8px 12px');
+                                $("#csvTable").addClass('table-sm'); // For more compact view
+                            },
+                            error: function() {
+                                $("#csvTable").html(
+                                    '<tr><td colspan="10" class="text-center text-danger">Error loading CSV file</td></tr>'
+                                );
+                            }
+                        });
+                    } else {
+                        html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
+                  <h4>Preview not available for .${ext} files</h4>
+                </div>`;
+                        $("#ViewerModalBody").html(html);
                     }
 
-
-
                     $("#viewDocument").modal("show");
-
-                })
+                });
 
             })
         </script>

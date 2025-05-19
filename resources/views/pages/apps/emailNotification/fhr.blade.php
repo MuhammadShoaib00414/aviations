@@ -54,7 +54,7 @@
     </div>
     <div class="data-table table-responsive">
         <table class="table dataTable mt-4 tableStandard" id="fhr-table">
-            <thead class="h-25px">
+            <thead class="h-20px">
                 <tr>
                     <th class="text-nowrap align-middle px-5" rowspan="2">No</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Name</th>
@@ -84,7 +84,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modal-title">Add FHR</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>

@@ -8,7 +8,8 @@ use App\Models\Admin\Flight;
 use App\Models\Admin\Service;
 use App\Models\Admin\Sla;
 use Yajra\DataTables\Facades\DataTables;
-
+use App\Models\Chat;
+use App\Models\ChatRecipient;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
@@ -23,6 +24,7 @@ use App\Models\HRM\StaffSequence;
 use App\Models\HRM\Shift;
 use App\Models\HRM\Condition;
 use App\Models\HRM\Airline;
+use App\Models\Admin\AirlineSlaService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 
@@ -44,14 +46,14 @@ class RosterController extends Controller
     {
         try {
             $decryptedId = decrypt($request->input('key'));
-            
+
             $roster = Roster::findOrFail($decryptedId);
             $roster->status = 1; // Set to published
             $roster->published_on = now();
             $roster->published_by = auth()->id(); // Record who published the roster
             $roster->save();
-            Flasher::addSuccess('Roster published successfully');
-            
+            Flasher::addSuccess('Roster published');
+
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -65,12 +67,18 @@ class RosterController extends Controller
     public function searchListReport(Request $request)
     {
         $listData = RosterServiceClient::with(['shift', 'airline'])
-            ->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
-            ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
-            ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+            ->leftJoin('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+            ->leftJoin('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+            ->leftJoin('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+            ->leftJoin('airports', 'hrm_employees.airport_id', '=', 'airports.id')
+            ->leftJoin('users as creator', 'roster_service_employee.created_by', '=', 'creator.id')
+            ->leftJoin('users as updater', 'roster_service_employee.updated_by', '=', 'updater.id')
             ->select(
                 'hrm_employees.first_name',
                 'hrm_employees.last_name',
+                'airports.iata_code as airportiata',
+                'airports.icao_code as airporticao',
+                'hrm_employees.airport_id as airport',
                 'hrm_employees.company as company',
                 'hrm_employees.staff_no as staff_no',
                 'conditions.name as condition_name',
@@ -83,21 +91,27 @@ class RosterController extends Controller
                 'roster_service_employee.updated_at as updated_at',
                 'positions.name as position_name',
                 'roster_service_employee.shift_id',
-                'roster_service_employee.airline_id'
+                'roster_service_employee.airline_id',
+                'roster_service_employee.created_by',
+                'roster_service_employee.updated_by',
+                'creator.name as created_by_name',
+                'updater.name as updated_by_name',
             )
-            ->where('roster_service_employee.roster_type_id', 2);
-
+            ->where('roster_service_employee.roster_type_id', 2)->get();
+        // dd($listData);
         return DataTables::of($listData)
             ->addIndexColumn()
             ->addColumn('airlinebase', function ($row) {
-                return optional($row->airline)->iata
-                    ? $row->airline->iata
-                    : optional($row->airline)->iata ?? '-';
+                if (optional($row->airline)->iata && $row->airportiata && $row->airporticao) {
+                    return $row->airportiata . ' | ' . $row->airporticao;
+                }
+
+                return '-';
             })
             ->addColumn('airline', function ($row) {
-                return optional($row->airline)->icao
-                    ? $row->airline->icao
-                    : optional($row->airline)->icao ?? '-';
+                return optional($row->airline)->icao && optional($row->airline)->iata
+                    ? $row->airline->iata . ' | ' . $row->airline->icao
+                    : (optional($row->airline)->icao ?? '-');
             })
             ->addColumn('costcenter', function ($row) {
                 return $row->company === 'XYZ Corp' ? '' : '';
@@ -108,8 +122,14 @@ class RosterController extends Controller
             ->editColumn('created_at', function ($row) {
                 return $row->created_at ? $row->created_at->format('Y-m-d H:i:s') : '';
             })
+            ->editColumn('created_by', function ($row) {
+                return $row->created_by_name ?? '-';
+            })
             ->editColumn('updated_at', function ($row) {
                 return $row->updated_at ? $row->updated_at->format('Y-m-d H:i:s') : '';
+            })
+            ->editColumn('updated_by', function ($row) {
+                return $row->updated_by_name ?? '-';
             })
             ->make(true);
     }
@@ -118,7 +138,7 @@ class RosterController extends Controller
     {
         if (!\Auth::user()->can('Staff Roster')) {
             return redirect()->back()->with('error', __('Permission denied.'));
-        }  
+        }
         $conditions = Condition::all();
         $flights = Flight::all();
         $employees = Employee::with(['user.airport'])->get();
@@ -483,14 +503,32 @@ class RosterController extends Controller
     public function searchQueryReport(Request $request)
     {
 
-        $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : Carbon::now()->subDays(15)->format('Y-m-d');
-        $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : Carbon::now()->format('Y-m-d');
+        $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : Carbon::today()->format('Y-m-d');
+        $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : Carbon::today()->addDays(7)->format('Y-m-d');
 
         $rosters = RosterServiceClient::query()
-            ->with(['getEmployee', 'airport', 'empCondition', 'shift', 'airline', 'service', 'sla'])
-            ->whereHas('roster', function ($query) {
-                $query->where('status', 1);
-                $query->where('type', 2);
+            ->with([
+                'getEmployee',
+                'airport',
+                'empCondition',
+                'shift',
+                'airline',
+                'service',
+                'sla',
+                'servicesairline',
+                'airlineSla',
+                'airlineSlaService',
+                'createdByUser',
+                'updatedByUser'
+            ])
+
+            ->when($request->roster_type_id, function ($q) use ($request) {
+                $typeIds = (array) $request->roster_type_id;
+
+                if (!in_array('all', $typeIds)) {
+                    return $q->whereIn('roster_type_id', $typeIds);
+                }
+                return $q;
             })
             ->whereBetween('date', [$time_in, $time_out])
             ->when($request->staff_id, function ($q) use ($request) {
@@ -518,20 +556,29 @@ class RosterController extends Controller
             return [
                 // 'no' => $roster + 1,
                 'staff' => $roster->getEmployee ? ($roster->getEmployee->first_name . ' ' . $roster->getEmployee->last_name) : 'N/A',
-                'station' => $roster->airport->iata_code ?? '-',
+                'station' => $roster->airport->iata_code . ' | ' . $roster->airport->icao_code ?? '-',
                 'condition' => $roster->empCondition->name ?? '-',
                 'shift' => $roster->shift->shift_name ?? '-',
                 'airline' => optional($roster->airline)->iata && optional($roster->airline)->icao
                     ? optional($roster->airline)->iata . ' | ' . optional($roster->airline)->icao
                     : '-',
-                'service' => $roster->sla->abbr ?? '-',
+                'service' => $roster->roster_type_id == 2
+                    ? ($roster->airlineSlaService->abbr ?? '-')
+                    : ($roster->servicesairline->abbr ?? '-'),
                 'note' => $roster->remark ?? '-',
                 'time_in' => $roster->time_in ? date('Y-M-d H:i', strtotime($roster->time_in)) : '-',
                 'actual_time_in' => $roster->actual_time_in ? date('Y-M-d H:i', strtotime($roster->actual_time_in)) : '-',
                 'time_out' => $roster->time_out ? date('Y-M-d H:i', strtotime($roster->time_out)) : '-',
                 'actual_time_out' => $roster->actual_time_out ? date('Y-M-d H:i', strtotime($roster->actual_time_out)) : '-',
                 'id' => $roster->id,
-
+                'created_at' => ($roster->created_at && $roster->created_at != '0000-00-00 00:00:00')
+                    ? \Carbon\Carbon::parse($roster->created_at)->format('Y-m-d H:i:s')
+                    : '-',
+                'created_by' => optional($roster->createdByUser)->name ?? '-',
+                'updated_at' => ($roster->updated_at && $roster->updated_at != '0000-00-00 00:00:00')
+                    ? \Carbon\Carbon::parse($roster->updated_at)->format('Y-m-d H:i:s')
+                    : '-',
+                'updated_by' => optional($roster->updatedByUser)->name ?? '-',
             ];
         });
 
@@ -541,8 +588,15 @@ class RosterController extends Controller
     // Edit Query Report
     public function editQueryReport($id)
     {
-
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
+
+        $serviceId = null;
+        if ($rosterServiceClient->roster_type_id == 2) {
+            $service = $rosterServiceClient->airlineSlaService;
+            $serviceId = $service?->id ?? null;
+        } else {
+            $serviceId = $rosterServiceClient->sla_id;
+        }
 
         $employee = Employee::where('id', $rosterServiceClient->employee_id)->first();
         $employee_name = $employee->name;
@@ -555,12 +609,12 @@ class RosterController extends Controller
         return response()->json([
             'id' => $rosterServiceClient->id,
             'staff' => $employee_name,
-            'condition_ids' => $rosterServiceClient->condition_id, // Adjust as per your database structure
-            'sla_ids' => $rosterServiceClient->sla_id,
+            'condition_ids' => $rosterServiceClient->condition_id,
+            'sla_ids' => $serviceId,
             'airline_ids' => $rosterServiceClient->airline_id,
             'shift_ids' => $rosterServiceClient->shift_id,
-            'start' => $rosterServiceClient->time_in,
-            'end' => $rosterServiceClient->time_out,
+            'start' => \Carbon\Carbon::parse($rosterServiceClient->time_in)->format('Y-m-d H:i'),
+            'end' => \Carbon\Carbon::parse($rosterServiceClient->time_out)->format('Y-m-d H:i'),
             'conditions' => $conditions,
             'shifts' => $shifts,
             'airlines' => $airlines,
@@ -571,27 +625,45 @@ class RosterController extends Controller
     // Update Query Data
     public function updateQueryData(Request $request, $id)
     {
-
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
-
-
+        $sla = null;
+        if ($rosterServiceClient->roster_type_id == 2) {
+            $sla = Sla::where('airline_id', $request->airline_id)
+                ->where('service_id', $request->sla_id)
+                ->first();
+        }
+        // dd($request->all(), $sla);
         $rosterServiceClient->condition_id = $request->condition_id;
-        $rosterServiceClient->sla_id = $request->sla_id;
+        $rosterServiceClient->sla_id = ($rosterServiceClient->roster_type_id == 2 && $sla) ? $sla->id : $request->sla_id;
         $rosterServiceClient->airline_id = $request->airline_id;
         $rosterServiceClient->shift_id = $request->shift_id;
         $rosterServiceClient->time_in = $request->start;
         $rosterServiceClient->time_out = $request->end;
+        $rosterServiceClient->updated_at = now();
+        $rosterServiceClient->updated_by = auth()->id();
+
         $rosterServiceClient->save();
-        return response()->json(['message' => 'Data updated successfully.']);
+
+        Flasher::addSuccess("Office Duty Updated!");
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+        ]);
     }
 
     public function deleteQueryData($id)
     {
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
         $rosterServiceClient->delete();
-        
 
-        return response()->json(['message' => 'Data deleted successfully.']);
+        Flasher::addSuccess("Office Duty Deleted!");
+        return response()->json([
+            'status' => true,
+            'flasher' =>  Flasher::render(),
+        ]);
+        // return response()->json(['message' => 'Data deleted successfully.']);
+
     }
 
 
@@ -823,7 +895,7 @@ class RosterController extends Controller
         }
 
         // \DB::commit();
-        session()->flash('success', 'Roster created successfully.');
+        session()->flash('success', 'Roster created.');
         return response()->json(['success' => true]);
         // } catch (\Exception $e) {
         //     \DB::rollBack();
@@ -838,6 +910,7 @@ class RosterController extends Controller
     {
         DB::beginTransaction();
         try {
+            //            dd($request->all());
             $validatedData = $request->validate([
                 'airport_id' => 'required|integer',
                 'date' => 'required|date',
@@ -955,8 +1028,15 @@ class RosterController extends Controller
                     }
                 }
             }
+
+            if (isset($request->sendChat) && $request->sendChat == 1) {
+                $chat  = $this->sendChat($request);
+                //                dd($chat);
+            }
+
+
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Roster created. ']);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -965,6 +1045,76 @@ class RosterController extends Controller
             ], 500);
         }
     }
+
+    public function sendChat($request)
+    {
+        if (!empty($request->services)) {
+            $group = '';
+            $group .= '<table class="table chat-table">
+            <thead>
+                <tr>
+                    <th>Service Name</th>
+                    <th>Employee Name</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+            $grouped = collect($request->services)->groupBy('service_id');
+
+            foreach ($grouped as $service_id => $serviceGroup) {
+                $service = AirlineSlaService::find($service_id);
+                $serviceName = $service ? $service->abbr : 'Unknown';
+
+                $isFirstRow = true;
+
+                foreach ($serviceGroup as $entry) {
+                    $employee = Employee::find($entry['employee_id']);
+                    $employeeName = $employee ? $employee->first_name . ' ' . $employee->last_name : 'Unknown';
+
+                    $group .= '<tr>';
+                    $group .= $isFirstRow ? '<td>' . $serviceName . '</td>' : '<td></td>';
+                    $group .= '<td>' . $employeeName . '</td>';
+                    $group .= '</tr>';
+
+                    $isFirstRow = false;
+                }
+            }
+
+            $group .= '</tbody></table>';
+
+            $group = trim(preg_replace('/\s+/', ' ', $group));
+
+            $data = [
+                'flight_id' => $request->flight_id,
+                'sender_id' => Auth::user()->id,
+                'other' => "<div class='rounded'>{$group}</div>",
+                'message_from' => 'STAFF',
+            ];
+
+            $chat = Chat::create($data);
+
+            if (!empty($chat)) {
+                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+
+                $recipients = $users->map(function ($user_id) use ($chat) {
+                    return [
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $user_id,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ];
+                });
+
+                ChatRecipient::insert($recipients->toArray());
+            }
+
+            return $chat;
+        }
+
+        return null;
+    }
+
+
 
     public function assignEmployeeDrag(Request $request)
     {
@@ -1094,13 +1244,13 @@ class RosterController extends Controller
                 }
 
                 DB::commit();
-                return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+                return response()->json(['success' => true, 'message' => 'Roster created. ']);
             } else {
                 return response()->json([
                     'success' => false,
                     'message' => 'Service Doesnot Match ',
                 ], 500);
-                return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+                return response()->json(['success' => true, 'message' => 'Roster created. ']);
             }
         } catch (\Exception $e) {
             DB::rollBack();
@@ -1237,7 +1387,7 @@ class RosterController extends Controller
             }
 
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Roster created. ']);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -1396,7 +1546,7 @@ class RosterController extends Controller
                 }
             }
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Roster created. ']);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -1406,7 +1556,7 @@ class RosterController extends Controller
         }
     }
 
-   /**
+    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -1419,20 +1569,20 @@ class RosterController extends Controller
      */
     public function getEmployeesByAirport(Request $request)
     {
-        $employees = Employee::with([
+        $employees = Employee::where('deleted_at', null)->with([
             'user' => function ($query) {
                 $query->select('id', 'name', 'airport_id')
-                      ->with(['airport' => function ($airportQuery) {
-                          $airportQuery->select('id', 'iata_code');
-                      }]);
+                    ->with(['airport' => function ($airportQuery) {
+                        $airportQuery->select('id', 'iata_code');
+                    }]);
             }
         ])
-        ->select('id', 'first_name', 'last_name', 'airport_id', 'user_id')
-        ->whereHas('user', function ($query) use ($request) {
-            $query->where('airport_id', $request->airport_id);
-        })
-        ->get();
-    
+            ->select('id', 'first_name', 'last_name', 'airport_id', 'user_id')
+            ->whereHas('user', function ($query) use ($request) {
+                $query->where('airport_id', $request->airport_id);
+            })
+            ->get();
+
         return response()->json(['employees' => $employees]);
     }
     // public function getEmployeesByAirport(Request $request)
@@ -1468,7 +1618,7 @@ class RosterController extends Controller
     //             ],
     //         ];
     //     });
-    
+
     //     return response()->json(['employees' => $employees]);
     // }
     public function store(Request $request)
@@ -1567,6 +1717,12 @@ class RosterController extends Controller
             if ($flight_id === "null") {
                 $flight_id = null;
             }
+            $serviceId = $request->sla_id;
+            $sla = Sla::where('airport_id', $request->airport_id)
+                ->where('service_id', $serviceId)
+                ->first();
+            //   dd($sla,$request->airport_id,$serviceId);
+
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
                 'condition_id' => $request->condition_id[$index],
@@ -1576,22 +1732,24 @@ class RosterController extends Controller
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
                 'date' => $combinedDate->format('Y-m-d'),
-                //                'date' => $combinedDate->format('j-M-y'),
+                //'date' => $combinedDate->format('j-M-y'),
                 'remark' => $request->remarks[$index] ?? null,
-                'sla_id' => $sla,
+                'sla_id' => $sla->id ?? null,
                 'airport_id' => $request->airport_id,
                 'entry_time' => now(),
                 'user_id' => $userId,
+                'created_by' => auth()->id(),
                 'roster_type_id' => 2,
                 'is_active' => 1,
                 'updated_at' => null,
+                'updated_by' => null,
                 'roster_id' => $roster->id,
                 'roster_service_id' => $rosterService->id,
                 'department_id' => $departmentId,
             ]);
         }
 
-        return redirect()->back()->with('success', 'Records saved successfully!');
+        return redirect()->back()->with('success', 'Office Duties Added');
     }
     /**
      * Display the specified resource.
@@ -1756,33 +1914,34 @@ class RosterController extends Controller
         ]);
     }
 
-    public function RosterLoadAndPublish(Request $request){
+    public function RosterLoadAndPublish(Request $request)
+    {
 
         $rosterdata = RosterService::with('roster')->get();
-        
+
         // Check if a key is provided in the request
         if ($request->has('key')) {
             try {
                 // Decrypt the key to get the original ID
                 $decryptedId = decrypt($request->query('key'));
-                
+
                 // Find the selected roster
                 $selectedRoster = Roster::find($decryptedId);
-                
+
                 // Get necessary data
                 $airports = DB::table('airports')->where('handling_airport', 1)->get();
                 $airlines = DB::table('airline')->get();
                 $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
-                
+
                 // Staff roster
                 $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
                 $groupedRosters = $rosters->where('roster_id', $decryptedId)->groupBy('employee_id');
-                
+
                 // Flight roster
                 $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])
                     ->where('roster_id', $decryptedId)
                     ->get();
-                
+
                 // Pass all necessary data to the view
                 return view('pages.apps.hr-module.roster-load-and-publish.index', compact(
                     'airports',
@@ -1801,52 +1960,52 @@ class RosterController extends Controller
 
         // If no key is provided, show the initial view with roster list
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
-        
+
         // Get roster data with airport information and creator details
         $rostersQuery = Roster::where('airline_id', '!=', -1)
             ->with(['createdBy', 'publishedBy', 'airport']);
-            
+
         // Apply filters
         if ($request->filled('airport_id')) {
             $rostersQuery->where('airport_id', $request->airport_id);
         }
-        
+
         if ($request->filled('from_date')) {
             $rostersQuery->where('from', '>=', $request->from_date);
         }
-        
+
         if ($request->filled('to_date')) {
             $rostersQuery->where('to', '<=', $request->to_date);
         }
-        
+
         if ($request->filled('status') && in_array($request->status, ['0', '1'])) {
             $rostersQuery->where('status', $request->status);
         }
-        
+
         // Order by created date descending
         $rostersQuery->orderBy('created_at', 'desc');
-        
+
         // Paginate the results
         $rosters = $rostersQuery->paginate(10);
-            
+
         // Format data for the table
         $formattedRosters = collect();
-        foreach($rosters as $roster) {
+        foreach ($rosters as $roster) {
             $airport = $roster->airport;
-            
+
             // Format dates
             $fromDate = \Carbon\Carbon::parse($roster->from)->format('Y-m-d');
             $toDate = \Carbon\Carbon::parse($roster->to)->format('Y-m-d');
             $createdDate = \Carbon\Carbon::parse($roster->created_at)->format('Y-m-d');
             $publishedDate = $roster->published_on ? \Carbon\Carbon::parse($roster->published_on)->format('Y-m-d') : null;
-            
+
             // Creator and publisher names
             $createdByName = $roster->createdBy ? $roster->createdBy->name : 'N/A';
             $publishedByName = $roster->publishedBy ? $roster->publishedBy->name : '';
-            
+
             // Encrypt ID for secure URLs
             $encryptedId = encrypt($roster->id);
-            
+
             $formattedRosters->push([
                 'id' => $roster->id,
                 'encrypted_id' => $encryptedId,
@@ -1861,7 +2020,7 @@ class RosterController extends Controller
                 'status' => $roster->status // 0 for draft, 1 for published
             ]);
         }
-        
+
         // Create a custom paginator to maintain pagination with the formatted data
         $formattedRosters = new \Illuminate\Pagination\LengthAwarePaginator(
             $formattedRosters,
@@ -1870,9 +2029,9 @@ class RosterController extends Controller
             $rosters->currentPage(),
             ['path' => \Illuminate\Pagination\Paginator::resolveCurrentPath()]
         );
-        
+
         $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
-        
+
         return view('pages.apps.hr-module.roster-load-and-publish.index', compact(
             'airports',
             'draftPublishedAirline',
@@ -1880,10 +2039,10 @@ class RosterController extends Controller
             'formattedRosters'
         ));
     }
-    
+
     /**
      * Delete a roster record and its associated data
-     * 
+     *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
@@ -1891,26 +2050,26 @@ class RosterController extends Controller
     {
         try {
             $decryptedId = decrypt($request->input('key'));
-            
+
             // Begin transaction
             \Illuminate\Support\Facades\DB::beginTransaction();
-            
+
             // First delete related records from roster_service_employee
             $rosterServiceIds = RosterService::where('roster_id', $decryptedId)->pluck('id')->toArray();
             if (!empty($rosterServiceIds)) {
                 RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->delete();
             }
-            
+
             // Delete roster services
             RosterService::where('roster_id', $decryptedId)->delete();
-            
+
             // Finally delete the roster
             $roster = Roster::findOrFail($decryptedId);
             $roster->delete();
-            
+
             // Commit transaction
             \Illuminate\Support\Facades\DB::commit();
-            Flasher::addSuccess('Roster deleted successfully');
+            Flasher::addSuccess('Roster deleted');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -1920,7 +2079,7 @@ class RosterController extends Controller
         } catch (\Exception $e) {
             // Rollback in case of error
             \Illuminate\Support\Facades\DB::rollBack();
-            
+
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }
@@ -1935,20 +2094,20 @@ class RosterController extends Controller
     {
         $rostersQuery = Roster::where('airline_id', '!=', -1)
             ->with(['createdBy', 'publishedBy', 'airport']);
-            
+
         // Apply filters
         if ($request->filled('airport_id')) {
             $rostersQuery->where('airport_id', $request->airport_id);
         }
-        
+
         if ($request->filled('from_date')) {
             $rostersQuery->where('from', '>=', $request->from_date);
         }
-        
+
         if ($request->filled('to_date')) {
             $rostersQuery->where('to', '<=', $request->to_date);
         }
-        
+
         if ($request->filled('status') && in_array($request->status, ['0', '1'])) {
             $rostersQuery->where('status', $request->status);
         }
@@ -1980,24 +2139,24 @@ class RosterController extends Controller
                 return $roster->published_on ? \Carbon\Carbon::parse($roster->published_on)->format('Y-m-d') : '';
             })
             ->addColumn('status_display', function ($roster) {
-                return $roster->status == 0 ? 
-                    '<span class="badge bg-warning">Draft</span>' : 
+                return $roster->status == 0 ?
+                    '<span class="badge bg-warning">Draft</span>' :
                     '<span class="badge bg-success">Published</span>';
             })
             ->addColumn('action', function ($roster) {
                 $encryptedId = encrypt($roster->id);
                 $viewUrl = url('roster-load-and-publish?key=' . $encryptedId);
-                
+
                 $buttons = '<div class="d-flex">';
                 $buttons .= '<a href="' . $viewUrl . '" class="btn btn-sm btn-primary me-2"><i class="ti ti-eye"></i></a>';
-                
+
                 if ($roster->status == 0) {
                     $buttons .= '<button class="btn btn-sm btn-success me-2 publish-btn" data-id="' . $encryptedId . '"><i class="ti ti-send"></i></button>';
                 }
-                
+
                 $buttons .= '<button class="btn btn-sm btn-danger delete-btn" data-id="' . $encryptedId . '"><i class="ti ti-trash"></i></button>';
                 $buttons .= '</div>';
-                
+
                 return $buttons;
             })
             ->rawColumns(['status_display', 'action'])

@@ -28,6 +28,7 @@ class MonthlyStaticsController extends Controller
             ->where('handling_airport', 1)
             ->get();
         $airlines = DB::table('airline')
+            ->where('deleted_at', null)
             ->select('id', 'name', 'icao', 'iata')
             ->get();
         return view('pages.apps.occ.monthly-statics', [

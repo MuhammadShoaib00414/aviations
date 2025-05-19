@@ -70,7 +70,7 @@ class DepartmentController extends Controller
             $subDepartment->save();
         }
 
-        return redirect()->back()->with('success', 'Department added successfully!');
+        return redirect()->back()->with('success', 'Department added');
     }
 
     public function show(Department $department)
@@ -97,7 +97,7 @@ class DepartmentController extends Controller
 
     public function update(Request $request, $id)
     {
-//         dd($request->all());
+        //         dd($request->all());
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
@@ -123,7 +123,7 @@ class DepartmentController extends Controller
                     $subDepartment->save();
                 }
             }
-        }elseif ($request->sub_department == "0") {
+        } elseif ($request->sub_department == "0") {
             $subDepartment = $department->subDepartments()->first();
             if ($subDepartment) {
                 $subDepartment->delete();
@@ -132,7 +132,7 @@ class DepartmentController extends Controller
             Department::where('id', $id)->update(['sub_department' => 0]);
         }
 
-        return redirect()->back()->with('success', 'Department updated successfully!');
+        return redirect()->back()->with('success', 'Department updated');
     }
 
     public function destroy($id)
@@ -140,7 +140,7 @@ class DepartmentController extends Controller
         $department = Department::findOrFail($id);
         $department->delete();
 
-        return redirect()->back()->with('success', 'Department deleted successfully!');
+        return redirect()->back()->with('success', 'Department Deleted');
     }
 
 
@@ -178,7 +178,7 @@ class DepartmentController extends Controller
             'user_name' => auth()->user()->name,
         ]);
         // Add success message to the flasher
-        Flasher::addSuccess('Shift created successfully!');
+        Flasher::addSuccess('Shift created');
 
         return response()->json([
             'success' => true,
@@ -213,41 +213,43 @@ class DepartmentController extends Controller
             'end_time' => $request->end_time,
         ]);
 
-        return response()->json(['success' => 'Shift updated successfully!']);
+        return response()->json(['success' => 'Shift updated']);
     }
 
     public function shift_destroy($id)
     {
         $shift = Shift::findOrFail($id);
         $shift->delete(); // Soft delete
-        return redirect()->back()->with('success', 'Shift deleted successfully.');
+        return redirect()->back()->with('success', 'Shift Deleted.');
     }
 
     public function condition_store(Request $request)
     {
         $request->validate([
             'condition_name' => 'required|string|max:255',
+            // 'condition_abbr' => 'required|string|max:255',
         ]);
         $condition = Condition::create([
             'name' => $request->input('condition_name'),
+            'abbr' => strtoupper($request->input('condition_abbr')),
             'user_name' => auth()->user()->name,
         ]);
 
-        session()->flash('success', 'Condition successfully added!');
+        // session()->flash('success', 'Condition successfully added!');
 
-        Flasher::addSuccess('Condition successfully added!');
+        Flasher::addSuccess('New Condition Added');
 
         return response()->json([
             'id' => $condition->id,
             'flasher' => Flasher::render(),
 
             'name' => $condition->name,
-            'message' => 'Condition successfully added!'
+            'message' => 'New Condition Added'
         ]);
     }
     public function getConditionsData()
     {
-        $conditions = Condition::select('id', 'name')->get();
+        $conditions = Condition::select('id', 'name', 'abbr')->get();
         return response()->json(['data' => $conditions]);
     }
 
@@ -256,22 +258,26 @@ class DepartmentController extends Controller
     {
         $request->validate([
             'condition_name' => 'required|string|max:255',
+            // 'condition_abbr' => 'required|string|max:255',
         ]);
 
         $condition = Condition::findOrFail($id);
         $condition->update([
             'name' => $request->input('condition_name'),
+            'abbr' => strtoupper($request->input('condition_abbr')),
         ]);
 
-        Flasher::addSuccess("Condition update successfully!");
+        Flasher::addSuccess("Condition updated");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),
+            'id' => $condition->id,
+            'name' => $condition->name,
         ]);
         return response()->json([
             'id' => $condition->id,
             'name' => $condition->name,
-            'message' => 'Condition Successfully updated!'
+            'message' => 'Condition updated'
         ]);
     }
     public function Conditiondestroy($id)
@@ -279,24 +285,25 @@ class DepartmentController extends Controller
         $item = Condition::findOrFail($id);
         $item->delete();
 
-        Flasher::addSuccess("Condition deleted successfully!");
+        Flasher::addSuccess("Condition Deleted");
         return response()->json([
             'status' => true,
             'flasher' =>  Flasher::render(),
         ]);
     }
 
-    public function HRSetting(Request $request){
+    public function HRSetting(Request $request)
+    {
         $departments = Department::get();
         $roles = ModelsRole::all();
 
-        return view('pages.apps.hr-module.setting.index', compact('departments','roles'));
+        return view('pages.apps.hr-module.setting.index', compact('departments', 'roles'));
     }
 
     public function departmentData(Request $request)
     {
         $departments = Department::get();
-//        dd($departments);
+        //        dd($departments);
 
 
         return DataTables::of($departments)
@@ -314,23 +321,17 @@ class DepartmentController extends Controller
 
             ->addColumn('sub_department', function ($row) {
                 if ($row->sub_department == '1') {
-                    return '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                     class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                    <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
-                </svg>';
+                    return '✔️';
                 } else {
-                    return '<i style="color: #ff0000;"><span class="">x</span></i>';
+                    return '❌';
                 }
             })
 
             ->addColumn('library', function ($row) {
                 if ($row->library) {
-                    return '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                     class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                    <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
-                </svg>';
+                    return '✔️';
                 } else {
-                    return '<i style="color: #ff0000;"><span class="">x</span></i>';
+                    return '❌';
                 }
             })
 

@@ -63,7 +63,7 @@
                     <div class="data-table table-responsive align-middle mt-1">
                         <table class="table align-middle tableStandard"
                                id="kt_table_read_and_sign_library_filter">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                             <tr class="align-middle">
                                 <th rowspan="2" class="px-5">No</th>
                                 <th rowspan="2" class="px-5">Library</th>
@@ -103,6 +103,13 @@
                 fixedColumns: {
                     leftColumns:3,
                 },
+                initComplete: function() {
+                        const $tableWrapper = $('#kt_table_read_and_sign_library_filter').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 ajax: {
                     url: "{{ route('admin.airline.readSign', ['airlineId' => $airline->id]) }}",
                     type: "GET",
@@ -164,7 +171,7 @@
 
 
                 order: [
-                    [1, 'asc']
+                    [8, 'desc']
                 ],
                 rowCallback: function(row, data, index) {
                     // Indexing starts from 1, so we add 1 to the index for correct numbering

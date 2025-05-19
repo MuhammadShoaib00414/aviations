@@ -37,6 +37,13 @@
             font-weight: bold;
             cursor: pointer;
         }
+
+        #tableContainer .dataTables_length {
+            padding-right: 1.25rem !important;
+        }
+        #LeaveSummaryTable_wrapper .dataTables_length {
+            padding-right: 1.25rem !important;
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -75,7 +82,7 @@
                                 <label class="ms-2 mb-0">Department</label>
 
                                 <select class="input rounded h-25px" id="department" name="department[]"
-                                    multiple="multiple" data-close-on-select="false"
+                                    multiple="multiple" data-allow-clear="true" data-close-on-select="false"
                                     data-placeholder="Select Department">
                                     <option value="select-all" class="department-option">Select All</option>
                                     @foreach ($departments as $department)
@@ -193,7 +200,7 @@
                     </div>
                     <div class="card-footer p-3">
                         <div class="col-sm-12 mt-1 ">
-                            <div class="d-flex justify-content-end pe-3">
+                            <div class="d-flex justify-content-end">
                                 <button type="button" id="reset"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                                     fdprocessedid="nkv37y">
@@ -213,7 +220,7 @@
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#LeaveDetail" data-bs-toggle="tab"
                         class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                        tabindex="-1"> Leave Detail Report
+                        tabindex="-1"> Leave Detailed Report
                         <span class="underline"></span>
                     </a>
                 </li>
@@ -227,14 +234,14 @@
                 </li>
             </ul>
             <div class="tab-content">
-                <div class="tab-pane fade show active" id="LeaveDetail">
+                <div class="tab-pane report-tab-pane fade show active" id="LeaveDetail">
                     <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="monthButtonsContainer">
                     </div>
                     <div class="tab-contant">
                         <div class="tab-pane fade show active" id="january">
                             <div class="row mt-2">
                                 <div class="col mt-1 ">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-5">
                                         <button type="button" class="btn btn-primary btn-sm w-95px"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-up fs-2">
@@ -282,12 +289,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="tab-pane fade" id="LeaveSummary" role="tabpanel">
+                <div class="tab-pane report-tab-pane fade" id="LeaveSummary" role="tabpanel">
                     <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="LeaveSummaryButtonsContainer">
                     </div>
                     <div class="row mt-2">
                         <div class="col mt-1 ">
-                            <div class="d-flex justify-content-end exportBtns">
+                            <div class="d-flex justify-content-end exportBtns pe-5">
                                 <button type="button" class="btn btn-primary btn-sm w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
@@ -481,35 +488,15 @@
 
                 // Initialize Radio Filter
 
-                $(".subNav").on("click", function() {
-                    let id = $(this).attr("href");
-                    let table = $(`${id} .data-table`).find("table");
-                    let tableID = table.attr("id");
+                $('.subNav').on('shown.bs.tab', function(e) {
+                    var activeTab = $(e.target).attr("href");
 
-                    if ($.fn.DataTable.isDataTable(`#${tableID}`)) {
-                        $(`#${tableID}`).DataTable().destroy();
-
-                        $(`#${tableID}`).DataTable({
-                            serverSide: false,
-                            processing: true,
-                            searching: true,
-                            paging: true,
-                            pageLength: 500,
-                            // autoWidth: false,
-                            lengthMenu: [
-                                [10, 25, 50, 100, 500, -1],
-                                [10, 25, 50, 100, 500, "All"],
-                            ],
-                            dom: 'lfrtip',
-                            fixedHeader: true,
-                            scrollX: true,
-                            order: [
-                                [0, 'asc']
-                            ]
-                        })
+                    if (activeTab === "#LeaveDetail") {
+                        LeaveDetailedTable();
+                    } else if (activeTab === "#LeaveSummary") {
+                        LeaveSummaryTable();
                     }
-
-                })
+                });
 
 
 
@@ -591,6 +578,82 @@
 
                 // Tab Click Function Here
 
+                function LeaveDetailedTable() {
+
+                    if ($.fn.DataTable.isDataTable('#LeaveTable')) {
+                        $('#LeaveTable').DataTable().destroy();
+                    }
+
+                    $("#LeaveTable").DataTable({
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        // autoWidth: false,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"],
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 2,
+                        },
+                        scrollX: true,
+                        order: [
+                            [0, 'asc']
+                        ]
+                    })
+
+                    const $scrollBody = $('.dataTables_scrollBody');
+                    enableHorizontalScrollOnDrag($scrollBody);
+
+                    setTimeout(initializeTooltips, 1000);
+                    $('#tableContainer').on('draw.dt', '#LeaveTable', function() {
+                        initializeTooltips();
+                    });
+
+
+
+                }
+
+                function LeaveSummaryTable() {
+
+
+                    if ($.fn.DataTable.isDataTable('#LeaveSummaryTable')) {
+                        $('#LeaveSummaryTable').DataTable().destroy();
+                    }
+
+
+
+                    $("#LeaveSummaryTable").DataTable({
+                        serverSide: false,
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        // autoWidth: false,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"],
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 2,
+                        },
+                        scrollX: true,
+                        order: [
+                            [0, 'asc']
+                        ]
+                    })
+
+                    const $scrollBody = $('.dataTables_scrollBody');
+                    enableHorizontalScrollOnDrag($scrollBody);
+
+
+                }
 
 
 
@@ -632,8 +695,19 @@
                     });
                 }
 
-                const $scrollBody = $('.dataTables_scrollBody');
-                enableHorizontalScrollOnDrag($scrollBody);
+                function handleAjaxSuccess() {
+                    var activeTab = $(".report-tab-pane.active").attr("id");
+
+                    // Small delay to ensure DOM is ready
+
+                    if (activeTab === "LeaveDetail") {
+                        LeaveDetailedTable();
+                    } else if (activeTab === "LeaveSummary") {
+                        LeaveSummaryTable();
+                    }
+
+                }
+
 
                 // Update Table Head Here
 
@@ -663,41 +737,9 @@
                             $('#tableContainer').html('');
                             $('#tableContainer').html(response['table']);
 
-                            if ($.fn.DataTable.isDataTable('#LeaveTable')) {
-                                $('#LeaveTable').DataTable().destroy();
-                            }
+                            handleAjaxSuccess();
 
 
-
-                            $("#LeaveTable").DataTable({
-                                serverSide: false,
-                                processing: true,
-                                searching: true,
-                                paging: true,
-                                pageLength: 500,
-                                // autoWidth: false,
-                                lengthMenu: [
-                                    [10, 25, 50, 100, 500, -1],
-                                    [10, 25, 50, 100, 500, "All"],
-                                ],
-                                dom: 'lfrtip',
-                                fixedHeader: true,
-                                fixedColumns: {
-                                    leftColumns: 5,
-                                },
-                                scrollX: true,
-                                order: [
-                                    [0, 'asc']
-                                ]
-                            })
-
-                            const $scrollBody = $('.dataTables_scrollBody');
-                            enableHorizontalScrollOnDrag($scrollBody);
-
-                            setTimeout(initializeTooltips, 1000);
-                            $('#tableContainer').on('draw.dt', '#LeaveTable', function() {
-                                initializeTooltips();
-                            });
 
 
                         },
@@ -716,10 +758,10 @@
                         department: $("#department").val(),
                         station: $("#airport").val(),
                         toDate: $('#toDate').val(),
+                        status: $("#status").val(),
                         year: $('#yearSelect').val(),
                         months: $('#monthSelect').val(),
-                        period: $('#periodSelectexport').val(),
-                        status: $("#status").val(),
+                        period: $('#periodSelectexport').val()
                     };
 
                     $('#LeaveSummaryTableContainer').html('');
@@ -733,36 +775,7 @@
                             $('#LeaveSummaryTableContainer').html('');
                             $('#LeaveSummaryTableContainer').html(response['table']);
 
-                            if ($.fn.DataTable.isDataTable('#LeaveSummaryTable')) {
-                                $('#LeaveSummaryTable').DataTable().destroy();
-                            }
-
-
-
-                            $("#LeaveSummaryTable").DataTable({
-                                serverSide: false,
-                                processing: true,
-                                searching: true,
-                                paging: true,
-                                pageLength: 500,
-                                // autoWidth: false,
-                                lengthMenu: [
-                                    [10, 25, 50, 100, 500, -1],
-                                    [10, 25, 50, 100, 500, "All"],
-                                ],
-                                dom: 'lfrtip',
-                                fixedHeader: true,
-                                fixedColumns: {
-                                    leftColumns: 2,
-                                },
-                                scrollX: true,
-                                order: [
-                                    [0, 'asc']
-                                ]
-                            })
-
-                            const $scrollBody = $('.dataTables_scrollBody');
-                            enableHorizontalScrollOnDrag($scrollBody);
+                            handleAjaxSuccess();
 
                         },
                         error: function(xhr) {
@@ -804,34 +817,7 @@
                             $('#tableContainer').html('');
                             $('#tableContainer').html(response['table']);
 
-                            if ($.fn.DataTable.isDataTable('#LeaveTable')) {
-                                $('#LeaveTable').DataTable().destroy();
-                            }
-
-                            $("#LeaveTable").DataTable({
-                                serverSide: false,
-                                processing: true,
-                                searching: true,
-                                paging: true,
-                                pageLength: 500,
-                                // autoWidth: false,
-                                lengthMenu: [
-                                    [10, 25, 50, 100, 500, -1],
-                                    [10, 25, 50, 100, 500, "All"],
-                                ],
-                                dom: 'lfrtip',
-                                fixedHeader: true,
-                                fixedColumns: {
-                                    leftColumns: 5,
-                                },
-                                scrollX: true,
-                                order: [
-                                    [0, 'asc']
-                                ]
-                            })
-
-                            const $scrollBody = $('.dataTables_scrollBody');
-                            enableHorizontalScrollOnDrag($scrollBody);
+                            handleAjaxSuccess();
 
 
                         },
@@ -869,44 +855,88 @@
                     const period = $('#periodSelectexport').val();
 
 
-
                     if (filterOption !== undefined && filterOption !== null && filterOption !== '') {
-
                         if (filterOption === 'FromToDate') {
                             if (fromDate === '' || toDate === '') {
                                 alert('Please select both From Date and To Date.');
                                 return;
                             }
-
                         } else if (filterOption === 'YearMonth') {
                             if ((selectedYears === null || selectedYears.length === 0) ||
                                 (selectedMonths === null || selectedMonths.length === 0)) {
                                 alert('Please select both Year(s) and Month(s).');
                                 return;
                             }
-
                         }
-
                     } else {
                         alert('Please select a filter option.');
                         return;
                     }
 
+
+
+
+                    $('#monthButtonsContainer').html('');
+                    $('#tableContainer').html('');
+                    $("#LeaveSummaryTableContainer").html("");
+
+
                     if (period !== "yearly") {
                         LoadLeaveSummaryTable();
+                    } else {
+                        const SummaryerrorMessage = `
+                            <div class="period-error-message" style="
+                                padding: 20px;
+                                margin: 20px auto;
+                                max-width: 500px;
+                                border: 1px solid #ffcccc;
+                                background-color: #fff0f0;
+                                border-radius: 5px;
+                                text-align: center;
+                            ">
+                                <h3 style="color: #d9534f; margin-top: 0;">
+                                    <i class="fa fa-exclamation-triangle"></i> Invalid Report Period
+                                </h3>
+                                <p>The "<strong>${period}</strong>" period is not supported for this report.</p>
+                                <p>Please select one of these options:</p>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li><strong>Monthly</strong></li>
+                                    <li><strong>Weekly</strong></li>
+                                    <li><strong>Quarterly</strong></li>
+                                    <li><strong>Daily</strong></li>
+                                </ul>
+                            </div>`;
+                        $("#LeaveSummaryTableContainer").html(SummaryerrorMessage);
+
                     }
-
-
-                    if ($.fn.DataTable.isDataTable('#LeaveTable')) {
-                        $('#LeaveTable').DataTable().destroy();
-                    }
-
-                    $('#tableContainer').html('');
-
 
 
                     if (period !== 'daily' && period !== 'quarterly') {
                         loadMonthButtonsAndThead();
+                    } else {
+                        const DetailederrorMessage = `
+                            <div class="period-error-message" style="
+                                padding: 20px;
+                                margin: 20px auto;
+                                max-width: 500px;
+                                border: 1px solid #ffcccc;
+                                background-color: #fff0f0;
+                                border-radius: 5px;
+                                text-align: center;
+                            ">
+                                <h3 style="color: #d9534f; margin-top: 0;">
+                                    <i class="fa fa-exclamation-triangle"></i> Invalid Report Period
+                                </h3>
+                                <p>The "<strong>${period}</strong>" period is not supported for this report.</p>
+                                <p>Please select one of these options:</p>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li><strong>Monthly</strong></li>
+                                    <li><strong>Weekly</strong></li>
+                                    <li><strong>Yearly</strong></li>
+                                </ul>
+                            </div>`;
+
+                        $("#tableContainer").html(DetailederrorMessage);
                     }
 
                 });

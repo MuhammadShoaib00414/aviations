@@ -3,9 +3,10 @@
 namespace App\Models\Admin;
 
 use App\Models\Admin\Sla;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\AirlineOtpSetting;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Airline extends Model
 {
@@ -53,7 +54,10 @@ class Airline extends Model
     ];
     protected $dates = ['deleted_at']; // Ensure 'deleted_at' is treated as a date
 
-
+    public function otpSettings()
+    {
+        return $this->hasMany(AirlineOtpSetting::class);
+    }
     public function getFullNameAttribute()
     {
         return "{$this->iata} | {$this->icao} | {$this->name}";
@@ -117,7 +121,7 @@ class Airline extends Model
     {
         return $this->belongsTo(Airport::class, 'airport_id'); // Adjust foreign key if necessary
     }
-   
+
 
     public function folders()
     {

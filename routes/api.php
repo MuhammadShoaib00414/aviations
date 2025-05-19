@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\FlightPositionController;
 
+//For APIs
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\FlightCommController;
+//
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -25,10 +30,24 @@ Route::get('/sync-aircraft-data', [FlightPositionController::class, 'syncFromRem
 
 Route::get('/sync-flight-position', [FlightPositionController::class, 'syncFlightPosition']);
 
+Route::get('/sync-flight-data', [FlightPositionController::class, 'syncFlightData']);
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
+    Route::post('login', [AuthController::class, 'login']);
 });
+
+Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group(function () {
+   Route::post('logout',        [AuthController::class, 'logout']);
+
+   Route::prefix('flight-comm')->group(function () {
+      Route::post('all-flights', [FlightCommController::class, 'allFlights']);
+      Route::post('get-flight-details', [FlightCommController::class, 'flightDetails']);
+   });
+});
+
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
 
 Route::get('/flight-watch/airline-filter-changer', [FlightWatchController::class, 'airlineFilterChange'])->name('flight-watch.airlineFilterChange');
 

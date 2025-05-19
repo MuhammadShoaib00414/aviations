@@ -26,6 +26,7 @@
 <div class="row">
     <div class="col-xl-12">
         <div class="card">
+{{--            <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">--}}
             <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">
                 <li class="nav-item-inner" role="presentation">
                     <a id="useradd-1-tab" role="tab" aria-selected="true" data-bs-toggle="tab" href="#useradd-1"
@@ -255,9 +256,9 @@
 
                     @include('pages.apps.hr-module.staff-list.profile.employee-leave-request')
                 </div>
-                <div class="tab-pane fade" id="attendance" aria-labelledby="attendanceTab">
-                    @include('pages.apps.hr-module.staff-list.profile.attendence')
-                </div>
+{{--                <div class="tab-pane fade" id="attendance" aria-labelledby="attendanceTab">--}}
+{{--                    @include('pages.apps.hr-module.staff-list.profile.attendence')--}}
+{{--                </div>--}}
                 <div class="tab-pane fade" id="attendance2">
                     <div class="card-body py-3">
                         @include('pages.apps.hr-module.staff-list.profile.attendence2')
@@ -332,6 +333,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
         <!-- Add more sections as needed -->
     </div>
@@ -347,7 +349,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Mark Hours
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                         aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
@@ -395,3 +397,67 @@
     </div>
 </div>
 
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Find all tab buttons
+        const tabButtons = document.querySelectorAll('#useradd-sidenav button[data-bs-toggle="tab"]');
+
+        // Add click event listeners to each button
+        tabButtons.forEach(function(button) {
+            button.addEventListener('click', function(event) {
+                // Explicitly hide all tab panes first
+                const allPanes = document.querySelectorAll('.tab-content .tab-pane');
+                allPanes.forEach(pane => {
+                    pane.classList.remove('show', 'active');
+                });
+
+                // Remove active class from all tab buttons
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                });
+
+                // Add active class to clicked button
+                this.classList.add('active');
+                this.setAttribute('aria-selected', 'true');
+
+                // Show only the corresponding tab pane
+                const targetId = this.getAttribute('data-bs-target');
+                const targetPane = document.querySelector(targetId);
+                if(targetPane) {
+                    targetPane.classList.add('show', 'active');
+                }
+            });
+        });
+
+        // Force re-initialize Bootstrap tabs
+        try {
+            // Try to properly dispose any existing tab instances
+            const tabElements = document.querySelectorAll('[data-bs-toggle="tab"]');
+            tabElements.forEach(function(tabElement) {
+                const tabInstance = bootstrap.Tab.getInstance(tabElement);
+                if (tabInstance) {
+                    tabInstance.dispose();
+                }
+            });
+
+            // Initialize fresh tab instances
+            tabElements.forEach(function(tabElement) {
+                new bootstrap.Tab(tabElement);
+            });
+        } catch (e) {
+            console.log('Bootstrap tabs initialization error:', e);
+        }
+    });
+</script>
+
+<!-- Additional style to ensure tabs don't overlap -->
+<style>
+    .tab-pane {
+        display: none;
+    }
+    .tab-pane.show.active {
+        display: block;
+    }
+</style>

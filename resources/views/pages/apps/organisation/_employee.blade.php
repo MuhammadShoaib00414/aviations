@@ -29,14 +29,19 @@
         overflow-x: auto;
         padding-bottom: 1rem;
     }
-
+    .mainColor{
+        background-color: #adc3ff ;
+    }
+    .subordinates .mainColor{
+        background-color: #ffffff
+    }
 </style>
 
 <div class="employee-container">
     <!-- Employee Card -->
 
     <div
-        class="bg-white px-2 py-3 rounded-lg shadow-md flex items-center justify-between mb-4 hover:shadow-lg transition-shadow duration-200 relative z-10">
+        class="mainColor px-2 py-3 rounded-lg shadow-md flex items-center justify-between mb-4 hover:shadow-lg transition-shadow duration-200 relative z-10">
         <div class="flex items-center space-x-6">
             <!-- Employee Image -->
             <div class="relative">
@@ -46,14 +51,17 @@
             </div>
             <!-- Employee Details -->
             <div class="ms-3">
-                <h2 class="font-bold text-md text-gray-800 w-200px">{{ $employee->name }}</h2>
-                <p class="text-sm text-gray-600 mt-1">{{ $employee->positionhierarchy?->name ?? 'No Position' }}
+                <a href="{{ route('hr.profile.user', ['id' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
+                    target="_blank">
+                    <h2 class="font-bold text-md text-gray-900 w-200px">{{ $employee->name }}</h2>
+                </a>
+                <p class="text-sm text-gray-800 mt-1">{{ $employee->positionhierarchy?->name ?? 'No Position' }}
                 </p>
                 {{-- <p class="text-sm text-gray-600 mt-1">
                     <span class="font-medium">Department:</span>
                     {{ $employee->departmenthierarchy?->name ?? 'No Department' }}
                 </p> --}}
-                <p class="text-sm text-gray-600 mt-1">
+                <p class="text-sm text-gray-800 mt-1">
                     {{ $employee->airport?->iata_code ?? 'No Airport' }}
                 </p>
             </div>

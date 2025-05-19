@@ -1,7 +1,3 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<script src="https://example.com/fontawesome/v6.5.2/js/fontawesome.js" data-auto-replace-svg="nest"></script>
-<script src="https://example.com/fontawesome/v6.5.2/js/solid.js"></script>
-<script src="https://example.com/fontawesome/v6.5.2/js/brands.js"></script>
 {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
 @csrf
 <div class="card-body">
@@ -198,8 +194,6 @@
 </div>
 </div>
 </form>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
 <script>
     $(document).ready(function() {
         function initializeFlatpickr(selector) {
