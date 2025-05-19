@@ -25,15 +25,6 @@
     .select2-results__option {
         font-size: 12px
     }
-
-    .select2-container .select2-selection--single .select2-selection__rendered {
-        padding-left: 1px !important;
-    }
-
-    .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
       #tableContainer .dataTables_length {
         padding-right: 1.25rem !important;
     }
@@ -457,20 +448,8 @@
     </div>
 </div>
 @push('scripts')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
-
-    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-    @if (session('alert'))
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <script>
-            Swal.fire({
-                icon: 'warning',
-                title: 'Alert',
-                text: "{{ session('alert') }}",
-            });
-        </script>
-    @endif
+      <script src="{{ asset('assets/js/custom/moment/moment.min.js') }}"></script>
+        <script src="{{ asset('assets/js/custom/moment/moment-timezone-with-data.min.js') }}"></script>
     <script>
         $(document).ready(function() {
 

@@ -3,10 +3,6 @@
         .w-12 {
             width: 12px !important;
         }
-
-        .select2-container .select2-selection--single .select2-selection__rendered {
-            padding-left: 5px !important;
-        }
     </style>
 @endpush
 

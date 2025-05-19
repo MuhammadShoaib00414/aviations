@@ -11,8 +11,6 @@
     @endsection
 
     @push('styles')
-    {{-- <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"> --}}
     @endpush
 
     <div class="card p-5">
@@ -54,7 +52,7 @@
                         </div>
                     </div>
                     <div class="col-1 pe-0">
-                        <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0" type="button" id="btnsla">Save <i class="fa-save fa-solid"></i></button>
+                        <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0 btnsla" type="button">Save <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
@@ -332,24 +330,13 @@
                 </div>
             </form>
 
-            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-n3" type="button" id="btnsla">Save <i class="fa-save fa-solid"></i></button>
+            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-n3 btnsla" type="button">Save <i class="fa-save fa-solid"></i></button>
 
         </div>
     </div>
 
     @push("scripts")
-        {{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script> --}}
-
         <script>
-            // $(".kt_datepicker_8").flatpickr({
-            //     enableTime: true,
-            //     noCalendar: true,
-            //     dateFormat: "H:i",
-            //     time_24hr: true,
-            // });
-
             $(document).ready(function () {
                 function getCurrentUTCTime() {
                     const now = new Date();
@@ -366,7 +353,7 @@
                     parentDiv.find('.utcTimeInput').val(utcTime);
                 });
 
-                $("#btnsla").on("click", function () {
+                $(".btnsla").on("click", function () {
                     // Check specific fields for emptiness
                     var emptyFields = [];
 
