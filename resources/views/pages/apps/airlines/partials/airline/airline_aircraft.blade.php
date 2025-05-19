@@ -1,26 +1,4 @@
 <style>
-    .select2-container .select2-selection--single .select2-selection__rendered {
-        margin-top: 2px !important;
-        padding-left: 3px !important;
-    }
-
-    .ms-options-wrap {
-        display: flex;
-        justify-content: center
-    }
-
-    .airline-option span {
-        display: inline-block;
-    }
-
-    .airline-option span.airline-option-iata {
-        width: 20px;
-    }
-
-    .airline-option span.airline-option-icao {
-        width: 27px;
-    }
-
     #kt_table_handling_aircraft_wrapper .dataTables_scroll.dtfc-has-left .dataTables_scrollHead {
         background-color: #fff;
         position: sticky !important;
