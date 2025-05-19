@@ -127,7 +127,8 @@ class FlightPositionController extends Controller
     public function dispatchSyncAircraftDataJob()
     {
         SyncAircraftDataJob::dispatch()->onQueue('update-aircraft-data');
-        $this->info('Aircraft sync job dispatched.');
+      
+        return response()->json(['message' => 'Aircraft sync job dispatched.']);
     }
 
     public function dispatchSyncFlightPositionJob()
