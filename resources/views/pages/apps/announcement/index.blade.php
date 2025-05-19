@@ -143,8 +143,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Announcement
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -234,8 +235,8 @@
                                 <div class="input-group">
                                     <select autocomplete="off" name="station_id[]" id="station_id"
                                         class="input rounded h-25px" data-close-on-select="false"
-                                        data-placeholder="Select Airport" data-allow-clear="true"
-                                        multiple="multiple" required>
+                                        data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple"
+                                        required>
                                         <option value="select-all">Select All</option>
                                         @foreach ($airports as $airport)
                                             <option value={{ $airport->id }}>{{ $airport->iata_code }}</option>
@@ -320,8 +321,9 @@
                             Edit Attachment
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -348,23 +350,24 @@
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            <span id="ViewerTitle"></span>
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body py-2">
-                        <div class="row">
-                            <div class="col-sm-12 d-flex my-5" id="ViewerModalBody">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="ViewerTitle"></span>
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex my-5" id="ViewerModalBody">
 
-                            </div>
                         </div>
                     </div>
+                </div>
             </div>
         </div>
     </div>
@@ -728,7 +731,8 @@
                                 $.each(errors, function(key, value) {
                                     let inputField = $(`[id=${key}]`);
                                     inputField.addClass('is-invalid');
-                                    inputField.siblings('span.error-span').addClass('text-danger')
+                                    inputField.siblings('span.error-span').addClass(
+                                            'text-danger')
                                         .text(value[0]);
                                 });
                             }
@@ -1077,7 +1081,7 @@
                         $("#ViewerModalBody").html(html);
                         $('.pdfViewer').attr('data', fileUrl);
 
-                    } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif") {
+                    } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif" || ext == "webp") {
                         html =
                             `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
                         $("#ViewerModalBody").html(html);

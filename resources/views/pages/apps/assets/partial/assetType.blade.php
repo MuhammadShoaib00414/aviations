@@ -105,27 +105,7 @@
 </div>
 
 <script>
-    function refreshAssetTypeDropdown() {
-
-        $.ajax({
-            url: '/asset-types',
-            type: 'GET',
-            success: function(response) {
-                if (response.success) {
-
-                    let options = '<option value="">Select Asset Type</option>';
-                    response.data.forEach(function(type) {
-                        options += `<option value="${type.id}">${type.name}</option>`;
-                    });
-                    $('#assetTypeDropdown').html(options);
-                }
-            },
-            error: function() {
-                alert('Failed to load asset types.');
-            },
-        });
-    }
-    refreshAssetTypeDropdown()
+    
 
 
 

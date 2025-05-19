@@ -6,11 +6,6 @@
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
     </div>
     @push('styles')
-        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        {{--        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css"> --}}
-        <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.css" rel="stylesheet">
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -109,6 +104,10 @@
 
             .logo-overlay button:hover {
                 transform: scale(1.1);
+            }
+
+            .select2-container .select2-selection--single .select2-selection__rendered {
+                padding-left: 3px !important;
             }
         </style>
     @endpush
@@ -429,8 +428,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Image
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -482,15 +482,8 @@
     </div>
 
     @push('scripts')
-        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
-        <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-        {{--        <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script> --}}
-
-        <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.js"></script>
-
-
+        <script src="{{ asset('assets/js/custom/moment/moment.min.js') }}"></script>
+        <script src="{{ asset('assets/js/custom/moment/moment-timezone-with-data.min.js') }}"></script>
         <script>
             $(document).ready(function() {
                 $(document).on('click', '#delImage', function(e) {
