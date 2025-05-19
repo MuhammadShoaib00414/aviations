@@ -1451,7 +1451,7 @@
                         searching: true,
                         enableExport: true,
                         paging: true,
-                        reportName: "Export Other Airports",
+                        reportName: "Export Other Airports Data",
                         pageLength: 500,
                         fixedHeader: true,
                         fixedColumns: {
