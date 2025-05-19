@@ -4812,13 +4812,14 @@ class StaffController extends Controller
         $breakTimes = $request->break_times;
 
 
-        $duty = RosterServiceClient::query()
+        $todayDuties = RosterServiceClient::query()
             ->where('employee_id', $employeeId)
             ->where('is_active', 1)
             ->whereDate('date', $date)
-            ->first();
+            ->orderBy('time_in', 'asc')
+            ->get();
 
-        if (!$duty) {
+        if ($todayDuties->isEmpty()) {
             Flasher::addError("No active duty found for the selected date");
             return response()->json([
                 "status" => false,
@@ -4826,8 +4827,9 @@ class StaffController extends Controller
             ]);
         }
 
-        $dutyStartTime = date('H:i', strtotime($duty->time_in));
-        $dutyEndTime = date('H:i', strtotime($duty->time_out));
+
+        $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ? date('H:i', strtotime($todayDuties->sortBy('time_in')->first()->time_in)) : null;
+        $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ? date('H:i', strtotime($todayDuties->sortByDesc('time_out')->first()->time_out)) : null;
 
 
 
@@ -4846,8 +4848,8 @@ class StaffController extends Controller
             $newStart = $getTime($newBreak['start_time']);
             $newEnd = $getTime($newBreak['end_time']);
 
-            if ($newStart < $dutyStartTime || $newEnd > $dutyEndTime) {
-                Flasher::addError("Break time ($newStart - $newEnd) must be within duty time ($dutyStartTime - $dutyEndTime)");
+            if ($newStart < $todayStartTime || $newEnd > $todayEndTime) {
+                Flasher::addError("Break time ($newStart - $newEnd) must be within duty time ($todayStartTime - $todayEndTime   )");
                 return response()->json([
                     "status" => false,
                     'flasher' => Flasher::render(),
