@@ -2766,29 +2766,7 @@
 
         {{-- Other Js Code Here --}}
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                const assetTypeDropdown = document.querySelector('select[name="asset_type"]');
-                const assetIdInput = document.querySelector('input[name="asset"]');
-
-                assetTypeDropdown.addEventListener('change', function() {
-                    const assetType = assetTypeDropdown.value;
-
-                    if (assetType) {
-                        // Make an AJAX request to fetch the next asset ID
-                        fetch(`/get-next-asset-id/${assetType}`)
-                            .then(response => response.json())
-                            .then(data => {
-                                if (data.nextAssetId) {
-                                    // Update the input field with the next asset ID
-                                    assetIdInput.value = data.nextAssetId;
-                                }
-                            })
-                            .catch(error => console.error('Error fetching asset ID:', error));
-                    } else {
-                        assetIdInput.value = ''; // Clear input if no asset type is selected
-                    }
-                });
-            });
+           
 
             document.addEventListener('DOMContentLoaded', function() {
                 const equipmentTypeDropdown = document.querySelector('select[name="equipment_type"]');

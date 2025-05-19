@@ -539,7 +539,7 @@ class LicenseApprovalController extends Controller
     public function fetchLicense($service_id)
     {
         $service = Service::find($service_id);
-        $licenses = LicenseApproval::all();
+        $licenses = LicenseApproval::orderBy('name','asc')->get();
         return response()->json([
             'service' => $service,
             'licenses' => $licenses

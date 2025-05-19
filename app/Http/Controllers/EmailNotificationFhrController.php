@@ -253,10 +253,13 @@ class EmailNotificationFhrController extends Controller
      */
     public function destroy(int $id)
     {
-        $fhr = EmailNotificationFhr::where('id',$id)->first();
+        $fhr = EmailNotificationFhr::where('id', $id)->first();
 
-        // dd($fhr);
-        $fhr->delete();
+        try {
+            $fhr->forceDelete();
+        } catch (\Exception $e) {
+            dd($e->getMessage()); // This will show any database errors
+        }
         Flasher::addSuccess('FHR deleted successfully!');
         return response()->json([
             'flasher' => Flasher::render(),

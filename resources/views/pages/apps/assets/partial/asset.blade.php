@@ -124,13 +124,14 @@
 
                             <label class="w-250px">Asset Type</label>
                             <div class="input-group flex-nowrap">
-                                {{-- <select class="input rounded h-25px w-250px" name="asset_type" id="assetTypeDropdown">
-                                        <option value="">Select Asset Type</option>
-                                        @foreach ($assetTypes as $item)
-                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
-                                        @endforeach
-                                    </select> --}}
-                                <select class="input rounded h-25px" name="asset_type" id="assetTypeDropdown">
+                                {{-- <select class="input rounded h-25px w-250px" name="asset_type"
+                                    id="assetTypeDropdown">
+                                    <option value="">Select Asset Type</option>
+                                    @foreach ($assetTypes as $item)
+                                        <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                    @endforeach
+                                </select> --}}
+                                <select class="input rounded h-25px" name="asset_type" id="AddassetTypeDropdown">
                                     <option value="">Select Asset Type</option>
                                 </select>
                                 <button type="button" class=" bg-transparent border-0 pe-0" data-bs-toggle="modal"
@@ -233,7 +234,7 @@
                             <div class="input-group">
 
                                 <select autocomplete="off" class="input rounded h-25px auth" name="authorised_by"
-                                    id="AssetAuthorisedBy">
+                                    id="AddAssetAuthorisedBy">
                                     <option value="" selected disabled>Select Staff</option>
                                     @foreach ($employee as $item)
                                         <option value="{{ $item->id }}"
@@ -249,7 +250,7 @@
                             <label class="w-250px">Ordered By</label>
                             <div class="input-group">
 
-                                <select autocomplete="off" class="input rounded h-25px order" id="AssetOrderBy"
+                                <select autocomplete="off" class="input rounded h-25px order" id="AddAssetOrderBy"
                                     name="order_by">
                                     <option value="" selected disabled>Select Staff</option>
                                     @foreach ($employee as $item)
@@ -267,7 +268,7 @@
                             <label class="w-250px">Received By</label>
                             <div class="input-group">
 
-                                <select autocomplete="off" class="input rounded h-25px recive" id="AssetReceiveBy"
+                                <select autocomplete="off" class="input rounded h-25px recive" id="AddAssetReceiveBy"
                                     name="receive_by">
                                     <option value="" selected disabled>Select Staff</option>
                                     @foreach ($employee as $item)
@@ -321,6 +322,235 @@
     </div>
 </div>
 
+<div class="modal fade" id="EditAsset" tabindex="-1" aria-labelledby="addNewAssetLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-md">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <div class="d-flex align-items-center">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="addAssetEditModalTitle">
+                        Edit Asset
+                    </h5>
+                </div>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-2">
+                <div class="row">
+                    <form id="EditassetForm">
+                        @csrf
+                        <input type="hidden" name="assetId" id="assetId">
+                        <span id="output1" class="alert alert-success  py-3 px-4 mb-3 text-center rounded"
+                            style="font-size: 1.2rem; display: none">
+                        </span>
+                        <div class="col-sm-12 d-flex mt-4">
+                            {{-- <input type="hidden" name="asset_id" id="assetId">
+                            <input type="hidden" name="id" id="assetId2"> --}}
+
+                            <label class="w-250px">Asset Type</label>
+                            <div class="input-group flex-nowrap">
+                                {{-- <select class="input rounded h-25px w-250px" name="asset_type"
+                                    id="assetTypeDropdown">
+                                    <option value="">Select Asset Type</option>
+                                    @foreach ($assetTypes as $item)
+                                        <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                    @endforeach
+                                </select> --}}
+                                <select class="input rounded h-25px" name="asset_type" id="EditassetTypeDropdown">
+                                    <option value="">Select Asset Type</option>
+                                </select>
+                                <button type="button" class=" bg-transparent border-0 pe-0" data-bs-toggle="modal"
+                                    data-bs-target="#addNewType">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Asset ID</label>
+                            <div class="input-group">
+                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="asset" id="asset_id" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Asset Name</label>
+                            <div class="input-group">
+                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="asset_name" id="asset_name">
+                                <span class="text-danger" id="nameError"></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Brand</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded" value=""
+                                    name="brand" id="brand">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Model</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded" value=""
+                                    name="model" id="model">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Serial Number</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded" value=""
+                                    name="serial_number" id="serial_number">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Details</label>
+                            <div class="input-group">
+                                <textarea class="input rounded" rows="1" id="details" name="details"> </textarea>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Purchase Date</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded datepicker"
+                                    value="" name="purchase_date" id="purchase_date">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Warranty Date</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded datepicker"
+                                    value="" name="warranty_expiry_date" id="warranty_expiry_date">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Purchase Cost</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded" value=""
+                                    name="purchase_cost" id="purchase_cost">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Condition</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded" value=""
+                                    name="condition" id="condition">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Current Location</label>
+                            <div class="input-group">
+
+                                <select autocomplete="off" class="input rounded h-25px location"
+                                    name="current_location">
+                                    <option value="" selected disabled>Select Location</option>
+                                    @foreach ($handling as $item)
+                                        <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Authorised By</label>
+                            <div class="input-group">
+
+                                <select autocomplete="off" class="input rounded h-25px auth" name="authorised_by"
+                                    id="EditAssetAuthorisedBy">
+                                    <option value="" selected disabled>Select Staff</option>
+                                    @foreach ($employee as $item)
+                                        <option value="{{ $item->id }}"
+                                            data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                            data-name="{{ $item->name }}">
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Ordered By</label>
+                            <div class="input-group">
+
+                                <select autocomplete="off" class="input rounded h-25px order" id="EditAssetOrderBy"
+                                    name="order_by">
+                                    <option value="" selected disabled>Select Staff</option>
+                                    @foreach ($employee as $item)
+                                        <option value="{{ $item->id }}"
+                                            data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                            data-name="{{ $item->name }}">
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Received By</label>
+                            <div class="input-group">
+
+                                <select autocomplete="off" class="input rounded h-25px recive"
+                                    id="EditAssetReceiveBy" name="receive_by">
+                                    <option value="" selected disabled>Select Staff</option>
+                                    @foreach ($employee as $item)
+                                        <option value="{{ $item->id }}"
+                                            data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                            data-name="{{ $item->name }}">
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-175px">Do you want to allocate?</label>
+                            <div class="d-flex">
+                                <div class="d-flex">
+                                    <input class="AssetAllocate h-20px" type="radio" name="allocate_now"
+                                        id="flexRadioDefault1" value="0">
+                                    <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                        for="flexRadioDefault1">
+                                        No
+                                    </label>
+                                </div>
+                                <div class="d-flex ms-3">
+                                    <input class="AssetAllocate h-20px" type="radio" name="allocate_now"
+                                        id="flexRadioDefault2" value="1" checked>
+                                    <label class="form-check-label  bg-transparent mt-1 fs-5 text-dark"
+                                        for="flexRadioDefault2">
+                                        Yes
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+            <div class="modal-footer pt-0">
+                <button type="button" value="Next"
+                    class="submitButton h-30px d-flex justify-content-between align-items-center  nextButtonasset"
+                    id="EditNextAssetButton">
+                    Next
+                    <i class="fa-arrow-right fa-solid"></i>
+                </button>
+                <button type="submit" disabled id="btnSubmit"
+                    class="submitButton h-30px disabled submitButton-green d-flex justify-content-between align-items-center">
+                    Save
+                    <i class="fa-save fa-solid"></i>
+                </button>
+            </div>
+        </div>
+        </form>
+    </div>
+</div>
+
 <div class="modal fade" id="AddallocateStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -337,10 +567,10 @@
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <form id="assignAssetForm" enctype="multipart/form-data" class="">
+            <form id="AddassignAssetForm" enctype="multipart/form-data" class="">
                 @csrf
-                <input type="hidden" name="asset_id" id="asset_id" value="" />
-                <input type="hidden" name="asset_id" id="asset_id_new" value="" />
+                {{-- <input type="hidden" name="asset_id" id="asset_id" value="" />
+                <input type="hidden" name="asset_id" id="asset_id_new" value="" /> --}}
                 <div class="modal-body py-2">
                     <div class="d-flex mt-3">
                         <input class="h-15px w-15px" type="checkbox" name="flexCheckAccountability"
@@ -471,7 +701,7 @@
                 <div class="modal-footer pt-0">
                     <button type="button"
                         class="submitButton submitButton-info d-flex justify-content-between align-items-center AssetAssignBackButton"
-                        {{-- data-bs-toggle="modal" data-bs-target="#addNewAsset" --}} id="BackBtnassign"><i class="fa-arrow-left fa-solid"></i>
+                        {{-- data-bs-toggle="modal" data-bs-target="#addNewAsset" --}} id="AddAssetAssignBackButton"><i class="fa-arrow-left fa-solid"></i>
                         Back</button>
                     <button type="submit" id="btnsub"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
@@ -482,8 +712,243 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="EditallocateStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Assign Asset
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <form id="EditassignAssetForm" enctype="multipart/form-data" class="">
+                @csrf
+                 <input type="hidden" name="asset_id" id="asset_id" value="" />
+                 {{-- <input type="hidden" name="asset_id" id="asset_id_new" value="" /> --}}
+                <div class="modal-body py-2">
+                    <div class="d-flex mt-3">
+                        <input class="h-15px w-15px" type="checkbox" name="flexCheckAccountability"
+                            id="flexCheckDefault" value="">
+                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
+                            Asset Accountability
+                        </label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Attachment</label>
+                            <div class="input-group">
+                                <input type="file" autocomplete="off" class="input rounded" value=""
+                                    name="attachmentD">
+                            </div>
+                        </div>
+                        {{-- <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Department</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" id="department_id"
+                                        name="department_id">
+                                        <option value="" selected disabled>Select Department</option>
+                                        @foreach ($department as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Position</label>
+                                <div class="input-group">
+
+                                    <select autocomplete="off" class="input rounded h-25px" id="position_id"
+                                        name="position_id">
+                                        <option value="" selected disabled>Select Postion</option>
+                                        @foreach ($position as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}">{{ $item->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div> --}}
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Accountable (Staff)</label>
+                            <div class="input-group">
+                                {{-- <select autocomplete="off" class="input rounded h-25px" id="staff_id" name="staff_id" disabled>
+                                        <option value="" selected disabled>Select Staff</option>
+                                    </select> --}}
+                                <select autocomplete="off" class="input rounded h-25px" id="staff_id"
+                                    name="staff_id">
+                                    <option value="" selected disabled>Select Staff</option>
+                                    @foreach ($employee as $item)
+                                        <option value="{{ $item->id }}"
+                                            data-department="{{ $item->department_id }}"
+                                            data-position="{{ $item->designation_id }}"
+                                            data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                            data-name="{{ $item->name }}">
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        {{-- <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Asset Status</label>
+                            <div class="input-group">
+                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="">
+                            </div>
+                        </div> --}}
+                    </div>
+                    <div class="d-flex mt-3">
+                        <input class="h-15px w-15px" type="checkbox" name="flexCheckstaff" id="flexCheckDefault2"
+                            value="">
+                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
+                            Asset assign to staff
+                        </label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Attachment</label>
+                            <div class="input-group">
+                                <input type="file" autocomplete="off" class="input rounded" value=""
+                                    name="attachmentE">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Employee</label>
+                            <div class="input-group">
+                                <select autocomplete="off" class="input rounded h-25px" id="AssetAssigEmployeeId"
+                                    name="employee_id[]" data-placeholder="Select Employee"
+                                    data-close-on-select="false" data-allow-clear="true" multiple="multiple">
+                                    <option value="select-all">Select All</option>
+                                    @foreach ($employee as $item)
+                                        <option data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                            data-name="{{ $item->name }}" value="{{ $item->id }}">
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Assigning Date</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded datepicker"
+                                    value="" name="assigning_date" id="assigning_date">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Review Date</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" class="input rounded datepicker"
+                                    value="" name="review_date" id="review_date">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Usage Purpose</label>
+                            <div class="input-group">
+                                <input type="text" autocomplete="off" id="usage_purpose" class="input rounded"
+                                    value="" name="usage_purpose">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="button"
+                        class="submitButton submitButton-info d-flex justify-content-between align-items-center AssetAssignBackButton"
+                        {{-- data-bs-toggle="modal" data-bs-target="#addNewAsset" --}} id="EditAssetAssignBackButton"><i class="fa-arrow-left fa-solid"></i>
+                        Back</button>
+                    <button type="submit" id="btnsub"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+
 <script defer src="https://cdn.jsdelivr.net/npm/@flasher/flasher@1.2.4/dist/flasher.min.js"></script>
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const assetTypeDropdown = document.querySelector('#addasset select[name="asset_type"]');
+        const assetIdInput = document.querySelector('#addasset input[name="asset"]');
+
+        assetTypeDropdown.addEventListener('change', function() {
+            const assetType = assetTypeDropdown.value;
+
+            if (assetType) {
+                // Make an AJAX request to fetch the next asset ID
+                fetch(`/get-next-asset-id/${assetType}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.nextAssetId) {
+                            // Update the input field with the next asset ID
+                            assetIdInput.value = data.nextAssetId;
+                        }
+                    })
+                    .catch(error => console.error('Error fetching asset ID:', error));
+            } else {
+                assetIdInput.value = ''; // Clear input if no asset type is selected
+            }
+        });
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+        const assetTypeDropdown = document.querySelector('#EditassetForm select[name="asset_type"]');
+        const assetIdInput = document.querySelector('#EditassetForm input[name="asset"]');
+
+        assetTypeDropdown.addEventListener('change', function() {
+            const assetType = assetTypeDropdown.value;
+
+            if (assetType) {
+                // Make an AJAX request to fetch the next asset ID
+                fetch(`/get-next-asset-id/${assetType}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.nextAssetId) {
+                            // Update the input field with the next asset ID
+                            assetIdInput.value = data.nextAssetId;
+                        }
+                    })
+                    .catch(error => console.error('Error fetching asset ID:', error));
+            } else {
+                assetIdInput.value = ''; // Clear input if no asset type is selected
+            }
+        });
+    });
+
+    function refreshAssetTypeDropdown() {
+
+        $.ajax({
+            url: '/asset-types',
+            type: 'GET',
+            success: function(response) {
+                if (response.success) {
+
+                    let options = '<option value="">Select Asset Type</option>';
+                    response.data.forEach(function(type) {
+                        options += `<option value="${type.id}">${type.name}</option>`;
+                    });
+                    $('#AddassetTypeDropdown').html(options);
+                    $('#EditassetTypeDropdown').html(options);
+                }
+            },
+            error: function() {
+                alert('Failed to load asset types.');
+            },
+        });
+    }
+    refreshAssetTypeDropdown()
+
     $(document).ready(function() {
         $(".location").select2({
             dropdownParent: $("#addNewAsset"),
@@ -501,9 +966,14 @@
             dropdownParent: $("#allocateEquipmentStaff")
         });
 
-        ApplyEmployeeSelect2WithAirportCode(".auth", "#addNewAsset", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode(".order", "#addNewAsset", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode(".recive", "#addNewAsset", "Select Staff");
+        ApplyEmployeeSelect2WithAirportCode("#AddAssetAuthorisedBy", "#addNewAsset", "Select Staff");
+        ApplyEmployeeSelect2WithAirportCode("#AddAssetOrderBy", "#addNewAsset", "Select Staff");
+        ApplyEmployeeSelect2WithAirportCode("#AddAssetReceiveBy", "#addNewAsset", "Select Staff");
+
+
+        ApplyEmployeeSelect2WithAirportCode("#EditAssetAuthorisedBy", "#EditAsset", "Select Staff");
+        ApplyEmployeeSelect2WithAirportCode("#EditAssetOrderBy", "#EditAsset", "Select Staff");
+        ApplyEmployeeSelect2WithAirportCode("#EditAssetReceiveBy", "#EditAsset", "Select Staff");
 
         $('#addAssetBtn').on('click', function() {
 
@@ -780,7 +1250,7 @@
 
         sessionStorage.setItem('AssetData', JSON.stringify(formData));
         let assetData = JSON.parse(sessionStorage.getItem('AssetData'));
-        $('.AssetAssignBackButton').attr('id', 'AddAssetAssignBackButton');
+
 
         let savedData = sessionStorage.getItem('assignAssetData');
 
@@ -788,16 +1258,18 @@
             try {
                 let assetData = JSON.parse(savedData);
                 // let AssetAssigEmpId = JSON.parse(assetData["employee_id[]"]);
-                $('#AssetAssigEmployeeId').val(assetData["employee_id[]"]).trigger('change');
-                $('#department_id').val(assetData.department_id).trigger('change');
-                $('#position_id').val(assetData.position_id).trigger('change');
-                $('#staff_id').val(assetData.staff_id).trigger('change');
-                $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
-                $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
+                $('#AddassignAssetForm #AssetAssigEmployeeId').val(assetData["employee_id[]"]).trigger(
+                    'change');
+                $('#AddassignAssetForm #department_id').val(assetData.department_id).trigger('change');
+                $('#AddassignAssetForm #position_id').val(assetData.position_id).trigger('change');
+                $('#AddassignAssetForm #staff_id').val(assetData.staff_id).trigger('change');
+                $('#AddassignAssetForm #flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
+                $('#AddassignAssetForm #flexCheckDefault').prop('checked', assetData.flexCheckAccountability ===
+                    "1");
                 // $('input[name="asset_id_new"]').val(assetData.asset_id_new);
-                $('input[name="assigning_date"]').val(assetData.assigning_date);
-                $('input[name="review_date"]').val(assetData.review_date);
-                $('input[name="usage_purpose"]').val(assetData.usage_purpose);
+                $('#AddassignAssetForm input[name="assigning_date"]').val(assetData.assigning_date);
+                $('#AddassignAssetForm input[name="review_date"]').val(assetData.review_date);
+                $('#AddassignAssetForm input[name="usage_purpose"]').val(assetData.usage_purpose);
             } catch (error) {
                 console.error("Invalid JSON in sessionStorage:", error);
             }
@@ -811,7 +1283,7 @@
     $(document).on('click', '#AddAssetAssignBackButton', function() {
 
         let formData = {};
-        $('#assignAssetForm :input').each(function() {
+        $('#AddassignAssetForm :input').each(function() {
             let name = $(this).attr('name');
             if (name) {
                 formData[name] = $(this).val();
@@ -826,7 +1298,7 @@
                 let assetData = JSON.parse(savedData);
                 console.log(assetData);
                 $('#addAssetEditModalTitle').text('Add New Asset');
-                $('#assetTypeDropdown').val(assetData.asset_type);
+                $('#AddassetTypeDropdown').val(assetData.asset_type);
                 $('#addasset #asset_id').val(assetData.asset);
                 $('#asset_name').val(assetData.asset_name);
                 $('#brand').val(assetData.brand);
@@ -872,32 +1344,7 @@
     });
 
 
-    $('#addNewAsset').on('hidden.bs.modal', function() {
-        $('#addAssetEditModalTitle').text('Add New Asset');
-        $('#addasset')[0].reset();
-        $('#assetId').val('');
-        $('#asset_id').val('');
-        $('.order').val('').trigger('change');
-        $('.location').val('').trigger('change');
-        $('.auth').val('').trigger('change');
-        $('.recive').val('').trigger('change');
-        $('.text-danger').text('');
-        $("#btnSubmit").addClass("disabled").attr("disabled", true);
-        $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
 
-    });
-
-    $('#AddallocateStaff').on('hidden.bs.modal', function() {
-        $('#BackBtnassign').removeClass('d-none');
-        $('#assignAssetForm')[0].reset();
-        $('#department_id').val('').trigger('change');
-        $('#position_id').val('').trigger('change');
-        $('#staff_id').val('').trigger('change');
-        $('#AssetAssigEmployeeId').val('').trigger('change');
-        $('#asset_id').val('');
-        $('.text-danger').text('');
-        $("#btnsub").prop("disabled", false);
-    });
 
     // $('#AddAssetAssignBackButton').on('click', function() {
     //     let formData = {};
@@ -935,12 +1382,43 @@
     //     }
     // });
 
+
+    // Add Assigned Asset Here
+
     $(document).ready(function() {
-        $("#assignAssetForm").submit(function(event) {
+        $(document).on('hidden.bs.modal', '#addNewAsset', function() {
+            $('#addAssetEditModalTitle').text('Add New Asset');
+            $('#addasset')[0].reset();
+            $('.order').val('').trigger('change');
+            $('.location').val('').trigger('change');
+            $('.auth').val('').trigger('change');
+            $('.recive').val('').trigger('change');
+            $('.text-danger').text('');
+            $("#btnSubmit").addClass("disabled").attr("disabled", true);
+            $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+
+        });
+
+        $('#AddallocateStaff').on('hidden.bs.modal', function() {
+            $('#BackBtnassign').removeClass('d-none');
+            $('#AddassignAssetForm')[0].reset();
+            $('#department_id').val('').trigger('change');
+            $('#position_id').val('').trigger('change');
+            $('#staff_id').val('').trigger('change');
+            $('#AssetAssigEmployeeId').val('').trigger('change');
+            $('#asset_id').val('');
+            $('.text-danger').text('');
+            $("#btnsub").prop("disabled", false);
+        });
+
+        $("#AddassignAssetForm").submit(function(event) {
             event.preventDefault();
 
-            var form = $("#assignAssetForm")[0];
+            var form = $("#AddassignAssetForm")[0];
             var formData = new FormData(form);
+            let assetData = JSON.parse(sessionStorage.getItem('AssetData'))
+            formData.append('assetData', JSON.stringify(assetData));
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
             $("#btnSubmit").prop("disabled", true);
 
             $.ajax({
@@ -951,7 +1429,7 @@
                 contentType: false,
                 success: function(response) {
                     console.log(response.message);
-                    $('#allocateStaff').modal('hide');
+                    $('#AddallocateStaff').modal('hide');
                     $("#btnSubmit").prop("disabled", false);
                     $('#assetTable').DataTable().ajax.reload(null,
                         false);
@@ -1279,8 +1757,8 @@
             try {
                 let assetData = JSON.parse(savedData);
                 console.log(assetData);
-                $('#addAssetEditModalTitle').text('Edit Asset');
-                $('#assetTypeDropdown').val(assetData.asset_type);
+                
+                $('#EditassetTypeDropdown').val(assetData.asset_type);
                 $('#asset_id').val(assetData.asset_id);
                 $('#asset_name').val(assetData.asset_name);
                 $('#brand').val(assetData.brand);
@@ -1321,49 +1799,55 @@
                 console.error("Invalid JSON in sessionStorage:", error);
             }
         }
-        $('#allocateStaff').modal('hide');
-        $('#addNewAsset').modal('show');
+        
+        $('#EditallocateStaff').modal('hide');
+        $('#EditAsset').modal('show');
     });
 
 
     $(document).on('click', '.editasset', function() {
-        $('#assignAssetForm .AssetAssignBackButton').removeClass('d-none').addClass('d-flex');
+        $('#EditassignAssetForm .AssetAssignBackButton').removeClass('d-none').addClass('d-flex');
         sessionStorage.removeItem('EditassignAssetData');
         sessionStorage.removeItem('EditAssetData');
-        $('.nextButtonasset').attr('id', 'EditNextAssetButton');
         const assetId = $(this).data('id');
         sessionStorage.setItem('tempAssetId', $(this).data('id'));
-        $('#addAssetEditModalTitle').text('Edit Asset');
+        
 
         $.ajax({
             url: `/assets/${assetId}`,
             type: 'GET',
             success: function(response) {
-                $('#assetId').val(response.id);
-                $('select[name="asset_type"]').val(response.asset_type).trigger(
+                $('#EditassetForm #assetId').val(response.id);
+                $('#EditassetForm select[name="asset_type"]').val(response.asset_type).trigger(
                     'change');
-                $('input[name="asset"]').val(response.asset_id);
-                $('input[name="asset_name"]').val(response.asset_name);
-                $('input[name="brand"]').val(response.brand);
-                $('input[name="model"]').val(response.model);
-                $('input[name="serial_number"]').val(response.serial_number);
-                $('textarea[name="details"]').val(response.details);
-                $('input[name="purchase_date"]').val(response.purchase_date);
-                $('input[name="warranty_expiry_date"]').val(response.warranty_expiry_date);
-                $('input[name="purchase_cost"]').val(response.purchase_cost);
+                $('#EditassetForm input[name="asset"]').val(response.asset_id);
+                $('#EditassetForm input[name="asset_name"]').val(response.asset_name);
+                $('#EditassetForm input[name="brand"]').val(response.brand);
+                $('#EditassetForm input[name="model"]').val(response.model);
+                $('#EditassetForm input[name="serial_number"]').val(response.serial_number);
+                $('#EditassetForm textarea[name="details"]').val(response.details);
+                $('#EditassetForm input[name="purchase_date"]').val(response.purchase_date);
+                $('#EditassetForm input[name="warranty_expiry_date"]').val(response
+                    .warranty_expiry_date);
+                $('#EditassetForm input[name="purchase_cost"]').val(response.purchase_cost);
                 console.log(response.order_by);
-                $('input[name="condition"]').val(response.condition);
-                $('select[name="current_location"]').val(response.current_location).trigger(
+                $('#EditassetForm input[name="condition"]').val(response.condition);
+                $('#EditassetForm select[name="current_location"]').val(response.current_location)
+                    .trigger(
+                        'change');
+                $('#EditassetForm select[name="authorised_by"]').val(response.authorised_by)
+                    .trigger('change');
+                $('#EditassetForm select[name="order_by"]').val(response.order_by).trigger(
                     'change');
-                $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
-                $('select[name="order_by"]').val(response.order_by).trigger('change');
-                $('select[name="receive_by"]').val(response.receive_by).trigger('change');
-                $(`.AssetAllocate[name="allocate_now"][value="${response.assignment.is_assigned}"]`)
+                $('#EditassetForm select[name="receive_by"]').val(response.receive_by).trigger(
+                    'change');
+                $(`#EditassetForm .AssetAllocate[name="allocate_now"][value="${response.assignment.is_assigned}"]`)
                     .prop('checked',
                         true);
                 if (response.assignment.is_assigned) {
-                    $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
-                    $("#btnSubmit").addClass("disabled").attr("disabled", "true");
+                    $("#EditassetForm .nextButtonasset").removeClass("disabled").removeAttr(
+                        "disabled");
+                    $("#EditassetForm #btnSubmit").addClass("disabled").attr("disabled", "true");
                 }
 
             },
@@ -1373,7 +1857,7 @@
         });
 
 
-        $('#addNewAsset').modal('show');
+        $('#EditAsset').modal('show');
     });
 
     $(document).on("click", "#EditNextAssetButton", function() {
@@ -1396,36 +1880,37 @@
         if (AssetAssingData) {
 
             try {
-                $('#asset_id').val(AssetAssingData.asset_id);
-                $('#AssetAssigEmployeeId').val(AssetAssingData["employee_id[]"]).trigger('change');
-                $('#staff_id').val(AssetAssingData.staff_id).trigger('change');
-                $('#flexCheckDefault2').prop('checked', AssetAssingData.flexCheckstaff === "1");
-                $('#flexCheckDefault').prop('checked', AssetAssingData.flexCheckAccountability === "1");
-                $('input[name="asset_id_new"]').val(AssetAssingData.asset_id_new);
-                $('input[name="assigning_date"]').val(AssetAssingData.assigning_date);
-                $('input[name="review_date"]').val(AssetAssingData.review_date);
-                $('input[name="usage_purpose"]').val(AssetAssingData.usage_purpose);
+                $('#EditassignAssetForm #asset_id').val(AssetAssingData.asset_id);
+                $('#EditassignAssetForm #AssetAssigEmployeeId').val(AssetAssingData["employee_id[]"]).trigger('change');
+                $('#EditassignAssetForm #staff_id').val(AssetAssingData.staff_id).trigger('change');
+                $('#EditassignAssetForm #flexCheckDefault2').prop('checked', AssetAssingData.flexCheckstaff === "1");
+                $('#EditassignAssetForm #flexCheckDefault').prop('checked', AssetAssingData.flexCheckAccountability === "1");
+                $('#EditassignAssetForm input[name="asset_id_new"]').val(AssetAssingData.asset_id_new);
+                $('#EditassignAssetForm input[name="assigning_date"]').val(AssetAssingData.assigning_date);
+                $('#EditassignAssetForm input[name="review_date"]').val(AssetAssingData.review_date);
+                $('#EditassignAssetForm input[name="usage_purpose"]').val(AssetAssingData.usage_purpose);
             } catch (error) {
                 console.error("Invalid JSON in sessionStorage:", error);
             }
         } else {
             $.ajax({
                 url: '{{ route('assign.specific-assign-asset') }}',
-                type: 'GET',
+                type: 'POST',
                 data: {
-                    assetId: EditAssetID
+                    assetId: EditAssetID,
+                    _token: $('meta[name="csrf-token"]').attr('content'),
                 },
                 success: function(response) {
-                    $('#asset_id').val(response.asset_id);
-                    $('#AssetAssigEmployeeId').val(response["employee_id[]"]).trigger('change');
-                    $('#staff_id').val(response.staff_id).trigger('change');
-                    $('#flexCheckDefault2').prop('checked', response.flexCheckstaff === "1");
-                    $('#flexCheckDefault').prop('checked', response.flexCheckAccountability ===
+                    $('#EditassignAssetForm #asset_id').val(response.asset_id);
+                    $('#EditassignAssetForm #AssetAssigEmployeeId').val(response["employee_id[]"]).trigger('change');
+                    $('#EditassignAssetForm #staff_id').val(response.staff_id).trigger('change');
+                    $('#EditassignAssetForm #flexCheckDefault2').prop('checked', response.flexCheckstaff === "1");
+                    $('#EditassignAssetForm #flexCheckDefault').prop('checked', response.flexCheckAccountability ===
                         "1");
-                    $('input[name="asset_id_new"]').val(response.asset_id_new);
-                    $('input[name="assigning_date"]').val(response.assigning_date);
-                    $('input[name="review_date"]').val(response.review_date);
-                    $('input[name="usage_purpose"]').val(response.usage_purpose);
+                    $('#EditassignAssetForm input[name="asset_id_new"]').val(response.asset_id_new);
+                    $('#EditassignAssetForm input[name="assigning_date"]').val(response.assigning_date);
+                    $('#EditassignAssetForm input[name="review_date"]').val(response.review_date);
+                    $('#EditassignAssetForm input[name="usage_purpose"]').val(response.usage_purpose);
 
                 },
                 error: function(xhr) {
@@ -1435,9 +1920,8 @@
         }
 
 
-        $('.AssetAssignBackButton').attr('id', 'EditAssetAssignBackButton');
-        $('#addNewAsset').modal('hide');
-        $('#allocateStaff').modal('show');
+        $('#EditAsset').modal('hide');
+        $('#EditallocateStaff').modal('show');
 
 
     })
