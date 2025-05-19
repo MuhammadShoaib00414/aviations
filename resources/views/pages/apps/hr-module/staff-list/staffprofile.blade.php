@@ -1,9 +1,10 @@
 <x-default-layout>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
     <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
+    <script  src="{{ asset('assets/js/custom/cropper/cropper.min.js') }}"></script>
+    <script  src="{{ asset('assets/js/custom/cropper/ua-parser.min.js') }}"></script>
+    <script  src="{{ asset('assets/js/custom/cropper/utils.js') }}"></script>
+    <script  src="{{ asset('assets/js/custom/intTellinput/intlTelInput.min.js') }}"></script>
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     <style>
         .select2-results__option {
