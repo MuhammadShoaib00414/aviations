@@ -90,7 +90,7 @@ class FlightCommController extends Controller
         $type = $request->input('type', 'all'); // Default to 'all' if not specified
 
         $query = Flight::with([
-            'airline:id,picture', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name',
+            'airline:id,picture', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
             'aircraft.aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
         ])
             ->select([

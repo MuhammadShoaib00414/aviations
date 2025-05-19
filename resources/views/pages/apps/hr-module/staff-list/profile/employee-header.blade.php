@@ -13,8 +13,6 @@
         }
     }
 @endphp
-<link href="assets/plugins/custom/cropper/cropper.bundle.css" rel="stylesheet" type="text/css" />
-<script src="assets/plugins/custom/cropper/cropper.bundle.js"></script>
 <style>
     #editor-preview-container {
         display: flex;
@@ -149,9 +147,6 @@
         height: 130px !important;
     }
 </style>
-<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/cropper/2.3.4/cropper.min.css'>
-{{-- <link rel="stylesheet" href="./style.css"> --}}
-
 <div class="card mt-4">
     <div class=" pb-2 ps-5 pe-0">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
@@ -483,9 +478,6 @@
         </div>
     </div>
 </div>
-
-<script src='https://cdnjs.cloudflare.com/ajax/libs/cropperjs/0.8.1/cropper.min.js'></script>
-<script src="./script.js"></script>
 @push('scripts')
 
 <script>

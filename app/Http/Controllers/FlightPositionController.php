@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Flight;
 use App\Models\FlightPosition;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -108,6 +109,17 @@ class FlightPositionController extends Controller
         
         return response()->json([
             'flightspositions' => $flightsPositions
+        ]);
+    }
+
+
+    public function syncFlightPositionData()
+    {
+        $flight = Flight::all();
+     
+        return response()->json([
+            'flight_count' => count($flight),
+            'flight' => $flight,
         ]);
     }
 }

@@ -76,7 +76,7 @@ class AirlineSettingController extends Controller
 
 
         return view('pages.apps.airlines.partials.airline.airline_setting',
-            compact('airlineSetting', 'airline',
+            compact('airlineSetting', 'airline', 'otpSetting',
                 'handling_airports','ssrOptions','ssrData'));
 
     }

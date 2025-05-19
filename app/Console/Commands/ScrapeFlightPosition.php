@@ -91,6 +91,26 @@ class ScrapeFlightPosition extends Command
     //     $this->info("Dispatched Flights scraping jobs successfully.");
     //     return Command::SUCCESS;
     // }
+    
+        // select id as flight_id, aircraft_id from flights where date(scheduled_departure_time) = '2025-05-17'
+        // and date(scheduled_arrival_time) = '2025-05-17' and time(scheduled_departure_time) < '13:31:53' 
+        // and time(scheduled_arrival_time) < '13:31:53' and aircraft_id is not null and aircraft_id != '13:31:53';
+
+//         SELECT 
+//     f.id AS flight_id, 
+//     f.aircraft_id,
+//     a.*
+// FROM 
+//     flights f
+// LEFT JOIN 
+//     aircraft a ON f.aircraft_id = a.id
+// WHERE 
+//     DATE(f.scheduled_departure_time) = '2025-05-17'
+//     AND DATE(f.scheduled_arrival_time) = '2025-05-17'
+//     AND TIME(f.scheduled_departure_time) < '13:31:53'
+//     AND TIME(f.scheduled_arrival_time) < '13:31:53'
+//     AND f.aircraft_id IS NOT NULL
+//     AND f.aircraft_id != '13:31:53';
     public function handle()
     {
         set_time_limit(0);
@@ -106,8 +126,8 @@ class ScrapeFlightPosition extends Command
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
-            ->whereTime('scheduled_departure_time', '<', $now->toTimeString())
-            ->whereTime('scheduled_arrival_time', '<', $now->toTimeString())
+            // ->whereTime('scheduled_departure_time', '<', $now->toTimeString())
+            // ->whereTime('scheduled_arrival_time', '<', $now->toTimeString())
             ->whereNotNull('aircraft_id')
             ->where('aircraft_id', '!=', 0)
             ->select('id as flight_id', 'aircraft_id')
