@@ -7,11 +7,6 @@
     </div>
 
     @push('styles')
-        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
-
         <style>
             .oceanBg {
                 background: #016064d6 !important

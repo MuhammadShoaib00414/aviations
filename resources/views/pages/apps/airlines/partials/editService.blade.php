@@ -55,8 +55,8 @@
                     </div>
                     <div class="col-1 pe-0">
                         <button
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0"
-                        type="button" id="btnsla">Save Changes<i class="fa-save fa-solid"></i></button>
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0 btnsla"
+                        type="button">Save Changes<i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
 
@@ -386,8 +386,8 @@
         </form>
         <div class="d-flex justify-content-end">
             <button
-                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-n3"
-                type="button" id="btnsla">Save Changes<i class="fa-save fa-solid"></i></button>
+                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-n3 btnsla"
+                type="button">Save Changes<i class="fa-save fa-solid"></i></button>
         </div>
 
     </div>
@@ -460,7 +460,7 @@
                 });
 
                 $(document).ready(function() {
-                    $("#btnsla").on("click", function() {
+                    $(".btnsla").on("click", function() {
                         var formData = $("#createsla").serialize() + "&id={{ $service->id }}";
                         $.ajax({
                             type: "POST",

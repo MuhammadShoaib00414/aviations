@@ -264,8 +264,6 @@
 </div>
 
 @push('scripts')
-    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
-    <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}">
     <script>
         $(document).ready(function() {
 

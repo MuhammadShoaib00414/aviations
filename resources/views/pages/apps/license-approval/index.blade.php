@@ -1623,6 +1623,13 @@
                     paging: true,
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
+                    initComplete: function() {
+                        const $tableWrapper = $('#gsrmTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "License-Approval",
