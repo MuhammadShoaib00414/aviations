@@ -60,12 +60,13 @@ class SyncAircraftDataJob implements ShouldQueue
                 Aircraft::updateOrCreate(
                     ['icao_code' => $row['icao_code']],
                     [
-                        'name' => $row['registration'],
+                        'name' => $row['icao_code'],
+                        'icao_code' =>  $row['icao_code'],
                         'iata_code' => $mvt_name,
                         'mvt_name' => $mvt_name,
                         'airline_id' => $aircraftType?->airline_id ?? 0, // Get airline from AircraftType
                         'aircraft_type_id' => $aircraftType?->id,
-                        'hex_code' => $row['hexaId'],
+                        'hex_code' => $row['hexaId'] ?? null,
                     ]
                 );
             }
