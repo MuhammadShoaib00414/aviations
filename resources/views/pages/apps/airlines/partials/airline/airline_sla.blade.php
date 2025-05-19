@@ -18,11 +18,6 @@
         .select2-results__option {
             font-size: 12px
         }
-
-        .select2-container .select2-selection--single .select2-selection__rendered {
-            padding-left: 3px !important;
-        }
-
         .ms-options-wrap {
             display: flex;
             justify-content: center

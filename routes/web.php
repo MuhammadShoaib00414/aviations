@@ -573,7 +573,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::POST('/NewAssets', [AssetsController::class, 'NewAsset'])->name('new.assets');
 
         Route::POST('/assign-asset', [AssetsController::class, 'assignAsset'])->name('assign.asset');
-        Route::get('/specific-assign-asset', [AssetsController::class, 'GetSpecificAssignAsset'])->name('assign.specific-assign-asset');
+        Route::post('/specific-assign-asset', [AssetsController::class, 'GetSpecificAssignAsset'])->name('assign.specific-assign-asset');
         Route::get('/asset-assignments/data', [AssetsController::class, 'getAssignments'])->name('asset.assignments.data');
         Route::get('/get-next-asset-id/{assetType}', [AssetsController::class, 'getNextAssetId']);
 
@@ -2477,3 +2477,8 @@ Route::get('scrape-planes', function ($aircraft = null) {
 })->name('scrape.planes');
 
 Route::get('/roster-load-and-publish/data', 'App\Http\Controllers\RosterLoadAndPublishController@getData');
+
+Route::get('/dispatch-aircraft-data-job', [FlightPositionController::class, 'dispatchSyncAircraftDataJob']);
+
+Route::get('/dispatch-flight-position-job', [FlightPositionController::class, 'dispatchSyncFlightPositionJob']);
+

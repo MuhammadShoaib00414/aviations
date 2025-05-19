@@ -8,9 +8,9 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use App\Models\Aircraft;
-use App\Models\AircraftType;
-use App\Models\MasterAircraftType;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
+use App\Models\Admin\MasterAircraftType;
 use Illuminate\Support\Facades\Log;
 
 class SyncAircraftDataJob implements ShouldQueue
@@ -54,11 +54,11 @@ class SyncAircraftDataJob implements ShouldQueue
             foreach ($data['aircrafts'] as $row) {
                 // Identify related AircraftType
                 $aircraftType = AircraftType::where('icao', $row['type'])->first();
-    
-                $mvt_name = str_replace('-', '', $row['registration']);
+  
+                $mvt_name = str_replace('-', '', $row['icao_code']);
     
                 Aircraft::updateOrCreate(
-                    ['icao_code' => $row['registration']],
+                    ['icao_code' => $row['icao_code']],
                     [
                         'name' => $row['registration'],
                         'iata_code' => $mvt_name,

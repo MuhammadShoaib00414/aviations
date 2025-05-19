@@ -3,9 +3,6 @@
     @section('title')
         FHR Setting
     @endsection
-
-    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-
     <div class=" d-flex align-items-center justify-content-between">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -164,7 +161,6 @@
     </div>
 
     @push('scripts')
-        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
                 setTimeout(function() {

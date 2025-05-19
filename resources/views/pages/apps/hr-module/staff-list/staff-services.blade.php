@@ -57,6 +57,20 @@
             /* Full anti-clockwise rotation */
         }
     }
+
+    .form-check-input {
+        --bs-form-check-bg: transparent;
+        height: 1.25rem;
+        margin-top: 0.2rem;
+        vertical-align: top;
+        background-color: var(--bs-form-check-bg);
+        background-repeat: no-repeat;
+        background-size: contain;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        print-color-adjust: exact;
+    }
 </style>
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
@@ -73,17 +87,16 @@
     <div class="plane-animation"></div>
 </div>
 <div class="card p-5">
-    <div class="row mt-2 justify-content-between">
-        <div class="col">
-            <div class="my-2 ps-7">
-                <label class="form-check form-switch">
-                    <span class="form-check-label pe-20">Edit Airline Services</span>
-                    <input class="form-check-input" type="checkbox" id="toggleEditBtn">
-                </label>
-            </div>
+    <div class="d-flex justify-content-end">
+        <div class="form-check form-switch d-flex align-items-center w-225px">
+            <label class="form-check-label fw-medium w-100 mb-0" for="ahaSwitch">
+                Edit Airline Services
+            </label>
+            <input class="form-check-input" type="checkbox" id="toggleEditBtn">
         </div>
+    </div>
+    <div class="row mt-1 justify-content-between">
         <div class="col mt-1 ">
-
             <div class="d-flex justify-content-end exportBtns">
                 @can('Airline Operator Export')
                     <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -198,7 +211,7 @@
 
         var Airline_Service_tables;
 
-        $(document).on('click', '#serviceTab', function () {
+        $(document).on('click', '#serviceTab', function() {
             initializeAirlineServiceTable();
         });
 
@@ -221,6 +234,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_airline_service').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
@@ -259,14 +279,7 @@
                             columns: ':visible' // Export only visible columns
                         }
                     }
-                ],
-                initComplete: function() {
-                    const $tableWrapper = $('#kt_table_handling_airline_service').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                }
+                ]
             });
 
             $.ajax({
@@ -360,6 +373,11 @@
                             }
                         ],
                         initComplete: function() {
+                            const $tableWrapper = $('#kt_table_handling_airline_service').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
                             // Add order event listener for the Airport column (index 4)
                             this.api().on('order.dt', (e, settings, order) => {
                                 const columnIndex = order[0]
@@ -509,6 +527,11 @@
                             }
                         ],
                         initComplete: function() {
+                            const $tableWrapper = $('#kt_table_handling_airline_service').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
                             // Add order event listener for the Airport column (index 4)
                             this.api().on('order.dt', (e, settings, order) => {
                                 const columnIndex = order[0]
@@ -626,6 +649,11 @@
                             }
                         ],
                         initComplete: function() {
+                            const $tableWrapper = $('#kt_table_handling_airline_service').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
                             // Add order event listener for the Airport column (index 4)
                             this.api().on('order.dt', (e, settings, order) => {
                                 const columnIndex = order[0]

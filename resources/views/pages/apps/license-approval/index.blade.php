@@ -1431,169 +1431,184 @@
                 $('.2copyToClipboard1').on('click', function() {
                     airporttable.button('.buttons-copy').trigger();
                 });
-                //Show otherTypeTable Index
-                var othertypetable = $('#otherTypeTable').DataTable({
-                    processing: true,
-                    serverSide: false,
-                    searching: true,
-                    enableExport: true,
-                    paging: true,
-                    reportName: "Export Airline Handling Airports",
-                    pageLength: 500,
 
-                    scrollX: true,
-
-                    initComplete: function() {
-                        const $tableWrapper = $('#otherTypeTable').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
-                    buttons: [{
-                            extend: 'excelHtml5',
-                            title: () => "License-Approval",
-                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        },
-                        {
-                            extend: 'csvHtml5',
-                            text: 'CSV',
-                            title: () => "License-Approval"
-                        },
-                        {
-                            extend: 'pdfHtml5',
-                            title: () => "License-Approval",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5', // Add Copy Button
-                            text: 'Copy to Clipboard', // Customize button text
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
+                let isOthersTableInitialized = false;
+                $('body').on('shown.bs.tab', 'button[data-bs-toggle="tab"][href="#tabothers"]', function() {
+                    if (!isOthersTableInitialized) {
+                        isOthersTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#otherTypeTable')) {
+                            $('#otherTypeTable').DataTable().destroy();
                         }
-                    ],
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    fixedColumns: {
-                        leftColumns: 3,
-                    },
-
-                    ajax: "{{ url('/otherType-index') }}",
-
-                    "columns": [{
-                            "data": "DT_RowIndex",
-                            "orderable": true,
-                        },
-                        {
-                            "data": "name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "abbr",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "type",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "position_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "service_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "notification",
-                            class: "text-nowrap px-5 text-center",
-                            render: function(data, type, row) {
-                                if (data === 1) {
-                                    return '<span class="badge badge-light-success">Yes</span>';
-                                } else {
-                                    return '<span class="badge badge-light-danger">No</span>';
-                                }
-                            }
-                        },
-
-                        {
-                            "data": "created_by",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "created_by_time",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "updated_by",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "updated_by_time",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": null,
-                            "class": "text-nowrap text-center",
-                            "orderable": false,
-                            "searchable": false,
-
-                            "render": function(data, type, row) {
-                                var editBtnId = 'editLicense_' + row.id;
-                                var deleteBtnId = 'deleteBtn_' + row.id;
-
-                                var action = '';
-
-
-                                var canEdit = @json(auth()->user()->can('License Others Edit'));
-                                var canDelete = @json(auth()->user()->can('License Others Delete'));
-
-
-                                if (canEdit) {
-                                    action += '<button id="' + editBtnId +
-                                        '" class="w-45px rounded-start editBtn editLicense" data-id="' +
-                                        row.id + '">Edit</button>';
-                                }
-
-                                if (canDelete) {
-                                    action += '<button id="' + deleteBtnId +
-                                        '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
-                                        row.id + '">Delete</button>';
-                                }
-
-                                return action;
-
-                            }
-                        }
-
-                    ],
-
-                    // order: [[1, 'ASC']] // Initial sorting
+                        console.log('initialize');
+                        loadOthersTableData();
+                    }
                 });
+
+                function loadOthersTableData() {
+                    var othertypetable = $('#otherTypeTable').DataTable({
+                        processing: true,
+                        serverSide: false,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        reportName: "Export Other Airports Data",
+                        pageLength: 500,
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
+                        scrollX: true,
+
+                        initComplete: function() {
+                            const $tableWrapper = $('#otherTypeTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "License-Approval",
+                                filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "License-Approval"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "License-Approval",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+
+                        ajax: "{{ url('/otherType-index') }}",
+
+                        "columns": [{
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data": "name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "abbr",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "type",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5 text-center",
+                                render: function(data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
+
+                            {
+                                "data": "created_by",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "created_by_time",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "updated_by",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "updated_by_time",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": null,
+                                "class": "text-nowrap text-center",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+
+                                    var action = '';
+
+
+                                    var canEdit = @json(auth()->user()->can('License Others Edit'));
+                                    var canDelete = @json(auth()->user()->can('License Others Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId +
+                                            '" class="w-45px rounded-start editBtn editLicense" data-id="' +
+                                            row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId +
+                                            '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
+                                            row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
+
+                                }
+                            }
+
+                        ],
+
+                        // order: [[1, 'ASC']] // Initial sorting
+                    });
+                }
+                //Show otherTypeTable Index
+
                 // Export to CSV
                 $('.3exportCsv1').on('click', function() {
                     othertypetable.button('.buttons-csv').trigger(); // Trigger CSV export
@@ -1613,152 +1628,174 @@
                 $('.3copyToClipboard1').on('click', function() {
                     othertypetable.button('.buttons-copy').trigger();
                 });
-                // Show GSRM Type Index
-                var gsrmtable = $('#gsrmTable').DataTable({
-                    processing: true,
-                    serverSide: false,
-                    searching: true,
-                    enableExport: true,
-                    scrollX: true,
-                    paging: true,
-                    reportName: "Export Airline Handling Airports",
-                    pageLength: 500,
-                    buttons: [{
-                            extend: 'excelHtml5',
-                            title: () => "License-Approval",
-                            filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        },
-                        {
-                            extend: 'csvHtml5',
-                            text: 'CSV',
-                            title: () => "License-Approval"
-                        },
-                        {
-                            extend: 'pdfHtml5',
-                            title: () => "License-Approval",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5', // Add Copy Button
-                            text: 'Copy to Clipboard', // Customize button text
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
+
+                let isGSRMTableInitialized = false;
+                $('body').on('shown.bs.tab', 'button[data-bs-toggle="tab"][href="#tabgsrm"]', function() {
+                    if (!isGSRMTableInitialized) {
+                        isGSRMTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#gsrmTable')) {
+                            $('#gsrmTable').DataTable().destroy();
                         }
-                    ],
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    fixedColumns: {
-                        leftColumns: 3,
-                    },
-                    ajax: "{{ url('/gsrm-index') }}",
-
-                    "columns": [{
-                            "data": "DT_RowIndex",
-                            "orderable": true,
-                        },
-                        {
-                            "data": "name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "abbr",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "type",
-                            "class": "text-nowrap",
-                            render: function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-                        {
-                            "data": "position_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "service_name",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "notification",
-                            class: "text-nowrap px-5 text-center",
-                            render: function(data, type, row) {
-                                return data === 1 ?
-                                    '<span class="badge badge-light-success">Yes</span>' :
-                                    '<span class="badge badge-light-danger">No</span>';
-                            }
-                        },
-                        {
-                            "data": "created_by",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "created_by_time",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "updated_by",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": "updated_by_time",
-                            "class": "text-nowrap"
-                        },
-                        {
-                            "data": null,
-                            "class": "text-nowrap text-center",
-                            "orderable": false,
-                            "searchable": false,
-
-                            "render": function(data, type, row) {
-                                var editBtnId = 'editLicense_' + row.id;
-                                var deleteBtnId = 'deleteBtn_' + row.id;
-
-                                var action = '';
-
-                                var canEdit = @json(auth()->user()->can('License GSRM Edit'));
-                                var canDelete = @json(auth()->user()->can('License GSRM Delete'));
-
-
-                                if (canEdit) {
-                                    action += '<button id="' + editBtnId +
-                                        '" class="w-45px rounded-start editBtn editLicense" data-id="' +
-                                        row.id + '">Edit</button>';
-                                }
-
-                                if (canDelete) {
-                                    action += '<button id="' + deleteBtnId +
-                                        '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
-                                        row.id + '">Delete</button>';
-                                }
-
-                                return action;
-                            }
-                        }
-                    ],
-                    // "order": [1, 'asc'] // Initial sorting
+                        console.log('initialize');
+                        loadGSRMTableData();
+                    }
                 });
+                // Show GSRM Type Index
+                function loadGSRMTableData() {
+                    var gsrmtable = $('#gsrmTable').DataTable({
+                        processing: true,
+                        serverSide: false,
+                        searching: true,
+                        enableExport: true,
+                        scrollX: true,
+                        paging: true,
+                        reportName: "Export GSRM Airports",
+                        pageLength: 500,
+                        initComplete: function() {
+                            const $tableWrapper = $('#gsrmTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $(
+                                '.dataTables_scrollBody') // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "License-Approval",
+                                filename: 'License-Approval_' + new Date().toISOString().slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "License-Approval"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "License-Approval",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
+                        ajax: "{{ url('/gsrm-index') }}",
+
+                        "columns": [{
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data": "name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "abbr",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "type",
+                                "class": "text-nowrap",
+                                render: function(data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5 text-center",
+                                render: function(data, type, row) {
+                                    return data === 1 ?
+                                        '<span class="badge badge-light-success">Yes</span>' :
+                                        '<span class="badge badge-light-danger">No</span>';
+                                }
+                            },
+                            {
+                                "data": "created_by",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "created_by_time",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "updated_by",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "updated_by_time",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": null,
+                                "class": "text-nowrap text-center",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+
+                                    var action = '';
+
+                                    var canEdit = @json(auth()->user()->can('License GSRM Edit'));
+                                    var canDelete = @json(auth()->user()->can('License GSRM Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId +
+                                            '" class="w-45px rounded-start editBtn editLicense" data-id="' +
+                                            row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId +
+                                            '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' +
+                                            row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
+                                }
+                            }
+                        ],
+                        // "order": [1, 'asc'] // Initial sorting
+                    });
+                }
+
                 // Export to CSV
                 $('.4exportCsv1').on('click', function() {
                     gsrmtable.button('.buttons-csv').trigger(); // Trigger CSV export
