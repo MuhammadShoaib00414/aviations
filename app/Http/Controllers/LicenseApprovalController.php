@@ -37,7 +37,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('type', function ($row) {
-                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                    return ucwords($row->type);
                 })
 
                 ->addColumn('airport_name', function ($row) {
@@ -234,7 +234,7 @@ class LicenseApprovalController extends Controller
                     }
                 })
                 ->addColumn('type', function ($row) {
-                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                    return ucwords($row->type);
                 })
                 ->addColumn('created_by', function ($row) {
                     $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id', 'name')->first();
@@ -308,7 +308,7 @@ class LicenseApprovalController extends Controller
                     }
                 })
                 ->addColumn('type', function ($row) {
-                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                    return ucwords($row->type);
                 })
                 ->addColumn('created_by', function ($row) {
                     $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id', 'name')->first();
@@ -369,7 +369,7 @@ class LicenseApprovalController extends Controller
                     }
                 })
                 ->addColumn('type', function ($row) {
-                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                    return ucwords($row->type);
                 })
                 ->addColumn('created_by', function ($row) {
                     $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id', 'name')->first();
@@ -407,7 +407,7 @@ class LicenseApprovalController extends Controller
     {
 
         if ($request->ajax()) {
-            $data = LicenseApproval::where('type', 'gsrm')
+            $data = LicenseApproval::whereNotIn('type', ['airline', 'airport', 'others'])
                 ->orderBy('name', 'ASC')
                 ->get();
 
@@ -433,7 +433,7 @@ class LicenseApprovalController extends Controller
                     }
                 })
                 ->addColumn('type', function ($row) {
-                    return $row->type == 'airline' ? 'Airline' : ($row->type == 'airport' ? 'Airport' : ($row->type == 'others' ? 'Others' : ($row->type == 'gsrm' ? 'GSRM' : '')));
+                    return ucwords($row->type);
                 })
                 ->addColumn('created_by', function ($row) {
                     $emp = \App\Models\Employee::where('user_id', $row->created_by)->select('id', 'name')->first();
@@ -448,7 +448,7 @@ class LicenseApprovalController extends Controller
                     return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i:s') : '-';
                 })
 
-                
+
 
                 ->addColumn('updated_by', function ($row) {
                     $emp = \App\Models\Employee::where('user_id', $row->updated_by)->select('id', 'name')->first();
@@ -516,7 +516,7 @@ class LicenseApprovalController extends Controller
                         // Check if the user has permission to edit
                         if (auth()->user()->can('Airline Detail Licence Approval Edit')) {
                             $editButton = '<button id="' . $editBtnId . '" class="px-2 py-1 w-125px rounded-start editLicenseBtn editBtn" ' .
-                           'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id. '">Edit/Attach Licenses</button>';
+                                'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id . '">Edit/Attach Licenses</button>';
                         }
 
                         // Check if the user has permission to delete
@@ -539,7 +539,7 @@ class LicenseApprovalController extends Controller
     public function fetchLicense($service_id)
     {
         $service = Service::find($service_id);
-        $licenses = LicenseApproval::all();
+        $licenses = LicenseApproval::orderBy('name', 'asc')->get();
         return response()->json([
             'service' => $service,
             'licenses' => $licenses
