@@ -19,7 +19,7 @@ class EmailNotificationFhrController extends Controller
     {
         if ($request->ajax()) {
             $fhrs = EmailNotificationFhr::with('airline', 'creator', 'updater')
-            ->selectRaw('name, airline_id,
+                ->selectRaw('name, airline_id,
                 MAX(disabled) as disabled,
                 MAX(notes) as notes,
                 MAX(created_by) as created_by,
@@ -27,8 +27,8 @@ class EmailNotificationFhrController extends Controller
                 MAX(created_at) as created_at,
                 MAX(updated_at) as updated_at,
                 MAX(atd_minutes) as atd_minutes')  // Add this line
-            ->groupBy('name', 'airline_id')
-            ->get();
+                ->groupBy('name', 'airline_id')
+                ->get();
 
 
 
@@ -37,12 +37,12 @@ class EmailNotificationFhrController extends Controller
                 ->addColumn('airline_logo', function ($row) {
                     if ($row->airline && file_exists(public_path('storage/airline_img/' . $row->airline->picture))) {
                         return $row->airline && isset($row->airline->picture)
-                        ? '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->airline_id]) . '">
+                            ? '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->airline_id]) . '">
                             <img src="' . asset('storage/airline_img/' . $row->airline->picture) . '" width="100px" data-bs-toggle="tooltip" data-bs-placement="right"
                                         data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->airline->name . '">
                           </a>'
-                        : 'N/A';
-                                        }
+                            : 'N/A';
+                    }
                     return '';
                 })
                 ->addColumn('emails', function ($row) {
@@ -83,8 +83,8 @@ class EmailNotificationFhrController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $firstId = EmailNotificationFhr::where('name', $row->name)
-                    ->where('airline_id', $row->airline_id)
-                    ->first()->id;
+                        ->where('airline_id', $row->airline_id)
+                        ->first()->id;
                     $buttons = '';
                     $buttons .= '<button type="button" class="editBtn w-45px rounded-start" data-id="' . $firstId . '">Edit</button>';
                     $buttons .= '<button type="button" class="deleteBtn w-45px rounded-end" data-id="' . $firstId . '">Delete</button>';
@@ -251,8 +251,11 @@ class EmailNotificationFhrController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(EmailNotificationFhr $fhr)
+    public function destroy(int $id)
     {
+        $fhr = EmailNotificationFhr::where('id',$id)->first();
+
+        // dd($fhr);
         $fhr->delete();
         Flasher::addSuccess('FHR deleted successfully!');
         return response()->json([
