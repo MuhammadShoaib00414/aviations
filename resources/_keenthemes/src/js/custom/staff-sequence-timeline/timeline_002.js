@@ -1166,6 +1166,7 @@ links.Timeline.prototype.repaintAxisCharacters = function () {
         characterMinor.style.paddingLeft = "0px";
         characterMinor.style.paddingRight = "0px";
         axis.frame.appendChild(characterMinor);
+        axis.frame.className = "crName"
 
         axis.characterMinor = characterMinor;
         needsReflow = true;
@@ -1181,6 +1182,7 @@ links.Timeline.prototype.repaintAxisCharacters = function () {
         characterMajor.style.paddingLeft = "0px";
         characterMajor.style.paddingRight = "0px";
         axis.frame.appendChild(characterMajor);
+        axis.frame.className = "crName2";
 
         axis.characterMajor = characterMajor;
         needsReflow = true;

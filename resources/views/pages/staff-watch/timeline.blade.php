@@ -654,7 +654,7 @@ start time sla  <-
     };
 };
 function checkYAxisMatch(draggedElement) {
-    let timelineTexts = document.querySelectorAll(".timeline-groups-text.siebarList a");
+    let timelineTexts = document.querySelectorAll(".timeline-groups-text.sidebarList a");
     let draggedRect = draggedElement.getBoundingClientRect();
     let matched = false;
     let response = null;
