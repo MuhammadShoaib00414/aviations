@@ -10,7 +10,8 @@ use App\Models\FlightPosition;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-
+use App\Jobs\SyncFlightPositionDataJob;
+use App\Jobs\SyncAircraftDataJob;
 class FlightPositionController extends Controller
 {
     /**
@@ -121,5 +122,17 @@ class FlightPositionController extends Controller
             'flight_count' => count($flight),
             'flight' => $flight,
         ]);
+    }
+
+    public function dispatchSyncAircraftDataJob()
+    {
+        SyncAircraftDataJob::dispatch()->onQueue('update-aircraft-data');
+        $this->info('Aircraft sync job dispatched.');
+    }
+
+    public function dispatchSyncFlightPositionJob()
+    {
+        SyncFlightPositionDataJob::dispatch()->onQueue('update-flight-position');
+        return response()->json(['message' => 'Flight Position sync job dispatched.']);
     }
 }
