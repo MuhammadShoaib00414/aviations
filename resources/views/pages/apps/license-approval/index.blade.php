@@ -1451,9 +1451,12 @@
                         searching: true,
                         enableExport: true,
                         paging: true,
-                        reportName: "Export Airline Handling Airports",
+                        reportName: "Export Other Airports",
                         pageLength: 500,
-
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
                         scrollX: true,
 
                         initComplete: function() {
@@ -1504,10 +1507,6 @@
                             [10, 25, 50, 100, 500, "All"]
                         ],
                         dom: 'lfrtip',
-                        fixedHeader: true,
-                        fixedColumns: {
-                            leftColumns: 3,
-                        },
 
                         ajax: "{{ url('/otherType-index') }}",
 
@@ -1650,7 +1649,7 @@
                         enableExport: true,
                         scrollX: true,
                         paging: true,
-                        reportName: "Export Airline Handling Airports",
+                        reportName: "Export GSRM Airports",
                         pageLength: 500,
                         initComplete: function() {
                             const $tableWrapper = $('#gsrmTable').closest(
