@@ -19,6 +19,7 @@ use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\LibraryLocation;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -392,6 +393,20 @@ class LibraryController extends Controller
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+            
+            $user = auth()->user();
+            $device_token = $user->fcm_token;
+            $NotificationTimeLimit =  Carbon::parse($request->timeLimit)->format('d M y \a\t h:i A');
+            $NotificationMessage = 'A new document titled ' . ucwords($libraryData['name']) . ' has been created. Please review and sign it by ' . $NotificationTimeLimit;
+
+            $response = $this->firebaseService->sendNotification('Library', $NotificationMessage, $device_token);
+            Notification::create([
+                'user_id' => auth()->id(),
+                'title' => 'Library',
+                'notification' => $NotificationMessage,
+                'url' => url('/gsrm-library'),
+                'document' => null,
+            ]);
         }
 
         // Save the library locations
@@ -738,9 +753,9 @@ class LibraryController extends Controller
     public function getDepartments()
     {
         $departments = Department::select('id', 'name')
-        ->whereNull('deleted_at')
-        ->orderBy('name')
-        ->get();
+            ->whereNull('deleted_at')
+            ->orderBy('name')
+            ->get();
 
         return response()->json($departments);
     }

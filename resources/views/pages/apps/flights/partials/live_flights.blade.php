@@ -209,6 +209,7 @@
                         d.from_date = $('[name="from_date"]').val();
                         d.to_date = $('[name="to_date"]').val();
                         d.flight = $('[name="flight"]').val();
+                        d.otp = $('[name="otp"]').val();
                         d.search = $("#live-flight-search").val();
                     },
                     error: function(error) {
