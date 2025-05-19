@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Arr; // Import Arr helper
+use Illuminate\Support\Facades\Validator;
 
 class AssetsController extends Controller
 {
@@ -368,25 +369,29 @@ class AssetsController extends Controller
         ], 200);
     }
 
-    public function GetSpecificAssignAsset(int $assetId)
+    public function GetSpecificAssignAsset(Request  $request)
     {
-        $assetassign = AssetAssignment::where('asset_id', $assetId)->first();
-            return response()->json([
-                'success' => true,
-                'staff_id' => $assetassign->staff_id ?? null,
-                'employee_id' => $assetassign->employee_id ?? null,
-                'assigning_date' => $assetassign->assigning_date ?? null,
-                'review_date' => $assetassign->review_date ?? null,
-                'usage_purpose' => $assetassign->usage_purpose ?? null,
-                'message' => 'Asset updated successfully!',
-            ]);
+        // dd($request->assetId);
+        $assetassign = AssetAssignment::where('asset_id', $request->assetId)->first();
+        return response()->json([
+            'success' => true,
+            'staff_id' => $assetassign->staff_id ?? null,
+            'employee_id' => $assetassign->employee_id ?? null,
+            'assigning_date' => $assetassign->assigning_date ?? null,
+            'review_date' => $assetassign->review_date ?? null,
+            'usage_purpose' => $assetassign->usage_purpose ?? null,
+            'message' => 'Asset updated successfully!',
+        ]);
     }
 
     public function assignAsset(Request $request)
     {
-        // dd($request->all());
+
 
         try {
+
+
+            // Validate Assignment Date Here
 
             $validated = $request->validate([
                 'asset_id' => 'nullable',
@@ -400,6 +405,7 @@ class AssetsController extends Controller
                 'review_date' => 'nullable|date',
                 'usage_purpose' => 'nullable|string',
             ]);
+
             $validated['department_id'] = $validated['department_id'] ?? null;
             $validated['position_id'] = $validated['position_id'] ?? null;
             $validated['attachmentD'] = $validated['attachmentD'] ?? null;
@@ -408,6 +414,75 @@ class AssetsController extends Controller
 
             $emp_department = null;
             $emp_position = null;
+
+
+            // Validate Asset Data Here
+
+            $assetData = json_decode($request->assetData, true);
+
+            $assetValidated = Validator::make($assetData, [
+                'asset_type' => 'required',
+                'asset_name' => 'required|string',
+                'brand' => 'nullable|string',
+                'model' => 'nullable|string',
+                'serial_number' => 'nullable|string',
+                'details' => 'nullable|string',
+                'purchase_date' => 'nullable|string',
+                'warranty_expiry_date' => 'nullable|string',
+                'purchase_cost' => 'nullable|string',
+                'condition' => 'nullable|string',
+                'current_location' => 'nullable|string',
+                'authorised_by' => 'nullable|string',
+                'order_by' => 'nullable|string',
+                'receive_by' => 'nullable|string',
+                'allocate_now' => 'nullable|boolean',
+            ])->validate();
+
+            $assetType = AssetType::find($assetValidated['asset_type']); // Ensure input is the asset_type ID
+
+            if (!$assetType) {
+                return response()->json(['error' => 'Invalid asset type'], 400); // Handle invalid asset type gracefully
+            }
+
+            // Extract the first three letters of the asset type name, convert to lowercase
+            // $prefix = strtolower(substr($assetType->name, 0, 3)); // "watch" becomes "wat"
+            $prefix = ucfirst(strtolower(substr($assetType->name, 0, 3))); // "watch" becomes "Wat"
+
+            // Get the last asset with the same prefix
+            $lastAsset = Asset::where('asset_id', 'like', $prefix . '-%')
+                ->orderBy('asset_id', 'desc')
+                ->first();
+
+            // Determine the next sequence number
+            if ($lastAsset) {
+                // Extract the numeric part of the asset_id
+                $lastSequence = intval(substr($lastAsset->asset_id, strlen($prefix) + 1));
+                $nextSequence = $lastSequence + 1; // Increment the sequence
+            } else {
+                $nextSequence = 1; // Start from 1 if no asset exists with this prefix
+            }
+
+            // Generate the new asset_id with a hyphen separator
+            $assetType_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+
+            $asset = Asset::create([
+                'asset_type' => $assetValidated['asset_type'],
+                'asset_id' => $assetType_id,
+                'asset_name' => $assetValidated['asset_name'],
+                'brand' => $assetValidated['brand'] ?? null,
+                'model' => $assetValidated['model'] ?? null,
+                'serial_number' => $assetValidated['serial_number'] ?? null,
+                'details' => $assetData['details'] ?? null,
+                'purchase_date' => $assetValidated['purchase_date'] ?? null,
+                'warranty_expiry_date' => $assetValidated['warranty_expiry_date'] ?? null,
+                'purchase_cost' => $assetValidated['purchase_cost'] ?? null,
+                'condition' => $assetValidated['condition'] ?? null,
+                'current_location' => $assetData['current_location'] ?? null,
+                'asset_status' => 'Assigned to staff',
+                'authorised_by' => $assetData['authorised_by'] ?? null,
+                'order_by' => $assetData['order_by'] ?? null,
+                'receive_by' => $assetData['receive_by'] ?? null,
+            ]);
 
             // Fetch employee details
             // if ($validated['employee_id']) {
@@ -422,6 +497,7 @@ class AssetsController extends Controller
             // }
             // dd($emp_department);
             // Handle file uploads
+
             if ($request->hasFile('attachmentD')) {
                 $file = $request->file('attachmentD');
                 $filename = time() . '_' . $file->getClientOriginalName();
@@ -449,7 +525,7 @@ class AssetsController extends Controller
             // }
 
 
-            $asset_id = $validated['asset_id'] ?? null;
+            $asset_id = $asset->id;
             // dd($asset_id);
             if ($request->flexCheckAccountability && $request->flexCheckstaff) {
                 // Both checked
@@ -540,8 +616,8 @@ class AssetsController extends Controller
                 $authorisedByEmployee = HRMEmployee::find($asset->authorised_by, ["id", "name"]);
                 $orderByEmployee = HRMEmployee::find($asset->order_by, ["id", "name"]);
                 $receiveByEmployee = HRMEmployee::find($asset->receive_by, ["id", "name"]);
-                
-                
+
+
 
 
                 $employeeLinks = [];
@@ -558,7 +634,7 @@ class AssetsController extends Controller
                 }
 
                 $acc_employee = !empty($employeeLinks) ? implode($employeeLinks) : 'N/A';
-                   
+
                 return [
                     'id' => $asset->id,
                     'asset_id' => $asset->asset_id,

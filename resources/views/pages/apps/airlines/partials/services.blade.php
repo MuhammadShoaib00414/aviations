@@ -130,7 +130,6 @@
     </div>
 </div>
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <script>
         $(document).ready(function() {
             $('#service_sla').on('click', function() {

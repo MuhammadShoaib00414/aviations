@@ -13,8 +13,6 @@
         }
     }
 @endphp
-<link href="assets/plugins/custom/cropper/cropper.bundle.css" rel="stylesheet" type="text/css" />
-<script src="assets/plugins/custom/cropper/cropper.bundle.js"></script>
 <style>
     #editor-preview-container {
         display: flex;
@@ -149,9 +147,6 @@
         height: 130px !important;
     }
 </style>
-<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/cropper/2.3.4/cropper.min.css'>
-{{-- <link rel="stylesheet" href="./style.css"> --}}
-
 <div class="card mt-4">
     <div class=" pb-2 ps-5 pe-0">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
@@ -386,6 +381,14 @@
                 </a>
             </li>
         @endcan
+        @can('Permission')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#permission" role="tab">
+                    {{ __('Permissions') }}
+                </a>
+            </li>
+        @endcan
     </ul>
 
     <!-- Tab Content -->
@@ -422,6 +425,11 @@
         @can('Staff List Rosters / Hours')
             <div class="tab-pane fade" id="rosters-hours" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-roster-hours')
+            </div>
+        @endcan
+        @can('Permission')
+            <div class="tab-pane fade" id="permission" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.staff-permission')
             </div>
         @endcan
     </div>
@@ -483,9 +491,6 @@
         </div>
     </div>
 </div>
-
-<script src='https://cdnjs.cloudflare.com/ajax/libs/cropperjs/0.8.1/cropper.min.js'></script>
-<script src="./script.js"></script>
 @push('scripts')
 
 <script>

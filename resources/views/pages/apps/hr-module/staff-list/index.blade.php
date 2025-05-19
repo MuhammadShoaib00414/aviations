@@ -1,6 +1,5 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     @php
         // $profile = asset(Storage::url('uploads/avatar/'));
         $profile = \App\Models\Utility::get_file('uploads/avatar/');

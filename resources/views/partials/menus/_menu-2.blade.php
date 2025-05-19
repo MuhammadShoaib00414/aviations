@@ -68,7 +68,7 @@
                 <div class="scroll-y pr-7 mr-n7 ps" data-scroll="true" data-height="300" data-mobile-height="200"
                     style="height: 300px; overflow-y: auto;">
                     <!-- General notifications will be loaded here -->
-                    <div class="text-muted text-center">No General notifications yet.</div>
+                    <div class="text-muted text-center">No General Notifications Yet.</div>
 
                 </div>
             </div>
@@ -78,7 +78,7 @@
                 <div class="scroll-y pr-7 mr-n7 ps" data-scroll="true" data-height="300" data-mobile-height="200"
                     style="height: 300px; overflow-y: auto;">
                     <!-- Flights notifications will be loaded here -->
-                    <div class="text-muted text-center">No flight notifications yet.</div>
+                    <div class="text-muted text-center">No Flight Notifications Yet.</div>
 
                 </div>
             </div>
@@ -245,7 +245,7 @@
     // Create notification HTML template
     function createNotificationHTML(notification) {
         return `
-        <div class="d-flex align-items-center pb-1 pt-1 mb-4 notification-item px-5" 
+        <div class="d-flex align-items-center pb-1 pt-1 mb-4 notification-item px-5"
              style="${notification.read_at ? '' : 'background-color: #E3F2FD;'}"
              data-notification-id="${notification.id}"
              onclick="handleNotificationClick(${notification.id}, '${notification.url || '#'}')">

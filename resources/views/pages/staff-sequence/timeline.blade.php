@@ -20,6 +20,9 @@
     width: 100%;
 }
 
+.isclone .timeline-axis-grid.timeline-axis-grid-minor {
+  height: 27px !important;
+}
 
 
 .tooltip-wrapper {
@@ -616,6 +619,11 @@ function handleTooltip() {
                 handleDragAndDropSequenceBar(".timeline-event");
                 handleDragAndDropSidebar(".timeline-groups-text");
                 handleTooltip();
+                
+                setTimeout(() => {
+                    toggleClassOnScrollDirection({ selector: '.crName2', className: '_', threshold: 220 });
+                    toggleClassOnScrollDirection({ selector: '.s1', className: '_', threshold: 220 });
+                }, 2000);
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -1500,6 +1508,78 @@ $(document).ready(function() {
                 e.preventDefault(); // Disable the default browser context menu
             });
         });
+
+
+        
+
+
+function getElementProps(selector) {
+  const element = document.querySelector(selector);
+  if (!element) {
+    console.warn(`Element not found for selector: ${selector}`);
+    return null;
+  }
+
+  const { left, width, top, height } = element.getBoundingClientRect();
+  return { left, width, top, height };
+}
+
+
+
+
+
+
+
+function toggleClassOnScrollDirection({
+  selector,
+  className = 'active',
+  threshold = 0
+}) {
+  const original = document.querySelector(selector);
+  if (!original) {
+    console.warn(`Element not found for selector: ${selector}`);
+    return;
+  }
+
+  let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+  let clone = null;
+
+  const rect = original.getBoundingClientRect();
+  const leftPos = rect.left + window.scrollX;
+  const widthPos = rect.width;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY || document.documentElement.scrollTop;
+
+    if (currentScroll > lastScrollTop && currentScroll > threshold) {
+      // Scrolling down - create a clone if it doesn't exist
+      if (!clone) {
+        clone = original.cloneNode(true); // deep clone
+        clone.classList.add(className);
+        clone.style.position = 'fixed';
+        clone.style.top = '0';
+        clone.style.left = `${leftPos}px`;
+        clone.style.width = `${widthPos}px`;
+        clone.style.zIndex = '100';
+        clone.style.color = 'red';
+        clone.style.overFlow = 'hidden';
+        clone.style.pointerEvents = 'none'; // prevent interaction if needed
+        document.body.appendChild(clone);
+        clone.classList.add('isclone'); // Add the 'isclone' class
+
+      }
+    } else if (currentScroll < threshold) {
+      // Scrolling up - remove clone
+      if (clone && clone.parentNode) {
+        clone.parentNode.removeChild(clone);
+        clone = null;
+      }
+    }
+
+    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+  });
+}
+
 
 
 </script>

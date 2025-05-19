@@ -16,7 +16,7 @@
         var baseUrl = "{{ url('/') }}";
     </script>
     {{-- {!! includeFavicon() !!} --}}
-    <link rel="icon" href="{{ image('logo/favicon.png') }}" sizes="180x180" />
+    <link rel="icon" href="{{ asset('storage/uploads/sample/favicon.png') }}" sizes="180x180" />
     {!! includeFonts() !!}
     @foreach (getGlobalAssets('css') as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
@@ -28,6 +28,7 @@
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
     @endforeach
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <link rel="stylesheet" href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @stack('styles')
     @livewireStyles
@@ -65,6 +66,10 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     <script src="{{ asset('assets/js/custom/autologout/autologout.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/cropper/cropper.min.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/cropper/utils.js') }}"></script>
+    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/intTellinput/intlTelInput.min.js') }}"></script>
     <script class="flasher-js">
         (function() {
             var rootScript = 'https://cdn.jsdelivr.net/npm/@flasher/flasher@1.3.2/dist/flasher.min.js';
@@ -314,8 +319,7 @@
 
         // inactivityTime();
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@0.7.28/src/ua-parser.min.js"></script>
-    {{-- <script type="module">
+    <script src="{{ asset('assets/js/custom/cropper/ua-parser.min.js') }}"></script> {{-- <script type="module">
         import {
             initializeApp
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
