@@ -239,6 +239,7 @@ class SendLicenseReminders extends Command
                     $employee_id = Employee::where('id', $expiringLicense->employee_id)->first();
                     $user = User::where('id', $employee_id->user_id)->first();
                     $device_token = $user->fcm_token;
+                    Log::info("user name {$user->name}");
 
                     $response = $this->firebaseService->sendNotification('License Expiry', $notificationBody, $device_token);
                     Notification::create([
