@@ -1643,10 +1643,3 @@ th.checkbox-column:hover {
     vertical-align: middle;
 }
 
-.copied {
-    opacity: 0.5;
-}
-
-.fw-flight-item {
-    transition: all 1s;
-}

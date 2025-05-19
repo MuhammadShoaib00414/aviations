@@ -1932,11 +1932,3 @@ label.width-50 {
     font-weight: 500;
 }
 
-.copied {
-    opacity: 0.5;
-    box-shadow: 0px -4px 0 0px #FFFF0099 inset;
-}
-
-.fw-flight-item {
-    transition: all 1s;
-}

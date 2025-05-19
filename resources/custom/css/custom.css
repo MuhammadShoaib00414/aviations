@@ -1370,3 +1370,11 @@ a.active .filterBtn {
     background-color: #3378b9 !important;
     color: white !important;
 }
+
+.copied {
+    opacity: 0.5;
+}
+
+.fw-flight-item {
+    transition: all 1s;
+}

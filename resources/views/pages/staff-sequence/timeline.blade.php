@@ -21,7 +21,7 @@
 }
 
 .isclone .timeline-axis-grid.timeline-axis-grid-minor {
-    display: none;
+  height: 27px !important;
 }
 
 
@@ -1568,7 +1568,7 @@ function toggleClassOnScrollDirection({
         clone.classList.add('isclone'); // Add the 'isclone' class
 
       }
-    } else if (currentScroll < lastScrollTop) {
+    } else if (currentScroll < threshold) {
       // Scrolling up - remove clone
       if (clone && clone.parentNode) {
         clone.parentNode.removeChild(clone);
