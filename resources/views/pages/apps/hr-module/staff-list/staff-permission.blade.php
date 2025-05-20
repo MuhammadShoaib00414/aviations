@@ -107,7 +107,7 @@
         })
 
 
-        // Update Permission Here 
+        // Update Permission Here
 
         $(document).on('click', '#PermissionEditBtn', function() {
 
@@ -151,7 +151,7 @@
 
 
 
-        // Permission Tab Button Here  
+        // Permission Tab Button Here
 
         let isPermissionFetch = false;
         $(document).on("click", "#PermissionTabBtn", function() {
@@ -181,7 +181,7 @@
                     employee_id: employee.id
                 },
                 success: function(response) {
-                    console.log(response);
+                    // console.log(response);
                     if (response.success) {
                         let permissionsHtml = "";
 
@@ -189,7 +189,7 @@
                         response.permissionsByModule.forEach((module) => {
                             // Module row with collapse trigger
                             permissionsHtml += `
-        <tr data-bs-toggle="collapse" data-bs-target="#collapse${module.permission_id}" 
+        <tr data-bs-toggle="collapse" data-bs-target="#collapse${module.permission_id}"
             aria-expanded="false" aria-controls="collapse${module.permission_id}">
             <td>
                 <input disabled type="checkbox"  value="${module.permission_id}" name="permissions[]"
@@ -292,7 +292,7 @@
                             for="c-permission-${subLink1.children.find(p => p.name === 'Create').permission_id}">Create</label>
                         ` : ''}
                     </td>
-                    
+
                     <td style="border: 1px solid lightgray !important;width:10%">
                         ${subLink1.children?.find(p => p.name === 'View') ? `
                         <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
@@ -304,7 +304,7 @@
                             for="v-permission-${subLink1.children.find(p => p.name === 'View').permission_id}">View</label>
                         ` : ''}
                     </td>
-                    
+
                     <td style="border: 1px solid lightgray !important;width:10%">
                         ${subLink1.children?.find(p => p.name === 'Edit') ? `
                         <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
@@ -316,7 +316,7 @@
                             for="e-permission-${subLink1.children.find(p => p.name === 'Edit').permission_id}">Edit</label>
                         ` : ''}
                     </td>
-                    
+
                     <td style="border: 1px solid lightgray !important;width:10%">
                         ${subLink1.children?.find(p => p.name === 'Delete') ? `
                         <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
