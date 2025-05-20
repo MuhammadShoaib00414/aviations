@@ -175,6 +175,7 @@
                                 <option value="within_30">Within 30 mins</option>
                                 <option value="within_60">Within 60 mins</option>
                                 <option value="above_60">Above 60 mins</option>
+                                <option value="others">Others</option>
                             </select>
                         </div>
                     </div>

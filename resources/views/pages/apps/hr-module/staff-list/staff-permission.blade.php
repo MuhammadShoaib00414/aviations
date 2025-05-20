@@ -132,7 +132,7 @@
                     permissions: selectedPermissions
                 },
                 success: function(response) {
-                    $(this).prop('disabled', false);
+                    $("#PermissionEditBtn").prop('disabled', false);
 
                     if (response.success) {
                         $('#flash-message-container').html(response.flasher);
