@@ -1,0 +1,380 @@
+<style>
+    .input:focus~label,
+    input:valid~label,
+    select:valid~label,
+    textarea:valid~label {
+        transform: translateY(0%) scale(0.95) !important;
+        background-color: #ffffff;
+        padding: 0rem;
+        color: #032e66;
+        height: 7px;
+    }
+
+    .sub-module-bg {
+        background-color: #d1ecf1;
+    }
+
+    .permission-bg {
+        background-color: #cfe2f3;
+    }
+
+    .select-all-container {
+        text-align: right;
+    }
+
+    .toggleTable table tr,
+    .toggleTable table tr td {
+        background-color: white !important
+    }
+
+    .table-striped>tbody>tr:nth-of-type(odd)>*,
+    .table-striped>tbody>tr:nth-of-type(even)>* {
+        --bs-table-bg-type: white !important;
+    }
+
+    .tableStandard tr:nth-child(even),
+    .tableStandard tr:nth-child(odd),
+    {
+    background: #ffffff !important;
+    }
+</style>
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
+<div class="d-flex justify-content-end">
+    <div class="form-check form-switch d-flex align-items-center w-225px">
+        <label class="form-check-label fw-medium w-100 mb-0" for="PermissionEditEnabledBtn">
+            Edit Permissions
+        </label>
+        <input class="form-check-input" type="checkbox" id="PermissionEditEnabledBtn">
+    </div>
+    <button id="PermissionEditBtn" type="button"
+        class="submitButton d-none submitButton-green py-2 h-25px w-50px save-btn" data-id="{{ $employee->id }}"
+        data-role-id="{{ $role->id }}">Save</button>
+</div>
+<div class="data-table table-responsive">
+    <table class="table tableStandard table-striped table-sm mb-0" id="StaffProfilePermissionTable">
+        <thead style="background: #2e4362 !important">
+            <tr>
+                <th style="background: #2e4362 !important;color:white !important">Module</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function() {
+
+
+
+        // All CheckBox Selected Here
+
+        $(document).on('change', '.select-all', function() {
+            const target = $(this).data('target');
+            $(target).prop('checked', this.checked);
+        });
+
+
+
+        $(document).on('change', "input[type='checkbox']", function() {
+            var moduleId = $(this).attr('id');
+            var isChecked = $(this).is(':checked');
+            if (isChecked) {
+                $("." + moduleId).prop('checked', true);
+            } else {
+                $("." + moduleId).prop('checked', false);
+            }
+        });
+
+
+
+        // Edit Permission Checkbox Here
+
+        $(document).on('change', "#PermissionEditEnabledBtn", function() {
+            const allPermissionInputs = document.querySelectorAll('input[name="permissions[]"]');
+            allPermissionInputs.forEach(input => {
+                input.disabled = !this.checked;
+                if (this.checked) {
+                    $('#PermissionEditBtn').removeClass('d-none')
+                } else {
+                    $('#PermissionEditBtn').addClass('d-none')
+
+                }
+            });
+        })
+
+
+        // Update Permission Here 
+
+        $(document).on('click', '#PermissionEditBtn', function() {
+
+            const EmployeeID = $(this).data('id');
+            const RoleID = $(this).data('role-id');
+
+            let selectedPermissions = [];
+            $("#StaffProfilePermissionTable tbody")
+                .find('input[name="permissions[]"]:checked')
+                .each(function() {
+                    selectedPermissions.push(parseInt($(this).val()));
+                });
+
+            $(this).prop('disabled', true);
+
+            $.ajax({
+                url: '{{ url('/update-user-permission') }}/' + EmployeeID,
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    RoleID: RoleID,
+                    permissions: selectedPermissions
+                },
+                success: function(response) {
+                    $(this).prop('disabled', false);
+
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                    } else {
+                        alert('Failed to update the role.');
+                    }
+                },
+                error: function() {
+                    alert('An error occurred.');
+                },
+            });
+
+
+        })
+
+
+
+
+        // Permission Tab Button Here  
+
+        let isPermissionFetch = false;
+        $(document).on("click", "#PermissionTabBtn", function() {
+            if (!isPermissionFetch) {
+                fetchPermission()
+                isPermissionFetch = true
+            }
+        })
+
+
+        // Fetch Permission Function Here
+
+        function fetchPermission() {
+
+            const employee = @json($employee);
+            const role = @json($role);
+            $("#StaffProfilePermissionTable").find("tbody").html(
+                '<tr><td colspan="7" class="text-center">loading permissions...</td></tr>'
+            );
+
+            $.ajax({
+                url: "{{ route('get-role-permissions') }}",
+                method: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    role_id: role.id,
+                    employee_id: employee.id
+                },
+                success: function(response) {
+                    console.log(response);
+                    if (response.success) {
+                        let permissionsHtml = "";
+
+                        // Module loop
+                        response.permissionsByModule.forEach((module) => {
+                            // Module row with collapse trigger
+                            permissionsHtml += `
+        <tr data-bs-toggle="collapse" data-bs-target="#collapse${module.permission_id}" 
+            aria-expanded="false" aria-controls="collapse${module.permission_id}">
+            <td>
+                <input disabled type="checkbox"  value="${module.permission_id}" name="permissions[]"
+                    class="module-checkbox disabled-checkbox" data-id="${module.permission_id}"
+                    id="module-${module.permission_id}"
+                    ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
+                <label for="module-${module.permission_id}">${module.name}</label>
+            </td>
+        </tr>
+        <tr class="collapse" id="collapse${module.permission_id}">
+            <td style="padding:3px !important">
+                <div class="data-table table-responsive">
+                    <table class="table tableStandard table-striped table-sm mb-0">
+                        <thead class="h-20px">
+                            <tr>
+                                <th>Sub Modules</th>
+                                <th>Links</th>
+                                <th>Sub Links</th>
+                                <th colspan="4">Permission</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+        `;
+
+                            // Sub-modules loop
+                            module.children.forEach((subModule, subModuleIndex) => {
+                                if (subModuleIndex > 0) {
+                                    permissionsHtml += `<tr>`;
+                                }
+
+                                // Sub Module Name
+                                permissionsHtml += `
+            <td rowspan="${subModule.row_span}" style="border-right: 1px solid lightgray !important;width:20%">
+                <input type="checkbox" value="${subModule.permission_id}"
+                    name="permissions[]"
+                    disabled
+                    class="module-${module.permission_id} submodule-checkbox"
+                    data-id="${module.permission_id}"
+                    id="submodule-${subModule.permission_id}"
+                    ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : ''}>
+                <label for="submodule-${subModule.permission_id}">${subModule.name}</label>
+            </td>
+            `;
+
+                                // Links and Permissions
+                                subModule.children.forEach((subLink,
+                                    subLinkIndex) => {
+                                    if (subLinkIndex > 0) {
+                                        permissionsHtml += `<tr>`;
+                                    }
+
+                                    // Link Name
+                                    permissionsHtml += `
+                <td rowspan="${subLink.row_span}" style="border: 1px solid lightgray !important;width:20%">
+                    ${subLink.name ? `
+                    <input type="checkbox" value="${subLink.permission_id}"
+                        name="permissions[]"
+                        disabled
+                        class="module-${module.permission_id} submodule-${subModule.permission_id}"
+                        id="link-${subLink.permission_id}"
+                        ${response.role_has_permissions.includes(subLink.permission_id) ? 'checked' : ''}>
+                    <label for="link-${subLink.permission_id}">${subLink.name}</label>
+                    ` : ''}
+                </td>
+                `;
+
+                                    // Sub-links
+                                    subLink.children.forEach((subLink1,
+                                        subLinkIndex1) => {
+                                        if (subLinkIndex1 > 0) {
+                                            permissionsHtml +=
+                                                `<tr>`;
+                                        }
+
+                                        // Sub-link Name
+                                        permissionsHtml += `
+                    <td style="border: 1px solid lightgray !important;width:20%">
+                        ${subLink1.name ? `
+                        <input type="checkbox" value="${subLink1.permission_id}"
+                            name="permissions[]"
+                            disabled
+                            class="module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id}"
+                            id="sublink-${subLink1.permission_id}"
+                            ${response.role_has_permissions.includes(subLink1.permission_id) ? 'checked' : ''}>
+                        <label for="sublink-${subLink1.permission_id}">${subLink1.name}</label>
+                        ` : ''}
+                    </td>
+                    `;
+
+                                        // Permissions
+                                        permissionsHtml += `
+                    <td style="border: 1px solid lightgray !important;width:10%">
+                        ${subLink1.children?.find(p => p.name === 'Create') ? `
+                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
+                            name="permissions[]" type="checkbox"
+                            value="${subLink1.children.find(p => p.name === 'Create').permission_id}"
+                            id="c-permission-${subLink1.children.find(p => p.name === 'Create').permission_id}"
+                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Create').permission_id) ? 'checked' : ''}>
+                        <label class="form-check-label"
+                            for="c-permission-${subLink1.children.find(p => p.name === 'Create').permission_id}">Create</label>
+                        ` : ''}
+                    </td>
+                    
+                    <td style="border: 1px solid lightgray !important;width:10%">
+                        ${subLink1.children?.find(p => p.name === 'View') ? `
+                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
+                            name="permissions[]" type="checkbox"
+                            value="${subLink1.children.find(p => p.name === 'View').permission_id}"
+                            id="v-permission-${subLink1.children.find(p => p.name === 'View').permission_id}"
+                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'View').permission_id) ? 'checked' : ''}>
+                        <label class="form-check-label"
+                            for="v-permission-${subLink1.children.find(p => p.name === 'View').permission_id}">View</label>
+                        ` : ''}
+                    </td>
+                    
+                    <td style="border: 1px solid lightgray !important;width:10%">
+                        ${subLink1.children?.find(p => p.name === 'Edit') ? `
+                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
+                            name="permissions[]" type="checkbox"
+                            value="${subLink1.children.find(p => p.name === 'Edit').permission_id}"
+                            id="e-permission-${subLink1.children.find(p => p.name === 'Edit').permission_id}"
+                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Edit').permission_id) ? 'checked' : ''}>
+                        <label class="form-check-label"
+                            for="e-permission-${subLink1.children.find(p => p.name === 'Edit').permission_id}">Edit</label>
+                        ` : ''}
+                    </td>
+                    
+                    <td style="border: 1px solid lightgray !important;width:10%">
+                        ${subLink1.children?.find(p => p.name === 'Delete') ? `
+                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
+                            name="permissions[]" type="checkbox"
+                            value="${subLink1.children.find(p => p.name === 'Delete').permission_id}"
+                            id="d-permission-${subLink1.children.find(p => p.name === 'Delete').permission_id}"
+                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Delete').permission_id) ? 'checked' : ''}>
+                        <label class="form-check-label"
+                            for="d-permission-${subLink1.children.find(p => p.name === 'Delete').permission_id}">Delete</label>
+                        ` : ''}
+                    </td>
+                    `;
+
+                                        if (subLinkIndex1 > 0) {
+                                            permissionsHtml +=
+                                                `</tr>`;
+                                        }
+                                    });
+
+                                    if (subLinkIndex > 0) {
+                                        permissionsHtml += `</tr>`;
+                                    }
+                                });
+
+                                if (subModuleIndex > 0) {
+                                    permissionsHtml += `</tr>`;
+                                }
+                            });
+
+                            // Close all opened tags
+                            permissionsHtml += `
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+        `;
+                        });
+
+                        // Insert into DOM
+                        $("#StaffProfilePermissionTable").find("tbody").html(permissionsHtml);
+
+                    } else {
+                        $("#StaffProfilePermissionTable").find("tbody").html(
+                            '<tr><td colspan="7" class="text-center">Failed to load permissions.</td></tr>'
+                        );
+                    }
+                },
+                error: function() {
+                    $("#StaffProfilePermissionTable").find("tbody").html(
+                        '<tr><td colspan="7" class="text-center">An error occurred while fetching permissions.</td></tr>'
+                    );
+                }
+            });
+
+
+
+        }
+
+    })
+</script>

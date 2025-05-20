@@ -68,6 +68,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
+use Spatie\Permission\Models\Role;
 
 class StaffController extends Controller
 {
@@ -221,7 +222,7 @@ class StaffController extends Controller
                 'company' => $company = $employee->staffcompany?->name ?? $employee->company,
                 'department' => $employee->department?->name ?? '',
                 'position' => $employee->position?->name ?? '',
-//                'staff_no' => '#EMP00' . $employee->id,
+                //                'staff_no' => '#EMP00' . $employee->id,
                 'staff_no' => $employee->staff_no ?? '',
                 'email' => "<span>{$employee->user?->email}<br>
                         <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
@@ -3088,7 +3089,8 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
 
-        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id')->where('id', $id)->first();
+        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id')->where('id', $id)->with(['user:id,type'])->first();
+        $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
         $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'iata', 'icao')->get();
@@ -3187,7 +3189,8 @@ class StaffController extends Controller
                 'handlingairports',
                 'airlines',
                 'licenseApprovals',
-                'edit_user_id'
+                'edit_user_id',
+                'role',
             )
             //
 
