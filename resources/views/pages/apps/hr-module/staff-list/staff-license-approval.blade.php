@@ -53,7 +53,7 @@
 
                     <div class="row">
                         <div class="col ps-8">
-                            <button class="submitButton w-175px" id="attachLicenseBtn">Attach License/Approval
+                            <button class="submitButton w-175px" id="attachLicenseBtn">Attach Licenses & Approvals
                             </button>
                         </div>
                     </div>
@@ -65,7 +65,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5 text-nowrap">No</th>
-                            <th class="align-middle px-5 text-nowrap">License/Approvals</th>
+                            <th class="align-middle px-5 text-nowrap">Licenses & Approvals</th>
                             <th class="align-middle px-5">Abbr</th>
                             <th class="align-middle px-5">DOI</th>
                             <th class="align-middle px-5">DEX</th>
@@ -92,7 +92,7 @@
                         <div class="modal-header darkbluebg text-white px-2 py-0">
                             <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
                                 <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                                Attach License/Approval
+                                Attach Licenses & Approvals
                             </h5>
                             <button type="button"
                                 class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -155,7 +155,7 @@
 </div>
 <div class="modal fade" id="LicenseApprovalviewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-bold">

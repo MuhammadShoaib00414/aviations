@@ -1,13 +1,13 @@
 <x-default-layout>
     @section('title')
-        License/Approval
+        Licenses & Approvals
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-200px">License/Approval</a></li>
+                <li><a href="#" class="secondStep w-225px">Licenses & Approvals</a></li>
             </ul>
         </div>
 
@@ -70,7 +70,7 @@
                         <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                Add New License/Approval
+                                Add New Licenses & Approvals
                             </button>
                         </div>
                     @endcan
@@ -106,21 +106,24 @@
                 </div>
                 <div class="data-table table-responsive align-middle">
                     <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="licenceApprovalTable">
-                        <thead>
+                        <thead class="h-20px">
                             <tr>
-                                <th class="text-center align-middle text-nowrap px-5">No</th>
-                                <th class="text-center align-middle text-nowrap px-5">Name</th>
-                                <th class="text-center align-middle text-nowrap px-5">Abbr</th>
-                                <th class="text-center align-middle text-nowrap px-5">Type</th>
-                                <th class="text-center align-middle text-nowrap px-5">Airport</th>
-                                <th class="text-center align-middle text-nowrap px-5">Position</th>
-                                <th class="text-center align-middle text-nowrap px-5">Service</th>
-                                <th class="text-center align-middle text-nowrap px-5">Notification</th>
-                                <th class="text-center align-middle text-nowrap px-5">Created By</th>
-                                <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
-                                <th class="text-center align-middle text-nowrap px-5">Updated By</th>
-                                <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
-                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">Abbr</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">Type</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">Position</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">Service</th>
+                                <th class="text-center align-middle text-nowrap px-5" rowspan="2">Notification</th>
+                                <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                                <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
+                                <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
+                            <tr>
+                                <th class="px-3">User</th>
+                                <th class="px-3">Time</th>
+                                <th class="px-3">User</th>
+                                <th class="px-3">Time</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -137,7 +140,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License/Approval
+                            Add New Licenses & Approvals
                         </button>
                     </div>
                 @endcan
@@ -173,20 +176,23 @@
             </div>
             <div class="data-table table-responsive align-middle">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airlineTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Abbr</th>
-                            <th class="text-center align-middle text-nowrap px-5">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Service</th>
-                            <th class="text-center align-middle text-nowrap px-5">Notification</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Abbr</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Type</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Position</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Service</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Notification</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
+                            <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
+                        <tr>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -202,7 +208,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License/Approval
+                            Add New Licenses & Approvals
                         </button>
                     </div>
                 @endcan
@@ -250,21 +256,24 @@
             </div>
             <div class="data-table">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airportTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Abbr</th>
-                            <th class="text-center align-middle text-nowrap px-5">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Airport</th>
-                            <th class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Service</th>
-                            <th class="text-center align-middle text-nowrap px-5">Notification</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Abbr</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Type</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Position</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Service</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Notification</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
+                            <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
+                        <tr>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -280,7 +289,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License/Approval
+                            Add New Licenses & Approvals
                         </button>
                     </div>
                 @endcan
@@ -316,20 +325,24 @@
             </div>
             <div class="data-table table-responsive align-middle">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="otherTypeTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Abbr</th>
-                            <th class="text-center align-middle text-nowrap px-5">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Service</th>
-                            <th class="text-center align-middle text-nowrap px-5">Notification</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Abbr</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Type</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Position</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Service</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Notification</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
+                            <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
+                        <tr>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -345,7 +358,7 @@
                     <div class="add-butto col-sm-6  col-lg-3  text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New License/Approval
+                            Add New Licenses & Approvals
                         </button>
                     </div>
                 @endcan
@@ -381,20 +394,24 @@
             </div>
             <div class="data-table table-responsive align-middle">
                 <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="gsrmTable">
-                    <thead>
+                    <thead class="h-20px">
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Abbr</th>
-                            <th class="text-center align-middle text-nowrap px-5">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Service</th>
-                            <th class="text-center align-middle text-nowrap px-5">Notification</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Created By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Updated By Time</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Abbr</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Type</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Position</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Service</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Notification</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                            <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
+                            <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
+                        <tr>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
+                            <th class="px-3">User</th>
+                            <th class="px-3">Time</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -411,7 +428,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New License/Approval
+                        Add New Licenses & Approvals
                     </h5>
                     <button type="button"
                         class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -422,21 +439,21 @@
                 <div class="modal-body py-2">
                     <form id="approvalLicenceForm">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Name</label>
                                 <div class="input-group">
                                     <input required type="text" name="name" id="name" autocomplete="off"
                                         class="input rounded h-25px">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Abbr</label>
                                 <div class="input-group">
                                     <input required type="text" name="abbr" id="abbr" autocomplete="off"
                                         class="input rounded h-25px abbr">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Type</label>
                                 <div class="input-group">
                                     <select class="input rounded h-25px" data-control="select2" id="type"
@@ -449,7 +466,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-4" id="Airport_container" style="display: none;">
+                            <div class="col-sm-12 mt-7" id="Airport_container" style="display: none;">
                                 <label class="w-225px">Airport</label>
                                 <div class="input-group">
                                     <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
@@ -465,7 +482,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <div class="">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="positionCheckBox">
@@ -479,7 +496,7 @@
                                 </div>
                             </div>
                             <br>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <div class="">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="serviceCheckBox">
@@ -493,7 +510,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-3">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Send Notification</label>
                                 <div class="input-group">
                                     <input class="w-15px w-15px border-dark border-opacity-50" type="checkbox"
@@ -503,7 +520,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-3">
                     <button type="button" id="submitlicenseform"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                         <i class="fa-save fa-solid"></i></button>
@@ -518,7 +535,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Edit License/Approval
+                        Edit Licenses & Approvals
                     </h5>
                     <button type="button"
                         class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -530,21 +547,21 @@
                     <form id="editApprovalLicenseForm">
                         <input type="hidden" id="license_id">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Name</label>
                                 <div class="input-group">
                                     <input required type="text" name="name" id="edit_name" autocomplete="off"
                                         class="input rounded">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Abbr</label>
                                 <div class="input-group">
                                     <input required type="text" name="abbr" id="edit_abbr" autocomplete="off"
                                         class="input rounded abbr">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Type</label>
                                 <div class="input-group">
                                     <select class="input rounded" data-control="select2" id="edit_type"
@@ -557,7 +574,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-4" id="Airport_container2" style="display: none;">
+                            <div class="col-sm-12 mt-7" id="Airport_container2" style="display: none;">
                                 <label class="w-225px">Airport</label>
                                 <div class="input-group">
                                     <select class="input rounded h-25px" id="edit_airport" name="airport_iata_code[]"
@@ -573,7 +590,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <div class=" ">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="edit_positionCheckBox">
@@ -586,7 +603,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <div class=" ">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
                                         id="edit_serviceCheckBox">
@@ -598,7 +615,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-3">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-225px">Send Notification</label>
                                 <div class="input-group">
                                     <input class="w-15px w-15px border-dark border-opacity-50 mt-1" type="checkbox"
@@ -608,7 +625,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-3">
                     <button type="button" id="updateLicenceForm"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                         Changes<i class="fa-save fa-solid"></i></button>
@@ -1932,7 +1949,7 @@
                     });
                 });
 
-                // Edit License/Approval
+                // Edit Licenses & Approvals
 
                 $(document).on('click', '.editLicense', function() {
                     let id = $(this).data('id');
@@ -2058,7 +2075,7 @@
 
                 $(document).on('click', '.deleteLicense', function() {
                     var id = $(this).data('id');
-                    var result = confirm("Are you sure you want to delete this license/approval?");
+                    var result = confirm("Are you sure you want to delete this Licenses & Approvals?");
                     if (result) {
                         $.ajax({
                             url: '/license-approval/delete/' + id,
