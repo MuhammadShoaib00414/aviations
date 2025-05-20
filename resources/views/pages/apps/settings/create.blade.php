@@ -140,7 +140,7 @@
                                         </div>
                                         <div class="d-flex align-items-center mt-2 d-none">
                                             <p class="me-2 mb-0">Manual Input:</p>
-                                            
+
                                         <input type="number" name="sections[{{ $index }}][position]"
                                         class="input rounded w-40px" min="1">
                                         </div>
@@ -675,7 +675,7 @@
                             <div class="card-header pb-0 pt-0 px-5">
                                 <!--begin::Title-->
                                 <h3 class="card-title align-items-start flex-column">
-                                    <span class="card-label fw-bold text-dark">License / Approval</span>
+                                    <span class="card-label fw-bold text-dark">Licenses & Approvals</span>
                                 </h3>
                                 <!--end::Title-->
                             </div>
@@ -5630,7 +5630,7 @@ $(function () {
                 // Update position number
                 $(this).find("td:first").text(index + 1);
                 $(this).find('input[type="number"]').val(index + 1);
-                
+
                 // Get title and convert to ID format
                 const title = $(this).find("input[type='hidden']").val().trim();
                 const sectionId = title
@@ -5639,9 +5639,9 @@ $(function () {
                     .trim()
                     .replace(/[^a-z0-9]+/g, '_')
                     .replace(/^_+|_+$/g, '');
-                    
+
                     const card = $("#" + sectionId);
-                    
+
                     if (card.length) {
                     dashboardContainer.append(card.detach());
                 } else {
