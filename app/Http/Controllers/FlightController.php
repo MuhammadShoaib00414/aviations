@@ -158,17 +158,17 @@ class FlightController extends Controller
                 });
             })
             ->when($request->has('otp') && $request->otp, function ($q) use ($request) {
-                $type = $request->type; 
+                $type = $request->type;
 
                 switch ($request->otp) {
                     case 'on_time':
                         if ($type === 'departure_airport_id') {
                             $q->where(function ($subQ) {
-                                $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) = 0'); 
+                                $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) = 0');
                             });
                         } elseif ($type === 'arrival_airport_id') {
                             $q->where(function ($subQ) {
-                                $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) = 0'); 
+                                $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) = 0');
                             });
                         }
 
@@ -179,7 +179,7 @@ class FlightController extends Controller
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) BETWEEN 1 AND 15');
                         } elseif ($type === 'arrival_airport_id') {
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) BETWEEN 1 AND 15');
-                        } 
+                        }
                         break;
 
                     case 'within_30':
@@ -187,7 +187,7 @@ class FlightController extends Controller
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) BETWEEN 16 AND 30');
                         } elseif ($type === 'arrival_airport_id') {
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) BETWEEN 16 AND 30');
-                        } 
+                        }
                         break;
 
                     case 'within_60':
@@ -195,7 +195,7 @@ class FlightController extends Controller
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) BETWEEN 31 AND 60');
                         } elseif ($type === 'arrival_airport_id') {
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) BETWEEN 31 AND 60');
-                        } 
+                        }
                         break;
 
                     case 'above_60':
@@ -203,6 +203,13 @@ class FlightController extends Controller
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) > 60');
                         } elseif ($type === 'arrival_airport_id') {
                             $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) > 60');
+                        }
+                        break;
+                    case 'others':
+                        if ($type === 'departure_airport_id') {
+                            $q->whereNull('atd'); 
+                        } elseif ($type === 'arrival_airport_id') {
+                            $q->whereNull('ata'); 
                         } 
                         break;
                 }
