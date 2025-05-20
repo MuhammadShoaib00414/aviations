@@ -2477,3 +2477,8 @@ Route::get('scrape-planes', function ($aircraft = null) {
 })->name('scrape.planes');
 
 Route::get('/roster-load-and-publish/data', 'App\Http\Controllers\RosterLoadAndPublishController@getData');
+
+Route::get('/dispatch-aircraft-data-job', [FlightPositionController::class, 'dispatchSyncAircraftDataJob']);
+
+Route::get('/dispatch-flight-position-job', [FlightPositionController::class, 'dispatchSyncFlightPositionJob']);
+

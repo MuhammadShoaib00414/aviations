@@ -22,6 +22,7 @@ class SyncFlightPositionDataJob implements ShouldQueue
     public function handle()
     {
         $response = Http::get('https://dh.avsysdev.com/api/sync-flight-position');
+        
         if ($response->successful()) {
             $data = $response->json();
     // dd($data);

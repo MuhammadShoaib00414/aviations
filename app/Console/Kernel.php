@@ -45,7 +45,7 @@ class Kernel extends ConsoleKernel
             // Schedule aircraft scraping command to run once daily
             $schedule->command('update-aircraft-data')->daily();
             // Schedule flight position scraping to run every 45 minutes
-            $schedule->command('update-flight-position-data')->hourly();
+            $schedule->command('update-flight-position')->hourly();
 
         }
         $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
@@ -99,7 +99,7 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
-        $schedule->command('send:delay-notifications')->everyMinute();
+        // $schedule->command('send:delay-notifications')->everyMinute();
 
 
     }
