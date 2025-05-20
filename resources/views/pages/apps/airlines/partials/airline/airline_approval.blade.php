@@ -37,7 +37,7 @@
                     <th class="align-middle text-center px-2" scope="col">No.</th>
                     <th scope="col" class="px-5">Decode</th>
                     <th scope="col" class="px-5">Name</th>
-                    <th scope="col" class="px-5">Attached Licenses/Approvals</th>
+                    <th scope="col" class="px-5">Attached Licenses & Approvals</th>
                     <th scope="col" class="px-5">Actions</th>
                 </tr>
             </thead>

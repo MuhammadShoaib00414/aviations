@@ -1,12 +1,12 @@
 <x-default-layout>
     @section('title')
-        License/Approval Log
+        Licenses & Approvals Log
     @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-250px">License/Approval Log</a></li>
+                <li><a href="#" class="secondStep w-275px">Licenses & Approvals Log</a></li>
             </ul>
         </div>
     </div>
