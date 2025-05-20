@@ -135,8 +135,8 @@
 
         .caution {
             padding: 0.5rem;
-    background: repeating-linear-gradient(50deg, #ffe000, #ffe000 8px, #141617 5px, #141617 16px);
-    border-radius: 5px;
+            background: repeating-linear-gradient(50deg, #ffe000, #ffe000 8px, #141617 5px, #141617 16px);
+            border-radius: 5px;
         }
 
         .bg-yellow {
@@ -148,28 +148,30 @@
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
             <div class="d-flex justify-content-center align-items-center py-4">
                 @php
-                $logo = \App\Models\ClientConfiguration::first();
-            @endphp
+                    $logo = \App\Models\ClientConfiguration::first();
+                @endphp
                 <a href="{{ route('dashboard') }}" class="d-flex">
-                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-150px  app-sidebar-logo-default">
-                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}" class="mh-70px mw-70px app-sidebar-logo-minimize">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        class="mh-70px mw-150px  app-sidebar-logo-default">
+                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
+                        class="mh-70px mw-70px app-sidebar-logo-minimize">
                 </a>
             </div>
             <hr class="my-2">
             <ul class="menu flex-column" role="tablist">
-                <li class="darkbluebg text-white rounded h-50px fw-bold fs-4" role="presentation"><a
+
+                <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
                         data-bs-toggle="tab" href="#gsrm-libraryTab" aria-selected="true" role="tab" tabindex="-1"
                         id="gsrm-library"
-                        class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white getAllGsrmDocument">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-4"
+                        class="ps-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px"
                             fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
                                 d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
                         </svg>
-                        <span class="ms-2">GSRM Library</span></a>
+                        <span class="ms-1 text-nowrap">{{ $logo->company_name }} Library</span></a>
                 </li>
-
             </ul>
 
             {{-- GSRM TAB --}}
@@ -265,36 +267,37 @@
                 </div>
                 <div class="row">
                     <div class="col-10">
-                       <div class="navigation my-1 ">
-                    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-                        <li class="nav-item-inner px-0" role="presentation">
-                            <button
-                                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
-                                data-bs-toggle="tab" href="#library" aria-selected="true" role="tab" tabindex="-1">
-                                Documents
-                            </button>
-                        </li>
-                        <li class="nav-item-inner px-0" role="presentation">
-                            <button
-                                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
-                                data-bs-toggle="tab" id="read-sign-tab" href="#readAndSign" aria-selected="false"
-                                role="tab" tabindex="-1">
-                                Read & Sign
-                            </button>
-                        </li>
+                        <div class="navigation my-1 ">
+                            <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+                                <li class="nav-item-inner px-0" role="presentation">
+                                    <button
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
+                                        data-bs-toggle="tab" href="#library" aria-selected="true" role="tab"
+                                        tabindex="-1">
+                                        Documents
+                                    </button>
+                                </li>
+                                <li class="nav-item-inner px-0" role="presentation">
+                                    <button
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                                        data-bs-toggle="tab" id="read-sign-tab" href="#readAndSign"
+                                        aria-selected="false" role="tab" tabindex="-1">
+                                        Read & Sign
+                                    </button>
+                                </li>
 
-                    </ul>
-                </div>
+                            </ul>
+                        </div>
                     </div>
                     <div class="col-2 pe-0">
                         <a href="{{ url('/Library') }}"
-                           class="settings-button btn BlueBg text-white rounded setting py-1 px-3 mt-1 w-125px float-end"><svg
+                            class="settings-button btn BlueBg text-white rounded setting py-1 px-3 mt-1 w-125px float-end"><svg
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="w-6 h-6 h-25px w-25px">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                      d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+                                    d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg> Settings</a>
                     </div>
                 </div>
@@ -321,7 +324,8 @@
 
                     </div>
 
-                    <div class="tab-pane fade show active" role="tabpanel" id="library" aria-labelledby="library-tab">
+                    <div class="tab-pane fade show active" role="tabpanel" id="library"
+                        aria-labelledby="library-tab">
                         <div class="content card p-4 mt-2">
 
 
@@ -342,9 +346,11 @@
                                                             <tr>
                                                                 <th class="text-nowrap px-2 align-middle">No</th>
                                                                 <th class="text-nowrap px-2 align-middle">Name</th>
-                                                                <th class="text-nowrap px-2 align-middle">Edition No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Edition No
+                                                                </th>
                                                                 <th class="text-nowrap px-2 align-middle">Document</th>
-                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date
+                                                                </th>
                                                                 <th class="text-nowrap px-2 align-middle">Status</th>
                                                             </tr>
                                                         </thead>
@@ -401,9 +407,12 @@
                                                                 <th class="text-nowrap px-2 align-middle">No</th>
                                                                 <th class="text-nowrap px-2 align-middle">Name</th>
                                                                 <th class="text-nowrap px-2 align-middle">Document</th>
-                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
-                                                                <th class="text-nowrap px-2 align-middle">Viewed at</th>
-                                                                <th class="text-nowrap px-2 align-middle">Signed at</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date
+                                                                </th>
+                                                                <th class="text-nowrap px-2 align-middle">Viewed at
+                                                                </th>
+                                                                <th class="text-nowrap px-2 align-middle">Signed at
+                                                                </th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -568,17 +577,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                                                                    <div class="my-2 d-flex fs-8">
-                                                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                                        </div>
-                                                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                                            Please view or download the document and then sign it.
-                                                                                                        </div>
-                                                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                                        </div>
-                                                                                                    ` : ' ✔️ You have read and signed this document'}
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                </div>
+                                                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                    Please view or download the document and then sign it.
+                                                                                                                </div>
+                                                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                </div>
+                                                                                                            ` : ' ✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -790,17 +799,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                                                                    <div class="my-2 d-flex fs-8">
-                                                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                                        </div>
-                                                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                                            Please view or download the document and then sign it.
-                                                                                                        </div>
-                                                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                                        </div>
-                                                                                                    ` : ' ✔️ You have read and signed this document'}
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                </div>
+                                                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                    Please view or download the document and then sign it.
+                                                                                                                </div>
+                                                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                </div>
+                                                                                                            ` : ' ✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -898,17 +907,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                                                                    <div class="my-2 d-flex fs-8">
-                                                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                                        </div>
-                                                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                                            Please view or download the document and then sign it.
-                                                                                                        </div>
-                                                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                                        </div>
-                                                                                                    ` : ' ✔️ You have read and signed this document'}
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                </div>
+                                                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                    Please view or download the document and then sign it.
+                                                                                                                </div>
+                                                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                </div>
+                                                                                                            ` : ' ✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -984,17 +993,17 @@
                                                     <td>${document.signed_at || '-'}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
-                                                                                                        <div class="my-2 d-flex fs-8">
-                                                                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                                            </div>
-                                                                                                            <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                                                                Please view or download the document and then sign it.
-                                                                                                            </div>
-                                                                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                                                            </div>
-                                                                                                        ` : ''}
+                                                                                                                <div class="my-2 d-flex fs-8">
+                                                                                                                    <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                    <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                                    </div>
+                                                                                                                    <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                                                        Please view or download the document and then sign it.
+                                                                                                                    </div>
+                                                                                                                    <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    </div>
+                                                                                                                ` : ''}
                                                     </td>
                                                 </tr>
                                                 `;

@@ -139,17 +139,18 @@
                             "searchable": false,
                             "render": function(data, type, row) {
                                 if (row.actions) {
-                                    return `
+                              return `
                                         <td style="border: 1px solid #ddd !important;" class="text-center">
                                             <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                                <button type="button" class="blueBtn viewBtn rounded-start"
+                                                <button type="button" class="blueBtn viewBtn rounded-start w-65px"
                                                     onclick="viewDocument('/storage/attachment/${row.actions}', '${row.read_id}')">
                                                     View
                                                 </button>
-                                                <button type="button" class="greenBtn rounded-end"
+                                                <button type="button" class="downloadBtn rounded-end w-90px"
                                                     onclick="downloadReadDocument('/storage/attachment/${row.actions}')">
-                                                    Download
-                                                </button>
+                                                  '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +
+                                            '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />' +
+                                            '</svg>Download</button>'
                                             </div>
                                         </td>
                                     `;
