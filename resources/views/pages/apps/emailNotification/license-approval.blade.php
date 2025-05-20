@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-        License/Approvals
+        Licenses & Approvals
     @endsection
     <style>
         .ck.ck-toolbar>.ck-toolbar__items>:not(.ck-toolbar__line-break) {
@@ -17,7 +17,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="#" aria-current="page" class="w-200px">Email Notification</a></li>
-                <li><a href="#" class="w-200px">License/Approvals</a></li>
+                <li><a href="#" class="w-225px">Licenses & Approvals</a></li>
             </ul>
         </div>
     </div>
@@ -70,14 +70,14 @@
                     <th class="text-nowrap align-middle px-5" rowspan="2">Daily Reminder</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Disabled</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Notes</th>
-                    <th class="text-nowrap align-middle px-5" colspan="2">Update</th>
+                    <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
                     <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
                     <th class="px-3">User</th>
-                    <th class="px-3">Date</th>
+                    <th class="px-3">Time</th>
                     <th class="px-3">User</th>
-                    <th class="px-3">Date</th>
+                    <th class="px-3">Time</th>
                 </tr>
                 </tr>
             </thead>
@@ -121,7 +121,7 @@
                     </tr>
                 @empty
                     {{-- <tr> --}}
-                    {{-- <td colspan="13" class="text-center">No license/approvals found.</td> --}}
+                    {{-- <td colspan="13" class="text-center">No Licenses & Approvals found.</td> --}}
                     {{-- </tr> --}}
                 @endforelse
             </tbody>
@@ -135,7 +135,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add License/Approval
+                        Add Licenses & Approvals
                     </h5>
                     <button type="button"
                         class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -147,14 +147,14 @@
                     @csrf
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Name</label>
                                 <div class="input-group">
                                     <input required type="text" name="name" autocomplete="off"
                                         class="input rounded" value="{{ old('name') }}">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Type</label>
                                 <div class="input-group">
                                     <select class="input rounded" name="type" required>
@@ -164,13 +164,13 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Email Addresses (Separate Emails With Semicolon ';')</label>
                                 <div class="input-group">
                                     <textarea required name="email_addresses" autocomplete="off" class="input rounded">{{ old('email_addresses') }}</textarea>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Reminder Period</label>
                                 <div class="input-group">
                                     <select class="input rounded" name="reminder_period" required>
@@ -184,7 +184,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Daily Reminder</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
@@ -195,13 +195,13 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Notes</label>
                                 <div class="input-group">
                                     <textarea name="notes" autocomplete="off" class="input rounded">{{ old('notes') }}</textarea>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Disabled</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
@@ -211,7 +211,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">Email subject</label>
                                 <div class="input-group mb-2">
                                     <input type="text" name="email_subject" autocomplete="off"
@@ -219,21 +219,21 @@
                                         value="{{ old('email_subject', 'License Expiry Notification') }}">
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">CC</label>
                                 <div class="input-group mb-2">
                                     <input type="text" name="cc" autocomplete="off" class="input rounded"
                                         value="{{ old('cc') }}">
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">BCC</label>
                                 <div class="input-group mb-2">
                                     <input type="text" name="bcc" autocomplete="off" class="input rounded"
                                         value="{{ old('bcc') }}">
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">Email Body</label>
                                 <div class="input-group mb-2">
                                     <textarea type="text" name="email_body" autocomplete="off" class="input rounded ckeditor" rows="3"
@@ -259,7 +259,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Edit License/Approval
+                        Edit Licenses & Approvals
                     </h5>
                     <button type="button"
                         class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -272,14 +272,14 @@
                     @method('PUT')
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Name</label>
                                 <div class="input-group">
                                     <input required type="text" name="name" id="edit_name" autocomplete="off"
                                         class="input rounded" value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Type</label>
                                 <div class="input-group">
                                     <select class="input rounded" name="type" id="edit_type" required>
@@ -289,13 +289,13 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Email Addresses (Separate Emails With Semicolon ';')</label>
                                 <div class="input-group">
                                     <textarea required name="email_addresses" id="edit_email_addresses" autocomplete="off" class="input rounded"></textarea>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Reminder Period</label>
                                 <div class="input-group">
                                     <select class="input rounded" name="reminder_period" id="edit_reminder_period"
@@ -310,7 +310,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Daily Reminder</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
@@ -320,13 +320,13 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Notes</label>
                                 <div class="input-group">
                                     <textarea name="notes" id="edit_notes" autocomplete="off" class="input rounded"></textarea>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-225px">Disabled</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">
@@ -335,28 +335,28 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">Email subject</label>
                                 <div class="input-group mb-2">
                                     <input type="text" name="email_subject" id="edit_email_subject"
                                         autocomplete="off" class="input rounded" value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">CC</label>
                                 <div class="input-group mb-2">
                                     <input type="text" name="cc" id="edit_cc" autocomplete="off"
                                         class="input rounded" value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">BCC</label>
                                 <div class="input-group mb-2">
                                     <input type="text" name="bcc" id="edit_bcc" autocomplete="off"
                                         class="input rounded" value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 mt-2 d-flex">
+                            <div class="col-sm-12 mt-5 d-flex">
                                 <label class="mb-0 w-225px">Email Body</label>
                                 <div class="input-group mb-2">
                                     <textarea type="text" name="email_body" id="edit_email_body" autocomplete="off" class="input rounded ckeditor"
@@ -367,7 +367,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="submit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Update<i
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px">Save Changes<i
                                 class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
@@ -382,7 +382,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Delete License/Approval
+                        Delete Licenses & Approvals
                     </h5>
                     <button type="button"
                         class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -394,7 +394,7 @@
                     @csrf
                     @method('DELETE')
                     <div class="modal-body py-2">
-                        <p>Are you sure you want to delete this license/approval? This action cannot be undone.</p>
+                        <p>Are you sure you want to delete this Licenses & Approvals? This action cannot be undone.</p>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -499,8 +499,8 @@
                     dom: 'lfrtip', // <-- This line now correctly belongs inside the DataTable config
                     buttons: [{
                             extend: 'excelHtml5',
-                            title: () => "License/Approval",
-                            filename: 'License/Approval_' + new Date().toISOString().slice(0,
+                            title: () => "Licenses & Approvals",
+                            filename: 'Licenses & Approvals_' + new Date().toISOString().slice(0,
                                 10),
                             exportOptions: {
                                 columns: ':visible'
@@ -509,11 +509,11 @@
                         {
                             extend: 'csvHtml5',
                             text: 'CSV',
-                            title: () => "License/Approval"
+                            title: () => "Licenses & Approvals"
                         },
                         {
                             extend: 'pdfHtml5',
-                            title: () => "License/Approval",
+                            title: () => "Licenses & Approvals",
                             orientation: 'landscape',
                             pageSize: 'A2',
                             customize: (doc) => {

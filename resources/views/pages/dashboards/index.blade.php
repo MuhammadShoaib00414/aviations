@@ -156,7 +156,7 @@
             <div class="card-header pb-0 pt-0 px-5">
                 <!--begin::Title-->
                 <h3 class="card-title align-items-start flex-column">
-                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">License / Approval</span>
+                    <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Licenses & Approvals</span>
                 </h3>
                 <!--end::Title-->
             </div>
@@ -2017,7 +2017,7 @@
             const sectionToId = {
                 'Safety & Security': 'safety_security',
                 'Read & Sign': 'read_sign',
-                'License / Approval': 'license_approval',
+                'Licenses & Approvals': 'license_approval',
                 'OTP By Station': 'otpByStation',
                 'Attendance': 'attendence',
                 'OTP By Airline - Departure': 'otpByAirline',

@@ -354,7 +354,7 @@
                                 <span class="menu-bullet ms-8">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
-                                <span class="menu-title">License/Approval</span>
+                                <span class="menu-title">Licenses & Approvals</span>
                             </a>
                         </div>
 
@@ -472,7 +472,7 @@
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                     </span>
-                    <span class="menu-title">Licenses/Approvals</span>
+                    <span class="menu-title">Licenses & Approvals</span>
                 </a>
                 @php
                 }
@@ -484,7 +484,7 @@
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                     </span>
-                    <span class="menu-title">Licenses/Approvals Log</span>
+                    <span class="menu-title">Licenses & Approvals Log</span>
                 </a>
             </div>
             <div class="menu-item pt-1">

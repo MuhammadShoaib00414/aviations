@@ -78,7 +78,36 @@
         </div>
     </form>
 </div>
-
+<div class="row mt-2">
+    <div class="col-sm-12 mt-1 ">
+        <div class="d-flex justify-content-end exportBtns me-5">
+            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                data-kt-menu-placement="bottom-end">
+                <i class="ki-duotone ki-exit-up fs-2">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                Export
+            </button>
+            <div id="kt_datatable_export_menu"
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns copyToClipboardSummary">Copy to Clipboard</button>
+                </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportExcelSummary">Export to Excel</button>
+                </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportCsvSummary">Export to CSV</button>
+                </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportPdfSummary">Export to PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="table-responsive">
     <table class="table mt-4 tableStandard" id="expirySummaryTable">
         <thead class="text-center h-20px">
@@ -111,7 +140,7 @@
 </div>
 
 <!-- Modal for Date Picker -->
-<div class="modal fade" id="datePickerModal" tabindex="-1" aria-labelledby="datePickerModalLabel"
+{{-- <div class="modal fade" id="datePickerModal" tabindex="-1" aria-labelledby="datePickerModalLabel"
     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -134,13 +163,12 @@
                 <input type="hidden" id="fieldType">
             </div>
             <div class="modal-footer pt-2">
-                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Close</button>
                 <button type="button" class="submitButton submitButton-green w-100px" id="saveDate">Save
                     changes</button>
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 @push('scripts')
     <script>
@@ -448,6 +476,42 @@
                 order: [
                     [1, 'asc']
                 ],
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Expiry-Summary-Report",
+                        filename: 'Expiry-Summary-Report_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Expiry-Summary-Report"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Expiry-Summary-Report",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                 ajax: {
                     url: '{{ route('hr.staff.expiry.summary.data') }}',
                     type: 'POST',
@@ -495,6 +559,26 @@
                         .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
                 },
+            });
+
+            // Export to CSV
+            $('.exportCsvSummary').on('click', function() {
+                expirySummaryDataTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcelSummary').on('click', function() {
+                expirySummaryDataTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdfSummary').on('click', function() {
+                expirySummaryDataTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboardSummary').on('click', function() {
+                expirySummaryDataTable.button('.buttons-copy').trigger();
             });
         }
 
