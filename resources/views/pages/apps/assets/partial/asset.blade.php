@@ -514,18 +514,18 @@
                             <label class="w-175px">Do you want to allocate?</label>
                             <div class="d-flex">
                                 <div class="d-flex">
-                                    <input class="AssetAllocate h-20px" type="radio" name="allocate_now"
-                                        id="flexRadioDefault1" value="0">
+                                    <input class="AssetAllocate EditAllocateBtn h-20px" type="radio"
+                                        name="allocate_now" id="EditflexRadioDefault1" value="0">
                                     <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
-                                        for="flexRadioDefault1">
+                                        for="EditflexRadioDefault1">
                                         No
                                     </label>
                                 </div>
                                 <div class="d-flex ms-3">
-                                    <input class="AssetAllocate h-20px" type="radio" name="allocate_now"
-                                        id="flexRadioDefault2" value="1" checked>
+                                    <input class="AssetAllocate h-20px EditAllocateBtn" type="radio"
+                                        name="allocate_now" id="EditflexRadioDefault2" value="1" checked>
                                     <label class="form-check-label  bg-transparent mt-1 fs-5 text-dark"
-                                        for="flexRadioDefault2">
+                                        for="EditflexRadioDefault2">
                                         Yes
                                     </label>
                                 </div>
@@ -541,7 +541,7 @@
                     <i class="fa-arrow-right fa-solid"></i>
                 </button>
                 <button type="submit" disabled id="btnSubmit"
-                    class="submitButton h-30px disabled submitButton-green d-flex justify-content-between align-items-center">
+                    class="submitButton EditSumitBtn h-30px disabled submitButton-green d-flex justify-content-between align-items-center">
                     Save
                     <i class="fa-save fa-solid"></i>
                 </button>
@@ -731,8 +731,8 @@
             </div>
             <form id="EditassignAssetForm" enctype="multipart/form-data" class="">
                 @csrf
-                 <input type="hidden" name="asset_id" id="asset_id" value="" />
-                 {{-- <input type="hidden" name="asset_id" id="asset_id_new" value="" /> --}}
+                <input type="hidden" name="asset_id" id="EditAssetId" value="" />
+                {{-- <input type="hidden" name="asset_id" id="asset_id_new" value="" /> --}}
                 <div class="modal-body py-2">
                     <div class="d-flex mt-3">
                         <input class="h-15px w-15px" type="checkbox" name="flexCheckAccountability"
@@ -782,7 +782,7 @@
                                 {{-- <select autocomplete="off" class="input rounded h-25px" id="staff_id" name="staff_id" disabled>
                                         <option value="" selected disabled>Select Staff</option>
                                     </select> --}}
-                                <select autocomplete="off" class="input rounded h-25px" id="staff_id"
+                                <select autocomplete="off" class="input rounded h-25px" id="Editstaff_id"
                                     name="staff_id">
                                     <option value="" selected disabled>Select Staff</option>
                                     @foreach ($employee as $item)
@@ -824,7 +824,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Employee</label>
                             <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px" id="AssetAssigEmployeeId"
+                                <select autocomplete="off" class="input rounded h-25px" id="EditAssetAssigEmployeeId"
                                     name="employee_id[]" data-placeholder="Select Employee"
                                     data-close-on-select="false" data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
@@ -979,33 +979,35 @@
 
             sessionStorage.removeItem('assignAssetData');
             sessionStorage.removeItem('AssetData');
-
-            $('#assignAssetForm .AssetAssignBackButton').removeClass('d-none').addClass('d-flex');
             $('#BackBtn').removeClass('d-none');
             $('#typeBackBtn').removeClass('d-none');
         });
 
-        $('#department_id').select2({
-            dropdownParent: $('#allocateStaff'),
-            placeholder: "Select Department",
-            allowClear: true,
-        });
-        $('#position_id').select2({
-            dropdownParent: $('#allocateStaff'),
-            placeholder: "Select Position",
-            allowClear: true,
-        });
-        ApplyEmployeeSelect2WithAirportCode('#staff_id', '#AddallocateStaff', 'Select Employee');
+        // $('#department_id').select2({
+        //     dropdownParent: $('#AddallocateStaff'),
+        //     placeholder: "Select Department",
+        //     allowClear: true,
+        // });
+        // $('#position_id').select2({
+        //     dropdownParent: $('#AddallocateStaff'),
+        //     placeholder: "Select Position",
+        //     allowClear: true,
+        // });
+        ApplyEmployeeSelect2WithAirportCode('#AddassignAssetForm #staff_id', '#AddallocateStaff',
+            'Select Employee');
+        ApplyEmployeeSelect2WithAirportCode('#EditassignAssetForm #Editstaff_id', '#EditallocateStaff',
+            'Select Employee');
         // $('#staff_id').select2({
         //     dropdownParent: $('#allocateStaff'),
         //     placeholder: "Select staff",
         //     allowClear: true,
         // });
-        $('#employee_id').select2({
-            dropdownParent: $('#allocateStaff'),
-            placeholder: "Select Employee",
-            allowClear: true,
-        });
+
+        // $('#employee_id').select2({
+        //     dropdownParent: $('#allocateStaff'),
+        //     placeholder: "Select Employee",
+        //     allowClear: true,
+        // });
 
     });
     $(document).ready(function() {
@@ -1083,132 +1085,139 @@
                 }
             });
         });
+
+        $('#uploadDocumentModal').on('hidden.bs.modal', function() {
+            $('#uploadDocumentForm')[0].reset();
+        })
+        $('#editDocumentModal').on('hidden.bs.modal', function() {
+            $('#editDocumentForm')[0].reset();
+        })
+        $('#uploadDocumentModalE').on('hidden.bs.modal', function() {
+            $('#uploadDocumentFormE')[0].reset();
+        })
+        $('#editDocumentModalE').on('hidden.bs.modal', function() {
+            $('#editDocumentFormE')[0].reset();
+        })
+
+
+        function AssetInitializeMultiSelect(element, dropdownparent) {
+            $(`${element}`).select2({
+                dropdownAutoWidth: true,
+                dropdownParent: $(dropdownparent),
+                templateResult: formatOption,
+                templateSelection: formatSelection,
+                closeOnSelect: false,
+            })
+
+            function formatOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return $('<div class="airport-option">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
+                        '</div>'
+                    );
+                }
+            }
+
+
+            function formatSelection(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.iata + ' | ' + option.element.dataset.name;
+                }
+            }
+
+            $(`${element}`).on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                        'selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $(`${element}`).on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                    .length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text(
+                        "Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text(
+                        "Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text(
+                        "Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
+            });
+        }
+
+        AssetInitializeMultiSelect('#AssetAssigEmployeeId', '#AddallocateStaff');
+        AssetInitializeMultiSelect('#EditAssetAssigEmployeeId', '#EditallocateStaff');
+        // Grab Horizontally Scroll Function Here
+        function enableHorizontalScrollOnDrag($wrapper) {
+            let isDragging = false;
+            let startX;
+            let scrollLeft;
+
+            $wrapper.on('mousedown', function(e) {
+                isDragging = true;
+                startX = e.pageX - $wrapper.offset().left;
+                scrollLeft = $wrapper.scrollLeft();
+                $wrapper.addClass('dragging');
+            });
+
+            $(document).on('mouseup', function() {
+                isDragging = false;
+                $wrapper.removeClass('dragging');
+            });
+
+            $(document).on('mousemove', function(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                const x = e.pageX - $wrapper.offset().left;
+                const walk = (x - startX) * 1.5;
+                $wrapper.scrollLeft(scrollLeft - walk);
+            });
+        }
     });
 
 
-    $('#uploadDocumentModal').on('hidden.bs.modal', function() {
-        $('#uploadDocumentForm')[0].reset();
-    })
-    $('#editDocumentModal').on('hidden.bs.modal', function() {
-        $('#editDocumentForm')[0].reset();
-    })
-    $('#uploadDocumentModalE').on('hidden.bs.modal', function() {
-        $('#uploadDocumentFormE')[0].reset();
-    })
-    $('#editDocumentModalE').on('hidden.bs.modal', function() {
-        $('#editDocumentFormE')[0].reset();
-    })
-
-    function AssetInitializeMultiSelect(element) {
-        $(`${element}`).select2({
-            dropdownAutoWidth: true,
-            dropdownParent: $('#AddallocateStaff'),
-            templateResult: formatOption,
-            templateSelection: formatSelection,
-            closeOnSelect: false,
-        })
-
-        function formatOption(option) {
-            if (!option.id) {
-                return option.text;
-            }
-            if (option.text === "Select All") {
-                return $('<div class="airport-option">Select All</div>');
-            } else {
-                return $(
-                    '<div class="airport-option">' +
-                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
-                    '</span> | ' +
-                    '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
-                    '</div>'
-                );
-            }
-        }
 
 
-        function formatSelection(option) {
-            if (!option.id) {
-                return option.text;
-            }
-            if (option.text === "Select All") {
-                return "Select All";
-            } else {
-                return option.element.dataset.iata + ' | ' + option.element.dataset.name;
-            }
-        }
 
-        $(`${element}`).on('select2:select', function(e) {
-            const selectedValue = e.params.data.id;
-            const $select = $(this);
-            if (selectedValue === "select-all") {
 
-                $select.find('option').not(':selected').not('[value="select-all"]').prop(
-                    'selected',
-                    true);
-                $select.trigger('change');
-                $select.select2("close");
-            }
-        });
-
-        $(`${element}`).on('change', function() {
-            const $select = $(this);
-            const allOptions = $select.find('option:not([value="select-all"])');
-            const selectedOptions = $select.find('option:not([value="select-all"]):selected')
-                .length;
-            const allSelected = selectedOptions === allOptions.length;
-
-            if (allSelected) {
-                $select.find('option[value="select-all"]').prop('selected', true).text(
-                    "Select All");
-            } else {
-                $select.find('option[value="select-all"]').prop('selected', false).text(
-                    "Select All");
-            }
-
-            const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
-
-            if (anyOptionUnselected) {
-                $select.find('option[value="select-all"]').prop('selected', false).text(
-                    "Select All");
-            }
-
-            if (selectedOptions > 0) {
-                $select.next('span.select2').find('ul').html(
-                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                );
-            } else {
-                $select.next('span.select2').find('ul').html('');
-            }
-        });
-    }
-
-    AssetInitializeMultiSelect('#AssetAssigEmployeeId');
-    // Grab Horizontally Scroll Function Here
-    function enableHorizontalScrollOnDrag($wrapper) {
-        let isDragging = false;
-        let startX;
-        let scrollLeft;
-
-        $wrapper.on('mousedown', function(e) {
-            isDragging = true;
-            startX = e.pageX - $wrapper.offset().left;
-            scrollLeft = $wrapper.scrollLeft();
-            $wrapper.addClass('dragging');
-        });
-
-        $(document).on('mouseup', function() {
-            isDragging = false;
-            $wrapper.removeClass('dragging');
-        });
-
-        $(document).on('mousemove', function(e) {
-            if (!isDragging) return;
-            e.preventDefault();
-            const x = e.pageX - $wrapper.offset().left;
-            const walk = (x - startX) * 1.5;
-            $wrapper.scrollLeft(scrollLeft - walk);
-        });
-    }
 
 
 
@@ -1387,7 +1396,6 @@
 
     $(document).ready(function() {
         $(document).on('hidden.bs.modal', '#addNewAsset', function() {
-            $('#addAssetEditModalTitle').text('Add New Asset');
             $('#addasset')[0].reset();
             $('.order').val('').trigger('change');
             $('.location').val('').trigger('change');
@@ -1743,7 +1751,7 @@
     // Attach to click event
     $(document).on('click', '#EditAssetAssignBackButton', function() {
         let formData = {};
-        $('#assignAssetForm :input').each(function() {
+        $('#EditassignAssetForm :input').each(function() {
             let name = $(this).attr('name');
             if (name) {
                 formData[name] = $(this).val();
@@ -1757,49 +1765,49 @@
             try {
                 let assetData = JSON.parse(savedData);
                 console.log(assetData);
-                
-                $('#EditassetTypeDropdown').val(assetData.asset_type);
-                $('#asset_id').val(assetData.asset_id);
-                $('#asset_name').val(assetData.asset_name);
-                $('#brand').val(assetData.brand);
-                $('#model').val(assetData.model);
-                $('#serial_number').val(assetData.serial_number);
-                $('#details').val(assetData.details);
-                $('#purchase_date').val(assetData.purchase_date);
-                $('#warranty_expiry_date').val(assetData.warranty_expiry_date);
-                $('#purchase_cost').val(assetData.purchase_cost);
-                $('#condition').val(assetData.condition);
-                $('.location').val(assetData.current_location).trigger('change');
-                $('.auth').val(assetData.authorised_by).trigger('change');
-                $('.order').val(assetData.order_by).trigger('change');
-                $('.recive').val(assetData.receive_by).trigger('change');
-                $(`.AssetAllocate[name="allocate_now"][value="${assetData.allocate_now}"]`)
+
+                $('#EditassetForm #EditassetTypeDropdown').val(assetData.asset_type);
+                $('#EditassetForm #asset_id').val(assetData.asset);
+                $('#EditassetForm #asset_name').val(assetData.asset_name);
+                $('#EditassetForm #brand').val(assetData.brand);
+                $('#EditassetForm #model').val(assetData.model);
+                $('#EditassetForm #serial_number').val(assetData.serial_number);
+                $('#EditassetForm #details').val(assetData.details);
+                $('#EditassetForm #purchase_date').val(assetData.purchase_date);
+                $('#EditassetForm #warranty_expiry_date').val(assetData.warranty_expiry_date);
+                $('#EditassetForm #purchase_cost').val(assetData.purchase_cost);
+                $('#EditassetForm #condition').val(assetData.condition);
+                $('#EditassetForm .location').val(assetData.current_location).trigger('change');
+                $('#EditassetForm .auth').val(assetData.authorised_by).trigger('change');
+                $('#EditassetForm .order').val(assetData.order_by).trigger('change');
+                $('#EditassetForm .recive').val(assetData.receive_by).trigger('change');
+                $(`#EditassetForm .AssetAllocate[name="allocate_now"][value="${assetData.allocate_now}"]`)
                     .prop('checked',
                         true);
                 if (assetData.allocate_now) {
-                    $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
-                    $("#btnSubmit").addClass("disabled").attr("disabled", "true");
+                    $("#EditassetForm .nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                    // $("#btnSubmit").addClass("disabled").attr("disabled", "true");
                 }
 
                 if (assetData.allocate_now == "1") {
-                    $('#flexRadioDefault2').prop('checked', true);
+                    $('#EditassetForm #flexRadioDefault2').prop('checked', true);
                     $('#nextAssetButton').prop('disabled', false);
                 }
 
                 if (assetData.asset_id) {
-                    $('#asset_id').val(assetData.asset_id);
+                    $('#EditassetForm #asset_id').val(assetData.asset_id);
                     console.log('Assetid', assetData.asset_id);
                 }
 
 
                 // Check "allocate now" if applicable
-                $('#allocate_now').prop('checked', assetData.allocate_now == "1");
+                $('#EditassetForm #allocate_now').prop('checked', assetData.allocate_now == "1");
 
             } catch (error) {
                 console.error("Invalid JSON in sessionStorage:", error);
             }
         }
-        
+
         $('#EditallocateStaff').modal('hide');
         $('#EditAsset').modal('show');
     });
@@ -1811,7 +1819,7 @@
         sessionStorage.removeItem('EditAssetData');
         const assetId = $(this).data('id');
         sessionStorage.setItem('tempAssetId', $(this).data('id'));
-        
+
 
         $.ajax({
             url: `/assets/${assetId}`,
@@ -1844,10 +1852,17 @@
                 $(`#EditassetForm .AssetAllocate[name="allocate_now"][value="${response.assignment.is_assigned}"]`)
                     .prop('checked',
                         true);
+                alert(response.assignment.is_assigned)
                 if (response.assignment.is_assigned) {
-                    $("#EditassetForm .nextButtonasset").removeClass("disabled").removeAttr(
+
+                    $("#EditNextAssetButton").removeClass("disabled").removeAttr(
                         "disabled");
-                    $("#EditassetForm #btnSubmit").addClass("disabled").attr("disabled", "true");
+                    $(".EditSumitBtn").addClass("disabled").attr("disabled", "true");
+                } else {
+                    alert("else")
+                    $(".EditSumitBtn").removeClass("disabled").removeAttr(
+                        "disabled");
+                    $("#EditNextAssetButton").addClass("disabled").attr("disabled", "true");
                 }
 
             },
@@ -1863,12 +1878,40 @@
     $(document).on("click", "#EditNextAssetButton", function() {
 
         let formData = {};
-        $('#addasset :input').each(function() {
-            let name = $(this).attr('name');
-            if (name) {
-                formData[name] = $(this).val();
+        let isValid = true;
+        let requiredFields = ['asset_type', 'asset_name', 'asset'];
+        let errorMessages = {
+            'asset_type': 'Asset type is required',
+            'asset_name': 'Asset name is required',
+            'asset': 'Asset ID is required'
+        };
+
+        requiredFields.forEach(function(field) {
+            let input = $(`#EditassetForm [name="${field}"]`);
+            let value = input.val().trim();
+
+            if (!value) {
+                isValid = false;
+                flasher.error(`${errorMessages[field]}`);
+                return
+
+            } else {
+                formData[field] = value;
             }
         });
+        if (!isValid) {
+            return;
+        }
+
+        $('#EditassetForm :input').not('[name="asset_type"], [name="asset_name"], [name="asset"]').each(
+            function() {
+                let name = $(this).attr('name');
+                if (name) {
+                    formData[name] = $(this).val();
+                }
+            });
+
+
 
 
         sessionStorage.setItem('EditAssetData', JSON.stringify(formData));
@@ -1880,11 +1923,14 @@
         if (AssetAssingData) {
 
             try {
-                $('#EditassignAssetForm #asset_id').val(AssetAssingData.asset_id);
-                $('#EditassignAssetForm #AssetAssigEmployeeId').val(AssetAssingData["employee_id[]"]).trigger('change');
-                $('#EditassignAssetForm #staff_id').val(AssetAssingData.staff_id).trigger('change');
-                $('#EditassignAssetForm #flexCheckDefault2').prop('checked', AssetAssingData.flexCheckstaff === "1");
-                $('#EditassignAssetForm #flexCheckDefault').prop('checked', AssetAssingData.flexCheckAccountability === "1");
+                $('#EditassignAssetForm #EditAssetId').val(AssetAssingData.asset_id);
+                $('#EditassignAssetForm #EditAssetAssigEmployeeId').val(AssetAssingData["employee_id[]"])
+                    .trigger('change');
+                $('#EditassignAssetForm #Editstaff_id').val(AssetAssingData.staff_id).trigger('change');
+                $('#EditassignAssetForm #flexCheckDefault2').prop('checked', AssetAssingData.flexCheckstaff ===
+                    "1");
+                $('#EditassignAssetForm #flexCheckDefault').prop('checked', AssetAssingData
+                    .flexCheckAccountability === "1");
                 $('#EditassignAssetForm input[name="asset_id_new"]').val(AssetAssingData.asset_id_new);
                 $('#EditassignAssetForm input[name="assigning_date"]').val(AssetAssingData.assigning_date);
                 $('#EditassignAssetForm input[name="review_date"]').val(AssetAssingData.review_date);
@@ -1901,16 +1947,24 @@
                     _token: $('meta[name="csrf-token"]').attr('content'),
                 },
                 success: function(response) {
-                    $('#EditassignAssetForm #asset_id').val(response.asset_id);
-                    $('#EditassignAssetForm #AssetAssigEmployeeId').val(response["employee_id[]"]).trigger('change');
-                    $('#EditassignAssetForm #staff_id').val(response.staff_id).trigger('change');
-                    $('#EditassignAssetForm #flexCheckDefault2').prop('checked', response.flexCheckstaff === "1");
-                    $('#EditassignAssetForm #flexCheckDefault').prop('checked', response.flexCheckAccountability ===
+                    console.log(response[
+                        "employee_id"])
+                    $('#EditassignAssetForm #EditAssetId').val(response.asset_id);
+                    $('#EditassignAssetForm #EditAssetAssigEmployeeId').val(JSON.parse(response[
+                        "employee_id"])).trigger('change');
+                    $('#EditassignAssetForm #Editstaff_id').val(response.staff_id).trigger(
+                        'change');
+                    $('#EditassignAssetForm #flexCheckDefault2').prop('checked', response
+                        .flexCheckstaff === "1");
+                    $('#EditassignAssetForm #flexCheckDefault').prop('checked', response
+                        .flexCheckAccountability ===
                         "1");
                     $('#EditassignAssetForm input[name="asset_id_new"]').val(response.asset_id_new);
-                    $('#EditassignAssetForm input[name="assigning_date"]').val(response.assigning_date);
+                    $('#EditassignAssetForm input[name="assigning_date"]').val(response
+                        .assigning_date);
                     $('#EditassignAssetForm input[name="review_date"]').val(response.review_date);
-                    $('#EditassignAssetForm input[name="usage_purpose"]').val(response.usage_purpose);
+                    $('#EditassignAssetForm input[name="usage_purpose"]').val(response
+                        .usage_purpose);
 
                 },
                 error: function(xhr) {
@@ -1925,6 +1979,125 @@
 
 
     })
+
+    // Update Asset Assigned Work Here
+
+    $("#EditassignAssetForm").submit(function(event) {
+        event.preventDefault();
+
+        var form = $("#EditassignAssetForm")[0];
+        var formData = new FormData(form);
+        let assetData = JSON.parse(sessionStorage.getItem('EditAssetData'))
+        formData.append('assetData', JSON.stringify(assetData));
+        formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+        $("#btnSubmit").prop("disabled", true);
+
+        $.ajax({
+            url: "{{ route('assign.asset.update') }}",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                console.log(response.message);
+                $('#EditallocateStaff').modal('hide');
+                $("#btnSubmit").prop("disabled", false);
+                $('#assetTable').DataTable().ajax.reload(null,
+                    false);
+                $('#flash-message-container').html(response.flasher);
+            },
+            error: function(xhr) {
+                $("#btnSubmit").prop("disabled", false);
+
+                if (xhr.status === 422) {
+                    const errors = xhr.responseJSON.errors;
+
+                    if (errors.employee_id) {
+                        $('#employeeError').text(errors.employee_id[0]);
+                    }
+
+                    if (xhr.responseJSON.flasher) {
+                        $('#flash-message-container').html(xhr.responseJSON.flasher);
+                    }
+                } else {
+                    console.error("Unexpected Error: " + xhr.responseText);
+                    $('#flash-message-container').html("Something went wrong");
+
+                }
+            }
+        });
+    });
+
+
+    // Update Asset Here
+
+    $("#EditassetForm").submit(function(event) {
+        event.preventDefault();
+
+
+        var form = $("#EditassetForm")[0];
+        var formData = new FormData(form);
+
+        $("#EditassetForm .submitButton").prop("disabled", true);
+
+        const assetId = $('#EditassetForm #assetId').val();
+        formData.append('_method', 'PUT');
+        const url = `/assets/${assetId}`;
+        const method = 'POST';
+
+        $.ajax({
+            url: url,
+            type: method,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if (response.success) {
+                    // $('#flash-message-container').html(response.flasher);
+
+
+                    $('#assetTable').DataTable().ajax.reload(null, false);
+
+                    $('#EditAsset').modal('hide');
+                    $("#EditassetForm .submitButton").prop("disabled", false);
+
+                    // $('#addasset')[0].reset();
+                }
+
+            },
+            error: function(xhr) {
+                $('#flash-message-container').html(xhr.responseJSON.flasher);
+
+                if (xhr.status === 422) {
+                    const errors = xhr.responseJSON.errors;
+
+                    if (errors.asset_name) {
+                        $('#nameError').text(errors.asset_name[
+                            0]);
+                    }
+                    $('#flash-message-container').html(xhr.responseJSON.flasher);
+                }
+
+                console.log(xhr);
+                $("#EditassetForm .submitButton").prop("disabled", false);
+            }
+        });
+    });
+
+    // Edit Radio Button Here
+
+    $(document).on('change', '.EditAllocateBtn', function() {
+        let value = $(this).val();
+        console.log("Current value:", value);
+
+        if (value) {
+            $("#EditNextAssetButton").prop("disabled", false).removeClass("disabled");
+            $(".EditSumitBtn").prop("disabled", true).addClass("disabled");
+        } else {
+            $(".EditSumitBtn").prop("disabled", false).removeClass("disabled");
+            $("#EditNextAssetButton").prop("disabled", true).addClass("disabled");
+        }
+    });
 
 
 
@@ -1962,48 +2135,49 @@
             $('#UnassignStaff').find('input[name="asset_id"]').val(rowData.id);
 
         });
-        $('#assetTable').on('click', '.editasset', function() {
 
-            const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
-            console.log('Row Data:', rowData);
-            // $('#BackBtnassign').addClass('d-none');
-            sessionStorage.removeItem('assignAssetData'); // Clear stored data
+        // $('#assetTable').on('click', '.editasset', function() {
 
-            if (rowData) {
-                if (rowData.department_id) {
-                    $('#flexCheckDefault').prop('checked', true).val('1'); // Check and set value to 1
-                } else {
-                    $('#flexCheckDefault').prop('checked', false).val(''); // Uncheck and clear value
-                }
+        //     const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+        //     console.log('Row Data:', rowData);
+        //     // $('#BackBtnassign').addClass('d-none');
+        //     sessionStorage.removeItem('assignAssetData'); // Clear stored data
 
-                if (rowData.employee_id) {
-                    $('#flexCheckDefault2').prop('checked', true).val('1'); // Check and set value to 1
-                } else {
-                    $('#flexCheckDefault2').prop('checked', false).val(''); // Uncheck and clear value
-                }
+        //     if (rowData) {
+        //         if (rowData.department_id) {
+        //             $('#flexCheckDefault').prop('checked', true).val('1'); // Check and set value to 1
+        //         } else {
+        //             $('#flexCheckDefault').prop('checked', false).val(''); // Uncheck and clear value
+        //         }
 
-                $('#allocateStaff').find('select[name="department_id"]').val(rowData.department_id ||
-                    '').trigger('change');
-                $('#allocateStaff').find('select[name="position_id"]').val(rowData.position_id || '')
-                    .trigger('change');
-                $('#allocateStaff').find('select[name="staff_id"]').val(rowData.staff_id_uni || '')
-                    .trigger('change');
-                let jsonString = JSON.stringify(rowData.employee_id);
-                let AssetAssigEmpId = JSON.parse(jsonString);
-                console.log('AssetAssigEmpId', AssetAssigEmpId);
-                $('#allocateStaff').find('select[name="employee_id[]"]').val(AssetAssigEmpId || '')
-                    .trigger('change');
-                $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.assignment_date ||
-                    '');
-                $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
-                $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
-                    '');
-                $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
+        //         if (rowData.employee_id) {
+        //             $('#flexCheckDefault2').prop('checked', true).val('1'); // Check and set value to 1
+        //         } else {
+        //             $('#flexCheckDefault2').prop('checked', false).val(''); // Uncheck and clear value
+        //         }
 
-            } else {
-                console.error('Failed to fetch row data.');
-            }
-        });
+        //         $('#allocateStaff').find('select[name="department_id"]').val(rowData.department_id ||
+        //             '').trigger('change');
+        //         $('#allocateStaff').find('select[name="position_id"]').val(rowData.position_id || '')
+        //             .trigger('change');
+        //         $('#allocateStaff').find('select[name="staff_id"]').val(rowData.staff_id_uni || '')
+        //             .trigger('change');
+        //         let jsonString = JSON.stringify(rowData.employee_id);
+        //         let AssetAssigEmpId = JSON.parse(jsonString);
+        //         console.log('AssetAssigEmpId', AssetAssigEmpId);
+        //         $('#allocateStaff').find('select[name="employee_id[]"]').val(AssetAssigEmpId || '')
+        //             .trigger('change');
+        //         $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.assignment_date ||
+        //             '');
+        //         $('#allocateStaff').find('input[name="review_date"]').val(rowData.review_date || '');
+        //         $('#allocateStaff').find('input[name="usage_purpose"]').val(rowData.usage_purpose ||
+        //             '');
+        //         $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id || '');
+
+        //     } else {
+        //         console.error('Failed to fetch row data.');
+        //     }
+        // });
 
         $('#assetTable').on('click', 'button[data-bs-target="#allocateStaff"]', function() {
             const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
