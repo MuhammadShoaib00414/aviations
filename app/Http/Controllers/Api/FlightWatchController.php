@@ -309,9 +309,10 @@ class FlightWatchController extends Controller
             if (isset($statusClassMap[$status])) {
                 $className = $statusClassMap[$status];
             }
-
+            $tooltip_cross_class = "";
             if ($status === 'Cancelled' && $cancellationReason === 'By Crawler') {
                 $className .= ' cross-background';
+                $tooltip_cross_class = "cross-background";
             }
 
             $sort_order             = $HAFirstLetter . $schedule->row;
@@ -524,7 +525,7 @@ class FlightWatchController extends Controller
                 }
             }
 
-            $tooltip_html = '<div class="fs-8 pt-0"><img src="' . asset('storage/airline_img/' . $airline_picture) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
+            $tooltip_html = '<div class="fs-8 pt-0 '.$tooltip_cross_class.'"><img src="' . asset('storage/airline_img/' . $airline_picture) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
                                 <div class="w-150px ms-2">' . $flight_info . ' | ' . ($schedule->flight?->call_sign ?? '-') . '</div>
                                 <div class="w-150px ms-2"> ' . $departureAirport . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $arrivalAirport . '</div>
                                 ' . ($aircraft_regisration ? $aircraft_regisration . " | " : "") . (str_replace(['(', ')'], ['', ''], $aircraft_type_icao)) . '

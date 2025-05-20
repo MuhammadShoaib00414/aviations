@@ -668,9 +668,16 @@
                 }
             });
 
+            let debounceTimer;
             jQuery('.custom_date_selector').on('click', function(e) {
                 e.preventDefault();
-                clearAjaxRequests();
+
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    handleDateClick($(this).attr('id'));
+                }, 200); // 200ms debounce
+
+                {{-- clearAjaxRequests();
                 startInterval();
                 let selected_date = jQuery(this).attr('id');
                 var currentDate = new Date(selected_date);
@@ -716,8 +723,46 @@
                 } else {
                     let rangeChange = true;
                     customMethod(formatedDate, [], [], rangeChange)
-                }
+                } --}}
             });
+
+            let lastSelectedDate = null;
+            function handleDateClick(selected_date) {
+                if (lastSelectedDate === selected_date) return; // prevent re-processing same date
+
+                lastSelectedDate = selected_date;
+
+                clearAjaxRequests();
+                startInterval();
+
+                let currentDate = new Date(selected_date);
+                let formattedDate = formatDate(currentDate);
+
+                $('.dateFilter').val(moment(formattedDate).format("DD-MMM-YYYY"));
+
+                let timelineData = getTimelineData();
+                if (timelineData && timelineData.hasOwnProperty(formattedDate)) {
+                    let flights = prepareDataForTimeline(timelineData[formattedDate]['timelineFlights'], true);
+
+                    timeline.setVisibleChartRange(formattedDate + " 00:00:00", formattedDate + " 23:59:59");
+                    timeline.setData(flights);
+                    timeline.redraw();
+
+                    if (timelineData[formattedDate]['tableFlights']) {
+                        loadFlightsData = timelineData[formattedDate]['tableFlights'];
+                        destroyDataTables(['#all_flights1', '#departure_all', '#arrival_all']);
+                        loadFlightTables();
+                    }
+
+                    if (timelineData[formattedDate]['tableMessages']) {
+                        loadMessagesTable(timelineData[formattedDate]['tableMessages']);
+                    }
+
+                    clearFlightInformationForm();
+                } else {
+                    customMethod(formattedDate, [], [], true);
+                }
+            }
 
             $('#btn_next_date').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
@@ -844,14 +889,13 @@
         let flightInfoController = null;
 
         function openModal(flightId) {
-            $('#loader').show();
-            clearAjaxRequests();
-            // Abort previous popup fetch if in progress
             if (popupController) popupController.abort();
             popupController = new AbortController();
-
             startInterval();
-            jQuery(".popupHtmlContent").empty();
+            $(".popupHtmlContent").empty();
+
+            const flightDetailsModal = new bootstrap.Modal(document.getElementById('kt_modal_scrollable_2'));
+            flightDetailsModal.show();
 
             fetch("api/flight-watch/ajax-get-popup", {
                 headers: {
@@ -862,26 +906,20 @@
                 body: JSON.stringify({ flightId }),
                 signal: popupController.signal
             }).then(response => {
-                if (!response.ok) {
-                    $('#loader').hide();
-                    throw new Error("Network response was not ok " + response.statusText);
-                }
+                if (!response.ok) throw new Error("Network error");
                 return response.text();
             }).then(htmlContent => {
-                jQuery(".popupHtmlContent").html(htmlContent);
-                var flightDetailsModal = new bootstrap.Modal(document.getElementById('kt_modal_scrollable_2'));
-                flightDetailsModal.show();
-                $('#loader').hide();
-                flightInfo(flightId); // Load extra info
+                setTimeout(() => {
+                    $(".popupHtmlContent").html(htmlContent);
+                    $('#loader').hide();
+                    flightInfo(flightId);
+                }, 0);
             }).catch(error => {
                 $('#loader').hide();
-                if (error.name === 'AbortError') {
-                    console.log('Popup fetch aborted');
-                } else {
-                    console.error("Fetch error:", error);
-                }
+                if (error.name !== 'AbortError') console.error(error);
             });
         }
+
 
         function flightInfo(flightId) {
             // Abort previous flightInfo fetch if in progress
