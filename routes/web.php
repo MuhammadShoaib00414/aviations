@@ -573,6 +573,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::POST('/NewAssets', [AssetsController::class, 'NewAsset'])->name('new.assets');
 
         Route::POST('/assign-asset', [AssetsController::class, 'assignAsset'])->name('assign.asset');
+        Route::POST('/update-assign-asset', [AssetsController::class, 'updateassignAsset'])->name('assign.asset.update');
         Route::post('/specific-assign-asset', [AssetsController::class, 'GetSpecificAssignAsset'])->name('assign.specific-assign-asset');
         Route::get('/asset-assignments/data', [AssetsController::class, 'getAssignments'])->name('asset.assignments.data');
         Route::get('/get-next-asset-id/{assetType}', [AssetsController::class, 'getNextAssetId']);
@@ -676,6 +677,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
         Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
+        Route::post('/update-user-permission/{id}', [UserManagementController::class, 'updateUserPermission'])->name('update.user.permission');
         Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
 
         // Route::get('/user/logs', [UserManagementController::class, 'showUserLogs'])->name('test.logs');

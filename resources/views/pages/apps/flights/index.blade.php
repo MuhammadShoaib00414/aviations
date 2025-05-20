@@ -119,7 +119,7 @@
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col me-4 mt-4 ">
+                    <div class="col me-1 mt-4 ">
                         <label class="mb-0 w-60px ms-2" for="airline_id">Airline</label>
                         <div class="input-group">
                             <select autocomplete="off" class="input rounded" name="airline_id"
@@ -137,7 +137,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4">
+                    <div class="col mx-1 mt-4">
                         <label class="mb-0 w-60px ms-2" for="airport_id">Airport</label>
                         <div class="input-group">
                             <select autocomplete="off" class="input rounded" data-close-on-select="false"
@@ -155,7 +155,7 @@
                         </div>
                     </div>
 
-                    <div class="col mx-4 mt-4">
+                    <div class="col mx-1 mt-4">
                         <label class="mb-0 w-60px ms-2">Type</label>
                         <div class="input-group">
                             <select class="input rounded h-25px type" id="type" name="type">
@@ -165,7 +165,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4">
+                    <div class="col mx-1 mt-4">
                         <label class="mb-0 w-60px ms-2">OTP</label>
                         <div class="input-group">
                             <select class="input rounded h-25px type" id="otp" name="otp">
@@ -178,7 +178,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4">
+                    <div class="col mx-1 mt-4">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="from_date">From</label>
                         </div>
@@ -187,7 +187,7 @@
                                 autocomplete="off" class="input rounded h-25px" value="{{ date('Y-m-d') }}">
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col mx-1 mt-4  ">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="to_date">To</label>
                             <div class="input-group">
@@ -196,7 +196,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col mx-4 mt-4  ">
+                    <div class="col mx-1 mt-4  ">
 
                     </div>
                 </div>

@@ -91,7 +91,7 @@
                 <div class="modal-body">
                     <input type="hidden" name="folder_id" id="folder_id">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
                                 <select required name="parent_id"  id="parent_id" class="input rounded folder_select" data-control="select2">
@@ -112,14 +112,14 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                        class="input rounded" value="" id="folder_name">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
                                 <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
@@ -141,7 +141,7 @@
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null)
                 <div class="accordion-header-container d-flex justify-content-between align-items-center">
-                    <button class="step1 accordion-header rounded-start mb-2 d-flex"
+                    <button class="step1 accordion-header rounded-start mb-4 d-flex"
                             onclick="toggleAccordion('folder-{{ $folder->id }}')">
                         <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
                            style="color: black !important;"></i> {{ $folder->name }}
@@ -162,7 +162,7 @@
                             <div class="accordion-item nested">
                                 <div
                                     class="accordion-header-container d-flex justify-content-between align-items-center">
-                                    <button class="step2 accordion-header rounded-start mb-2 d-flex"
+                                    <button class="step2 accordion-header rounded-start mb-4 d-flex"
                                             onclick="toggleAccordion('subfolder-{{ $subfolder->id }}')">
                                         {{ $subfolder->name }}
                                     </button>
@@ -184,7 +184,7 @@
                                             <div class="accordion-item nested">
                                                 <div
                                                     class="accordion-header-container d-flex justify-content-between align-items-center">
-                                                    <button class="step3 accordion-header rounded-start mb-2 d-flex"
+                                                    <button class="step3 accordion-header rounded-start mb-4 d-flex"
                                                             onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
                                                         {{ $subchild->name }}
                                                     </button>
