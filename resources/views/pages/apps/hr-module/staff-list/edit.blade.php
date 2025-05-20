@@ -230,7 +230,7 @@
                             </div>
                         </div>
 
-                        <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
+                        <input type="hidden" name="email" id="email4" value="{{ $userDetail->email }}">
                         <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
                         <input type="hidden" name="user_profile" value="day_off">
 

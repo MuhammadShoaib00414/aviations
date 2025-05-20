@@ -81,12 +81,12 @@
                                     type="radio"> --}}
                             <input type="radio" name="dateToggle" class="form-check-input w-18px h-15px mt-2"
                                 id="fromToRadio">
-                            <input class="datetimepicker-input  input  rounded h-25px ms-2" id="from_date">
+                            <input class="datetimepicker-input  input  rounded h-25px ms-2" id="ros_date_from">
                         </div>
                     </div>
                     <div class="col ps-lg-10">
                         <label class="my-0 ms-2">To </label>
-                        <input class="datetimepicker-input input  rounded h-25px" id="to_date">
+                        <input class="datetimepicker-input input  rounded h-25px" id="ros_date_to">
                     </div>
                     <div class="col mt-3">
                         <button type="submit" class="rosterBtn submitButton float-end mb-0">Submit</button>
@@ -327,8 +327,8 @@
         const monthSelect = document.getElementById("monthSelect");
         const periodSelect = document.getElementById("periodSelect");
         const fromToRadio = document.getElementById("fromToRadio");
-        const fromDate = document.getElementById("from_date");
-        const toDate = document.getElementById("to_date");
+        const fromDate = document.getElementById("ros_date_from");
+        const toDate = document.getElementById("ros_date_to");
         const fromToRadioyear = document.getElementById("fromToRadioyear");
 
         fromToRadioyear.addEventListener("change", function() {
@@ -340,8 +340,8 @@
                 // Disable From/To fields
                 fromDate.disabled = true;
                 toDate.disabled = true;
-                $('#from_date').val('');
-                $('#to_date').val('');
+                $('#ros_date_from').val('');
+                $('#ros_date_to').val('');
 
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
@@ -367,8 +367,8 @@
                 fromDate.disabled = false;
                 toDate.disabled = false;
             } else {
-                $('#from_date').val('');
-                $('#to_date').val('');
+                $('#ros_date_from').val('');
+                $('#ros_date_to').val('');
                 monthSelect.disabled = false;
                 periodSelect.disabled = false;
             }
@@ -440,8 +440,8 @@
             var year = $('#yearSelect').val();
             var month = $('#monthSelect').val();
             var period = $('#periodSelect').val();
-            var formDate = $('#from_date').val();
-            var toDate = $('#to_date').val();
+            var formDate = $('#ros_date_from').val();
+            var toDate = $('#ros_date_to').val();
 
 
             // Get form data
