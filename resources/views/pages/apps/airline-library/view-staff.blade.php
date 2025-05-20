@@ -92,7 +92,7 @@
                         name: 'staff',
                         class: 'text-nowrap',
                         render: function(data, type, row) {
-                            return '<a href="' + data.staff_url + '">' + data.name + '</a>';
+                            return '<a href="' + data.staff_url + '" target="_blank">' + data.name + '</a>';
                         }
                     },
                     {
