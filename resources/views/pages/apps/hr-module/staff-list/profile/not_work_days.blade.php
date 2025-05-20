@@ -52,16 +52,16 @@
         <div class="row time-range">
             <div class="col-lg-4 col-sm-12 mb-4">
                 <div class="form-group">
-                    <input class="input rounded"
+                    <input class="input rounded timePicker"
                         name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
-                        id="timePicker"
+
                         value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
                         autocomplete="off">
                 </div>
             </div>
             <div class="col-lg-4 col-sm-12 mb-4">
                 <div class="form-group">
-                    <input class="input rounded" id="timePicker"
+                    <input class="input rounded timePicker"
                         name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
                         value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
                         autocomplete="off">
@@ -183,7 +183,7 @@
 
         </div>
 
-        <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
+        <input type="hidden" name="email" id="email3" value="{{ $userDetail->email }}">
         <input type="hidden" name="staff_id" id="staff_id" value="{{ $userDetail->id }}">
         <input type="hidden" name="user_profile" value="not_work_availability">
         <div class="col-lg-12 text-end">
@@ -219,12 +219,12 @@
                     <div class="row time-range ">
                         <div class="col-lg-4 col-sm-12 mb-4 ">
                             <div class="form-group">
-                                <input class="input rounded time-picker"  id="timePicker" name="days[${day}][${timeIndex}][from]" type="text" autocomplete="off">
+                                <input class="input rounded timePicker time-picker"   name="days[${day}][${timeIndex}][from]" type="text" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="form-group">
-                                <input class="input rounded time-picker"  id="timePicker" name="days[${day}][${timeIndex}][to]" type="text" autocomplete="off">
+                                <input class="input rounded timePicker time-picker"   name="days[${day}][${timeIndex}][to]" type="text" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
@@ -254,7 +254,7 @@
 
     });
     document.addEventListener("DOMContentLoaded", function() {
-        flatpickr("#timePicker", {
+        flatpickr(".timePicker", {
             enableTime: true,
             noCalendar: true,
             dateFormat: "H:i", // 24-hour format
