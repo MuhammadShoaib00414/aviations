@@ -37,7 +37,7 @@ class SettingsTemplateController extends Controller
         $sections = [
             ['title' => 'Safety & Security', 'key' => 'safety_security'],
             ['title' => 'Read & Sign', 'key' => 'read_sign'],
-            ['title' => 'License / Approval', 'key' => 'license_approval'],
+            ['title' => 'Licenses & Approvals', 'key' => 'license_approval'],
             ['title' => 'OTP By Station', 'key' => 'otp_station'],
             ['title' => 'Attendance', 'key' => 'attendance'],
             ['title' => 'OTP By Airline - Departure', 'key' => 'otp_airline_departure'],
@@ -113,7 +113,7 @@ class SettingsTemplateController extends Controller
         $sections = [
             ['title' => 'Safety & Security', 'key' => 'safety_security'],
             ['title' => 'Read & Sign', 'key' => 'read_sign'],
-            ['title' => 'License / Approval', 'key' => 'license_approval'],
+            ['title' => 'Licenses & Approvals', 'key' => 'license_approval'],
             ['title' => 'OTP By Station', 'key' => 'otp_station'],
             ['title' => 'Attendance', 'key' => 'attendance'],
             ['title' => 'OTP By Airline - Departure', 'key' => 'otp_airline_departure'],

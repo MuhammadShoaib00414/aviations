@@ -126,6 +126,36 @@
 <div class="tab-content">
     <div class="tab-pane expiry-pane fade show active" id="dailyReminder" role="tabpanel"
         aria-labelledby="flightsTab-tab">
+        <div class="row mt-2">
+            <div class="col-sm-12 mt-1">
+                <div class="d-flex justify-content-end exportBtns me-5">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardSummary">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelSummary">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvSummary">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfSummary">Export to PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="data-table table-responsive">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="dailyReminderTable">
                 <thead class="text-center">
@@ -147,22 +177,50 @@
             </table>
         </div>
     </div>
-
-
     <div class="tab-pane expiry-pane  fade" id="7daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="row mt-2">
+            <div class="col-sm-12 mt-1">
+                <div class="d-flex justify-content-end exportBtns me-5">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardSummary">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelSummary">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvSummary">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfSummary">Export to PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="data-table table-responsive">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="7daysReminderTable">
                 <thead class="text-center">
                     <tr>
-                        <th>No</th>
-                        <th>Picture</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>User Status</th>
-                        <th>Station</th>
-                        <th>License</th>
-                        <th>Expiry Date</th>
-                        <th>Status</th>
+                        <th class="align-middle px-5 text-nowrap">No</th>
+                        <th class="align-middle px-5">Picture</th>
+                        <th class="align-middle px-5">First Name</th>
+                        <th class="align-middle px-5">Last Name</th>
+                        <th class="align-middle px-5">User Status</th>
+                        <th class="align-middle px-5">Station</th>
+                        <th class="align-middle px-5">License</th>
+                        <th class="align-middle px-5">Expiry Date</th>
+                        <th class="align-middle px-5">Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -171,22 +229,50 @@
             </table>
         </div>
     </div>
-
-
     <div class="tab-pane expiry-pane fade" id="14daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="row mt-2">
+            <div class="col-sm-12 mt-1">
+                <div class="d-flex justify-content-end exportBtns me-5">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardSummary">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelSummary">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvSummary">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfSummary">Export to PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="data-table table-responsive">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="14daysReminderTable">
                 <thead class="text-center">
                     <tr>
-                        <th>No</th>
-                        <th>Picture</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>User Status</th>
-                        <th>Station</th>
-                        <th>License</th>
-                        <th>Expiry Date</th>
-                        <th>Status</th>
+                        <th class="align-middle px-5 text-nowrap">No</th>
+                        <th class="align-middle px-5">Picture</th>
+                        <th class="align-middle px-5">First Name</th>
+                        <th class="align-middle px-5">Last Name</th>
+                        <th class="align-middle px-5">User Status</th>
+                        <th class="align-middle px-5">Station</th>
+                        <th class="align-middle px-5">License</th>
+                        <th class="align-middle px-5">Expiry Date</th>
+                        <th class="align-middle px-5">Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -195,23 +281,51 @@
             </table>
         </div>
     </div>
-
-
     <div class="tab-pane expiry-pane fade" id="30daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab"
         id="30daysReminderTable">
+        <div class="row mt-2">
+            <div class="col-sm-12 mt-1">
+                <div class="d-flex justify-content-end exportBtns me-5">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardSummary">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelSummary">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvSummary">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfSummary">Export to PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="data-table table-responsive">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="30daysReminderTable">
                 <thead class="text-center">
                     <tr>
-                        <th>No</th>
-                        <th>Picture</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>User Status</th>
-                        <th>Station</th>
-                        <th>License</th>
-                        <th>Expiry Date</th>
-                        <th>Status</th>
+                        <th class="align-middle px-5 text-nowrap">No</th>
+                        <th class="align-middle px-5">Picture</th>
+                        <th class="align-middle px-5">First Name</th>
+                        <th class="align-middle px-5">Last Name</th>
+                        <th class="align-middle px-5">User Status</th>
+                        <th class="align-middle px-5">Station</th>
+                        <th class="align-middle px-5">License</th>
+                        <th class="align-middle px-5">Expiry Date</th>
+                        <th class="align-middle px-5">Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -220,22 +334,50 @@
             </table>
         </div>
     </div>
-
-
     <div class="tab-pane expiry-pane fade" id="60daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="row mt-2">
+            <div class="col-sm-12 mt-1">
+                <div class="d-flex justify-content-end exportBtns me-5">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardSummary">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelSummary">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvSummary">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfSummary">Export to PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="data-table table-responsive">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="60daysReminderTable">
                 <thead class="text-center">
                     <tr>
-                        <th>No</th>
-                        <th>Picture</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>User Status</th>
-                        <th>Station</th>
-                        <th>License</th>
-                        <th>Expiry Date</th>
-                        <th>Status</th>
+                        <th class="align-middle px-5 text-nowrap">No</th>
+                        <th class="align-middle px-5">Picture</th>
+                        <th class="align-middle px-5">First Name</th>
+                        <th class="align-middle px-5">Last Name</th>
+                        <th class="align-middle px-5">User Status</th>
+                        <th class="align-middle px-5">Station</th>
+                        <th class="align-middle px-5">License</th>
+                        <th class="align-middle px-5">Expiry Date</th>
+                        <th class="align-middle px-5">Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -244,22 +386,50 @@
             </table>
         </div>
     </div>
-
-
     <div class="tab-pane expiry-pane fade" id="90daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="row mt-2">
+            <div class="col-sm-12 mt-1">
+                <div class="d-flex justify-content-end exportBtns me-5">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboardSummary">Copy to
+                                Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcelSummary">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsvSummary">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdfSummary">Export to PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="data-table table-responsive">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="90daysReminderTable">
                 <thead class="text-center">
                     <tr>
-                        <th>No</th>
-                        <th>Picture</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>User Status</th>
-                        <th>Station</th>
-                        <th>License</th>
-                        <th>Expiry Date</th>
-                        <th>Status</th>
+                        <th class="align-middle px-5 text-nowrap">No</th>
+                        <th class="align-middle px-5">Picture</th>
+                        <th class="align-middle px-5">First Name</th>
+                        <th class="align-middle px-5">Last Name</th>
+                        <th class="align-middle px-5">User Status</th>
+                        <th class="align-middle px-5">Station</th>
+                        <th class="align-middle px-5">License</th>
+                        <th class="align-middle px-5">Expiry Date</th>
+                        <th class="align-middle px-5">Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -268,8 +438,6 @@
             </table>
         </div>
     </div>
-
-
 </div>
 
 @push('scripts')
@@ -428,14 +596,14 @@
                     });
 
                     $('#exp_position_id')
-                        .html(filteredPositions) 
-                        .val("") 
+                        .html(filteredPositions)
+                        .val("")
                         .trigger('change');
                 } else {
-                    
+
                     $('#exp_position_id')
-                        .html(allPositions) 
-                        .val("") 
+                        .html(allPositions)
+                        .val("")
                         .trigger('change');
                 }
             });
@@ -445,7 +613,6 @@
             const initializedTables = new Set();
 
             function InitializeDataTable(element, period = 'today') {
-
 
                 if ($.fn.DataTable.isDataTable(element)) {
                     $(element).DataTable().destroy();
@@ -462,15 +629,50 @@
                     processing: true,
                     searching: true,
                     paging: true,
-                    // autoWidth: false,
-                    pageLength: 50,
-                    lengthMenu: [10, 25, 50, 100, 500],
-                    dom: 'lfrtip',
                     scrollX: true,
                     fixedHeader: true,
                     fixedColumns: {
                         leftColumns: 4,
                     },
+                       dom: 'lfrtip',
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Export-Report",
+                            filename: 'Export-Report_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Export-Report"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Export-Report",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
+                    pageLength: 50,
+                    lengthMenu: [10, 25, 50, 100, 500],
                     order: [
                         [0, 'asc']
                     ],
@@ -485,10 +687,9 @@
                             d.period = period;
                         },
                         dataFilter: function(response) {
-                            var json = JSON.parse(response);
+                            const json = JSON.parse(response);
                             if (json.error) {
                                 $('#flash-message-container').html(json.flasher);
-                                // Return a properly formatted empty response
                                 return JSON.stringify({
                                     draw: json.draw,
                                     recordsTotal: 0,
@@ -502,7 +703,7 @@
                         error: function(xhr) {
                             table.clear().draw();
                             try {
-                                var response = JSON.parse(xhr.responseText);
+                                const response = JSON.parse(xhr.responseText);
                                 if (response.flasher) {
                                     $('#flash-message-container').html(response.flasher);
                                 }
@@ -520,48 +721,67 @@
                         },
                         {
                             data: 'profile_image',
-                            name: 'profile_image',
+                            name: 'profile_image'
                         },
                         {
                             data: 'first_name',
-                            name: 'first_name',
+                            name: 'first_name'
                         },
                         {
                             data: 'last_name',
-                            name: 'last_name',
+                            name: 'last_name'
                         },
                         {
                             data: 'user_status',
-                            name: 'user_status',
+                            name: 'user_status'
                         },
                         {
                             data: 'station',
-                            name: 'station',
+                            name: 'station'
                         },
                         {
                             data: 'license',
-                            name: 'license',
+                            name: 'license'
                         },
                         {
                             data: 'expiry_date',
-                            name: 'expiry_date',
+                            name: 'expiry_date'
                         },
                         {
                             data: 'status',
-                            name: 'status',
+                            name: 'status'
                         },
                     ],
                     initComplete: function() {
                         initializedTables.add(element);
-                        const $scrollBody = $('.dataTables_scrollBody');
+
+                        const tableApi = table; // for clarity
+
+                        // Find the parent tab-pane for this table
+                        const parentTab = $(element).closest('.tab-pane');
+
+                        // Hook export buttons inside this pane only
+                        parentTab.find('.exportCsvSummary').on('click', function() {
+                            tableApi.button('.buttons-csv').trigger();
+                        });
+
+                        parentTab.find('.exportExcelSummary').on('click', function() {
+                            tableApi.button('.buttons-excel').trigger();
+                        });
+
+                        parentTab.find('.exportPdfSummary').on('click', function() {
+                            tableApi.button('.buttons-pdf').trigger();
+                        });
+
+                        parentTab.find('.copyToClipboardSummary').on('click', function() {
+                            tableApi.button('.buttons-copy').trigger();
+                        });
+
+                        const $scrollBody = parentTab.find('.dataTables_scrollBody').first();
                         enableHorizontalScrollOnDrag($scrollBody);
                     }
-                })
-
-                return table;
-
+                });
             }
-
             // Initialize Datatable when tab is activated
             // $(document).on('click', 'a[href="#Expiry-Reports"]', function() {
             //     setTimeout(function() {

@@ -80,7 +80,7 @@
                 <div class="menu-item">
                     <a class="menu-link" href="#" >
                         <span class="menu-icon">{!! getIcon('code', 'fs-2') !!}</span>
-                        <span class="menu-title">Licenses/Approvals</span>
+                        <span class="menu-title">Licenses & Approvals</span>
                     </a>
                 </div>
                 <div class="menu-item">
