@@ -677,6 +677,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
         Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
+        Route::post('/update-user-permission/{id}', [UserManagementController::class, 'updateUserPermission'])->name('update.user.permission');
         Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
 
         // Route::get('/user/logs', [UserManagementController::class, 'showUserLogs'])->name('test.logs');
