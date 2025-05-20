@@ -2484,3 +2484,4 @@ Route::get('/dispatch-aircraft-data-job', [FlightPositionController::class, 'dis
 
 Route::get('/dispatch-flight-position-job', [FlightPositionController::class, 'dispatchSyncFlightPositionJob']);
 
+Route::get('/dispatch-flight-data', [FlightPositionController::class, 'dispatchFlightData']);

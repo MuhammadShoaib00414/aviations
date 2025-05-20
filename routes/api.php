@@ -30,7 +30,10 @@ Route::get('/sync-aircraft-data', [FlightPositionController::class, 'syncFromRem
 
 Route::get('/sync-flight-position', [FlightPositionController::class, 'syncFlightPosition']);
 
-Route::get('/sync-flight-data', [FlightPositionController::class, 'syncFlightData']);
+
+
+Route::get('/sync-flight-data', [FlightPositionController::class, 'syncFlightPositionData']);
+
 
 Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
     Route::post('login', [AuthController::class, 'login']);

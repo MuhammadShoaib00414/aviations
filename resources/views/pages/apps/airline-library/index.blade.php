@@ -225,7 +225,7 @@
 
                     <div class="row">
                         <input type="hidden" id="airline_id" value="{{ $airline->id }}">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
@@ -249,14 +249,14 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded" value="" id="folder_name">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
                                 <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
