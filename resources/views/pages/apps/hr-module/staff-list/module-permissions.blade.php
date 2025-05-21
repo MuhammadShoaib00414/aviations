@@ -301,7 +301,7 @@
         });
 
         function fetchAirportsByAirlines() {
-            console.log('fetchAirportsByAirlines() - START');
+            // console.log('fetchAirportsByAirlines() - START');
             const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
             const airportDropdownContainer = $('.airport-dropdown'); // Target container
 
@@ -309,14 +309,14 @@
 
             // If no airline is selected, clear the airport dropdown container
             if (!selectedAirlines || selectedAirlines.length === 0) {
-                console.log('No airline selected, clearing dropdown.');
+                // console.log('No airline selected, clearing dropdown.');
                 airportDropdownContainer.html(''); // Clear existing dropdown
                 $('.airport-dropdown-hide').removeClass('d-none');
                 formatselection();
                 return;
             }
 
-            console.log('Sending AJAX request to fetch airports.');
+            // console.log('Sending AJAX request to fetch airports.');
             $.ajax({
                 url: "{{ url('get-airports-by-airlines') }}",
                 type: "POST",
@@ -326,7 +326,7 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-                    console.log('AJAX response received:', response);
+                    // console.log('AJAX response received:', response);
 
                     // Clear and create a new select element
                     airportDropdownContainer.html(''); // Clear old dropdown
@@ -434,17 +434,17 @@
         }
 
         function fetchAirlinesByAirports() {
-            console.log('fetchAirlinesByAirports() - START');
+            // console.log('fetchAirlinesByAirports() - START');
             const selectedAirports = $('#airport-select').val(); // Get selected airport IDs
-            console.log('selectedAirports:', selectedAirports);
+            // console.log('selectedAirports:', selectedAirports);
 
             if (!selectedAirports || selectedAirports.length === 0) {
-                console.log('No airport selected, clearing dropdown.');
+                // console.log('No airport selected, clearing dropdown.');
                 $('#airline-select').html('<option value="">Select Airline</option>').trigger('change'); // Reset dropdown
                 return;
             }
 
-            console.log('Sending AJAX request to fetch airlines.');
+            // console.log('Sending AJAX request to fetch airlines.');
             $.ajax({
                 url: "{{ url('get-airlines-by-airports') }}",
                 type: "POST",
@@ -454,7 +454,7 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-                    console.log('AJAX response received:', response);
+                    // console.log('AJAX response received:', response);
                     const airlineDropdown = $('#airline-select');
 
                     airlineDropdown.empty(); // Clear old options
@@ -463,7 +463,7 @@
                         ); // Add "Select All"
 
                     if (response.airlines && response.airlines.length > 0) {
-                        console.log('Populating airline dropdown.');
+                        // console.log('Populating airline dropdown.');
                         response.airlines.forEach(airline => {
                             airlineDropdown.append(`<option value="${airline.id}" class="airline-option"
                                                 data-icao="${airline.icao}"

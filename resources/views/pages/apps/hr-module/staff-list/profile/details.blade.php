@@ -222,7 +222,7 @@
 
             </div>
         </div>
-        <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
+        <input type="hidden" name="email" id="email2" value="{{ $userDetail->email }}">
         <input type="hidden" name="user_profile" value="profile_detail">
         <div class="col-lg-12 text-end">
             <input type="submit" value="{{ __('Save Changes') }}"

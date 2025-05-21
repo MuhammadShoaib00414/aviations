@@ -408,6 +408,7 @@
                                                                 <th class="text-nowrap px-2 align-middle">Issue Date</th>
                                                                 <th class="text-nowrap px-2 align-middle">Viewed at</th>
                                                                 <th class="text-nowrap px-2 align-middle">Signed at</th>
+                                                                <th class="text-nowrap px-2 align-middle">Status</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -699,7 +700,7 @@
                                                                                                                     Please view or download the document and then sign it.
                                                                                                                 </div>
                                                                                                                 <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                 </div>
                                                                                                             ` : '✔️ You have read and signed this document'}
                                                 </td>
@@ -894,7 +895,7 @@
                                                                                                                         Please view or download the document and then sign it.
                                                                                                                     </div>
                                                                                                                     <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                     </div>
                                                                                                                 ` : ''}
                                                     </td>
@@ -999,7 +1000,7 @@
                                                                                                                     Please view or download the document and then sign it.
                                                                                                                 </div>
                                                                                                                 <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                 </div>
                                                                                                             ` : '✔️ You have read and signed this document'}
                                                 </td>
@@ -1102,7 +1103,7 @@
                                                                                                                     Please view or download the document and then sign it.
                                                                                                                 </div>
                                                                                                                 <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                 </div>
                                                                                                             ` : '✔️ You have read and signed this document'}
                                                 </td>
@@ -1207,7 +1208,7 @@
                     {{--                                                        Please view or download the document and then sign it. --}}
                     {{--                                                    </div> --}}
                     {{--                                                    <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example"> --}}
-                    {{--                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button> --}}
+                    {{--                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button> --}}
                     {{--                                                    </div> --}}
                     {{--                                                ` : '✔️ You have read and signed this document'} --}}
                     {{--                            </td> --}}
@@ -1285,7 +1286,7 @@
                                                                                                                         Please view or download the document and then sign it.
                                                                                                                     </div>
                                                                                                                     <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                     </div>
                                                                                                                 ` : ''}
                                                     </td>

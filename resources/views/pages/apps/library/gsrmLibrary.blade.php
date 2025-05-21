@@ -1,7 +1,10 @@
 <x-fullscreen-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+        @php
+                    $logo = \App\Models\ClientConfiguration::first();
+                @endphp
     @section('title')
-        Gsrm Library
+        {{ $logo->company_name }} Library
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -147,9 +150,7 @@
     <div class="row p-2">
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
             <div class="d-flex justify-content-center align-items-center py-4">
-                @php
-                    $logo = \App\Models\ClientConfiguration::first();
-                @endphp
+
                 <a href="{{ route('dashboard') }}" class="d-flex">
                     <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
                         class="mh-70px mw-150px  app-sidebar-logo-default">
@@ -163,7 +164,7 @@
                 <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
                         data-bs-toggle="tab" href="#gsrm-libraryTab" aria-selected="true" role="tab" tabindex="-1"
                         id="gsrm-library"
-                        class="ps-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
+                        class="ps-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white getAllGsrmDocument">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px"
                             fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
@@ -413,6 +414,8 @@
                                                                 </th>
                                                                 <th class="text-nowrap px-2 align-middle">Signed at
                                                                 </th>
+                                                                <th class="text-nowrap px-2 align-middle">Status
+                                                                </th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -585,7 +588,7 @@
                                                                                                                     Please view or download the document and then sign it.
                                                                                                                 </div>
                                                                                                                 <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                 </div>
                                                                                                             ` : ' ✔️ You have read and signed this document'}
                                                 </td>
@@ -807,7 +810,7 @@
                                                                                                                     Please view or download the document and then sign it.
                                                                                                                 </div>
                                                                                                                 <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                 </div>
                                                                                                             ` : ' ✔️ You have read and signed this document'}
                                                 </td>
@@ -915,7 +918,7 @@
                                                                                                                     Please view or download the document and then sign it.
                                                                                                                 </div>
                                                                                                                 <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                 </div>
                                                                                                             ` : ' ✔️ You have read and signed this document'}
                                                 </td>
@@ -1001,7 +1004,7 @@
                                                                                                                         Please view or download the document and then sign it.
                                                                                                                     </div>
                                                                                                                     <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3 h-20px" data-id="${document.id}">Confirm</button>
                                                                                                                     </div>
                                                                                                                 ` : ''}
                                                     </td>

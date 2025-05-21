@@ -37,7 +37,7 @@
 
     <div class="container-fluid">
         <div class="row">
-            <div class="col-lg-8 col-sm-6 d-flex mt-4">
+            <div class="col-lg-8 col-sm-6 d-flex mt-6">
                 <label class="w-125px">Location</label>
                 @php
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
@@ -69,7 +69,7 @@
             </div>
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6" id="nameDiv">
             <label class="w-175px">Name</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -77,7 +77,7 @@
             </div>
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Abbr</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -85,7 +85,7 @@
             </div>
 
         </div>
-        <div class="col-lg-12 col-sm-6 d-flex mt-4">
+        <div class="col-lg-12 col-sm-6 d-flex mt-6">
             <label class=" w-275px">Folder</label>
             <div class="input-group w-200px">
                 <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
@@ -122,7 +122,7 @@
             </div>
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Type</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -131,7 +131,7 @@
 
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Issue Date</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -140,7 +140,7 @@
 
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Effective Date</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -148,14 +148,14 @@
             </div>
 
         </div>
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-125px">Read & Sign</label>
             <div class="input-group ms-6 w-25px">
                 <input type="checkbox" id="toggleInputButton" name="text" value="1" autocomplete="off"
                     class="input rounded w-20px h-20px" {{ $library->readAndSign->isNotEmpty() ? 'checked' : '' }}>
             </div>
         </div>
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Edition No</label>
             <div class="input-group ">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -164,7 +164,7 @@
 
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Details / Notes</label>
             <div class="input-group">
                 <textarea name="text" autocomplete="off" class="input rounded w-200px" id="details">{{ $library->details ?? '' }}</textarea>

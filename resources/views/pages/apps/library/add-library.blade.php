@@ -54,7 +54,7 @@
         <form id="assignForm" class="w-100">
             <div class="row">
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class="w-150px">Location</label>
                     <div class="input-group w-200px">
                         {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100">
@@ -85,7 +85,7 @@
                 </div>
 
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6" id="nameDiv">
                     <label class="w-150px">Name</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -93,7 +93,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Abbr</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -101,7 +101,7 @@
                     </div>
 
                 </div>
-                <div class="col-sm-12 col-sm-6 d-flex mt-4">
+                <div class="col-sm-12 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
@@ -129,7 +129,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Type</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -138,7 +138,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Issue Date</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -147,7 +147,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Effective Date</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -155,7 +155,7 @@
                     </div>
 
                 </div>
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Read & Sign</label>
                     <div class="input-group ms-1 w-25px">
                         <input type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
@@ -163,7 +163,7 @@
                     </div>
 
                 </div>
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Edition No</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -172,7 +172,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Details / Notes</label>
                     <div class="input-group w-200px">
                         <textarea name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>

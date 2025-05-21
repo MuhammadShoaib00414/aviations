@@ -373,7 +373,7 @@ class UserManagementController extends Controller
             $permissionsByModule[] = $moduleRow;
         }
 
-        
+
 
         return response()->json([
             'success' => true,
@@ -440,6 +440,40 @@ class UserManagementController extends Controller
         ]);
     }
 
+    public function updateUserPermission(Request $request, $id)
+    {
+        $employee = Employee::findOrFail($id);
+        $currentRole = Role::find($request->RoleID);
+        $dynamicRoleName = $currentRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+        $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+
+        if (!$currentRole) {
+            Flasher::addError('User has no role assigned.');
+            return response()->json(['success' => false, 'flash' => true]);
+        }
+
+        $permissions = $request->input('permissions', []);
+
+
+        $validPermissions = array_filter($permissions, function ($permission) {
+            return is_numeric($permission) && Permission::find($permission);
+        });
+
+
+        $newRole->syncPermissions($validPermissions);
+        $user = $employee->user;
+        $user->type = $currentRole->name;
+        $user->syncRoles([$newRole->name]);
+        $user->save();
+        Flasher::addSuccess('Permissions updated successfully.');
+        return response()->json([
+            'success' => true,
+            'flasher' => Flasher::render(),
+            'role' => $currentRole->name,
+            'permissions' => $validPermissions,
+        ]);
+    }
+
     public function handleUserAction(Request $request, $id)
     {
         $employee = Employee::findOrFail($id);
@@ -453,6 +487,9 @@ class UserManagementController extends Controller
 
         return $this->handleSpecialActions($employee, $selectedAction, $request);
     }
+
+
+
 
 
     private function handleSpecialActions($employee, $action, $request)

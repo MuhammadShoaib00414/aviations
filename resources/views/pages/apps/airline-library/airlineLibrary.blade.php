@@ -412,7 +412,7 @@
                                                                 <th class="text-nowrap px-2 align-middle">Issue Date</th>
                                                                 <th class="text-nowrap px-2 align-middle">Viewed at</th>
                                                                 <th class="text-nowrap px-2 align-middle">Signed at</th>
-                                                                <th class="text-nowrap px-2 align-middle"></th>
+                                                                <th class="text-nowrap px-2 align-middle">Status</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
