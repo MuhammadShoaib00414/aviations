@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Arr;
+use App\Models\User;
+use Auth;
 use App\Models\Chat;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Messages;
@@ -514,6 +517,7 @@ class FlightCommController extends Controller
             $flight->ckin->spvr_names = json_decode($flight->ckin->spvr_names ?? '[]');
         }
 
+
         // Get Data for SOD
 
            $rosterservices = RosterService::where('flight_id', $flight_id)->first();
@@ -905,6 +909,393 @@ class FlightCommController extends Controller
 
 
     }
+
+    // Get Chat
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-chat",
+     *     operationId="getChat",
+     *     tags={"Flight Comm"},
+     *     summary="Get Chat",
+     *     description="Get Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flight Details Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flight Details Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+     public function getChat(Request $request)
+     {
+         $validator = Validator::make($request->all(),[
+             'flight_id' => 'required|integer',
+         ]);
+
+         if($validator->fails()){
+             $errors = $validator->errors()->toArray();
+             foreach($errors as $error){
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+         $flight_id = $request->flight_id;
+
+         $chats = Chat::select('id','flight_id','sender_id','message','attachment','type','file_name','message_from','json_chat','created_at')
+             ->where('flight_id', $flight_id)
+             ->with('user:id,name')->orderBy('created_at')
+             ->get();
+
+         $data = $chats->map(function ($chat) {
+             return [
+                 'flight_id'     => $chat->flight_id,
+                 'sender_id'     => $chat->sender_id,
+                 'sender_name'   => $chat->user->name ?? '',
+                 'message'       => $chat->message,
+                 'attachment'    => $chat->attachment,
+                 'file_name'     => $chat->file_name,
+                 'type'          => $chat->type,
+                 'message_from'  => $chat->message_from,
+                 'chat'          => json_decode($chat->json_chat, true),
+                 'created_at'    => $chat->created_at->format('Y-m-d H:i:s'),
+             ];
+         });
+
+         return RESTAPIHelper::response($data, true, 'Chat fetched successfully');
+
+
+     }
+
+
+    // Send Attachment
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/attachment-send",
+     *     operationId="sendAttachment",
+     *     tags={"Flight Comm"},
+     *     summary="Upload an attachment with type and message",
+     *     description="Upload an attachment with type and message",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="multipart/form-data",
+     *             @OA\Schema(
+     *                 required={"flight_id","type", "file"},
+     *                 @OA\Property(
+     *                      property="flight_id",
+     *                      type="number",
+     *                      format="int",
+     *                      example="2380"
+     *                  ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="string",
+     *                     description="Attachment type (e.g. Cargo, Docs, Ramp)",
+     *                     enum={"Cargo","Ckin","Docs","Fpln","Fuel","Gate","Lds","Lir","Mics","Ramp"}
+     *                 ),
+     *                 @OA\Property(
+     *                     property="file",
+     *                     type="string",
+     *                     format="binary",
+     *                     description="File to upload"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="message",
+     *                     type="string",
+     *                     description="Optional message attached with the file"
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *          response=200,
+     *          description="Message Send Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *          @OA\Response(
+     *          response=201,
+     *          description="Message Send Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *      @OA\Response(
+     *          response=422,
+     *          description="Unprocessable Entity",
+     *          @OA\JsonContent()
+     *      ),
+     *
+     *      @OA\Response(response=400, description="Bad request"),
+     *      @OA\Response(response=404, description="Resource Not Found"),
+
+     * )
+     */
+
+     public function attachmentSend(Request $request)
+     {
+         $validator = Validator::make($request->all(),[
+             'flight_id' => 'required|integer',
+             'type'    => 'required|in:Cargo,Ckin,Docs,Fpln,Fuel,Gate,Lds,Lir,Mics,Ramp',
+             'file'    => 'required|file|max:5120', // 5MB limit
+             'message' => 'nullable|string|max:1000',
+         ]);
+
+         if($validator->fails()){
+             $errors = $validator->errors()->toArray();
+             foreach($errors as $error){
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+
+
+
+         if ($request->hasFile('file')) {
+             $file = $request->file('file');
+             $file_name = time() . '_' . $file->getClientOriginalName();
+
+             $destinationPath = 'storage/attachment/';
+             $file->move($destinationPath, $file_name);
+
+             $chat = new Chat;
+             $chat->flight_id = $request->flight_id;
+             $chat->sender_id = Auth::user()->id;
+             $chat->attachment = $destinationPath . $file_name;
+             $chat->file_name = $file->getClientOriginalName();
+             $chat->type = $request->type;
+             $chat->message = $request->message;
+             $chat->save();
+         }
+
+         $data = [
+                'flight_id' => $request->flight_id,
+                'sender_id' => Auth::user()->id,
+                'attachment' => $destinationPath . $file_name,
+                'file_name' => $file->getClientOriginalName(),
+                'type' => $request->type,
+                'message' => $request->message,
+         ];
+
+         return RESTAPIHelper::response($data, true, 'Flight Details Get Successfully!');
+
+     }
+
+    // Send Arr
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/arr-send",
+     *     operationId="sendArr",
+     *     tags={"Flight Comm"},
+     *     summary="Send Arr Message",
+     *     description="Send Arr Message",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *           mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                      property="flight_id",
+     *                      type="number",
+     *                      format="int",
+     *                      example="2380"
+     *                  ),
+     *                @OA\Property(property="lofo", type="string", example="Ali"),
+     *                @OA\Property(property="lofo_remarks", type="string", example="Baggage sorted and offloaded."),
+     *                @OA\Property(property="start_time", type="string", example="08:30"),
+     *                @OA\Property(property="end_time", type="string", example="08:50"),
+     *                @OA\Property(property="mhb_ahl", type="string", example="21"),
+     *                @OA\Property(property="ohd", type="string", example="1"),
+     *                @OA\Property(property="dpr", type="string", example="0")
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *          response=200,
+     *          description="Message Send Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *          @OA\Response(
+     *          response=201,
+     *          description="Message Send Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *      @OA\Response(
+     *          response=422,
+     *          description="Unprocessable Entity",
+     *          @OA\JsonContent()
+     *      ),
+     *
+     *      @OA\Response(response=400, description="Bad request"),
+     *      @OA\Response(response=404, description="Resource Not Found"),
+
+     * )
+     */
+
+    public function sendArr(Request $request){
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $flight_id = $request->flight_id;
+        $arr_exist = Arr::where('flight_id', $flight_id)->first();
+
+        $arrData = [];
+
+        $lofo = isset($request->lofo) ? ' ' . $request->lofo : ' ';
+        $lofo_remarks = isset($request->lofo_remarks) ? ' ' . $request->lofo_remarks : ' ';
+        $start_time = isset($request->start_time) ? ' ' . $request->start_time : ' ';
+        $end_time = isset($request->end_time) ? ' ' . $request->end_time : ' ';
+        $mhb_ahl = isset($request->mhb_ahl) ? ' ' . $request->mhb_ahl : ' ';
+        $ohd = isset($request->ohd) ? ' ' . $request->ohd : ' ';
+        $dpr = isset($request->dpr) ? ' ' . $request->dpr : ' ';
+
+        if (!empty($lofo) || !empty($lofo_remarks) || !empty($start_time) || !empty($end_time)
+            || !empty($mhb_ahl) || !empty($ohd) || !empty($ohd)
+        ) {
+            $lofo = !empty($lofo) ? $lofo : $arr_exist->lofo;
+            $lofo_remarks = !empty($lofo_remarks) ? $lofo_remarks : $arr_exist->lofo_remarks;
+            $start_time = !empty($start_time) ? $start_time : $arr_exist->start_time;
+            $end_time = !empty($end_time) ? $end_time : $arr_exist->end_time;
+            $mhb_ahl = !empty($mhb_ahl) ? $mhb_ahl : $arr_exist->mhb_ahl;
+            $ohd = !empty($ohd) ? $ohd : $arr_exist->ohd;
+            $dpr = !empty($dpr) ? $dpr : $arr_exist->dpr;
+
+            $arrData = [
+                'lofo' => $lofo,
+                'lofo_remarks' => $lofo_remarks,
+                'start_time' => $start_time,
+                'end_time' => $end_time,
+                'mhb_ahl' => $mhb_ahl,
+                'ohd' => $ohd,
+                'dpr' => $dpr,
+            ];
+        }
+
+
+
+        $data = [
+            'flight_id' => $request->flight_id,
+            'sender_id' => Auth::user()->id,
+            'message_from' => 'ARR',
+            'chat' => json_encode($arrData),
+        ];
+
+        if ($arr_exist) {
+
+            if (!is_null($request->lofo)) {
+                $arr_exist->lofo = $request->lofo;
+            }
+            if (!is_null($request->lofo_remarks)) {
+                $arr_exist->lofo_remarks = $request->lofo_remarks;
+            }
+            if (!is_null($request->start_time)) {
+                $arr_exist->start_time = $request->start_time;
+            }
+            if (!is_null($request->end_time)) {
+                $arr_exist->end_time = $request->end_time;
+            }
+            if (!is_null($request->mhb_ahl)) {
+                $arr_exist->mhb_ahl = $request->mhb_ahl;
+            }
+            if (!is_null($request->ohd)) {
+                $arr_exist->ohd = $request->ohd;
+            }
+            if (!is_null($request->dpr)) {
+                $arr_exist->dpr = $request->dpr;
+            }
+
+            $arr_exist->save();
+        } else {
+            $arr = new Arr;
+            if (!is_null($request->lofo)) {
+                $arr->lofo = $request->lofo;
+            }
+            if (!is_null($request->lofo_remarks)) {
+                $arr->lofo_remarks = $request->lofo_remarks;
+            }
+            if (!is_null($request->start_time)) {
+                $arr->start_time = $request->start_time;
+            }
+            if (!is_null($request->end_time)) {
+                $arr->end_time = $request->end_time;
+            }
+            if (!is_null($request->mhb_ahl)) {
+                $arr->mhb_ahl = $request->mhb_ahl;
+            }
+            if (!is_null($request->ohd)) {
+                $arr->ohd = $request->ohd;
+            }
+            if (!is_null($request->dpr)) {
+                $arr->dpr = $request->dpr;
+            }
+            $arr->flight_id = $request->flight_id;
+
+            $arr->save();
+        }
+
+        $chat = Chat::create($data);
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $user->id,
+                    ]);
+                }
+            }
+        }
+
+        return RESTAPIHelper::response($data, true, 'Arr send Successfully!');
+
+
+
+    }
+
+
+
 
     public function isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)
     {
