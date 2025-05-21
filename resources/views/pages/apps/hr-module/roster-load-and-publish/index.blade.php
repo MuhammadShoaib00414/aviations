@@ -212,12 +212,15 @@
                                                 class="submitButton-orange w-60px align-items-center custom-padding text-white">Draft</button>
                                         @else
                                             <!-- Published roster - show View and Delete buttons -->
-                                            <a href="{{ url('roster-load-and-publish?key=' . $roster['encrypted_id']) }}"
-                                                target="_blank"
-                                                class="greenBtn w-50px rounded-start custom-padding">View</a>
-
-                                            <button class="deleteBtn w-50px rounded-end custom-padding delete-btn"
-                                                data-id="{{ $roster['encrypted_id'] }}">Delete</button>
+                                            @can('Load And Publish View')
+                                                <a href="{{ url('roster-load-and-publish?key=' . $roster['encrypted_id']) }}"
+                                                    target="_blank"
+                                                    class="greenBtn w-50px rounded-start custom-padding">View</a>
+                                            @endcan
+                                            @can('Load And Publish Delete')
+                                                <button class="deleteBtn w-50px rounded-end custom-padding delete-btn"
+                                                    data-id="{{ $roster['encrypted_id'] }}">Delete</button>
+                                            @endcan
                                         @endif
                                     </div>
                                 </td>

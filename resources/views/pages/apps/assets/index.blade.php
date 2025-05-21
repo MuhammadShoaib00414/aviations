@@ -46,26 +46,34 @@
     <div class="row">
         <div class="col-lg-10">
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="false" href="#Assets" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
-                        tabindex="-1">Assets
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#EquipmentsMain" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
-                        tabindex="-1">
-                        Equipments
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#InventoryReport" data-bs-toggle="tab"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
-                        tabindex="-1">
-                        Inventory Report
-                    </a>
-                </li>
+                @can('Asset')
+                    <li class="nav-item-inner" role="presentation">
+                        <a role="tab" aria-selected="false" href="#Assets" data-bs-toggle="tab"
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                            tabindex="-1">Assets
+                        </a>
+                    </li>
+                @endcan
+                @can('Equipment')
+                    <li class="nav-item-inner ms-3" role="presentation">
+                        <a role="tab" aria-selected="false" href="#EquipmentsMain" data-bs-toggle="tab"
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                            tabindex="-1">
+                            Equipments
+                        </a>
+                    </li>
+                @endcan
+
+                @can('Inventory Report')
+                    <li class="nav-item-inner ms-3" role="presentation">
+                        <a role="tab" aria-selected="false" href="#InventoryReport" data-bs-toggle="tab"
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                            tabindex="-1">
+                            Inventory Report
+                        </a>
+                    </li>
+                @endcan
+
             </ul>
         </div>
         <div class="col-lg-2 d-flex justify-content-end">
@@ -78,308 +86,342 @@
         </div>
     </div>
     <div class="tab-content">
-        <div class="tab-pane fade show active" id="Assets" role="tabpanel">
-            <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" href="#Staff-Assets" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                        tabindex="-1">
-                        List
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#AssetType" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        tabindex="-1">
-                        Asset Type
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="Staff-Assets" role="tabpanel">
-                    @include('pages.apps.assets.partial.asset')
-                </div>
-                <div class="tab-pane fade" id="AssetType" role="tabpanel">
-                    @include('pages.apps.assets.partial.assetType')
+        @can('Asset')
+            <div class="tab-pane fade show active" id="Assets" role="tabpanel">
+                <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
+                    @can('Asset List')
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a role="tab" aria-selected="false" href="#Staff-Assets" data-bs-toggle="tab"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+                                tabindex="-1">
+                                List
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+
+                    @can('Asset Type')
+                        <li class="nav-item-inner ms-3" role="presentation">
+                            <a role="tab" aria-selected="false" href="#AssetType" data-bs-toggle="tab"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                                tabindex="-1">
+                                Asset Type
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+                </ul>
+                <div class="tab-content">
+                    @can('Asset List')
+                        <div class="tab-pane fade show active" id="Staff-Assets" role="tabpanel">
+                            @include('pages.apps.assets.partial.asset')
+                        </div>
+                    @endcan
+                    @can('Asset Type')
+                        <div class="tab-pane fade" id="AssetType" role="tabpanel">
+                            @include('pages.apps.assets.partial.assetType')
+                        </div>
+                    @endcan
+
                 </div>
             </div>
-        </div>
-        <div class="tab-pane fade" id="EquipmentsMain" role="tabpanel">
-            <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" href="#Equipments" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                        tabindex="-1">
-                        List
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#EquipmentType" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        tabindex="-1">
-                        Equipment Type
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="Equipments" role="tabpanel">
-                    <div class="row">
-                        <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-8">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addmewequip"
-                                data-bs-toggle="modal" data-bs-target="#addNewEquipment">
-                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                Add New Equipment
+        @endcan
+
+        @can('Equipment')
+            <div class="tab-pane fade" id="EquipmentsMain" role="tabpanel">
+                <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
+                    @can('Equipment List')
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a role="tab" aria-selected="false" href="#Equipments" data-bs-toggle="tab"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+                                tabindex="-1">
+                                List
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+
+                    @can('Equipment Type')
+                        <li class="nav-item-inner ms-3" role="presentation">
+                            <a role="tab" aria-selected="false" href="#EquipmentType" data-bs-toggle="tab"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                                tabindex="-1">
+                                Equipment Type
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+
+                </ul>
+                <div class="tab-content">
+                    @can('Equipment List')
+                        <div class="tab-pane fade show active" id="Equipments" role="tabpanel">
+                            <div class="row">
+                                @can('Equipment List')
+                                    <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-8">
+                                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addmewequip"
+                                            data-bs-toggle="modal" data-bs-target="#addNewEquipment">
+                                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                            Add New Equipment
+                                        </button>
+                                    </div>
+                                @endcan
+
+                                <div class="col mt-1 ">
+                                    <div class="d-flex justify-content-end exportBtns">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-exit-up fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Export
+                                        </button>
+                                        <div id="kt_datatable_export_menu"
+                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                            data-kt-menu="true">
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                    clipboard</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                    Excel</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                    CSV</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                    PDF</a>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Device Data Table -->
+                            <div class="data-table table-responsive">
+                                <table class="table dataTable no-footer mt-4 tableStandard" id="EquipnmentTable">
+                                    <thead class="h-20px">
+                                        <tr>
+                                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment
+                                                Name</th>
+
+                                            <th class="text-center align-middle text-nowrap px-5" colspan="12">Equipment
+                                                Identification
+                                            </th>
+                                            <th colspan="4" class="text-center align-middle text-nowrap px-5">
+                                                Accountability</th>
+                                            <th class="text-center align-middle text-nowrap px-5" colspan="3">Ownership and
+                                                Location</th>
+                                            <th class="text-center align-middle text-nowrap px-5" colspan="4">
+                                                Specifications</th>
+                                            <th class="text-center align-middle text-nowrap px-5" colspan="3">Financial
+                                                Details
+                                            </th>
+                                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment
+                                                Status</th>
+                                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
+
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Model</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Registration Number</th>
+                                            <th class="text-center align-middle text-nowrap px-5">QR Code</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Warranty Date</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Authorised By</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Ordered By</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Received By</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Department</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Position</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Employee</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Document</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Assigned Employee</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Attachment</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Year of Manufacture</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Specifications</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Fuel Type</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Operational Use</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Current Value</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Asset Life Span</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    @endcan
+
+                    @can('Equipment Type')
+                        <div class="tab-pane fade" id="EquipmentType" role="tabpanel">
+                            @include('pages.apps.assets.partial.equipmentType')
+                        </div>
+                    @endcan
+
+                </div>
+            </div>
+        @endcan
+
+        @can('Inventory Report')
+            <div class="tab-pane fade" id="InventoryReport" role="tabpanel">
+                <div class="card my-2">
+                    <div class="card-body py-3 px-5">
+                        <div class="row justify-content-center">
+                            <h4 class="text-muted">Filter Criteria</h4>
+                            <hr class="m-0">
+                            <div class="col mt-4">
+                                <label class="mb-0">Asset Type</label>
+                                <select class="input rounded h-25px" id="filter-asset-type">
+                                    <option value="" selected disabled>Select Type</option>
+                                    @foreach ($assetTypes as $item)
+                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col mt-4">
+                                <label class="mb-0">Department</label>
+                                <select class="input rounded h-25px" id="filter-department">
+                                    <option value="">All</option>
+                                    @foreach ($department as $item)
+                                        <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col mt-4">
+                                <label class="mb-0">Asset Location</label>
+                                <select class="input rounded h-25px" id="filter-asset-location">
+                                    <option value="">All</option>
+                                    @foreach ($handling as $item)
+                                        <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col mt-4">
+                                <label class="mb-0">Asset Status</label>
+                                <select class="input rounded h-25px" id="filter-asset-status">
+                                    <option value="">All</option>
+                                    <option>Assigned to staff</option>
+                                    <option>In Hand</option>
+                                    <option>Assigned to Department</option>
+                                </select>
+                            </div>
+
+                            <div class="col mt-4">
+                                <label class="my-0 ms-2">From</label>
+                                <input type="text" class="datepicker input rounded h-25px" id="filter-from">
+                            </div>
+
+                            <div class="col mt-4">
+                                <label class="my-0 ms-2">To</label>
+                                <input type="text" class="datepicker input rounded h-25px" id="filter-to">
+                            </div>
+
+                            <div class="card-footer p-3 pe-0">
+                                <div class="col-sm-12 mt-1">
+                                    <div class="d-flex justify-content-end">
+                                        <button type="button"
+                                            class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
+                                            id="reset-filters">
+                                            Reset
+                                            <i class="text-light fa fa-refresh"></i>
+                                        </button>
+                                        <button type="button"
+                                            class="submitButton h-30px d-flex justify-content-between align-items-center ms-0 w-95px"
+                                            id="apply-filters">
+                                            Search <i class="text-light fa fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col mt-1">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
                             </button>
-                        </div>
-                        <div class="col mt-1 ">
-                            <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm w-95px"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-up fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Export
-                                </button>
-                                <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                            clipboard</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                            CSV</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                            PDF</a>
-                                    </div>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                        Clipboard</button>
                                 </div>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Device Data Table -->
-                    <div class="data-table table-responsive">
-                        <table class="table dataTable no-footer mt-4 tableStandard" id="EquipnmentTable">
-                            <thead class="h-20px">
-                                <tr>
-                                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
-                                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment
-                                        Name</th>
-
-                                    <th class="text-center align-middle text-nowrap px-5" colspan="12">Equipment
-                                        Identification
-                                    </th>
-                                    <th colspan="4" class="text-center align-middle text-nowrap px-5">
-                                        Accountability</th>
-                                    <th class="text-center align-middle text-nowrap px-5" colspan="3">Ownership and
-                                        Location</th>
-                                    <th class="text-center align-middle text-nowrap px-5" colspan="4">
-                                        Specifications</th>
-                                    <th class="text-center align-middle text-nowrap px-5" colspan="3">Financial
-                                        Details
-                                    </th>
-                                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment
-                                        Status</th>
-                                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
-
-                                </tr>
-                                <tr>
-                                    <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Model</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Registration Number</th>
-                                    <th class="text-center align-middle text-nowrap px-5">QR Code</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Warranty Date</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Authorised By</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Ordered By</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Received By</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Department</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Position</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Employee</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Document</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Assigned Employee</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Attachment</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Year of Manufacture</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Specifications</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Fuel Type</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Operational Use</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Current Value</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Asset Life Span</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                            </tbody>
-                        </table>
-
-                    </div>
-                </div>
-                <div class="tab-pane fade" id="EquipmentType" role="tabpanel">
-                    @include('pages.apps.assets.partial.equipmentType')
-                </div>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="InventoryReport" role="tabpanel">
-            <div class="card my-2">
-                <div class="card-body py-3 px-5">
-                    <div class="row justify-content-center">
-                        <h4 class="text-muted">Filter Criteria</h4>
-                        <hr class="m-0">
-                        <div class="col mt-4">
-                            <label class="mb-0">Asset Type</label>
-                            <select class="input rounded h-25px" id="filter-asset-type">
-                                <option value="" selected disabled>Select Type</option>
-                                @foreach ($assetTypes as $item)
-                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="col mt-4">
-                            <label class="mb-0">Department</label>
-                            <select class="input rounded h-25px" id="filter-department">
-                                <option value="">All</option>
-                                @foreach ($department as $item)
-                                    <option value="{{ $item->name }}">{{ $item->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="col mt-4">
-                            <label class="mb-0">Asset Location</label>
-                            <select class="input rounded h-25px" id="filter-asset-location">
-                                <option value="">All</option>
-                                @foreach ($handling as $item)
-                                    <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="col mt-4">
-                            <label class="mb-0">Asset Status</label>
-                            <select class="input rounded h-25px" id="filter-asset-status">
-                                <option value="">All</option>
-                                <option>Assigned to staff</option>
-                                <option>In Hand</option>
-                                <option>Assigned to Department</option>
-                            </select>
-                        </div>
-
-                        <div class="col mt-4">
-                            <label class="my-0 ms-2">From</label>
-                            <input type="text" class="datepicker input rounded h-25px" id="filter-from">
-                        </div>
-
-                        <div class="col mt-4">
-                            <label class="my-0 ms-2">To</label>
-                            <input type="text" class="datepicker input rounded h-25px" id="filter-to">
-                        </div>
-
-                        <div class="card-footer p-3 pe-0">
-                            <div class="col-sm-12 mt-1">
-                                <div class="d-flex justify-content-end">
-                                    <button type="button"
-                                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
-                                        id="reset-filters">
-                                        Reset
-                                        <i class="text-light fa fa-refresh"></i>
-                                    </button>
-                                    <button type="button"
-                                        class="submitButton h-30px d-flex justify-content-between align-items-center ms-0 w-95px"
-                                        id="apply-filters">
-                                        Search <i class="text-light fa fa-search"></i>
-                                    </button>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col mt-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="InventoryTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-5">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
+                                <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
+                                <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Brand</th>
+                                <th class="text-center align-middle text-nowrap px-5">Model</th>
+                                <th class="text-center align-middle text-nowrap px-5">Serial_Number</th>
+                                <th class="text-center align-middle text-nowrap px-5">Details</th>
+                                <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
+                                <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
+                                <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
+                                <th class="text-center align-middle text-nowrap px-5">Condition </th>
+                                <th class="text-center align-middle text-nowrap px-5">Current Location </th>
+                                <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
+                                <th class="text-center align-middle text-nowrap px-5">Order By </th>
+                                <th class="text-center align-middle text-nowrap px-5">Recieve By</th>
+                                <th class="text-center align-middle text-nowrap px-5">Position</th>
+                                <th class="text-center align-middle text-nowrap px-5">Accountability</th>
+                                <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
+                                <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                                <th class="text-center align-middle text-nowrap px-5">Employee Assigned to</th>
+                                <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
+                                <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
+                                <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
+                                {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
                 </div>
             </div>
-            <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard" id="InventoryTable">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Brand</th>
-                            <th class="text-center align-middle text-nowrap px-5">Model</th>
-                            <th class="text-center align-middle text-nowrap px-5">Serial_Number</th>
-                            <th class="text-center align-middle text-nowrap px-5">Details</th>
-                            <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
-                            <th class="text-center align-middle text-nowrap px-5">Condition </th>
-                            <th class="text-center align-middle text-nowrap px-5">Current Location </th>
-                            <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
-                            <th class="text-center align-middle text-nowrap px-5">Order By </th>
-                            <th class="text-center align-middle text-nowrap px-5">Recieve By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Accountability</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Employee Assigned to</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                            {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
-                        </tr>
-                    </thead>
-                    <tbody>
+        @endcan
 
-                    </tbody>
-                </table>
-            </div>
-        </div>
     </div>
 
     <div class="modal fade" id="addNewEquipment" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
@@ -794,7 +836,7 @@
         </div>
     </div>
 
-    
+
     <div class="modal fade" id="allocateEquipmentStaff" tabindex="-1" role="dialog"
         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1064,8 +1106,8 @@
                         <input type="hidden" name="assignment_id" id="uploadDocumentId">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentD"
-                                id="documentFile" required>
+                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
+                                required>
                         </div>
                     </form>
                 </div>
@@ -1097,14 +1139,13 @@
                         <input type="hidden" name="assignment_id" id="documentIdE">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentE"
-                                id="documentFile" required>
+                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
+                                required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green"
-                        id="saveDocumentE">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentE">Save</button>
                 </div>
             </div>
         </div>
@@ -1131,14 +1172,13 @@
                         <input type="hidden" name="equipment_id" id="equipmentid">
                         <div class="mb-3">
                             <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="input rounded h-25px" name="attachment"
-                                id="documentFile" required>
+                            <input type="file" class="input rounded h-25px" name="attachment" id="documentFile"
+                                required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green"
-                        id="saveDocumentEQ">Save</button>
+                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentEQ">Save</button>
                 </div>
             </div>
         </div>
@@ -1737,7 +1777,7 @@
 
 
 
-                
+
 
                 // const allPositions = $('#position_id option').clone();
                 // const allEmployees = $('#staff_id option').clone();
@@ -1812,7 +1852,7 @@
                     $('#typeBackBtn').addClass('d-none');
                 });
 
-                
+
 
                 $('#addmewequip').on('click', function() {
                     sessionStorage.removeItem('assignEquipData');
@@ -2290,14 +2330,26 @@
                                 if (row.employee) {
                                     return `
                 <div class="btn-group btn-group-sm" role="group">
+                    @can('Equipment List Edit')
+                        
                     <button class="editBtn editequipment rounded-start w-65px" data-id="${row.id}">Edit</button>
+                    @endcan
+                    @can('Equipment List Delete')
+                        
                     <button class="deleteBtn deleteEquipnment rounded-end w-65px" data-id="${row.id}">Delete</button>
+                    @endcan
                 </div>`;
                                 } else {
                                     return `
                 <div class="btn-group btn-group-sm" role="group">
+                    @can('Equipment List Edit')
+                        
                     <button class="editBtn editequipment rounded-start w-65px" data-id="${row.id}">Edit</button>
+                    @endcan
+                    @can('Equipment List Delete')
+                        
                     <button class="deleteBtn deleteEquipnment rounded-end w-65px" data-id="${row.id}">Delete</button>
+                    @endcan
                 </div>`;
                                 }
                             },
@@ -2755,8 +2807,8 @@
         </script>
 
 
-        
-        
+
+
 
 
 
@@ -2766,8 +2818,6 @@
 
         {{-- Other Js Code Here --}}
         <script>
-           
-
             document.addEventListener('DOMContentLoaded', function() {
                 const equipmentTypeDropdown = document.querySelector('select[name="equipment_type"]');
                 const equipmentIdInput = document.querySelector('input[name="equipment"]');

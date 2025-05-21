@@ -14,9 +14,10 @@
         #attendanceTable td {
             border: 1px solid #ddd !important
         }
-         #attendanceTable_wrapper .dataTables_length {
-                padding-right: 1.25rem !important
-            }
+
+        #attendanceTable_wrapper .dataTables_length {
+            padding-right: 1.25rem !important
+        }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -83,40 +84,46 @@
         </form>
     </div>
     <div class="row-mt-2">
-        <div class="add-button col-12 col-lg-2 text-md-start ps-5">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                data-bs-target="#manualEntry">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Manual Entry
-            </button>
-        </div>
-        <div class="mt-1">
-            <div class="d-flex justify-content-end exportBtns me-5">
-                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Export
+        @can('Attendance Create')
+            <div class="add-button col-12 col-lg-2 text-md-start ps-5">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                    data-bs-target="#manualEntry">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Manual Entry
                 </button>
-                <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+            </div>
+        @endcan
+
+        <div class="mt-1">
+            @can('Attendance Export')
+                <div class="d-flex justify-content-end exportBtns me-5">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endcan
+
         </div>
     </div>
     <div class="data-table table-responsive">
@@ -448,7 +455,7 @@
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
                                         id="time-out-proxy"></span>
                                 </div>
-                                                       <!-- Remarks -->
+                                <!-- Remarks -->
                                 <div class="d-flex border-bottom pb-1">
                                     <p class="fw-semibold w-125px my-2">Remarks</p>
                                     <span
