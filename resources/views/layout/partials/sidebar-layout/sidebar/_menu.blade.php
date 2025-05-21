@@ -340,7 +340,7 @@
                 @endphp
 
                 @php
-                        $module = \App\Models\Module::where('name','License Approval')->with(['childModules.permission'])->first();
+                        $module = \App\Models\Module::where('name','Licenses & Approvals')->with(['childModules.permission'])->first();
                         $user = auth()->user();
                         $hasPermission = $user->hasPermissionTo($module->name) ||
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -497,6 +497,13 @@
                     <span class="menu-title">Licenses & Approvals Log</span>
                 </a>
             </div>
+            @php
+                $module = \App\Models\Module::where('name','Logs')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
             <div class="menu-item pt-1">
                 <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Logs') ? 'active' : '' }}"
                     href="{{ url('/Logs') }}" target="_blank">
@@ -506,7 +513,9 @@
                     <span class="menu-title">Logs</span>
                 </a>
             </div>
-
+@php
+                }
+                @endphp
                 @php
                 $module = \App\Models\Module::where('name','Master Aircraft Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -550,7 +559,7 @@
             @php
                 }
                 @endphp
-                @php
+        @php
         $module = \App\Models\Module::where('name','Roles & Permissions')->with(['childModules.permission'])->first();
         $user = auth()->user();
         $hasPermission = $user->hasPermissionTo($module->name) ||
@@ -569,6 +578,14 @@
         @php
         }
         @endphp
+
+        @php
+        $module = \App\Models\Module::where('name','Safety & Security')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+        @endphp
         <div class="menu-item pt-1">
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Safety*') ? 'active' : '' }}"
                 href="{{ url('Safety') }}" target="_blank">
@@ -578,6 +595,17 @@
                      <span class="menu-title">Safety & Security</span>
             </a>
         </div>
+        @php
+        }
+        @endphp
+
+        @php
+        $module = \App\Models\Module::where('name','Setting')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+        @endphp
         <div class="menu-item pt-1">
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('settings*') ? 'active' : '' }}"
                 href="{{url('settings')}}" target="_blank">
@@ -587,6 +615,9 @@
                 <span class="menu-title">Setting</span>
             </a>
         </div>
+        @php
+        }
+        @endphp
         @php
             $module = \App\Models\Module::where('name','Telephone Directory')->with(['childModules.permission'])->first();
             $user = auth()->user();
@@ -793,6 +824,14 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         @php
     }
     @endphp
+    
+    @php
+        $module = \App\Models\Module::where('name','Leave Report')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+        @endphp
     <div class="menu-item pt-1">
         <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
             href="{{ url('/Leave-Log') }}">
@@ -802,7 +841,9 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             <span class="menu-title">Leave Report</span>
         </a>
     </div>
-
+@php
+    }
+    @endphp
 
 
         @php
@@ -896,7 +937,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             @endphp
 
         @php
-            $module = \App\Models\Module::where('name','Staff Roster')->with(['childModules.permission'])->first();
+            $module = \App\Models\Module::where('name','Trainigs And Office Dutie')->with(['childModules.permission'])->first();
             $user = auth()->user();
             $hasPermission = $user->hasPermissionTo($module->name) ||
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -919,7 +960,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             @endphp
 
         @php
-            $module = \App\Models\Module::where('name','Staff Roster')->with(['childModules.permission'])->first();
+            $module = \App\Models\Module::where('name','Load And Publish')->with(['childModules.permission'])->first();
             $user = auth()->user();
             $hasPermission = $user->hasPermissionTo($module->name) ||
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -940,6 +981,13 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         @php
             }
             @endphp
+            @php
+            $module = \App\Models\Module::where('name','Attendance')->with(['childModules.permission'])->first();
+            $user = auth()->user();
+            $hasPermission = $user->hasPermissionTo($module->name) ||
+            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+            if($hasPermission){
+            @endphp
             <div class="menu-item pt-1">
                 <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('hr-attendance-report') ? 'active' : '' }}"
                     href="{{ url('hr-attendance-report') }}" target="_blank">
@@ -949,7 +997,9 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
                     <span class="menu-title">Attendance</span>
                 </a>
             </div>
-
+@php
+            }
+            @endphp
 
 
         @php
@@ -1019,7 +1069,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             @endphp
 
         @php
-            $module = \App\Models\Module::where('name','Departments')->with(['childModules.permission'])->first();
+            $module = \App\Models\Module::where('name','HR Settings')->with(['childModules.permission'])->first();
             $user = auth()->user();
             $hasPermission = $user->hasPermissionTo($module->name) ||
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1129,6 +1179,14 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         @php
             }
             @endphp
+
+            @php
+            $module = \App\Models\Module::where('name','My Duties Report')->with(['childModules.permission'])->first();
+            $user = auth()->user();
+            $hasPermission = $user->hasPermissionTo($module->name) ||
+            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+            if($hasPermission){
+            @endphp
             <div class="menu-item pt-1">
 
 <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('hr/my-duties') ? 'active' : ''}}"
@@ -1141,8 +1199,12 @@ href="{{url('/hr/my-duties')}}"
 </a>
 
 </div>
+@php
+            }
+            @endphp
     </div>
 </div>
+
 
 
 @php

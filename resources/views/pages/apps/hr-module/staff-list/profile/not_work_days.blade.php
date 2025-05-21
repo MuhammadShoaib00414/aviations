@@ -54,7 +54,6 @@
                 <div class="form-group">
                     <input class="input rounded timePicker"
                         name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
-
                         value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
                         autocomplete="off">
                 </div>
@@ -115,34 +114,39 @@
                         <div class="row date-range-row">
                             <div class="col-lg-4 col-sm-12 mb-4 ps-0">
                                 <div class="form-group">
-                                    <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
-                                           autocomplete="off" readonly="readonly"
-                                           value="{{ $datetime->from_date_time ?? '' }}">
+                                    <input class="input rounded datetimepicker-input" type="text"
+                                        name="from_date_time[]" autocomplete="off" readonly="readonly"
+                                        value="{{ $datetime->from_date_time ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4 pe-2">
                                 <div class="form-group">
-                                    <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]"
-                                           autocomplete="off" readonly="readonly"
-                                           value="{{ $datetime->to_date_time ?? '' }}">
+                                    <input class="input rounded datetimepicker-input" type="text"
+                                        name="to_date_time[]" autocomplete="off" readonly="readonly"
+                                        value="{{ $datetime->to_date_time ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="d-flex align-items-center">
                                     @if ($index === count($employeenotavailabilityDate) - 1)
-
                                         <button class="bg-transparent border-0 ms-1 add-date-range px-1" type="button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24" class="icon">
-                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24"
+                                                class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
                                                 <path d="M8 12H16" stroke-width="1.5"></path>
                                                 <path d="M12 16V8" stroke-width="1.5"></path>
                                             </svg>
                                         </button>
                                     @else
-
-                                        <button class="bg-transparent border-0 ms-1 remove-date remove-date-range" type="button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                        <button class="bg-transparent border-0 ms-1 remove-date remove-date-range"
+                                            type="button">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                                             </svg>
                                         </button>
                                     @endif
@@ -155,20 +159,24 @@
                         <div class="col-lg-4 col-sm-12 mb-4 ps-0">
                             <div class="form-group">
                                 <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
-                                       autocomplete="off" readonly="readonly" value="">
+                                    autocomplete="off" readonly="readonly" value="">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4 pe-2">
                             <div class="form-group">
-                                <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]"
-                                       autocomplete="off" readonly="readonly" value="">
+                                <input class="input rounded datetimepicker-input" type="text"
+                                    name="to_date_time[]" autocomplete="off" readonly="readonly" value="">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="d-flex align-items-center">
                                 <button class="bg-transparent border-0 ms-1 px-1 add-date-range" type="button">
-                                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24" class="icon">
-                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        style="width: 23px; height: 23px; cursor: pointer;" viewBox="0 0 24 24"
+                                        class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
                                         <path d="M8 12H16" stroke-width="1.5"></path>
                                         <path d="M12 16V8" stroke-width="1.5"></path>
                                     </svg>
@@ -186,10 +194,13 @@
         <input type="hidden" name="email" id="email3" value="{{ $userDetail->email }}">
         <input type="hidden" name="staff_id" id="staff_id" value="{{ $userDetail->id }}">
         <input type="hidden" name="user_profile" value="not_work_availability">
-        <div class="col-lg-12 text-end">
-            <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
-                style="width: 8rem !important">
-        </div>
+        @can('General Info Not Available Create')
+            <div class="col-lg-12 text-end">
+                <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
+                    style="width: 8rem !important">
+            </div>
+        @endcan
+
     </div>
 </div>
 </div>
@@ -281,10 +292,10 @@
 
     // Event delegation for dynamic rows
 
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const container = document.querySelector('.date-range-container'); // Ensure correct selection
 
-        container.addEventListener('click', function (e) {
+        container.addEventListener('click', function(e) {
             if (e.target.closest('.add-date-range')) {
                 const newRow = `
             <div class="row date-range-row">
@@ -328,5 +339,4 @@
             console.log('Datepicker initialized');
         }
     });
-
 </script>
