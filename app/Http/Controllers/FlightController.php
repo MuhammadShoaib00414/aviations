@@ -207,10 +207,10 @@ class FlightController extends Controller
                         break;
                     case 'others':
                         if ($type === 'departure_airport_id') {
-                            $q->whereNull('atd'); 
+                            $q->whereNull('atd');
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->whereNull('ata'); 
-                        } 
+                            $q->whereNull('ata');
+                        }
                         break;
                 }
             })
@@ -302,6 +302,7 @@ class FlightController extends Controller
                                 restore-from="' . request('flightsFor') . '"
                                 flight-info="' . $row->flight_info . '">Restore</button>';
             } else {
+
                 $actions .= '<button type="button" class="py-1 greenBtn h-25px w-60px rounded-start editFlight"
                                 data-id="' . $row->id . '"
                                 edit-from="' . request('flightsFor') . '"
