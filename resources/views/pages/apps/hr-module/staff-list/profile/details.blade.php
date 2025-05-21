@@ -9,7 +9,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="tax_code" type="text" id="tax_code"
-                    value="{{ $userDetail->tax_code }}" autocomplete="off">
+                        value="{{ $userDetail->tax_code }}" autocomplete="off">
 
                 </div>
 
@@ -23,7 +23,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="passport_no" type="text" id="passport_no"
-                    value="{{ $userDetail->passport_no }}" autocomplete="passport_no">
+                        value="{{ $userDetail->passport_no }}" autocomplete="passport_no">
 
                 </div>
 
@@ -52,7 +52,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px " name="passport_dex" type="text" id="passport_dex"
-                    value="{{ $userDetail->passport_dex }}" autocomplete="passport_dex">
+                        value="{{ $userDetail->passport_dex }}" autocomplete="passport_dex">
 
                 </div>
 
@@ -66,7 +66,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="staff_no" type="text" id="staff_no"
-                    value="{{ $userDetail->staff_no }}" autocomplete="staff_no">
+                        value="{{ $userDetail->staff_no }}" autocomplete="staff_no">
 
                 </div>
 
@@ -80,7 +80,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="id_card_no" type="text" id="id_card_no"
-                    value="{{ $userDetail->id_card_no }}" autocomplete="id_card_no">
+                        value="{{ $userDetail->id_card_no }}" autocomplete="id_card_no">
 
                 </div>
 
@@ -94,7 +94,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="cost_center" type="text" id="cost_center"
-                    value="{{ $userDetail->cost_center }}" autocomplete="cost_center">
+                        value="{{ $userDetail->cost_center }}" autocomplete="cost_center">
 
                 </div>
 
@@ -108,7 +108,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="nationality" type="text" id="nationality"
-                    value="{{ $userDetail->nationality }}" autocomplete="nationality">
+                        value="{{ $userDetail->nationality }}" autocomplete="nationality">
 
                 </div>
 
@@ -122,7 +122,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="place_of_birth" type="text" id="place_of_birth"
-                    value="{{ $userDetail->place_of_birth }}" autocomplete="place_of_birth">
+                        value="{{ $userDetail->place_of_birth }}" autocomplete="place_of_birth">
 
                 </div>
 
@@ -136,7 +136,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px" name="city" type="text" id="city"
-                    value="{{ $userDetail->city }}" autocomplete="city">
+                        value="{{ $userDetail->city }}" autocomplete="city">
 
                 </div>
 
@@ -151,7 +151,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px " name="min_hours" type="text" id="min_hours"
-                    value="{{ $userDetail->min_hours }}" autocomplete="min_hours">
+                        value="{{ $userDetail->min_hours }}" autocomplete="min_hours">
 
                 </div>
 
@@ -165,7 +165,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px " name="max_hours" type="text" id="max_hours"
-                    value="{{ $userDetail->max_hours }}" autocomplete="max_hours">
+                        value="{{ $userDetail->max_hours }}" autocomplete="max_hours">
 
                 </div>
 
@@ -190,8 +190,8 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px " name="reason_of_termination" type="text"
-                    id="reason_of_termination" value="{{ $userDetail->reason_of_termination }}"
-                    autocomplete="reason_of_termination">
+                        id="reason_of_termination" value="{{ $userDetail->reason_of_termination }}"
+                        autocomplete="reason_of_termination">
                 </div>
 
             </div>
@@ -203,7 +203,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <textarea class="input rounded " name="address" type="text" id="address" rows="4"
-                    value="{{ $userDetail->address }}" autocomplete="address"></textarea>
+                        value="{{ $userDetail->address }}" autocomplete="address"></textarea>
 
                 </div>
 
@@ -216,18 +216,21 @@
                 </div>
                 <div class="col-7 px-0">
                     <input class="input rounded h-30px " name="preferred_days_off" type="text"
-                    id="preferred_days_off" value="{{ $userDetail->preferred_days_off }}"
-                    autocomplete="preferred_days_off">
+                        id="preferred_days_off" value="{{ $userDetail->preferred_days_off }}"
+                        autocomplete="preferred_days_off">
                 </div>
 
             </div>
         </div>
         <input type="hidden" name="email" id="email2" value="{{ $userDetail->email }}">
         <input type="hidden" name="user_profile" value="profile_detail">
-        <div class="col-lg-12 text-end">
-            <input type="submit" value="{{ __('Save Changes') }}"
-            class="submitButton submitButton-green" style="width: 8rem !important">
-        </div>
+        @can('General Info Detail Create')
+            <div class="col-lg-12 text-end">
+                <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
+                    style="width: 8rem !important">
+            </div>
+        @endcan
+
     </div>
 
 

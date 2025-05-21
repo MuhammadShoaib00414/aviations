@@ -56,7 +56,7 @@
     @can('Library Gsrm View')
         <div class="add-button px-0 ms-0 text-md-start d-flex justify-content-between my-2">
             <div>
-                @can('Add Library Create')
+                @can('Airline Detail Library Create')
                     <a href="{{ url('/add-airline-library/' . $airline->id) }}" target="_blank">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                             data-target="#addaircraft">
@@ -71,7 +71,7 @@
                             Folder Structure
                         </button></a>
                 @endcan
-                @can('Read & Sign View')
+                @can('Airline Library Read & Sign')
                     <a href="{{ url('/airline/read-sign/' . $airline->id) }}" target="_blank">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                             data-target="">
@@ -654,12 +654,29 @@
                             class: 'text-nowrap text-center',
                             render: function(data, type, row, meta) {
                                 if (data === null) {
-                                    return '<button class="rounded uploadBtn w-90px" data-id="' +
-                                        row.id +
-                                        `" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>
-Upload</button>`;
+                                    let ButtonHTML = `@can('Airline Library Attachments')
+                                            <button class="rounded uploadBtn w-90px" 
+                                                    data-id="${row.id}" 
+                                                    id="uploadButton" 
+                                                    data-bs-toggle="modal" 
+                                                    data-bs-target="#uploadModal">
+                                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                                    fill="none" 
+                                                    viewBox="0 0 24 24" 
+                                                    stroke-width="1.5" 
+                                                    stroke="currentColor" 
+                                                    class="h-20px">
+                                                    <path stroke-linecap="round" 
+                                                        stroke-linejoin="round" 
+                                                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                                </svg>
+                                                Upload
+                                            </button>
+                                            @endcan`;
+
+                                    return ButtonHTML ? ButtonHTML : '';
+
+
                                 } else {
                                     var viewUrl = data ? data : '';
                                     var downloadUrl =
@@ -671,9 +688,9 @@ Upload</button>`;
                                         '" class="LibraryDocumentViewBtn rounded-start blueBtn w-65px">View</button>' +
                                         '<a href="' + downloadUrl +
                                         `"  download><button class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-</svg>
-Download</button></a>` +
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        Download</button></a>` +
                                         '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +
@@ -752,8 +769,8 @@ Download</button></a>` +
 
                     if (ext == "pdf") {
                         html = `<object class="pdfViewer" data="" type="application/pdf"
-                 style="width: 100%; height: 550px;">
-              </object>`;
+                         style="width: 100%; height: 550px;">
+                      </object>`;
                         $("#ViewerModalBody").html(html);
                         $('.pdfViewer').attr('data', fileUrl);
 
@@ -782,17 +799,17 @@ Download</button></a>` +
                     } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
                         ext == "pptx") {
                         html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
-                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+                        style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
                         $("#ViewerModalBody").html(html);
 
                     } else if (ext == "csv") {
                         html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
-              <table class="table table-striped table-hover table-bordered" id="csvTable">
-                  <thead class="thead-dark"></thead>
-                  <tbody></tbody>
-              </table>
-              <div class="csv-info mt-2 text-muted small"></div>
-            </div>`;
+                      <table class="table table-striped table-hover table-bordered" id="csvTable">
+                          <thead class="thead-dark"></thead>
+                          <tbody></tbody>
+                      </table>
+                      <div class="csv-info mt-2 text-muted small"></div>
+                    </div>`;
                         $("#ViewerModalBody").html(html);
 
                         $.ajax({
@@ -849,8 +866,8 @@ Download</button></a>` +
                         });
                     } else {
                         html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
-                  <h4>Preview not available for .${ext} files</h4>
-                </div>`;
+                          <h4>Preview not available for .${ext} files</h4>
+                        </div>`;
                         $("#ViewerModalBody").html(html);
                     }
 

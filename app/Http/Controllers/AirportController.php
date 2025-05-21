@@ -166,7 +166,7 @@ class AirportController extends Controller
                         $actions .= '<button type="button" class="blueBtn h-25px text-nowrap airportTerminal" data-id="' . $row->id . '" airport-name="' . $row->name . '">Edit Terminal</button>';
                     }
 
-                    if (auth()->user()->can('Hanling Airport Create')) {
+                    if (auth()->user()->can('Handling Airport Licenses Approvals')) {
                         $actions .= '<button type="button" class="greenBtn h-25px text-nowrap licenseApprovalBtn"
                                      data-id="' . $row->id . '"
                                      data-iata="' . $row->iata_code . '">Licenses Approvals</button>';
