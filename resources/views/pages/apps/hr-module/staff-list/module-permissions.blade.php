@@ -16,63 +16,66 @@
             <div class="card-body p-0">
 
 
-                <form id="selectionForm">
-                    <div class="row justify-content-center pb-3">
-                        <!-- Airline Dropdown -->
-                        <div class="col-lg-2 col-sm-6 mx-2">
-                            <label class="ps-2">Airline</label>
-                            <div class="d-flex">
-                                <div class="input-group justify-content-center">
-                                    <select autocomplete="off" class="input rounded"
-                                        onchange="fetchAirportsByAirlines()" name="airline_id[]"
-                                        data-close-on-select="false" data-placeholder="Select Options"
-                                        data-allow-clear="true" id="airline-select" multiple="multiple">
-                                        <option value="select-all" class="airline-option">select all</option>
-                                        @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}" class="airline-option"
-                                                data-icao="{{ $airline->icao }}"
-                                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
-                                                <span>{{ $airline->icao }}</span> | {{ $airline->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                @can('Staff Profile Modules Permissions Create')
+                    <form id="selectionForm">
+                        <div class="row justify-content-center pb-3">
+                            <!-- Airline Dropdown -->
+                            <div class="col-lg-2 col-sm-6 mx-2">
+                                <label class="ps-2">Airline</label>
+                                <div class="d-flex">
+                                    <div class="input-group justify-content-center">
+                                        <select autocomplete="off" class="input rounded"
+                                            onchange="fetchAirportsByAirlines()" name="airline_id[]"
+                                            data-close-on-select="false" data-placeholder="Select Options"
+                                            data-allow-clear="true" id="airline-select" multiple="multiple">
+                                            <option value="select-all" class="airline-option">select all</option>
+                                            @foreach ($airlines as $airline)
+                                                <option value="{{ $airline->id }}" class="airline-option"
+                                                    data-icao="{{ $airline->icao }}"
+                                                    data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                                    <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                                    <span>{{ $airline->icao }}</span> | {{ $airline->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
 
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Airport Dropdown -->
-                        <div class="col-lg-2 col-sm-6 mx-2  ">
-                            <label class="ps-2">Airport</label>
-                            <div class="airport-dropdown"></div>
-                            <div class="d-flex airport-dropdown-hide">
-                                <div class="input-group justify-content-center">
-                                    <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
-                                        onchange="fetchAirlinesByAirports()" data-close-on-select="false"
-                                        data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
-                                        <option value="select-all">Select All</option>
-                                        @foreach ($handlingairports as $codes)
-                                            <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                                data-iata="{{ $codes->iata_code }}">
-                                                {{ $codes->iata_code }} | {{ $codes->icao_code }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                            <!-- Airport Dropdown -->
+                            <div class="col-lg-2 col-sm-6 mx-2  ">
+                                <label class="ps-2">Airport</label>
+                                <div class="airport-dropdown"></div>
+                                <div class="d-flex airport-dropdown-hide">
+                                    <div class="input-group justify-content-center">
+                                        <select class="input rounded h-25px" id="airport-select" name="airport_id[]"
+                                            onchange="fetchAirlinesByAirports()" data-close-on-select="false"
+                                            data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                                            <option value="select-all">Select All</option>
+                                            @foreach ($handlingairports as $codes)
+                                                <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
+                                                    data-iata="{{ $codes->iata_code }}">
+                                                    {{ $codes->iata_code }} | {{ $codes->icao_code }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Submit Button -->
-                        <div class="col mx-2 mt-5">
-                            <button type="submit" id="submitSelection"
-                                class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
-                                Save
-                                <i class="fa-save fa-solid"></i>
-                            </button>
+                            <!-- Submit Button -->
+                            <div class="col mx-2 mt-5">
+                                <button type="submit" id="submitSelection"
+                                    class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
+                                    Save
+                                    <i class="fa-save fa-solid"></i>
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                </form>
+                    </form>
+                @endcan
+
 
 
 
@@ -243,7 +246,7 @@
                 event.preventDefault();
 
                 const selectedAirlines = $('#airline-select')
-            .val(); // Get selected airline IDs as an array--}}
+                    .val(); // Get selected airline IDs as an array--}}
                 const selectedAirports = $('#airport-select').val();
 
                 if (!selectedAirlines || selectedAirlines.length === 0 || !selectedAirports ||
@@ -460,7 +463,7 @@
                     airlineDropdown.empty(); // Clear old options
                     airlineDropdown.append(
                         '<option value="select-all" class="airline-option">Select All</option>'
-                        ); // Add "Select All"
+                    ); // Add "Select All"
 
                     if (response.airlines && response.airlines.length > 0) {
                         // console.log('Populating airline dropdown.');

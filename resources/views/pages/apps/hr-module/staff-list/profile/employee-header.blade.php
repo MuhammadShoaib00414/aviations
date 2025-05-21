@@ -173,8 +173,7 @@
                             <img id="blah" width="100" class="uploadBtn h-150px w-150px bg-transparent"
                                 onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
                                 data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                                data-bs-title="Click here to upload image"
-                                src='{{$profileImage}}' />
+                                data-bs-title="Click here to upload image" src='{{ $profileImage }}' />
                             <input type="file" name="profile" id="fileInput" style="display: none;" />
                             <button type="button" id="delImage" class="deleteBtn rounded mt-2"
                                 data-user-id="{{ $userDetail->user_id }}">
@@ -279,8 +278,10 @@
                             @php
                                 $positions = null;
                                 if ($employeesReportingTo) {
-                                    $positions = DB::table('positions')->where('id', $employeesReportingTo->designation_id)
-                                    ->select('name')->first();
+                                    $positions = DB::table('positions')
+                                        ->where('id', $employeesReportingTo->designation_id)
+                                        ->select('name')
+                                        ->first();
                                 }
                             @endphp
                             {{ $positions->name ?? 'N/A' }}
@@ -294,15 +295,16 @@
 
                             @php
                                 if ($employeesReportingTo) {
-//                                    $airports = DB::table('users')
-//                                        ->where('id', $employeesReportingTo->user_id)
-//                                        ->first();
+                                    //                                    $airports = DB::table('users')
+                                    //                                        ->where('id', $employeesReportingTo->user_id)
+                                    //                                        ->first();
 
-                                      $airport_name = DB::table('airports')->where('id', $employeesReportingTo->airport_id)
-                                        ->select('iata_code')->first();
+                                    $airport_name = DB::table('airports')
+                                        ->where('id', $employeesReportingTo->airport_id)
+                                        ->select('iata_code')
+                                        ->first();
 
                                     if ($airport_name) {
-
                                         if ($airport_name) {
                                             echo '<span class="badge text-muted">' .
                                                 $airport_name->iata_code .
@@ -330,14 +332,16 @@
 
 
     <ul class="nav nav-tabs nav-line-tabs ps-3" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
-                data-bs-toggle="tab" href="#general-info" role="tab">
-                {{ __('General Info') }}
-            </a>
-        </li>
+        @can('Staff Profile General Info')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                    data-bs-toggle="tab" href="#general-info" role="tab">
+                    {{ __('General Info') }}
+                </a>
+            </li>
+        @endcan
 
-        @can('Staff List Read & Sign')
+        @can('Staff Profile Read & Sign')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#read-sign" role="tab" id="readSignTab">
@@ -346,7 +350,7 @@
             </li>
         @endcan
 
-        @can('Staff List Service')
+        @can('Staff Profile Service')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#services" role="tab" id="serviceTab">
@@ -355,7 +359,7 @@
             </li>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#license-approvals" role="tab" id="licenseApprovalTab">
@@ -364,7 +368,7 @@
             </li>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#modules-permissions" role="tab" id="modulePermissionTab">
@@ -372,8 +376,7 @@
                 </a>
             </li>
         @endcan
-
-        @can('Staff List Rosters / Hours')
+        @can('Staff Profile Rosters / Hours')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#rosters-hours" role="tab">
@@ -381,57 +384,64 @@
                 </a>
             </li>
         @endcan
-        
+        @can('Staff Profile Permission')
             <li class="nav-item-inner px-0" role="presentation">
-                <a id="PermissionTabBtn" class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                <a id="PermissionTabBtn"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#permission" role="tab">
                     {{ __('Permissions') }}
                 </a>
             </li>
-        
+        @endcan
     </ul>
 
     <!-- Tab Content -->
     <div class="tab-content mt-3">
-        <div class="tab-pane fade show active" id="general-info" role="tabpanel">
-            @include('pages.apps.hr-module.staff-list.edit')
-        </div>
+        @can('Staff Profile General Info')
+            <div class="tab-pane fade show active" id="general-info" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.edit')
+            </div>
+        @endcan
 
-        @can('Staff List Read & Sign')
+
+        @can('Staff Profile Read & Sign')
             <div class="tab-pane fade" id="read-sign" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-redesign')
             </div>
         @endcan
 
-        @can('Staff List Service')
+        @can('Staff Profile Service')
             <div class="tab-pane fade" id="services" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-services')
             </div>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <div class="tab-pane fade" id="license-approvals" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-license-approval')
 
             </div>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.module-permissions')
             </div>
         @endcan
 
-        @can('Staff List Rosters / Hours')
+        @can('Staff Profile Rosters / Hours')
             <div class="tab-pane fade" id="rosters-hours" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-roster-hours')
             </div>
         @endcan
-        
+
+        @can('Staff Profile Permission')
             <div class="tab-pane fade" id="permission" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-permission')
             </div>
-        
+        @endcan
+
+
     </div>
 </div>
 
@@ -492,32 +502,30 @@
     </div>
 </div>
 @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait a bit to make sure everything is fully rendered
+            setTimeout(function() {
+                let hash = window.location.hash;
+                console.log("Hash detected:", hash);
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Wait a bit to make sure everything is fully rendered
-        setTimeout(function () {
-            let hash = window.location.hash;
-            console.log("Hash detected:", hash);
-
-            if (hash) {
-                let tabLink = document.querySelector(`a[href="${hash}"]`);
-                if (tabLink) {
-                    console.log("Tab link found:", tabLink);
-                    tabLink.click(); // 👈 trigger tab with a click
-                    console.log("Tab clicked.");
-                } else {
-                    console.log("Tab link not found for:", hash);
+                if (hash) {
+                    let tabLink = document.querySelector(`a[href="${hash}"]`);
+                    if (tabLink) {
+                        console.log("Tab link found:", tabLink);
+                        tabLink.click(); // 👈 trigger tab with a click
+                        console.log("Tab clicked.");
+                    } else {
+                        console.log("Tab link not found for:", hash);
+                    }
                 }
-            }
-        }, 10000); // 13 seconds delay to ensure everything is loaded
-    });
-</script>
+            }, 10000); // 13 seconds delay to ensure everything is loaded
+        });
+    </script>
 
 
 
     <script>
-
         $(document).ready(function() {
             $(document).on('click', '#delImage', function(e) {
                 e.preventDefault(); // Prevent default form submission or behavior

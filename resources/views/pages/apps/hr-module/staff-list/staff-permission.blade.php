@@ -41,17 +41,19 @@
 <div id="flash-message-container">
     {!! Flasher::render() !!}
 </div>
-<div class="d-flex justify-content-end">
-    <div class="form-check form-switch d-flex align-items-center w-225px">
-        <label class="form-check-label fw-medium w-100 mb-0" for="PermissionEditEnabledBtn">
-            Edit Permissions
-        </label>
-        <input class="form-check-input" type="checkbox" id="PermissionEditEnabledBtn">
+@can('Staff Profile Permission Edit')
+    <div class="d-flex justify-content-end">
+        <div class="form-check form-switch d-flex align-items-center w-225px">
+            <label class="form-check-label fw-medium w-100 mb-0" for="PermissionEditEnabledBtn">
+                Edit Permissions
+            </label>
+            <input class="form-check-input" type="checkbox" id="PermissionEditEnabledBtn">
+        </div>
+        <button id="PermissionEditBtn" type="button"
+            class="submitButton d-none submitButton-green py-2 h-25px w-50px save-btn" data-id="{{ $employee->id }}"
+            data-role-id="{{ $role->id }}">Save</button>
     </div>
-    <button id="PermissionEditBtn" type="button"
-        class="submitButton d-none submitButton-green py-2 h-25px w-50px save-btn" data-id="{{ $employee->id }}"
-        data-role-id="{{ $role->id }}">Save</button>
-</div>
+@endcan
 <div class="data-table table-responsive">
     <table class="table tableStandard table-striped table-sm mb-0" id="StaffProfilePermissionTable">
         <thead style="background: #2e4362 !important">
@@ -208,7 +210,7 @@
                                 <th>Sub Modules</th>
                                 <th>Links</th>
                                 <th>Sub Links</th>
-                                <th colspan="4">Permission</th>
+                                <th colspan="5">Permission</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -326,6 +328,18 @@
                             ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Delete').permission_id) ? 'checked' : ''}>
                         <label class="form-check-label"
                             for="d-permission-${subLink1.children.find(p => p.name === 'Delete').permission_id}">Delete</label>
+                        ` : ''}
+                    </td>
+
+                    <td style="border: 1px solid lightgray !important;width:10%">
+                        ${subLink1.children?.find(p => p.name === 'Export') ? `
+                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
+                            name="permissions[]" type="checkbox"
+                            value="${subLink1.children.find(p => p.name === 'Export').permission_id}"
+                            id="d-permission-${subLink1.children.find(p => p.name === 'Export').permission_id}"
+                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Export').permission_id) ? 'checked' : ''}>
+                        <label class="form-check-label"
+                            for="d-permission-${subLink1.children.find(p => p.name === 'Export').permission_id}">Export</label>
                         ` : ''}
                     </td>
                     `;

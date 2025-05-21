@@ -23,11 +23,14 @@
     </div>
     <div class="row ">
         <div class="col">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                data-bs-target="#addlicense">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New
-            </button>
+            @can('Licenses & Approvals Create')
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                    data-bs-target="#addlicense">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New
+                </button>
+            @endcan
+
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -112,10 +115,14 @@
                             {{ $license->created_at ? $license->created_at->format('d M y H:i') : '-' }}</td>
                         <td>
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
-                                    data-bs-target="#editlicense" data-id="{{ $license->id }}">Edit</button>
-                                <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
-                                    data-bs-target="#deletelicense" data-id="{{ $license->id }}">Delete</button>
+                                @can('Licenses & Approvals Edit')
+                                    <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
+                                        data-bs-target="#editlicense" data-id="{{ $license->id }}">Edit</button>
+                                @endcan
+                                @can('Licenses & Approvals Delete')
+                                    <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
+                                        data-bs-target="#deletelicense" data-id="{{ $license->id }}">Delete</button>
+                                @endcan
                             </div>
                         </td>
                     </tr>
@@ -367,8 +374,8 @@
                     </div>
                     <div class="modal-footer">
                         <button type="submit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px">Save Changes<i
-                                class="fa-save fa-solid"></i></button>
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px">Save
+                            Changes<i class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>
@@ -500,7 +507,8 @@
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Licenses & Approvals",
-                            filename: 'Licenses & Approvals_' + new Date().toISOString().slice(0,
+                            filename: 'Licenses & Approvals_' + new Date().toISOString().slice(
+                                0,
                                 10),
                             exportOptions: {
                                 columns: ':visible'
