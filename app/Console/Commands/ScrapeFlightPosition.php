@@ -126,16 +126,16 @@ class ScrapeFlightPosition extends Command
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
-            // ->whereTime('scheduled_departure_time', '<', $now->toTimeString())
-            // ->whereTime('scheduled_arrival_time', '<', $now->toTimeString())
+            ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
+            ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
             ->whereNotNull('aircraft_id')
             ->where('aircraft_id', '!=', 0)
             ->select('id as flight_id', 'aircraft_id')
-            // ->limit(3)
+            // ->limit(1)
             ->get();
 
+           
         Log::info("Flights count: " . count($flights));
-        // dd(count($flights));
         foreach ($flights as $flight) {
             // Look up aircraft_id in the aircraft table to get name
             $aircraft = DB::table('aircraft')
