@@ -29,9 +29,9 @@ class ApiTestingController extends Controller
         // }
         // die();
 
-        // $new_message = \App\Models\Admin\IMAPMsgs::where('id',10807)->first();
-        // createFlightSchedule($new_message);
-        
+        $new_message = \App\Models\Admin\IMAPMsgs::where('id',39124)->first();
+        createFlightSchedule($new_message);
+        die();
 
         $message_body = "MVT
 VY1817/20.ECNLX.BCN
