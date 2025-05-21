@@ -57,13 +57,13 @@
         </div>--}}
 
 
-        {{-- @php
+        @php
         $module = \App\Models\Module::where('name','Admin')->with(['childModules.permission'])->first();
         $user = auth()->user();
         $hasPermission = $user->hasPermissionTo($module->name) ||
         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
         if($hasPermission){
-        @endphp --}}
+        @endphp
         @php
     $isActive = (
         request()->routeIs('admin.*') ||
@@ -652,9 +652,9 @@
         @endphp -->
     </div>
 </div>
- {{-- @php
+@php
  }
-@endphp --}}
+@endphp
 
 @php
 $module = \App\Models\Module::where('name', 'Finance')->with(['childModules.permission'])->first();
