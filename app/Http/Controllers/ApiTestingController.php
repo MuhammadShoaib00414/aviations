@@ -34,11 +34,9 @@ class ApiTestingController extends Controller
         
 
         $message_body = "MVT
-VN036/18.VNA870.MUC
-AD1107/1124 EA2313 SGN
-DLAM/0017
-PX69
-SI RAMP CONGESTION";
+VY1817/20.ECNLX.BCN
+AA2047/2051
+SI";
         $message_id = 1;
         $message_source = "Test";
         if($message_body) {
@@ -76,6 +74,7 @@ SI RAMP CONGESTION";
     public function flightAware($flightId)
     {
         updateFlightData12AM();
+        die();
         updateFlightByFlightAwareJob($flightId);
     }
 

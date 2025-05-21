@@ -18,35 +18,17 @@ class CheckEmails extends Command
 
     public function handle()
     {
-        $this->info("Starting email check...");
-        Log::info("Starting email check...");
-
+        
         $client = Client::account('ionos');
-        $this->info("Connecting to IONOS...");
-        Log::info("Connecting to IONOS...");
         $client->connect();
-        $this->info("Connected!");
-        Log::info("Connected!");
-
+        
         $folder = $client->getFolder('INBOX');
-        $this->info("Accessed INBOX folder.");
-        Log::info("Accessed INBOX folder.");
-
-        $this->info("Searching for unseen messages...");
-        Log::info("Searching for unseen messages...");
         $messages = $folder->query()->unseen()->limit(10)->get(); // optional: limit for safer testing
 
-        $this->info("Found " . $messages->count() . " unseen messages.");
-        Log::info("Found " . $messages->count() . " unseen messages.");
-
         foreach ($messages as $index => $message) {
-            $this->info("Processing message #" . ($index + 1));
-            Log::info("Processing message #" . ($index + 1));
             $body = $message->getTextBody();
 
             if (!$body) {
-                $this->warn("No text body found in message.");
-                Log::info("No text body found in message.");
                 continue;
             }
             // $lines = explode("\n", trim($body));
@@ -58,9 +40,7 @@ class CheckEmails extends Command
 
             foreach ($message->getAttachments() as $attachment) {
                 $filename = uniqid() . '_' . $attachment->getName();
-                $this->info("Found attachment: $filename");
-                Log::info("Found attachment: $filename");
-
+                
                 if (str_ends_with($filename, '.pdf')) {
                     $saveDir = public_path('uploads/attach-license-document');
             
@@ -73,18 +53,11 @@ class CheckEmails extends Command
                     $attachment->save($saveDir, $filename);
             
                     $fullPath = $saveDir . DIRECTORY_SEPARATOR . $filename;
-                    $this->info("PDF saved to: " . $fullPath);
-                    Log::info("PDF saved to: " . $fullPath);
-            
+                
                     // ✅ Optional: read or parse the file
                     if (file_exists($fullPath)) {
                         $content = file_get_contents($fullPath);
                         // Process PDF content here
-                        $this->info("PDF content loaded successfully.");
-                        Log::info("PDF content loaded successfully.");
-                    } else {
-                        $this->error("Failed to read saved PDF at: " . $fullPath);
-                        Log::info("Failed to read saved PDF at: " . $fullPath);
                     }
                 // if (str_ends_with($filename, '.pdf')) {
                 //     $filePath = public_path('uploads/attach-license-document');
@@ -200,18 +173,14 @@ class CheckEmails extends Command
                             ]
                         );
 
-                        $this->info("License ID: {$license->id}");
-                        Log::info("License ID: {$license->id}");
-
+                      
                         // 2. Find matching user
                         $user = Employee::where('name', $name)
                             ->where('dob', $dob)
                             ->first();
 
                         if ($user) {
-                            $this->info("User found: {$user->name} (ID: {$user->id})");
-                            Log::info("User found: {$user->name} (ID: {$user->id})");
-
+                            
                             $alreadyAttached = AttachLicense::where('employee_id', $user->id)
                                 ->where('license_id', $license->id)
                                 ->exists();
@@ -226,8 +195,6 @@ class CheckEmails extends Command
                                     // add more fields if needed like issue_date, expiry_date, etc.
                                 ]);
 
-                                $this->info("License attached to user.");
-                                Log::info("License attached to user.");
                             } else {
                                 $this->info("License already attached to user.");
                             }
@@ -257,6 +224,6 @@ class CheckEmails extends Command
             }
         }
 
-        $this->info("Email check completed.");
+        // $this->info("Email check completed.");
     }
 }
