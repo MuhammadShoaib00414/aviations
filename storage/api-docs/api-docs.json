@@ -151,17 +151,6 @@
                                         "type": "string",
                                         "format": "date",
                                         "example": "2025-05-15"
-                                    },
-                                    "type": {
-                                        "description": "Filter flights by type",
-                                        "type": "string",
-                                        "enum": [
-                                            "all",
-                                            "arrival",
-                                            "departure",
-                                            "cancelled"
-                                        ],
-                                        "example": "all"
                                     }
                                 },
                                 "type": "object"
