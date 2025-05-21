@@ -67,13 +67,17 @@
     </div>
 
     <div class="row mt-2">
-        <div class="add-button col mt-2 text-md-start">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                data-bs-target="#addNewAnnouncement">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New Announcement
-            </button>
-        </div>
+
+        @can('General Announcement Create')
+            <div class="add-button col mt-2 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                    data-bs-target="#addNewAnnouncement">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Announcement
+                </button>
+            </div>
+        @endcan
+
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"

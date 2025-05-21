@@ -429,6 +429,14 @@
             @php
                 }
                 @endphp
+
+                @php
+                $module = \App\Models\Module::where('name','General Announcement')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
                 <div class="menu-item pt-1">
                     <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.announcement.index') ? 'active' : '' }}"
                         href="{{ url('announcement') }}" target="_blank">
@@ -438,7 +446,9 @@
                      <span class="menu-title">General Announcement</span>
                      </a>
                      </div>
-
+                @php
+                    }
+                @endphp
             <div class="menu-item pt-1">
              @php
                  $module = \App\Models\Module::where('name','Library')->with(['childModules.permission'])->first();
