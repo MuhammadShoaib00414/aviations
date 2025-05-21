@@ -159,12 +159,12 @@ class ScrapFlightPositionJob implements ShouldQueue
             foreach ($data[0] as $row) {
                 FlightPosition::updateOrCreate(
                     [
-                        'flight_id' => $this->flightId
-                       // 'hex_id' => $row['hex_id']
+                        'flight_id' => $this->flightId,
+                        'hex_id' => $row['hex_id'],
                     ],
                     [
                         'callsign' => $row['callsign'],
-                        'hex_id' => $row['hex_id'],
+                        // 'hex_id' => $row['hex_id'],
                         'registration' => $row['registration'],
                         'type' => $row['type'],
                         'squawk' => $row['squawk'],

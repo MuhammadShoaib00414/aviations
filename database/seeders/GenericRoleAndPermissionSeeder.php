@@ -187,7 +187,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Create',
                         'View',
                     ],
-                    'Show Flight'=>[
+                    'Show Flight' => [
                         'View',
                         'Delete'
                     ],
@@ -290,6 +290,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
                     ],
                 ],
+                'General Announcement' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
                 'Library' => [
                     'Library List' => [
                         'View',
@@ -316,7 +322,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Library Airline' => [
                         'View',
                     ],
-                    'Library Gsrm'=>[
+                    'Library Gsrm' => [
                         'View'
                     ]
                 ],
@@ -570,7 +576,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ],
                     'Flights' => [
-                        'View'
+                        'View',
                     ],
                     'Settings' => [
                         'View'
@@ -612,13 +618,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
-                    'Department Organization' =>[
+                    'Department Organization' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ],
-                    'Department Position' =>[
+                    'Department Position' => [
                         'Create',
                         'View',
                         'Edit',
@@ -853,7 +859,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'Edit',
                             'Delete',
                         ],
-                        'Single Flight Detail Delete'=>[
+                        'Single Flight Detail Delete' => [
                             'Delete'
                         ],
 
@@ -1123,5 +1129,4 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
         iteratePermissions($permission_arrays);
     }
-
 }

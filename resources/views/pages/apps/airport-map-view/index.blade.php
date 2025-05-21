@@ -1205,6 +1205,10 @@
                 <div class="d-flex align-items-center fs-3">
                     <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-3">
                     <div class="text-center mt-2">
+                        <a href="javascript:void(0)"
+                            class="airport-link text-black {{ !request()->has('airport_id') || request()->airport_id == 2738 ? 'fw-bold text-primary' : '' }}"
+                            data-airport-id="2738">ALL</a>
+                        @if(count($airports) > 0) | @endif
                         @foreach($airports as $airport)
                             <a href="javascript:void(0)"
                                 class="airport-link text-black {{ request()->airport_id == $airport->id ? 'fw-bold text-primary' : '' }}"
@@ -1290,6 +1294,9 @@
                 <div class="d-flex align-items-center fs-3">
                     <img src="{{ asset('storage/turnIcon/depPic.png') }}" height="30px" class="pe-3">
                     <div class="text-center mt-2">
+                        <a href="javascript:void(0)"
+                            class="airport-link text-black {{ !request()->has('airport_id') || request()->airport_id == 2738 ? 'fw-bold text-primary' : '' }}"
+                            data-airport-id="2738">ALL</a>
                         @foreach($airports as $airport)
                             <a href="javascript:void(0)"
                                 class="airport-link text-black {{ request()->airport_id == $airport->id ? 'fw-bold text-primary' : '' }}"
@@ -1751,7 +1758,7 @@
                 var date = $("#input_date").val();
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
-                console.log(airport_id);
+                console.log('airport_id',airport_id);
                 // If no airport_id is set, default to FRA (2738)
                 if (!airport_id) {
                     airport_id = '2738';
@@ -1885,17 +1892,17 @@
     @endpush
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Center coordinates for Gulf of Saint Lawrence region
-            var centerLat = 48.3;
-            var centerLng = -60.5;
+            // Center coordinates for Germany (Berlin)
+            var centerLat = 51.351;
+            var centerLng = 10.454;
             
-            // Initialize map centered on Gulf of Saint Lawrence
+            // Initialize map centered on Germany
             var map = L.map('map', {
                 attributionControl: false // We'll add our own attribution control
             }).setView([centerLat, centerLng], 6);
             
             // Add OSMap branding and attribution
-            var attribution = L.control.attribution({position: 'topright'});
+            var attribution = L.control.attribution({position: 'bottomright'});
             attribution.addTo(map);
             attribution.setPrefix('');
             attribution.addAttribution('<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
@@ -1907,12 +1914,18 @@
                 div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
                 return div;
             };
-            osMapTitle.addTo(map);
+            // osMapTitle.addTo(map);
             
-            // Use OpenStreetMap with light styling
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 18,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            // Use OpenStreetMap with light styling (English is default for OSM tiles)
+            // L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            //     maxZoom: 19,
+            //     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            // }).addTo(map);
+
+
+             L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://carto.com/attributions">CARTO</a> | &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
             
             // Add zoom controls
@@ -1923,23 +1936,25 @@
             var customZoomControl = L.control({position: 'topleft'});
             customZoomControl.onAdd = function(map) {
                 var div = L.DomUtil.create('div', 'custom-zoom-control');
-                div.innerHTML = '<div class="zoom-button" title="Zoom">' +
-                                '<button class="zoom-btn" id="zoom-btn">+</button>' +
-                                '</div>';
-                
-                // Add event listener after the control is added to the map
+                div.innerHTML = `
+                    <div class="zoom-button" title="Zoom In">
+                        <button class="zoom-btn" id="zoom-in-btn">+</button>
+                    </div>
+                    <div class="zoom-button" title="Zoom Out">
+                        <button class="zoom-btn" id="zoom-out-btn">-</button>
+                    </div>
+                `;
                 setTimeout(function() {
-                    document.getElementById('zoom-btn').addEventListener('click', function() {
+                    document.getElementById('zoom-in-btn').addEventListener('click', function() {
                         map.setZoom(map.getZoom() + 1);
                     });
+                    document.getElementById('zoom-out-btn').addEventListener('click', function() {
+                        map.setZoom(map.getZoom() - 1);
+                    });
                 }, 100);
-                
                 return div;
             };
             customZoomControl.addTo(map);
-            
-            // Search control
-            // var searchControl = L.control({position: 'topleft'});
             
             // Create aircraft icon function
             function createAircraftIcon(color) {
@@ -1971,45 +1986,42 @@
                         case 1: icon = blueIcon; break;
                         default: icon = cyanIcon;
                     }
-                    
+                    // Format timestamp (created_at)
+                    var timestamp = point.created_at ? moment(point.created_at).utc().format('YYYY-MM-DD HH:mm:ss [UTC]') : 'N/A';
                     // Create aircraft marker with rotation
                     var marker = L.marker([point.lat, point.long], { 
                         icon: icon,
                         rotationAngle: Math.floor(Math.random() * 360) // Random rotation for demo
                     }).addTo(map);
-                    
                     // Popup content
                     var popupContent = `
-                        <div style="background: rgba(33, 33, 33, 0.9); color: white; padding: 8px; border-radius: 4px; min-width: 120px; font-size: 12px;">
-                            <div>Flight Info: ${point.flight_info || 'N/A'}</div>
-                            <div>Reg: ${point.registration || 'N/A'}</div>
-                            <div>Type code: ${point.type || 'N/A'}</div>
-                            <div>Flight Number: ${point.flight_number_id || 'N/A'}</div>
-                            <div>Altitude: ${point.altitude || 'N/A'} ft</div>
-                            <div>Speed: ${point.speed || 'N/A'} kt</div>
-                            <div>Source: ${point.source || 'ADS-B'}</div>
-                            <div>RSSI: ${point.rssi || 'N/A'} dBFS</div>
+                        <div style="background: #fff; color: #111; padding: 10px; border-radius: 6px; min-width: 150px; font-size: 13px; border: 1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                          
+                            <div><b>Flight Info:</b> ${point.flight_info || 'N/A'}</div>
+                            <div><b>Reg:</b> ${point.registration || 'N/A'}</div>
+                            <div><b>Type code:</b> ${point.type || 'N/A'}</div>
+                            <div><b>Altitude:</b> ${point.altitude || 'N/A'} ft</div>
+                            <div><b>Speed:</b> ${point.speed || 'N/A'} kt</div>
+                            <div><b>Source:</b> ${point.source || 'ADS-B'}</div>
+                            <div><b>RSSI:</b> ${point.rssi || 'N/A'} dBFS</div>
+                            <div><b>Timestamp:</b> ${point.last_updated_date || 'N/A'}</div>
                         </div>
                     `;
-                    
                     var popup = L.popup({
                         closeButton: false,
                         autoClose: false,
                         className: 'aircraft-popup'
                     }).setContent(popupContent);
-                    
                     // Show popup on hover
                     marker.on('mouseover', function(e) {
                         this.bindPopup(popup).openPopup();
                     });
-                    
                     // Hide popup on mouseout
                     marker.on('mouseout', function(e) {
                         this.closePopup();
                     });
                 }
             });
-            
             // Add CSS for aircraft icons and popups
             var style = document.createElement('style');
             style.textContent = `
@@ -2050,6 +2062,8 @@
                     height: 30px;
                     text-align: center;
                     line-height: 30px;
+                     position: relative;
+                      margin: 10px;
                 }
                 .zoom-btn {
                     background: none;
@@ -2062,6 +2076,7 @@
                     height: 100%;
                     outline: none;
                 }
+                    
                 .zoom-btn:hover {
                     background-color: #f4f4f4;
                 }
