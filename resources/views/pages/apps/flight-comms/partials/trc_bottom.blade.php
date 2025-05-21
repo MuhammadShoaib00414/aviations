@@ -426,12 +426,12 @@
                                         @if ($total_value_inf > 0)
                                             + {{ $total_value_inf }} INF
                                         @else
-                                            + 0 INF
+
                                         @endif
                                         @if ($total_value_jmp > 0)
                                             + {{ $total_value_jmp }} JMP
                                         @else
-                                            + 0 JMP
+
                                         @endif
                                     @endif
                                 @endif
