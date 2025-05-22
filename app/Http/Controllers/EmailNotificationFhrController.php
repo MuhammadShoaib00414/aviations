@@ -86,8 +86,14 @@ class EmailNotificationFhrController extends Controller
                         ->where('airline_id', $row->airline_id)
                         ->first()->id;
                     $buttons = '';
-                    $buttons .= '<button type="button" class="editBtn w-45px rounded-start" data-id="' . $firstId . '">Edit</button>';
-                    $buttons .= '<button type="button" class="deleteBtn w-45px rounded-end" data-id="' . $firstId . '">Delete</button>';
+                    if(auth()->user()->can('FHR Edit')){
+
+                        $buttons .= '<button type="button" class="editBtn w-45px rounded-start" data-id="' . $firstId . '">Edit</button>';
+                    }
+                    if(auth()->user()->can('FHR Delete')){
+
+                        $buttons .= '<button type="button" class="deleteBtn w-45px rounded-end" data-id="' . $firstId . '">Delete</button>';
+                    }
                     return '<div class="btn-group btn-group-sx" role="group">' . $buttons . '</div>';
                 })
                 ->rawColumns(['airline_logo', 'emails', 'disabled_icon', 'actions'])

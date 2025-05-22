@@ -440,38 +440,88 @@ class UserManagementController extends Controller
         ]);
     }
 
+    // public function updateUserPermission(Request $request, $id)
+    // {
+    //     $employee = Employee::findOrFail($id);
+    //     $currentRole = Role::find($request->RoleID);
+    //     $dynamicRoleName = $currentRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+    //     $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+
+    //     if (!$currentRole) {
+    //         Flasher::addError('User has no role assigned.');
+    //         return response()->json(['success' => false, 'flash' => true]);
+    //     }
+
+    //     $permissions = $request->input('permissions', []);
+
+
+    //     $validPermissions = array_filter($permissions, function ($permission) {
+    //         return is_numeric($permission) && Permission::find($permission);
+    //     });
+
+
+    //     $newRole->syncPermissions($validPermissions);
+    //     $user = $employee->user;
+    //     $user->type = $currentRole->name;
+    //     $user->syncRoles([$newRole->name]);
+    //     $user->save();
+    //     Flasher::addSuccess('Permissions updated successfully.');
+    //     return response()->json([
+    //         'success' => true,
+    //         'flasher' => Flasher::render(),
+    //         'role' => $currentRole->name,
+    //         'permissions' => $validPermissions,
+    //     ]);
+    // }
+
     public function updateUserPermission(Request $request, $id)
     {
-        $employee = Employee::findOrFail($id);
-        $currentRole = Role::find($request->RoleID);
-        $dynamicRoleName = $currentRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
-        $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+        // Start transaction for atomic operations
+        DB::beginTransaction();
 
-        if (!$currentRole) {
-            Flasher::addError('User has no role assigned.');
-            return response()->json(['success' => false, 'flash' => true]);
+        try {
+            $employee = Employee::with('user')->findOrFail($id);
+            $currentRole = Role::findOrFail($request->RoleID);
+
+            // Check if user exists
+            if (!$employee->user) {
+                throw new \Exception("User not found for this employee");
+            }
+
+            $dynamicRoleName = $currentRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+
+            // More efficient role handling
+            $newRole = Role::firstOrCreate(
+                ['name' => $dynamicRoleName],
+            );
+
+            $permissionIds = $request->input('permissions', []);
+
+            // Validate all permissions in single query
+           $validPermissions = Permission::whereIn('id', $permissionIds)->get();
+
+            // Sync permissions
+            $newRole->syncPermissions($validPermissions);
+
+            // Update user
+            $employee->user->type = $currentRole->name;
+            $employee->user->syncRoles([$newRole->name]);
+            $employee->user->save();
+
+            DB::commit();
+
+            Flasher::addSuccess('Permissions updated successfully.');
+            return response()->json([
+                'success' => true,
+                'flasher' => Flasher::render(),
+                'role' => $currentRole->name,
+                'permissions' => $validPermissions,
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Flasher::addError('Error updating permissions: ' . $e->getMessage());
+            return response()->json(['success' => false, 'flash' => Flasher::render()]);
         }
-
-        $permissions = $request->input('permissions', []);
-
-
-        $validPermissions = array_filter($permissions, function ($permission) {
-            return is_numeric($permission) && Permission::find($permission);
-        });
-
-
-        $newRole->syncPermissions($validPermissions);
-        $user = $employee->user;
-        $user->type = $currentRole->name;
-        $user->syncRoles([$newRole->name]);
-        $user->save();
-        Flasher::addSuccess('Permissions updated successfully.');
-        return response()->json([
-            'success' => true,
-            'flasher' => Flasher::render(),
-            'role' => $currentRole->name,
-            'permissions' => $validPermissions,
-        ]);
     }
 
     public function handleUserAction(Request $request, $id)

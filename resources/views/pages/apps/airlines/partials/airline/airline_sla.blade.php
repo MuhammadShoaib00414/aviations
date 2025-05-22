@@ -52,15 +52,15 @@
 
 @if ($mode === 'edit')
     <div class="row justify-content-between">
-        @can('Airline Detail SLA Create')
-            <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+        <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+                @can('Airline Detail SLA Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 text-nowrap fw-medium mt-md-1 mt-2"
                     id="addServicesToAirport">
                     <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Services To All Airports
                 </button>
+                @endcan
             </div>
-        @endcan
 
         @can('SLA Settings Create')
             <div class="col-2">
@@ -342,7 +342,7 @@
                                                 for="arrival_service_no">No</label>
                                         </div>
                                     </div>
-                                    @can('SLA Settings')
+                                    @can('SLA Settings Create')
                                         <div class="col d-flex justify-content-end">
                                             <button class="submitButton submitButton-info serviceSetting arrival"
                                                 type="button">Setting
@@ -485,7 +485,7 @@
                                                 for="departure_service_n">No</label>
                                         </div>
                                     </div>
-                                    @can('SLA Settings')
+                                    @can('SLA Settings Create')
                                         <div class="col d-flex justify-content-end">
                                         <button class="submitButton submitButton-info serviceSetting departure"
                                             type="button">Setting
@@ -630,7 +630,7 @@
                                                 for="turnaround_service_n">No</label>
                                         </div>
                                     </div>
-                                    @can('SLA Settings')
+                                    @can('SLA Settings Create')
                                         <div class="col d-flex justify-content-end">
                                         <button class="submitButton submitButton-info serviceSetting  turnaround"
                                             type="button">Setting
