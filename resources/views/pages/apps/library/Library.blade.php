@@ -66,7 +66,7 @@
             </li>
         @endcan
         @can('Library Airline View')
-            <li class="nav-item-inner" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                     role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
                     Airline
@@ -85,12 +85,12 @@
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                                 data-target="#addaircraft">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                                Add Library
+                                Add Document
                             </button></a>
                     @endcan
                     @can('Folder Structure View')
                         <a href="{{ url('/fold-structure') }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-toggle="modal"
                                 data-target="">
                                 Folder Structure
                             </button></a>
@@ -98,14 +98,14 @@
 
                     @can('Read & Sign View')
                         <a href="{{ url('/Read&Sign') }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-toggle="modal"
                                 data-target="">
                                 Read & Sign
                             </button></a>
                     @endcan
 
                     @can('Folder Structure Create')
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-bs-toggle="modal"
                             data-bs-target="#Create-Folder">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                             Create Folder
@@ -126,7 +126,7 @@
 
                     @foreach ($folders as $folder)
                         @if ($folder->parent_id === null)
-                            <li class="nav-item-inner" role="presentation">
+                            <li class="nav-item-inner ms-2" role="presentation">
                                 <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
                                     role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
                                     {{ $folder->name }}
@@ -223,17 +223,17 @@
                                     <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                                 </tr>
                                 <tr>
-                                    <th class="px-5">Datetime
+                                    <th class="px-5">User
+                                    </th>
+                                    <th class="px-5">Time
                                     </th>
                                     <th class="px-5">User
                                     </th>
-                                    <th class="px-5">Datetime
+                                    <th class="px-5">Time
                                     </th>
                                     <th class="px-5">User
                                     </th>
-                                    <th class="px-5">Datetime
-                                    </th>
-                                    <th class="px-5">User
+                                    <th class="px-5">Time
                                     </th>
                                 </tr>
                             </thead>
@@ -310,11 +310,11 @@
 
                     <div class="row">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
                                     data-control="select2">
-                                    <option value="">Select a parent directory</option>
+                                    <option value="">Select a parent folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
@@ -652,7 +652,7 @@
                         {
                             data: 'name',
                             name: 'name',
-                            class: 'text-nowrap'
+                            class: 'text-wrap'
                         },
                         {
                             data: 'abbr',
@@ -701,6 +701,11 @@
                             class: 'text-nowrap'
                         },
                         {
+                            data: 'created_by_user',
+                            name: 'created_by_user',
+                            class: 'text-nowrap',
+                        },
+                        {
                             data: 'created_at',
                             name: 'created_at',
                             class: 'text-nowrap',
@@ -710,8 +715,8 @@
                             }
                         },
                         {
-                            data: 'created_by_user',
-                            name: 'created_by_user',
+                            data: 'uploaded_by_user',
+                            name: 'uploaded_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -724,8 +729,8 @@
                             }
                         },
                         {
-                            data: 'uploaded_by_user',
-                            name: 'uploaded_by_user',
+                            data: 'updated_by_user',
+                            name: 'updated_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -736,11 +741,6 @@
                                 return row.updated_by_user !== null ? data :
                                     ''; // Ensures updated_at shows up only if updated_by_user exists
                             }
-                        },
-                        {
-                            data: 'updated_by_user',
-                            name: 'updated_by_user',
-                            class: 'text-nowrap',
                         },
 
                         {
@@ -761,7 +761,7 @@
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<a href="javascript:void(0)" data-name="' + row.name +
+                                            '<a href="javascript:void(0)" data-name="' + row.raw_name  +
                                             '"  data-url="' + viewUrl +
                                             '"  class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
                                             '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
@@ -786,6 +786,7 @@
                             searchable: false
                         },
                     ],
+
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
                         var api = this.api();
@@ -794,18 +795,7 @@
                         }).nodes().each(function(cell, i) {
                             cell.innerHTML = i + 1;
                         });
-                    },
-                    columnDefs: [{
-                            targets: [0],
-                            width: "5%"
-                        },
-                        {
-                            targets: [1],
-                            width: "5%"
-                        },
-                    ],
-
-
+                    }
 
                 });
                 // Export to CSV

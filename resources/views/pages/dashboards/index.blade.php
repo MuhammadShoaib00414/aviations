@@ -26,6 +26,58 @@
         .d-contents {
             display: contents;
         }
+
+        .news-ticker-container {
+            position: relative;
+            min-height: 45px;
+            overflow: hidden;
+            background-color: #ffb007;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #212529;
+        }
+
+        .news-ticker-item {
+            position: absolute;
+            opacity: 0;
+            transform: translateY(-100%);
+            text-align: center;
+        }
+
+        .news-ticker-item.animate-in {
+            animation: slideInFromTop 1s forwards;
+        }
+
+        .news-ticker-item.animate-out {
+            animation: slideOutToBottom 1s forwards;
+        }
+
+        @keyframes slideInFromTop {
+            0% {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideOutToBottom {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+        }
+    </style>
     </style>
     <script>
         const sections = @json($sections);
@@ -35,24 +87,20 @@
     </div>
     <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-@if ($CriticalAnnouncements->isNotEmpty())
-    <marquee class="text-dark bg-warning py-3"
-        behavior="scroll"
-        direction="left"
-        onmouseover="this.stop();"
-        onmouseout="this.start();"
-    >
-        @foreach ($CriticalAnnouncements as $announcement)
-            <span>
-                {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} -
-                {{ $announcement->title }} -
-                {{ $announcement->announcement }}
-            </span>
-            <div class="w-150px d-inline-block"></div>
-        @endforeach
-    </marquee>
-@endif
+    @if ($CriticalAnnouncements->isNotEmpty())
+        <div class="news-ticker-container mb-2 cursor-pointer" id="newsTicker">
+            @foreach ($CriticalAnnouncements as $announcement)
+                <div class="news-ticker-item">
+                    {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} -
+                    {{ $announcement->title }} -
+                    {{ $announcement->announcement }}
+                </div>
+            @endforeach
+        </div>
+    @endif
+
+
+
 
     {{--
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
@@ -1440,7 +1488,8 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
-                                    <input type="text" id="total_days_show" name="total_leave_days" class="input rounded h-25px" readonly>
+                                    <input type="text" id="total_days_show" name="total_leave_days"
+                                        class="input rounded h-25px" readonly>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -1538,8 +1587,9 @@
                             Clock In
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -1573,6 +1623,73 @@
         integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        const ticker = document.getElementById('newsTicker');
+        const items = ticker.querySelectorAll('.news-ticker-item');
+        let current = 0;
+        let inStartTime = null;
+        let remainingInTime = 6000; // milliseconds
+        let displayTimeout = null;
+        let outTimeout = null;
+        let isPaused = false;
+
+        function clearAnimations() {
+            items.forEach(item => {
+                item.classList.remove('animate-in', 'animate-out');
+                item.style.zIndex = '0';
+            });
+        }
+
+        function scheduleOutAnimation(index) {
+            outTimeout = setTimeout(() => {
+                const item = items[index];
+                item.classList.remove('animate-in');
+                item.classList.add('animate-out');
+                
+                setTimeout(() => {
+                    current = (index + 1) % items.length;
+                    if (!isPaused) {
+                        showItem(current);
+                    }
+                }, 1000); // Out animation duration
+            }, remainingInTime);
+        }
+
+        function showItem(index) {
+            clearAnimations();
+            const item = items[index];
+            item.classList.add('animate-in');
+            item.style.zIndex = '2';
+
+            inStartTime = Date.now();
+            remainingInTime = 6000;
+
+            scheduleOutAnimation(index);
+        }
+
+        function pauseTicker() {
+            isPaused = true;
+            clearTimeout(displayTimeout);
+            clearTimeout(outTimeout);
+
+            const elapsed = Date.now() - inStartTime;
+            remainingInTime = Math.max(0, remainingInTime - elapsed);
+        }
+
+        function resumeTicker() {
+            if (!isPaused) return;
+            isPaused = false;
+
+            scheduleOutAnimation(current);
+            inStartTime = Date.now();
+        }
+
+        ticker.addEventListener('mouseenter', pauseTicker);
+        ticker.addEventListener('mouseleave', resumeTicker);
+
+        showItem(current); // Start ticker
+    });
+
         // cb(start, end);
         // Initialize the date range picker
         function cb(start, end) {

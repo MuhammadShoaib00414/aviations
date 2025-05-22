@@ -234,7 +234,7 @@
             audio.play().catch(e => {
                 console.warn('Autoplay prevented:', e);
             });
-            updateNotificationCount();
+            // updateNotificationCount();
             fetchNotifications();
         });
     </script>

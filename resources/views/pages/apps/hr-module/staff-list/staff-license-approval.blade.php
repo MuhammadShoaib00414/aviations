@@ -53,7 +53,7 @@
 
                     <div class="row">
                         <div class="col ps-8">
-                            <button class="submitButton w-175px" id="attachLicenseBtn">Attach Licenses & Approvals
+                            <button class="submitButton w-200px" id="attachLicenseBtn">Attach Licenses & Approvals
                             </button>
                         </div>
                     </div>

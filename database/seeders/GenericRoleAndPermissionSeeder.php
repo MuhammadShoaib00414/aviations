@@ -164,7 +164,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                     'Airline Detail Library Folder' => [
                         'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
                     ],
+                    
                     'Airline Detail Contact' => [
                         'Create',
                         'View',

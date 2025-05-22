@@ -3,6 +3,9 @@
         #emailGroupsTable_filter {
             display: none;
         }
+           #kt_table_read_and_sign_library_filter tbody tr{
+            height: 35px;
+        }
     </style>
     @section('title', 'Read And Sign')
     <div class=" d-flex align-items-start">
@@ -70,7 +73,7 @@
                             </tr>
                             <tr class="align-middle">
                                 <th class="px-5">User</th>
-                                <th class="px-5">Datetime</th>
+                                <th class="px-5">Time</th>
                             </tr>
                         </thead>
                     </table>

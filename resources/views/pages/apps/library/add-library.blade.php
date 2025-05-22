@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-        Add Library
+        Add Document
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -46,7 +46,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                <li><a href="#" class="w-175px"> Add Library</a></li>
+                <li><a href="#" class="w-175px"> Add Document</a></li>
             </ul>
         </div>
     </div>
@@ -65,7 +65,7 @@
                             @endforeach
                         </select> --}}
                         <select class="input rounded h-25px" id="locations" name="locations[]"
-                            data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                            data-close-on-select="false" data-placeholder="Select" data-allow-clear="true"
                             multiple="multiple">
                             <option value="select-all">Select All</option>
                             @foreach ($locations as $codes)
@@ -198,7 +198,7 @@
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
                         </div>
-                        <div class="modal-body">
+                        <div class="modal-body pt-2">
 
 
                             <div class="col-12 d-flex mt-3">
@@ -208,27 +208,27 @@
                                 </select>
                             </div>
 
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="positionSelect">Position</label>
                                 <select class="input rounded" id="positionSelect" multiple="multiple">
                                     <option value="">Select Position</option>
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="employeeSelect">Employee</label>
                                 <select class="input rounded" id="employeeSelect" multiple="multiple">
                                     <option value="">Select Employee</option>
                                     <!-- Employees will be dynamically populated -->
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
-                                <label for="timeLimit"class="w-150px">Time Limit:</label>
+                            <div class="col-12 d-flex mt-7">
+                                <label for="timeLimit"class="w-150px">Sign By</label>
                                 <input class="input rounded target-time-limit" id="timeLimit">
                                 {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
                             </div>
                         </div>
-                        <div class="modal-footer pt-0">
-                            <button type="submit" class="submitButton">Assign</button>
+                        <div class="modal-footer py-4">
+                            <button type="submit" class="submitButton me-1">Assign</button>
                         </div>
                     </div>
                 </div>
