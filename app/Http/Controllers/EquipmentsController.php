@@ -85,10 +85,14 @@ class EquipmentsController extends Controller
                 'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
                 'updated_date' => $equipmentTypes->updated_date ?? 'N/A',
                 'actions' => '
-                <div class="btn-group btn-group-sm">
-                    <button class="editBtn w-45px rounded-start edit-btn" data-id="' . $equipmentTypes->id . '">Edit</button>
-                    <button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $equipmentTypes->id . '">Delete</button>
-                    </div>
+                    <div class="btn-group btn-group-sm">' .
+                        (auth()->user()->can('Equipment Type Edit') ? 
+                            '<button class="editBtn w-45px rounded-start edit-btn" data-id="' . $equipmentTypes->id . '">Edit</button>' 
+                            : '') .
+                        (auth()->user()->can('Equipment Type Delete') ? 
+                            '<button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $equipmentTypes->id . '">Delete</button>' 
+                            : '') .
+                    '</div>
                 ',
             ];
         });

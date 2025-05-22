@@ -88,12 +88,15 @@
 </div>
 <div class="card p-5">
     <div class="d-flex justify-content-end">
-        <div class="form-check form-switch d-flex align-items-center w-225px">
-            <label class="form-check-label fw-medium w-100 mb-0" for="ahaSwitch">
-                Edit Airline Services
-            </label>
-            <input class="form-check-input" type="checkbox" id="toggleEditBtn">
-        </div>
+        @can('Staff Profile Service Create')
+            <div class="form-check form-switch d-flex align-items-center w-225px">
+                <label class="form-check-label fw-medium w-100 mb-0" for="ahaSwitch">
+                    Edit Airline Services
+                </label>
+                <input class="form-check-input" type="checkbox" id="toggleEditBtn">
+            </div>
+        @endcan
+
     </div>
     <div class="row mt-1 justify-content-between">
         <div class="col mt-1 ">

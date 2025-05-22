@@ -1,11 +1,14 @@
 <div class="row">
-    <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-9">
+    @can('Equipment Type')
+        <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-9">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
             data-bs-target="#addEquipmentsNewType" id="addAssetType">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New Equipment Type
         </button>
     </div>
+    @endcan
+    
     <div class="col mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"

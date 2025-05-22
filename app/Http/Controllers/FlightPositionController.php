@@ -26,6 +26,22 @@ class FlightPositionController extends Controller
         $today = $currentDate->format('l, d F Y');
 
         // Join flight_positions with flights table to get flight information
+        // $loginLocations = DB::table('flight_positions')
+        //     ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
+        //     ->select(
+        //         'flight_positions.*',
+        //         'flights.flight_info',
+        //         'flights.flight_number_id',
+        //         'flights.scheduled_arrival_time',
+        //         'flights.scheduled_departure_time'
+        //     )
+        //     ->whereDate('flight_positions.created_at', $currentDate)
+        //     ->orderByDesc('flight_positions.created_at')
+
+        //     ->get();
+        $now = Carbon::now();
+        $date = $now->toDateString(); // e.g., '2025-05-15'
+
         $loginLocations = DB::table('flight_positions')
             ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
             ->select(
@@ -36,9 +52,13 @@ class FlightPositionController extends Controller
                 'flights.scheduled_departure_time'
             )
             ->whereDate('flight_positions.created_at', $currentDate)
+            ->whereTime('flights.scheduled_departure_time', '<=', $now->toTimeString())
+            ->whereTime('flights.scheduled_arrival_time', '>=', $now->toTimeString())
+            ->whereNotNull('flights.aircraft_id')
+            ->where('flights.aircraft_id', '!=', 0)
             ->orderByDesc('flight_positions.created_at')
-
             ->get();
+
 
         $airports = Airport::where('handling_airport', 1)->get();
         return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports'));
@@ -128,19 +148,19 @@ class FlightPositionController extends Controller
     public function syncFlightPositionData()
     {
         set_time_limit(0);
+
         $now = Carbon::now();
         $date = $now->toDateString(); // e.g., '2025-05-15'
+
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
-            // ->whereTime('scheduled_departure_time', '<', $now->toTimeString())
-            // ->whereTime('scheduled_arrival_time', '<', $now->toTimeString())
+         
             ->whereNotNull('aircraft_id')
             ->where('aircraft_id', '!=', 0)
-            // ->select('id as flight_id', 'aircraft_id')
-            // ->limit(3)
+        
             ->get();
-            // dd($flights);
+       
         return response()->json([
             'flight_count' => count($flights),
             'flight' => $flights,

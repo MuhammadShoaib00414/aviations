@@ -26,254 +26,335 @@
 <div class="row">
     <div class="col-xl-12">
         <div class="card">
-{{--            <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">--}}
+            {{--            <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav"> --}}
             <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">
-                <li class="nav-item-inner" role="presentation">
-                    <a id="useradd-1-tab" role="tab" aria-selected="true" data-bs-toggle="tab" href="#useradd-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active">
-                        {{ __('Profile') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation" >
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="detailstab"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#details">
-                        {{ __('Details') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="notAvailabletab"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#not_available_for_work">
-                        {{ __('Not Available') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
 
-                <li class="nav-item-inner ms-1" role="presentation" id="daysOffTab">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#daysOff">
-                        {{ __('Days Off') }}
-                        <span class="underline"></span>
-                    </a>
+                @can('General Info Profile')
+                    <li class="nav-item-inner" role="presentation">
+                        <a id="useradd-1-tab" role="tab" aria-selected="true" data-bs-toggle="tab" href="#useradd-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active">
+                            {{ __('Profile') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
 
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        id="myLeaveInformationTab"  href="#my_leave_information">
-                        {{ __('Leave Information') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
+                @can('General Info Detail')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="detailstab"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#details">
+                            {{ __('Details') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
 
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="requestLeaveTab"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        id="requestLeaveTab" href="#request_leave">
-                        {{ __('Request Leave') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#leave_entitlement" id="entitlementTab">
-                        {{ __('Leave Entitlement') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
+                @can('General Info Not Available')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="notAvailabletab"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#not_available_for_work">
+                            {{ __('Not Available') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
 
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                         id="employeeLeaveRequestTab"  href="#employee_leave_request">
-                        {{ __('Employee Leave Request') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-{{--                <li class="nav-item-inner ms-1" role="presentation">--}}
-{{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"--}}
-{{--                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"--}}
-{{--                        href="#attendance">--}}
-{{--                        {{ __('Attendance') }}--}}
-{{--                        <span class="underline"></span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        id="attendanceTab" href="#attendance2">
-                        {{ __('Attendance') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="skillsTab"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#skills">
-                        {{ __('Skills') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#assets" id="assetTab">
-                        {{ __('Assets') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        id="staffEquipmentTab"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#StaffEquipment">
-                        {{ __('Staff Equipment') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-1" role="presentation">
-                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                        href="#AccountableEquipment" id="accountableEquipmentTab">
-                        {{ __('Accountable Equipment') }}
-                        <span class="underline"></span>
-                    </a>
-                </li>
+                @can('General Info Day Off')
+                    <li class="nav-item-inner ms-1" role="presentation" id="daysOffTab">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#daysOff">
+                            {{ __('Days Off') }}
+                            <span class="underline"></span>
+                        </a>
+
+                    </li>
+                @endcan
+
+                @can('General Info Leave Information')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            id="myLeaveInformationTab" href="#my_leave_information">
+                            {{ __('Leave Information') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+
+
+                @can('General Info Request Leave')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="requestLeaveTab"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            id="requestLeaveTab" href="#request_leave">
+                            {{ __('Request Leave') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+                @can('General Info Leave Entitlement')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#leave_entitlement" id="entitlementTab">
+                            {{ __('Leave Entitlement') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+
+                @can('General Info Employee Leave Request')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            id="employeeLeaveRequestTab" href="#employee_leave_request">
+                            {{ __('Employee Leave Request') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+
+
+                {{--                <li class="nav-item-inner ms-1" role="presentation"> --}}
+                {{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" --}}
+                {{--                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" --}}
+                {{--                        href="#attendance"> --}}
+                {{--                        {{ __('Attendance') }} --}}
+                {{--                        <span class="underline"></span> --}}
+                {{--                    </a> --}}
+                {{--                </li> --}}
+                @can('General Info Attendance')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            id="attendanceTab" href="#attendance2">
+                            {{ __('Attendance') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+                @can('General Info Skills')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="skillsTab"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#skills">
+                            {{ __('Skills') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+                @can('General Info Asset')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#assets" id="assetTab">
+                            {{ __('Assets') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+                @can('General Info Staff Equipment')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            id="staffEquipmentTab"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#StaffEquipment">
+                            {{ __('Staff Equipment') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
+                @can('General Info Accountable Equipment')
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#AccountableEquipment" id="accountableEquipmentTab">
+                            {{ __('Accountable Equipment') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endcan
+
             </ul>
             <div class="tab-content mb-1">
-                <div class="tab-pane fade show active" id="useradd-1"  role="tabpanel" aria-labelledby="useradd-1-tab">
-                    @include('pages.apps.hr-module.staff-list.profile.user-info')
-                </div>
-                <div class="tab-pane fade" id="details"  aria-labelledby="detailstab">
-                    @include('pages.apps.hr-module.staff-list.profile.details')
-                </div>
-                <div class="tab-pane fade" id="not_available_for_work" aria-labelledby="notAvailabletab">
-                    @include('pages.apps.hr-module.staff-list.profile.not_work_days', [
-                        'employeenotavailability' => $employeenotavailability,
-                        'employeenotavailabilityDate' => $employeenotavailabilityDate,
-                    ])
-                </div>
-
-                <div class="tab-pane fade" id="daysOff" aria-labelledby="daysOffTab">
-                    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-                    @csrf
-                    @php
-                        $offDays = $day_off?->off_days ?? []; // If $day_off is null, $offDays will be an empty array.
-                    @endphp
-
-
-
-                    <div class="card-body">
-
-                        <div class="row">
-                            <div class="col-lg-2 col-sm-6 fw-bolder">Preferred Days Off</div>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col-lg-2 col-sm-6">Monday</div>
-                            <div class="col-1">
-                                <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
-                                    {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
-                            </div>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col-lg-2 col-sm-6">Tuesday</div>
-                            <div class="col-1">
-                                <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
-                                    {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
-                            </div>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col-lg-2 col-sm-6">Wednesday</div>
-                            <div class="col-1">
-                                <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
-                                    {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
-                            </div>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col-lg-2 col-sm-6">Thursday</div>
-                            <div class="col-1">
-                                <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
-                                    {{ in_array('Thursday', $offDays) ? 'checked' : '' }}>
-                            </div>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col-lg-2 col-sm-6">Friday</div>
-                            <div class="col-1">
-                                <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
-                                    {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
-                            </div>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col-lg-2 col-sm-6">Saturday</div>
-                            <div class="col-1">
-                                <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
-                                    {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
-                            </div>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col-lg-2 col-sm-6">Sunday</div>
-                            <div class="col-1">
-                                <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
-                                    {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
-                            </div>
-                        </div>
-
-                        <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
-                        <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
-                        <input type="hidden" name="user_profile" value="day_off">
-
-                        <div class="col-lg-12 text-end">
-                            <input type="submit" value="{{ __('Save Changes') }}"
-                                class="submitButton submitButton-green" style="width: 8rem !important">
-                        </div>
-
+                @can('General Info Profile')
+                    <div class="tab-pane fade show active" id="useradd-1" role="tabpanel"
+                        aria-labelledby="useradd-1-tab">
+                        @include('pages.apps.hr-module.staff-list.profile.user-info')
                     </div>
+                @endcan
 
-                    </form>
-                </div >
-                <div class="tab-pane fade" id="my_leave_information" aria-labelledby="myLeaveInformationTab">
-                    @include('pages.apps.hr-module.staff-list.profile.my_leave_information')
-                </div>
-                <div class="tab-pane fade" id="request_leave" aria-labelledby="requestLeaveTab">
-                    @include('pages.apps.hr-module.staff-list.profile.request_leave')
-                </div>
-                <div class="tab-pane fade" id="leave_entitlement"  aria-labelledby="entitlementTab">
-                    @include('pages.apps.hr-module.staff-list.profile.leave_entitlement')
-                </div>
-                <div class="tab-pane fade" id="employee_leave_request" aria-labelledby="employeeLeaveRequestTab">
+                @can('General Info Detail')
+                    <div class="tab-pane fade" id="details" aria-labelledby="detailstab">
+                        @include('pages.apps.hr-module.staff-list.profile.details')
+                    </div>
+                @endcan
 
-                    @include('pages.apps.hr-module.staff-list.profile.employee-leave-request')
-                </div>
-{{--                <div class="tab-pane fade" id="attendance" aria-labelledby="attendanceTab">--}}
-{{--                    @include('pages.apps.hr-module.staff-list.profile.attendence')--}}
-{{--                </div>--}}
-                <div class="tab-pane fade" id="attendance2">
-                    <div class="card-body py-3">
-                        @include('pages.apps.hr-module.staff-list.profile.attendence2')
+                @can('General Info Not Available')
+                    <div class="tab-pane fade" id="not_available_for_work" aria-labelledby="notAvailabletab">
+                        @include('pages.apps.hr-module.staff-list.profile.not_work_days', [
+                            'employeenotavailability' => $employeenotavailability,
+                            'employeenotavailabilityDate' => $employeenotavailabilityDate,
+                        ])
                     </div>
-                </div>
-                <div class="tab-pane fade" id="skills" aria-labelledby="skillsTab">
-                    <div class="card-body">
-                        <strong>Coming soon page</strong>
+                @endcan
+
+                @can('General Info Day Off')
+                    <div class="tab-pane fade" id="daysOff" aria-labelledby="daysOffTab">
+                        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+                        @csrf
+                        @php
+                            $offDays = $day_off?->off_days ?? []; // If $day_off is null, $offDays will be an empty array.
+                        @endphp
+
+
+
+                        <div class="card-body">
+
+                            <div class="row">
+                                <div class="col-lg-2 col-sm-6 fw-bolder">Preferred Days Off</div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Monday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
+                                        {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Tuesday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
+                                        {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Wednesday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
+                                        {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Thursday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
+                                        {{ in_array('Thursday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Friday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
+                                        {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Saturday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
+                                        {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-lg-2 col-sm-6">Sunday</div>
+                                <div class="col-1">
+                                    <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
+                                        {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="email" id="email4" value="{{ $userDetail->email }}">
+                            <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
+                            <input type="hidden" name="user_profile" value="day_off">
+
+                            @can('General Info Day Off Create')
+                                <div class="col-lg-12 text-end">
+                                    <input type="submit" value="{{ __('Save Changes') }}"
+                                        class="submitButton submitButton-green" style="width: 8rem !important">
+                                </div>
+                            @endcan
+
+
+                        </div>
+
+                        </form>
                     </div>
-                </div>
-                <div class="tab-pane fade" id="assets" aria-labelledby="assetTab">
-                    <div class="card-body">
-                        @include('pages.apps.hr-module.staff-list.profile.assets')
+                @endcan
+
+
+                @can('General Info Leave Information')
+                    <div class="tab-pane fade" id="my_leave_information" aria-labelledby="myLeaveInformationTab">
+                        @include('pages.apps.hr-module.staff-list.profile.my_leave_information')
                     </div>
-                </div>
+                @endcan
+
+                @can('General Info Request Leave')
+                    <div class="tab-pane fade" id="request_leave" aria-labelledby="requestLeaveTab">
+                        @include('pages.apps.hr-module.staff-list.profile.request_leave')
+                    </div>
+                @endcan
+
+
+                @can('General Info Leave Entitlement')
+                    <div class="tab-pane fade" id="leave_entitlement" aria-labelledby="entitlementTab">
+                        @include('pages.apps.hr-module.staff-list.profile.leave_entitlement')
+                    </div>
+                @endcan
+
+
+                @can('General Info Employee Leave Request')
+                    <div class="tab-pane fade" id="employee_leave_request" aria-labelledby="employeeLeaveRequestTab">
+
+                        @include('pages.apps.hr-module.staff-list.profile.employee-leave-request')
+                    </div>
+                @endcan
+
+                {{--                <div class="tab-pane fade" id="attendance" aria-labelledby="attendanceTab"> --}}
+                {{--                    @include('pages.apps.hr-module.staff-list.profile.attendence') --}}
+                {{--                </div> --}}
+                @can('General Info Attendance')
+                    <div class="tab-pane fade" id="attendance2">
+                        <div class="card-body py-3">
+                            @include('pages.apps.hr-module.staff-list.profile.attendence2')
+                        </div>
+                    </div>
+                @endcan
+
+                @can('General Info Skills')
+                    <div class="tab-pane fade" id="skills" aria-labelledby="skillsTab">
+                        <div class="card-body">
+                            <strong>Coming soon page</strong>
+                        </div>
+                    </div>
+                @endcan
+
+                @can('General Info Asset')
+                    <div class="tab-pane fade" id="assets" aria-labelledby="assetTab">
+                        <div class="card-body">
+                            @include('pages.apps.hr-module.staff-list.profile.assets')
+                        </div>
+                    </div>
+                @endcan
+
                 <div class="tab-pane fade" id="useradd-2">
                     <div class="card-body">
                         {{ Form::model($userDetail, ['route' => ['hr.update.password', $userDetail->id], 'method' => 'post']) }}
@@ -322,16 +403,23 @@
                         {{ Form::close() }}
                     </div>
                 </div>
-                <div class="tab-pane fade" id="StaffEquipment" aria-labelledby="staffEquipmentTab">
-                    <div class="card-body">
-                        @include('pages.apps.hr-module.staff-list.profile.staff-equipment')
+                @can('General Info Staff Equipment')
+                    <div class="tab-pane fade" id="StaffEquipment" aria-labelledby="staffEquipmentTab">
+                        <div class="card-body">
+                            @include('pages.apps.hr-module.staff-list.profile.staff-equipment')
+                        </div>
                     </div>
-                </div>
-                <div class="tab-pane fade" id="AccountableEquipment" aria-labelledby="accountableEquipmentTab">
-                    <div class="card-body">
-                        @include('pages.apps.hr-module.staff-list.profile.accountable-equipment')
+                @endcan
+
+                @can('General Info Accountable Equipment')
+                    <div class="tab-pane fade" id="AccountableEquipment" aria-labelledby="accountableEquipmentTab">
+                        <div class="card-body">
+                            @include('pages.apps.hr-module.staff-list.profile.accountable-equipment')
+                        </div>
                     </div>
-                </div>
+                @endcan
+
+
             </div>
 
         </div>
@@ -349,8 +437,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Mark Hours
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -425,7 +514,7 @@
                 // Show only the corresponding tab pane
                 const targetId = this.getAttribute('data-bs-target');
                 const targetPane = document.querySelector(targetId);
-                if(targetPane) {
+                if (targetPane) {
                     targetPane.classList.add('show', 'active');
                 }
             });
@@ -457,6 +546,7 @@
     .tab-pane {
         display: none;
     }
+
     .tab-pane.show.active {
         display: block;
     }

@@ -154,9 +154,12 @@
                     </div>
                 </div>
             </div>
-            <button type="submit" id="btnsla"
-                class="submitButton h-30px float-end submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
-                Changes <i class="fa-save fa-solid"></i></button>
+            @can('Airline Detail FHR Settings Create')
+                <button type="submit" id="btnsla"
+                    class="submitButton h-30px float-end submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
+                    Changes <i class="fa-save fa-solid"></i></button>
+            @endcan
+
         </form>
     </div>
 

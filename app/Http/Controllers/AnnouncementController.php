@@ -166,7 +166,7 @@ class AnnouncementController extends Controller
                          <div style="display: flex; flex-direction: column;">
                             <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
                             <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
-                                <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="'.$row->title.'" data-url="' . $filePath . '">View</button>
+                                <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>
                                 <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
                             </div>
                          </div>';
@@ -238,10 +238,25 @@ class AnnouncementController extends Controller
 
                 ->addColumn('action', function ($row) {
                     $id = $row->id;
-                    return '<div class="btn-group btn-group-sm" role="group">
-                            <button data-id="' . $id . '" class="editBtn announcement-edit-btn rounded-start w-45px">Edit</button>
-                            <button data-id="' . $id . '" class="deleteBtn announcement-delete-btn rounded-end w-45px">Delete</button>
-                        </div>';
+                    $buttons = '<div class="btn-group btn-group-sm" role="group">';
+
+                    // Edit Button - Only if user has permission
+                    if (auth()->user()->can('General Announcement Edit')) {
+                        $buttons .= '<button data-id="' . $id . '" 
+                class="editBtn announcement-edit-btn rounded-start w-45px">
+                Edit</button>';
+                    }
+
+                    // Delete Button - Only if user has permission
+                    if (auth()->user()->can('General Announcement Delete')) {
+                        $buttons .= '<button data-id="' . $id . '" 
+                class="deleteBtn announcement-delete-btn rounded-end w-45px">
+                Delete</button>';
+                    }
+
+                    $buttons .= '</div>';
+
+                    return $buttons;
                 })
 
                 ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'card', 'attachments'])
@@ -490,7 +505,7 @@ class AnnouncementController extends Controller
 
             $thumbnail = $request->thumbnail;
             $ext = $thumbnail->getClientOriginalExtension();
-            $ImageName = time() . '-'. uniqid() .'.' . $ext;
+            $ImageName = time() . '-' . uniqid() . '.' . $ext;
             $thumbnailImgPath = public_path('/announcementFiles/thumbnail/' . $ImageName);
 
             $this->resizeAndSaveImage($request->thumbnail->getRealPath(), $thumbnailImgPath, 300, 300, 80);
@@ -510,7 +525,7 @@ class AnnouncementController extends Controller
 
             $card = $request->card_img;
             $ext = $card->getClientOriginalExtension();
-            $ImageName = time() . '-'. uniqid() .'.' . $ext;
+            $ImageName = time() . '-' . uniqid() . '.' . $ext;
             $cardImgPath = public_path('/announcementFiles/card/' . $ImageName);
 
             $this->resizeAndSaveImage($request->card_img->getRealPath(), $cardImgPath, 300, 300, 80);
@@ -528,7 +543,7 @@ class AnnouncementController extends Controller
 
             $banner = $request->banner_image;
             $ext = $banner->getClientOriginalExtension();
-            $ImageName = time() . '-'. uniqid() .'.' . $ext;
+            $ImageName = time() . '-' . uniqid() . '.' . $ext;
             $bannerImgPath = public_path('/announcementFiles/banner/' . $ImageName);
 
             $this->resizeAndSaveImage($request->banner_image->getRealPath(), $bannerImgPath, 800, 400, 80);

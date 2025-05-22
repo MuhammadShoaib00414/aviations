@@ -25,7 +25,8 @@
     .select2-results__option {
         font-size: 12px
     }
-      #tableContainer .dataTables_length {
+
+    #tableContainer .dataTables_length {
         padding-right: 1.25rem !important;
     }
 </style>
@@ -159,8 +160,11 @@
             <div class="card-footer p-3">
                 <div class="row">
                     <div class="col-lg-6 col-sm-6 ps-lg-4">
-                        <a href="{{ route('admin.fhr-settings', request('id')) }}"
-                            class=" submitButton submitButton-info w-90px pt-3 me-0 ps-3">FHR Setting</a>
+                        @can('Airline Detail FHR Settings View')
+                            <a href="{{ route('admin.fhr-settings', request('id')) }}"
+                                class=" submitButton submitButton-info w-90px pt-3 me-0 ps-3">FHR Setting</a>
+                        @endcan
+
                     </div>
                     <div class="col-lg-6 col-sm-6 ">
                         <div class="d-flex justify-content-end pe-2 ">
@@ -321,8 +325,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Direct Export
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -448,8 +453,8 @@
     </div>
 </div>
 @push('scripts')
-      <script src="{{ asset('assets/js/custom/moment/moment.min.js') }}"></script>
-        <script src="{{ asset('assets/js/custom/moment/moment-timezone-with-data.min.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/moment/moment.min.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/moment/moment-timezone-with-data.min.js') }}"></script>
     <script>
         $(document).ready(function() {
 
@@ -907,7 +912,7 @@ ${year}
                         const $tableWrapper = $('#airlineFHRTable').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
                     buttons: [{
