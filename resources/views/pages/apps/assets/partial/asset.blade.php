@@ -173,8 +173,7 @@
                                     <select class="input rounded h-25px" name="asset_type" id="AddassetTypeDropdown">
                                         <option value="">Select Asset Type</option>
                                     </select>
-                                    <button type="button" class=" bg-transparent border-0 pe-0" data-bs-toggle="modal"
-                                        data-bs-target="#addNewType">
+                                    <button type="button" class=" bg-transparent border-0 pe-0 AddAssetTypeModalBtn">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                             <path
                                                 d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -405,8 +404,7 @@
                                     <select class="input rounded h-25px" name="asset_type" id="EditassetTypeDropdown">
                                         <option value="">Select Asset Type</option>
                                     </select>
-                                    <button type="button" class=" bg-transparent border-0 pe-0" data-bs-toggle="modal"
-                                        data-bs-target="#addNewType">
+                                    <button type="button" class=" bg-transparent border-0 pe-0 AddAssetTypeModalBtn">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                             <path
                                                 d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -1431,6 +1429,11 @@
     refreshAssetTypeDropdown()
 
     $(document).ready(function() {
+
+        // $(document).on('click','.AddAssetTypeModalBtn' , function(){
+        //     console.log("dd");
+        //     $(document).find('#addNewType').modal('show')
+        // })
         $("#addasset .location").select2({
             dropdownParent: $("#addNewAsset"),
         });
@@ -1446,9 +1449,46 @@
         // $(".recive").select2({
         //     dropdownParent: $("#addNewAsset")
         // });
+
+        $("#flexRadioDefault2").on("change", function() {
+            if ($(this).is(":checked")) {
+                $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
+                $("#btnSubmit").addClass("disabled").attr("disabled", "true");
+            }
+        });
+        $("#flexRadioDefault1").on("change", function() {
+            if ($(this).is(":checked")) {
+                $(".nextButtonasset").addClass("disabled").attr("disabled", "true");
+                $("#btnSubmit").removeClass("disabled").removeAttr("disabled");
+
+            }
+        });
+
+        $(document).on('click', '#assignToStaff', function() {
+            $('#assignAssetForm .AssetAssignBackButton').removeClass('d-flex').addClass('d-none');
+        });
+
+        $('#addAssetType').on('click', function() {
+            $('#typeBackBtn').addClass('d-none');
+        });
+
+
         $("#asset_location").select2({
             dropdownParent: $("#allocateEquipmentStaff")
         });
+
+        $('#d_id').select2({
+            dropdownParent: $("#UnassignStaff"),
+            placeholder: "Select Department",
+            allowClear: true,
+        });
+        $('#p_id').select2({
+            dropdownParent: $("#UnassignStaff"),
+            placeholder: "Select Position",
+            allowClear: true,
+        });
+
+        ApplyEmployeeSelect2WithAirportCode('#e_id', "#UnassignStaff", "Select Employee")
 
         ApplyEmployeeSelect2WithAirportCode("#AddAssetAuthorisedBy", "#addNewAsset", "Select Staff");
         ApplyEmployeeSelect2WithAirportCode("#AddAssetOrderBy", "#addNewAsset", "Select Staff");
@@ -2609,6 +2649,9 @@
             $.ajax({
                 url: `/assets/${assetId}`,
                 type: 'DELETE',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                },
                 success: function(response) {
                     $('#flash-message-container').html(response.flasher);
 

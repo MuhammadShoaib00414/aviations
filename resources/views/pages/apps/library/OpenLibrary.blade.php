@@ -23,17 +23,20 @@
 
             <hr class="mt-0">
             <ul class="menu flex-column" role="tablist">
-                <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
-                        href="{{ url('/gsrm-library') }}" aria-selected="true" role="tab"
-                        tabindex="-1" class="ps-3 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-3"
-                            fill="white">
-                            <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-                            <path
-                                d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
-                        </svg>
-                        <span class="ms-1 text-nowrap">{{$logo->company_name}} Library</span></a>
-                </li>
+                @can('Library GSRM View')
+                    <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
+                            href="{{ url('/gsrm-library') }}" aria-selected="true" role="tab" tabindex="-1"
+                            class="ps-3 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-3"
+                                fill="white">
+                                <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                <path
+                                    d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
+                            </svg>
+                            <span class="ms-1 text-nowrap">{{ $logo->company_name }} Library</span></a>
+                    </li>
+                @endcan
+
 
 
                 <li class="BlueBg text-white rounded h-50px fs-4 fw-bold mt-5" role="presentation"><a
@@ -144,9 +147,11 @@
                                                             <tr>
                                                                 <th class="text-nowrap px-2 align-middle">No</th>
                                                                 <th class="text-nowrap px-2 align-middle">Name</th>
-                                                                <th class="text-nowrap px-2 align-middle">Edition No</th>
+                                                                <th class="text-nowrap px-2 align-middle">Edition No
+                                                                </th>
                                                                 <th class="text-nowrap px-2 align-middle">Document</th>
-                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date
+                                                                </th>
                                                                 <th class="text-nowrap px-2 align-middle">Status</th>
                                                             </tr>
                                                         </thead>
@@ -197,9 +202,12 @@
                                                                 <th class="text-nowrap px-2 align-middle">No</th>
                                                                 <th class="text-nowrap px-2 align-middle">Name</th>
                                                                 <th class="text-nowrap px-2 align-middle">Document</th>
-                                                                <th class="text-nowrap px-2 align-middle">Issue Date</th>
-                                                                <th class="text-nowrap px-2 align-middle">Viewed at</th>
-                                                                <th class="text-nowrap px-2 align-middle">Signed at</th>
+                                                                <th class="text-nowrap px-2 align-middle">Issue Date
+                                                                </th>
+                                                                <th class="text-nowrap px-2 align-middle">Viewed at
+                                                                </th>
+                                                                <th class="text-nowrap px-2 align-middle">Signed at
+                                                                </th>
                                                                 <th class="text-nowrap px-2 align-middle">Status</th>
                                                             </tr>
                                                         </thead>
