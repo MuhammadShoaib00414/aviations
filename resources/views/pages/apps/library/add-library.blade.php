@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-        Add Library
+        Add Document
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -46,7 +46,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                <li><a href="#" class="w-175px"> Add Library</a></li>
+                <li><a href="#" class="w-175px"> Add Document</a></li>
             </ul>
         </div>
     </div>
@@ -65,7 +65,7 @@
                             @endforeach
                         </select> --}}
                         <select class="input rounded h-25px" id="locations" name="locations[]"
-                            data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                            data-close-on-select="false" data-placeholder="Select" data-allow-clear="true"
                             multiple="multiple">
                             <option value="select-all">Select All</option>
                             @foreach ($locations as $codes)

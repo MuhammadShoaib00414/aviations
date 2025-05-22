@@ -76,7 +76,7 @@ class LibraryController extends Controller
             $locationIds = $library->libraryLocations->pluck('location_id')->toArray();
             $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
             $locationNames = $locationNames->map(function ($airport) {
-                return $airport->iata_code . ' | ' . $airport->icao_code;
+                return $airport->iata_code;
             })->toArray();
 
             // Display all location names instead of "All"
@@ -86,6 +86,10 @@ class LibraryController extends Controller
         if ($request->ajax()) {
             return DataTables::of($libraries)
                 ->addIndexColumn()
+                ->addColumn('name', function ($row) {
+                    $LibName = '<div class=" w-200px ">' . $row->name .' </div>';
+                    return $LibName;
+                })
                 ->addColumn('location', function ($row) {
                     return $row->location;
                 })
@@ -105,7 +109,7 @@ class LibraryController extends Controller
                     //                    }
                     return $action;
                 })
-                ->rawColumns(['actions'])
+                ->rawColumns(['actions','name'])
                 ->make(true);
         }
 
@@ -641,7 +645,7 @@ class LibraryController extends Controller
 
                     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
                     $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                        return $airport->iata_code;
                     })->toArray();
                     return implode(', ', $locationNames);
                 })
@@ -698,7 +702,7 @@ class LibraryController extends Controller
                     $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
                     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
                     $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                        return $airport->iata_code;
                     })->toArray();
                     return implode(', ', $locationNames);
                 })

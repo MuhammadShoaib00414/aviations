@@ -1,8 +1,6 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
     @section('title')
-        Edit Library
+        Edit Document
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -30,7 +28,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                <li><a href="#" class="w-175px"> Edit Library</a></li>
+                <li><a href="#" class="w-175px"> Edit Document</a></li>
             </ul>
         </div>
     </div>
@@ -49,7 +47,7 @@
                         @endforeach
                     </select> --}}
                     <select class="input rounded w-100" id="locations" name="locations[]" data-close-on-select="false"
-                        data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                        data-placeholder="Select" data-allow-clear="true" multiple="multiple">
                         <option value="select-all">Select All</option>
                         @foreach ($locations as $codes)
                             <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"

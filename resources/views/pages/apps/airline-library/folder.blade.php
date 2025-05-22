@@ -141,7 +141,13 @@
             </div>
         </div>
     </div>
-
+    @can('Folder Structure Create')
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+            data-bs-target="#Create-Folder">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+            Create Folder
+        </button>
+    @endcan
     <div class="accordion-item mt-2">
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null)
@@ -244,6 +250,7 @@
 
 
     <script>
+
         function toggleStep1() {
             const step1 = document.getElementById('step-1');
             const isOpen = step1.style.maxHeight;
