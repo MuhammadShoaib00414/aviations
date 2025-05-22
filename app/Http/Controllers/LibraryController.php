@@ -393,7 +393,7 @@ class LibraryController extends Controller
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
-            
+
             $user = auth()->user();
             $device_token = $user->fcm_token;
             $NotificationTimeLimit =  Carbon::parse($request->timeLimit)->format('d M y \a\t h:i A');
@@ -977,7 +977,7 @@ class LibraryController extends Controller
             $library->save();
             $user = auth()->user();
             $device_token = $user->fcm_token;
-            $response = $this->firebaseService->sendNotification('Library', 'You Have Viewed Document ' . $library->name, $device_token);
+            $response = $this->firebaseService->sendNotification('Library', 'You have Signed the document ' . $library->name.now(), $device_token);
             $message = 'You Have Viewed Document ' . $library->name;
             Notification::create([
                 'user_id' => $user->id,
@@ -988,18 +988,18 @@ class LibraryController extends Controller
             ]);
 
             $assigned_user = User::where('name', $library->created_by_user)->first();
-            $device_token = $assigned_user->fcm_token;
-            $response = $this->firebaseService->sendNotification('Library', $user->name . ' Have Viewed Document ' . $library->name, $device_token);
-            $message = 'You Have Viewed Document ' . $library->name;
-            Notification::create([
-                'user_id' => $assigned_user->id,
-                'title' => 'Library',
-                'notification' => $message,
-                'url' => url('/airline-library-index/' . $library->airline_id),
-                'document' => null,
-            ]);
-
-
+            if ($assigned_user) {
+                $device_token = $assigned_user->fcm_token;
+                $response = $this->firebaseService->sendNotification('Library', $user->name . ' Signed the document ' . $library->name.now(), $device_token);
+                $message = 'You Have Viewed Document ' . $library->name;
+                Notification::create([
+                    'user_id' => $assigned_user->id,
+                    'title' => 'Library',
+                    'notification' => $message,
+                    'url' => url('/airline-library-index/' . $library->airline_id),
+                    'document' => null,
+                ]);
+            }
             Flasher::addSuccess('Document marked as viewed!');
 
             return response()->json([
