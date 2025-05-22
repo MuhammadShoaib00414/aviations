@@ -558,6 +558,73 @@
         }
 
         $(function() {
+             $.contextMenu({
+                selector: '.sidebarList',
+                callback: function(key, options) {
+                    
+                    console.log("clicked key", key);
+
+                    let dataEleme = options.$trigger
+                    let dataId = options.$trigger.attr('data-id');
+                    let alredyCopied = $(dataEleme).hasClass("copied");
+
+
+                    if (key === "paste") {
+                        $('#loader').hide();
+                        console.log("Paste action ids", selectedStaffIds);
+
+                        if(true) {
+
+                            let fromItemPayLoad = {
+                                selectedStaffIds: selectedStaffIds,
+                            }
+
+                            let pastePayload = {
+                                ...fromItemPayLoad,
+                                test: "staff: box-to-sidebar"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/staff-box-to-sidebar')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        console.log("done");
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                    } else {
+                                        toastr.error(`${response.message}`);
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetStaffClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error(`${xhr.responseJSON.message}`);
+                                    resetStaffClipboard();
+                                    $('#loader').hide();
+                                }
+                            });
+
+                        } 
+
+                    }
+
+                },
+                items: {
+                    // "cut": { name: "Cut", icon: "copy" },
+                    // "clear": { name: "Clear", icon: "copy" },
+                    "paste": { name: "Paste", icon: "paste" }
+                }
+            });
+
+            // Optionally, prevent the default context menu from appearing
+            $('.sidebarList').on('contextmenu', function(e) {
+                e.preventDefault(); // Disable the default browser context menu
+            });
+
             $('#timeline_range').on('change', function() {
                 var timelineRangeValueNew = parseInt($(this).val());
                 timeline_range = timelineRangeValueNew;

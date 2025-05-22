@@ -552,6 +552,14 @@
     <!-- Add new flight modal End -->
     @push('scripts')
         <script>
+
+var selectedStaffIds = []
+var isStaffEmployeeBox = false;
+
+function resetStaffClipboard() {
+    console.log("resetStaffClipboard")
+}
+
             function extractFlightID(inputString) {
                 const regex = /flight-(\d+)/;
                 const match = inputString.match(regex);
@@ -623,6 +631,75 @@
                 $.contextMenu({
                     selector: '.context-menu-one',
                     callback: function(key, opt, e) {
+
+                        let dataEleme = opt.$trigger
+                        let dataId = opt.$trigger.attr('data-service_id');
+                        let alredyCopied = $(dataEleme).hasClass("copied");
+
+                        if (key === "cut") {
+                            isStaffEmployeeBox = true;
+                            selectedStaffIds.push(dataId);
+                            $(".color-green").removeClass("copied");
+                            $(dataEleme).addClass("copied");
+                            
+                            console.log("Cut: element ID:", dataId, selectedStaffIds );
+                        }
+
+                        
+
+                        if (key === "clear") {
+                            let newArr = selectedStaffIds.filter(item => item !== dataId);
+                            selectedStaffIds = newArr;
+                            $(dataEleme).removeClass("copied");
+                            console.log("Clear: element ID:", dataId, selectedStaffIds);
+                        }
+
+                        if (key === "paste") {
+                            console.log("API called with IDs:", selectedStaffIds);
+                            $('#loader').hide();
+
+                            if(isStaffEmployeeBox) {
+
+                                let fromItemPayLoad = {
+                                    isStaffEmployeeBox: isStaffEmployeeBox,
+                                    staff_ids: selectedStaffIds || [],
+                                }
+
+                                let pastePayload = {
+                                    ...fromItemPayLoad,
+                                    test: "staff: box-to-box"
+                                };
+
+                                $.ajax({
+                                    url: "{{url('api/staff-service-box-to-box')}}",
+                                    method: 'POST',
+                                    data: pastePayload,
+                                    success: function(response) {
+                                        if (response.success) {
+                                            toastr.success("Success", `${response.message}`, 'Success');
+                                        } else {
+                                            toastr.error(`${response.message}`);
+                                        }
+                                        activeElementSidebar = null;
+                                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                                        resetStaffClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr) {
+                                        console.log("err", xhr)
+                                        toastr.error(`${xhr.responseJSON.message}`);
+                                        resetStaffClipboard();
+                                        $('#loader').hide();
+                                    }
+                                });
+
+                                return
+                                // do nothing
+                            }
+
+                        }
+
+                        
                         if (key === "new") {
                             let airline_id = $(this).attr('data-airline_id');
                             let idString = $(this).attr('id'); // Get the id of the clicked element
@@ -715,14 +792,11 @@
                         }
                     },
                     items: {
-                        "view": {
-                            name: "View All",
-                            icon: "paste"
-                        },
-                        "new": {
-                            name: "Assign Staff",
-                            icon: "add"
-                        }
+                        "view": { name: "View All", icon: "paste" },
+                        "new": { name: "Assign Staff", icon: "add" },
+                        "cut": { name: "Cut", icon: "add" },
+                        "clear": { name: "Clear", icon: "add" },
+                        "paste": { name: "Paste", icon: "add" }
                     }
                 });
 
