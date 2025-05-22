@@ -61,10 +61,10 @@
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                             data-target="#addaircraft">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                            Add Library
+                            Add Document
                         </button></a>
                 @endcan
-                @can('Folder Structure View')
+                @can('Airline Detail Library Folder View')
                     <a href="{{ url('/airline-fold-structure/' . $airline->id) }}" target="_blank">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                             data-target="">
@@ -78,7 +78,7 @@
                             Read & Sign
                         </button></a>
                 @endcan
-                @can('Folder Structure Create')
+                @can('Airline Detail Library Folder Create')
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
                         data-bs-target="#Create-Folder">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
@@ -226,11 +226,11 @@
                     <div class="row">
                         <input type="hidden" id="airline_id" value="{{ $airline->id }}">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
                                     data-control="select2">
-                                    <option value="">Select a parent directory</option>
+                                    <option value="">Select a parent Folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>

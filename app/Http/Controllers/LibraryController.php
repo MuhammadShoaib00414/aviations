@@ -76,7 +76,7 @@ class LibraryController extends Controller
             $locationIds = $library->libraryLocations->pluck('location_id')->toArray();
             $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
             $locationNames = $locationNames->map(function ($airport) {
-                return $airport->iata_code . ' | ' . $airport->icao_code;
+                return $airport->iata_code;
             })->toArray();
 
             // Display all location names instead of "All"
@@ -86,8 +86,15 @@ class LibraryController extends Controller
         if ($request->ajax()) {
             return DataTables::of($libraries)
                 ->addIndexColumn()
+                ->addColumn('name', function ($row) {
+                    $LibName = '<div class=" w-200px ">' . $row->name . ' </div>';
+                    return $LibName;
+                })
                 ->addColumn('location', function ($row) {
                     return $row->location;
+                })
+                ->addColumn('raw_name', function ($row) {
+                    return $row->name; // for JS uses like data-name=""
                 })
                 ->addColumn('read_and_sign', function ($row) {
                     return $row->read_and_sign ?? 'x';
@@ -105,7 +112,7 @@ class LibraryController extends Controller
                     //                    }
                     return $action;
                 })
-                ->rawColumns(['actions'])
+                ->rawColumns(['actions', 'name'])
                 ->make(true);
         }
 
@@ -641,7 +648,7 @@ class LibraryController extends Controller
 
                     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
                     $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                        return $airport->iata_code;
                     })->toArray();
                     return implode(', ', $locationNames);
                 })
@@ -698,7 +705,7 @@ class LibraryController extends Controller
                     $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
                     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
                     $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                        return $airport->iata_code;
                     })->toArray();
                     return implode(', ', $locationNames);
                 })
@@ -977,8 +984,8 @@ class LibraryController extends Controller
             $library->save();
             $user = auth()->user();
             $device_token = $user->fcm_token;
-            $response = $this->firebaseService->sendNotification('Library', 'You have Signed the document ' . $library->name.now(), $device_token);
-            $message = 'You Have Viewed Document ' . $library->name;
+            $message = 'You have Signed the document ,' . $library->name. now();
+            $response = $this->firebaseService->sendNotification('Library', $message, $device_token);
             Notification::create([
                 'user_id' => $user->id,
                 'title' => 'Library',
@@ -989,13 +996,14 @@ class LibraryController extends Controller
 
             $assigned_user = User::where('name', $library->created_by_user)->first();
             if ($assigned_user) {
-                $device_token = $assigned_user->fcm_token;
-                $response = $this->firebaseService->sendNotification('Library', $user->name . ' Signed the document ' . $library->name.now(), $device_token);
-                $message = 'You Have Viewed Document ' . $library->name;
+                $device_tokenasigne = $assigned_user->fcm_token;
+                $messageassignee = $user->name . ' Signed the document ,' . $library->name. now();
+
+                $response = $this->firebaseService->sendNotification('Library', $messageassignee, $device_tokenasigne);
                 Notification::create([
                     'user_id' => $assigned_user->id,
                     'title' => 'Library',
-                    'notification' => $message,
+                    'notification' => $messageassignee,
                     'url' => url('/airline-library-index/' . $library->airline_id),
                     'document' => null,
                 ]);

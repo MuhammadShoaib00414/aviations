@@ -108,8 +108,7 @@
     window.initialFlightNotifications = @json(session('flight_notifications', []));
     console.log('General Notifications:', window.initialGeneralNotifications);
     console.log('Flight Notifications:', window.initialFlightNotifications);
-</script>
-<script>
+
     //     document.addEventListener("DOMContentLoaded", function() {
     //         fetch("{{ route('admin.user.notifications') }}")
     //             .then(response => response.json())
@@ -183,6 +182,7 @@
         lastFlightId = window.initialFlightNotifications[0]?.id || 0;
     }
     async function fetchNotifications() {
+        console.log('sss')
         try {
             const response = await fetch("{{ route('admin.user.notifications') }}");
             const data = await response.json();

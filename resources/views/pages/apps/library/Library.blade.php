@@ -85,7 +85,7 @@
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                                 data-target="#addaircraft">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                                Add Library
+                                Add Document
                             </button></a>
                     @endcan
                     @can('Folder Structure View')
@@ -310,11 +310,11 @@
 
                     <div class="row">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
                                     data-control="select2">
-                                    <option value="">Select a parent directory</option>
+                                    <option value="">Select a parent folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
@@ -652,7 +652,7 @@
                         {
                             data: 'name',
                             name: 'name',
-                            class: 'text-nowrap'
+                            class: 'text-wrap'
                         },
                         {
                             data: 'abbr',
@@ -761,7 +761,7 @@
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<a href="javascript:void(0)" data-name="' + row.name +
+                                            '<a href="javascript:void(0)" data-name="' + row.raw_name  +
                                             '"  data-url="' + viewUrl +
                                             '"  class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
                                             '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
@@ -786,6 +786,7 @@
                             searchable: false
                         },
                     ],
+
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
                         var api = this.api();
@@ -794,18 +795,7 @@
                         }).nodes().each(function(cell, i) {
                             cell.innerHTML = i + 1;
                         });
-                    },
-                    columnDefs: [{
-                            targets: [0],
-                            width: "5%"
-                        },
-                        {
-                            targets: [1],
-                            width: "5%"
-                        },
-                    ],
-
-
+                    }
 
                 });
                 // Export to CSV
