@@ -331,7 +331,7 @@
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Abbr</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th>
+                            {{-- <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th> --}}
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Position</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Service</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Notification</th>
@@ -400,7 +400,7 @@
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Abbr</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th>
+                            {{-- <th class="text-center align-middle text-nowrap px-5" rowspan="2">Airport</th> --}}
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Position</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Service</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Notification</th>

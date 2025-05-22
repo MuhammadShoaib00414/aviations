@@ -452,10 +452,13 @@
             <input type="hidden" name="user_profile" value="profile_info">
 
             <input type="hidden" name="email" id="user_email" value="{{ $userDetail->email }}">
-            <div class="col-lg-12 text-end">
-                <input type="submit" id="validateAndSubmitBtn" value="{{ __('Save Changes') }}"
-                    class="submitButton submitButton-green" style="width: 8rem !important">
-            </div>
+            @can('General Info Profile Create')
+                <div class="col-lg-12 text-end">
+                    <input type="submit" id="validateAndSubmitBtn" value="{{ __('Save Changes') }}"
+                        class="submitButton submitButton-green" style="width: 8rem !important">
+                </div>
+            @endcan
+
         </div>
         {{ Form::close() }}
     </div>
@@ -474,7 +477,7 @@
                 success: function(response) {
                     if (response.role) {
                         $('#position_role').val(response.role
-                        .name); // Changed from .text() to .val()
+                            .name); // Changed from .text() to .val()
                     } else {
                         $('#position_role').val('N/A'); // Changed from .text() to .val()
                     }

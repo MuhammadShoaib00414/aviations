@@ -27,6 +27,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Delete',
                     ],
+                    'Airline Library' => [
+                        'Airline Library Attachments',
+                        'Airline Library Read & Sign'
+                    ],
+
                     'Airline Operator' => [
                         'Create',
                         'View',
@@ -111,16 +116,27 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete'
                     ],
                     'Airline Detail Approved Staff' => [
-                        'View'
+                        'View',
+                        'Edit',
+                        'Delete',
                     ],
                     'Airline Detail A/C Type' => [
-                        'View'
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
                     ],
                     'Airline Detail Sub Fleet' => [
-                        'View'
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
                     ],
                     'Airline Detail A/C Registration' => [
-                        'View'
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
                     ],
                     'Airline Detail Delay Codes' => [
                         'Create',
@@ -148,7 +164,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                     'Airline Detail Library Folder' => [
                         'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
                     ],
+                    
                     'Airline Detail Contact' => [
                         'Create',
                         'View',
@@ -187,7 +207,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Create',
                         'View',
                     ],
-                    'Show Flight'=>[
+                    'Show Flight' => [
                         'View',
                         'Delete'
                     ],
@@ -205,6 +225,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete',
                     ],
+                    'Handling Airport Licenses Approvals',
                     'Hanling Airlines' => [
                         'View',
                         'Edit',
@@ -252,7 +273,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete',
-                    ]
+                    ],
+                    'Licenses & Approvals' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
                 ],
                 'Flight Type' => [
                     'Create',
@@ -290,6 +317,16 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
                     ],
                 ],
+                'General Announcement' => [
+                    'Create',
+                    'Export',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Logs' => [
+                    'View'
+                ],
                 'Library' => [
                     'Library List' => [
                         'View',
@@ -316,7 +353,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Library Airline' => [
                         'View',
                     ],
-                    'Library Gsrm'=>[
+                    'Library Gsrm' => [
                         'View'
                     ]
                 ],
@@ -436,12 +473,57 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Delete',
                 ],
-                'Assets' => [
+                'Safety & Security' => [
                     'Create',
+                    'Export',
                     'View',
                     'Edit',
                     'Delete',
-                ]
+                ],
+                'Assets' => [
+                    'Asset' => [
+                        'Asset List' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                        'Asset Type' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                    ],
+                    'Equipment' => [
+                        'Equipment List' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+
+                        ],
+                        'Equipment Type' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                    ],
+                    'Inventory Report'
+                ],
+                'Setting' => [
+                    'Main Dashboard' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Company Settings' => [
+                        'Create',
+                        'View',
+                    ]
+                ],
             ],
             'Finance' => [
                 'Billing Report' => [
@@ -466,36 +548,122 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ]
                 ],
+                'Leave Report' => [
+                    'Leave List' => [
+                        'Leave Detailed Report' => [
+                            'Export',
+                        ],
+                        'Leave Summary Report' => [
+                            'Export',
+                        ],
+                    ],
+                    'Leave Dashboard',
+                ],
                 'Payroll Hours Report' => [
                     'View'
                 ],
-                'Staff Lists' => [
-                    'Staff List' => [
+                'Staff List' => [
+                    'Add Staff' => [
                         'Create',
+                        'upload',
+                    ],
+                    'All Current Staff' => [
                         'View',
                         'Edit',
-                        'Delete',
+                        'Delete'
                     ],
-                    'Staff List Read & Sign' => [
+                    'Staff By Station' => [
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Staff By Department' => [
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Terminated Staff' => [
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Deleted Staff' => [
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                ],
+                'Staff Profile' => [
+                    'Staff Profile General Info' => [
+                        'General Info Profile' => [
+                            'Create',
+                            'View',
+                        ],
+                        'General Info Detail' => [
+                            'Create',
+                            'View',
+                        ],
+                        'General Info Not Available' => [
+                            'Create',
+                            'View',
+                        ],
+                        'General Info Day Off' => [
+                            'Create',
+                            'View',
+                        ],
+                        'General Info Leave Information' => [
+                            'View',
+                        ],
+                        'General Info Request Leave' => [
+                            'Create',
+                            'View',
+                        ],
+                        'General Info Leave Entitlement' => [
+                            'View',
+                        ],
+                        'General Info Employee Leave Request' => [
+                            'View',
+                        ],
+                        'General Info Attendance' => [
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                        'General Info Skills',
+                        'General Info Asset' => [
+                            'View',
+                        ],
+                        'General Info Staff Equipment' => [
+                            'View',
+                        ],
+                        'General Info Accountable Equipment' => [
+                            'View',
+                        ],
+                    ],
+                    'Staff Profile Read & Sign' => [
                         'Create',
                         'View',
                     ],
-                    'Staff List Service' => [
+                    'Staff Profile Service' => [
                         'Create',
                         'View',
                     ],
-                    'Staff List License Approvals' => [
+                    'Staff Profile License Approvals' => [
                         'Create',
                         'View',
                     ],
-                    'Staff List Modules Permissions' => [
+                    'Staff Profile Modules Permissions' => [
                         'Create',
                         'View',
                     ],
-                    'Staff List Rosters / Hours' => [
+                    'Staff Profile Rosters / Hours' => [
                         'Create',
                         'View',
-                    ]
+                    ],
+                    'Staff Profile Permission' => [
+                        'View',
+                        'Edit',
+                    ],
                 ],
 
                 'Upload Staff' => [
@@ -570,7 +738,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ],
                     'Flights' => [
-                        'View'
+                        'View',
                     ],
                     'Settings' => [
                         'View'
@@ -595,7 +763,8 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ]
                     ],
                     'Load And Publish' => [
-                        'View'
+                        'View',
+                        'Delete',
                     ]
                 ],
 
@@ -605,20 +774,20 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Upload Staff list' => [
                     'Create',
                 ],
-                'Departments' => [
+                'HR Settings' => [
                     'Department' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ],
-                    'Department Organization' =>[
+                    'Department Organization' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ],
-                    'Department Position' =>[
+                    'Department Position' => [
                         'Create',
                         'View',
                         'Edit',
@@ -673,6 +842,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ]
                     ],
                 ],
+                'Attendance' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                    'Export',
+                ],
                 'Staff Watch' => [
                     'Create',
                     'View',
@@ -686,6 +862,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'My Duties' => [
                     'View',
                     'Edit',
+                ],
+                'My Duties Report' => [
+                    'Export',
                 ],
             ],
             'OCC'   =>  [
@@ -853,7 +1032,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'Edit',
                             'Delete',
                         ],
-                        'Single Flight Detail Delete'=>[
+                        'Single Flight Detail Delete' => [
                             'Delete'
                         ],
 
@@ -1045,7 +1224,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ]);
                     }
                 } else {
-                    $abilities = ['create', 'view', 'edit', 'delete'];
+                    $abilities = ['create', 'view', 'edit', 'delete', 'export'];
                     $last = strtolower($permissionArray[count($permissionArray) - 1]);
                     $secondLast = $permissionArray[count($permissionArray) - 2];
 
@@ -1123,5 +1302,4 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
         iteratePermissions($permission_arrays);
     }
-
 }

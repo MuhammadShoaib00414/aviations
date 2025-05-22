@@ -123,10 +123,14 @@ class AssetsController extends Controller
                 'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
                 'updated_date' => $assettype->updated_date ?? 'N/A',
                 'actions' => '
-                <div class="btn-group btn-group-sm"> <button class="editBtn w-45px rounded-start edit-btn" data-id="' . $assettype->id . '">Edit</button>
-                    <button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $assettype->id . '">Delete</button></div>
-
-                ',
+                        <div class="btn-group btn-group-sm">' .
+                    (auth()->user()->can('Asset Type Edit') ?
+                        '<button class="editBtn w-45px rounded-start edit-btn" data-id="' . $assettype->id . '">Edit</button>'
+                        : '') .
+                    (auth()->user()->can('Asset Type Delete') ?
+                        '<button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $assettype->id . '">Delete</button>'
+                        : '') .
+                    '</div>',
             ];
         });
 
@@ -667,23 +671,24 @@ class AssetsController extends Controller
 
             $asset->update(
                 [
-                'asset_type' => $assetValidated['asset_type'],
-                'asset_id' => $assetValidated['asset'],
-                'asset_name' => $assetValidated['asset_name'],
-                'brand' => $assetValidated['brand'] ?? null,
-                'model' => $assetValidated['model'] ?? null,
-                'serial_number' => $assetValidated['serial_number'] ?? null,
-                'details' => $assetData['details'] ?? null,
-                'purchase_date' => $assetValidated['purchase_date'] ?? null,
-                'warranty_expiry_date' => $assetValidated['warranty_expiry_date'] ?? null,
-                'purchase_cost' => $assetValidated['purchase_cost'] ?? null,
-                'condition' => $assetValidated['condition'] ?? null,
-                'current_location' => $assetData['current_location'] ?? null,
-                'asset_status' => 'Assigned to staff',
-                'authorised_by' => $assetData['authorised_by'] ?? null,
-                'order_by' => $assetData['order_by'] ?? null,
-                'receive_by' => $assetData['receive_by'] ?? null,
-            ]);
+                    'asset_type' => $assetValidated['asset_type'],
+                    'asset_id' => $assetValidated['asset'],
+                    'asset_name' => $assetValidated['asset_name'],
+                    'brand' => $assetValidated['brand'] ?? null,
+                    'model' => $assetValidated['model'] ?? null,
+                    'serial_number' => $assetValidated['serial_number'] ?? null,
+                    'details' => $assetData['details'] ?? null,
+                    'purchase_date' => $assetValidated['purchase_date'] ?? null,
+                    'warranty_expiry_date' => $assetValidated['warranty_expiry_date'] ?? null,
+                    'purchase_cost' => $assetValidated['purchase_cost'] ?? null,
+                    'condition' => $assetValidated['condition'] ?? null,
+                    'current_location' => $assetData['current_location'] ?? null,
+                    'asset_status' => 'Assigned to staff',
+                    'authorised_by' => $assetData['authorised_by'] ?? null,
+                    'order_by' => $assetData['order_by'] ?? null,
+                    'receive_by' => $assetData['receive_by'] ?? null,
+                ]
+            );
 
             // Fetch employee details
             // if ($validated['employee_id']) {
@@ -733,7 +738,136 @@ class AssetsController extends Controller
                 $Accedemployee = Employee::where('id', $validated['staff_id'])->first();
 
                 AssetAssignment::updateOrCreate(
-                    ['asset_id' => $asset_id], 
+                    ['asset_id' => $asset_id],
+                    [
+                        'attachmentD' => $validated['attachmentD'] ?? null,
+                        'department_id' => $Accedemployee->department_id,
+                        'position_id' => $Accedemployee->designation_id,
+                        'staff_id' => $validated['staff_id'] ?? null,
+                        'attachmentE' => $validated['attachmentE'] ?? null,
+                        'employee_id' => $validated['employee_id'] ?  json_encode($validated['employee_id']) : null,
+                        'emp_department_id' => null,
+                        'emp_position_id' => null,
+                        'assigning_date' => $validated['assigning_date'],
+                        'review_date' => $validated['review_date'],
+                        'usage_purpose' => $validated['usage_purpose'],
+                        'assigned_by' => auth()->user()->id,
+                        'is_assigned' => true,
+                    ]
+                );
+
+                // Update asset status
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
+            } elseif ($request->flexCheckAccountability) {
+                // Only Accountability checked
+                $Accedemployee = Employee::where('id', $validated['staff_id'])->first();
+                AssetAssignment::updateOrCreate(
+                    ['asset_id' => $asset_id], // Search criteria
+                    [
+                        'attachmentD' => $validated['attachmentD'] ?? null,
+                        'department_id' => $Accedemployee->department_id,
+                        'position_id' => $Accedemployee->designation_id,
+                        'employee_id' =>  null,
+                        'emp_department_id' => null,
+                        'emp_position_id' => null,
+                        'staff_id' => $validated['staff_id'] ?? null,
+                        'assigned_by' => auth()->user()->id,
+                        'is_assigned' => false,
+                    ]
+                );
+
+                // Update asset status
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to Department']);
+            } elseif ($request->flexCheckstaff) {
+                // Only Staff checked
+
+
+                AssetAssignment::updateOrCreate(
+                    ['asset_id' => $asset_id], // Search criteria
+                    [
+                        'attachmentE' => $validated['attachmentE'] ?? null,
+                        'employee_id' => $validated['employee_id'] ?  json_encode($validated['employee_id']) : null,
+                        'emp_department_id' => null,
+                        'emp_position_id' => null,
+                        'assigning_date' => $validated['assigning_date'],
+                        'review_date' => $validated['review_date'],
+                        'usage_purpose' => $validated['usage_purpose'],
+                        'assigned_by' => auth()->user()->id,
+                        'is_assigned' => true,
+                    ]
+                );
+
+                // Update asset status
+                Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
+            }
+            Flasher::addSuccess('Asset assigned successfully!');
+
+            return response()->json([
+                'flasher' => Flasher::render(),
+            ], 201);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Flasher::addError('Validation error occurred.');
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $e->errors(),
+            ], 422);
+        }
+    }
+
+    public function SpecificAssignAsset(Request $request)
+    {
+
+        try {
+
+
+            // Validate Assignment Date Here
+
+            $validated = $request->validate([
+                'asset_id' => 'nullable',
+                'flexCheckAccountability' => 'nullable',
+                'attachmentD' => 'nullable|file|mimes:jpg,png,pdf',
+                'staff_id' => 'nullable|exists:hrm_employees,id',
+                'flexCheckstaff' => 'nullable',
+                'attachmentE' => 'nullable|file|mimes:jpg,png,pdf',
+                'employee_id' => 'nullable|exists:hrm_employees,id',
+                'assigning_date' => 'nullable|date',
+                'review_date' => 'nullable|date',
+                'usage_purpose' => 'nullable|string',
+            ]);
+
+            $validated['department_id'] = $validated['department_id'] ?? null;
+            $validated['position_id'] = $validated['position_id'] ?? null;
+            $validated['attachmentD'] = $validated['attachmentD'] ?? null;
+            $validated['attachmentE'] = $validated['attachmentE'] ?? null;
+            $validated['employee_id'] = $validated['employee_id'] ?? null;
+
+            $emp_department = null;
+            $emp_position = null;
+
+            if ($request->hasFile('attachmentD')) {
+                $file = $request->file('attachmentD');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('attachments'), $filename);
+                $validated['attachmentD'] = 'attachments/' . $filename;
+            }
+            if ($request->hasFile('attachmentE')) {
+                $file = $request->file('attachmentE');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('attachments'), $filename);
+                $validated['attachmentE'] = 'attachments/' . $filename;
+            }
+
+
+
+            $asset_id = $validated['asset_id'];
+            // dd($asset_id);
+            if ($request->flexCheckAccountability && $request->flexCheckstaff) {
+                // Both checked
+                $Accedemployee = Employee::where('id', $validated['staff_id'])->first();
+
+                AssetAssignment::updateOrCreate(
+                    ['asset_id' => $asset_id],
                     [
                         'attachmentD' => $validated['attachmentD'] ?? null,
                         'department_id' => $Accedemployee->department_id,
@@ -887,7 +1021,7 @@ class AssetsController extends Controller
     {
         $validated = $request->validate([
             'assignment_id' => 'required|exists:asset_assignments,asset_id',
-            'attachmentD' => 'required|file|mimes:jpg,png,pdf',
+            'attachmentD' => 'required|file',
         ]);
         $assignment = AssetAssignment::where('asset_id', $validated['assignment_id'])->firstOrFail();
 
@@ -901,7 +1035,7 @@ class AssetsController extends Controller
             $file = $request->file('attachmentD');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $assignment->attachmentD = 'attachments/' . $filename;
+            $assignment->attachmentD = $filename;
         }
 
         // Save the updated assignment
@@ -920,7 +1054,7 @@ class AssetsController extends Controller
 
         if ($assignment->attachmentD) {
             // Construct the full file path
-            $filePath = public_path($assignment->attachmentD);
+            $filePath = public_path('/attachments/'  . $assignment->attachmentD);
 
             // Check if the file exists
             if (file_exists($filePath)) {
@@ -952,7 +1086,7 @@ class AssetsController extends Controller
     {
         $validated = $request->validate([
             'assignment_id' => 'required|exists:asset_assignments,asset_id',
-            'attachmentD' => 'required|file|mimes:jpg,png,pdf',
+            'attachmentD' => 'required|file',
         ]);
 
         // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
@@ -965,7 +1099,7 @@ class AssetsController extends Controller
             $file->move(public_path('attachments'), $filename);
 
             // Save the file path in the database
-            $assignment->attachmentD = 'attachments/' . $filename;
+            $assignment->attachmentD = $filename;
             $assignment->save();
         }
         Flasher::addSuccess('Document uploaded successfully!');
@@ -979,7 +1113,7 @@ class AssetsController extends Controller
     {
         $validated = $request->validate([
             'assignment_id' => 'required|exists:asset_assignments,asset_id',
-            'attachmentE' => 'required|file|mimes:jpg,png,pdf',
+            'attachmentE' => 'required|file',
         ]);
         // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
         $assignment = AssetAssignment::where('asset_id', $validated['assignment_id'])->firstOrFail();
@@ -993,7 +1127,7 @@ class AssetsController extends Controller
             $file = $request->file('attachmentE');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $assignment->attachmentE = 'attachments/' . $filename;
+            $assignment->attachmentE =  $filename;
         }
 
         // Save the updated assignment
@@ -1016,7 +1150,7 @@ class AssetsController extends Controller
 
         if ($assignment->attachmentE) {
             // Construct the full file path
-            $filePath = public_path($assignment->attachmentE);
+            $filePath = public_path('/attachments/' .$assignment->attachmentE);
 
             // Check if the file exists
             if (file_exists($filePath)) {
@@ -1038,6 +1172,7 @@ class AssetsController extends Controller
                 ], 404);
             }
         }
+
         Flasher::addSuccess('No document found to delete!');
 
         return response()->json([
@@ -1052,7 +1187,7 @@ class AssetsController extends Controller
     {
         $validated = $request->validate([
             'assignment_id' => 'required|exists:asset_assignments,asset_id',
-            'attachmentE' => 'required|file|mimes:jpg,png,pdf',
+            'attachmentE' => 'required|file',
         ]);
         $assignment = AssetAssignment::where('asset_id', $validated['assignment_id'])->firstOrFail();
 
@@ -1064,7 +1199,7 @@ class AssetsController extends Controller
             $file->move(public_path('attachments'), $filename);
 
             // Save the file path in the database
-            $assignment->attachmentE = 'attachments/' . $filename;
+            $assignment->attachmentE = $filename;
             $assignment->save();
         }
         Flasher::addSuccess('Document uploaded successfully!');
@@ -1127,9 +1262,10 @@ class AssetsController extends Controller
             'asset_id' => 'required|exists:assets,id',
             'asset_name' => 'required|exists:assets,asset_name',
             'returned_from' => 'required|string',
-            'return_attachment' => 'nullable|file|mimes:jpg,png,pdf',
+            'return_attachment' => 'nullable|file',
             'employee_id' => 'required|exists:hrm_employees,id',
         ]);
+
         if ($request->hasFile('attachmentE')) {
             $file = $request->file('attachmentE');
             $filename = time() . '_' . $file->getClientOriginalName();

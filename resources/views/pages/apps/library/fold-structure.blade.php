@@ -61,18 +61,6 @@
             </ul>
         </div>
     </div>
-
-    <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
-        @can('List')
-            <a href="{{ url('/Library') }}" class="text-dark">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2">
-                    Library
-                </button></a>
-        @endcan
-
-
-
-    </div>
     <div class="modal fade" id="Create-Folder2" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -82,8 +70,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Folder
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -91,18 +80,20 @@
                     <input type="hidden" name="folder_id" id="folder_id">
                     <div class="row">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
-                                <select required name="parent_id"  id="parent_id" class="input rounded folder_select" data-control="select2">
+                                <select required name="parent_id" id="parent_id" class="input rounded folder_select"
+                                    data-control="select2">
 
-                                    @foreach($folders as $folder)
-                                        @if($folder->parent_id === null)
+                                    @foreach ($folders as $folder)
+                                        @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
                                             @foreach ($folder->subfolders as $subfolder)
                                                 <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
 
                                                 @foreach ($subfolder->subfolders as $subsubfolder)
-                                                    <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                                    <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}
+                                                    </option>
                                                 @endforeach
                                             @endforeach
                                         @endif
@@ -135,7 +126,13 @@
             </div>
         </div>
     </div>
-
+    @can('Folder Structure Create')
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+            data-bs-target="#Create-Folder">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+            Create Folder
+        </button>
+    @endcan
     <div class="accordion-item mt-2">
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null && $folder->airline_id === null)
@@ -145,11 +142,11 @@
                         <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
                             style="color: black !important;"></i> {{ $folder->name }}
                     </button>
-                    <div class="step1 buttons1 rounded-end mb-2">
+                    <div class="step1 buttons1 rounded-end mb-4">
                         <div class="folder-icons d-flex align-items-center">
                             <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
                             @if ($folder->type !== 'gsrm')
-                             <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
+                                <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
                             @endif
                         </div>
                     </div>
@@ -163,9 +160,10 @@
                                     class="accordion-header-container d-flex justify-content-between align-items-center">
                                     <button class="step2 accordion-header rounded-start mb-4 d-flex"
                                         onclick="toggleAccordion('subfolder-{{ $subfolder->id }}')">
-                                        {{ $subfolder->name }}
+                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                                            style="color: black !important;"></i>{{ $subfolder->name }}
                                     </button>
-                                    <div class="step2 buttons1 rounded-end mb-2">
+                                    <div class="step2 buttons1 rounded-end mb-4">
                                         <div class="folder-icons d-flex align-items-center">
                                             <i class="fas fa-edit icon text-dark mx-2"
                                                 onclick="editFolder({{ $subfolder->id }})"></i>
@@ -185,15 +183,16 @@
                                                     class="accordion-header-container d-flex justify-content-between align-items-center">
                                                     <button class="step3 accordion-header rounded-start mb-4 d-flex"
                                                         onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
-                                                        {{ $subchild->name }}
+                                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                                                            style="color: rgb(255, 255, 255) !important;"></i>{{ $subchild->name }}
                                                     </button>
-                                                    <div class="step3 buttons1 rounded-end mb-2">
+                                                    <div class="step3 buttons1 rounded-end mb-4">
                                                         <div class="folder-icons d-flex align-items-center">
                                                             <i class="fas fa-edit icon text-light mx-2"
                                                                 onclick="editFolder({{ $subchild->id }})"></i>
                                                             @if ($subfolder->type !== 'gsrm')
-                                                             <i class="fas fa-trash icon text-light"
-                                                                onclick="deleteFolder({{ $subchild->id }})"></i>
+                                                                <i class="fas fa-trash icon text-light"
+                                                                    onclick="deleteFolder({{ $subchild->id }})"></i>
                                                             @endif
                                                         </div>
                                                     </div>
@@ -222,7 +221,7 @@
     <script>
         $(document).ready(function() {
             $('.folder_select').select2({
-                placeholder: 'Select a parent directory',
+                placeholder: 'Select a parent folder',
                 width: '100%',
 
             });
