@@ -93,7 +93,7 @@
         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 subTab ms-1 text-dark rounded border-0">
+                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0">
                     All
                     <span class="underline"></span>
                 </a>
@@ -102,7 +102,7 @@
             @foreach ($folders as $folder)
                 @if ($folder->parent_id === null)
                     <li class="nav-item-inner" role="presentation">
-                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 subTab ms-1 text-dark rounded border-0"
+                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0"
                             role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
                             <span class="underline"></span>
@@ -185,17 +185,17 @@
                             <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                         </tr>
                         <tr>
-                            <th class="px-5">Datetime
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5">Time
                             </th>
                             <th class="px-5">User
                             </th>
-                            <th class="px-5">Datetime
+                            <th class="px-5">Time
                             </th>
                             <th class="px-5">User
                             </th>
-                            <th class="px-5">Datetime
-                            </th>
-                            <th class="px-5">User
+                            <th class="px-5">Time
                             </th>
                         </tr>
                     </thead>
@@ -608,6 +608,11 @@
                             class: 'text-nowrap'
                         },
                         {
+                            data: 'created_by_user',
+                            name: 'created_by_user',
+                            class: 'text-nowrap',
+                        },
+                        {
                             data: 'created_at',
                             name: 'created_at',
                             class: 'text-nowrap',
@@ -616,8 +621,8 @@
                             }
                         },
                         {
-                            data: 'created_by_user',
-                            name: 'created_by_user',
+                            data: 'uploaded_by_user',
+                            name: 'uploaded_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -630,8 +635,8 @@
                             }
                         },
                         {
-                            data: 'uploaded_by_user',
-                            name: 'uploaded_by_user',
+                            data: 'updated_by_user',
+                            name: 'updated_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -642,11 +647,6 @@
                                 return row.updated_by_user !== null ? data : '';
                             }
                         },
-                        {
-                            data: 'updated_by_user',
-                            name: 'updated_by_user',
-                            class: 'text-nowrap',
-                        },
 
                         {
                             data: 'document',
@@ -655,19 +655,19 @@
                             render: function(data, type, row, meta) {
                                 if (data === null) {
                                     let ButtonHTML = `@can('Airline Library Attachments')
-                                            <button class="rounded uploadBtn w-90px" 
-                                                    data-id="${row.id}" 
-                                                    id="uploadButton" 
-                                                    data-bs-toggle="modal" 
+                                            <button class="rounded uploadBtn w-90px"
+                                                    data-id="${row.id}"
+                                                    id="uploadButton"
+                                                    data-bs-toggle="modal"
                                                     data-bs-target="#uploadModal">
-                                                <svg xmlns="http://www.w3.org/2000/svg" 
-                                                    fill="none" 
-                                                    viewBox="0 0 24 24" 
-                                                    stroke-width="1.5" 
-                                                    stroke="currentColor" 
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    stroke-width="1.5"
+                                                    stroke="currentColor"
                                                     class="h-20px">
-                                                    <path stroke-linecap="round" 
-                                                        stroke-linejoin="round" 
+                                                    <path stroke-linecap="round"
+                                                        stroke-linejoin="round"
                                                         d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
                                                 </svg>
                                                 Upload
