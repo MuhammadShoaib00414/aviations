@@ -29,7 +29,8 @@ class ApiTestingController extends Controller
         // }
         // die();
 
-        $new_message = \App\Models\Admin\IMAPMsgs::where('id',39124)->first();
+        $new_message = \App\Models\Admin\IMAPMsgs::where('id',41452)->first();
+        // dd($new_message);
         createFlightSchedule($new_message);
         die();
 
