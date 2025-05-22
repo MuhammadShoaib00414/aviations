@@ -199,7 +199,7 @@
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
                         </div>
-                        <div class="modal-body">
+                        <div class="modal-body pt-2">
 
 
                             <div class="col-12 d-flex mt-3">
@@ -209,27 +209,27 @@
                                 </select>
                             </div>
 
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="positionSelect">Position</label>
                                 <select class="input rounded" id="positionSelect" multiple="multiple">
                                     <option value="">Select Position</option>
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="employeeSelect">Employee</label>
                                 <select class="input rounded" id="employeeSelect" multiple="multiple">
                                     <option value="">Select Employee</option>
                                     <!-- Employees will be dynamically populated -->
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
-                                <label for="timeLimit"class="w-150px">Time Limit:</label>
+                            <div class="col-12 d-flex mt-7">
+                                <label for="timeLimit"class="w-150px">Sign By</label>
                                 <input class="input rounded target-time-limit" id="timeLimit">
                                 {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
                             </div>
                         </div>
-                        <div class="modal-footer pt-0">
-                            <button type="submit" class="submitButton">Assign</button>
+                        <div class="modal-footer py-4">
+                            <button type="submit" class="submitButton me-1">Assign</button>
                         </div>
                     </div>
                 </div>

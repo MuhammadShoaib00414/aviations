@@ -188,7 +188,7 @@
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
-                    <div class="modal-body pt-3 pb-0">
+                    <div class="modal-body pt-2 pb-0">
                         <form id="assignForm">
                             <div class="row">
                                 <div class="col-12 d-flex mt-3">
@@ -229,17 +229,15 @@
                                         @endforeach
                                     </select>
                                 </div>
+                                <div class="col-12 d-flex mt-7 mb-5">
+                                    <label class="w-150px" for="timeLimit">Sign By</label>
+
+                                    <input class="input rounded target-time-limit" id="timeLimit"
+                                        value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
+                                </div>
                             </div>
-
-                            <div class="col-12 d-flex mt-7 mb-3">
-                                <label class="w-150px" for="timeLimit">Time Limit:</label>
-
-                                <input class="input rounded target-time-limit" id="timeLimit"
-                                    value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
-                            </div>
-
                             <div class="modal-footer px-0 py-4">
-                                <button type="submit" class="submitButton">Assign</button>
+                                <button type="submit" class="submitButton me-0">Assign</button>
                             </div>
                         </form>
                     </div>
