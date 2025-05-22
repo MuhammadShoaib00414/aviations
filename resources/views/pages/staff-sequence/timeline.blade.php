@@ -1071,6 +1071,7 @@ function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = (
                         error: function () {
                             toastr.error("Error", "Service Doesnot Match", 'Error');
                             $('#loader').hide();
+                            $("#btn_go_to_date").click();
                         }
                     });
                 }
