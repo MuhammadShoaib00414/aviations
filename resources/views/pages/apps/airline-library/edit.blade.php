@@ -231,8 +231,8 @@
                                 </div>
                             </div>
 
-                            <div class="col-12 d-flex mt-7 mb-3">
-                                <label class="w-150px" for="timeLimit">Sign By:</label>
+                            <div class="col-12 d-flex mt-7 mb-5">
+                                <label class="w-150px" for="timeLimit">Sign By</label>
 
                                 <input class="input rounded target-time-limit" id="timeLimit"
                                     value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
