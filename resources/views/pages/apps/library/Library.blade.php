@@ -761,7 +761,7 @@
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<a href="javascript:void(0)" data-name="' + row.name +
+                                            '<a href="javascript:void(0)" data-name="' + row.raw_name  +
                                             '"  data-url="' + viewUrl +
                                             '"  class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
                                             '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +

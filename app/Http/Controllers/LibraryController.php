@@ -87,11 +87,14 @@ class LibraryController extends Controller
             return DataTables::of($libraries)
                 ->addIndexColumn()
                 ->addColumn('name', function ($row) {
-                    $LibName = '<div class=" w-200px ">' . $row->name .' </div>';
+                    $LibName = '<div class=" w-200px ">' . $row->name . ' </div>';
                     return $LibName;
                 })
                 ->addColumn('location', function ($row) {
                     return $row->location;
+                })
+                ->addColumn('raw_name', function ($row) {
+                    return $row->name; // for JS uses like data-name=""
                 })
                 ->addColumn('read_and_sign', function ($row) {
                     return $row->read_and_sign ?? 'x';
@@ -109,7 +112,7 @@ class LibraryController extends Controller
                     //                    }
                     return $action;
                 })
-                ->rawColumns(['actions','name'])
+                ->rawColumns(['actions', 'name'])
                 ->make(true);
         }
 
