@@ -52,9 +52,16 @@ class AirlineSettingController extends Controller
         $airlineSetting = AirlineSetting::where('airline_id', $id)->first();
         $airline = Airline::find($id);
         $otpSetting = AirlineOtpSetting::where('airline_id', $id)->first();
-        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
-            ->get();
+        // $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')
+        //     ->where('handling_airport', 1)
+        //     ->get();
+        
+$handling_airports = Airport::with('airportTerminals')
+    ->where('handling_airport', 1)
+    ->whereHas('airportTerminals') // Only get airports that have at least one terminal
+    ->select('id', 'iata_code')
+    ->orderBy('iata_code', 'ASC')
+    ->get();
         // dd( $handling_airports);
 
 
