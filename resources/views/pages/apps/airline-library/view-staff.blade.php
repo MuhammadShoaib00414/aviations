@@ -49,6 +49,9 @@
             background: #f8f9fa;
             border-top: 1px solid #dee2e6;
         }
+        #kt_table_read_and_sign_library_staff tbody tr{
+            height: 35px;
+        }
     </style>
     @section('title', 'View Staff')
     <div class=" d-flex align-items-start">

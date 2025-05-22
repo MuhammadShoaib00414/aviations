@@ -55,25 +55,26 @@
             /* Adjust the icon size if needed */
         }
     </style>
-    <div class=" d-flex align-items-start mb-3">
-        <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Admin</a></li>
-                @can('List')
-                    <li><a href="{{ url('/airline-library-index/' . $airline->id) }}" aria-current="page">Airline Library</a></li>
-                @endcan
-                <li><a href="#" class="w-200px"> Folder Structure</a></li>
-            </ul>
+    <div class="row justify-content-between align-items-center">
+        <div class="col">
+            <div class=" d-flex align-items-start mb-3">
+                <div aria-label="Breadcrumb" class="steps rounded">
+                    <ul class="d-flex mb-0 list-style-none ps-0">
+                        <li><a href="#">Admin</a></li>
+                        @can('List')
+                            <li><a href="{{ url('/airline-library-index/' . $airline->id) }}" aria-current="page">Airline Library</a></li>
+                        @endcan
+                        <li><a href="#" class="w-200px"> Folder Structure</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="d-flex justify-content-end">
+                <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+            </div>
         </div>
     </div>
-
-    <div class="col">
-        <div class="d-flex justify-content-end">
-            <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
-        </div>
-    </div>
-
-
     <div class="modal fade" id="Create-Folder2" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -146,7 +147,7 @@
                         <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
                            style="color: black !important;"></i> {{ $folder->name }}
                     </button>
-                    <div class="step1 buttons1 rounded-end mb-2">
+                    <div class="step1 buttons1 rounded-end mb-4">
                         <div class="folder-icons d-flex align-items-center">
                             <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
                             @if ($folder->type !== 'gsrm')
@@ -164,9 +165,10 @@
                                     class="accordion-header-container d-flex justify-content-between align-items-center">
                                     <button class="step2 accordion-header rounded-start mb-4 d-flex"
                                             onclick="toggleAccordion('subfolder-{{ $subfolder->id }}')">
-                                        {{ $subfolder->name }}
+                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                           style="color: rgb(0, 0, 0) !important;"></i>{{ $subfolder->name }}
                                     </button>
-                                    <div class="step2 buttons1 rounded-end mb-2">
+                                    <div class="step2 buttons1 rounded-end mb-4">
                                         <div class="folder-icons d-flex align-items-center">
                                             <i class="fas fa-edit icon text-dark mx-2"
                                                onclick="editFolder({{ $subfolder->id }})"></i>
@@ -186,9 +188,10 @@
                                                     class="accordion-header-container d-flex justify-content-between align-items-center">
                                                     <button class="step3 accordion-header rounded-start mb-4 d-flex"
                                                             onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
-                                                        {{ $subchild->name }}
+                                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                           style="color: rgb(255, 255, 255) !important;"></i>{{ $subchild->name }}
                                                     </button>
-                                                    <div class="step3 buttons1 rounded-end mb-2">
+                                                    <div class="step3 buttons1 rounded-end mb-4">
                                                         <div class="folder-icons d-flex align-items-center">
                                                             <i class="fas fa-edit icon text-light mx-2"
                                                                onclick="editFolder({{ $subchild->id }})"></i>

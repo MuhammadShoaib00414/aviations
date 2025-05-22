@@ -90,13 +90,6 @@
                 <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
                     name="folder_id">
                     <option value="" selected>Select Folder</option>
-                    {{--                        @foreach ($folders as $folder) --}}
-                    {{--                            <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option> --}}
-                    {{--                            @foreach ($folder->children as $child) --}}
-                    {{--                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $child->id }}">-- {{ $child->name }}</option> --}}
-                    {{--                            @endforeach --}}
-                    {{--                        @endforeach --}}
-
                     @foreach ($folders as $folder)
                         @if ($folder->parent_id === null)
                             <option {{ $library->folder_id == $folder->id ? 'selected' : '' }}
@@ -195,7 +188,7 @@
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
-                    <div class="modal-body py-3">
+                    <div class="modal-body pt-2 pb-0">
                         <form id="assignForm">
                             <div class="row">
                                 <div class="col-12 d-flex mt-3">
@@ -211,7 +204,7 @@
                                     </select>
                                 </div>
 
-                                <div class="col-12 d-flex mt-3">
+                                <div class="col-12 d-flex mt-7">
                                     <label class="w-150px" for="positionSelect">Position</label>
                                     <select class="input rounded" id="positionSelect" multiple="multiple">
                                         <option value="">Select Position</option>
@@ -224,7 +217,7 @@
                                     </select>
                                 </div>
 
-                                <div class="col-12 d-flex mt-3">
+                                <div class="col-12 d-flex mt-7">
                                     <label class="w-150px" for="employeeSelect">Employee</label>
                                     <select class="input rounded" id="employeeSelect" multiple="multiple">
                                         <option value="">Select Employee</option>
@@ -236,17 +229,15 @@
                                         @endforeach
                                     </select>
                                 </div>
+                                <div class="col-12 d-flex mt-7 mb-5">
+                                    <label class="w-150px" for="timeLimit">Sign By</label>
+
+                                    <input class="input rounded target-time-limit" id="timeLimit"
+                                        value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
+                                </div>
                             </div>
-
-                            <div class="col-12 d-flex mt-3">
-                                <label class="w-150px" for="timeLimit">Time Limit:</label>
-
-                                <input class="input rounded target-time-limit" id="timeLimit"
-                                    value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
-                            </div>
-
-                            <div class="modal-footer p-0">
-                                <button type="submit" class="submitButton">Assign</button>
+                            <div class="modal-footer px-0 py-4">
+                                <button type="submit" class="submitButton me-0">Assign</button>
                             </div>
                         </form>
                     </div>

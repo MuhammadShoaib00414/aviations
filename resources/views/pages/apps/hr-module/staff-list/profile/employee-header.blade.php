@@ -363,7 +363,7 @@
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#license-approvals" role="tab" id="licenseApprovalTab">
-                    {{ __('License Approvals') }}
+                    {{ __('Licenses & Approvals') }}
                 </a>
             </li>
         @endcan
