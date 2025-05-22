@@ -652,7 +652,7 @@
                         {
                             data: 'name',
                             name: 'name',
-                            class: 'text-nowrap'
+                            class: 'text-wrap'
                         },
                         {
                             data: 'abbr',
@@ -786,6 +786,7 @@
                             searchable: false
                         },
                     ],
+
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
                         var api = this.api();
@@ -794,18 +795,7 @@
                         }).nodes().each(function(cell, i) {
                             cell.innerHTML = i + 1;
                         });
-                    },
-                    columnDefs: [{
-                            targets: [0],
-                            width: "5%"
-                        },
-                        {
-                            targets: [1],
-                            width: "5%"
-                        },
-                    ],
-
-
+                    }
 
                 });
                 // Export to CSV

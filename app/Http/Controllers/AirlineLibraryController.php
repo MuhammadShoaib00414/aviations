@@ -94,7 +94,7 @@ class AirlineLibraryController extends Controller
                 $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
                 $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
                 $locationNames = $locationNames->map(function ($airport) {
-                    return $airport->iata_code . ' | ' . $airport->icao_code;
+                    return $airport->iata_code;
                 })->toArray();
 
                 $handlingAirports = Airport::where('handling_airport', 1)->pluck('name')->toArray();
@@ -383,7 +383,7 @@ class AirlineLibraryController extends Controller
 
                     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
                     $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                        return $airport->iata_code;
                     })->toArray();
                     return implode(', ', $locationNames);
                 })
@@ -443,7 +443,7 @@ class AirlineLibraryController extends Controller
                     $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
                     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
                     $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                        return $airport->iata_code;
                     })->toArray();
                     return implode(', ', $locationNames);
                 })
