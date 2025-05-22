@@ -45,13 +45,16 @@
 
             <div class="col-lg-8 col-sm-6 mt-2">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="submitButton mt-0 submitButton-red me-3 bulk-delete-btn w-95px" >
+                    <button type="button" class="submitButton mt-0 submitButton-red me-3 bulk-delete-btn w-95px">
                         Delete
                     </button>
-                    <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-95px"
-                        id="bulk-change-btn">
-                        Bulk Change
-                    </button>
+                    @can('Bulk Change')
+                        <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-95px"
+                            id="bulk-change-btn">
+                            Bulk Change
+                        </button>
+                    @endcan
+
                     <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
@@ -94,7 +97,8 @@
                 id="kt_table_aircraft_registration">
                 <thead class="text-center h-20px">
                     <tr>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAll"> Sel</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox"
+                                id="selectAll"> Sel</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>

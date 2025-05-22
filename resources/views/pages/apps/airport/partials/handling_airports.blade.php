@@ -8,10 +8,13 @@
 @endpush
 <div class="row mt-2">
     <div class="add-button col-sm-6 col-lg-2  text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Airport
-        </button>
+        @can('Handling Airport Create')
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add Airport
+            </button>
+        @endcan
+
     </div>
     <div class="col-sm-6 col-lg-10">
         <div class="d-flex justify-content-end exportBtns">
@@ -75,8 +78,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="addTerminalTitle">Add New Terminal</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body py-2">
@@ -132,8 +136,9 @@
                         Add Airport Number
                     </h5>
                 </div>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
