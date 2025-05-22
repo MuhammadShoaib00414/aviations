@@ -727,114 +727,7 @@
             </form>
         </div>
     </div>
-    <div class="modal fade" id="UnassignStaff" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Unassign Asset
-                    </h5>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <form id="returnForm">
-                    <div class="modal-body py-2">
-                        <div class="row">
-                            <input type="hidden" name="asset_id" value="">
-
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Asset Name</label>
-                                <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="asset_name" readonly="">
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Returned From</label>
-                                <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="returned_from" readonly="">
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Attachment</label>
-                                <div class="input-group">
-                                    <input required="" type="file" autocomplete="off" class="input rounded"
-                                        value="" name="return_attachment">
-                                </div>
-                            </div>
-                            {{-- <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Department Returned to</label>
-                                <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px dep" name="department_id"
-                                        id="d_id">
-                                        <option value="" selected disabled>Select Department</option>
-                                        @foreach ($department as $item)
-                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Position Returned To</label>
-                                <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px pos" name="position_id"
-                                        id="p_id">
-                                        <option value="" selected disabled>Select Postion</option>
-                                        @foreach ($position as $item)
-                                            <option value="{{ $item->id }}"
-                                                data-department="{{ $item->department_id }}">{{ $item->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div> --}}
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Employee Returned To</label>
-                                <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id"
-                                        id="e_id">
-                                        <option value="" selected disabled>Select employee</option>
-                                        @foreach ($employee as $item)
-                                            <option value="{{ $item->id }}"
-                                                data-position="{{ $item->designation_id }}"
-                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
-                                                data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Return Date</label>
-                                <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded datepicker" value="" name="Return_Date">
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Reason Of Return</label>
-                                <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="Return_Reason">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer pt-0">
-                        <button type="submit" id="returnsubmit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                            <i class="fa-save fa-solid"></i></button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+    
 
 
     <div class="modal fade" id="allocateEquipmentStaff" tabindex="-1" role="dialog"
@@ -1053,103 +946,10 @@
             </div>
         </div>
     </div>
-    <div id="editDocumentModal" class="modal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <div class="d-flex align-items-center">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            Edit Document
-                        </h5>
-                    </div>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="editDocumentForm" enctype="multipart/form-data">
-                        <input type="hidden" name="assignment_id" id="documentId">
-                        <div class="mb-3">
-                            <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
-                                required>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green" id="saveDocument">Save</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="uploadDocumentModal" class="modal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <div class="d-flex align-items-center">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
-                            Upload Document
-                        </h5>
-                    </div>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="uploadDocumentForm" enctype="multipart/form-data">
-                        <input type="hidden" name="assignment_id" id="uploadDocumentId">
-                        <div class="mb-3">
-                            <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentD" id="documentFile"
-                                required>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green"
-                        id="uploadDocumentButton">Upload</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="editDocumentModalE" class="modal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <div class="d-flex align-items-center">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            Edit Document
-                        </h5>
-                    </div>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="editDocumentFormE" enctype="multipart/form-data">
-                        <input type="hidden" name="assignment_id" id="documentIdE">
-                        <div class="mb-3">
-                            <label for="documentFile" class="form-label">Upload New File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentE" id="documentFile"
-                                required>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green" id="saveDocumentE">Save</button>
-                </div>
-            </div>
-        </div>
-    </div>
+
+    
+    
+    
     <div id="editDocumentModalEQ" class="modal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content bg-light">
@@ -1217,39 +1017,7 @@
             </div>
         </div>
     </div>
-    <div id="uploadDocumentModalE" class="modal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <div class="d-flex align-items-center">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            Upload Document
-                        </h5>
-                    </div>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="uploadDocumentFormE" enctype="multipart/form-data">
-                        <input type="hidden" name="assignment_id" id="uploadDocumentIdE">
-                        <div class="mb-3">
-                            <label for="documentFile" class="form-label">Choose File</label>
-                            <input type="file" class="input rounded h-25px" name="attachmentE"
-                                id="documentFile" required>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green"
-                        id="uploadDocumentButtonE">Upload</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    
     <div id="uploadEquipmentAccDocument" class="modal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content bg-light">
