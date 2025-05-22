@@ -46,8 +46,13 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('all-flights', [FlightCommController::class, 'allFlights']);
       Route::post('get-flight-details', [FlightCommController::class, 'flightDetails']);
       Route::post('get-chat', [FlightCommController::class, 'getChat']);
+      Route::post('send-trc', [FlightCommController::class, 'sendTrc']);
       Route::post('attachment-send', [FlightCommController::class, 'attachmentSend']);
       Route::post('arr-send', [FlightCommController::class, 'sendArr']);
+      Route::post('get-aircraft-type', [FlightCommController::class, 'aircraftType']);
+      Route::post('get-aircraft-reg', [FlightCommController::class, 'aircraftRegistration']);
+      Route::post('get-flight-no', [FlightCommController::class, 'flightNumber']);
+
    });
 });
 
