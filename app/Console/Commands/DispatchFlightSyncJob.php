@@ -23,15 +23,15 @@ class DispatchFlightSyncJob extends Command
     protected $description = 'Command description';
 
     /**
-     * Execute the console command.
+     * Execute the console command.ke
      */
     public function handle()
     {
         SyncFlightDataJob::dispatch()->onQueue('update-flight-data');
         $this->info('Flight sync job dispatched!');
 
-        SyncFlightPositionDataJob::dispatch()->onQueue('update-flight-position');
+        // SyncFlightPositionDataJob::dispatch()->onQueue('update-flight-position');
      
-        $this->info('Flight Position sync job dispatched');
+        // $this->info('Flight Position sync job dispatched');
     }
 }
