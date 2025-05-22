@@ -29,7 +29,7 @@
 
         .news-ticker-container {
             position: relative;
-            min-height: 60px;
+            min-height: 45px;
             overflow: hidden;
             background-color: #ffb007;
             display: flex;
@@ -1628,7 +1628,7 @@
         const items = ticker.querySelectorAll('.news-ticker-item');
         let current = 0;
         let inStartTime = null;
-        let remainingInTime = 30000; // milliseconds
+        let remainingInTime = 6000; // milliseconds
         let displayTimeout = null;
         let outTimeout = null;
         let isPaused = false;
@@ -1662,7 +1662,7 @@
             item.style.zIndex = '2';
 
             inStartTime = Date.now();
-            remainingInTime = 30000;
+            remainingInTime = 6000;
 
             scheduleOutAnimation(index);
         }
