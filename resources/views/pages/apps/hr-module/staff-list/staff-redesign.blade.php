@@ -75,7 +75,7 @@
                                     <th class="px-4 py-1 align-middle" nowrap="nowrap">{{ __('Last Viewed') }}</th>
                                     <th class="px-4 py-1 align-middle">{{ __('Actions') }}</th>
                                     <th class="px-4 py-1 align-middle" nowrap="nowrap">{{ __('Viewed & Signed') }}</th>
-                                    <th class="px-4 py-1 align-middle"></th>
+                                    <th class="px-4 py-1 align-middle">Status</th>
                                 </tr>
                             </thead>
                             <tbody>
