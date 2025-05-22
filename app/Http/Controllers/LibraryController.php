@@ -977,8 +977,8 @@ class LibraryController extends Controller
             $library->save();
             $user = auth()->user();
             $device_token = $user->fcm_token;
-            $response = $this->firebaseService->sendNotification('Library', 'You have Signed the document ' . $library->name.now(), $device_token);
-            $message = 'You Have Viewed Document ' . $library->name;
+            $message = 'You have Signed the document ,' . $library->name. now();
+            $response = $this->firebaseService->sendNotification('Library', $message, $device_token);
             Notification::create([
                 'user_id' => $user->id,
                 'title' => 'Library',
@@ -989,13 +989,14 @@ class LibraryController extends Controller
 
             $assigned_user = User::where('name', $library->created_by_user)->first();
             if ($assigned_user) {
-                $device_token = $assigned_user->fcm_token;
-                $response = $this->firebaseService->sendNotification('Library', $user->name . ' Signed the document ' . $library->name.now(), $device_token);
-                $message = 'You Have Viewed Document ' . $library->name;
+                $device_tokenasigne = $assigned_user->fcm_token;
+                $messageassignee = $user->name . ' Signed the document ,' . $library->name. now();
+
+                $response = $this->firebaseService->sendNotification('Library', $messageassignee, $device_tokenasigne);
                 Notification::create([
                     'user_id' => $assigned_user->id,
                     'title' => 'Library',
-                    'notification' => $message,
+                    'notification' => $messageassignee,
                     'url' => url('/airline-library-index/' . $library->airline_id),
                     'document' => null,
                 ]);
