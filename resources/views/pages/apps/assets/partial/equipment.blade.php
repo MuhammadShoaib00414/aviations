@@ -230,7 +230,7 @@
                                             <select autocomplete="off" class="input rounded h-25px AddAuthSelect"
                                                 name="authorised_by" id="authselect2">
                                                 <option value="" selected disabled>Select Staff</option>
-                                                @foreach ($employee as $item)
+                                                @foreach ($employees as $item)
                                                     <option value="{{ $item->id }}"
                                                         data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                         data-name="{{ $item->name }}">
@@ -248,7 +248,7 @@
                                             <select autocomplete="off" class="input rounded h-25px AddOrderSelect"
                                                 name="order_by" id="orderselect2">
                                                 <option value="" selected disabled>Select Staff</option>
-                                                @foreach ($employee as $item)
+                                                @foreach ($employees as $item)
                                                     <option value="{{ $item->id }}"
                                                         data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                         data-name="{{ $item->name }}">
@@ -267,7 +267,7 @@
                                             <select autocomplete="off" class="input rounded h-25px AuthReceiveSelect"
                                                 name="receive_by" id="reciveselect2">
                                                 <option value="" selected disabled>Select Staff</option>
-                                                @foreach ($employee as $item)
+                                                @foreach ($employees as $item)
                                                     <option value="{{ $item->id }}"
                                                         data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                         data-name="{{ $item->name }}">
@@ -453,7 +453,7 @@
                                     <select autocomplete="off" class="input rounded h-25px" id="acc_department"
                                         name="acc_department">
                                         <option value="" selected disabled>Select Department</option>
-                                        @foreach ($department as $item)
+                                        @foreach ($departments as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
                                     </select>
@@ -465,7 +465,7 @@
                                     <select autocomplete="off" class="input rounded h-25px" id="acc_position"
                                         name="acc_position">
                                         <option value="" selected disabled>Select Postion</option>
-                                        @foreach ($position as $item)
+                                        @foreach ($positions as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}">{{ $item->name }}
                                             </option>
@@ -479,7 +479,7 @@
                                     <select autocomplete="off" class="input rounded h-25px" id="acc_staff"
                                         name="acc_staff">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
@@ -535,8 +535,8 @@
                                     <select autocomplete="off" multiple="multiple" class="input rounded h-25px"
                                         name="department_id[]" id="Assdepartmentid">
                                         <option value="select-all">Select All</option>
-                                        @foreach ($department as $department)
-                                            <option value="{{ $department->id }}">{{ $department->name }}
+                                        @foreach ($departments as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -548,7 +548,7 @@
                                     <select autocomplete="off" multiple="multiple" class="input rounded h-25px"
                                         name="position_id[]" id="Asspositionid">
                                         <option value="select-all">Select All</option>
-                                        @foreach ($position as $item)
+                                        @foreach ($positions as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}">
                                                 {{ $item->name }}</option>
@@ -568,7 +568,7 @@
                                         id="Assemployeeid" data-placeholder="Select Employee"
                                         data-close-on-select="false" data-allow-clear="true">
                                         <option value="select-all">Select All</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-position="{{ $item->designation_id }}"
                                                 data-department="{{ $item->department_id }}"
@@ -642,7 +642,7 @@
                                         <label class="w-250px">Equipment Type</label>
                                         <div class="input-group flex-nowrap">
                                             <select class="input rounded h-25px" name="equipment_type"
-                                                id="equipmentTypeDropdown">
+                                                id="editequipmentTypeDropdown">
                                                 <option value="">Select Equipment Type</option>
                                             </select>
                                             <button type="button" class=" bg-transparent border-0 pe-0"
@@ -733,7 +733,7 @@
                                             <select autocomplete="off" class="input rounded h-25px EditAuthSelect"
                                                 name="authorised_by" id="authselect2">
                                                 <option value="" selected disabled>Select Staff</option>
-                                                @foreach ($employee as $item)
+                                                @foreach ($employees as $item)
                                                     <option value="{{ $item->id }}"
                                                         data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                         data-name="{{ $item->name }}">
@@ -751,7 +751,7 @@
                                             <select autocomplete="off" class="input rounded h-25px EditOrderSelect"
                                                 name="order_by" id="orderselect2">
                                                 <option value="" selected disabled>Select Staff</option>
-                                                @foreach ($employee as $item)
+                                                @foreach ($employees as $item)
                                                     <option value="{{ $item->id }}"
                                                         data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                         data-name="{{ $item->name }}">
@@ -770,7 +770,7 @@
                                             <select autocomplete="off" class="input rounded h-25px EditReceiveSelect"
                                                 name="receive_by" id="reciveselect2">
                                                 <option value="" selected disabled>Select Staff</option>
-                                                @foreach ($employee as $item)
+                                                @foreach ($employees as $item)
                                                     <option value="{{ $item->id }}"
                                                         data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                         data-name="{{ $item->name }}">
@@ -915,6 +915,202 @@
 @endcan
 
 
+@can('Equipment List Edit')
+    <div class="modal fade" id="EditAllocateEquipmentStaff" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Assign Equipment
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="EditEquipmentAssign">
+                    <div class="modal-body py-2">
+                        <div class="row">
+
+                            <input type="hidden" name="EditAssignEquipId" id="EditAssignEquipId" value="">
+                            <div class="d-flex mt-3">
+                                <input class="h-15px w-15px" type="checkbox" name="accountability" id="accountability"
+                                    value="yes">
+                                <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="accountability">
+                                    Equipment Accountability
+                                </label>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Attachment</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                                        name="acc_attachment">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
+                                <label class="w-250px">Department</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" id="edit_acc_department"
+                                        name="acc_department">
+                                        <option value="" selected disabled>Select Department</option>
+                                        @foreach ($departments as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
+                                <label class="w-250px">Position</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" id="edit_acc_position"
+                                        name="acc_position">
+                                        <option value="" selected disabled>Select Postion</option>
+                                        @foreach ($positions as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}">{{ $item->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Accountable (Staff)</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" id="edit_acc_staff"
+                                        name="acc_staff">
+                                        <option value="" selected disabled>Select Staff</option>
+                                        @foreach ($employees as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}"
+                                                data-position="{{ $item->designation_id }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="d-flex mt-3">
+                                <input class="h-15px w-15px" type="checkbox" name="assign_staff" id="assign_staff"
+                                    value="yes">
+                                <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="assign_staff">
+                                    Equipment Assign to Staff
+                                </label>
+                            </div>
+
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Asset Location</label>
+                                <div class="input-group h-25px">
+                                    {{-- <input required="" type="text" autocomplete="off"
+                                            class="input rounded h-25px" value="" name="asset_location"> --}}
+                                    <select autocomplete="off" class="EditEquipAssignLocation input rounded h-25px"
+                                        name="asset_location" id="asset_location" tabindex="1">
+                                        <option value="" selected disabled>Select Location</option>
+                                        @foreach ($handling as $item)
+                                            <option value="{{ $item->iata_code }}">{{ $item->iata_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Attachment</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                                        name="attachment">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
+                                <label class="w-250px">Assigned Department</label>
+                                <div class="input-group h-25px">
+                                    {{-- <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
+                                            <option value="" selected disabled>Select Department</option>
+                                            @foreach ($department as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select> --}}
+                                    <select autocomplete="off" multiple="multiple" class="input rounded h-25px"
+                                        name="department_id[]" id="EditAssdepartmentid">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($departments as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4" style="display: none !important">
+                                <label class="w-250px">Assigned Position</label>
+                                <div class="input-group h-25px">
+                                    <select autocomplete="off" multiple="multiple" class="input rounded h-25px"
+                                        name="position_id[]" id="EditAsspositionid">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($positions as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-department="{{ $item->department_id }}">
+                                                {{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    {{-- <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
+                                            <option value="" selected disabled>Select Position</option>
+                                        </select> --}}
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Assigned Employee</label>
+                                <div class="input-group h-25px">
+                                    <select autocomplete="off" multiple="multiple"
+                                        class="AddEquipAssignEmpId input rounded h-25px" name="employee_id[]"
+                                        id="EditAssemployeeid" data-placeholder="Select Employee"
+                                        data-close-on-select="false" data-allow-clear="true">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($employees as $item)
+                                            <option value="{{ $item->id }}"
+                                                data-position="{{ $item->designation_id }}"
+                                                data-department="{{ $item->department_id }}"
+                                                data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-name="{{ $item->name }}">
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                        @endforeach
+                                    </select>
+                                    {{-- <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
+                                            <option value="" selected disabled>Select Employee</option>
+                                        </select> --}}
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Assignment Date</label>
+                                <div class="input-group h-25px">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded h-25px datepicker" value="" name="assignment_date"
+                                        id="assignment_date">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button type="button" id="EditEquipAssignBackBtn"
+                            class="submitButton submitButton-info d-flex justify-content-between align-items-center"><i
+                                class="fa-arrow-left fa-solid"></i> Back</button>
+                        <button type="submit" id="EditEquipAssignBtnSubmit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endcan
+
+
 
 
 
@@ -1009,8 +1205,8 @@
                     <input type="hidden" name="equip_acc_id" id="equip_acc_id">
                     <div class="mb-3">
                         <label for="documentFile" class="form-label">Choose File</label>
-                        <input type="file" class="input rounded h-25px" name="Accattachment" id="Accattachment"
-                            required>
+                        <input type="file" class="input rounded h-25px" name="Accattachment"
+                            id="Accattachment" required>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -1025,8 +1221,9 @@
 {{-- Equipment Js Code Here --}}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const equipmentTypeDropdown = document.querySelector('select[name="equipment_type"]');
-        const equipmentIdInput = document.querySelector('input[name="equipment"]');
+        const equipmentTypeDropdown = document.querySelector(
+        '#AddEquipmentsForm select[name="equipment_type"]');
+        const equipmentIdInput = document.querySelector('#AddEquipmentsForm input[name="equipment"]');
 
         equipmentTypeDropdown.addEventListener('change', function() {
             const equipmentType = equipmentTypeDropdown.value;
@@ -1047,7 +1244,58 @@
             }
         });
     });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const equipmentTypeDropdown = document.querySelector(
+            '#EditEquipmentsForm select[name="equipment_type"]');
+        const equipmentIdInput = document.querySelector('#EditEquipmentsForm input[name="equipment"]');
+
+        equipmentTypeDropdown.addEventListener('change', function() {
+            const equipmentType = equipmentTypeDropdown.value;
+
+            if (equipmentType) {
+                // Make an AJAX request to fetch the next equipment ID
+                fetch(`/get-next-equipment-id/${equipmentType}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.nextEquipmentId) {
+                            // Update the input field with the next equipment ID
+                            equipmentIdInput.value = data.nextEquipmentId;
+                        }
+                    })
+                    .catch(error => console.error('Error fetching equipment ID:', error));
+            } else {
+                equipmentIdInput.value = ''; // Clear input if no equipment type is selected
+            }
+        });
+    });
+
     $(document).ready(function() {
+
+        function refreshEquipmentTypeDropdown() {
+
+
+            $.ajax({
+                url: '/equipment-types',
+                type: 'GET',
+                success: function(response) {
+                    if (response.success) {
+
+                        let options = '<option value="">Select Equipment Type</option>';
+                        response.data.forEach(function(type) {
+                            options += `<option value="${type.id}">${type.name}</option>`;
+                        });
+                        $('#equipmentTypeDropdown').html(options);
+                        $('#editequipmentTypeDropdown').html(options)
+
+                    }
+                },
+                error: function() {
+                    alert('Failed to load equipment types.');
+                },
+            });
+        }
+        refreshEquipmentTypeDropdown()
         // Initialize DataTable and assign it to the `table` variable
         let table = $('#InventoryTable').DataTable({
             processing: true,
@@ -1289,28 +1537,28 @@
 
     $(document).ready(function() {
 
-        $('#departmentid').select2({
-            dropdownParent: $('#AddAllocateEquipmentStaff'),
-            placeholder: "Select Department",
-            allowClear: true,
-        });
-        $('#positionid').select2({
-            dropdownParent: $('#AddAllocateEquipmentStaff'),
-            placeholder: "Select Position",
-            allowClear: true,
-        });
-        $('#employeeid').select2({
-            dropdownParent: $('#AddAllocateEquipmentStaff'),
-            placeholder: "Select Employee",
-            allowClear: true,
-        });
+        // $('#departmentid').select2({
+        //     dropdownParent: $('#AddAllocateEquipmentStaff'),
+        //     placeholder: "Select Department",
+        //     allowClear: true,
+        // });
 
-        ApplyEmployeeSelect2WithAirportCode('#acc_staff', '#AddAllocateEquipmentStaff', "Select Employee");
-        // $('#acc_staff').select2({
-        //     dropdownParent: $('#allocateEquipmentStaff'),
+        // $('#positionid').select2({
+        //     dropdownParent: $('#AddAllocateEquipmentStaff'),
+        //     placeholder: "Select Position",
+        //     allowClear: true,
+        // });
+
+        // $('#employeeid').select2({
+        //     dropdownParent: $('#AddAllocateEquipmentStaff'),
         //     placeholder: "Select Employee",
         //     allowClear: true,
         // });
+
+        ApplyEmployeeSelect2WithAirportCode('#acc_staff', '#AddAllocateEquipmentStaff', "Select Employee");
+        ApplyEmployeeSelect2WithAirportCode('#edit_acc_staff', '#EditAllocateEquipmentStaff',
+            "Select Employee");
+
 
         $('#acc_position').select2({
             dropdownParent: $('#allocateEquipmentStaff'),
@@ -1341,8 +1589,38 @@
         });
 
 
-        const allPositions = $('#positionid option').clone();
-        const allEmployees = $('#employeeid option').clone();
+        $('#edit_acc_position').select2({
+            dropdownParent: $('#allocateEquipmentStaff'),
+            placeholder: "Select Position",
+            allowClear: true,
+        });
+
+        $('#edit_acc_department').select2({
+            dropdownParent: $('#allocateEquipmentStaff'),
+            placeholder: "Select Deparment",
+            allowClear: true,
+        });
+
+
+        $("#edit_acc_staff").on("change", function() {
+            const selectedOption = $(this).find('option:selected');
+            const departmentId = selectedOption.data('department');
+            const PositionId = selectedOption.data('position');
+
+
+            $('#edit_acc_position')
+                .val(PositionId)
+                .trigger('change');
+
+            $('#edit_acc_department')
+                .val(departmentId)
+                .trigger('change')
+        });
+
+
+
+        // const allPositions = $('#positionid option').clone();
+        // const allEmployees = $('#employeeid option').clone();
 
 
         const allAssPositions = $('#Asspositionid option').clone();
@@ -1441,6 +1719,107 @@
 
 
         });
+
+
+
+        const allEditAssPositions = $('#EditAsspositionid option').clone();
+        const allEditAssDepartments = $('#EditAssdepartmentid option').clone();
+        const allEditAssEmployees = $('#EditAssemployeeid option').clone();
+
+        function InitializeMultiSelect(element, parent) {
+            $(`${element}`).select2({
+                dropdownParent: $(parent),
+                closeOnSelect: false,
+            })
+
+            $(`${element}`).on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                        'selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $(`${element}`).on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                    .length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text(
+                        "Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text(
+                        "Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text(
+                        "Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
+            });
+        }
+
+
+        InitializeMultiSelect('#EditAsspositionid', '#EditAllocateEquipmentStaff')
+        InitializeMultiSelect('#EditAssdepartmentid', '#EditAllocateEquipmentStaff')
+
+
+
+
+
+
+        $('#EditAssemployeeid').on('change', function() {
+
+            const selectedOption = $(this).find('option:selected');
+
+            const departmentId = selectedOption.data('department');
+            const positionId = selectedOption.data('position');
+
+            if ($(this).prop('multiple')) {
+
+                const selectedDepartments = [];
+                const selectedPositions = [];
+
+                $(this).find('option:selected').each(function() {
+                    selectedDepartments.push($(this).data('department'));
+                    selectedPositions.push($(this).data('position'));
+                });
+
+
+                $('#EditAssdepartmentid').val(selectedDepartments).trigger('change');
+
+
+                $('#EditAsspositionid').val(selectedPositions).trigger('change');
+            } else {
+
+                $('#EditAssdepartmentid').val(departmentId).trigger('change');
+
+
+                $('#EditAsspositionid').val(positionId).trigger('change');
+            }
+
+
+        });
+
+
 
         // Equipment Next Button Here
 
@@ -1792,6 +2171,19 @@
 
         // Edit Modal Hidden Work Here
 
+
+        $("#EditAllocateEquipmentStaff").on('hidden.bs.modal', function() {
+            $("#EditEquipmentAssign")[0].reset();
+            $("#EditEquipmentAssign select[name='asset_location']").val('').trigger('change');
+            $("#EditEquipmentAssign select[name='acc_department']").val('').trigger('change');
+            $("#EditEquipmentAssign select[name='acc_position']").val('')
+                .trigger('change');
+            $("#EditEquipmentAssign select[name='acc_staff']").val('')
+                .trigger('change');
+            $('#EditEquipmentAssign .AddEquipAssignEmpId').val('')
+                .trigger('change');
+        })
+
         $('#EditEquipment').on('hidden.bs.modal', function() {
             $('#EditEquipmentsForm')[0].reset();
             $('.EditAuthSelect').val('').trigger(
@@ -1799,6 +2191,270 @@
             $('.EditOrderSelect').val('').trigger('change');
             $('.EditReceiveSelect').val('').trigger('change');
             $('.EditAssetLifeSpan').val('').trigger('change');
+        });
+
+
+
+
+
+        // Edit Equipment Data Fetch Here
+
+        $('#EquipnmentTable').on('click', '.editequipment', function() {
+            const equipmentid = $(this).data('id');
+
+            $.get(`/equipment/${equipmentid}/edit`, function(data) {
+
+                $('#EditEquipmentsForm #Equipment_ID').val(data.id);
+                $('#EditEquipmentsForm select[name="equipment_type"]').val(data
+                    .equipment_type);
+                $('#EditEquipmentsForm input[name="equipment"]').val(data.equipment_id);
+                $('#EditEquipmentsForm input[name="Equipment_name"]').val(data
+                    .equipment_name);
+                $('#EditEquipmentsForm input[name="Company_name"]').val(data.company_name);
+                $('#EditEquipmentsForm input[name="Model"]').val(data.model);
+                $('#EditEquipmentsForm input[name="Serial_number"]').val(data
+                    .serial_number);
+                $('#EditEquipmentsForm input[name="Registration_number"]').val(data
+                    .registration_number);
+                $('#EditEquipmentsForm input[name="QR_code"]').val(data.qr_code);
+                $('#EditEquipmentsForm input[name="Purchase_date"]').val(data
+                    .purchase_date);
+                $('#EditEquipmentsForm input[name="Warranty_date"]').val(data
+                    .warranty_date);
+                $('#EditEquipmentsForm select[name="authorised_by"]').val(data
+                        .authorised_by)
+                    .trigger(
+                        'change');
+                $('#EditEquipmentsForm select[name="order_by"]').val(data.order_by).trigger(
+                    'change');
+                $('#EditEquipmentsForm select[name="receive_by"]').val(data.receive_by)
+                    .trigger(
+                        'change');
+                $('#EditEquipmentsForm input[name="year_of_manufacture"]').val(data
+                    .year_of_manufacture);
+                $('#EditEquipmentsForm textarea[name="details"]').val(data.details);
+                $('#EditEquipmentsForm input[name="fuel_type"]').val(data.fuel_type);
+                $('#EditEquipmentsForm input[name="operational_use"]').val(data
+                    .operational_use);
+                $('#EditEquipmentsForm input[name="purchase_cost"]').val(data
+                    .purchase_cost);
+                $('#EditEquipmentsForm input[name="current_value"]').val(data
+                    .current_value);
+                $('#EditEquipmentsForm select[name="asset_life_span"]').val(data
+                        .asset_life_span)
+                    .trigger(
+                        'change');
+
+
+
+
+                $('#EditEquipment').modal('show');
+            });
+        });
+
+
+        // Edit Euipment Next Button Work Here
+
+        $(document).on('click', '#EditEquipmentNextBtn', function() {
+
+            let formData = {};
+            let isValid = true;
+            let requiredFields = ['equipment_type', 'Equipment_name', 'equipment', 'Company_name'];
+            let errorMessages = {
+                'equipment_type': 'Equipment type is required',
+                'Equipment_name': 'Equipment name is required',
+                'equipment': 'Equipment ID is required',
+                'Company_name': 'Company name is required',
+
+            };
+
+            requiredFields.forEach(function(field) {
+                let input = $(`#EditEquipmentsForm [name="${field}"]`);
+                let value = input.val().trim();
+
+                if (!value) {
+                    isValid = false;
+                    flasher.error(`${errorMessages[field]}`);
+                    return
+
+                } else {
+                    formData[field] = value;
+                }
+            });
+            if (!isValid) {
+                return;
+            }
+
+            $('#EditEquipmentsForm :input').not(
+                '[name="equipment_type"], [name="Equipment_name"], [name="equipment"],[name="Company_name"]'
+            ).each(
+                function() {
+                    let name = $(this).attr('name');
+                    if (name) {
+                        formData[name] = $(this).val();
+                    }
+                });
+
+
+            sessionStorage.setItem('EditEquipmentData', JSON.stringify(formData));
+
+
+
+            let savedData = sessionStorage.getItem('EditAssignEquipmentData');
+            let EquipmentID = $('#Equipment_ID').val()
+
+            if (savedData) {
+                try {
+                    let AssignedData = JSON.parse(savedData);
+                    if (AssignedData.accountability == 'yes') {
+                        $('#EditEquipmentAssign input[name="accountability"]').prop('checked', true)
+                    }
+
+                    $("#EditEquipmentAssign input[name='EditAssignEquipId']").val(AssignedData
+                        .EditAssignEquipId)
+                    $('#EditEquipmentAssign select[name="asset_location"]').val(AssignedData
+                        .asset_location).trigger('change');
+                    $('#EditEquipmentAssign select[name="acc_department"]').val(AssignedData
+                        .acc_department).trigger('change');
+                    $('#EditEquipmentAssign select[name="acc_position"]').val(AssignedData.position_id)
+                        .trigger('change');
+                    $('#EditEquipmentAssign select[name="acc_staff"]').val(AssignedData.acc_staff)
+                        .trigger('change');
+
+                    if (AssignedData.assign_staff == 'yes') {
+                        $('#EditEquipmentAssign input[name="assign_staff"]').prop('checked', true)
+                    }
+
+                    $('#EditEquipmentAssign .AddEquipAssignEmpId').val(AssignedData["employee_id[]"])
+                        .trigger('change');
+                    $('#EditEquipmentAssign input[name="assignment_date"]').val(AssignedData
+                        .assignment_date);
+                } catch (error) {
+                    console.error("Invalid JSON in sessionStorage:", error);
+                }
+            } else {
+
+                $.ajax({
+                    url: '{{ route('equipments.getSpecificEquipAssignData') }}',
+                    type: 'POST',
+                    data: {
+                        equipId: EquipmentID,
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        if (response.accountability == 'yes') {
+                            $('#EditEquipmentAssign input[name="accountability"]').prop(
+                                'checked', true)
+                        }
+
+                        $("#EditEquipmentAssign input[name='EditAssignEquipId']").val(
+                            response
+                            .equipment_id)
+                        $('#EditEquipmentAssign select[name="asset_location"]').val(
+                            response
+                            .asset_location).trigger('change');
+                        $('#EditEquipmentAssign select[name="acc_department"]').val(
+                            response
+                            .acc_department).trigger('change');
+                        $('#EditEquipmentAssign select[name="acc_position"]').val(
+                                response.acc_position)
+                            .trigger('change');
+                        $('#EditEquipmentAssign select[name="acc_staff"]').val(response
+                                .acc_staff)
+                            .trigger('change');
+
+                        if (response.assign_staff == 'yes') {
+                            $('#EditEquipmentAssign input[name="assign_staff"]').prop(
+                                'checked', true)
+                        }
+
+                        $('#EditEquipmentAssign .AddEquipAssignEmpId').val(response
+                                .employee_id)
+                            .trigger('change');
+                        $('#EditEquipmentAssign input[name="assignment_date"]').val(
+                            response
+                            .assignment_date);
+                    }
+                })
+
+
+            }
+
+            $("#EditEquipment").modal('hide');
+            $('#EditAllocateEquipmentStaff').modal('show');
+
+        });
+
+
+        // Edit Equipment Assignment Back Button Work Here
+
+
+        $(document).on('click', '#EditEquipAssignBackBtn', function() {
+
+            let formData = {};
+            $('#EditEquipmentAssign :input').each(function() {
+                let name = $(this).attr('name');
+                if (name) {
+                    formData[name] = $(this).val();
+                }
+            });
+
+            sessionStorage.setItem('EditAssignEquipmentData', JSON.stringify(formData));
+            // let assetData = JSON.parse(sessionStorage.getItem('assignAssetData'));
+            let savedData = sessionStorage.getItem('EditEquipmentData');
+
+            if (savedData) {
+                try {
+                    let equipData = JSON.parse(savedData);
+                    $('#EditEquipmentsForm select[name="equipment_type"]').val(equipData
+                    .equipment_type);
+                    $('#EditEquipmentsForm input[name="equipment"]').val(equipData.equipment);
+                    $('#EditEquipmentsForm input[name="Equipment_name"]').val(equipData.Equipment_name);
+                    $('#EditEquipmentsForm input[name="Company_name"]').val(equipData.Company_name);
+                    $('#EditEquipmentsForm input[name="Model"]').val(equipData.Model);
+                    $('#EditEquipmentsForm input[name="Serial_number"]').val(equipData.Serial_number);
+                    $('#EditEquipmentsForm input[name="Registration_number"]').val(equipData
+                        .Registration_number);
+                    $('#EditEquipmentsForm input[name="QR_code"]').val(equipData.QR_code);
+                    $('#EditEquipmentsForm input[name="Purchase_date"]').val(equipData.Purchase_date);
+                    $('#EditEquipmentsForm input[name="Warranty_date"]').val(equipData.Warranty_date);
+                    $('#EditEquipmentsForm select[name="authorised_by"]').val(equipData.authorised_by)
+                        .trigger(
+                            'change');
+                    $('#EditEquipmentsForm select[name="order_by"]').val(equipData.order_by).trigger(
+                        'change');
+                    $('#EditEquipmentsForm select[name="receive_by"]').val(equipData.receive_by)
+                        .trigger(
+                            'change');
+                    $('#EditEquipmentsForm input[name="year_of_manufacture"]').val(equipData
+                        .year_of_manufacture);
+                    $('#EditEquipmentsForm textarea[name="details"]').val(equipData.details);
+                    $('#EditEquipmentsForm input[name="fuel_type"]').val(equipData.fuel_type);
+                    $('#EditEquipmentsForm input[name="operational_use"]').val(equipData
+                        .operational_use);
+                    $('#EditEquipmentsForm input[name="purchase_cost"]').val(equipData.purchase_cost);
+                    $('#EditEquipmentsForm input[name="current_value"]').val(equipData.current_value);
+                    $('#EditEquipmentsForm select[name="asset_life_span"]').val(equipData
+                            .asset_life_span)
+                        .trigger(
+                            'change');
+                    if (equipData.allocate_now2 == "1") {
+                        $('#EditEquipmentsForm #flexRadioDefault4').prop('checked', true);
+                        $('#EditEquipmentsForm #nextEquipBtn').prop('disabled', false);
+                        // $('#addNewEquipment #euipsbmbtn').prop('disabled', true);
+                    }
+                    // $('#asset_id').val(assetData.asset_id);
+                    $('#EditEquipmentsForm #flexRadioDefault4').prop('checked', equipData
+                        .allocate_now2 == "1");
+
+                } catch (error) {
+                    console.error("Invalid JSON in sessionStorage:", error);
+                }
+            }
+
+            $('#EditAllocateEquipmentStaff').modal('hide');
+            $("#EditEquipment").modal('show');
+
         });
 
     });
@@ -1855,6 +2511,12 @@
             dropdownParent: $('#AddAllocateEquipmentStaff'),
 
         });
+
+        $('.EditEquipAssignLocation').select2({
+            dropdownParent: $('#EditAllocateEquipmentStaff'),
+
+        });
+
     });
 
     $('#EquipnmentTable').on('click', '.deleteEquipnment', function() {
@@ -2411,187 +3073,156 @@
 
 
         EquipInitializeMultiSelect('#Assemployeeid', '#AddAllocateEquipmentStaff')
+        EquipInitializeMultiSelect('#EditAssemployeeid', '#EditAllocateEquipmentStaff')
 
-        $('#BackBtn').click(function() {
-            let savedData = sessionStorage.getItem('equipFormData');
+        // $('#BackBtn').click(function() {
+        //     let savedData = sessionStorage.getItem('equipFormData');
 
-            if (savedData) {
-                try {
-                    let equipData = JSON.parse(savedData); // Ensure it's valid JSON
-                    console.log(equipData);
+        //     if (savedData) {
+        //         try {
+        //             let equipData = JSON.parse(savedData); // Ensure it's valid JSON
+        //             console.log(equipData);
 
-                    // Fill the first form with saved data
-                    $('#equipmentTypeDropdown').val(equipData.equipment_type);
-                    $('#equipment_idrd').val(equipData.equipment_id);
-                    $('#Equipment_name').val(equipData.Equipment_name);
-                    $('#Company_name').val(equipData.Company_name);
-                    $('#Model').val(equipData.Model);
-                    $('#Serial_number').val(equipData.Serial_number);
-                    $('#Registration_number').val(equipData.Registration_number);
-                    $('#QR_code').val(equipData.QR_code);
-                    $('#Purchase_date').val(equipData.Purchase_date);
-                    $('#Warranty_date').val(equipData.Warranty_date);
-                    $('#authselect2').val(equipData.authorised_by).trigger('change');
-                    $('#orderselect2').val(equipData.order_by).trigger('change');
-                    $('#reciveselect2').val(equipData.receive_by).trigger('change');
-                    $('#year_of_manufacture').val(equipData.year_of_manufacture);
-                    $('#detailseq').val(equipData.details);
-                    $('#fuel_type').val(equipData.fuel_type);
-                    $('#operational_use').val(equipData.operational_use);
-                    $('#purchase_costeq').val(equipData.purchase_cost);
-                    $('#current_value').val(equipData.current_value);
-                    $('#asset_life_span').val(equipData.asset_life_span);
-                    if (equipData.allocate_now == "1") {
-                        $('#flexRadioDefault4').prop('checked', true);
-                        $('#nextEquipBtn').prop('disabled', false);
-                        // $('#addNewEquipment #euipsbmbtn').prop('disabled', true);
-                    }
-                    // $('#asset_id').val(assetData.asset_id);
-                    $('#flexRadioDefault4').prop('checked', equipData.allocate_now2 == "1");
+        //             // Fill the first form with saved data
+        //             $('#equipmentTypeDropdown').val(equipData.equipment_type);
+        //             $('#equipment_idrd').val(equipData.equipment_id);
+        //             $('#Equipment_name').val(equipData.Equipment_name);
+        //             $('#Company_name').val(equipData.Company_name);
+        //             $('#Model').val(equipData.Model);
+        //             $('#Serial_number').val(equipData.Serial_number);
+        //             $('#Registration_number').val(equipData.Registration_number);
+        //             $('#QR_code').val(equipData.QR_code);
+        //             $('#Purchase_date').val(equipData.Purchase_date);
+        //             $('#Warranty_date').val(equipData.Warranty_date);
+        //             $('#authselect2').val(equipData.authorised_by).trigger('change');
+        //             $('#orderselect2').val(equipData.order_by).trigger('change');
+        //             $('#reciveselect2').val(equipData.receive_by).trigger('change');
+        //             $('#year_of_manufacture').val(equipData.year_of_manufacture);
+        //             $('#detailseq').val(equipData.details);
+        //             $('#fuel_type').val(equipData.fuel_type);
+        //             $('#operational_use').val(equipData.operational_use);
+        //             $('#purchase_costeq').val(equipData.purchase_cost);
+        //             $('#current_value').val(equipData.current_value);
+        //             $('#asset_life_span').val(equipData.asset_life_span);
+        //             if (equipData.allocate_now == "1") {
+        //                 $('#flexRadioDefault4').prop('checked', true);
+        //                 $('#nextEquipBtn').prop('disabled', false);
+        //                 // $('#addNewEquipment #euipsbmbtn').prop('disabled', true);
+        //             }
+        //             // $('#asset_id').val(assetData.asset_id);
+        //             $('#flexRadioDefault4').prop('checked', equipData.allocate_now2 == "1");
 
-                } catch (error) {
-                    console.error("Invalid JSON in sessionStorage:", error);
-                }
-            }
-        });
-
-
-
-        $('#BackBtn').on('click', function() {
-            let formData = {};
-            $('#equipmentassign :input').each(function() {
-                let name = $(this).attr('name');
-                if (name) {
-                    formData[name] = $(this).val();
-                }
-            });
-            sessionStorage.setItem('assignEquipData', JSON.stringify(formData));
-            let assetData = JSON.parse(sessionStorage.getItem('assignEquipData'));
-            console.log('equip', assetData);
-        });
-
-
-        $('#nextEquipBtn').click(function() {
-            let savedData = sessionStorage.getItem('assignEquipData');
-            if (savedData) {
-                try {
-                    let assetData = JSON.parse(savedData);
-                    console.log(assetData);
-                    $('#asset_location').val(assetData.asset_location).trigger('change');
-                    $('#departmentid').val(assetData.department_id).trigger('change');
-                    $('#positionid').val(assetData.position_id).trigger('change');
-                    $('#employeeid').val(assetData.employee_id).trigger('change');
-
-                    $('input[name="equipment_id"]').val(assetData.equipment_id);
-                    $('input[name="assignment_date"]').val(assetData.assignment_date);
-                    // $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose ||
-                    // '');
-                } catch (error) {
-                    console.error("Invalid JSON in sessionStorage:", error);
-                }
-            }
-        });
-
-        $('#EquipnmentTable').on('click', '.editequipment', function() {
-            const rowData = $('#EquipnmentTable').DataTable().row($(this).closest('tr')).data();
-            console.log('Row Data:', rowData);
-            // $('#BackBtnassign').addClass('d-none');
-            sessionStorage.removeItem('assignEquipData');
-
-            if (rowData) {
-                $('#allocateEquipmentStaff').find('select[name="asset_location"]').val(rowData
-                    .asset_location ||
-                    '').trigger('change');
-                $('#allocateEquipmentStaff').find('select[name="department_id"]').val(rowData
-                        .departmentid || '')
-                    .trigger('change');
-                $('#allocateEquipmentStaff').find('select[name="position_id"]').val(rowData
-                        .positionid || '')
-                    .trigger('change');
-                $('#allocateEquipmentStaff').find('select[name="employee_id"]').val(rowData
-                        .employeeid || '')
-                    .trigger('change');
-
-                $('#allocateEquipmentStaff').find('input[name="assignment_date"]').val(rowData
-                    .assignment_date || '');
-            } else {
-                console.error('Failed to fetch row data.');
-            }
-        });
+        //         } catch (error) {
+        //             console.error("Invalid JSON in sessionStorage:", error);
+        //         }
+        //     }
+        // });
 
 
 
-        function loadEquiptData(storedEuiptId) {
-            $('#eqEditModalTitle').text('Update Equipment');
-            const equipmentid = storedEuiptId;
+        // $('#BackBtn').on('click', function() {
+        //     let formData = {};
+        //     $('#equipmentassign :input').each(function() {
+        //         let name = $(this).attr('name');
+        //         if (name) {
+        //             formData[name] = $(this).val();
+        //         }
+        //     });
+        //     sessionStorage.setItem('assignEquipData', JSON.stringify(formData));
+        //     let assetData = JSON.parse(sessionStorage.getItem('assignEquipData'));
+        //     console.log('equip', assetData);
+        // });
 
-            $.get(`/equipment/${equipmentid}/edit`, function(data) {
-                console.log(data); // Ensure `data.id` exists
-                $('#Equipment_ID').val(data.id);
-                $('select[name="equipment_type"]').val(data.equipment_type);
-                $('input[name="equipment"]').val(data.equipment_id);
-                $('input[name="Equipment_name"]').val(data.equipment_name);
-                $('input[name="Company_name"]').val(data.company_name);
-                $('input[name="Model"]').val(data.model);
-                $('input[name="Serial_number"]').val(data.serial_number);
-                $('input[name="Registration_number"]').val(data.registration_number);
-                $('input[name="QR_code"]').val(data.qr_code);
-                $('input[name="Purchase_date"]').val(data.purchase_date);
-                $('input[name="Warranty_date"]').val(data.warranty_date);
-                $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
-                $('select[name="order_by"]').val(data.order_by).trigger('change');
-                $('select[name="receive_by"]').val(data.receive_by).trigger('change');
-                $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
-                $('textarea[name="details"]').val(data.details);
-                $('input[name="fuel_type"]').val(data.fuel_type);
-                $('input[name="operational_use"]').val(data.operational_use);
-                $('input[name="purchase_cost"]').val(data.purchase_cost);
-                $('input[name="current_value"]').val(data.current_value);
-                $('input[name="asset_life_span"]').val(data.asset_life_span);
-            });
-            $('#addNewEquipment').modal('show');
 
-        }
+        // $('#nextEquipBtn').click(function() {
+        //     let savedData = sessionStorage.getItem('assignEquipData');
+        //     if (savedData) {
+        //         try {
+        //             let assetData = JSON.parse(savedData);
+        //             console.log(assetData);
+        //             $('#asset_location').val(assetData.asset_location).trigger('change');
+        //             $('#departmentid').val(assetData.department_id).trigger('change');
+        //             $('#positionid').val(assetData.position_id).trigger('change');
+        //             $('#employeeid').val(assetData.employee_id).trigger('change');
+
+        //             $('input[name="equipment_id"]').val(assetData.equipment_id);
+        //             $('input[name="assignment_date"]').val(assetData.assignment_date);
+        //             // $('#allocateStaff').find('input[name="assigning_date"]').val(rowData.usage_purpose ||
+        //             // '');
+        //         } catch (error) {
+        //             console.error("Invalid JSON in sessionStorage:", error);
+        //         }
+        //     }
+        // });
+
+        // $('#EquipnmentTable').on('click', '.editequipment', function() {
+        //     const rowData = $('#EquipnmentTable').DataTable().row($(this).closest('tr')).data();
+        //     console.log('Row Data:', rowData);
+        //     // $('#BackBtnassign').addClass('d-none');
+        //     sessionStorage.removeItem('assignEquipData');
+
+        //     if (rowData) {
+        //         $('#allocateEquipmentStaff').find('select[name="asset_location"]').val(rowData
+        //             .asset_location ||
+        //             '').trigger('change');
+        //         $('#allocateEquipmentStaff').find('select[name="department_id"]').val(rowData
+        //                 .departmentid || '')
+        //             .trigger('change');
+        //         $('#allocateEquipmentStaff').find('select[name="position_id"]').val(rowData
+        //                 .positionid || '')
+        //             .trigger('change');
+        //         $('#allocateEquipmentStaff').find('select[name="employee_id"]').val(rowData
+        //                 .employeeid || '')
+        //             .trigger('change');
+
+        //         $('#allocateEquipmentStaff').find('input[name="assignment_date"]').val(rowData
+        //             .assignment_date || '');
+        //     } else {
+        //         console.error('Failed to fetch row data.');
+        //     }
+        // });
+
+
+
+        // function loadEquiptData(storedEuiptId) {
+        //     $('#eqEditModalTitle').text('Update Equipment');
+        //     const equipmentid = storedEuiptId;
+
+        //     $.get(`/equipment/${equipmentid}/edit`, function(data) {
+        //         console.log(data); // Ensure `data.id` exists
+        //         $('#Equipment_ID').val(data.id);
+        //         $('select[name="equipment_type"]').val(data.equipment_type);
+        //         $('input[name="equipment"]').val(data.equipment_id);
+        //         $('input[name="Equipment_name"]').val(data.equipment_name);
+        //         $('input[name="Company_name"]').val(data.company_name);
+        //         $('input[name="Model"]').val(data.model);
+        //         $('input[name="Serial_number"]').val(data.serial_number);
+        //         $('input[name="Registration_number"]').val(data.registration_number);
+        //         $('input[name="QR_code"]').val(data.qr_code);
+        //         $('input[name="Purchase_date"]').val(data.purchase_date);
+        //         $('input[name="Warranty_date"]').val(data.warranty_date);
+        //         $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
+        //         $('select[name="order_by"]').val(data.order_by).trigger('change');
+        //         $('select[name="receive_by"]').val(data.receive_by).trigger('change');
+        //         $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
+        //         $('textarea[name="details"]').val(data.details);
+        //         $('input[name="fuel_type"]').val(data.fuel_type);
+        //         $('input[name="operational_use"]').val(data.operational_use);
+        //         $('input[name="purchase_cost"]').val(data.purchase_cost);
+        //         $('input[name="current_value"]').val(data.current_value);
+        //         $('input[name="asset_life_span"]').val(data.asset_life_span);
+        //     });
+        //     $('#addNewEquipment').modal('show');
+
+        // }
 
         // Attach to click event
-        $(document).on('click', '#BackBtn', function() {
-            let storedEuiptId = sessionStorage.getItem('tempEquipId');
-            console.log('back', storedEuiptId);
-            loadEquiptData(storedEuiptId);
-        });
-
-        $('#EquipnmentTable').on('click', '.editequipment', function() {
-            const equipmentid = $(this).data('id');
-            $('#eqEditModalTitle').text('Update Equipment');
-            sessionStorage.setItem('tempEquipId', $(this).data('id'));
-
-            $.get(`/equipment/${equipmentid}/edit`, function(data) {
-                console.log(data); // Ensure `data.id` exists
-                $('#Equipment_ID').val(data.id);
-                $('select[name="equipment_type"]').val(data.equipment_type);
-                $('input[name="equipment"]').val(data.equipment_id);
-                $('input[name="Equipment_name"]').val(data.equipment_name);
-                $('input[name="Company_name"]').val(data.company_name);
-                $('input[name="Model"]').val(data.model);
-                $('input[name="Serial_number"]').val(data.serial_number);
-                $('input[name="Registration_number"]').val(data.registration_number);
-                $('input[name="QR_code"]').val(data.qr_code);
-                $('input[name="Purchase_date"]').val(data.purchase_date);
-                $('input[name="Warranty_date"]').val(data.warranty_date);
-                $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
-                $('select[name="order_by"]').val(data.order_by).trigger('change');
-                $('select[name="receive_by"]').val(data.receive_by).trigger('change');
-                $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
-                $('textarea[name="details"]').val(data.details);
-                $('input[name="fuel_type"]').val(data.fuel_type);
-                $('input[name="operational_use"]').val(data.operational_use);
-                $('input[name="purchase_cost"]').val(data.purchase_cost);
-                $('input[name="current_value"]').val(data.current_value);
-                $('input[name="asset_life_span"]').val(data.asset_life_span);
+        // $(document).on('click', '#BackBtn', function() {
+        //     let storedEuiptId = sessionStorage.getItem('tempEquipId');
+        //     console.log('back', storedEuiptId);
+        //     loadEquiptData(storedEuiptId);
+        // });
 
 
-                $('#addNewEquipment').modal('show');
-            });
-        });
     });
 </script>

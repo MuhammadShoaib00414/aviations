@@ -8,16 +8,15 @@
     </div>
 
     <div class="row mt-2">
-        @can('Shifts Create')
-            <div class="add-button col-lg-3 col-sm-6 mt-1 text-md-start">
+        <div class="add-button col-lg-3 col-sm-6 mt-1 text-md-start">
+            @can('Departments Shifts Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewShift">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Shift
                 </button>
-
-            </div>
-        @endcan
+            @endcan
+        </div>
         <div class="col-lg-9 col-sm-6 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -111,8 +110,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add New Shift
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>

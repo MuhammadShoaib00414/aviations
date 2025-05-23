@@ -35,7 +35,7 @@
 
     <div class="tab-content">
         <!-- Dashboard Tab -->
-        @can('Setting')
+        @can('Main Dashboard')
             <div class="tab-pane fade show active" id="DashboardTab" role="tabpanel">
                 @can('Main Dashboard Create')
                     <div class="add-button col-11 col-lg-2 text-md-start">

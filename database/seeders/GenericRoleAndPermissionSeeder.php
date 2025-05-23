@@ -334,7 +334,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ],
                     'Attachment' => [
-                        'upload',
+                        'upload' => [
+                            'View',
+                            'Delete',
+                            
+                        ],
                     ],
                     'Add Library' => [
                         'Create'
@@ -774,7 +778,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Upload Staff list' => [
                     'Create',
                 ],
-                'HR Settings' => [
+                'Departments' => [
                     'Department' => [
                         'Create',
                         'View',
