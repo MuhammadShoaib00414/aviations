@@ -312,6 +312,10 @@ Route::get('/logs', [App\Http\Controllers\LogViewerController::class, 'show'])->
 Route::get('/updateflightsdata/{flightid}', [helpercontroller::class, 'updateFlightInfo']);
 
 Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
+Route::get('/force-delete-sla', [userdevicesaccessController::class, 'sladelete']);
+Route::get('/force-delete-AirlineSla', [userdevicesaccessController::class, 'slaairlinedelete']);
+
+
 
 Route::get('get-frankfort-airport-data', function () {
 
