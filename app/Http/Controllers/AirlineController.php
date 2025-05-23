@@ -5426,6 +5426,7 @@ class AirlineController extends Controller
             $airports = $airports->sortBy('iata_code', SORT_REGULAR, $direction === 'desc');
             // dd($request->all());
         }
+// dd($airlines);
         $records = [];
         $rowIndex = 0;
         $airportCount = 0;
