@@ -3680,6 +3680,14 @@
                             },
                             visible: false
                         },
+                        @else {
+                             data: null,
+                            name: 'Actions',
+                            render: function() {
+                                return '';
+                            },
+                            visible: false
+                        }
                     @endif
                 ],
 

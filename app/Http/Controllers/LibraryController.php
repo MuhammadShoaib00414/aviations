@@ -686,7 +686,7 @@ class LibraryController extends Controller
     public function viewStaff($id, Request $request)
     {
         $library = Library::findOrFail($id);
-        $readAndSign = ReadAndSign::where('library_id', $id)->get();
+        $readAndSign = ReadAndSign::with(['user.employee.airport'])->where('library_id', $id)->get();
 
 
         if ($request->ajax()) {
@@ -701,13 +701,17 @@ class LibraryController extends Controller
                         'name' => $employee->name,
                     ];
                 })
+                // ->addColumn('station', function ($row) {
+                //     $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
+                //     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
+                //     $locationNames = $locationNames->map(function ($airport) {
+                //         return $airport->iata_code;
+                //     })->toArray();
+                //     return implode(', ', $locationNames);
+                // })
                 ->addColumn('station', function ($row) {
-                    $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
-                    $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
-                    $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code;
-                    })->toArray();
-                    return implode(', ', $locationNames);
+                    $employee = $row->user->employee ?? null;
+                    return $employee && $employee->airport ? $employee->airport->icao_code.' | '.$employee->airport->iata_code  : '-';
                 })
                 ->addColumn('viewed_at', function ($row) {
                     if ($row->viewed_at) {
@@ -984,7 +988,7 @@ class LibraryController extends Controller
             $library->save();
             $user = auth()->user();
             $device_token = $user->fcm_token;
-            $message = 'You have Signed the document ,' . $library->name. now();
+            $message = 'You have Signed the document ,' . $library->name . now();
             $response = $this->firebaseService->sendNotification('Library', $message, $device_token);
             Notification::create([
                 'user_id' => $user->id,
@@ -997,7 +1001,7 @@ class LibraryController extends Controller
             $assigned_user = User::where('name', $library->created_by_user)->first();
             if ($assigned_user) {
                 $device_tokenasigne = $assigned_user->fcm_token;
-                $messageassignee = $user->name . ' Signed the document ,' . $library->name. now();
+                $messageassignee = $user->name . ' Signed the document ,' . $library->name . now();
 
                 $response = $this->firebaseService->sendNotification('Library', $messageassignee, $device_tokenasigne);
                 Notification::create([
