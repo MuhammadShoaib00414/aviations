@@ -131,7 +131,7 @@
                                 <tr>
                                     <td style="padding: 0px 10px !important">{{ $index + 1 }}</td>
                                     <td class="w-75" style="padding: 7px !important">
-                                        <p class="d-inline-flex w-150px me-2 mb-0">{{ $section['title'] }}</p>
+                                        <p class="d-inline-flex w-150px me-2 mb-0 mt-1">{{ $section['title'] }}</p>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor"
                                             class="w-6 h-6 h-25px w-25px cursor-pointer float-end"
@@ -692,7 +692,7 @@
                         </div>
                         <!--end::Card widget 17-->
                     </div>
-                    <div class="col-xl-4 mb-md-2 mb-xl-4" id="license_approval">
+                    <div class="col-xl-4 mb-md-2 mb-xl-4" id="licenses_approvals">
                         <!--begin::Chart widget 24-->
                         <div class="card card-flush h-md-100">
                             <!--begin::Header-->

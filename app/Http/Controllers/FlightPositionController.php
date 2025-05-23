@@ -155,14 +155,12 @@ class FlightPositionController extends Controller
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
-            // ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
-            // ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
+         
             ->whereNotNull('aircraft_id')
             ->where('aircraft_id', '!=', 0)
-            // ->select('id as flight_id', 'aircraft_id')
-            // ->limit(1)
+        
             ->get();
-        // dd($flights);
+       
         return response()->json([
             'flight_count' => count($flights),
             'flight' => $flights,

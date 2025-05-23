@@ -17,7 +17,6 @@
         }
 
         .sidebar ul.menu li a {
-            gap: 10px;
             transition: background-color 0.3s;
         }
 

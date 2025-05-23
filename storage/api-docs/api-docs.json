@@ -425,6 +425,182 @@
                 ]
             }
         },
+        "/api/v1/flight-comm/send-trc": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Send TRC in Chat",
+                "description": "Send TRC in Chat",
+                "operationId": "TrcSend",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "2380"
+                                    },
+                                    "aircraft_type_id": {
+                                        "type": "integer",
+                                        "example": 35
+                                    },
+                                    "aircraft_id": {
+                                        "type": "integer",
+                                        "example": 236
+                                    },
+                                    "gate": {
+                                        "type": "string",
+                                        "example": "b431"
+                                    },
+                                    "stand": {
+                                        "type": "integer",
+                                        "example": 12
+                                    },
+                                    "baggage_belt": {
+                                        "type": "integer",
+                                        "example": 122
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "mobile": {
+                                        "type": "string",
+                                        "example": "03001234567"
+                                    },
+                                    "remarks": {
+                                        "type": "string",
+                                        "example": "All procedures followed."
+                                    },
+                                    "before_arrival": {
+                                        "type": "string",
+                                        "format": "time",
+                                        "example": "08:15:00"
+                                    },
+                                    "before_departure": {
+                                        "type": "string",
+                                        "format": "time",
+                                        "example": "09:30:00"
+                                    },
+                                    "after_departure": {
+                                        "type": "string",
+                                        "format": "time",
+                                        "example": "10:45:00"
+                                    },
+                                    "crew": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "pantry": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "captain": {
+                                        "type": "string",
+                                        "example": "43"
+                                    },
+                                    "dow": {
+                                        "type": "integer",
+                                        "example": 12
+                                    },
+                                    "doi_trc": {
+                                        "type": "integer",
+                                        "example": 30
+                                    },
+                                    "mtow": {
+                                        "type": "integer",
+                                        "example": 60
+                                    },
+                                    "rtow": {
+                                        "type": "integer",
+                                        "example": 58
+                                    },
+                                    "taxi": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 120
+                                    },
+                                    "block": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 152
+                                    },
+                                    "trip": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 120
+                                    },
+                                    "eet": {
+                                        "type": "string",
+                                        "example": "11"
+                                    },
+                                    "tof_fuel": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 14
+                                    },
+                                    "uplifted": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 16
+                                    },
+                                    "altn": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 20
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Trc Send Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Trc Send Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/flight-comm/arr-send": {
             "post": {
                 "tags": [
@@ -492,6 +668,207 @@
                     },
                     "201": {
                         "description": "Message Send Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/get-aircraft-type": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Get Aircraft Type",
+                "description": "Get Aircraft Type",
+                "operationId": "getAircraftType",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "2380"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Aircraft Type Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Aircraft Type Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/get-aircraft-reg": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Get Aircraft Registration",
+                "description": "Get Aircraft Registration",
+                "operationId": "getAircraftRegistration",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "2380"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Aircraft Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Aircraft Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/get-flight-no": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Get Flight Number",
+                "description": "Get Flight Number",
+                "operationId": "getFlightNumbers",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "2380"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Flight Number Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Flight Number Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}

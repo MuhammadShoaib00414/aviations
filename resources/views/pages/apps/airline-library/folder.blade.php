@@ -95,7 +95,7 @@
                     <input type="hidden" name="folder_id" id="folder_id">
                     <div class="row">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded folder_select"
                                     data-control="select2">
@@ -141,7 +141,13 @@
             </div>
         </div>
     </div>
-
+    @can('Folder Structure Create')
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+            data-bs-target="#Create-Folder">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+            Create Folder
+        </button>
+    @endcan
     <div class="accordion-item mt-2">
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null)
@@ -235,7 +241,7 @@
     <script>
         $(document).ready(function() {
             $('.folder_select').select2({
-                placeholder: 'Select a parent directory',
+                placeholder: 'Select a parent folder',
                 width: '100%',
 
             });
@@ -244,6 +250,7 @@
 
 
     <script>
+
         function toggleStep1() {
             const step1 = document.getElementById('step-1');
             const isOpen = step1.style.maxHeight;
