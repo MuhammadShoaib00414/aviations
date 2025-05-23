@@ -5222,8 +5222,7 @@ class AirlineController extends Controller
 
             $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
 
-            return view(
-                'pages.apps.airlines.partials.list',
+            return view('pages.apps.airlines.partials.list',
                 [
                     'mode' => $request->mode,
                     'users' => $users,
@@ -5427,6 +5426,7 @@ class AirlineController extends Controller
             $airports = $airports->sortBy('iata_code', SORT_REGULAR, $direction === 'desc');
             // dd($request->all());
         }
+// dd($airlines);
         $records = [];
         $rowIndex = 0;
         $airportCount = 0;
