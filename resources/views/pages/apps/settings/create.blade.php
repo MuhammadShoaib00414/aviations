@@ -1,6 +1,6 @@
 <x-fullscreen-layout>
     @section('title')
-        Edit Setting
+        Create Setting
     @endsection
     @push('styles')
         <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
@@ -40,6 +40,10 @@
             .sticky-absolute-bottom {
                 position: absolute !important;
             }
+            tr.fixed {
+    cursor: not-allowed !important;
+}
+
         </style>
     @endpush
     <div class="row align-items-center">
@@ -110,7 +114,7 @@
                         </thead>
                         <tbody id="sortableTableBody">
                             @foreach ($sections as $index => $section)
-                                <tr>
+                                <tr @if ($index === 0) class="fixed" @endif>
                                     <td style="padding: 0px 10px !important">{{ $index + 1 }}</td>
                                     <td class="w-75" style="padding: 7px !important">  <p class="d-inline-flex w-150px me-2 mb-0 mt-1">{{ $section['title'] }}</p>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -5620,37 +5624,35 @@
 });
 
 $(function () {
-    // Sortable logic
-    $("#sortableTableBody").sortable({
-        helper: "clone",
-        update: function () {
-            const dashboardContainer = $("#dashboardContainer"); // use specific ID
+$("#sortableTableBody").sortable({
+    helper: "clone",
+    items: "tr:not(.fixed)", // exclude fixed rows from being sortable
+    update: function () {
+        const dashboardContainer = $("#dashboardContainer");
 
-            $("#sortableTableBody tr").each(function (index) {
-                // Update position number
-                $(this).find("td:first").text(index + 1);
-                $(this).find('input[type="number"]').val(index + 1);
+        $("#sortableTableBody tr").each(function (index) {
+            $(this).find("td:first").text(index + 1);
+            $(this).find('input[type="number"]').val(index + 1);
 
-                // Get title and convert to ID format
-                const title = $(this).find("input[type='hidden']").val().trim();
-                const sectionId = title
-                    .toLowerCase()
-                    .replace(/\s+/g, ' ')
-                    .trim()
-                    .replace(/[^a-z0-9]+/g, '_')
-                    .replace(/^_+|_+$/g, '');
+            const title = $(this).find("input[type='hidden']").val().trim();
+            const sectionId = title
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .trim()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '');
 
-                    const card = $("#" + sectionId);
+            const card = $("#" + sectionId);
 
-                    if (card.length) {
-                    dashboardContainer.append(card.detach());
-                } else {
-                    console.warn("Missing card for ID:", sectionId);
-                }
-                console.log(sectionId, card.length);
-            });
-        }
-    });
+            if (card.length) {
+                dashboardContainer.append(card.detach());
+            } else {
+                console.warn("Missing card for ID:", sectionId);
+            }
+        });
+    }
+});
+
 
     // Checkbox toggle behavior to hide/show cards
     const checkboxes = document.querySelectorAll('.form-check-input[type="checkbox"]');

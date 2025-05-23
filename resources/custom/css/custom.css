@@ -1298,7 +1298,7 @@ button.disabled {
     border-left-color: #3b557c;
 }
 .dataTables_length .form-select {
-    padding: 0.56rem 4.9rem 0.56rem 0.5rem !important;
+    padding:0.39rem 4.9rem 0.39rem 0.5rem !important
 }
 div.dataTables_wrapper div.dataTables_length {
     padding: 0.5rem 0 0 0 !important;
@@ -1318,6 +1318,7 @@ div.dataTables_wrapper div.dataTables_length {
     color: var(--bs-gray-700);
     transition: color 0.2s ease;
     border-radius: 8px !important;
+        min-height: 30px !important;
 }
 div.dataTables_wrapper div.dataTables_filter {
     padding: 0.5rem 0 0 0 !important;
