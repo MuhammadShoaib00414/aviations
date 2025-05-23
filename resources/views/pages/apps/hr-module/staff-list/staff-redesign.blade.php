@@ -201,7 +201,7 @@
                                     return `
     <td style="border: 1px solid #ddd !important;" class="text-center">
         <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-            <button data-name="${row.name}" data-url="${row.actions}" type="button" class="blueBtn viewStaffReadAndSignDocumentBtn viewBtn rounded-start w-65px">
+            <button data-name="${row.name}" data-url="${row.actions}" data-id="${row.read_id}" type="button" class="blueBtn viewStaffReadAndSignDocumentBtn viewBtn rounded-start w-65px" onclick="viewDocument(${row.read_id})">
                 View
             </button>
             <button type="button" class="downloadBtn rounded-end w-90px"
@@ -458,6 +458,24 @@
             target: '#useradd-sidenav',
             offset: 300
         })
+
+        function viewDocument(readId) {
+            // console.log('Viewing document for Read ID:', readId);
+            $.ajax({
+                url: '/update-read-date/' + readId, // Assuming you have a route for this
+                method: 'PUT', // Or POST if you're adding a new date
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'), // CSRF Token
+                    read_id: readId
+                },
+                success: function(response) {
+                    $('#readAndSignTable').DataTable().ajax.reload(null, false);
+                },
+                error: function(error) {
+                    console.error('Error updating date:', error);
+                }
+            });
+        }
     </script>
     {{-- <script type="text/javascript">
         // View Document
