@@ -54,8 +54,7 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
-    <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist"
-        style="border-bottom: none;">
+    <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist" style="border-bottom: none;">
         <div class="d-flex w-50">
             @foreach ($handling_airports as $index => $handling_airport)
                 <span role="presentation" class="mr-3 nav-item-inner ms-1">
@@ -68,16 +67,13 @@
                 </span>
             @endforeach
         </div>
-        <!-- Save Changes Button -->
-        <button
-            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes">Save
-            Changes <i class="fa-save fa-solid"></i></button>
+
     </ul>
 
 
     <div class="tab-content mt-4" id="airport-fields">
         <div class="airport-form ">
-            <div class="row">
+            <div class="row justify-content-between">
                 <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label for="delay-tolerance">Airports</label>
@@ -88,6 +84,12 @@
                             @endforeach
                         </select>
                     </div>
+                </div>
+                <div class="col-3">
+                    <!-- Save Changes Button -->
+                    <button
+                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end mt-6">Save
+                        Changes <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <hr class="my-1">
@@ -553,8 +555,7 @@
                         <label>
                             <input type="hidden" name="otp_data" value="0">
                             <input type="checkbox" id="otp_data" name="otp_data" value="1"
-                                {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}
-                                >
+                                {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}>
                             OTP Data
                         </label>
                     </h4>

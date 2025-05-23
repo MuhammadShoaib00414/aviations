@@ -1464,6 +1464,22 @@
             }
         });
 
+        $('input[name="flexCheckstaff"]').on('change', function() {
+            if ($(this).is(':checked')) {
+                $(this).val('1');
+            } else {
+                $(this).val(null);
+            }
+        });
+
+        $('input[name="flexCheckAccountability"]').on('change', function() {
+            if ($(this).is(':checked')) {
+                $(this).val('1'); // Set value to 1 when checked
+            } else {
+                $(this).val(null); // Set value to null when unchecked
+            }
+        });
+
         $(document).on('click', '#assignToStaff', function() {
             $('#assignAssetForm .AssetAssignBackButton').removeClass('d-flex').addClass('d-none');
         });
@@ -1742,13 +1758,6 @@
     });
 
 
-
-
-
-
-
-
-
     $(document).on('click', '#AddNextAssetButton', function() {
 
         let formData = {};
@@ -1882,42 +1891,6 @@
 
 
 
-
-    // $('#AddAssetAssignBackButton').on('click', function() {
-    //     let formData = {};
-    //     $('#assignAssetForm :input').each(function() {
-    //         let name = $(this).attr('name');
-    //         if (name) {
-    //             formData[name] = $(this).val();
-    //         }
-    //     });
-    //     sessionStorage.setItem('assignAssetData', JSON.stringify(formData));
-    //     let assetData = JSON.parse(sessionStorage.getItem('assignAssetData'));
-    // });
-
-
-    // $('#AddNextAssetButton').click(function() {
-    //     let savedData = sessionStorage.getItem('assignAssetData');
-    //     if (savedData) {
-    //         try {
-    //             let assetData = JSON.parse(savedData);
-    //             console.log('assetdata', assetData);
-    //             let AssetAssigEmpId = JSON.parse(assetData.employee_id);
-    //             $('#AssetAssigEmployeeId').val(AssetAssigEmpId).trigger('change');
-    //             $('#department_id').val(assetData.department_id).trigger('change');
-    //             $('#position_id').val(assetData.position_id).trigger('change');
-    //             $('#staff_id').val(assetData.staff_id).trigger('change');
-    //             $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
-    //             $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
-    //             $('input[name="asset_id_new"]').val(assetData.asset_id_new);
-    //             $('input[name="assigning_date"]').val(assetData.assigning_date);
-    //             $('input[name="review_date"]').val(assetData.review_date);
-    //             $('input[name="usage_purpose"]').val(assetData.usage_purpose);
-    //         } catch (error) {
-    //             console.error("Invalid JSON in sessionStorage:", error);
-    //         }
-    //     }
-    // });
 
 
     // Add Assigned Asset Here

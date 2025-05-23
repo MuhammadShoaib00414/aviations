@@ -312,6 +312,10 @@ Route::get('/logs', [App\Http\Controllers\LogViewerController::class, 'show'])->
 Route::get('/updateflightsdata/{flightid}', [helpercontroller::class, 'updateFlightInfo']);
 
 Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
+Route::get('/force-delete-sla', [userdevicesaccessController::class, 'sladelete']);
+Route::get('/force-delete-AirlineSla', [userdevicesaccessController::class, 'slaairlinedelete']);
+
+
 
 Route::get('get-frankfort-airport-data', function () {
 
@@ -782,6 +786,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
             Route::get('/hr/read-sign/{id}/change', [StaffController::class, 'getReadAndSignsData'])->name('readsign.data');
+            Route::put('/update-read-date/{id}', [StaffController::class, 'updateReadDate']);
 
             Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
 

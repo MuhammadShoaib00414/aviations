@@ -59,7 +59,7 @@
 
             <div class="form-check form-switch d-flex align-items-center ms-7 mt-3"
                 style="position: absolute;top: 195px;">
-                @can('Handling Airlines Edit')
+                @can('Hanling Airlines Edit')
                     <input class="form-check-input ms-0" type="checkbox" role="switch" id="ahaSwitch">
                     <label class="form-check-label fw-medium fs-6" for="ahaSwitch"
                         style="color: var(--bs-body-color); margin-right: 55px;">
