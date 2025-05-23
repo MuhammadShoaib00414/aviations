@@ -53,7 +53,6 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs " role="tablist">
     </ul>
-    @can('Library Gsrm View')
         <div class="add-button px-0 ms-0 text-md-start d-flex justify-content-between my-2">
             <div>
                 @can('Airline Detail Library Create')
@@ -205,7 +204,7 @@
                 </table>
             </div>
         </div>
-    @endcan
+        
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
