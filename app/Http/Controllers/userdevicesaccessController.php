@@ -40,6 +40,9 @@ class userdevicesaccessController extends Controller
             624,
             636
         ])->delete();
+        return response()->json([
+            'message' => 'All garbage deleted successfully!',
+        ]);
     }
 
     public function slaairlinedelete()
@@ -57,5 +60,8 @@ class userdevicesaccessController extends Controller
             // Step 4: Delete the records from the airline_sla_services table
             AirlineSlaService::whereIn('airline_sla_id', $airlineSlaIds)->delete();
         });
+        return response()->json([
+            'message' => 'All garbage deleted successfully!',
+        ]);
     }
 }

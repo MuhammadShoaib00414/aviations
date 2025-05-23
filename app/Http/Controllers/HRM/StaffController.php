@@ -3076,7 +3076,18 @@ class StaffController extends Controller
 
         return response()->json(['data' => $mappedData]);
     }
+    
+    public function updateReadDate($id)
+    {
+        // Find the ReadAndSign record by ID
+        $readAndSign = ReadAndSign::findOrFail($id);
 
+        // Update the "viewed_at" or any other date field
+        $readAndSign->viewed_at = now();  // Set the current time as the "viewed_at" date
+        $readAndSign->save();
+
+        return response()->json(['success' => true, 'message' => 'Date updated successfully']);
+    }
 
     public function profiles($id)
     {
