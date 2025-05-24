@@ -459,10 +459,18 @@
                                     <select class="input rounded h-25px" data-control="select2" id="type"
                                         name="type">
                                         <option value="" selected disabled>Select</option>
-                                        <option value="airline">Airline</option>
-                                        <option value="airport">Airport</option>
-                                        <option value="{{ $logo->company_name }}">{{ $logo->company_name }}</option>
-                                        <option value="others">Others</option>
+                                        @can('License Airline Create')
+                                            <option value="airline">Airline</option>
+                                        @endcan
+                                        @can('License Airport Create')
+                                            <option value="airport">Airport</option>
+                                        @endcan
+                                        @can('License GSRM Create')
+                                            <option value="{{ $logo->company_name }}">{{ $logo->company_name }}</option>
+                                        @endcan
+                                        @can('License Others Create')
+                                            <option value="others">Others</option>
+                                        @endcan
                                     </select>
                                 </div>
                             </div>

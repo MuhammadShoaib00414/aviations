@@ -191,7 +191,7 @@
                                 <label class="mb-0">Department</label>
                                 <select class="input rounded h-25px" id="filter-department">
                                     <option value="">All</option>
-                                    @foreach ($department as $item)
+                                    @foreach ($departments as $item)
                                         <option value="{{ $item->name }}">{{ $item->name }}</option>
                                     @endforeach
                                 </select>

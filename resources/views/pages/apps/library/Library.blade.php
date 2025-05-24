@@ -85,7 +85,7 @@
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                                 data-target="#addaircraft">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                                Add Library
+                                Add Document
                             </button></a>
                     @endcan
                     @can('Folder Structure View')
@@ -310,11 +310,11 @@
 
                     <div class="row">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
                                     data-control="select2">
-                                    <option value="">Select a parent directory</option>
+                                    <option value="">Select a parent folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
@@ -747,7 +747,7 @@
                             data: 'document',
                             name: 'attachments',
                             class: 'text-nowrap text-center',
-                            @can('Attach')
+                            @can('Attachment')
                                 render: function(data, type, row, meta) {
                                     if (data === null) {
                                         return '<button class="uploadBtn w-90px rounded" data-id="' +
@@ -761,18 +761,23 @@
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<a href="javascript:void(0)" data-name="' + row.raw_name  +
-                                            '"  data-url="' + viewUrl +
-                                            '"  class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
-                                            '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
-                                            downloadUrl + '">' +
-                                            '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +
-                                            '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />' +
-                                            '</svg>Download</button>' +
+                                            @can('upload View')
+                                                '<a href="javascript:void(0)" data-name="' + row
+                                                    .raw_name +
+                                                    '" data-url="' + viewUrl +
+                                                    '" class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
+                                                    '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
+                                                    downloadUrl + '">' +
+                                                    '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +
+                                                    '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />' +
+                                                    '</svg>Download</button>' +
+                                            @endcan
+                                        @can('upload Delete')
                                             '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
-                                            ')">Delete</button>' +
-                                            '</div>';
+                                                ')">Delete</button>' +
+                                        @endcan
+                                        '</div>';
 
                                     }
                                 }

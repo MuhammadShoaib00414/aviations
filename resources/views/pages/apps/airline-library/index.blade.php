@@ -53,7 +53,6 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs " role="tablist">
     </ul>
-    @can('Library Gsrm View')
         <div class="add-button px-0 ms-0 text-md-start d-flex justify-content-between my-2">
             <div>
                 @can('Airline Detail Library Create')
@@ -61,7 +60,7 @@
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                             data-target="#addaircraft">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                            Add Library
+                            Add Document
                         </button></a>
                 @endcan
                 @can('Airline Detail Library Folder View')
@@ -205,7 +204,7 @@
                 </table>
             </div>
         </div>
-    @endcan
+        
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -226,11 +225,11 @@
                     <div class="row">
                         <input type="hidden" id="airline_id" value="{{ $airline->id }}">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
                                     data-control="select2">
-                                    <option value="">Select a parent directory</option>
+                                    <option value="">Select a parent Folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>

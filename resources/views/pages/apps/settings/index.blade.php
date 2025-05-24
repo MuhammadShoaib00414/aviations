@@ -30,12 +30,21 @@
                 </a>
             </li>
         @endcan
+        {{-- @can('Notification Settings') --}}
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#notificationSettings" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
+                    Notification Settings
+                    <span class="underline"></span>
+                </a>
+            </li>
+        {{-- @endcan --}}
 
     </ul>
 
     <div class="tab-content">
         <!-- Dashboard Tab -->
-        @can('Setting')
+        @can('Main Dashboard')
             <div class="tab-pane fade show active" id="DashboardTab" role="tabpanel">
                 @can('Main Dashboard Create')
                     <div class="add-button col-11 col-lg-2 text-md-start">
@@ -99,6 +108,12 @@
                 @include('pages.apps.settings.companysettings')
             </div>
         @endcan
+        <!-- Company Settings Tab -->
+        {{-- @can('Notification Settings') --}}
+            <div class="tab-pane fade" id="notificationSettings" role="tabpanel">
+                @include('pages.apps.settings.notification')
+            </div>
+        {{-- @endcan --}}
 
     </div>
     <script>

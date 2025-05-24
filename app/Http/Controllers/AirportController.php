@@ -159,7 +159,7 @@ class AirportController extends Controller
                     $actions = "";
 
                     $actions .= '<div class="btn-group btn-group-sm" role="group">';
-                    if (auth()->user()->can('Hanling Airport Create')) {
+                    if (auth()->user()->can('Hanling Airport Edit')) {
                         $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn h-25px text-nowrap editAirportBtn w-65px">Edit</button>';
                     }
                     if (auth()->user()->can('Hanling Airport Create')) {

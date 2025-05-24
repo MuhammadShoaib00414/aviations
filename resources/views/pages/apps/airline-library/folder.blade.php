@@ -95,7 +95,7 @@
                     <input type="hidden" name="folder_id" id="folder_id">
                     <div class="row">
                         <div class="col-sm-12 d-flex">
-                            <label class="w-175px">Parent directory</label>
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded folder_select"
                                     data-control="select2">
@@ -241,7 +241,7 @@
     <script>
         $(document).ready(function() {
             $('.folder_select').select2({
-                placeholder: 'Select a parent directory',
+                placeholder: 'Select a parent folder',
                 width: '100%',
 
             });
