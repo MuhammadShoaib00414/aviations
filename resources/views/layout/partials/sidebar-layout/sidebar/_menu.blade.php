@@ -105,7 +105,7 @@
                 }
                 @endphp
             @php
-                $module = \App\Models\Module::where('name','Aircraft')->with(['childModules.permission'])->first();
+                $module = \App\Models\Module::where('name','Aircraft Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();
                 $hasPermission = $user->hasPermissionTo($module->name) ||
                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
