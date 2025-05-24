@@ -98,13 +98,92 @@
 
 
 
+        // $(document).on('change', "input[type='checkbox']", function() {
+        //     var moduleId = $(this).attr('id');
+        //     var isChecked = $(this).is(':checked');
+        //     if (isChecked) {
+        //         $("." + moduleId).prop('checked', true);
+        //     } else {
+        //         $("." + moduleId).prop('checked', false);
+        //     }
+        // });
+
         $(document).on('change', "input[type='checkbox']", function() {
-            var moduleId = $(this).attr('id');
-            var isChecked = $(this).is(':checked');
+            const checkbox = $(this);
+            const isChecked = checkbox.is(':checked');
+
+            // Handle parent-to-child propagation
+            if (checkbox.hasClass('module-checkbox')) {
+                // Module checkbox changed - update all submodules, links, sublinks and permissions
+                const moduleId = checkbox.data('id');
+                $(`.module-${moduleId}`).prop('checked', isChecked);
+            } else if (checkbox.hasClass('submodule-checkbox')) {
+                // Submodule checkbox changed - update all links, sublinks and permissions
+                const submoduleId = checkbox.val();
+                $(`.submodule-${submoduleId}`).prop('checked', isChecked);
+            } else if (checkbox.attr('id') && checkbox.attr('id').startsWith('link-')) {
+                // Link checkbox changed - update all sublinks and permissions
+                const linkId = checkbox.val();
+                $(`.link-${linkId}`).prop('checked', isChecked);
+            } else if (checkbox.attr('id') && checkbox.attr('id').startsWith('sublink-')) {
+                // Sublink checkbox changed - update all permissions
+                const sublinkId = checkbox.val();
+                $(`.sublink-${sublinkId}`).prop('checked', isChecked);
+            }
+
+            // Handle child-to-parent propagation
             if (isChecked) {
-                $("." + moduleId).prop('checked', true);
+                // Get all classes of the current checkbox
+                const classes = checkbox.attr('class') ? checkbox.attr('class').split(' ') : [];
+
+                // Check parent checkboxes
+                classes.forEach(cls => {
+                    if (cls.startsWith('module-')) {
+                        $(`#module-${cls.replace('module-', '')}`).prop('checked', true);
+                    } else if (cls.startsWith('submodule-')) {
+                        $(`#submodule-${cls.replace('submodule-', '')}`).prop('checked', true);
+                    } else if (cls.startsWith('link-')) {
+                        $(`#link-${cls.replace('link-', '')}`).prop('checked', true);
+                    } else if (cls.startsWith('sublink-')) {
+                        $(`#sublink-${cls.replace('sublink-', '')}`).prop('checked', true);
+                    }
+                });
+
+                // Special case: If a permission is checked, check its sublink
+                if (checkbox.attr('id') && checkbox.attr('id').includes('permission-')) {
+                    const sublinkClass = checkbox.attr('class').match(/sublink-\d+/);
+                    if (sublinkClass) {
+                        $(`#${sublinkClass[0].replace('sublink-', 'sublink-')}`).prop('checked', true);
+                    }
+                }
             } else {
-                $("." + moduleId).prop('checked', false);
+                // Get all classes of the current checkbox
+                const classes = checkbox.attr('class') ? checkbox.attr('class').split(' ') : [];
+
+                // Uncheck parent checkboxes if no children are checked
+                classes.forEach(cls => {
+                    if (cls.startsWith('module-')) {
+                        const moduleId = cls.replace('module-', '');
+                        if ($(`.module-${moduleId}:checked`).length === 0) {
+                            $(`#module-${moduleId}`).prop('checked', false);
+                        }
+                    } else if (cls.startsWith('submodule-')) {
+                        const submoduleId = cls.replace('submodule-', '');
+                        if ($(`.submodule-${submoduleId}:checked`).length === 0) {
+                            $(`#submodule-${submoduleId}`).prop('checked', false);
+                        }
+                    } else if (cls.startsWith('link-')) {
+                        const linkId = cls.replace('link-', '');
+                        if ($(`.link-${linkId}:checked`).length === 0) {
+                            $(`#link-${linkId}`).prop('checked', false);
+                        }
+                    } else if (cls.startsWith('sublink-')) {
+                        const sublinkId = cls.replace('sublink-', '');
+                        if ($(`.sublink-${sublinkId}:checked`).length === 0) {
+                            $(`#sublink-${sublinkId}`).prop('checked', false);
+                        }
+                    }
+                });
             }
         });
 

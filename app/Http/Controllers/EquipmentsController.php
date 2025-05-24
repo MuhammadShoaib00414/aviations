@@ -341,6 +341,30 @@ class EquipmentsController extends Controller
     }
 
 
+
+    public function getSpecificEquipAssignData(Request $request){
+
+        $equipAssigned = EquipmentAssignment::where('equipment_id',$request->equipId)->first();
+
+        return response()->json([
+            'status' => true,
+            'id' => $equipAssigned->id,
+            'equipment_id' => $equipAssigned->equipment_id,
+            'asset_location' => $equipAssigned->asset_location,
+            'department_id' => $equipAssigned->department_id,
+            'position_id' => $equipAssigned->position_id,
+            'employee_id' => $equipAssigned->employee_id,
+            'assignment_date' => $equipAssigned->assignment_date,
+            'accountability' => $equipAssigned->accountability,
+            'acc_position' => $equipAssigned->acc_position,
+            'acc_department' => $equipAssigned->acc_department,
+            'acc_staff' => $equipAssigned->acc_staff,
+            'assign_staff' => $equipAssigned->assign_staff,
+            'message' => 'Equipment Assignment Data Fetch Successfully'
+
+        ]);
+    }
+
     public function EquipmentAssign(Request $request)
     {
 

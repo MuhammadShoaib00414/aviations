@@ -1069,7 +1069,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             @endphp
 
         @php
-            $module = \App\Models\Module::where('name','HR Settings')->with(['childModules.permission'])->first();
+            $module = \App\Models\Module::where('name','Departments')->with(['childModules.permission'])->first();
             $user = auth()->user();
             $hasPermission = $user->hasPermissionTo($module->name) ||
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
