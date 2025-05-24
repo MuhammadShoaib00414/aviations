@@ -47,11 +47,11 @@ class AssetsController extends Controller
     {
 
         $assetTypes = AssetType::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $department = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $position = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $employee = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with('airport:id,name,iata_code')->get();
+        $departments = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
+        $positions = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
+        $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with('airport:id,name,iata_code')->get();
         $handling = airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
-        return view('pages.apps.assets.index', compact('assetTypes', 'department', 'position', 'employee', 'handling'));
+        return view('pages.apps.assets.index', compact('assetTypes', 'departments', 'positions', 'employees', 'handling'));
     }
 
     public function show($id)

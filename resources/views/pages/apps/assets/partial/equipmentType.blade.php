@@ -110,28 +110,7 @@
 </div>
 {{-- Equipment Type Js Code Here --}}
 <script>
-    function refreshEquipmentTypeDropdown() {
-
-
-        $.ajax({
-            url: '/equipment-types',
-            type: 'GET',
-            success: function(response) {
-                if (response.success) {
-
-                    let options = '<option value="">Select Equipment Type</option>';
-                    response.data.forEach(function(type) {
-                        options += `<option value="${type.id}">${type.name}</option>`;
-                    });
-                    $('#equipmentTypeDropdown').html(options);
-                }
-            },
-            error: function() {
-                alert('Failed to load equipment types.');
-            },
-        });
-    }
-    refreshEquipmentTypeDropdown()
+    
 
     $(document).ready(function() {
         $('#addEquipmentsNewType').on('hidden.bs.modal', function() {

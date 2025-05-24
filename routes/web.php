@@ -639,6 +639,8 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/equipment-types/{id}/edit', [EquipmentsController::class, 'edittype']);
         Route::get('/get-positions', [EquipmentsController::class, 'getPositions']);
         Route::get('/get-employees', [EquipmentsController::class, 'getEmployees']);
+        Route::post('/get-specific-equip-assign-data', [EquipmentsController::class, 'getSpecificEquipAssignData'])->name('equipments.getSpecificEquipAssignData');
+        
 
         Route::get('/asset-inventory/data', [AssetsInvController::class, 'getAssignments'])->name('asset.inventory.data');
         Route::get('/Admin-Inventory', [AssetsInvController::class, 'index'])->name('asset.inventory');
@@ -786,6 +788,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
             Route::get('/hr/read-sign/{id}/change', [StaffController::class, 'getReadAndSignsData'])->name('readsign.data');
+            Route::put('/update-read-date/{id}', [StaffController::class, 'updateReadDate']);
 
             Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
 
@@ -1484,6 +1487,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::resource('staff-roster', RosterController::class);
             Route::get('trainings-and-office-duties', [TrainingsAndOfficeController::class, 'index']);
+            Route::get('/get-sla-details', [TrainingsAndOfficeController::class, 'getSlaDetails']);
 
             Route::get('roster-load-and-publish', [RosterController::class, 'RosterLoadAndPublish'])->name('roster-load-and-publish');
             Route::get('roster-data', [RosterController::class, 'indexData'])->name('roster.data');
@@ -1535,7 +1539,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             // Licence-Approval
 
-            Route::get('admin/licence-approval', [LicenseApprovalController::class, 'index'])->name('licence-approval.index')->middleware('can:License List View');
+            Route::get('admin/licence-approval', [LicenseApprovalController::class, 'index'])->name('licence-approval.index')->middleware('can:License Approval');
             Route::get('/get-positions', [LicenseApprovalController::class, 'getPositions']);
             Route::get('/get-services', [LicenseApprovalController::class, 'getServices']);
             Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');

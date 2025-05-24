@@ -26,8 +26,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add Duty
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -107,12 +108,17 @@
                         </div>
                         <div class="col-sm-2 mt-3">
                             <label class="mb-0 ps-2">SLA</label>
-                            <select autocomplete="off" name="sla_id[]"
+                            {{-- <select autocomplete="off" name="sla_id[]"
                                 class="sla input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 <option value="">SELECT</option>
                                 @foreach ($sla as $data)
                                     <option value="{{ $data->id }}">{{ $data->abbr }}</option>
                                 @endforeach
+                            </select> --}}
+                            <select name="sla_id[]" id="sla_id" data-close-on-select="true" data-control="select2"
+                                class="sla input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                data-placeholder="Select Staff">
+                                <option value="" selected disabled></option>
                             </select>
                         </div>
                         <div class="col-sm-2 mt-3">
@@ -226,8 +232,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Condition
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -507,6 +514,28 @@
 
                     }
                 });
+            });
+
+            $('#airline').on('change', function() {
+                const airlineId = document.getElementById('airline').value;
+                const airportId = document.getElementById('handling_airport').value;
+
+                if (airlineId && airportId) {
+                    fetch(`/get-sla-details?airline_id=${airlineId}&airport_id=${airportId}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            let employeeDropdown = $('select[name="sla_id[]"]');
+                            employeeDropdown.empty(); // Clear the dropdown
+                            employeeDropdown.append('<option>SELECT</option>'); // Add default option
+
+                            $.each(data, function(key, data) {
+                                employeeDropdown.append('<option value="' + data.id + '">' +
+                                    data.abbr + '</option>');
+                            });
+
+                        })
+                        .catch(error => console.error("Error fetching SLA data:", error));
+                }
             });
             let flatpickrInstance;
 

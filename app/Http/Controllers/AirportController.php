@@ -159,7 +159,7 @@ class AirportController extends Controller
                     $actions = "";
 
                     $actions .= '<div class="btn-group btn-group-sm" role="group">';
-                    if (auth()->user()->can('Hanling Airport Create')) {
+                    if (auth()->user()->can('Hanling Airport Edit')) {
                         $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.airport.editAirportForm', $row->id) . '" data-title="' . $row->name . '" class="rounded-start editBtn h-25px text-nowrap editAirportBtn w-65px">Edit</button>';
                     }
                     if (auth()->user()->can('Hanling Airport Create')) {
@@ -200,11 +200,22 @@ class AirportController extends Controller
     {
         if ($request->ajax()) {
             $instance = Airline::query()->orderBy('name', 'asc');
-
             $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn()
+                ->addColumn('picture', function ($row) {
+                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+                    return '<td data-sort="' . $row->name . '">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
+                            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;" data-bs-toggle="tooltip" data-bs-placement="right"
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '"/>
+                        </a>
+                    </div>
+                </td>';
+                })
+
                 ->addColumn('name', function ($row) {
                     $icao = !empty($row->icao) ? $row->icao : ' ';
                     $iata = !empty($row->iata) ? $row->iata : ' ';
@@ -249,7 +260,7 @@ class AirportController extends Controller
 
                     return $handling_airports;
                 })
-                ->rawColumns(['name', 'h_airports'])
+                ->rawColumns(['name', 'h_airports','picture'])
                 ->make(true);
         }
     }

@@ -274,7 +274,7 @@
                                     <select autocomplete="off" class="input rounded h-25px auth" name="authorised_by"
                                         id="AddAssetAuthorisedBy">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
@@ -291,7 +291,7 @@
                                     <select autocomplete="off" class="input rounded h-25px order" id="AddAssetOrderBy"
                                         name="order_by">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
@@ -309,7 +309,7 @@
                                     <select autocomplete="off" class="input rounded h-25px recive" id="AddAssetReceiveBy"
                                         name="receive_by">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
@@ -505,7 +505,7 @@
                                     <select autocomplete="off" class="input rounded h-25px auth" name="authorised_by"
                                         id="EditAssetAuthorisedBy">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
@@ -522,7 +522,7 @@
                                     <select autocomplete="off" class="input rounded h-25px order" id="EditAssetOrderBy"
                                         name="order_by">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
@@ -540,7 +540,7 @@
                                     <select autocomplete="off" class="input rounded h-25px recive"
                                         id="EditAssetReceiveBy" name="receive_by">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
@@ -666,7 +666,7 @@
                                     <select autocomplete="off" class="input rounded h-25px" id="staff_id"
                                         name="staff_id">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}"
                                                 data-position="{{ $item->designation_id }}"
@@ -709,7 +709,7 @@
                                         name="employee_id[]" data-placeholder="Select Employee"
                                         data-close-on-select="false" data-allow-clear="true" multiple="multiple">
                                         <option value="select-all">Select All</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}" value="{{ $item->id }}">
                                                 {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
@@ -831,7 +831,7 @@
                                     <select autocomplete="off" class="input rounded h-25px" id="Editstaff_id"
                                         name="staff_id">
                                         <option value="" selected disabled>Select Staff</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}"
                                                 data-position="{{ $item->designation_id }}"
@@ -874,7 +874,7 @@
                                         name="employee_id[]" data-placeholder="Select Employee"
                                         data-close-on-select="false" data-allow-clear="true" multiple="multiple">
                                         <option value="select-all">Select All</option>
-                                        @foreach ($employee as $item)
+                                        @foreach ($employees as $item)
                                             <option data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}" value="{{ $item->id }}">
                                                 {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
@@ -996,7 +996,7 @@
                                 <select autocomplete="off" class="input rounded h-25px" id="Specificstaff_id"
                                     name="staff_id">
                                     <option value="" selected disabled>Select Staff</option>
-                                    @foreach ($employee as $item)
+                                    @foreach ($employees as $item)
                                         <option value="{{ $item->id }}"
                                             data-department="{{ $item->department_id }}"
                                             data-position="{{ $item->designation_id }}"
@@ -1040,7 +1040,7 @@
                                     data-placeholder="Select Employee" data-close-on-select="false"
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
-                                    @foreach ($employee as $item)
+                                    @foreach ($employees as $item)
                                         <option data-iata="{{ $item->airport->iata_code ?? '' }}"
                                             data-name="{{ $item->name }}" value="{{ $item->id }}">
                                             {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
@@ -1156,7 +1156,7 @@
                                 <select autocomplete="off" class="input rounded h-25px" name="employee_id"
                                     id="e_id">
                                     <option value="" selected disabled>Select employee</option>
-                                    @foreach ($employee as $item)
+                                    @foreach ($employees as $item)
                                         <option value="{{ $item->id }}"
                                             data-position="{{ $item->designation_id }}"
                                             data-iata="{{ $item->airport->iata_code ?? '' }}"
@@ -1464,6 +1464,22 @@
             }
         });
 
+        $('input[name="flexCheckstaff"]').on('change', function() {
+            if ($(this).is(':checked')) {
+                $(this).val('1');
+            } else {
+                $(this).val(null);
+            }
+        });
+
+        $('input[name="flexCheckAccountability"]').on('change', function() {
+            if ($(this).is(':checked')) {
+                $(this).val('1'); // Set value to 1 when checked
+            } else {
+                $(this).val(null); // Set value to null when unchecked
+            }
+        });
+
         $(document).on('click', '#assignToStaff', function() {
             $('#assignAssetForm .AssetAssignBackButton').removeClass('d-flex').addClass('d-none');
         });
@@ -1742,13 +1758,6 @@
     });
 
 
-
-
-
-
-
-
-
     $(document).on('click', '#AddNextAssetButton', function() {
 
         let formData = {};
@@ -1882,42 +1891,6 @@
 
 
 
-
-    // $('#AddAssetAssignBackButton').on('click', function() {
-    //     let formData = {};
-    //     $('#assignAssetForm :input').each(function() {
-    //         let name = $(this).attr('name');
-    //         if (name) {
-    //             formData[name] = $(this).val();
-    //         }
-    //     });
-    //     sessionStorage.setItem('assignAssetData', JSON.stringify(formData));
-    //     let assetData = JSON.parse(sessionStorage.getItem('assignAssetData'));
-    // });
-
-
-    // $('#AddNextAssetButton').click(function() {
-    //     let savedData = sessionStorage.getItem('assignAssetData');
-    //     if (savedData) {
-    //         try {
-    //             let assetData = JSON.parse(savedData);
-    //             console.log('assetdata', assetData);
-    //             let AssetAssigEmpId = JSON.parse(assetData.employee_id);
-    //             $('#AssetAssigEmployeeId').val(AssetAssigEmpId).trigger('change');
-    //             $('#department_id').val(assetData.department_id).trigger('change');
-    //             $('#position_id').val(assetData.position_id).trigger('change');
-    //             $('#staff_id').val(assetData.staff_id).trigger('change');
-    //             $('#flexCheckDefault2').prop('checked', assetData.flexCheckstaff === "1");
-    //             $('#flexCheckDefault').prop('checked', assetData.flexCheckAccountability === "1");
-    //             $('input[name="asset_id_new"]').val(assetData.asset_id_new);
-    //             $('input[name="assigning_date"]').val(assetData.assigning_date);
-    //             $('input[name="review_date"]').val(assetData.review_date);
-    //             $('input[name="usage_purpose"]').val(assetData.usage_purpose);
-    //         } catch (error) {
-    //             console.error("Invalid JSON in sessionStorage:", error);
-    //         }
-    //     }
-    // });
 
 
     // Add Assigned Asset Here
