@@ -146,6 +146,75 @@
         width: 130px !important;
         height: 130px !important;
     }
+
+    /* Profile Image Container */
+    .profile-container {
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        border-radius: 0.5rem;
+    }
+
+    /* Profile Image */
+    .profile-img {
+        object-fit: cover;
+        transition: all 0.3s ease;
+    }
+
+    /* Hover Overlay */
+    .profile-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: none;
+    }
+
+    /* Show overlay on hover */
+    .profile-container:hover .profile-overlay {
+        opacity: 1;
+        display: flex;
+    }
+
+    /* Button styling */
+    .profile-overlay button {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+    }
+
+    .profile-overlay button:hover {
+        transform: scale(1.1);
+    }
+
+    /* Delete Button */
+    .deleteBtn {
+        background-color: red;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .deleteBtn:hover {
+        background-color: darkred;
+    }
+
+    /* Optional: Tooltip Styling */
+    .custom-tooltip {
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        border-radius: 5px;
+        padding: 5px;
+    }
 </style>
 <div class="card mt-4">
     <div class=" pb-2 ps-5 pe-0">
@@ -155,7 +224,7 @@
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
-                        <div class="d-flex justify-content-center flex-column">
+                    {{-- <div class="d-flex justify-content-center flex-column">
                             @php
                                 if (isset($employee->user) && !empty($employee->user->avatar)) {
                                     $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
@@ -182,8 +251,56 @@
                                     stroke-width="1.5" stroke="currentColor" class="size-6 h-20px w-20px">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                                </svg> --}}
+                                </svg> 
                             </button>
+                        </div> --}}
+                        <div class="d-flex justify-content-center align-items-center flex-column">
+                            @php
+                                if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                    $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                } else {
+                                    // Check gender and set default image
+                                    if ($employee->gender === 'Male') {
+                                        $profileImage = asset('uploads/avatar/male.jpg');
+                                    } elseif ($employee->gender === 'Female') {
+                                        $profileImage = asset('uploads/avatar/female.jpg');
+                                    } else {
+                                        $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                    }
+                                }
+                            @endphp
+                            <div
+                                class="profile-container position-relative w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                                <!-- Profile Image -->
+                                <img id="blah" class="profile-img w-100 h-100" src="{{ $profileImage }}"
+                                    alt="Profile Image" onclick="document.getElementById('fileInput').click();">
+
+                                <!-- Hover Overlay -->
+                                <div class="profile-overlay d-flex justify-content-center align-items-center">
+                                    <!-- Upload Button -->
+                                    <button type="button"
+                                        class="btn btn-sm btn-icon btn-primary rounded-circle me-1 upload-btn"
+                                        onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
+                                        data-bs-placement="bottom" data-bs-trigger="hover" title="Upload Image">
+                                        <i class="bi bi-upload fs-4"></i>
+                                    </button>
+
+                                    <!-- Delete Button -->
+                                    <button type="button" id="delImage"
+                                        class="btn btn-sm btn-icon btn-danger rounded-circle remove-btn"
+                                        data-user-id="{{ $userDetail->user_id }}" data-bs-toggle="tooltip"
+                                        data-bs-placement="bottom" data-bs-trigger="hover" title="Delete Image">
+                                        <i class="bi bi-trash fs-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <input type="file" name="profile" id="fileInput" style="display: none;"
+                                accept="image/*" />
+                            {{-- <button type="button" id="delImage" class="deleteBtn rounded mt-2"
+                                data-user-id="{{ $userDetail->user_id }}">
+                                Delete Image
+                            </button> --}}
                         </div>
 
                     </div>

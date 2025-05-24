@@ -3154,9 +3154,8 @@ class StaffController extends Controller
 
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
-
         //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->select(
+        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id',$userDetail->airport_id)->select(
             'id',
             'user_id',
             'name',
