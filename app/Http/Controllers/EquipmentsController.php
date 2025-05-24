@@ -279,23 +279,23 @@ class EquipmentsController extends Controller
                 'equipment_id' => $equipment_id, // Placeholder for now
                 'equipment_name' => $request->input('Equipment_name'),
                 'company_name' => $request->input('Company_name'),
-                'model' => $request->input('Model'),
-                'serial_number' => $request->input('Serial_number'),
-                'registration_number' => $request->input('Registration_number'),
-                'qr_code' => $request->input('QR_code'),
-                'purchase_date' => $request->input('Purchase_date'),
-                'warranty_date' => $request->input('Warranty_date'),
-                'authorised_by' => $request->input('authorised_by'),
-                'order_by' => $request->input('order_by'),
-                'authorised_by' => $request->input('authorised_by'),
-                'receive_by' => $request->input('receive_by'),
-                'year_of_manufacture' => $request->input('year_of_manufacture'),
-                'details' => $request->input('details'),
-                'fuel_type' => $request->input('fuel_type'),
-                'operational_use' => $request->input('operational_use'),
-                'purchase_cost' => $request->input('purchase_cost'),
-                'current_value' => $request->input('current_value'),
-                'asset_life_span' => $request->input('asset_life_span'),
+                'model' => $request->input('Model') ?? null,
+                'serial_number' => $request->input('Serial_number') ?? null,
+                'registration_number' => $request->input('Registration_number') ?? null,
+                'qr_code' => $request->input('QR_code') ?? null,
+                'purchase_date' => $request->input('Purchase_date') ?? null,
+                'warranty_date' => $request->input('Warranty_date') ?? null,
+                'authorised_by' => $request->input('authorised_by') ?? null,
+                'order_by' => $request->input('order_by') ?? null,
+                'authorised_by' => $request->input('authorised_by') ?? null,
+                'receive_by' => $request->input('receive_by') ?? null,
+                'year_of_manufacture' => $request->input('year_of_manufacture') ?? null,
+                'details' => $request->input('details') ?? null,
+                'fuel_type' => $request->input('fuel_type')?? null,
+                'operational_use' => $request->input('operational_use') ?? null,
+                'purchase_cost' => $request->input('purchase_cost') ?? null,
+                'current_value' => $request->input('current_value') ?? null,
+                'asset_life_span' => $request->input('asset_life_span') ?? null,
                 'equipment_status' => 'In Stock'
 
             ]);
@@ -426,6 +426,226 @@ class EquipmentsController extends Controller
                 'equipment_type' => 'required|string',
                 'Equipment_name' => 'required|string',
                 'Company_name' => 'required|string',
+                'Model' => 'nullable|string',
+                'Serial_number' => 'nullable|string',
+                'Registration_number' => 'nullable|string',
+                'QR_code' => 'nullable|string',
+                'Purchase_date'      => 'nullable|date|before:tomorrow',
+                'Warranty_date'      => 'nullable|date|after_or_equal:Purchase_date',
+                'authorised_by' => 'nullable|string',
+                'order_by' => 'nullable|string',
+                'receive_by' => 'nullable|string',
+                'year_of_manufacture' => 'nullable|string',
+                'details' => 'nullable|string',
+                'fuel_type' => 'nullable|string',
+                'operational_use' => 'nullable|string',
+                'purchase_cost' => 'nullable|string',
+                'current_value' => 'nullable|string',
+                'asset_life_span' => 'nullable|string',
+                'allocate_now2' => 'nullable|boolean',
+            ])->validate();
+
+            $equipmentType = EquipmentType::find($ValidatedEquipmentData['equipment_type']); // Ensure input is the equipment_type ID
+
+            if (!$equipmentType) {
+                return response()->json(['error' => 'Invalid equipment type'], 400); // Handle invalid equipment type gracefully
+            }
+
+            // Extract the first three letters of the equipment type name, convert to lowercase
+            $prefix = ucfirst(strtolower(substr($equipmentType->name, 0, 3)));
+            // Get the last equipment with the same prefix
+            $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
+                ->orderBy('equipment_id', 'desc')
+                ->first();
+
+            // Determine the next sequence number
+            if ($lastEquipment) {
+                // Extract the numeric part of the equipment_id
+                $lastSequence = intval(substr($lastEquipment->equipment_id, strlen($prefix) + 1));
+                $nextSequence = $lastSequence + 1; // Increment the sequence
+            } else {
+                $nextSequence = 1; // Start from 1 if no equipment exists with this prefix
+            }
+
+            // Generate the new equipment_id with a hyphen separator
+            $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+
+
+            $equipment = Equipment::create([
+                'equipment_type' => $ValidatedEquipmentData['equipment_type'], // Correct way to get input
+                'equipment_id' => $equipment_id, // Placeholder for now
+                'equipment_name' => $ValidatedEquipmentData['Equipment_name'],
+                'company_name' => $ValidatedEquipmentData['Company_name'],
+                'model' => $ValidatedEquipmentData['Model'] ?? null,
+                'serial_number' => $ValidatedEquipmentData['Serial_number'] ?? null,
+                'registration_number' => $ValidatedEquipmentData['Registration_number'] ?? null,
+                'qr_code' => $ValidatedEquipmentData['QR_code'] ?? null,
+                'purchase_date' => $ValidatedEquipmentData['Purchase_date'] ?? null,
+                'warranty_date' => $ValidatedEquipmentData['Warranty_date'] ?? null,
+                'authorised_by' => $ValidatedEquipmentData['authorised_by'] ?? null,
+                'order_by' => $ValidatedEquipmentData['order_by'] ?? null,
+                'authorised_by' => $ValidatedEquipmentData['authorised_by'] ?? null,
+                'receive_by' => $ValidatedEquipmentData['receive_by'] ?? null,
+                'year_of_manufacture' => $ValidatedEquipmentData['year_of_manufacture'] ?? null,
+                'details' => $ValidatedEquipmentData['details'] ?? null,
+                'fuel_type' => $ValidatedEquipmentData['fuel_type'] ?? null,
+                'operational_use' => $ValidatedEquipmentData['operational_use'] ?? null,
+                'purchase_cost' => $ValidatedEquipmentData['purchase_cost'] ?? null,
+                'current_value' => $ValidatedEquipmentData['current_value'] ?? null,
+                'asset_life_span' => $ValidatedEquipmentData['asset_life_span'] ?? null,
+                'equipment_status' => 'In Stock'
+
+            ]);
+
+
+            // $firstModelData = session('Equipment_first_model_data', []);
+
+            // $filteredData = Arr::except($firstModelData, ['allocate_now2']);
+
+
+            // if (!empty($filteredData)) {
+            //     $firstModel = Equipment::updateOrCreate(
+            //         ['id' => $validated['equipment_ids']],
+            //         [
+            //             'equipment_type' => $filteredData['equipment_type'] ?? null,
+            //             'equipment_id' => $filteredData['equipment_id'] ?? null,
+            //             'equipment_name' => $filteredData['Equipment_name'] ?? null,
+            //             'company_name' => $filteredData['Company_name'] ?? null,
+            //             'model' => $filteredData['Model'] ?? null,
+            //             'serial_number' => $filteredData['Serial_number'] ?? null,
+            //             'registration_number' => $filteredData['Registration_number'] ?? null,
+            //             'qr_code' => $filteredData['QR_code'] ?? null,
+            //             'purchase_date' => $filteredData['Purchase_date'] ?? null,
+            //             'warranty_date' => $filteredData['Warranty_date'] ?? null,
+            //             'authorised_by' => $filteredData['authorised_by'] ?? null,
+            //             'order_by' => $filteredData['order_by'] ?? null,
+            //             'receive_by' => $filteredData['receive_by'] ?? null,
+            //             'year_of_manufacture' => $filteredData['year_of_manufacture'] ?? null,
+            //             'details' => $filteredData['details'] ?? null,
+            //             'fuel_type' => $filteredData['fuel_type'] ?? null,
+            //             'operational_use' => $filteredData['operational_use'] ?? null,
+            //             'purchase_cost' => $filteredData['purchase_cost'] ?? null,
+            //             'current_value' => $filteredData['current_value'] ?? null,
+            //             'asset_life_span' => $filteredData['asset_life_span'] ?? null,
+            //             'equipment_status' => 'In Stock',
+            //         ]
+            //     );
+            // }
+
+
+
+
+            $equipmentId = $equipment->id;
+
+            EquipmentAssignment::updateOrCreate(
+                ['equipment_id' =>  $equipmentId], // Search criteria
+                [
+                    'accountability' => $validated['accountability'] ?? 'no',
+                    'acc_attachment' => $validated['acc_attachment'],
+                    'acc_department' => $validated['acc_department'],
+                    'acc_position' => $validated['acc_position'],
+                    'acc_staff' => $validated['acc_staff'],
+                    'assign_staff' => $validated['assign_staff'] ?? 'no',
+                    'asset_location' => $validated['asset_location'],
+                    'attachment' => $validated['attachment'],
+                    'position_id' => null,
+                    'department_id' => null,
+                    'employee_id' => json_encode($validated['employee_id']),
+                    'assignment_date' => $validated['assignment_date'],
+                ]
+            );
+
+            // Update asset status
+            Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
+
+            Flasher::addSuccess('Equipment assigned successfully!');
+
+            return response()->json([
+                'flasher' => Flasher::render(),
+            ], 201);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Add error flash message
+            Flasher::addError('Validation error occurred.');
+
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (\Exception $e) {
+            // Add generic error flash message
+            Flasher::addError('An unexpected error occurred.');
+
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function UpdateEquipmentAssign(Request $request)
+    {
+
+
+        try {
+            $validated = $request->validate([
+                'asset_location' => 'nullable|string',
+                'accountability' => 'nullable|string',
+                'acc_attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'acc_department' => 'nullable|string',
+                'acc_position' => 'nullable|string',
+                'acc_staff' => 'nullable|string',
+                'assign_staff' => 'nullable|string',
+                'attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'department_id' => 'nullable',
+                'position_id' => 'nullable',
+                'employee_id' => 'nullable|exists:hrm_employees,id',
+                'assignment_date' => 'nullable|date',
+            ]);
+
+            $defaults = [
+                'asset_location' => null,
+                'accountability' => null,
+                'acc_attachment' => null,
+                'acc_department' => null,
+                'acc_position' => null,
+                'acc_staff' => null,
+                'assign_staff' => null,
+                'attachment' => null,
+                'department_id' => null,
+                'position_id' => null,
+                'employee_id' => null,
+                'assignment_date' => null,
+            ];
+
+            $validated = array_merge($defaults, $validated);
+
+            // Handle file uploads
+            if ($request->hasFile('acc_attachment')) {
+                $file = $request->file('acc_attachment');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('attachments'), $filename);
+                $validated['acc_attachment'] = 'attachments/' . $filename;
+            }
+
+            if ($request->hasFile('attachment')) {
+                $file = $request->file('attachment');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('attachments'), $filename);
+                $validated['attachment'] = 'attachments/' . $filename;
+            }
+
+
+            // Equipment Data Validate Here
+
+            $EquipmentData = json_decode($request->EquipmentData, true);
+
+            $ValidatedEquipmentData = Validator::make($EquipmentData, [
+                'equipment_type' => 'required|string',
+                'Equipment_name' => 'required|string',
+                'Company_name' => 'required|string',
+                'Equipment_ID' => 'required',
                 'Model' => 'nullable|string',
                 'Serial_number' => 'nullable|string',
                 'Registration_number' => 'nullable|string',

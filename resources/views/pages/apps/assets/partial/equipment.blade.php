@@ -2406,6 +2406,7 @@
             if (savedData) {
                 try {
                     let equipData = JSON.parse(savedData);
+                    $('#EditEquipmentsForm #Equipment_ID').val(equipData.Equipment_ID);
                     $('#EditEquipmentsForm select[name="equipment_type"]').val(equipData
                     .equipment_type);
                     $('#EditEquipmentsForm input[name="equipment"]').val(equipData.equipment);
@@ -2456,6 +2457,58 @@
             $("#EditEquipment").modal('show');
 
         });
+
+
+        // Edit Assignment Form Request Work Here
+
+        $("#EditEquipmentAssign").submit(function(event) {
+            event.preventDefault();
+            var form = $("#EditEquipmentAssign")[0];
+            var formData = new FormData(form)
+            let EquipmentData = JSON.parse(sessionStorage.getItem('EditEquipmentData'))
+            formData.append('EquipmentData', JSON.stringify(EquipmentData));
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'))
+
+            $('#EditEquipmentAssign button[type="submit"]').prop("disabled", true)
+            $.ajax({
+                url: '/update-equipment-assign',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(data) {
+                    $('#EditEquipmentAssign button[type="submit"]').prop("disabled", false)
+                    $('#flash-message-container').html(data.flasher);
+                    $("#EditAllocateEquipmentStaff").modal('hide');
+                    $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+                    $("#EditEquipmentAssign")[0].reset();
+
+                },
+                error: function(xhr) {
+                    let errorMessage = 'Failed to save the equipment.';
+
+                    if (xhr.responseJSON) {
+                        const serverMessage = xhr.responseJSON.message || '';
+                        const errors = xhr.responseJSON.errors;
+
+                        if (serverMessage) {
+                            errorMessage = serverMessage;
+                        }
+
+                        if (errors) {
+                            errorMessage += '\n' + Object.values(errors).map(err => err[0])
+                                .join('\n');
+                        }
+
+                        if (xhr.responseJSON.flasher) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    }
+                    $('#EditEquipmentAssign button[type="submit"]').prop("disabled", false)
+                },
+            });
+        });
+
 
     });
 
@@ -2715,6 +2768,7 @@
             },
         });
     });
+
     $(document).ready(function() {
         let isTableInitialized = false;
         $('a[href="#Equipments"]').on('shown.bs.tab', function() {

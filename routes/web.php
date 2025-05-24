@@ -625,6 +625,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/get-next-equipment-id/{equipmentType}', [EquipmentsController::class, 'getNextEquipmentId'])->name('next.equipment.id');
         Route::post('/new-equipment', [EquipmentsController::class, 'NewEquipment'])->name('new.equipment');
         Route::post('/equipment-assign', [EquipmentsController::class, 'EquipmentAssign'])->name('assign.equipment');
+        Route::post('/update-equipment-assign', [EquipmentsController::class, 'UpdateEquipmentAssign'])->name('assign.equipment.update');
         Route::get('/equipment/data', [EquipmentsController::class, 'getAssignments'])->name('equipment.data');
         Route::post('/equipment.edit-document', [EquipmentsController::class, 'equipmentupdateDocument'])->name('equipment.edit.document');
         Route::post('/upload-equipment-document', [EquipmentsController::class, 'EQuploadDocument'])->name('equipment.upload.document');
