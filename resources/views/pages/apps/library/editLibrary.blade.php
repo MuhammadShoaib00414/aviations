@@ -181,8 +181,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Assign Document
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -191,7 +192,10 @@
                             <div class="row">
                                 <div class="col-12 d-flex mt-3">
                                     <label class="w-150px" for="departmentSelect">Department</label>
-                                    <select class="input rounded" id="departmentSelect">
+                                    <select class="input rounded h-25px" id="departmentSelect"
+                                        name="departmentSelect[]" data-close-on-select="false"
+                                        data-placeholder="Select Departments" data-allow-clear="true"
+                                        multiple="multiple">
                                         <option value="">Select Department</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}"
@@ -256,67 +260,95 @@
 
             $(document).ready(function() {
                 $('#departmentSelect').select2({
-                    placeholder: "Select Folder",
-                });
-                $('#folder_id').select2({
-                    placeholder: "Select Folder",
+                    placeholder: "Select Deparment",
                 });
 
-                var selectAllCheckbox = document.getElementById('selectAll');
-                var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
-                var locationInput = document.getElementById('location');
-                var folderSelect = document.getElementById('folder_id');
+            $('#departmentSelect').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+                console.log(selectedOptions);
 
-                // Function to update the input field with selected locations
-                function updateLocationInput() {
-                    var selectedLocations = [];
-                    locationCheckboxes.forEach(function(checkbox) {
-                        if (checkbox.checked) {
-                            var label = checkbox.nextElementSibling.textContent;
-                            selectedLocations.push(label);
-                        }
-                    });
-                    locationInput.value = selectedLocations.join(', ');
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
                 }
 
-                // Function to set the selected folder in the dropdown
-                function updateFolderSelect() {
-                    // Set the folder dropdown to the selected folder
-                    var selectedFolderId = "{{ $library->folder_id ?? '' }}";
-                    if (selectedFolderId) {
-                        folderSelect.value = selectedFolderId;
-                    }
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
                 }
 
-                // Initialize the input field with selected locations
-                updateLocationInput();
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
+            });
+            $('#folder_id').select2({
+                placeholder: "Select Folder",
+            });
 
-                // Initialize the folder select with the selected folder
-                updateFolderSelect();
+            var selectAllCheckbox = document.getElementById('selectAll');
+            var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
+            var locationInput = document.getElementById('location');
+            var folderSelect = document.getElementById('folder_id');
 
-                selectAllCheckbox.addEventListener('change', function() {
-                    locationCheckboxes.forEach(function(checkbox) {
-                        checkbox.checked = selectAllCheckbox.checked;
-                    });
-                    updateLocationInput(); // Update the input field when "Select All" is toggled
-                });
-
+            // Function to update the input field with selected locations
+            function updateLocationInput() {
+                var selectedLocations = [];
                 locationCheckboxes.forEach(function(checkbox) {
-                    checkbox.addEventListener('change', function() {
-                        if (!this.checked) {
-                            selectAllCheckbox.checked = false;
-                        } else {
-                            var allChecked = true;
-                            locationCheckboxes.forEach(function(locationCheckbox) {
-                                if (!locationCheckbox.checked) {
-                                    allChecked = false;
-                                }
-                            });
-                            selectAllCheckbox.checked = allChecked;
-                        }
-                        updateLocationInput(); // Update the input field when any checkbox is toggled
-                    });
+                    if (checkbox.checked) {
+                        var label = checkbox.nextElementSibling.textContent;
+                        selectedLocations.push(label);
+                    }
                 });
+                locationInput.value = selectedLocations.join(', ');
+            }
+
+            // Function to set the selected folder in the dropdown
+            function updateFolderSelect() {
+                // Set the folder dropdown to the selected folder
+                var selectedFolderId = "{{ $library->folder_id ?? '' }}";
+                if (selectedFolderId) {
+                    folderSelect.value = selectedFolderId;
+                }
+            }
+
+            // Initialize the input field with selected locations
+            updateLocationInput();
+
+            // Initialize the folder select with the selected folder
+            updateFolderSelect();
+
+            selectAllCheckbox.addEventListener('change', function() {
+                locationCheckboxes.forEach(function(checkbox) {
+                    checkbox.checked = selectAllCheckbox.checked;
+                });
+                updateLocationInput(); // Update the input field when "Select All" is toggled
+            });
+
+            locationCheckboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                if (!this.checked) {
+                    selectAllCheckbox.checked = false;
+                } else {
+                    var allChecked = true;
+                    locationCheckboxes.forEach(function(locationCheckbox) {
+                        if (!locationCheckbox.checked) {
+                            allChecked = false;
+                        }
+                    });
+                    selectAllCheckbox.checked = allChecked;
+                }
+                updateLocationInput(); // Update the input field when any checkbox is toggled
+            });
+            });
             });
 
             $('#toggleInputButton').change(function() {
