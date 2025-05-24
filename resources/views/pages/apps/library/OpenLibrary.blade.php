@@ -23,7 +23,7 @@
 
             <hr class="mt-0">
             <ul class="menu flex-column" role="tablist">
-                @can('Library GSRM View')
+                @can('Library Gsrm View')
                     <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
                             href="{{ url('/gsrm-library') }}" aria-selected="true" role="tab" tabindex="-1"
                             class="ps-3 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
