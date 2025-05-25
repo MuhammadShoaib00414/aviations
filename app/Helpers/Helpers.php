@@ -1319,7 +1319,6 @@ if (!function_exists('LDMHandler')) {
 if (!function_exists('MVTHandler')) {
     function MVTHandler($parsedMessage, $message, $raw_msg): bool
     {
-        \Log::info("MVTHandler ".json_encode($parsedMessage));
         /*
          * ======================================
          * Adjusting new record for Flight tables
@@ -4530,10 +4529,10 @@ if (!function_exists('registerAircraft')) {
                 ->first();
             if ($prefix) {
                 $aircraft_regis_prefix = $prefix->prefix . '-' . substr($aircraftRegistration, strlen($prefix->prefix));
-                $aircraft_attr = ['prefix_id' => $prefix->id, 'name' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
+                $aircraft_attr = ['prefix_id' => $prefix->id, 'name' => $aircraft_regis_prefix,'icao_code' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
             } else {
                 $aircraft_regis_prefix = substr($aircraftRegistration, 0, 2) . '-' . substr($aircraftRegistration, 2);
-                $aircraft_attr = ['prefix_id' => null, 'name' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
+                $aircraft_attr = ['prefix_id' => null, 'name' => $aircraft_regis_prefix,'icao_code' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
             }
             $aircraft = Aircraft::firstOrCreate($aircraft_attr, $aircraft_attr);
         } else {
