@@ -23,11 +23,10 @@
         justify-content: center;
         align-items: center;
     }
-
     .plane-animation {
         width: 100px;
         height: 100px;
-        background-image: url('/images/plane-icon.png');
+        background-image: url('/uploads/service-loader/plane-icon.png');
         background-size: contain;
         background-repeat: no-repeat;
         animation: fly-plane 1s linear infinite;
@@ -40,20 +39,20 @@
         }
 
         25% {
-            transform: rotate(-90deg);
+            transform: rotate(90deg);
             /* Negative values for anti-clockwise */
         }
 
         50% {
-            transform: rotate(-180deg);
+            transform: rotate(180deg);
         }
 
         75% {
-            transform: rotate(-270deg);
+            transform: rotate(270deg);
         }
 
         100% {
-            transform: rotate(-360deg);
+            transform: rotate(360deg);
             /* Full anti-clockwise rotation */
         }
     }

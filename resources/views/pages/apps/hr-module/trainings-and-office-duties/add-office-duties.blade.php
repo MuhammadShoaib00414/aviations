@@ -537,6 +537,27 @@
                         .catch(error => console.error("Error fetching SLA data:", error));
                 }
             });
+            $('#sla_id').on('change', function() {
+                const serviceId = $(this).val();
+                const staffId = $('#employeeSelect').val();
+                const airlineId = $('#airline').val();
+                const airportId = $('#handling_airport').val();
+                console.log('service:',serviceId ,'airline:',airlineId, 'airportId:',airportId, 'staff:',staffId);
+                if (staffId && serviceId && airlineId && airportId) {
+                    fetch(
+                            `/check-sla-assignment?staff_id=${staffId}&service_id=${serviceId}&airline_id=${airlineId}&airport_id=${airportId}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (!data.assigned) {
+                                $('#flash-message-container').html(data.flasher);
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error checking SLA assignment:', err);
+                        });
+                }
+            });
+
             let flatpickrInstance;
 
             function highlightDates(leaveDates, offDays) {
@@ -884,8 +905,9 @@
                             // Reset form
                             $('#conditionFormMultiple')[0].reset();
 
+                            newConditionName = newConditionName.toUpperCase();
                             // Add new condition to select options
-                            $('select[name="condition_id[]"]').append('<option value="' +
+                            $('select[name="condition_id[]"]').prepend('<option value="' +
                                 newConditionId + '">' + newConditionName + '</option>');
 
                             // Optionally select the newly added one immediately
