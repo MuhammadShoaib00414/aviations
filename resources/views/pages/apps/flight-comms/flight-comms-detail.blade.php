@@ -2206,6 +2206,7 @@
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
+        var occ_web  = document.getElementById('occ_web').value;
         var from = document.getElementById('occ_from').value;
         var to = document.getElementById('occ_to').value;
         var airline_id = document.getElementById('occ_airline_id').value;
@@ -2234,6 +2235,7 @@
                 type: type_departure_arrival,
                 flight_no: selectedflightNo,
                 broadcast_message: broadcast_message,
+                web : occ_web
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

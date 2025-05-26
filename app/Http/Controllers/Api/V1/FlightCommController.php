@@ -12,6 +12,7 @@ use App\Services\FlightChatNotifier;
 use Auth;
 use App\Models\Chat;
 use App\Models\Admin\Airport;
+use App\Models\Occ;
 use App\Models\TRC;
 use App\Models\Admin\Messages;
 use App\Models\ChatRecipient;
@@ -2160,19 +2161,19 @@ class FlightCommController extends Controller
      *                      example=49
      *                  ),
      *                  @OA\Property(
-     *                      property="flight_no",
-     *                      type="array",
-     *                      @OA\Items(type="integer"),
-     *                      description="Multiple selected flight IDs",
-     *                      example={22, 31}
-     *                  ),
-     *                 @OA\Property(
      *                      property="airport",
      *                      type="array",
      *                      @OA\Items(type="integer"),
-     *                      description="Multiple selected airport IDs",
-     *                      example={337, 343}
+     *                      example={337, 339}
      *                  ),
+     *
+     *                  @OA\Property(
+     *                      property="flight_no",
+     *                      type="array",
+     *                      @OA\Items(type="integer"),
+     *                      example={22, 23}
+     *                  ),
+     *
      *                  @OA\Property(
      *                      property="type",
      *                      type="string",
@@ -2212,9 +2213,6 @@ class FlightCommController extends Controller
 
      public function sendOCC(Request $request, FlightChatNotifier $notifier)
      {
-
-//         return $request->all();
-
          $occ = occ_save($request, $notifier);
 
          if ($occ) {
@@ -2222,7 +2220,6 @@ class FlightCommController extends Controller
              $data = [
                  'sender_id'     => Auth::user()->id,
                  'message_from'  => 'OCC',
-
              ];
              return RESTAPIHelper::response($data, true, 'OCC sent successfully!');
 
@@ -2231,150 +2228,9 @@ class FlightCommController extends Controller
          return RESTAPIHelper::response([], false, 'Failed to send OCC data');
 
 
-//         $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
-//         $toDate = Carbon::createFromFormat('d-M-Y', $request->to)->format('Y-m-d');
-//
-//
-//         $flight_id = $request->flight_id;
-//
-//         $occ = new Occ;
-//
-//         if (!is_null($request->from)) {
-//             $occ->from = $fromDate;
-//         }
-//         if (!is_null($request->to)) {
-//             $occ->to = $toDate;
-//         }
-//         if (!is_null($request->airport)) {
-//             $occ->airport = json_encode($request->airport);
-//
-//         }
-//         if (!is_null($request->flight_no)) {
-//             $occ->flight_no = json_encode($request->flight_no);
-//         }
-//         if (!is_null($request->airline)) {
-//             $occ->airline = $request->airline;
-//         }
-//         if (!is_null($request->type)) {
-//             $occ->type_departure_arrival = $request->type;
-//         }
-//         if (!is_null($request->broadcast_message)) {
-//             $occ->broadcast_message = $request->broadcast_message;
-//         }
-//         $occ->flight_id = $request->flight_id;
-//
-//         $occ->save();
-//
-//         $group = "";
-//         $occ_data = [];
-//
-//
-//         $from = isset($request->from) ? $request->from : '';
-//         $to = isset($request->to) ? $request->to : '';
-//         $airline = isset($request->to) ? $request->airline : '';
-//         $flight_no = $request->flight_no ?? [];
-//         $airport = $request->airport ?? [];
-//         $type = $request->type ?? '';
-//         $broadcast_message = isset($request->broadcast_message) ? $request->broadcast_message : '';
-//
-//         if (!empty($broadcast_message)) {
-//
-//
-//             $group .= '<table class="table chat-table">
-//
-//                        <tbody>
-//                        <tr>
-//                          <th>' . $broadcast_message . '</th>
-//                        </tr>
-//                        </tbody>
-//                    </table>';
-//
-//             $group = preg_replace('/\s+/', ' ', $group);
-//             $group = trim($group);
-//
-//             $occ_data = [
-//                 'broadcast_message' => $broadcast_message,
-//             ];
-//         }
-//
-//         $flight_id = $request->flight_id;
-//
-//         $data = [
-//             'flight_id' => $flight_id, // User's specific flight ID
-//             'sender_id' => Auth::user()->id,
-//             'other' => "<div class='rounded'>$group</div>",
-//             'message_from' => 'Broadcast Message',
-//             'json_chat'    => json_encode($occ_data),
-//         ];
-//         $chat = Chat::create($data);
-//
-//         if (!empty($chat)) {
-//             $users = User::select('id')->get();
-//             foreach ($users as $key => $user) {
-//                 // $is_seen    =   0;
-//                 if (Auth::user()->id != $user->id) {
-//                     ChatRecipient::create([
-//                         'chat_id' => $chat->id,
-//                         'recipient_id' => $user->id,
-//                     ]);
-//                 }
-//             }
-//         }
-//
-//         $flights = Flight::query();
-//
-//         if (!empty($from) && !empty($to)) {
-//             $flights->whereBetween('flight_datetime', [$fromDate, $toDate]);
-//         }
-//
-//         if (!empty($airline)) {
-//             $flights->where('airline_id', $airline);
-//         }
-//
-//         if (!empty($flight_no)) { // Corrected this condition
-//             $flights->whereIn('master_id', $flight_no);
-//         }
-//
-//         if (!empty($type) || !empty($airport)) {
-//             if ($type === "arrival") {
-//                 $flights->whereIn('arrival_airport_id', $airport);
-//             } elseif ($type === "departure") {
-//                 $flights->whereIn('departure_airport_id', $airport);
-//             } else {
-//                 $flights->where(function ($query) use ($airport) {
-//                     $query->whereIn('departure_airport_id', $airport)
-//                         ->orWhereIn('arrival_airport_id', $airport);
-//                 });
-//             }
-//         }
-//
-//         $flight_ids = $flights->pluck('id')->toArray();
-//
-//
-//         //        $data = [];
-//
-//         foreach ($flight_ids as $flightid) {
-//             $data = [
-//                 'flight_id' => $flightid,
-//                 'sender_id' => Auth::user()->id,
-//                 'other' => "<div class='p-1 rounded'>$group</div>",
-//                 'message_from' => 'Broadcast Message'
-//             ];
-//             Chat::create($data);
-//         }
-//
-//         //        if (!empty($flight_ids)) {
-//         //            Chat::insert($data);
-//         //        }
-//
-//         $notifier->notify($chat);
-//
-//         return RESTAPIHelper::response($data, true, 'OCC sent successfully!');
+
 
      }
-
-
-
 
 
 

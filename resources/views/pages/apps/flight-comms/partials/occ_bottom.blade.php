@@ -9,6 +9,9 @@
 <div class="tab-pane fade bg-color-white editable_div" id="occ" role="tabpanel">
                         <div class="row mt-2">
 
+                            <input type="hidden" id="occ_web" value="web" />
+
+
                             <div class="col-lg-2 col-sm-6 d-flex">
                                 <label class="pe-3">From</label>
                                 <div class="input-group mb-4">
