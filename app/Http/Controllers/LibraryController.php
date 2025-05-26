@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\User;
+use App\Models\Position;
 use App\Models\HRM\Employee;
 use App\Models\Notification;
 use Illuminate\Http\Request;
@@ -19,7 +21,6 @@ use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\LibraryLocation;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -162,7 +163,7 @@ class LibraryController extends Controller
             ->whereNull('deleted_at')
             ->orderBy('name')
             ->get();
-        $positions = DB::table('positions')->select('id', 'name')->orderBy('name')->get();
+        $positions = Position::select('id', 'name')->orderBy('name')->get();
         $employees = Employee::select('id', 'name')->orderBy('name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
@@ -233,11 +234,14 @@ class LibraryController extends Controller
         $folders = LibraryClosure::whereNull('airline_id')
             ->whereDoesntHave('parent.airline')
             ->get();
-
+        $departments = Department::select('id', 'name')
+            ->whereNull('deleted_at')
+            ->orderBy('name')
+            ->get();
         // $users = User::select('id', 'name')->get();
         // return view('pages.apps.library.add-library', compact('folders', 'locations', 'users'));
         $employees = DB::table('hrm_employees')->select('user_id as id', 'name')->get();
-        return view('pages.apps.library.add-library', compact('folders', 'locations', 'employees'));
+        return view('pages.apps.library.add-library', compact('folders', 'locations', 'employees', 'departments'));
     }
 
     public function uploadDocument(Request $request)
@@ -711,7 +715,7 @@ class LibraryController extends Controller
                 // })
                 ->addColumn('station', function ($row) {
                     $employee = $row->user->employee ?? null;
-                    return $employee && $employee->airport ? $employee->airport->icao_code.' | '.$employee->airport->iata_code  : '-';
+                    return $employee && $employee->airport ? $employee->airport->icao_code . ' | ' . $employee->airport->iata_code  : '-';
                 })
                 ->addColumn('viewed_at', function ($row) {
                     if ($row->viewed_at) {
@@ -774,10 +778,11 @@ class LibraryController extends Controller
 
     public function getPositionsByDepartment(Request $request)
     {
-        $departmentId = $request->input('department_id');
-        $positions = DB::table('positions')
-            ->where('department_id', $departmentId)
-            ->select('id', 'name')->orderBy('name')
+        $departmentIds = (array) $request->input('department_id');
+
+        $positions = Position::whereIn('department_id', $departmentIds)
+            ->select('id', 'name')
+            ->orderBy('name')
             ->get();
 
         return response()->json($positions);
@@ -786,8 +791,7 @@ class LibraryController extends Controller
     public function getEmployeesByPositions(Request $request)
     {
         $positionIds = $request->input('position_ids');
-        $employees = DB::table('hrm_employees')
-            ->where('deleted_at', null)
+        $employees = Employee::where('deleted_at', null)
             ->whereIn('designation_id', $positionIds)
             ->select('id as id', 'name')
             ->get();
