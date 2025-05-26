@@ -8,6 +8,7 @@ use App\Models\Admin\Airport;
 use App\Models\AirlineSetting;
 use App\Models\AirlineOtpSetting;
 use App\Models\Admin\AirlineSSRSetting;
+use App\Models\Admin\ClientAirportAirlineMapping;
 use Flasher\Laravel\Facade\Flasher; // Include the Flasher facade
 
 
@@ -55,13 +56,13 @@ class AirlineSettingController extends Controller
         // $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')
         //     ->where('handling_airport', 1)
         //     ->get();
-        
-$handling_airports = Airport::with('airportTerminals')
-    ->where('handling_airport', 1)
-    ->whereHas('airportTerminals') // Only get airports that have at least one terminal
-    ->select('id', 'iata_code')
-    ->orderBy('iata_code', 'ASC')
-    ->get();
+        $airlineId = $airline->id;
+        $handling_airports = Airport::
+        whereHas('clientMappings', function ($query) use ($airlineId) {
+             $query->where('airline_id', $airlineId);
+          })
+        ->get();
+
         // dd( $handling_airports);
 
 
