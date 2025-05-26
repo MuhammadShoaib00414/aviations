@@ -14,8 +14,10 @@ use App\Models\Admin\Service;
 use App\Models\HRM\Condition;
 use App\Models\HRM\RosterService;
 use Illuminate\Support\Facades\DB;
-use function Laravel\Prompts\select;
+use App\Models\HRM\StaffAirlineSla;
 
+use Flasher\Laravel\Facade\Flasher;
+use function Laravel\Prompts\select;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use App\Models\HRM\RosterServiceClient;
@@ -71,7 +73,7 @@ class TrainingsAndOfficeController extends Controller
         }
 
         // Fetch the SLA service details
-        $service = Service::whereIn('id', $sla)->select('id','abbr')->get(); 
+        $service = Service::whereIn('id', $sla)->select('id', 'abbr')->get();
 
         if (!$service) {
             return response()->json(['error' => 'Service not found'], 404);
@@ -79,6 +81,30 @@ class TrainingsAndOfficeController extends Controller
 
         return response()->json($service);
     }
+
+    public function checkSlaAssignment(Request $request)
+    {
+        $staffId = $request->input('staff_id');
+        $serviceId = $request->input('service_id');
+        $airlineId = $request->input('airline_id');
+        $airportId = $request->input('airport_id');
+
+        $exists = StaffAirlineSla::where('staff_id', $staffId)
+            ->where('service_id', $serviceId)
+            ->where('airline_id', $airlineId)
+            ->where('airport_id', $airportId)
+            ->exists();
+
+        Flasher::addWarning("Sla Is not Assigned");
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+            'assigned' =>$exists
+        ]);
+        // return response()->json(['assigned' => $exists]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */
