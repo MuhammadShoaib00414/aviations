@@ -640,7 +640,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/get-positions', [EquipmentsController::class, 'getPositions']);
         Route::get('/get-employees', [EquipmentsController::class, 'getEmployees']);
         Route::post('/get-specific-equip-assign-data', [EquipmentsController::class, 'getSpecificEquipAssignData'])->name('equipments.getSpecificEquipAssignData');
-        
+
 
         Route::get('/asset-inventory/data', [AssetsInvController::class, 'getAssignments'])->name('asset.inventory.data');
         Route::get('/Admin-Inventory', [AssetsInvController::class, 'index'])->name('asset.inventory');
@@ -1488,6 +1488,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::resource('staff-roster', RosterController::class);
             Route::get('trainings-and-office-duties', [TrainingsAndOfficeController::class, 'index']);
             Route::get('/get-sla-details', [TrainingsAndOfficeController::class, 'getSlaDetails']);
+            Route::get('/check-sla-assignment', [TrainingsAndOfficeController::class, 'checkSlaAssignment']);
 
             Route::get('roster-load-and-publish', [RosterController::class, 'RosterLoadAndPublish'])->name('roster-load-and-publish');
             Route::get('roster-data', [RosterController::class, 'indexData'])->name('roster.data');
