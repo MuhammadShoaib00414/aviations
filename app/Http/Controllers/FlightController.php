@@ -88,6 +88,8 @@ class FlightController extends Controller
                     'updated_by_id'
                 ]);
 
+
+
             return DataTables::of($query)
                 ->addColumn('sel', function ($row) {
                     return '<input type="checkbox" flight-for="' . request('flightsFor') . '"
@@ -162,62 +164,69 @@ class FlightController extends Controller
             ->when($request->has('otp') && $request->otp, function ($q) use ($request) {
                 $type = $request->type;
 
+
+                // Common conditions for all cases except 'others'
+                if ($request->otp !== 'others') {
+                    if ($type === 'departure_airport_id') {
+                        $q->whereNotNull('std')->whereNotNull('atd');
+                    } elseif ($type === 'arrival_airport_id') {
+                        $q->whereNotNull('sta')->whereNotNull('ata');
+                    }
+                }
+
                 switch ($request->otp) {
                     case 'on_time':
                         if ($type === 'departure_airport_id') {
-                            $q->where(function ($subQ) {
-                                $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) = 0');
-                            });
-                            
+                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) = 0');
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->where(function ($subQ) {
-                                $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) = 0');
-                            });
+                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) = 0');
                         }
-
                         break;
 
                     case 'within_15':
                         if ($type === 'departure_airport_id') {
-                           $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) > 0 AND TIMESTAMPDIFF(MINUTE, std, atd) <= 15');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, std, atd)) BETWEEN 1 AND 15');
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) > 0 AND TIMESTAMPDIFF(MINUTE, std, atd) <= 15');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, sta, ata)) BETWEEN 1 AND 15');
                         }
                         break;
 
                     case 'within_30':
                         if ($type === 'departure_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) BETWEEN 16 AND 30');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, std, atd)) BETWEEN 16 AND 30');
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) BETWEEN 16 AND 30');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, sta, ata)) BETWEEN 16 AND 30');
                         }
                         break;
 
                     case 'within_60':
                         if ($type === 'departure_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) BETWEEN 31 AND 60');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, std, atd)) BETWEEN 31 AND 60');
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) BETWEEN 31 AND 60');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, sta, ata)) BETWEEN 31 AND 60');
                         }
                         break;
 
                     case 'above_60':
                         if ($type === 'departure_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) > 60');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, std, atd)) > 60');
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) > 60');
+                            $q->whereRaw('ABS(TIMESTAMPDIFF(MINUTE, sta, ata)) > 60');
                         }
                         break;
+
                     case 'others':
                         if ($type === 'departure_airport_id') {
                             $q->where(function ($subQ) {
                                 $subQ->whereNull('atd')
-                                    ->orWhereNull('std');
+                                    ->orWhereNull('std')
+                                    ->orWhereRaw('TIMESTAMPDIFF(MINUTE, std, atd) IS NULL');
                             });
                         } elseif ($type === 'arrival_airport_id') {
                             $q->where(function ($subQ) {
                                 $subQ->whereNull('ata')
-                                    ->orWhereNull('sta');
+                                    ->orWhereNull('sta')
+                                    ->orWhereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) IS NULL');
                             });
                         }
                         break;
@@ -236,7 +245,6 @@ class FlightController extends Controller
         } elseif ($request->flightsFor == 'ManualCreated') {
             $query->where('created_by_email', 2);
         }
-
     }
 
     private function applyDateFilters($query, $request)
