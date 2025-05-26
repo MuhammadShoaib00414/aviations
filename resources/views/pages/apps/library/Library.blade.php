@@ -225,15 +225,15 @@
                                 <tr>
                                     <th class="px-5">User
                                     </th>
-                                    <th class="px-5">Time
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                                     </th>
                                     <th class="px-5">User
                                     </th>
-                                    <th class="px-5">Time
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                                     </th>
                                     <th class="px-5">User
                                     </th>
-                                    <th class="px-5">Time
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                                     </th>
                                 </tr>
                             </thead>
