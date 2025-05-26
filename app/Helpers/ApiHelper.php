@@ -348,6 +348,16 @@ if (!function_exists('occ_save')){
          $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
          $toDate = Carbon::createFromFormat('d-M-Y', $request->to)->format('Y-m-d');
 
+         $web  = $request->web ?? '';
+
+         if($web){
+             $airport = $request->airport ?? '';
+             $flight_no = $request->flight_no ?? '';
+         }else{
+             $airport =  explode(',', $request->airport);
+             $flight_no = explode(',', $request->flight_no);
+         }
+
 
          $flight_id = $request->flight_id;
 
@@ -359,11 +369,12 @@ if (!function_exists('occ_save')){
          if (!is_null($request->to)) {
              $occ->to = $toDate;
          }
-         if (!is_null($request->airport)) {
-             $occ->airport = json_encode($request->airport);
+         if (!is_null($airport)) {
+             $occ->airport = json_encode($airport);
+
          }
-         if (!is_null($request->flight_no)) {
-             $occ->flight_no = json_encode($request->flight_no);
+         if (!is_null($flight_no)) {
+             $occ->flight_no = json_encode($flight_no);
          }
          if (!is_null($request->airline)) {
              $occ->airline = $request->airline;
@@ -385,8 +396,8 @@ if (!function_exists('occ_save')){
          $from = isset($request->from) ? $request->from : '';
          $to = isset($request->to) ? $request->to : '';
          $airline = isset($request->to) ? $request->airline : '';
-         $flight_no = $request->flight_no ?? [];
-         $airport = $request->airport ?? [];
+         $flight_no = $flight_no ?? [];
+         $airport = $airport ?? [];
          $type = $request->type ?? '';
          $broadcast_message = isset($request->broadcast_message) ? $request->broadcast_message : '';
 
@@ -471,7 +482,8 @@ if (!function_exists('occ_save')){
                  'flight_id' => $flightid,
                  'sender_id' => Auth::user()->id,
                  'other' => "<div class='p-1 rounded'>$group</div>",
-                 'message_from' => 'Broadcast Message'
+                 'message_from' => 'Broadcast Message',
+                 'json_chat'    => json_encode($occ_data),
              ];
              Chat::create($data);
          }

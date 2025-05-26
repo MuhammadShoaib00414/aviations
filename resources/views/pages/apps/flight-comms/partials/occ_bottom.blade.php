@@ -9,28 +9,34 @@
 <div class="tab-pane fade bg-color-white editable_div" id="occ" role="tabpanel">
     <div class="row mt-2">
 
-        <div class="col-lg-2 col-sm-6 d-flex">
-            <label class="pe-3">From</label>
-            <div class="input-group mb-4">
-                <input class="datepicker input rounded h-25px border border-dark border-opacity-50" id="occ_from">
-            </div>
-        </div>
-        <div class="col-lg-2 col-sm-6 d-flex">
-            <label class="pe-3">To</label>
-            <div class="input-group mb-4">
-                <input class="datepicker input rounded h-25px border border-dark border-opacity-50" id="occ_to">
-            </div>
-        </div>
-        <div class="col-lg-2 col-sm-6 ">
-            <div class="input-group mb-4">
-                <select class="input rounded h-25px" id="occ_airline_id" name="airline_ids" data-control="select2">
-                    <option value="" disabled selected>Select</option>
-                    @foreach ($airlines as $airline)
-                        <option value="{{ $airline->id }}">
-                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                        </option>
-                    @endforeach
-                </select>
+                            <input type="hidden" id="occ_web" value="web" />
+
+
+                            <div class="col-lg-2 col-sm-6 d-flex">
+                                <label class="pe-3">From</label>
+                                <div class="input-group mb-4">
+                                    <input class="datepicker input rounded h-25px border border-dark border-opacity-50"
+                                           id="occ_from">
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-sm-6 d-flex">
+                                <label class="pe-3">To</label>
+                                <div class="input-group mb-4">
+                                    <input class="datepicker input rounded h-25px border border-dark border-opacity-50"
+                                           id="occ_to">
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-sm-6 ">
+                                <div class="input-group mb-4">
+                                    <select class="input rounded h-25px" id="occ_airline_id" name="airline_ids"
+                                            data-control="select2">
+                                        <option value="" disabled selected>Select</option>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}">
+                                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
 
                 <label class="user-label">Select Airline</label>
             </div>
