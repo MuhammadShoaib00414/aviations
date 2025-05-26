@@ -1495,6 +1495,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::resource('staff-roster', RosterController::class);
             Route::get('trainings-and-office-duties', [TrainingsAndOfficeController::class, 'index']);
             Route::get('/get-sla-details', [TrainingsAndOfficeController::class, 'getSlaDetails']);
+            Route::get('/check-sla-assignment', [TrainingsAndOfficeController::class, 'checkSlaAssignment']);
 
             Route::get('roster-load-and-publish', [RosterController::class, 'RosterLoadAndPublish'])->name('roster-load-and-publish');
             Route::get('roster-data', [RosterController::class, 'indexData'])->name('roster.data');

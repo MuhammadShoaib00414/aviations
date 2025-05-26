@@ -16,7 +16,6 @@
                 <a role="tab" aria-selected="true" href="#DashboardTab" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
                     Dashboard
-                    <span class="underline"></span>
                 </a>
             </li>
         @endcan
@@ -26,7 +25,6 @@
                 <a role="tab" aria-selected="false" href="#Companysettings" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
                     Company Settings
-                    <span class="underline"></span>
                 </a>
             </li>
         @endcan
@@ -35,7 +33,6 @@
                 <a role="tab" aria-selected="false" href="#notificationSettings" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
                     Notification Settings
-                    <span class="underline"></span>
                 </a>
             </li>
         {{-- @endcan --}}
