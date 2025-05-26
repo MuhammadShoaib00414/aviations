@@ -165,12 +165,12 @@
     })();
 
     // Optionally auto-init some components
-    document.addEventListener("DOMContentLoaded", function() {
-        MyApp.initComponents();
+    // document.addEventListener("DOMContentLoaded", function() {
+    //     MyApp.initComponents();
 
-        // Optional: auto-refresh notifications every 30 seconds
-        setInterval(() => {
-            MyApp.updateNotificationCount();
-        }, 30000);
-    });
+    //     // Optional: auto-refresh notifications every 30 seconds
+    //     setInterval(() => {
+    //         MyApp.updateNotificationCount();
+    //     }, 30000);
+    // });
 </script>
