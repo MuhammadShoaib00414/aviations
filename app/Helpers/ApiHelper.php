@@ -3,6 +3,7 @@
 use App\Models\Admin\FlightNumber;
 use App\Models\Arr;
 use App\Models\Chat;
+use App\Models\ChatSsr;
 use App\Models\Dsr;
 use App\Models\Occ;
 use App\Models\User;
@@ -12,6 +13,81 @@ use App\Models\Admin\Flight;
 use Illuminate\Support\Facades\Auth;
 
 
+if(!function_exists('ssr_save')){
+     function ssr_save($request, $notifier){
+         $flight_id = $request->flight_id;
+         $ssrFields = $request->ssr_fields;
+
+         $ssr_data = [];
+
+         if (isset($ssrFields) && count($ssrFields) > 0) {
+             ChatSsr::where('flight_id', $flight_id)->delete();
+             $group = '';
+
+             $group .= '
+            <table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th>SSR Name</th>
+                        <th>SSR Value</th>
+                    </tr>
+                </thead>
+                <tbody>';
+
+             foreach ($ssrFields as $key => $ssr) {
+                 $data = [
+                     'flight_id' => $flight_id,
+                     'ssr_name' => $key,
+                     'ssr_value' => $ssr,
+                 ];
+
+                 if (!empty($ssr)) {
+                     $group .= '<tr>
+                        <td>' . $key . '</td>
+                        <td>' . $ssr . '</td>
+                    </tr>';
+                     ChatSsr::create($data);
+                 }
+
+                 $ssr_data[] = [
+                     'ssr_name' => $key,
+                     'ssr_value' => $ssr,
+                 ];
+             }
+
+
+             $group .= '</tbody>
+            </table>';
+
+             $group = preg_replace('/\s+/', ' ', $group);
+             $group = trim($group);
+
+             $data = [
+                 'flight_id' => $flight_id,
+                 'sender_id' => Auth::id(),
+                 'other' => "<div class='rounded'>$group</div>",
+                 'message_from' => 'SSR',
+                 'json_chat' => json_encode($ssr_data),
+             ];
+
+             $chat = Chat::create($data);
+
+             if ($chat) {
+                 $recipients = User::where('id', '!=', Auth::id())->pluck('id');
+                 foreach ($recipients as $recipient_id) {
+                     ChatRecipient::create([
+                         'chat_id' => $chat->id,
+                         'recipient_id' => $recipient_id,
+                     ]);
+                 }
+             }
+         }
+
+         $notifier->notify($chat);
+
+         return true;
+     }
+}
 
 if (!function_exists('arr_save')) {
     function arr_save($request, $notifier) {

@@ -409,6 +409,8 @@ class DashboardController extends Controller
                     });
             })
             ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+
+
         //        //OTP By Airline - Arrival
         $arrivalAirlineData = [];
 
@@ -434,6 +436,7 @@ class DashboardController extends Controller
 
                 if (!$actualTime || !$scheduledTime) {
                     $arrivalAirlineData[$airlineId]['other']++;
+                    $arrivalAirlineData[$airlineId]['total_flights']++;
                     continue;
                 }
 
@@ -479,6 +482,7 @@ class DashboardController extends Controller
 
                 if (!$actualTime || !$scheduledTime) {
                     $departureAirlineData[$airlineId]['other']++;
+                    $departureAirlineData[$airlineId]['total_flights']++;
                     continue;
                 }
 
@@ -499,6 +503,7 @@ class DashboardController extends Controller
                 }
             }
         }
+
 
 
 
@@ -529,6 +534,7 @@ class DashboardController extends Controller
             })
             ->sortByDesc('total_flights')
             ->toArray();
+
 
 //                dd($arrivalAirlineData, $departureAirlineData);
 
