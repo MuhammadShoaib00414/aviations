@@ -52,8 +52,7 @@
     <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
         {{-- @can('By Airline') --}}
         <li class="nav-item-inner px-0" role="presentation">
-            <a
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
                 data-bs-toggle="tab" href="#settingByAirline" aria-selected="true" role="tab">
                 Airline</a>
         </li>
@@ -102,11 +101,11 @@
                         </select>
                     </div>
                 </div>
-                 <div class="col-lg-3 col-sm-6">
-                            <button
-                                class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between mt-7 align-items-center text-nowrap px-1 float-end save-changes">Save
-                                Changes <i class="fa-save fa-solid"></i></button>
-                        </div>
+                <div class="col-lg-3 col-sm-6">
+                    <button
+                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between mt-7 align-items-center text-nowrap px-1 float-end save-changes">Save
+                        Changes <i class="fa-save fa-solid"></i></button>
+                </div>
             </div>
             <hr class="my-1">
 
@@ -580,7 +579,8 @@
                                 <label>
                                     <input type="hidden" name="otp_data" value="0">
                                     <input type="checkbox" id="otp_data" name="otp_data" value="1"
-                                        {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}>
+                                        {{-- {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }} --}}
+                                        >
                                     OTP Data
                                 </label>
                             </h4>
@@ -591,7 +591,8 @@
                                     <input type="hidden" name="other_Operators" value="0">
                                     <input type="checkbox" name="other_Operators" id="other_Operators"
                                         value="1"
-                                        {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }}>
+                                        {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}
+                                        >
                                     OTP Data of other Operators
                                 </label>
                             </h4>
@@ -707,7 +708,8 @@
                             // Populate the fields with the data from the server
                             $('#delay-tolerance').val(response.delay_tolerance);
                             $('#delay-codes').val(response.delay_codes);
-
+                            $('#otp_data').prop('checked', response.otp_data == 1);
+                            $('#other_Operators').prop('checked', response.call_sign_operator == 1);
                             // Split flight_numbers into an array
                             var flightNumbersArray = response.flight_numbers ? response.flight_numbers
                                 .split(',') : [];
