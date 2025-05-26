@@ -62,7 +62,6 @@ class TrainingsAndOfficeController extends Controller
     {
         $airlineId = $request->query('airline_id');
         $airportId = $request->query('airport_id');
-
         // Fetch the SLA mapping
         $sla = Sla::where('airline_id', $airlineId)
             ->where('airport_id', $airportId)
