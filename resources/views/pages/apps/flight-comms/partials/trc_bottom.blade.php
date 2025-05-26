@@ -126,14 +126,16 @@
                                 TRC</td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-group pe-2">
-                                    <input type="text" name="name" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded"
-                                        id="trc_name" value="{{ !empty($lastTrc) ? $lastTrc->name : '' }}">
+                                    <input type="text" name="name" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded" id="trc_name"
+                                        value="{{ !empty($lastTrc) ? $lastTrc->name : '' }}">
                                     <label class="user-label">Name</label>
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-group">
-                                    <input type="text" name="mobile" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded"
+                                    <input type="text" name="mobile" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded"
                                         id="trc_mobile" value="{{ !empty($lastTrc) ? $lastTrc->mobile : '' }}">
                                     <label class="user-label">Moblie No</label>
                                 </div>
@@ -143,8 +145,8 @@
                             <td class=" border border-0 fs-9 text-end pe-1">
                                 TRC RMKS</td>
                             <td class="tabLowerTrc4trc " colspan="2">
-                                <textarea type="text" name="remarks" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded mt-2" rows="2"
-                                    id="trc_remarks">{{ !empty($lastTrc) ? $lastTrc->remarks : '' }}</textarea>
+                                <textarea type="text" name="remarks" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded mt-2" rows="2" id="trc_remarks">{{ !empty($lastTrc) ? $lastTrc->remarks : '' }}</textarea>
                             </td>
                         </tr>
                     </tbody>
@@ -396,7 +398,7 @@
                                 ? $flight_details['flight']['pax_inf_actual']
                                 : 0;
 
-                            $total_value_jmp =0;
+                            $total_value_jmp = 0;
                             if (
                                 !empty($flight_details['flight']['sector_ldm']) &&
                                 $flight_details['flight']['sector_ldm'] != '-'
@@ -419,19 +421,17 @@
                                     {{ $total_value_inf }} INF +
                                     {{ $total_value_jmp }} JMP
                                 @else
-                                    @if ($total_value == 0 and $total_value_inf == 0 )
+                                    @if ($total_value == 0 and $total_value_inf == 0)
                                     @else
                                         PAX &nbsp; &nbsp;:
                                         {{ $total_value }}
                                         @if ($total_value_inf > 0)
                                             + {{ $total_value_inf }} INF
                                         @else
-
                                         @endif
                                         @if ($total_value_jmp > 0)
                                             + {{ $total_value_jmp }} JMP
                                         @else
-
                                         @endif
                                     @endif
                                 @endif
@@ -608,10 +608,14 @@
             </div>
         </div>
     </div>
+
     <div class="d-flex flex-stack">
-        <div class="d-flex">
-            <button class="submitButton saveChangesBtn submitButton-green w-100px ms-3" onclick="trc_save()">Save
-                Changes</button>
-        </div>
+        @can('TRC Edit')
+            <div class="d-flex">
+                <button class="submitButton saveChangesBtn submitButton-green w-100px ms-3" onclick="trc_save()">Save
+                    Changes</button>
+            </div>
+        @endcan
+
     </div>
 </div>

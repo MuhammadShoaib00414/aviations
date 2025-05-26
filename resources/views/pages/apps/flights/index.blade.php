@@ -169,7 +169,7 @@
                         <label class="mb-0 w-60px ms-2">OTP</label>
                         <div class="input-group">
                             <select class="input rounded h-25px type" id="otp" name="otp">
-                                <option value="" disabled selected>Select OTP</option>
+                                <option value="" selected>Select OTP</option>
                                 <option value="on_time">On Time</option>
                                 <option value="within_15">Within 15 mins</option>
                                 <option value="within_30">Within 30 mins</option>

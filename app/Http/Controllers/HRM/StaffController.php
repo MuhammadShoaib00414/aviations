@@ -601,7 +601,7 @@ class StaffController extends Controller
             $deleteRoutes[$employee->id] = route('hr.staff.destroy', $employee->id);
         }
 
-        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel) {
+        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel, $request) {
             $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
@@ -620,6 +620,43 @@ class StaffController extends Controller
                 : "<i class='ti ti-lock'></i>";
 
             if ($isActive && $canEdit) {
+                // if ($request->filled('airport_id')) {
+
+                //     if (auth()->user()->can('Staff By Station Edit')) {
+                //         $actionButtons .= "a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+                //     }
+
+                //     if (auth()->user()->can('Staff By Station Delete')) {
+
+                //         $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+                //     " . csrf_field() . method_field('DELETE') . "
+                //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+                //             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                //             data-form-id='{$employee->id}' title='Delete'>Delete</button>
+                // </form>";
+                //     }
+
+                //     $actionButtons .= "</div>";
+                // } else if ($request->filled('department_id')) {
+
+                //     if ('Staff By Department Edit') {
+
+                //         $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+                //     }
+
+                //     if ('Staff By Department Delete') {
+
+                //         $actionButtons .= " <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+                //     " . csrf_field() . method_field('DELETE') . "
+                //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+                //             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                //             data-form-id='{$employee->id}' title='Delete'>Delete</button>
+                // </form>";
+                //     }
+
+                //     $actionButtons .= "</div>";
+                // }
+
                 $actionButtons .= "
                 <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>
                 <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
@@ -3097,7 +3134,7 @@ class StaffController extends Controller
 
         return response()->json(['data' => $mappedData]);
     }
-    
+
     public function updateReadDate($id)
     {
         // Find the ReadAndSign record by ID
@@ -3176,7 +3213,7 @@ class StaffController extends Controller
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
         //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id',$userDetail->airport_id)->select(
+        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
             'id',
             'user_id',
             'name',

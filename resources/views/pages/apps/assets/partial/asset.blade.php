@@ -173,15 +173,19 @@
                                     <select class="input rounded h-25px" name="asset_type" id="AddassetTypeDropdown">
                                         <option value="">Select Asset Type</option>
                                     </select>
-                                    <button type="button" class=" bg-transparent border-0 pe-0 AddAssetTypeModalBtn">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </button>
+                                    @can('Asset Type Create')
+                                        <button data-bs-toggle="modal" data-bs-target="#AssetaddNewType" type="button"
+                                            class=" bg-transparent border-0 pe-0 AddAssetTypeModalBtn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                    @endcan
+
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -404,15 +408,19 @@
                                     <select class="input rounded h-25px" name="asset_type" id="EditassetTypeDropdown">
                                         <option value="">Select Asset Type</option>
                                     </select>
-                                    <button type="button" class=" bg-transparent border-0 pe-0 AddAssetTypeModalBtn">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </button>
+                                    @can('Asset Type Create')
+                                        <button data-bs-toggle="modal" data-bs-target="#AssetaddNewType" type="button"
+                                            class=" bg-transparent border-0 pe-0 AddAssetTypeModalBtn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
+                                    @endcan
+
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -781,8 +789,8 @@
                     {{-- <input type="hidden" name="asset_id" id="asset_id_new" value="" /> --}}
                     <div class="modal-body py-2">
                         <div class="d-flex mt-3">
-                            <input class="h-15px w-15px" type="checkbox" name="flexCheckAccountability"
-                                id="flexCheckDefault" value="">
+                            <input class="h-15px w-15px EditAccCheck" type="checkbox" name="flexCheckAccountability"
+                                id="flexCheckDefault" value="1">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
                                 Asset Accountability
                             </label>
@@ -852,8 +860,8 @@
                         </div> --}}
                         </div>
                         <div class="d-flex mt-3">
-                            <input class="h-15px w-15px" type="checkbox" name="flexCheckstaff" id="flexCheckDefault2"
-                                value="">
+                            <input class="h-15px w-15px EditAssCheck" type="checkbox" name="flexCheckstaff"
+                                id="flexCheckDefault2" value="1">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
                                 Asset assign to staff
                             </label>
@@ -1354,6 +1362,51 @@
     </div>
 </div>
 
+@can('Asset Type Create')
+    <div class="modal fade" id="AssetaddNewType" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="AssetTypeModelTitle">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add Asset Type
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="assetAddTypeForm">
+                    @csrf
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <!-- ID for editing -->
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Asset Type</label>
+                                <div class="input-group">
+                                    <input required="" name="name" type="text" autocomplete="off"
+                                        class="input rounded" value="" id="name">
+                                    <span class="text-danger" id="nameError"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
+
+                    <div class="modal-footer pt-0">
+                        <button type="submit" id="btnSubmit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endcan
+
+
 
 
 <script defer src="https://cdn.jsdelivr.net/npm/@flasher/flasher@1.2.4/dist/flasher.min.js"></script>
@@ -1550,6 +1603,55 @@
         //     placeholder: "Select Employee",
         //     allowClear: true,
         // });
+
+
+        // Aseet Add New Asset Type Work Here 
+
+        $('#AssetaddNewType').on('hidden.bs.modal', function() {
+            $('#assetAddTypeForm')[0].reset();
+        })
+
+        $("#assetAddTypeForm").on("submit", function(e) {
+            e.preventDefault();
+
+            const formData = $(this).serialize();
+            const url = "{{ route('Assets.type') }}";
+            const method = "POST";
+
+            $("#assetAddTypeForm button[type='submit']").prop("disabled", true);
+
+            $.ajax({
+                url: url,
+                type: method,
+                data: formData,
+                success: function(response) {
+                    if (response.success) {
+
+                        $('#flash-message-container').html(response.flasher);
+
+                        $('#AssetaddNewType').modal('hide');
+                        $("#assetAddTypeForm")[0].reset();
+                        $("#assetAddTypeForm button[type='submit']").prop("disabled",
+                            false);
+                        refreshAssetTypeDropdown()
+                        const table = $('#assetTypeTable').DataTable();
+                        table.ajax.reload(null, false);
+                    }
+                },
+                error: function(xhr) {
+                    $("#assetAddTypeForm button[type='submit']").prop("disabled", false);
+                    if (xhr.status === 422) {
+                        const errors = xhr.responseJSON.errors;
+
+                        if (errors.name) {
+                            $('#nameError').text(errors.name[0]);
+                        }
+
+                        $('#flash-message-container').html(xhr.responseJSON.flasher);
+                    }
+                },
+            });
+        });
 
     });
     $(document).ready(function() {
@@ -1905,7 +2007,6 @@
             $('.text-danger').text('');
             $("#btnSubmit").addClass("disabled").attr("disabled", true);
             $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
-
         });
 
         $('#AddallocateStaff').on('hidden.bs.modal', function() {
@@ -1918,6 +2019,24 @@
             $('#asset_id').val('');
             $('.text-danger').text('');
             $("#btnsub").prop("disabled", false);
+        });
+
+        $(document).on('hidden.bs.modal', '#EditAsset', function() {
+            $('#EditassetForm')[0].reset();
+            $('#EditAssetOrderBy').val('').trigger('change');
+            $('#EditassetForm select[name="current_location"]').val('').trigger('change');
+            $('#EditAssetAuthorisedBy').val('').trigger('change');
+            $('#EditAssetOrderBy').val('').trigger('change');
+            $('.text-danger').text('');
+            $("#EditassetForm button[type='submit']").addClass("disabled").attr("disabled", true);
+            $("#EditassetForm button[type='button']").removeClass("disabled").removeAttr("disabled");
+        });
+
+        $('#EditallocateStaff').on('hidden.bs.modal', function() {
+            $('#EditassignAssetForm')[0].reset();
+            $('#EditassignAssetForm select[name="staff_id"]').val('').trigger('change');
+            $('#EditassignAssetForm select[name="employee_id[]"]').val('').trigger('change');
+            $('#EditAssetId').val('');
         });
 
         $("#AddassignAssetForm").submit(function(event) {
@@ -1968,227 +2087,228 @@
     });
 
     $(document).ready(function() {
-        $('#assetTable').DataTable({
-            ajax: "{{ route('asset.assignments.data') }}",
-            processing: true,
-            searching: true,
-            scrollX: true,
-            paging: true,
-            pageLength: 500,
-            lengthMenu: [
-                [10, 25, 50, 100, 500, -1],
-                [10, 25, 50, 100, 500, "All"]
-            ],
-            initComplete: function() {
-                const $tableWrapper = $('#assetTable').closest(
-                    '.dataTables_wrapper');
-                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
-                enableHorizontalScrollOnDrag($scrollBody);
-            },
-            dom: 'lfrtip',
-            fixedColumns: {
-                leftColumns: 2,
-            },
-            fixedHeader: true,
-            columns: [{
-                    data: null,
-                    orderable: false,
-                    searchable: false,
-                    render: function(data, type, row, meta) {
-                        return meta.row + 1;
-                    }
+        function AssetDataTableFunc() {
+            $('#assetTable').DataTable({
+                ajax: "{{ route('asset.assignments.data') }}",
+                processing: true,
+                searching: true,
+                scrollX: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                initComplete: function() {
+                    const $tableWrapper = $('#assetTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
                 },
-                {
-                    data: 'asset_name',
-                    name: 'asset_name',
-                    defaultContent: '-'
+                dom: 'lfrtip',
+                fixedColumns: {
+                    leftColumns: 2,
                 },
-                {
-                    data: 'asset_id',
-                    name: 'asset_id',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'asset_type',
-                    name: 'asset_type',
-                    defaultContent: '-'
-                },
+                fixedHeader: true,
+                columns: [{
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row, meta) {
+                            return meta.row + 1;
+                        }
+                    },
+                    {
+                        data: 'asset_name',
+                        name: 'asset_name',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'asset_id',
+                        name: 'asset_id',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'asset_type',
+                        name: 'asset_type',
+                        defaultContent: '-'
+                    },
 
-                {
-                    data: 'brand',
-                    name: 'brand',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'model',
-                    name: 'model',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'serial_number',
-                    name: 'serial_number',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'details',
-                    name: 'details',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'purchase_date',
-                    name: 'purchase_date',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'warranty_expiry_date',
-                    name: 'warranty_expiry_date',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'purchase_cost',
-                    name: 'purchase_cost',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'condition',
-                    name: 'condition',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'current_location',
-                    name: 'current_location',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'authorised_by',
-                    name: 'authorised_by',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'order_by',
-                    name: 'order_by',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'receive_by',
-                    name: 'receive_by',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'department_acc',
-                    name: 'department',
-                    defaultContent: ''
-                },
-                {
-                    data: 'position_acc',
-                    name: 'position_acc',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'staff_id',
-                    name: 'employee',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'documentD',
-                    name: 'documentD',
-                    class: 'text-center',
-                    render: function(data, type, row) {
-                        if (row.department_acc && data && data !== '-') {
-                            return `
+                    {
+                        data: 'brand',
+                        name: 'brand',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'model',
+                        name: 'model',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'serial_number',
+                        name: 'serial_number',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'details',
+                        name: 'details',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'purchase_date',
+                        name: 'purchase_date',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'warranty_expiry_date',
+                        name: 'warranty_expiry_date',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'purchase_cost',
+                        name: 'purchase_cost',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'condition',
+                        name: 'condition',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'current_location',
+                        name: 'current_location',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'authorised_by',
+                        name: 'authorised_by',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'order_by',
+                        name: 'order_by',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'receive_by',
+                        name: 'receive_by',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'department_acc',
+                        name: 'department',
+                        defaultContent: ''
+                    },
+                    {
+                        data: 'position_acc',
+                        name: 'position_acc',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'staff_id',
+                        name: 'employee',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'documentD',
+                        name: 'documentD',
+                        class: 'text-center',
+                        render: function(data, type, row) {
+                            if (row.department_acc && data && data !== '-') {
+                                return `
                           <div class="btn-group btn-group-sm" role="group">
                               <button class="blueBtn w-70px AssetviewDocumentBtn rounded-start" data-name="${row.asset_name}" data-url="${data}">View</button>
                               <button class="editBtn w-70px editDocument" data-id="${row.id}">Edit</button>
                               <button class="deleteBtn w-70px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
-                        } else if (row.department_acc) {
-                            return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+                            } else if (row.department_acc) {
+                                return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
 </svg>Upload</button>`;
-                        } else {
-                            return '';
-                        }
+                            } else {
+                                return '';
+                            }
+                        },
+                        defaultContent: '',
                     },
-                    defaultContent: '',
-                },
-                {
-                    data: 'asset_status',
-                    name: 'asset_status',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'assigned_by',
-                    name: 'assigned_by',
-                    defaultContent: '-'
-                },
-                // {
-                //     data: 'department',
-                //     name: 'department',
-                //     defaultContent: '-'
-                // },
-                // {
-                //     data: 'position',
-                //     name: 'position',
-                //     defaultContent: '-'
-                // },
-                {
-                    data: 'employee',
-                    name: 'employee',
-                    defaultContent: '-'
-                },
+                    {
+                        data: 'asset_status',
+                        name: 'asset_status',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'assigned_by',
+                        name: 'assigned_by',
+                        defaultContent: '-'
+                    },
+                    // {
+                    //     data: 'department',
+                    //     name: 'department',
+                    //     defaultContent: '-'
+                    // },
+                    // {
+                    //     data: 'position',
+                    //     name: 'position',
+                    //     defaultContent: '-'
+                    // },
+                    {
+                        data: 'employee',
+                        name: 'employee',
+                        defaultContent: '-'
+                    },
 
-                {
-                    data: 'documentE',
-                    name: 'documentE',
-                    class: 'text-center',
-                    render: function(data, type, row) {
-                        if (row.employee && data && data !== '-') {
-                            return `
+                    {
+                        data: 'documentE',
+                        name: 'documentE',
+                        class: 'text-center',
+                        render: function(data, type, row) {
+                            if (row.employee && data && data !== '-') {
+                                return `
             <div class="btn-group btn-group-sm" role="group">
             <button class="blueBtn w-70px AssetviewDocumentBtn rounded-start" data-name="${row.asset_name}" data-url="${data}">View</button>
             <button class="editBtn w-70px editDocumentE" data-id="${row.id}">Edit</button>
             <button class="deleteBtn w-70px deleteDocumentE rounded-end" data-id="${row.id}">Delete</button>
             </div>`;
-                        } else if (row.employee) {
-                            return `<button class="uploadBtn rounded uploadDocumentE" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+                            } else if (row.employee) {
+                                return `<button class="uploadBtn rounded uploadDocumentE" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
 </svg>Upload</button>`;
-                        } else {
-                            return '';
-                        }
+                            } else {
+                                return '';
+                            }
+                        },
+                        defaultContent: '',
                     },
-                    defaultContent: '',
-                },
-                // { data: 'documentE', name: 'document', defaultContent: `<button class="blueBtn rounded">Upload</button>` },
-                {
-                    data: 'assignment_date',
-                    name: 'assignment_date',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'review_date',
-                    name: 'review_date',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'usage_purpose',
-                    name: 'usage_purpose',
-                    defaultContent: ' '
-                },
-                {
-                    data: 'asset_location',
-                    name: 'asset_location',
-                    defaultContent: '-'
-                },
-                {
-                    data: 'action',
-                    class: 'text-center',
-                    name: 'action',
-                    render: function(data, type, row) {
+                    // { data: 'documentE', name: 'document', defaultContent: `<button class="blueBtn rounded">Upload</button>` },
+                    {
+                        data: 'assignment_date',
+                        name: 'assignment_date',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'review_date',
+                        name: 'review_date',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'usage_purpose',
+                        name: 'usage_purpose',
+                        defaultContent: ' '
+                    },
+                    {
+                        data: 'asset_location',
+                        name: 'asset_location',
+                        defaultContent: '-'
+                    },
+                    {
+                        data: 'action',
+                        class: 'text-center',
+                        name: 'action',
+                        render: function(data, type, row) {
 
-                        if (row.is_assigned) {
-                            return `
+                            if (row.is_assigned) {
+                                return `
                 <div class="btn-group btn-group-sm" role="group">
                     @can('Asset List Edit')
                     <button class="editBtn editasset rounded-start w-65px" data-id="${row.id}">Edit</button>
@@ -2199,8 +2319,8 @@
                     <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
                     @endcan
                 </div>`;
-                        } else {
-                            return `
+                            } else {
+                                return `
                 <div class="btn-group btn-group-sm" role="group">
                     @can('Asset List Edit')
                         
@@ -2212,11 +2332,23 @@
                     <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
                     @endcan
                 </div>`;
-                        }
-                    },
-                    defaultContent: ''
+                            }
+                        },
+                        defaultContent: ''
+                    }
+                ]
+            });
+        }
+        AssetDataTableFunc();
+        let isAssetTableInitialized = false;
+        $('a[href="#Assets"]').on('shown.bs.tab', function() {
+            if (!isAssetTableInitialized) {
+                isAssetTableInitialized = true;
+                if ($.fn.DataTable.isDataTable('#assetTable')) {
+                    $('#assetTable').DataTable().destroy();
                 }
-            ]
+                AssetDataTableFunc();
+            }
         });
         var table = $('#assetTable').DataTable();
 
@@ -2261,382 +2393,410 @@
     // }
 
     // Attach to click event
-    $(document).on('click', '#EditAssetAssignBackButton', function() {
-        let formData = {};
-        $('#EditassignAssetForm :input').each(function() {
-            let name = $(this).attr('name');
-            if (name) {
-                formData[name] = $(this).val();
-            }
-        });
-        sessionStorage.setItem('EditassignAssetData', JSON.stringify(formData));
-        // let assetData = JSON.parse(sessionStorage.getItem('EditassignAssetData'));
-        let savedData = sessionStorage.getItem('EditAssetData');
 
-        if (savedData) {
-            try {
-                let assetData = JSON.parse(savedData);
-                console.log(assetData);
-
-                $('#EditassetForm #EditassetTypeDropdown').val(assetData.asset_type);
-                $('#EditassetForm #asset_id').val(assetData.asset);
-                $('#EditassetForm #asset_name').val(assetData.asset_name);
-                $('#EditassetForm #brand').val(assetData.brand);
-                $('#EditassetForm #model').val(assetData.model);
-                $('#EditassetForm #serial_number').val(assetData.serial_number);
-                $('#EditassetForm #details').val(assetData.details);
-                $('#EditassetForm #purchase_date').val(assetData.purchase_date);
-                $('#EditassetForm #warranty_expiry_date').val(assetData.warranty_expiry_date);
-                $('#EditassetForm #purchase_cost').val(assetData.purchase_cost);
-                $('#EditassetForm #condition').val(assetData.condition);
-                $('#EditassetForm .location').val(assetData.current_location).trigger('change');
-                $('#EditassetForm .auth').val(assetData.authorised_by).trigger('change');
-                $('#EditassetForm .order').val(assetData.order_by).trigger('change');
-                $('#EditassetForm .recive').val(assetData.receive_by).trigger('change');
-                $(`#EditassetForm .AssetAllocate[name="allocate_now"][value="${assetData.allocate_now}"]`)
-                    .prop('checked',
-                        true);
-                if (assetData.allocate_now) {
-                    $("#EditassetForm .nextButtonasset").removeClass("disabled").removeAttr("disabled");
-                    // $("#btnSubmit").addClass("disabled").attr("disabled", "true");
-                }
-
-                if (assetData.allocate_now == "1") {
-                    $('#EditassetForm #flexRadioDefault2').prop('checked', true);
-                    $('#nextAssetButton').prop('disabled', false);
-                }
-
-                if (assetData.asset_id) {
-                    $('#EditassetForm #asset_id').val(assetData.asset_id);
-                    console.log('Assetid', assetData.asset_id);
-                }
-
-
-                // Check "allocate now" if applicable
-                $('#EditassetForm #allocate_now').prop('checked', assetData.allocate_now == "1");
-
-            } catch (error) {
-                console.error("Invalid JSON in sessionStorage:", error);
-            }
-        }
-
-        $('#EditallocateStaff').modal('hide');
-        $('#EditAsset').modal('show');
-    });
-
-
-    $(document).on('click', '.editasset', function() {
-        $('#EditassignAssetForm .AssetAssignBackButton').removeClass('d-none').addClass('d-flex');
-        sessionStorage.removeItem('EditassignAssetData');
-        sessionStorage.removeItem('EditAssetData');
-        const assetId = $(this).data('id');
-        sessionStorage.setItem('tempAssetId', $(this).data('id'));
-
-
-        $.ajax({
-            url: `/assets/${assetId}`,
-            type: 'GET',
-            success: function(response) {
-                $('#EditassetForm #assetId').val(response.id);
-                $('#EditassetForm select[name="asset_type"]').val(response.asset_type).trigger(
-                    'change');
-                $('#EditassetForm input[name="asset"]').val(response.asset_id);
-                $('#EditassetForm input[name="asset_name"]').val(response.asset_name);
-                $('#EditassetForm input[name="brand"]').val(response.brand);
-                $('#EditassetForm input[name="model"]').val(response.model);
-                $('#EditassetForm input[name="serial_number"]').val(response.serial_number);
-                $('#EditassetForm textarea[name="details"]').val(response.details);
-                $('#EditassetForm input[name="purchase_date"]').val(response.purchase_date);
-                $('#EditassetForm input[name="warranty_expiry_date"]').val(response
-                    .warranty_expiry_date);
-                $('#EditassetForm input[name="purchase_cost"]').val(response.purchase_cost);
-                console.log(response.order_by);
-                $('#EditassetForm input[name="condition"]').val(response.condition);
-                $('#EditassetForm select[name="current_location"]').val(response.current_location)
-                    .trigger(
-                        'change');
-                $('#EditassetForm select[name="authorised_by"]').val(response.authorised_by)
-                    .trigger('change');
-                $('#EditassetForm select[name="order_by"]').val(response.order_by).trigger(
-                    'change');
-                $('#EditassetForm select[name="receive_by"]').val(response.receive_by).trigger(
-                    'change');
-                $(`#EditassetForm .AssetAllocate[name="allocate_now"][value="${response.assignment.is_assigned}"]`)
-                    .prop('checked',
-                        true);
-
-                if (response.assignment.is_assigned) {
-
-                    $("#EditNextAssetButton").removeClass("disabled").removeAttr(
-                        "disabled");
-                    $(".EditSumitBtn").addClass("disabled").attr("disabled", "true");
-                } else {
-
-                    $(".EditSumitBtn").removeClass("disabled").removeAttr(
-                        "disabled");
-                    $("#EditNextAssetButton").addClass("disabled").attr("disabled", "true");
-                }
-
-            },
-            error: function(xhr) {
-                console.error('Error fetching asset details:', xhr);
-            }
-        });
-
-
-        $('#EditAsset').modal('show');
-    });
-
-    $(document).on("click", "#EditNextAssetButton", function() {
-
-        let formData = {};
-        let isValid = true;
-        let requiredFields = ['asset_type', 'asset_name', 'asset'];
-        let errorMessages = {
-            'asset_type': 'Asset type is required',
-            'asset_name': 'Asset name is required',
-            'asset': 'Asset ID is required'
-        };
-
-        requiredFields.forEach(function(field) {
-            let input = $(`#EditassetForm [name="${field}"]`);
-            let value = input.val().trim();
-
-            if (!value) {
-                isValid = false;
-                flasher.error(`${errorMessages[field]}`);
-                return
-
-            } else {
-                formData[field] = value;
-            }
-        });
-        if (!isValid) {
-            return;
-        }
-
-        $('#EditassetForm :input').not('[name="asset_type"], [name="asset_name"], [name="asset"]').each(
-            function() {
+    $(document).ready(function() {
+        $(document).on('click', '#EditAssetAssignBackButton', function() {
+            let formData = {};
+            $('#EditassignAssetForm :input').each(function() {
                 let name = $(this).attr('name');
                 if (name) {
                     formData[name] = $(this).val();
                 }
             });
+            sessionStorage.setItem('EditassignAssetData', JSON.stringify(formData));
+            // let assetData = JSON.parse(sessionStorage.getItem('EditassignAssetData'));
+            let savedData = sessionStorage.getItem('EditAssetData');
+
+            if (savedData) {
+                try {
+                    let assetData = JSON.parse(savedData);
+                    console.log(assetData);
+
+                    $('#EditassetForm #EditassetTypeDropdown').val(assetData.asset_type);
+                    $('#EditassetForm #asset_id').val(assetData.asset);
+                    $('#EditassetForm #asset_name').val(assetData.asset_name);
+                    $('#EditassetForm #brand').val(assetData.brand);
+                    $('#EditassetForm #model').val(assetData.model);
+                    $('#EditassetForm #serial_number').val(assetData.serial_number);
+                    $('#EditassetForm #details').val(assetData.details);
+                    $('#EditassetForm #purchase_date').val(assetData.purchase_date);
+                    $('#EditassetForm #warranty_expiry_date').val(assetData.warranty_expiry_date);
+                    $('#EditassetForm #purchase_cost').val(assetData.purchase_cost);
+                    $('#EditassetForm #condition').val(assetData.condition);
+                    $('#EditassetForm .location').val(assetData.current_location).trigger('change');
+                    $('#EditassetForm .auth').val(assetData.authorised_by).trigger('change');
+                    $('#EditassetForm .order').val(assetData.order_by).trigger('change');
+                    $('#EditassetForm .recive').val(assetData.receive_by).trigger('change');
+                    $(`#EditassetForm .AssetAllocate[name="allocate_now"][value="${assetData.allocate_now}"]`)
+                        .prop('checked',
+                            true);
+                    if (assetData.allocate_now) {
+                        $("#EditassetForm .nextButtonasset").removeClass("disabled").removeAttr(
+                            "disabled");
+                        // $("#btnSubmit").addClass("disabled").attr("disabled", "true");
+                    }
+
+                    if (assetData.allocate_now == "1") {
+                        $('#EditassetForm #flexRadioDefault2').prop('checked', true);
+                        $('#nextAssetButton').prop('disabled', false);
+                    }
+
+                    if (assetData.asset_id) {
+                        $('#EditassetForm #asset_id').val(assetData.asset_id);
+                        console.log('Assetid', assetData.asset_id);
+                    }
 
 
+                    // Check "allocate now" if applicable
+                    $('#EditassetForm #allocate_now').prop('checked', assetData.allocate_now == "1");
 
-
-        sessionStorage.setItem('EditAssetData', JSON.stringify(formData));
-
-
-        let AssetAssingData = JSON.parse(sessionStorage.getItem('EditassignAssetData'));
-        let EditAssetID = $('#assetId').val();
-
-        if (AssetAssingData) {
-
-            try {
-                $('#EditassignAssetForm #EditAssetId').val(AssetAssingData.asset_id);
-                $('#EditassignAssetForm #EditAssetAssigEmployeeId').val(AssetAssingData["employee_id[]"])
-                    .trigger('change');
-                $('#EditassignAssetForm #Editstaff_id').val(AssetAssingData.staff_id).trigger('change');
-                $('#EditassignAssetForm #flexCheckDefault2').prop('checked', AssetAssingData.flexCheckstaff ===
-                    "1");
-                $('#EditassignAssetForm #flexCheckDefault').prop('checked', AssetAssingData
-                    .flexCheckAccountability === "1");
-                $('#EditassignAssetForm input[name="asset_id_new"]').val(AssetAssingData.asset_id_new);
-                $('#EditassignAssetForm input[name="assigning_date"]').val(AssetAssingData.assigning_date);
-                $('#EditassignAssetForm input[name="review_date"]').val(AssetAssingData.review_date);
-                $('#EditassignAssetForm input[name="usage_purpose"]').val(AssetAssingData.usage_purpose);
-            } catch (error) {
-                console.error("Invalid JSON in sessionStorage:", error);
+                } catch (error) {
+                    console.error("Invalid JSON in sessionStorage:", error);
+                }
             }
-        } else {
+
+            $('#EditallocateStaff').modal('hide');
+            $('#EditAsset').modal('show');
+        });
+
+
+        $(document).on('click', '.editasset', function() {
+            $('#EditassignAssetForm .AssetAssignBackButton').removeClass('d-none').addClass('d-flex');
+            sessionStorage.removeItem('EditassignAssetData');
+            sessionStorage.removeItem('EditAssetData');
+            const assetId = $(this).data('id');
+            sessionStorage.setItem('tempAssetId', $(this).data('id'));
+
+
             $.ajax({
-                url: '{{ route('assign.specific-assign-asset') }}',
-                type: 'POST',
-                data: {
-                    assetId: EditAssetID,
-                    _token: $('meta[name="csrf-token"]').attr('content'),
-                },
+                url: `/assets/${assetId}`,
+                type: 'GET',
                 success: function(response) {
-                    console.log(response[
-                        "employee_id"])
-                    $('#EditassignAssetForm #EditAssetId').val(response.asset_id);
-                    $('#EditassignAssetForm #EditAssetAssigEmployeeId').val(JSON.parse(response[
-                        "employee_id"])).trigger('change');
-                    $('#EditassignAssetForm #Editstaff_id').val(response.staff_id).trigger(
-                        'change');
-                    $('#EditassignAssetForm #flexCheckDefault2').prop('checked', response
-                        .flexCheckstaff === "1");
-                    $('#EditassignAssetForm #flexCheckDefault').prop('checked', response
-                        .flexCheckAccountability ===
-                        "1");
-                    $('#EditassignAssetForm input[name="asset_id_new"]').val(response.asset_id_new);
-                    $('#EditassignAssetForm input[name="assigning_date"]').val(response
-                        .assigning_date);
-                    $('#EditassignAssetForm input[name="review_date"]').val(response.review_date);
-                    $('#EditassignAssetForm input[name="usage_purpose"]').val(response
-                        .usage_purpose);
+                    $('#EditassetForm #assetId').val(response.id);
+                    $('#EditassetForm select[name="asset_type"]').val(response.asset_type)
+                        .trigger(
+                            'change');
+                    $('#EditassetForm input[name="asset"]').val(response.asset_id);
+                    $('#EditassetForm input[name="asset_name"]').val(response.asset_name);
+                    $('#EditassetForm input[name="brand"]').val(response.brand);
+                    $('#EditassetForm input[name="model"]').val(response.model);
+                    $('#EditassetForm input[name="serial_number"]').val(response
+                        .serial_number);
+                    $('#EditassetForm textarea[name="details"]').val(response.details);
+                    $('#EditassetForm input[name="purchase_date"]').val(response
+                        .purchase_date);
+                    $('#EditassetForm input[name="warranty_expiry_date"]').val(response
+                        .warranty_expiry_date);
+                    $('#EditassetForm input[name="purchase_cost"]').val(response
+                        .purchase_cost);
+                    console.log(response.order_by);
+                    $('#EditassetForm input[name="condition"]').val(response.condition);
+                    $('#EditassetForm select[name="current_location"]').val(response
+                            .current_location)
+                        .trigger(
+                            'change');
+                    $('#EditassetForm select[name="authorised_by"]').val(response
+                            .authorised_by)
+                        .trigger('change');
+                    $('#EditassetForm select[name="order_by"]').val(response.order_by)
+                        .trigger(
+                            'change');
+                    $('#EditassetForm select[name="receive_by"]').val(response.receive_by)
+                        .trigger(
+                            'change');
+                    if (response.asset_status == 'In Hand') {
+                        $('#EditassetForm .EditAllocateBtn[name="allocate_now"][value="0"]')
+                            .prop('checked', true)
+                        $("#EditNextAssetButton").addClass("disabled").attr("disabled",
+                            "true");
+                        $(".EditSumitBtn").removeClass("disabled").removeAttr("disabled");
+                    } else {
+
+                        $('#EditassetForm .EditAllocateBtn[name="allocate_now"][value="1"]')
+                            .prop('checked', true)
+                        $("#EditNextAssetButton").removeClass("disabled").removeAttr(
+                            "disabled")
+                        $(".EditSumitBtn").addClass("disabled").attr("disabled",
+                            "true");
+                    }
 
                 },
                 error: function(xhr) {
                     console.error('Error fetching asset details:', xhr);
                 }
             });
-        }
 
 
-        $('#EditAsset').modal('hide');
-        $('#EditallocateStaff').modal('show');
+            $('#EditAsset').modal('show');
+        });
+
+        $(document).on("click", "#EditNextAssetButton", function() {
+
+            let formData = {};
+            let isValid = true;
+            let requiredFields = ['asset_type', 'asset_name', 'asset'];
+            let errorMessages = {
+                'asset_type': 'Asset type is required',
+                'asset_name': 'Asset name is required',
+                'asset': 'Asset ID is required'
+            };
+
+            requiredFields.forEach(function(field) {
+                let input = $(`#EditassetForm [name="${field}"]`);
+                let value = input.val().trim();
+
+                if (!value) {
+                    isValid = false;
+                    flasher.error(`${errorMessages[field]}`);
+                    return
+
+                } else {
+                    formData[field] = value;
+                }
+            });
+            if (!isValid) {
+                return;
+            }
+
+            $('#EditassetForm :input').not('[name="asset_type"], [name="asset_name"], [name="asset"]')
+                .each(
+                    function() {
+                        let name = $(this).attr('name');
+                        if (name) {
+                            formData[name] = $(this).val();
+                        }
+                    });
+
+
+
+
+            sessionStorage.setItem('EditAssetData', JSON.stringify(formData));
+
+
+            let AssetAssingData = JSON.parse(sessionStorage.getItem('EditassignAssetData'));
+            let EditAssetID = $('#assetId').val();
+
+            if (AssetAssingData) {
+
+                try {
+                    $('#EditassignAssetForm #EditAssetId').val(AssetAssingData.asset_id);
+                    $('#EditassignAssetForm #EditAssetAssigEmployeeId').val(AssetAssingData[
+                            "employee_id[]"])
+                        .trigger('change');
+                    $('#EditassignAssetForm #Editstaff_id').val(AssetAssingData.staff_id).trigger(
+                        'change');
+                    $('#EditassignAssetForm #flexCheckDefault2').prop('checked', AssetAssingData
+                        .flexCheckstaff ===
+                        "1");
+                    $('#EditassignAssetForm #flexCheckDefault').prop('checked', AssetAssingData
+                        .flexCheckAccountability === "1");
+                    $('#EditassignAssetForm input[name="asset_id_new"]').val(AssetAssingData
+                        .asset_id_new);
+                    $('#EditassignAssetForm input[name="assigning_date"]').val(AssetAssingData
+                        .assigning_date);
+                    $('#EditassignAssetForm input[name="review_date"]').val(AssetAssingData
+                        .review_date);
+                    $('#EditassignAssetForm input[name="usage_purpose"]').val(AssetAssingData
+                        .usage_purpose);
+                } catch (error) {
+                    console.error("Invalid JSON in sessionStorage:", error);
+                }
+            } else {
+                $.ajax({
+                    url: '{{ route('assign.specific-assign-asset') }}',
+                    type: 'POST',
+                    data: {
+                        assetId: EditAssetID,
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        console.log(response[
+                            "employee_id"])
+                        $('#EditassignAssetForm #EditAssetId').val(response.asset_id);
+                        $('#EditassignAssetForm #EditAssetAssigEmployeeId').val(JSON.parse(
+                            response[
+                                "employee_id"])).trigger('change');
+                        if (response["employee_id"]) {
+                            $("#EditassignAssetForm .EditAssCheck").prop('checked', true)
+                        }
+
+                        $('#EditassignAssetForm #Editstaff_id').val(response.staff_id)
+                            .trigger(
+                                'change');
+                        if (response.staff_id) {
+                            $("#EditassignAssetForm .EditAccCheck").prop('checked', true)
+                        }
+
+                        $('#EditassignAssetForm input[name="asset_id_new"]').val(response
+                            .asset_id_new);
+                        $('#EditassignAssetForm input[name="assigning_date"]').val(response
+                            .assigning_date);
+                        $('#EditassignAssetForm input[name="review_date"]').val(response
+                            .review_date);
+                        $('#EditassignAssetForm input[name="usage_purpose"]').val(response
+                            .usage_purpose);
+
+                    },
+                    error: function(xhr) {
+                        console.error('Error fetching asset details:', xhr);
+                    }
+                });
+            }
+
+
+            $('#EditAsset').modal('hide');
+            $('#EditallocateStaff').modal('show');
+
+
+        })
+
+        // Update Asset Assigned Work Here
+
+        $("#EditassignAssetForm").submit(function(event) {
+            event.preventDefault();
+
+            var form = $("#EditassignAssetForm")[0];
+            var formData = new FormData(form);
+            let assetData = JSON.parse(sessionStorage.getItem('EditAssetData'))
+            formData.append('assetData', JSON.stringify(assetData));
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+            $("#btnSubmit").prop("disabled", true);
+
+            $.ajax({
+                url: "{{ route('assign.asset.update') }}",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    console.log(response.message);
+                    $('#EditallocateStaff').modal('hide');
+                    $("#btnSubmit").prop("disabled", false);
+                    $('#assetTable').DataTable().ajax.reload(null,
+                        false);
+                    $('#flash-message-container').html(response.flasher);
+                },
+                error: function(xhr) {
+                    $("#btnSubmit").prop("disabled", false);
+
+                    if (xhr.status === 422) {
+                        const errors = xhr.responseJSON.errors;
+
+                        if (errors.employee_id) {
+                            $('#employeeError').text(errors.employee_id[0]);
+                        }
+
+                        if (xhr.responseJSON.flasher) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    } else {
+                        console.error("Unexpected Error: " + xhr.responseText);
+                        $('#flash-message-container').html("Something went wrong");
+
+                    }
+                }
+            });
+        });
+
+
+        // Update Asset Here
+
+        $("#EditassetForm").submit(function(event) {
+            event.preventDefault();
+
+
+            var form = $("#EditassetForm")[0];
+            var formData = new FormData(form);
+
+            $("#EditassetForm .submitButton").prop("disabled", true);
+
+            const assetId = $('#EditassetForm #assetId').val();
+            formData.append('_method', 'PUT');
+            const url = `/assets/${assetId}`;
+            const method = 'POST';
+
+            $.ajax({
+                url: url,
+                type: method,
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.success) {
+                        // $('#flash-message-container').html(response.flasher);
+
+
+                        $('#assetTable').DataTable().ajax.reload(null, false);
+
+                        $('#EditAsset').modal('hide');
+                        $("#EditassetForm .submitButton").prop("disabled", false);
+
+                        // $('#addasset')[0].reset();
+                    }
+
+                },
+                error: function(xhr) {
+                    $('#flash-message-container').html(xhr.responseJSON.flasher);
+
+                    if (xhr.status === 422) {
+                        const errors = xhr.responseJSON.errors;
+
+                        if (errors.asset_name) {
+                            $('#nameError').text(errors.asset_name[
+                                0]);
+                        }
+                        $('#flash-message-container').html(xhr.responseJSON.flasher);
+                    }
+
+                    console.log(xhr);
+                    $("#EditassetForm .submitButton").prop("disabled", false);
+                }
+            });
+        });
+
+        // Edit Radio Button Here
+
+        $(document).on('change', '.EditAllocateBtn', function() {
+            let value = $(this).val();
+
+
+            if (value == 1) {
+                $("#EditNextAssetButton").prop("disabled", false).removeClass("disabled");
+                $(".EditSumitBtn").prop("disabled", true).addClass("disabled");
+            } else {
+                $(".EditSumitBtn").prop("disabled", false).removeClass("disabled");
+                $("#EditNextAssetButton").prop("disabled", true).addClass("disabled");
+            }
+        });
+
+
+
+
+
+        $('#assetTable').on('click', '.deleteasset', function() {
+            const assetId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
+
+            if (confirm("Are you sure you want to delete this?")) {
+                $.ajax({
+                    url: `/assets/${assetId}`,
+                    type: 'DELETE',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+
+                        $('#assetTable').DataTable().ajax.reload();
+                    },
+                    error: function(xhr) {
+                        alert('Error: Unable to delete the asset.');
+                    }
+                });
+            }
+        });
 
 
     })
-
-    // Update Asset Assigned Work Here
-
-    $("#EditassignAssetForm").submit(function(event) {
-        event.preventDefault();
-
-        var form = $("#EditassignAssetForm")[0];
-        var formData = new FormData(form);
-        let assetData = JSON.parse(sessionStorage.getItem('EditAssetData'))
-        formData.append('assetData', JSON.stringify(assetData));
-        formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
-        $("#btnSubmit").prop("disabled", true);
-
-        $.ajax({
-            url: "{{ route('assign.asset.update') }}",
-            type: "POST",
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                console.log(response.message);
-                $('#EditallocateStaff').modal('hide');
-                $("#btnSubmit").prop("disabled", false);
-                $('#assetTable').DataTable().ajax.reload(null,
-                    false);
-                $('#flash-message-container').html(response.flasher);
-            },
-            error: function(xhr) {
-                $("#btnSubmit").prop("disabled", false);
-
-                if (xhr.status === 422) {
-                    const errors = xhr.responseJSON.errors;
-
-                    if (errors.employee_id) {
-                        $('#employeeError').text(errors.employee_id[0]);
-                    }
-
-                    if (xhr.responseJSON.flasher) {
-                        $('#flash-message-container').html(xhr.responseJSON.flasher);
-                    }
-                } else {
-                    console.error("Unexpected Error: " + xhr.responseText);
-                    $('#flash-message-container').html("Something went wrong");
-
-                }
-            }
-        });
-    });
-
-
-    // Update Asset Here
-
-    $("#EditassetForm").submit(function(event) {
-        event.preventDefault();
-
-
-        var form = $("#EditassetForm")[0];
-        var formData = new FormData(form);
-
-        $("#EditassetForm .submitButton").prop("disabled", true);
-
-        const assetId = $('#EditassetForm #assetId').val();
-        formData.append('_method', 'PUT');
-        const url = `/assets/${assetId}`;
-        const method = 'POST';
-
-        $.ajax({
-            url: url,
-            type: method,
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                if (response.success) {
-                    // $('#flash-message-container').html(response.flasher);
-
-
-                    $('#assetTable').DataTable().ajax.reload(null, false);
-
-                    $('#EditAsset').modal('hide');
-                    $("#EditassetForm .submitButton").prop("disabled", false);
-
-                    // $('#addasset')[0].reset();
-                }
-
-            },
-            error: function(xhr) {
-                $('#flash-message-container').html(xhr.responseJSON.flasher);
-
-                if (xhr.status === 422) {
-                    const errors = xhr.responseJSON.errors;
-
-                    if (errors.asset_name) {
-                        $('#nameError').text(errors.asset_name[
-                            0]);
-                    }
-                    $('#flash-message-container').html(xhr.responseJSON.flasher);
-                }
-
-                console.log(xhr);
-                $("#EditassetForm .submitButton").prop("disabled", false);
-            }
-        });
-    });
-
-    // Edit Radio Button Here
-
-    $(document).on('change', '.EditAllocateBtn', function() {
-        let value = $(this).val();
-
-
-        if (value == 1) {
-            $("#EditNextAssetButton").prop("disabled", false).removeClass("disabled");
-            $(".EditSumitBtn").prop("disabled", true).addClass("disabled");
-        } else {
-            $(".EditSumitBtn").prop("disabled", false).removeClass("disabled");
-            $("#EditNextAssetButton").prop("disabled", true).addClass("disabled");
-        }
-    });
-
-
-
-
-
-    $('#assetTable').on('click', '.deleteasset', function() {
-        const assetId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
-
-        if (confirm("Are you sure you want to delete this?")) {
-            $.ajax({
-                url: `/assets/${assetId}`,
-                type: 'DELETE',
-                data: {
-                    _token: $('meta[name="csrf-token"]').attr('content'),
-                },
-                success: function(response) {
-                    $('#flash-message-container').html(response.flasher);
-
-                    $('#assetTable').DataTable().ajax.reload();
-                },
-                error: function(xhr) {
-                    alert('Error: Unable to delete the asset.');
-                }
-            });
-        }
-    });
-
 
     $(document).ready(function() {
 
