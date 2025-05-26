@@ -142,6 +142,7 @@ class FlightController extends Controller
     // Helper methods
     private function applyFilters($query, $request, $hAirportIds)
     {
+        // dd($request->all());
         $query->when($request->filled('airline_id'), function ($q) use ($request) {
             $q->whereIn('airline_id', (array)$request->airline_id);
         })
@@ -157,6 +158,7 @@ class FlightController extends Controller
                         ->orWhereIn('arrival_airport_id', (array)$request->airport_id);
                 });
             })
+
             ->when($request->has('otp') && $request->otp, function ($q) use ($request) {
                 $type = $request->type;
 
@@ -166,6 +168,7 @@ class FlightController extends Controller
                             $q->where(function ($subQ) {
                                 $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) = 0');
                             });
+                            
                         } elseif ($type === 'arrival_airport_id') {
                             $q->where(function ($subQ) {
                                 $subQ->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) = 0');
@@ -176,9 +179,9 @@ class FlightController extends Controller
 
                     case 'within_15':
                         if ($type === 'departure_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) BETWEEN 1 AND 15');
+                           $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) > 0 AND TIMESTAMPDIFF(MINUTE, std, atd) <= 15');
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, sta, ata) BETWEEN 1 AND 15');
+                            $q->whereRaw('TIMESTAMPDIFF(MINUTE, std, atd) > 0 AND TIMESTAMPDIFF(MINUTE, std, atd) <= 15');
                         }
                         break;
 
@@ -207,9 +210,15 @@ class FlightController extends Controller
                         break;
                     case 'others':
                         if ($type === 'departure_airport_id') {
-                            $q->whereNull('atd');
+                            $q->where(function ($subQ) {
+                                $subQ->whereNull('atd')
+                                    ->orWhereNull('std');
+                            });
                         } elseif ($type === 'arrival_airport_id') {
-                            $q->whereNull('ata');
+                            $q->where(function ($subQ) {
+                                $subQ->whereNull('ata')
+                                    ->orWhereNull('sta');
+                            });
                         }
                         break;
                 }
@@ -227,6 +236,7 @@ class FlightController extends Controller
         } elseif ($request->flightsFor == 'ManualCreated') {
             $query->where('created_by_email', 2);
         }
+
     }
 
     private function applyDateFilters($query, $request)
