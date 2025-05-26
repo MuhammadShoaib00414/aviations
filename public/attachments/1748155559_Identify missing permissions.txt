@@ -1,0 +1,30 @@
+Identify missing permissions :
+
+1- Export permission on all modules
+2- Airline SLA settings on edit ----------------------------------------------------------------------(Done)
+3- edit and delete permission on approved staff ------------------------------------------------------(Done)
+4- create,edit and delete permission in Airline A/C type 
+5- create,edit and delete permission in subfleet 
+6- create,edit and delete permission in Airline A/C registration 
+7- edit,view and delete permission in Airline library folder -----------------------------------------(Done)
+8- attchment permission in airline library -----------------------------------------------------------(Done)
+9- read&sign permission in airline library -----------------------------------------------------------(Done)
+10- delete permission in show flights A/C registration
+11- License permission in Handling airport -----------------------------------------------------------(Done)
+12- edit permission in flights
+13- Equipment and assets inventory report permissions ----------------------------------------------- (Done)
+14- License approval permissions in email notification -----------------------------------------------(Done)
+15- General announcment permissions ------------------------------------------------------------------(Done)
+16- Safety and security permissions ------------------------------------------------------------------(Done)
+17- Logs permission ----------------------------------------------------------------------------------(Done)
+18- Settings permission in admin ---------------------------------------------------------------------(Done)
+19- permissions in profile all tabs ------------------------------------------------------------------(Done)
+20- edit permission in expiry summary report
+21- Leave report permission --------------------------------------------------------------------------(Done)
+22- delete permission in query training and office duties --------------------------------------------(Done) 
+23- Roster load and publish permission ---------------------------------------------------------------(Done)
+24- attendence permission ----------------------------------------------------------------------------(Done)
+25- position permissions in department
+26- Staff list permissions  --------------------------------------------------------------------------(Done)
+27- My duties report permission ----------------------------------------------------------------------(Done)
+

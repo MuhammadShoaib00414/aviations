@@ -1049,19 +1049,34 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                 ],
                 'Flight Watch' => [
-                    'Timeline' => [
+                    'Flight Watch Flight',
+                    'Flight Watch FLT',
+                    'Flight Watch PRL',
+                    'Flight Watch PNL',
+                    'Flight Watch MVT POP',
+                    'Flight Watch LDM',
+                    'Flight Watch LIR',
+                    'Flight Watch LDS',
+                    'Flight Watch NOTOC',
+                    'Flight Watch PALCAL',
+                    'Flight Watch CPM',
+                    'Flight Watch PSM',
+                    'Flight Watch PTM',
+                    'Flight Watch UCM',
+                    'Flight Watch TPM',
+                    'Flight Watch CREW',
+                    'Flight Watch ACDM',
+                    'Flight Watch OTHS',
+                    'Flight Watch SOD',
+                    'Flight Watch SOD',
+                    'Flight Watch Flight Comms' => [
                         'View'
                     ],
-                    'Flights' => [
-                        'Departure' => [
-                            'View'
-                        ],
-                        'Arrival' => [
-                            'View'
-                        ],
-                        'All' => [
-                            'View'
-                        ]
+                    'Flight Watch Flight Aware' => [
+                        'View'
+                    ],
+                    'Timeline' => [
+                        'View'
                     ],
                     'Flight Messages' => [
                         'Messages Recieved' => [
@@ -1078,23 +1093,24 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'Edit',
                             'Delete'
                         ],
-                        'Staff' => [
+                        'Flight Details Merge Flights',
+                        'Flight Details Remove Flights',
+                        'Flight Details Cancel Flights',
+                        'Flight Information Staff' => [
                             'Create',
                             'View',
                             'Edit',
                             'Delete'
                         ]
                     ],
-                    'MVT' => [
-                        'Departure' => [
+                    'Flight Watch MVT' => [
+                        'Flight Watch MVT Departure' => [
                             'Create',
                             'View',
-                            'Edit',
                         ],
-                        'Arrival' => [
+                        'Flight Watch MVT Arrival' => [
                             'Create',
                             'View',
-                            'Edit',
                         ]
                     ],
                 ],
@@ -1135,7 +1151,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'View'
                 ],
                 'Pax Transfer Report' => [
-                    'List' => [
+                    'Pax Transfer Report List' => [
                         'View'
                     ],
                     'Summary' => [
@@ -1156,7 +1172,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                 ],
                 'SCM Report' => [
-                    'Create' => [
+                    'SCM Report List' => [
                         'Create',
                         'View',
                         'Edit',

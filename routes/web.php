@@ -497,7 +497,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('fetch-attendance', [DashboardController::class, 'fetchAttendance']);
 
         Route::prefix('occ')->group(function () {
-            Route::get('/flight-schedule', [FlightScheduleController::class, 'flightSchedule'])->name('occ.flightSchedule')->middleware('can:Active View');
+            Route::get('/flight-schedule', [FlightScheduleController::class, 'flightSchedule'])->name('occ.flightSchedule');
             Route::post('/flight-schedule/change-status', [FlightScheduleController::class, 'flightScheduleChangeStatus'])->name('occ.flightScheduleChangeStatus');
             Route::get('/upload-flight-schedule', [FlightScheduleController::class, 'uploadFlightSchedule'])->name('occ.uploadFlightSchedule')->middleware('can:Upload Schedule Create');
             Route::post('/upload-flight-schedule', [FlightScheduleController::class, 'submitUploadFlightSchedule'])->name('occ.submitUploadFlightSchedule')->middleware('can:Upload Schedule Create');
@@ -668,7 +668,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('otp-graph', [DashboardController::class, 'onTimePerfermance']);
 
 
-        Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
+        Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
         Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
         Route::get('/staff-sequence', [FlightStaffController::class, 'staffSequence'])->name('staff-sequence');
         Route::get('/staff-sequence-create', [FlightStaffController::class, 'staffSequenceCreate'])->name('staff-sequence-create');
@@ -1575,8 +1575,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/flight-tracker-history', 'pages.apps.flight-tracker.flighttracker');
 
 
-            Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData')->middleware('can:Flight Tracker Flights View');
-            Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages')->middleware('can:Flights Messages View');
+            Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData');
+            Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages');
             Route::get('ft-airline-flight-numbers', [FlightTrackerController::class, 'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
 
             Route::get('flight-tracker-history/{id?}', [FlightTrackerController::class, 'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');

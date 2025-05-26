@@ -1,695 +1,740 @@
 <div class="fleetwatch_form">
     <ul class="nav nav-tabs nav-line-tabs fs-6 p-0" id="flight_watch_main_tab" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0 active "
-                id="flightMessagesTab-tab_1" data-bs-toggle="tab" data-bs-target="#flightMessagesTab_1" type="button"
-                role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
-                Flights</button>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
-                id="flightMessagesTab-tab" data-bs-toggle="tab" data-bs-target="#flightMessagesTab" type="button"
-                role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
-                Flight Messages</button>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
-                id="flightInformationTab-tab" data-bs-toggle="tab" data-bs-target="#flightInformationTab" type="button"
-                role="tab" aria-controls="home" aria-selected="true"> Flight
-                Information</button>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
-                id="mvtTab-tab" data-bs-toggle="tab" data-bs-target="#mvtTab" type="button" role="tab"
-                aria-controls="home" aria-selected="false" tabindex="-1">MVT</button>
-        </li>
+        @can('Flight Watch Flight')
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0 active "
+                    id="flightMessagesTab-tab_1" data-bs-toggle="tab" data-bs-target="#flightMessagesTab_1" type="button"
+                    role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
+                    Flights</button>
+            </li>
+        @endcan
+
+        @can('Flight Messages')
+            <li class="nav-item-inner" role="presentation">
+                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
+                    id="flightMessagesTab-tab" data-bs-toggle="tab" data-bs-target="#flightMessagesTab" type="button"
+                    role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
+                    Flight Messages</button>
+            </li>
+        @endcan
+
+
+        @can('Flight Information')
+            <li class="nav-item-inner" role="presentation">
+                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
+                    id="flightInformationTab-tab" data-bs-toggle="tab" data-bs-target="#flightInformationTab" type="button"
+                    role="tab" aria-controls="home" aria-selected="true"> Flight
+                    Information</button>
+            </li>
+        @endcan
+
+        @can('Flight Watch Mvt')
+            <li class="nav-item-inner" role="presentation">
+                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 lightwatchTab ms-2 text-dark rounded border-0"
+                    id="mvtTab-tab" data-bs-toggle="tab" data-bs-target="#mvtTab" type="button" role="tab"
+                    aria-controls="home" aria-selected="false" tabindex="-1">MVT</button>
+            </li>
+        @endcan
+
     </ul>
     <div class="tab-content">
         {{-- Let me check --}}
         {{-- Flight Watch Messages --}}
-        <div class="tab-pane active show fade" id="flightMessagesTab_1">
-            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active" role="tab" aria-selected="false" href="#departureTab" data-bs-toggle="tab" tabindex="-1">
-                        Departure
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#arrivalTab" data-bs-toggle="tab" tabindex="-1">
-                        Arrival
-                        <span class="underline"></span>
-                    </a>
-                </li>
+        @can('Flight Watch Flight')
+            <div class="tab-pane active show fade" id="flightMessagesTab_1">
+                <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
+                            role="tab" aria-selected="false" href="#departureTab" data-bs-toggle="tab" tabindex="-1">
+                            Departure
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#arrivalTab" data-bs-toggle="tab" tabindex="-1">
+                            Arrival
+                            <span class="underline"></span>
+                        </a>
+                    </li>
 
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab" tabindex="-1">
-                        All
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab" tabindex="-1">
+                            All
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                </ul>
 
-            <div class="tab-content mt-5">
-                {{-- Departure Begin --}}
-                <div class="tab-pane  show active bg-color-white editable_div w-100" id="departureTab">
-                    <div class="dataTables_wrapper no-footer">
-                        <div class="row exportBtnsRow">
-                            <div class="col searchCol">
-                                <div class="d-flex align-items-center position-relative my-1">
-                                    <input type="text" id="mySearchButtonDeparture"
-                                        data-kt-docs-table-filter="search" name="datatables-search"
-                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                <div class="tab-content mt-5">
+                    {{-- Departure Begin --}}
+                    <div class="tab-pane  show active bg-color-white editable_div w-100" id="departureTab">
+                        <div class="dataTables_wrapper no-footer">
+                            <div class="row exportBtnsRow">
+                                <div class="col searchCol">
+                                    <div class="d-flex align-items-center position-relative my-1">
+                                        <input type="text" id="mySearchButtonDeparture"
+                                            data-kt-docs-table-filter="search" name="datatables-search"
+                                            class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-up fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Export
-                                    </button>
-                                    <div id="kt_datatable_export_menu"
-                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                        data-kt-menu="true">
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="copy"
-                                                id="flight_departure_copy">Copy to
-                                                clipboard</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="excel"
-                                                id="flight_departure_excel">Export as
-                                                Excel</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="csv"
-                                                id="flight_departure_csv">Export as
-                                                CSV</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="pdf"
-                                                id="flight_departure_pdf">Export as
-                                                PDF</a>
+                                <div class="col-sm-5 mt-1 mb-2">
+                                    <div class="d-flex justify-content-end exportBtns">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-exit-up fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Export
+                                        </button>
+                                        <div id="kt_datatable_export_menu"
+                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                            data-kt-menu="true">
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="copy"
+                                                    id="flight_departure_copy">Copy to
+                                                    clipboard</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="excel"
+                                                    id="flight_departure_excel">Export as
+                                                    Excel</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="csv"
+                                                    id="flight_departure_csv">Export as
+                                                    CSV</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="pdf"
+                                                    id="flight_departure_pdf">Export as
+                                                    PDF</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        {{-- departures flight --}}
-                        <div class="table-responsive">
-                            <table class="table table-striped table-sm dataTable tableStandard border-top"
-                                id="departure_all" role="grid" aria-describedby="departure_all">
-                                <thead class="text-center h-40px">
-                                    <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">Airline
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Flt No
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Notes
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                            (TYPE)</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+                            {{-- departures flight --}}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-sm dataTable tableStandard border-top"
+                                    id="departure_all" role="grid" aria-describedby="departure_all">
+                                    <thead class="text-center h-40px">
+                                        <tr>
+                                            <th class="text-center align-middle px-3 text-nowrap">Airline
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">Notes
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                                (TYPE)</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
 
-                                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                                        </th>
-                                    </tr>
-                                </thead>
-                            </table>
+                                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                </div>
-                {{-- Departure End --}}
+                    {{-- Departure End --}}
 
-                {{-- Arrival Begin --}}
-                <div class="tab-pane  show bg-color-white editable_div" id="arrivalTab">
-                    <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
-                        <div class="row exportBtnsRow">
-                            <div class="col searchCol">
-                                <div class="d-flex align-items-center position-relative my-1">
+                    {{-- Arrival Begin --}}
+                    <div class="tab-pane  show bg-color-white editable_div" id="arrivalTab">
+                        <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
+                            <div class="row exportBtnsRow">
+                                <div class="col searchCol">
+                                    <div class="d-flex align-items-center position-relative my-1">
 
-                                    <input type="text" id="mySearchButtonArrival"
-                                        data-kt-docs-table-filter="search" name="datatables-search"
-                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                                        <input type="text" id="mySearchButtonArrival"
+                                            data-kt-docs-table-filter="search" name="datatables-search"
+                                            class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-up fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Export
-                                    </button>
-                                    <div id="kt_datatable_export_menu"
-                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                        data-kt-menu="true">
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="copy"
-                                                id="flight_arrival_copy">Copy to
-                                                clipboard</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="excel"
-                                                id="flight_arrival_excel">Export as
-                                                Excel</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="csv"
-                                                id="flight_arrival_csv">Export as
-                                                CSV</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="pdf"
-                                                id="flight_arrival_pdf">Export as
-                                                PDF</a>
+                                <div class="col-sm-5 mt-1 mb-2">
+                                    <div class="d-flex justify-content-end exportBtns">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-exit-up fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Export
+                                        </button>
+                                        <div id="kt_datatable_export_menu"
+                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                            data-kt-menu="true">
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="copy"
+                                                    id="flight_arrival_copy">Copy to
+                                                    clipboard</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="excel"
+                                                    id="flight_arrival_excel">Export as
+                                                    Excel</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="csv"
+                                                    id="flight_arrival_csv">Export as
+                                                    CSV</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="pdf"
+                                                    id="flight_arrival_pdf">Export as
+                                                    PDF</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        {{-- departures flight --}}
-                        <div class="table-responsive">
-                            <table class="table table-striped table-sm dataTable tableStandard border-top"
-                                id="arrival_all" role="grid" aria-describedby="arrival_all">
-                                <thead class="text-center  h-40px">
-                                    <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">Airline
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Flt No
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Notes
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                            (TYPE)</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+                            {{-- departures flight --}}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-sm dataTable tableStandard border-top"
+                                    id="arrival_all" role="grid" aria-describedby="arrival_all">
+                                    <thead class="text-center  h-40px">
+                                        <tr>
+                                            <th class="text-center align-middle px-3 text-nowrap">Airline
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">Notes
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                                (TYPE)</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
 
-                                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                                        </th>
-                                    </tr>
-                                </thead>
-                            </table>
-                        </div>
-
-                    </div>
-                </div>
-                {{-- Arrival End --}}
-
-
-                {{-- Arrival Begin --}}
-                <div class="tab-pane  show bg-color-white editable_div" id="allFlightsTab">
-                    <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
-                        <div class="row exportBtnsRow">
-                            <div class="col searchCol">
-                                <div class="d-flex align-items-center position-relative my-1">
-                                    <input type="text" id="mySearchButtonAllFlights"
-                                        data-kt-docs-table-filter="search" name="datatables-search"
-                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                                </div>
+                                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                </table>
                             </div>
-                            <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-up fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Export
-                                    </button>
-                                    <div id="kt_datatable_export_menu"
-                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                        data-kt-menu="true">
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="copy"
-                                                id="flight_arrival_copy">Copy to
-                                                clipboard</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="excel"
-                                                id="flight_arrival_excel">Export as
-                                                Excel</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="csv"
-                                                id="flight_arrival_csv">Export as
-                                                CSV</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="pdf"
-                                                id="flight_arrival_pdf">Export as
-                                                PDF</a>
+
+                        </div>
+                    </div>
+                    {{-- Arrival End --}}
+
+
+                    {{-- Arrival Begin --}}
+                    <div class="tab-pane  show bg-color-white editable_div" id="allFlightsTab">
+                        <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
+                            <div class="row exportBtnsRow">
+                                <div class="col searchCol">
+                                    <div class="d-flex align-items-center position-relative my-1">
+                                        <input type="text" id="mySearchButtonAllFlights"
+                                            data-kt-docs-table-filter="search" name="datatables-search"
+                                            class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                                    </div>
+                                </div>
+                                <div class="col-sm-5 mt-1 mb-2">
+                                    <div class="d-flex justify-content-end exportBtns">
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-exit-up fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Export
+                                        </button>
+                                        <div id="kt_datatable_export_menu"
+                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                            data-kt-menu="true">
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="copy"
+                                                    id="flight_arrival_copy">Copy to
+                                                    clipboard</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="excel"
+                                                    id="flight_arrival_excel">Export as
+                                                    Excel</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="csv"
+                                                    id="flight_arrival_csv">Export as
+                                                    CSV</a>
+                                            </div>
+                                            <div class="menu-item px-3">
+                                                <a class="menu-link px-3" data-kt-export="pdf"
+                                                    id="flight_arrival_pdf">Export as
+                                                    PDF</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            {{-- departures flight --}}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-sm dataTable tableStandard border-top"
+                                    id="all_flights1" role="grid" aria-describedby="all_flights1">
+                                    <thead class="text-center  h-40px">
+                                        <tr>
+                                            <th class="text-center align-middle px-3 text-nowrap">Airline
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">Notes
+                                            </th>
+                                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                                (TYPE)</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+
+                                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
                         </div>
-                        {{-- departures flight --}}
-                        <div class="table-responsive">
-                            <table class="table table-striped table-sm dataTable tableStandard border-top"
-                                id="all_flights1" role="grid" aria-describedby="all_flights1">
-                                <thead class="text-center  h-40px">
-                                    <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">Airline
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Flt No
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Notes
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                            (TYPE)</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-
-                                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                </tbody>
-                            </table>
-                        </div>
-
                     </div>
+                    {{-- Arrival End --}}
                 </div>
-                {{-- Arrival End --}}
+                <div class="clearfix"></div>
             </div>
-            <div class="clearfix"></div>
-        </div>
+        @endcan
+
         {{-- Flight Watch Messages --}}
 
-        <div class="tab-pane fade" id="flightMessagesTab">
-            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
-                        role="tab" aria-selected="true" href="#receivedMessagesTab" data-bs-toggle="tab"
-                        tabindex="-1">
-                        Received Messages
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#manualEntryTab" data-bs-toggle="tab"
-                        tabindex="-1">
-                        Manual Entry
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
+        @can('Flight Messages')
+            <div class="tab-pane fade" id="flightMessagesTab">
+                <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                    @can('Messages Recieved View')
+                        <li class="nav-item-inner ms-2" role="presentation">
+                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+                                role="tab" aria-selected="true" href="#receivedMessagesTab" data-bs-toggle="tab"
+                                tabindex="-1">
+                                Received Messages
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
 
-            <div class="tab-content mt-5">
-                <div class="tab-pane fade show active bg-color-white editable_div w-100" id="receivedMessagesTab">
-                    <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
-                        <div class="row exportBtnsRow">
-                            <div class="col searchCol">
-                                <div class="d-flex align-items-center position-relative my-1">
+                    @can('Manual Entry')
+                        <li class="nav-item-inner ms-2" role="presentation">
+                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                                role="tab" aria-selected="false" href="#manualEntryTab" data-bs-toggle="tab"
+                                tabindex="-1">
+                                Manual Entry
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
 
-                                    <input type="text" id="mySearchButtonMessages"
-                                        data-kt-docs-table-filter="search" name="datatables-search"
-                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                                </div>
-                            </div>
-                            <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-up fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Export
-                                    </button>
-                                    <div id="kt_datatable_export_menu"
-                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                        data-kt-menu="true">
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="copy"
-                                                id="flight_message_copy">Copy to
-                                                clipboard</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="excel"
-                                                id="flight_message_excel">Export as
-                                                Excel</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="csv"
-                                                id="flight_message_csv">Export as
-                                                CSV</a>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <a class="menu-link px-3" data-kt-export="pdf"
-                                                id="flight_message_pdf">Export as
-                                                PDF</a>
+                </ul>
+
+                <div class="tab-content mt-5">
+                    @can('Messages Recieved View')
+                        <div class="tab-pane fade show active bg-color-white editable_div w-100" id="receivedMessagesTab">
+                            <div id="flightMessages_wrapper" class="dataTables_wrapper no-footer">
+                                <div class="row exportBtnsRow">
+                                    <div class="col searchCol">
+                                        <div class="d-flex align-items-center position-relative my-1">
+
+                                            <input type="text" id="mySearchButtonMessages"
+                                                data-kt-docs-table-filter="search" name="datatables-search"
+                                                class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        {{-- flightmessagestable --}}
-                        <div class="table-responsive">
-                            <table class="table table-striped table-sm dataTable tableStandard border-top"
-                                id="flightMessages" role="grid" aria-describedby="flightMessages_info">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap"
-                                            aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="AIRLINE: activate to sort column ascending">Airline
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap"
-                                            aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="FLT: activate to sort column ascending">Flt. No
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap"
-                                            aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="FLT: activate to sort column ascending">ADEP
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap"
-                                            aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="FLT: activate to sort column ascending">DEP Time
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap"
-                                            aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="FLT: activate to sort column ascending">ADES
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap"
-                                            aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="FLT: activate to sort column ascending">ARR Time
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap"
-                                            aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="FLT: activate to sort column ascending">Messages
-                                        </th>
-
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                </tbody>
-                            </table>
-                        </div>
-                        {{-- <div class="dataTables_info" id="flightMessages_info" role="status" aria-live="polite">
-                            Showing 1 to 14 of 14 entries</div> --}}
-
-                    </div>
-
-                </div>
-                <div class="tab-pane fade show bg-color-white editable_div" id="manualEntryTab">
-
-                    <div class="col-md-12 px-5">
-                        <form accept-charset="UTF-8" class="form-horizontal" id="formParseMessages">
-                            @csrf
-                            <div class="form-group">
-                                <div class="col-sm-8">
-                                    <label class="control-label">Manual Input <span
-                                            class="text-danger">*</span></label>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
-                                    <textarea class="form-control input rounded" rows="10" placeholder="Insert Your Message" required="required"
-                                        name="message" id="message"></textarea>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
-                                    <label class="control-label">*Messages Can Only Be Input Within The Range Of +/- 48
-                                        hours</label>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="col-sm-12 d-flex justify-content-end">
-                                    <button type="submit" class="btn btn-sm btn-primary" id="manual_entry">
-                                        <span class="indicator-label">Submit</span>
-                                        <span class="indicator-progress">Please wait...
-                                            <span
-                                                class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            <div class="clearfix"></div>
-        </div>
-
-        <div class="tab-pane fade" id="flightInformationTab">
-            <div class="flighInfoHtmlContent">
-            </div>
-            <div class="flighInfoHtmlContent2">
-                @include('partials.widgets.custom.flight_information_create')
-            </div>
-            <div class="clearfix"></div>
-        </div>
-
-        <div class="tab-pane fade" id="mvtTab">
-            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
-                        role="tab" aria-selected="true" href="#depMVT" data-bs-toggle="tab" tabindex="-1">
-                        Departure
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#arrMVT" data-bs-toggle="tab" tabindex="-1">
-                        Arrival
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-            <div class="tab-content mt-5">
-                <div class="tab-pane fade bg-color-white editable_div active show  " id="depMVT" role="tabpanel">
-                    <div class="border p-5">
-                        <form method="POST" action="#" accept-charset="UTF-8" class="form-inline"
-                            id="formMVTDeparture">
-                            <input name="_token" type="hidden" value="RgOAzrqblkxIit23uBsnHDCmTVyCnvClYlPy3901">
-                            <div class="d-flex flex-column">
-                                <label><input type="checkbox">
-                                    COR </label>
-                                <label class="margin-right-25" id="mvt_type">MVT</label>
-                            </div>
-                            <div class="form-group w-100">
-                                <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                                    <li class="nav-item-inner" role="presentation">
-                                        <label><input type="radio" role="tab" class="active" name="toogle_me"
-                                                href="#adtab" data-bs-toggle="tab" checked="checked"
-                                                data-waschecked="true" value="ad" aria-selected="true">
-                                            AD </label>
-
-                                    </li>
-                                    <li class="nav-item-inner ms-3" role="presentation">
-                                        <label><input type="radio" name="toogle_me" role="tab" href="#edtab"
-                                                data-bs-toggle="tab" value="ed" tabindex="-1"
-                                                aria-selected="false"> ED
-                                        </label>
-                                    </li>
-                                </ul>
-                            </div>
-                        </form>
-                        <div class="tab-content mt-5">
-                            <div class="tab-pane fade bg-color-white editable_div active show" id="adtab"
-                                role="tabpanel">
-                                <div class="row">
-                                    <div class="col-sm-12 col-md-6 ">
-                                        <div class="form-group d-flex">
-                                            <label id="mvt_flt_no">PC5036</label>
-                                            <label>/</label>
-                                            <label id="mvt_dep_date">18</label>
-                                            <label>.</label>
-                                            <div class="input-group ms-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded w-25">
-                                                {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
-                                            </div>
-                                        </div>
-                                        <div class="form-group d-flex w-50" id="mvt_ad_container">
-                                            <div class="input-group mt-4 w-50">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">AD</label>
-                                            </div>
-                                            <div class="input-group mt-4 w-50 mx-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded ">
-                                                <label class="user-label fs-8">EA</label>
-                                            </div>
-                                            <div class="input-group mt-4 w-50">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">SAW</label>
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group d-flex">
-                                            <div class="input-group mt-4">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">DL</label>
-                                            </div>
-                                            <div class="input-group mt-4 mx-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">1</label>
-                                            </div>
-                                            <div class="input-group mt-4">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded me-5">
-                                                <label class="user-label fs-8">2</label>
-                                            </div>
-                                            <div class="input-group mt-4">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">3</label>
-                                            </div>
-                                        </div>
-                                        <div class="form-group d-flex" id="mvt_pax_container">
-                                            <div class="input-group mt-4 me-3">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">PX</label>
-                                            </div>
-                                            <div class="input-group mt-4 mx-3">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">F</label>
-                                            </div>
-                                            <div class="input-group mt-4 mx-3">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">C</label>
-                                            </div>
-                                            <div class="input-group mt-4 mx-3">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">W</label>
-                                            </div>
-                                            <div class="input-group mt-4 mx-3">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">Y</label>
-                                            </div>
-                                            <div class="input-group mt-4 ms-3">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">INF</label>
-                                            </div>
-                                        </div>
-                                        <div class="form-group d-flex" id="mvt_baggage_container">
-
-                                            <div class="input-group mt-4 ">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">C (Kgs)</label>
-                                            </div>
-                                            <div class="input-group mt-4 ms-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">M (Kgs)</label>
-                                            </div>
-                                            <div class="input-group mt-4  mx-5 ">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">B</label>
-                                            </div>
-                                            <div class="input-group mt-4">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">T</label>
-                                            </div>
-                                            <div class="input-group mt-4 ms-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">E (Kgs)</label>
-                                            </div>
-
-                                        </div>
-                                        <div class="form-group d-flex" id="mvt_fuel_container">
-                                            <div class="input-group mt-4 w-50">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">FOB</label>
-                                            </div>
-                                            <div class="input-group mt-4 w-50 mx-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">TOF (Kgs)</label>
-                                            </div>
-                                            <div class="d-flex">
-                                                <label class=" fs-8 mt-4">EET</label>
-                                                <div class="input-group mt-4 ms-4">
-                                                    <input type="text"required="" name="text"
-                                                        autocomplete="off"
-                                                        class="input rounded flatpickr-input  kt_datepicker_8">
+                                    <div class="col-sm-5 mt-1 mb-2">
+                                        <div class="d-flex justify-content-end exportBtns">
+                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                <i class="ki-duotone ki-exit-up fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="copy"
+                                                        id="flight_message_copy">Copy to
+                                                        clipboard</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="excel"
+                                                        id="flight_message_excel">Export as
+                                                        Excel</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="csv"
+                                                        id="flight_message_csv">Export as
+                                                        CSV</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="pdf"
+                                                        id="flight_message_pdf">Export as
+                                                        PDF</a>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="form-group d-flex" id="mvt_pic_container">
-                                            <div class="input-group mt-4">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded ">
-                                                <label class="user-label fs-8">PIC</label>
-                                            </div>
-
-                                        </div>
-                                        <div class="form-group ">
-                                            <div class="input-group mt-4">
-                                                <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
-                                                    class="input rounded"></textarea>
-                                                <label class="user-label fs-8">SI</label>
-                                            </div>
-
-                                        </div>
-
                                     </div>
-                                    <div class="col-sm-12 col-md-6 ">
-                                        <h5>Departure Message</h5>
-                                        <p class="color-red">Required
-                                            fields: AC, Departure airport</p>
-                                        <textarea rows="10" class="input rounded">
+                                </div>
+                                {{-- flightmessagestable --}}
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-sm dataTable tableStandard border-top"
+                                        id="flightMessages" role="grid" aria-describedby="flightMessages_info">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-center align-middle px-3 text-nowrap"
+                                                    aria-controls="flightMessages" rowspan="1" colspan="1"
+                                                    aria-label="AIRLINE: activate to sort column ascending">Airline
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap"
+                                                    aria-controls="flightMessages" rowspan="1" colspan="1"
+                                                    aria-label="FLT: activate to sort column ascending">Flt. No
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap"
+                                                    aria-controls="flightMessages" rowspan="1" colspan="1"
+                                                    aria-label="FLT: activate to sort column ascending">ADEP
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap"
+                                                    aria-controls="flightMessages" rowspan="1" colspan="1"
+                                                    aria-label="FLT: activate to sort column ascending">DEP Time
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap"
+                                                    aria-controls="flightMessages" rowspan="1" colspan="1"
+                                                    aria-label="FLT: activate to sort column ascending">ADES
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap"
+                                                    aria-controls="flightMessages" rowspan="1" colspan="1"
+                                                    aria-label="FLT: activate to sort column ascending">ARR Time
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap"
+                                                    aria-controls="flightMessages" rowspan="1" colspan="1"
+                                                    aria-label="FLT: activate to sort column ascending">Messages
+                                                </th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                {{-- <div class="dataTables_info" id="flightMessages_info" role="status" aria-live="polite">
+                            Showing 1 to 14 of 14 entries</div> --}}
+
+                            </div>
+
+                        </div>
+                    @endcan
+
+                    @can('Manual Entry')
+                        <div class="tab-pane fade show bg-color-white editable_div" id="manualEntryTab">
+
+                            <div class="col-md-12 px-5">
+                                <form accept-charset="UTF-8" class="form-horizontal" id="formParseMessages">
+                                    @csrf
+                                    <div class="form-group">
+                                        <div class="col-sm-8">
+                                            <label class="control-label">Manual Input <span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-sm-12">
+                                            <textarea class="form-control input rounded" rows="10" placeholder="Insert Your Message" required="required"
+                                                name="message" id="message"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-sm-12">
+                                            <label class="control-label">*Messages Can Only Be Input Within The Range Of +/- 48
+                                                hours</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-sm-12 d-flex justify-content-end">
+                                            <button type="submit" class="btn btn-sm btn-primary" id="manual_entry">
+                                                <span class="indicator-label">Submit</span>
+                                                <span class="indicator-progress">Please wait...
+                                                    <span
+                                                        class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    @endcan
+
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        @endcan
+
+
+        @can('Flight Information')
+            <div class="tab-pane fade" id="flightInformationTab">
+                <div class="flighInfoHtmlContent">
+                </div>
+                <div class="flighInfoHtmlContent2">
+                    @include('partials.widgets.custom.flight_information_create')
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        @endcan
+
+
+        @can('Flight Watch Mvt')
+            <div class="tab-pane fade" id="mvtTab">
+                <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                    @can('Flight Watch MVT Departure View')
+                        <li class="nav-item-inner ms-2" role="presentation">
+                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+                                role="tab" aria-selected="true" href="#depMVT" data-bs-toggle="tab" tabindex="-1">
+                                Departure
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+
+                    @can('Flight Watch MVT Arrival View')
+                        <li class="nav-item-inner ms-2" role="presentation">
+                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                                role="tab" aria-selected="false" href="#arrMVT" data-bs-toggle="tab" tabindex="-1">
+                                Arrival
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+
+                </ul>
+                <div class="tab-content mt-5">
+                    @can('Flight Watch MVT Departure View')
+                        <div class="tab-pane fade bg-color-white editable_div active show  " id="depMVT" role="tabpanel">
+                            <div class="border p-5">
+                                <form method="POST" action="#" accept-charset="UTF-8" class="form-inline"
+                                    id="formMVTDeparture">
+                                    <input name="_token" type="hidden" value="RgOAzrqblkxIit23uBsnHDCmTVyCnvClYlPy3901">
+                                    <div class="d-flex flex-column">
+                                        <label><input type="checkbox">
+                                            COR </label>
+                                        <label class="margin-right-25" id="mvt_type">MVT</label>
+                                    </div>
+                                    <div class="form-group w-100">
+                                        <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                                            <li class="nav-item-inner" role="presentation">
+                                                <label><input type="radio" role="tab" class="active" name="toogle_me"
+                                                        href="#adtab" data-bs-toggle="tab" checked="checked"
+                                                        data-waschecked="true" value="ad" aria-selected="true">
+                                                    AD </label>
+
+                                            </li>
+                                            <li class="nav-item-inner ms-3" role="presentation">
+                                                <label><input type="radio" name="toogle_me" role="tab" href="#edtab"
+                                                        data-bs-toggle="tab" value="ed" tabindex="-1"
+                                                        aria-selected="false"> ED
+                                                </label>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </form>
+                                <div class="tab-content mt-5">
+                                    <div class="tab-pane fade bg-color-white editable_div active show" id="adtab"
+                                        role="tabpanel">
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-6 ">
+                                                <div class="form-group d-flex">
+                                                    <label id="mvt_flt_no">PC5036</label>
+                                                    <label>/</label>
+                                                    <label id="mvt_dep_date">18</label>
+                                                    <label>.</label>
+                                                    <div class="input-group ms-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded w-25">
+                                                        {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
+                                                    </div>
+                                                </div>
+                                                <div class="form-group d-flex w-50" id="mvt_ad_container">
+                                                    <div class="input-group mt-4 w-50">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">AD</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 w-50 mx-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded ">
+                                                        <label class="user-label fs-8">EA</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 w-50">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">SAW</label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group d-flex">
+                                                    <div class="input-group mt-4">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">DL</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 mx-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">1</label>
+                                                    </div>
+                                                    <div class="input-group mt-4">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded me-5">
+                                                        <label class="user-label fs-8">2</label>
+                                                    </div>
+                                                    <div class="input-group mt-4">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">3</label>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group d-flex" id="mvt_pax_container">
+                                                    <div class="input-group mt-4 me-3">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">PX</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 mx-3">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">F</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 mx-3">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">C</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 mx-3">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">W</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 mx-3">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">Y</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 ms-3">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">INF</label>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group d-flex" id="mvt_baggage_container">
+
+                                                    <div class="input-group mt-4 ">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">C (Kgs)</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 ms-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">M (Kgs)</label>
+                                                    </div>
+                                                    <div class="input-group mt-4  mx-5 ">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">B</label>
+                                                    </div>
+                                                    <div class="input-group mt-4">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">T</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 ms-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">E (Kgs)</label>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group d-flex" id="mvt_fuel_container">
+                                                    <div class="input-group mt-4 w-50">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">FOB</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 w-50 mx-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">TOF (Kgs)</label>
+                                                    </div>
+                                                    <div class="d-flex">
+                                                        <label class=" fs-8 mt-4">EET</label>
+                                                        <div class="input-group mt-4 ms-4">
+                                                            <input type="text"required="" name="text"
+                                                                autocomplete="off"
+                                                                class="input rounded flatpickr-input  kt_datepicker_8">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group d-flex" id="mvt_pic_container">
+                                                    <div class="input-group mt-4">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded ">
+                                                        <label class="user-label fs-8">PIC</label>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group ">
+                                                    <div class="input-group mt-4">
+                                                        <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
+                                                            class="input rounded"></textarea>
+                                                        <label class="user-label fs-8">SI</label>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col-sm-12 col-md-6 ">
+                                                <h5>Departure Message</h5>
+                                                <p class="color-red">Required
+                                                    fields: AC, Departure airport</p>
+                                                <textarea rows="10" class="input rounded">
                                                     MVT
                                                     PC996/26.TCRBI.FRA
                                                     AD1509/1528 EA1755 SAW
@@ -702,81 +747,84 @@
                                                     Source: fraltxh@dhs.avinetmail.net
                                                     Received: 2024-01-26 16:47:28
                                                     Updated: 2024-01-26 16:47:28</textarea>
-                                        <div class="form-group d-flex justify-content-end">
-                                            <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
-                                                value="7442">
-                                            <input type="submit" id="mvt-send-departure"
-                                                class="btn-sm btn btn-primary mt-4" value="Send and Save Message">
+                                                <div class="form-group d-flex justify-content-end">
+                                                    <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
+                                                        value="7442">
+                                                    @can('Flight Watch MVT Departure Create')
+                                                        <input type="submit" id="mvt-send-departure"
+                                                            class="btn-sm btn btn-primary mt-4" value="Send and Save Message">
+                                                    @endcan
+
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
 
-                            <div class="tab-pane fade bg-color-white editable_div" id="edtab" role="tabpanel">
-                                <div class="row">
-                                    <div class="col-sm-12 col-md-6 ">
-                                        <div class="form-group d-flex">
-                                            <label id="mvt_flt_no">PC5036</label>
-                                            <label>/</label>
-                                            <label id="mvt_dep_date">18</label>
-                                            <label>.</label>
-                                            <div class="input-group ms-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded w-25">
-                                                {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
-                                            </div>
-                                        </div>
-                                        <div class="form-group d-flex" id="mvt_ad_container">
-                                            <div class="input-group mt-4 w-25">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded w-150px">
-                                                <label class="user-label fs-8">ED</label>
-                                            </div>
-                                            <div class="input-group mt-4 w-25 ms-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded w-150px">
-                                                <label class="user-label fs-8">EA</label>
-                                            </div>
-                                        </div>
+                                    <div class="tab-pane fade bg-color-white editable_div" id="edtab" role="tabpanel">
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-6 ">
+                                                <div class="form-group d-flex">
+                                                    <label id="mvt_flt_no">PC5036</label>
+                                                    <label>/</label>
+                                                    <label id="mvt_dep_date">18</label>
+                                                    <label>.</label>
+                                                    <div class="input-group ms-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded w-25">
+                                                        {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
+                                                    </div>
+                                                </div>
+                                                <div class="form-group d-flex" id="mvt_ad_container">
+                                                    <div class="input-group mt-4 w-25">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded w-150px">
+                                                        <label class="user-label fs-8">ED</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 w-25 ms-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded w-150px">
+                                                        <label class="user-label fs-8">EA</label>
+                                                    </div>
+                                                </div>
 
-                                        <div class="form-group d-flex">
-                                            <div class="input-group mt-4">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">DL</label>
-                                            </div>
-                                            <div class="input-group mt-4 mx-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">1</label>
-                                            </div>
-                                            <div class="input-group mt-4">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">2</label>
-                                            </div>
-                                            <div class="input-group mt-4 ms-5">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded">
-                                                <label class="user-label fs-8">3</label>
-                                            </div>
-                                        </div>
+                                                <div class="form-group d-flex">
+                                                    <div class="input-group mt-4">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">DL</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 mx-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">1</label>
+                                                    </div>
+                                                    <div class="input-group mt-4">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">2</label>
+                                                    </div>
+                                                    <div class="input-group mt-4 ms-5">
+                                                        <input required="" type="text" name="text"
+                                                            autocomplete="off" class="input rounded">
+                                                        <label class="user-label fs-8">3</label>
+                                                    </div>
+                                                </div>
 
-                                        <div class="form-group ">
-                                            <div class="input-group mt-4">
-                                                <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
-                                                    class="input rounded"></textarea>
-                                                <label class="user-label fs-8">SI</label>
+                                                <div class="form-group ">
+                                                    <div class="input-group mt-4">
+                                                        <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
+                                                            class="input rounded"></textarea>
+                                                        <label class="user-label fs-8">SI</label>
+                                                    </div>
+
+                                                </div>
+
                                             </div>
-
-                                        </div>
-
-                                    </div>
-                                    <div class="col-sm-12 col-md-6 ">
-                                        <h5>Departure Message (Delay)</h5>
-                                        <p class="color-red">Required
-                                            fields: AC, Departure airport</p>
-                                        <textarea rows="10" class="input rounded">
+                                            <div class="col-sm-12 col-md-6 ">
+                                                <h5>Departure Message (Delay)</h5>
+                                                <p class="color-red">Required
+                                                    fields: AC, Departure airport</p>
+                                                <textarea rows="10" class="input rounded">
                                             MVT
                                             PC996/26.TCRBI.FRA
                                             AD1509/1528 EA1755 SAW
@@ -789,74 +837,80 @@
                                             Source: fraltxh@dhs.avinetmail.net
                                             Received: 2024-01-26 16:47:28
                                             Updated: 2024-01-26 16:47:28</textarea>
-                                        <div class="form-group d-flex justify-content-end">
-                                            <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
-                                                value="7442">
-                                            <input type="submit" id="mvt-send-departure"
-                                                class="btn-sm btn btn-primary mt-4" value="Send and Save Message">
+                                                <div class="form-group d-flex justify-content-end">
+                                                    <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
+                                                        value="7442">
+                                                    @can('Flight Watch MVT Departure Create')
+                                                        <input type="submit" id="mvt-send-departure"
+                                                            class="btn-sm btn btn-primary mt-4" value="Send and Save Message">
+                                                    @endcan
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endcan
+
+                    @can('Flight Watch MVT Arrival View')
+                        <div class="tab-pane fade bg-color-white editable_div" id="arrMVT" role="tabpanel">
+                            <div class="row border p-5">
+                                <div class="col-sm-12 col-md-6 ">
+                                    <div class="form-group d-flex">
+                                        <label id="mvt_flt_no">PC5036</label>
+                                        <label>/</label>
+                                        <label id="mvt_dep_date">18</label>
+                                        <label>.</label>
+                                        <div class="input-group ms-5">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded w-25">
+                                            {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
+                                        </div>
+                                    </div>
+                                    <div class="form-group d-flex w-50" id="mvt_ad_container">
+                                        <label class="mt-4">AA</label>
+                                        <div class="input-group mt-4 ms-5">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded">
+                                        </div>
+                                        <div class="input-group mt-4 mx-5">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded ">
                                         </div>
                                     </div>
 
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="tab-pane fade bg-color-white editable_div" id="arrMVT" role="tabpanel">
-                    <div class="row border p-5">
-                        <div class="col-sm-12 col-md-6 ">
-                            <div class="form-group d-flex">
-                                <label id="mvt_flt_no">PC5036</label>
-                                <label>/</label>
-                                <label id="mvt_dep_date">18</label>
-                                <label>.</label>
-                                <div class="input-group ms-5">
-                                    <input required="" type="text" name="text" autocomplete="off"
-                                        class="input rounded w-25">
-                                    {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
-                                </div>
-                            </div>
-                            <div class="form-group d-flex w-50" id="mvt_ad_container">
-                                <label class="mt-4">AA</label>
-                                <div class="input-group mt-4 ms-5">
-                                    <input required="" type="text" name="text" autocomplete="off"
-                                        class="input rounded">
-                                </div>
-                                <div class="input-group mt-4 mx-5">
-                                    <input required="" type="text" name="text" autocomplete="off"
-                                        class="input rounded ">
-                                </div>
-                            </div>
+                                    <div class="form-group d-flex">
+                                        <div class="input-group mt-4">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded">
+                                            <label class="user-label fs-8">RIF</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group " id="mvt_pic_container">
+                                        <div class="input-group mt-4">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded w-25">
+                                            <label class="user-label fs-8">PIC</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group ">
+                                        <div class="input-group mt-4">
+                                            <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
+                                                class="input rounded"></textarea>
+                                            <label class="user-label fs-8">SI</label>
+                                        </div>
 
-                            <div class="form-group d-flex">
-                                <div class="input-group mt-4">
-                                    <input required="" type="text" name="text" autocomplete="off"
-                                        class="input rounded">
-                                    <label class="user-label fs-8">RIF</label>
-                                </div>
-                            </div>
-                            <div class="form-group " id="mvt_pic_container">
-                                <div class="input-group mt-4">
-                                    <input required="" type="text" name="text" autocomplete="off"
-                                        class="input rounded w-25">
-                                    <label class="user-label fs-8">PIC</label>
-                                </div>
-                            </div>
-                            <div class="form-group ">
-                                <div class="input-group mt-4">
-                                    <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
-                                        class="input rounded"></textarea>
-                                    <label class="user-label fs-8">SI</label>
-                                </div>
+                                    </div>
 
-                            </div>
-
-                        </div>
-                        <div class="col-sm-12 col-md-6 ">
-                            <h5>Arrival Message</h5>
-                            <p class="color-red">Required
-                                fields: AC, Arrival airport</p>
-                            <textarea rows="10" class="input rounded">
+                                </div>
+                                <div class="col-sm-12 col-md-6 ">
+                                    <h5>Arrival Message</h5>
+                                    <p class="color-red">Required
+                                        fields: AC, Arrival airport</p>
+                                    <textarea rows="10" class="input rounded">
                                 MVT PC996/26.TCRBI.FRA
                                 AD1509/1528 EA1755 SAW
                                 DL93/32/0006/0005
@@ -868,16 +922,23 @@
                                 Source: fraltxh@dhs.avinetmail.net
                                 Received: 2024-01-26 16:47:28
                                 Updated: 2024-01-26 16:47:28</textarea>
-                            <div class="form-group d-flex justify-content-end">
-                                <input id="mvt_flight_id" name="mvt_flight_id" type="hidden" value="7442">
-                                <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary mt-4"
-                                    value="Send and Save Message">
+                                    <div class="form-group d-flex justify-content-end">
+                                        <input id="mvt_flight_id" name="mvt_flight_id" type="hidden" value="7442">
+                                        @can('Flight Watch MVT Arrival Create')
+                                            <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary mt-4"
+                                                value="Send and Save Message">
+                                        @endcan
+
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    @endcan
+
                 </div>
+                <div class="clearfix"></div>
             </div>
-            <div class="clearfix"></div>
-        </div>
+        @endcan
+
     </div>
 </div>

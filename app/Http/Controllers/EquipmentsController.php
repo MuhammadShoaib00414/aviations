@@ -291,7 +291,7 @@ class EquipmentsController extends Controller
                 'receive_by' => $request->input('receive_by') ?? null,
                 'year_of_manufacture' => $request->input('year_of_manufacture') ?? null,
                 'details' => $request->input('details') ?? null,
-                'fuel_type' => $request->input('fuel_type')?? null,
+                'fuel_type' => $request->input('fuel_type') ?? null,
                 'operational_use' => $request->input('operational_use') ?? null,
                 'purchase_cost' => $request->input('purchase_cost') ?? null,
                 'current_value' => $request->input('current_value') ?? null,
@@ -342,9 +342,10 @@ class EquipmentsController extends Controller
 
 
 
-    public function getSpecificEquipAssignData(Request $request){
+    public function getSpecificEquipAssignData(Request $request)
+    {
 
-        $equipAssigned = EquipmentAssignment::where('equipment_id',$request->equipId)->first();
+        $equipAssigned = EquipmentAssignment::where('equipment_id', $request->equipId)->first();
 
         return response()->json([
             'status' => true,
@@ -591,6 +592,7 @@ class EquipmentsController extends Controller
         try {
             $validated = $request->validate([
                 'asset_location' => 'nullable|string',
+                'EditAssignEquipId' => 'nullable',
                 'accountability' => 'nullable|string',
                 'acc_attachment' => 'nullable|file|mimes:jpg,png,pdf',
                 'acc_department' => 'nullable|string',
@@ -690,29 +692,31 @@ class EquipmentsController extends Controller
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
 
+            $EquipmentID = $validated['EditAssignEquipId'] ? $validated['EditAssignEquipId'] : $ValidatedEquipmentData['Equipment_ID'];
+            $equipment = Equipment::find($EquipmentID);
 
-            $equipment = Equipment::create([
+            $equipment->update([
                 'equipment_type' => $ValidatedEquipmentData['equipment_type'], // Correct way to get input
                 'equipment_id' => $equipment_id, // Placeholder for now
                 'equipment_name' => $ValidatedEquipmentData['Equipment_name'],
                 'company_name' => $ValidatedEquipmentData['Company_name'],
-                'model' => $ValidatedEquipmentData['Model'],
-                'serial_number' => $ValidatedEquipmentData['Serial_number'],
-                'registration_number' => $ValidatedEquipmentData['Registration_number'],
-                'qr_code' => $ValidatedEquipmentData['QR_code'],
-                'purchase_date' => $ValidatedEquipmentData['Purchase_date'],
-                'warranty_date' => $ValidatedEquipmentData['Warranty_date'],
-                'authorised_by' => $ValidatedEquipmentData['authorised_by'],
-                'order_by' => $ValidatedEquipmentData['order_by'],
-                'authorised_by' => $ValidatedEquipmentData['authorised_by'],
-                'receive_by' => $ValidatedEquipmentData['receive_by'],
-                'year_of_manufacture' => $ValidatedEquipmentData['year_of_manufacture'],
-                'details' => $ValidatedEquipmentData['details'],
-                'fuel_type' => $ValidatedEquipmentData['fuel_type'],
-                'operational_use' => $ValidatedEquipmentData['operational_use'],
-                'purchase_cost' => $ValidatedEquipmentData['purchase_cost'],
-                'current_value' => $ValidatedEquipmentData['current_value'],
-                'asset_life_span' => $ValidatedEquipmentData['asset_life_span'],
+                'model' => $ValidatedEquipmentData['Model'] ?? null,
+                'serial_number' => $ValidatedEquipmentData['Serial_number'] ?? null,
+                'registration_number' => $ValidatedEquipmentData['Registration_number'] ?? null,
+                'qr_code' => $ValidatedEquipmentData['QR_code'] ?? null,
+                'purchase_date' => $ValidatedEquipmentData['Purchase_date'] ?? null,
+                'warranty_date' => $ValidatedEquipmentData['Warranty_date'] ?? null,
+                'authorised_by' => $ValidatedEquipmentData['authorised_by'] ?? null,
+                'order_by' => $ValidatedEquipmentData['order_by'] ?? null,
+                'authorised_by' => $ValidatedEquipmentData['authorised_by'] ?? null,
+                'receive_by' => $ValidatedEquipmentData['receive_by'] ?? null,
+                'year_of_manufacture' => $ValidatedEquipmentData['year_of_manufacture'] ?? null,
+                'details' => $ValidatedEquipmentData['details'] ?? null,
+                'fuel_type' => $ValidatedEquipmentData['fuel_type'] ?? null,
+                'operational_use' => $ValidatedEquipmentData['operational_use'] ?? null,
+                'purchase_cost' => $ValidatedEquipmentData['purchase_cost'] ?? null,
+                'current_value' => $ValidatedEquipmentData['current_value'] ?? null,
+                'asset_life_span' => $ValidatedEquipmentData['asset_life_span'] ?? null,
                 'equipment_status' => 'In Stock'
 
             ]);
@@ -903,7 +907,7 @@ class EquipmentsController extends Controller
     {
         $validated = $request->validate([
             'equipment_id' => 'required|exists:equipment_assignments,equipment_id',
-            'attachment' => 'required|file|mimes:jpg,png,pdf',
+            'attachment' => 'required|file',
         ]);
         $equipment = EquipmentAssignment::where('equipment_id', $validated['equipment_id'])->firstOrFail();
 
@@ -917,7 +921,7 @@ class EquipmentsController extends Controller
             $file = $request->file('attachment');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $equipment->attachment = 'attachments/' . $filename;
+            $equipment->attachment = $filename;
         }
 
         // Save the updated assignment
@@ -937,7 +941,7 @@ class EquipmentsController extends Controller
 
         $validated = $request->validate([
             'equipment_id' => 'required|exists:equipment_assignments,equipment_id',
-            'attachment' => 'required|file|mimes:jpg,png,pdf',
+            'attachment' => 'required|file',
         ]);
 
         // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
@@ -947,7 +951,7 @@ class EquipmentsController extends Controller
             $file = $request->file('attachment');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $equipment->attachment = 'attachments/' . $filename;
+            $equipment->attachment = $filename;
         }
         $equipment->save();
 
@@ -998,7 +1002,7 @@ class EquipmentsController extends Controller
     {
         $validated = $request->validate([
             'equip_acc_id' => 'required|exists:equipment_assignments,equipment_id',
-            'Accattachment' => 'required|file|mimes:jpg,jpeg,webp,png,pdf',
+            'Accattachment' => 'required|file',
         ]);
 
         // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
@@ -1008,7 +1012,8 @@ class EquipmentsController extends Controller
             $file = $request->file('Accattachment');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $equipment->acc_attachment = 'attachments/' . $filename;
+            $equipment->acc_attachment = $filename;
+            // attachments/
         }
         $equipment->save();
 
@@ -1134,28 +1139,29 @@ class EquipmentsController extends Controller
             'asset_life_span' => $request->input('asset_life_span'),
             'allocate_now2' => $request->input('allocate_now2'),
         ]);
+
         // dd($request->all());
 
-        $equipmentassign = EquipmentAssignment::where('equipment_id', $id)->first();
+        // $equipmentassign = EquipmentAssignment::where('equipment_id', $id)->first();
 
-        if ($request->allocate_now2) {
-            return response()->json([
-                'success' => true,
-                'redirect_to_assignment' => true,
-                'equipment_id' => $equipments->id,
-                'accountability' => $equipmentassign->accountability ?? null,
-                'acc_department' => $equipmentassign->acc_department ?? null,
-                'acc_position' => $equipmentassign->acc_position ?? null,
-                'acc_staff' => $equipmentassign->acc_staff ?? null,
-                'assign_staff' => $equipmentassign->assign_staff ?? null,
-                'asset_location' => $equipmentassign->asset_location ?? null,
-                'department_id' => $equipmentassign->department_id ?? null,
-                'position_id' => $equipmentassign->position_id ?? null,
-                'employee_id' => $equipmentassign->employee_id ?? null,
-                'assignment_date' => $equipmentassign->assignment_date ?? null,
-                'message' => 'Equipment has been successfully created and ready for assign!',
-            ]);
-        }
+        // if ($request->allocate_now2) {
+        //     return response()->json([
+        //         'success' => true,
+        //         'redirect_to_assignment' => true,
+        //         'equipment_id' => $equipments->id,
+        //         'accountability' => $equipmentassign->accountability ?? null,
+        //         'acc_department' => $equipmentassign->acc_department ?? null,
+        //         'acc_position' => $equipmentassign->acc_position ?? null,
+        //         'acc_staff' => $equipmentassign->acc_staff ?? null,
+        //         'assign_staff' => $equipmentassign->assign_staff ?? null,
+        //         'asset_location' => $equipmentassign->asset_location ?? null,
+        //         'department_id' => $equipmentassign->department_id ?? null,
+        //         'position_id' => $equipmentassign->position_id ?? null,
+        //         'employee_id' => $equipmentassign->employee_id ?? null,
+        //         'assignment_date' => $equipmentassign->assignment_date ?? null,
+        //         'message' => 'Equipment has been successfully created and ready for assign!',
+        //     ]);
+        // }
 
         Flasher::addSuccess('Equipment updated successfully!');
 
