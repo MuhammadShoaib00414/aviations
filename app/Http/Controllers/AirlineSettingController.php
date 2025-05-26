@@ -57,11 +57,11 @@ class AirlineSettingController extends Controller
         //     ->where('handling_airport', 1)
         //     ->get();
         $airlineId = $airline->id;
-$handling_airports = Airport::
-    whereHas('clientMappings', function ($query) use ($airlineId) {
-        $query->where('airline_id', $airlineId);
-    })
-    ->get();
+        $handling_airports = Airport::
+        whereHas('clientMappings', function ($query) use ($airlineId) {
+             $query->where('airline_id', $airlineId);
+          })
+        ->get();
 
         // dd( $handling_airports);
 

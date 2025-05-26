@@ -199,7 +199,12 @@ class StaffServiceController extends Controller
         $grouped = $staffAirports->groupBy('airline_id');
         if ($direction == 'airline') {
             foreach ($grouped as $airlineId => $airportGroup) {
-                $airline = $airportGroup->first()->airline;
+                $firstEntry = $airportGroup->first();
+                if (!$firstEntry || !$firstEntry->airline) {
+                    continue; // skip this group if no airline
+                }
+
+                $airline = $firstEntry->airline;
                 $validRows = [];
 
                 foreach ($airportGroup as $entry) {
@@ -260,7 +265,12 @@ class StaffServiceController extends Controller
             }
         } else {
             foreach ($grouped as $airlineId => $airportGroup) {
-                $airline = $airportGroup->first()->airline;
+                $firstEntry = $airportGroup->first();
+                if (!$firstEntry || !$firstEntry->airline) {
+                    continue;
+                }
+
+                $airline = $firstEntry->airline;
                 $validRows = [];
 
                 foreach ($airportGroup as $entry) {
