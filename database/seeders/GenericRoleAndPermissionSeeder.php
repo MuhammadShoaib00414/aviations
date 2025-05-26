@@ -420,7 +420,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Delete',
                 ],
                 'Telephone Directory' => [
-                    'Airline' => [
+                    'Telephone Directory Airline' => [
                         'Create',
                         'View',
                         'Edit',
@@ -900,7 +900,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                     ],
-                    'FHR' => [
+                    'Flight Comms FHR' => [
                         'View',
                         'Edit',
                     ],
@@ -908,7 +908,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                     ],
-                    'OCC' => [
+                    'Flight Comms OCC' => [
                         'View',
                         'Edit',
                     ],

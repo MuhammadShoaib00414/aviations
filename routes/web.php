@@ -120,9 +120,7 @@ use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-
-
-
+use App\Http\Controllers\Occ\PaxReportController;
 
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
@@ -535,11 +533,19 @@ Route::middleware(['authenticate.both'])->group(function () {
         // Route::get('/Leave-Log', [LeaveController::class, 'LeaveReport'])->name('hrm.LeaveReport');
         // Route::get('/Leave-Log-data', [LeaveController::class, 'LeaveReportData'])->name('hrm.LeaveReportData');
         // Route::get('/getMonthButtonsAndThead', [LeaveController::class, 'getMonthButtonsAndTheadData'])->name('hrm.getMonthButtonsAndThead');
-        Route::view('/Pax-report', 'pages.apps.occ.pax-report')->name('occ.pax-report');
+        // Route::view('/Pax-report', 'pages.apps.occ.pax-report')->name('occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed')->name('occ.pax-detailed-report');
         Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report')->name('occ.pax-transfer-report');
         Route::view('/Scm-report', 'pages.apps.occ.scm-report')->name('occ.Scm-report');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report')->name('occ.Uld-report');
+
+
+        // Pax Report Routes
+
+        Route::get('/Pax-report', [PaxReportController::class, 'index'])->name('occ.pax-report');
+        Route::get('/Pax-report-data', [PaxReportController::class, 'PaxReportData'])->name('occ.pax-report-data');
+        Route::get('/Pax-report-detail', [PaxReportController::class, 'PaxReportDetail'])->name("occ.pax-report-detail");
+        Route::get('/Pax-report-detail-date', [PaxReportController::class, 'PaxReportDetailData'])->name("occ.pax-report-detail-date");
 
         Route::name('Operations.')->group(function () {
             Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction3');
@@ -641,7 +647,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/get-positions', [EquipmentsController::class, 'getPositions']);
         Route::get('/get-employees', [EquipmentsController::class, 'getEmployees']);
         Route::post('/get-specific-equip-assign-data', [EquipmentsController::class, 'getSpecificEquipAssignData'])->name('equipments.getSpecificEquipAssignData');
-        
+
 
         Route::get('/asset-inventory/data', [AssetsInvController::class, 'getAssignments'])->name('asset.inventory.data');
         Route::get('/Admin-Inventory', [AssetsInvController::class, 'index'])->name('asset.inventory');
@@ -838,7 +844,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
-            Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
+            // Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
             // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
             Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
             // Route::view('/Modules', 'pages.apps.modules.index');
@@ -1463,7 +1469,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
             // Route::view('/Announcement-Dasboard', 'pages.apps.announcement.dashboard');
             Route::view('Announcement-detail', 'pages.apps.announcement.detail');
-            Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
+            // Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
             // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
             Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
             // Route::view('/Modules', 'pages.apps.modules.index');
@@ -1608,7 +1614,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
-            Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
+            // Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
             Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
             // Route::view('/Organisation', 'pages.apps.organisation.organisation');
             Route::prefix('telephone/directory')->middleware('auth')->group(function () {
