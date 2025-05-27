@@ -620,42 +620,36 @@ class StaffController extends Controller
                 : "<i class='ti ti-lock'></i>";
 
             if ($isActive && $canEdit) {
-                // if ($request->filled('airport_id')) {
+        //         if ($request->filled('airport_id') || $request->airport_id == null) {
+        //             if (auth()->user()->can('Staff By Station Edit')) {
+        //                 $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+        //             }
 
-                //     if (auth()->user()->can('Staff By Station Edit')) {
-                //         $actionButtons .= "a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
-                //     }
+        //             if (auth()->user()->can('Staff By Station Delete')) {
+        //                 $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+        //     " . csrf_field() . method_field('DELETE') . "
+        //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+        //         data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+        //         data-form-id='{$employee->id}' title='Delete'>Delete</button>
+        // </form>";
+        //             }
+        //             $actionButtons .= "</div>";
+        //         } else if ($request->filled('department_id') || $request->department_id == null) {
 
-                //     if (auth()->user()->can('Staff By Station Delete')) {
+        //             if (auth()->user()->can('Staff By Department Edit')) {
+        //                 $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+        //             }
 
-                //         $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
-                //     " . csrf_field() . method_field('DELETE') . "
-                //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-                //             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-                //             data-form-id='{$employee->id}' title='Delete'>Delete</button>
-                // </form>";
-                //     }
-
-                //     $actionButtons .= "</div>";
-                // } else if ($request->filled('department_id')) {
-
-                //     if ('Staff By Department Edit') {
-
-                //         $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
-                //     }
-
-                //     if ('Staff By Department Delete') {
-
-                //         $actionButtons .= " <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
-                //     " . csrf_field() . method_field('DELETE') . "
-                //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-                //             data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-                //             data-form-id='{$employee->id}' title='Delete'>Delete</button>
-                // </form>";
-                //     }
-
-                //     $actionButtons .= "</div>";
-                // }
+        //             if (auth()->user()->can('Staff By Department Delete')) {
+        //                 $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+        //     " . csrf_field() . method_field('DELETE') . "
+        //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+        //         data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+        //         data-form-id='{$employee->id}' title='Delete'>Delete</button>
+        // </form>";
+        //             }
+        //             $actionButtons .= "</div>";
+        //         }
 
                 $actionButtons .= "
                 <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>

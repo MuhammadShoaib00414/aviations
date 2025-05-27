@@ -904,7 +904,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                     ],
-                    'STAFF' => [
+                    'Flight Comms STAFF' => [
                         'View',
                         'Edit',
                     ],

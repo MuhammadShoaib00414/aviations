@@ -24,28 +24,25 @@ class FlightPositionController extends Controller
     {
         $currentDate = Carbon::now();
         $today = $currentDate->format('l, d F Y');
-
-        // Join flight_positions with flights table to get flight information
-        // $loginLocations = DB::table('flight_positions')
-        //     ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
-        //     ->select(
-        //         'flight_positions.*',
-        //         'flights.flight_info',
-        //         'flights.flight_number_id',
-        //         'flights.scheduled_arrival_time',
-        //         'flights.scheduled_departure_time'
-        //     )
-        //     ->whereDate('flight_positions.created_at', $currentDate)
-        //     ->orderByDesc('flight_positions.created_at')
-
-        //     ->get();
         $now = Carbon::now();
-        $date = $now->toDateString(); // e.g., '2025-05-15'
+        $date = $now->toDateString();
 
         $loginLocations = DB::table('flight_positions')
             ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
             ->select(
-                'flight_positions.*',
+                'flight_positions.lat',
+                'flight_positions.lon',
+                'flight_positions.fr24_id',
+                'flight_positions.label',
+                'flight_positions.ac_type',
+                'flight_positions.route',
+                'flight_positions.reg',
+                'flight_positions.callsign',
+                'flight_positions.flight',
+                'flight_positions.operator',
+                'flight_positions.schd_from',
+                'flight_positions.schd_to',
+                'flight_positions.last_updated_date',
                 'flights.flight_info',
                 'flights.flight_number_id',
                 'flights.scheduled_arrival_time',
@@ -58,8 +55,7 @@ class FlightPositionController extends Controller
             ->where('flights.aircraft_id', '!=', 0)
             ->orderByDesc('flight_positions.created_at')
             ->get();
-
-
+// dd($loginLocations);
         $airports = Airport::where('handling_airport', 1)->get();
         return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports'));
     }
@@ -150,17 +146,9 @@ class FlightPositionController extends Controller
         set_time_limit(0);
 
         $now = Carbon::now();
-        $date = $now->toDateString(); // e.g., '2025-05-15'
-
-        $flights = DB::table('flights')
-            ->whereDate('scheduled_departure_time', $date)
-            ->whereDate('scheduled_arrival_time', $date)
-         
-            ->whereNotNull('aircraft_id')
-            ->where('aircraft_id', '!=', 0)
+        $date = $now->toDateString(); // e.g., '2025-05-27'
         
-            ->get();
-       
+        $flights = DB::table('flights')->whereDate('flight_datetime', $date)->orderBy('id', 'asc')->get();
         return response()->json([
             'flight_count' => count($flights),
             'flight' => $flights,
