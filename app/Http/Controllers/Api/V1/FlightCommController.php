@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
+use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\AirlineSSRSetting;
 use App\Models\Admin\FlightNumber;
 use App\Models\Arr;
@@ -25,6 +26,7 @@ use App\Models\Admin\AirlineSlaService;
 use App\Models\Admin\Airline;
 use Carbon\Carbon;
 use App\Models\Admin\Flight;
+use App\Models\Admin\AirlineFhrField;
 use Illuminate\Http\Request;
 use App\Helpers\RESTAPIHelper;
 use Illuminate\Support\Facades\DB;
@@ -1521,6 +1523,197 @@ class FlightCommController extends Controller
      // End Send Arr
 
 
+    // PTS Start
+
+    // Fetch PTS Dropdown Option From Airline FHR Setting
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/fetch-pts-options",
+     *     operationId="fetchPTSFields",
+     *     tags={"Flight Comm"},
+     *     summary="Fetch PTS option fields from FHR Settings in Airline",
+     *     description="Fetch PTS option fields from FHR Settings in Airline",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="58213"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+     public function fetchPTSOptions(Request $request){
+
+         $validator = Validator::make($request->all(),[
+             'flight_id' => 'required|integer',
+         ]);
+         if($validator->fails()){
+             $errors = $validator->errors()->toArray();
+             foreach($errors as $error){
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+         $flight_id = $request->flight_id;
+         $flight = Flight::select('airline_id')->where('id', $flight_id)->first();
+         $airline_pts_fields = AirlinePtsField::where('airline_id', $flight->airline_id)->pluck('field_name')->toArray();
+
+         return RESTAPIHelper::response($airline_pts_fields, true, 'PTS fields fetched successfully!');
+
+     }
+
+    // End PTS Dropdown Option From Airline FHR Setting
+
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/pts-send",
+     *     operationId="sendPTS",
+     *     tags={"Flight Comm"},
+     *     summary="Send PTS in Chat",
+     *     description="Send PTS in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="58213"
+     *                 ),
+     *                @OA\Property(property="jetway_steps", type="string", enum={"J", "S"}, example="J"),
+     *                @OA\Property(property="jetway_on", type="string", example="18:42"),
+     *                @OA\Property(property="back_steps_used", type="string", enum={"Yes", "No"}, example="Yes"),
+     *                @OA\Property(property="first_pax_off", type="string", example="18:42"),
+     *                @OA\Property(property="last_pax_off", type="string", example="18:42"),
+     *                @OA\Property(property="clearners_on_board", type="string", example="18:42"),
+     *                @OA\Property(property="clearners_off_board", type="string", example="18:42"),
+     *                @OA\Property(property="fueling_start", type="string", example="18:42"),
+     *                @OA\Property(property="fueling_completed", type="string", example="18:42"),
+     *                @OA\Property(property="gate_open", type="string", example="18:42"),
+     *                @OA\Property(property="crew_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="first_pax_on_board", type="string", example="18:42"),
+     *                @OA\Property(property="last_pax_on_board", type="string", example="18:42"),
+     *                @OA\Property(property="first_bag_loaded", type="string", example="18:42"),
+     *                @OA\Property(property="last_bag_loaded", type="string", example="18:42"),
+     *                @OA\Property(property="first_bag_offloaded", type="string", example="18:42"),
+     *                @OA\Property(property="last_bag_offloaded", type="string", example="18:42"),
+     *                @OA\Property(property="bag_search_started", type="string", example="18:42"),
+     *                @OA\Property(property="bag_search_finished", type="string", example="18:42"),
+     *                @OA\Property(property="loadsheet_on_board", type="string", example="11:55"),
+     *                @OA\Property(property="all_doors_closed", type="string", example="12:00"),
+     *                @OA\Property(property="jetway_steps_off", type="string", example="18:42"),
+     *                @OA\Property(property="tug_connected", type="string", example="12:00"),
+     *                @OA\Property(property="final_walk_around", type="string", example="18:42"),
+     *                @OA\Property(property="pilot_headset", type="string", example="12:00"),
+     *                @OA\Property(property="ready_to_go", type="string", example="12:00"),
+     *                @OA\Property(property="pushback", type="string", example="18:42"),
+     *                @OA\Property(property="cabin_bags_at_checkin", type="string", example="18:42"),
+     *                @OA\Property(property="cabin_bags_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="all_doors_and_panels_are_closed", type="string", enum={"Yes", "No"}, example="Yes"),
+     *                @OA\Property(property="ckin_open", type="string", example="12:00"),
+     *                @OA\Property(property="ckin_closed", type="string", example="12:05"),
+     *                @OA\Property(property="catering_start", type="string", example="12:00"),
+     *                @OA\Property(property="catering_end", type="string", example="12:00"),
+     *                @OA\Property(property="accepted_pax", type="string", example="12:00"),
+     *                @OA\Property(property="boarding_start_time", type="string", example="12:00"),
+     *                @OA\Property(property="pre_boarding_started", type="string", example="12:00"),
+     *                @OA\Property(property="first_pax_boarding_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="last_pax_boarding_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="gate_bags_collects_by_loading_team", type="string", example="12:00"),
+     *                @OA\Property(property="first_bag_baggage_belt", type="string", example="18:44"),
+     *                @OA\Property(property="last_bag_baggage_belt", type="string", example="12:00"),
+     *                @OA\Property(property="mhb_ahl", type="string", example="a"),
+     *                @OA\Property(property="mhb_ohd", type="string", example="s"),
+     *                @OA\Property(property="mhb_dhr", type="string", example="d"),
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="PTS send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="PTS send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function sendPTS(Request $request, FlightChatNotifier $notifier){
+
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $pts = pts_save($request, $notifier);
+
+        if ($pts) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'PTS',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'PTS sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send PTS data');
+    }
+
+    // PTS End
+
+
     // DSR Start
 
 
@@ -1690,9 +1883,6 @@ class FlightCommController extends Controller
      * )
      */
 
-
-
-
     public function sendDSR(Request $request, FlightChatNotifier $notifier)
     {
         $validator = Validator::make($request->all(),[
@@ -1776,7 +1966,31 @@ class FlightCommController extends Controller
      */
 
     public function fetchFHRFields(Request $request){
-        return $request->all();
+        $validator = Validator::make($request->all(), [
+            'flight_id' => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors()->toArray();
+            return RESTAPIHelper::response($errors[array_key_first($errors)][0], false, 'validation_error');
+        }
+
+        $flight = Flight::select('airline_id')->where('id', $request->flight_id)->first();
+
+        if (!$flight) {
+            return RESTAPIHelper::response([], false, 'Flight not found!');
+        }
+
+        $airline_fhr_fields = AirlineFhrField::where('airline_id', $flight->airline_id)->get();
+
+        $data = $airline_fhr_fields->map(function ($field) {
+            return [
+                'id' => $field->id,
+                'name' => $field->field_name,
+            ];
+        });
+
+        return RESTAPIHelper::response($data, true, 'FHR fields fetched successfully!');
     }
 
 
@@ -1837,8 +2051,31 @@ class FlightCommController extends Controller
 
     public function sendFhr(Request $request, FlightChatNotifier $notifier){
 
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
 
-            return $request->all();
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $fhr = fhr_save($request, $notifier);
+
+        if ($fhr) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'FHR',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'FHR sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send FHR data');
     }
 
 
@@ -2408,6 +2645,9 @@ class FlightCommController extends Controller
 
 
      }
+
+
+
 
 
 

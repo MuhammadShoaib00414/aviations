@@ -833,6 +833,332 @@
                 ]
             }
         },
+        "/api/v1/flight-comm/fetch-pts-options": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Fetch PTS option fields from FHR Settings in Airline",
+                "description": "Fetch PTS option fields from FHR Settings in Airline",
+                "operationId": "fetchPTSFields",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "58213"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "SSR Options Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "SSR Options Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/pts-send": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Send PTS in Chat",
+                "description": "Send PTS in Chat",
+                "operationId": "sendPTS",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "58213"
+                                    },
+                                    "jetway_steps": {
+                                        "type": "string",
+                                        "enum": [
+                                            "J",
+                                            "S"
+                                        ],
+                                        "example": "J"
+                                    },
+                                    "jetway_on": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "back_steps_used": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Yes",
+                                            "No"
+                                        ],
+                                        "example": "Yes"
+                                    },
+                                    "first_pax_off": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "last_pax_off": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "clearners_on_board": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "clearners_off_board": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "fueling_start": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "fueling_completed": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "gate_open": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "crew_at_gate": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "first_pax_on_board": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "last_pax_on_board": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "first_bag_loaded": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "last_bag_loaded": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "first_bag_offloaded": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "last_bag_offloaded": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "bag_search_started": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "bag_search_finished": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "loadsheet_on_board": {
+                                        "type": "string",
+                                        "example": "11:55"
+                                    },
+                                    "all_doors_closed": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "jetway_steps_off": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "tug_connected": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "final_walk_around": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "pilot_headset": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "ready_to_go": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "pushback": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "cabin_bags_at_checkin": {
+                                        "type": "string",
+                                        "example": "18:42"
+                                    },
+                                    "cabin_bags_at_gate": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "all_doors_and_panels_are_closed": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Yes",
+                                            "No"
+                                        ],
+                                        "example": "Yes"
+                                    },
+                                    "ckin_open": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "ckin_closed": {
+                                        "type": "string",
+                                        "example": "12:05"
+                                    },
+                                    "catering_start": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "catering_end": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "accepted_pax": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "boarding_start_time": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "pre_boarding_started": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "first_pax_boarding_at_gate": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "last_pax_boarding_at_gate": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "gate_bags_collects_by_loading_team": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "first_bag_baggage_belt": {
+                                        "type": "string",
+                                        "example": "18:44"
+                                    },
+                                    "last_bag_baggage_belt": {
+                                        "type": "string",
+                                        "example": "12:00"
+                                    },
+                                    "mhb_ahl": {
+                                        "type": "string",
+                                        "example": "a"
+                                    },
+                                    "mhb_ohd": {
+                                        "type": "string",
+                                        "example": "s"
+                                    },
+                                    "mhb_dhr": {
+                                        "type": "string",
+                                        "example": "d"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "PTS send Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "PTS send Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/flight-comm/all-flight-numbers": {
             "post": {
                 "tags": [
