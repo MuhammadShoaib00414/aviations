@@ -22,8 +22,6 @@
                 padding-right: 1.25rem !important
             }
         </style>
-        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -59,6 +57,10 @@
                         role="tab">Condition</a>
                 </li>
             @endcan
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#logTab" aria-selected="false" tabindex="-1" role="tab">Log</a>
+            </li>
         </ul>
 
         <div class="tab-content">
@@ -202,24 +204,6 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                {{-- @foreach ($conditions as $condition)
-                                    <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td style="text-align: start !important">{{ $condition->name }}
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                <button class="editBtn rounded-start editCondition"
-                                                    data-id="{{ $condition->id }}" data-name="{{ $condition->name }}"
-                                                    data-bs-toggle="modal" data-bs-target="#CreateCondition">
-                                                    Edit
-                                                </button>
-                                                <button class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                                    data-bs-target="#">Delete</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach --}}
                             </tbody>
                         </table>
                     </div>
@@ -281,6 +265,9 @@
 
                 </div>
             @endcan
+            <div class="tab-pane fade" id="logTab">
+                @include('pages.apps.hr-module.trainings-and-office-duties.log')
+            </div>
         </div>
     </div>
 
@@ -886,6 +873,7 @@
                     processing: true,
                     searching: true,
                     paging: true,
+                    fixedHeader: true,
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],

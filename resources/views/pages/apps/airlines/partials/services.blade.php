@@ -1,20 +1,7 @@
-<div class="add-search row align-items-center mt-md-1">
-    @can('Services Create')
-        <div class="add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
-            <a href="{{ route('admin.services.create') }}">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Service
-                </button>
-            </a>
-        </div>
-    @endCan
-
-</div>
 <ul class="nav nav-tabs nav-line-tabs ps-5" id="myTab" role="tablist">
     @can('Services List View')
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="true" ref="#tablists" data-bs-toggle="tab"
+            <a role="tab" aria-selected="true" href="#tablists" data-bs-toggle="tab"
                 class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
                 tabindex="-1"> List
                 <span class="underline"></span>
@@ -31,40 +18,51 @@
         </li>
     @endCan
 </ul>
-<div class="row mt-2">
-    <div class="col-12 mt-1 ">
-        <div class="d-flex justify-content-end exportBtns">
-            @can('Services Export')
-                <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Export
-                </button>
+
+<div class="tab-content">
+    <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="row mt-2">
+            @can('Services Create')
+                <div class="add-button px-1 ms-2 col-lg-2 text-center text-md-start">
+                    <a href="{{ route('admin.services.create') }}">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add Service
+                        </button>
+                    </a>
+                </div>
             @endCan
-            <div id="kt_datatable_export_menu"
-                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                data-kt-menu="true">
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+            <div class="col mt-1 ">
+                <div class="d-flex justify-content-end exportBtns">
+                    @can('Services Export')
+                        <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                    @endCan
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                        </div>
+                        <div class="menu-item px-3">
+                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
-<div class="tab-content">
-    <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-middle">
             <table class="table align-middle" id="kt_table_airline_service">
                 <thead class="text-center h-20px">
@@ -126,7 +124,90 @@
             </table>
         </div>
     </div>
-    <div class="tab-pane fade" id="tablog" role="tabpanel" aria-labelledby="flightsTab-tab">....
+    <div class="tab-pane fade" role="tabpanel" id="tablog">
+        <div class="table-responsive">
+            <table class="table mt-1 tableStandard">
+                <thead class="text-center h-20px">
+                    <tr>
+                        <th class="px-5 align-middle text-center" rowspan="2">No.</th>
+                        <th class="px-5 align-middle text-center" rowspan="2">SLA</th>
+                        <th class="px-5 align-middle text-center" rowspan="2">Previous Values</th>
+                        <th class="px-5 align-middle text-center" rowspan="2">New Values</th>
+                        <th class="px-5 align-middle text-center" rowspan="2">Action</th>
+                        <th class="px-5 align-middle text-center" colspan="2">Created / Updated</th>
+                    </tr>
+                    <tr>
+                        <th class="px-5 align-middle text-center">User</th>
+                        <th class="px-5 align-middle text-center">Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Existing Ops Duty Row -->
+                    <tr>
+                        <td>1</td>
+                        <td>CKIN</td>
+                        <td>
+                            INCLUDE ALL STATIONS: False<br>
+                            DEPARTURE SERVICE: True<br>
+                            DEP STAFF REQ: 2<br>
+                            DEP STAFF MIN: 1<br>
+                            DEP REPORT TIME: 90<br>
+                            DEP RELEASE TIME: 15<br>
+                            ARRIVAL SERVICE: True<br>
+                            ARR STAFF REQ: 2<br>
+                            ARR STAFF MIN: 1<br>
+                            ARR REPORT TIME: 45<br>
+                            ARR RELEASE TIME: 15<br>
+                            TURNAROUND SERVICE: True<br>
+                            TURN STAFF REQ: 1<br>
+                            TURN STAFF MIN: 1<br>
+                            TURN REPORT TIME: 60<br>
+                            TURN RELEASE TIME: 15
+                        </td>
+                        <td>
+                            INCLUDE ALL STATIONS: False<br>
+                            DEPARTURE SERVICE: True<br>
+                            DEP STAFF REQ: 2<br>
+                            DEP STAFF MIN: 1<br>
+                            DEP REPORT TIME: 90<br>
+                            DEP RELEASE TIME: 15<br>
+                            ARRIVAL SERVICE: True<br>
+                            ARR STAFF REQ: 2<br>
+                            ARR STAFF MIN: 1<br>
+                            ARR REPORT TIME: 45<br>
+                            ARR RELEASE TIME: 15<br>
+                            TURNAROUND SERVICE: True<br>
+                            TURN STAFF REQ: 1<br>
+                            TURN STAFF MIN: 1<br>
+                            TURN REPORT TIME: 60<br>
+                            TURN RELEASE TIME: 15
+                        </td>
+                        <td class="text-info">Updated</td>
+                        <td>John Doe</td>
+                        <td>2025-05-01 10:30</td>
+                    </tr>
+
+                    <!-- New QH-GATE Row -->
+                    <tr>
+                        <td>2</td>
+                        <td>GATE</td>
+                        <td></td>
+                        <td>
+                            INCLUDE ALL STATIONS: False<br>
+                            DEPARTURE SERVICE: True<br>
+                            DEP STAFF REQ: 2<br>
+                            DEP STAFF MIN: 1<br>
+                            DEP REPORT TIME: 60<br>
+                            DEP RELEASE TIME: 0<br>
+                            ARRIVAL SERVICE: False
+                        </td>
+                        <td class="text-success">Created</td>
+                        <td>Cecilia Schumacher</td>
+                        <td>2025-05-06 08:47</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @push('scripts')
@@ -383,7 +464,7 @@
                         const $tableWrapper = $('#kt_table_airline_service').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     }
 

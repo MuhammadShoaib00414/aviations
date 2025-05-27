@@ -2425,67 +2425,7 @@ class FlightCommController extends Controller
 
     public function ssr_save(Request $request, FlightChatNotifier $notifier)
     {
-        $flight_id = $request->flight_id;
-        $ssrFields = $request->ssr_fields;
-        if (isset($ssrFields) && count($ssrFields) > 0) {
-            ChatSsr::where('flight_id', $flight_id)->delete();
-            $group = '';
-
-            $group .= '
-            <table class="table chat-table">
-                <thead>
-                    <tr>
-                        <th>SSR Name</th>
-                        <th>SSR Value</th>
-                    </tr>
-                </thead>
-                <tbody>';
-
-            foreach ($ssrFields as $key => $ssr) {
-                $data = [
-                    'flight_id' => $flight_id,
-                    'ssr_name' => $key,
-                    'ssr_value' => $ssr,
-                ];
-
-                if (!empty($ssr)) {
-                    $group .= '<tr>
-                        <td>' . $key . '</td>
-                        <td>' . $ssr . '</td>
-                    </tr>';
-                    ChatSsr::create($data);
-                }
-            }
-
-
-            $group .= '</tbody>
-            </table>';
-
-            $group = preg_replace('/\s+/', ' ', $group);
-            $group = trim($group);
-
-            $data = [
-                'flight_id' => $flight_id,
-                'sender_id' => Auth::id(),
-                'other' => "<div class='rounded'>$group</div>",
-                'message_from' => 'SSR',
-            ];
-
-            $chat = Chat::create($data);
-
-            if ($chat) {
-                $recipients = User::where('id', '!=', Auth::id())->pluck('id');
-                foreach ($recipients as $recipient_id) {
-                    ChatRecipient::create([
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $recipient_id,
-                    ]);
-                }
-            }
-        }
-
-        $notifier->notify($chat);
-
+        ssr_save($request ,$notifier );
         return response()->json(['status' => 'success']);
     }
 
@@ -2503,7 +2443,6 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)
     {
-
         $group = "";
         if (isset($request->records) && count($request->records) > 0) {
 
@@ -2589,6 +2528,7 @@ class FlightCommController extends Controller
 
     public function pts_save(Request $request, FlightChatNotifier $notifier)
     {
+
 
         $flight_id = $request->flight_id;
 

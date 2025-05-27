@@ -483,46 +483,46 @@ function drawVisualization() {
      * @return void
      */
     let debounceTimeout = null;
-let lastRange = { start: null, end: null };
-const RANGE_DIFF_THRESHOLD_MS = 60000; // 1 minute
+    let lastRange = { start: null, end: null };
+    const RANGE_DIFF_THRESHOLD_MS = 60000; // 1 minute
 
-google.visualization.events.addListener(timeline, "rangechanged", function (dates) {
-    if (debounceTimeout) clearTimeout(debounceTimeout);
+    google.visualization.events.addListener(timeline, "rangechanged", function (dates) {
+        if (debounceTimeout) clearTimeout(debounceTimeout);
 
-    debounceTimeout = setTimeout(() => {
-        const newStart = new Date(dates.start).getTime();
-        const newEnd = new Date(dates.end).getTime();
+        debounceTimeout = setTimeout(() => {
+            const newStart = new Date(dates.start).getTime();
+            const newEnd = new Date(dates.end).getTime();
 
-        const deltaStart = Math.abs(newStart - (lastRange.start || 0));
-        const deltaEnd = Math.abs(newEnd - (lastRange.end || 0));
+            const deltaStart = Math.abs(newStart - (lastRange.start || 0));
+            const deltaEnd = Math.abs(newEnd - (lastRange.end || 0));
 
-        // Skip update if change is minor
-        if (deltaStart < RANGE_DIFF_THRESHOLD_MS && deltaEnd < RANGE_DIFF_THRESHOLD_MS) {
-            return;
-        }
-
-        lastRange = { start: newStart, end: newEnd };
-
-        const airportSelected = $("a.quick-airports.btn-warning"),
-            airlineSelected = $(".quick-airlines.selected"),
-            airportIDs = airportSelected.map((i, el) => $(el).data("id")).get(),
-            airlineIDs = airlineSelected.map((i, el) => $(el).data("id")).get();
-
-        const requestData = {
-            type: "GET",
-            dataType: "JSON",
-            url: baseUrl + "/api/flight-watch/ajax-get-range",
-            data: {
-                airport_id: airportIDs,
-                airline_id: airlineIDs,
-                start_date: moment(dates.start).format("YYYY-MM-DD HH:mm:ss"),
-                end_date: moment(dates.end).format("YYYY-MM-DD HH:mm:ss")
+            // Skip update if change is minor
+            if (deltaStart < RANGE_DIFF_THRESHOLD_MS && deltaEnd < RANGE_DIFF_THRESHOLD_MS) {
+                return;
             }
-        };
 
-        fetchFlightWatchData(requestData);
-    }, 500); // 500ms delay for stable drag stop
-});
+            lastRange = { start: newStart, end: newEnd };
+
+            const airportSelected = $("a.quick-airports.btn-warning"),
+                airlineSelected = $(".quick-airlines.selected"),
+                airportIDs = airportSelected.map((i, el) => $(el).data("id")).get(),
+                airlineIDs = airlineSelected.map((i, el) => $(el).data("id")).get();
+
+            const requestData = {
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/api/flight-watch/ajax-get-range",
+                data: {
+                    airport_id: airportIDs,
+                    airline_id: airlineIDs,
+                    start_date: moment(dates.start).format("YYYY-MM-DD HH:mm:ss"),
+                    end_date: moment(dates.end).format("YYYY-MM-DD HH:mm:ss")
+                }
+            };
+
+            fetchFlightWatchData(requestData);
+        }, 500); // 500ms delay for stable drag stop
+    });
 
     updateTimeline();
     // Update Timeline Every

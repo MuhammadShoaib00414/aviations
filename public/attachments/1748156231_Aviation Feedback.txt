@@ -1,0 +1,9 @@
+in profile service me woh column show ho jo assign ho services employee ko
+edit par all services show ho
+
+all condition uppercase me training and office duty me
+jo service assign nahi hai our user us ko assign karna chah raha hai tu warning message show ho 
+
+same SLA assign kar raha hai har duty me is ko fix karna hai
+
+office duty ka styling khrab ho rahe hai is ko fix kare  

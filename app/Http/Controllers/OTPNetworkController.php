@@ -1237,8 +1237,8 @@ class OTPNetworkController extends Controller
 
         //        dd($differenceInMinutes);
 
-        //        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+//        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;

@@ -66,14 +66,14 @@
         @can('License List View')
             <div class="tab-pane fade show active " id="tablist" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <div class="row mt-2">
-                    @can('License List Create')
-                        <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                    <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                        @can('License List Create')
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                                 Add New Licenses & Approvals
                             </button>
-                        </div>
-                    @endcan
+                        @endcan
+                    </div>
                     <div class="col-sm-6 col-lg-9 mt-1 ">
                         <div class="d-flex justify-content-end exportBtns">
                             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -136,14 +136,14 @@
         {{-- Airline Index --}}
         <div class="tab-pane fade" id="tabairline" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                @can('License List Create')
-                    <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                <div class="add-butto col-sm-6  col-lg-3  text-md-start">
+                    @can('License List Create')
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                             Add New Licenses & Approvals
                         </button>
-                    </div>
-                @endcan
+                    @endcan
+                </div>
                 <div class="col-sm-6 col-lg-9 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"

@@ -1,3 +1,38 @@
+<style>
+    .csv-preview-container {
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        background: white;
+    }
+
+    #csvTable {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    #csvTable th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    #csvTable tr:hover td {
+        background-color: #f8f9fa !important;
+    }
+
+    #csvTable td {
+        border: 1px solid #ececec;
+        vertical-align: top;
+    }
+
+    .csv-info {
+        padding: 6px 12px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
+</style>
 <div class="row">
     @can('Equipment List Create')
         <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-8">
@@ -142,17 +177,20 @@
                                                 id="equipmentTypeDropdown">
                                                 <option value="">Select Equipment Type</option>
                                             </select>
-                                            <button type="button" class=" bg-transparent border-0 pe-0"
-                                                data-bs-toggle="modal" data-bs-target="#addEquipmentsNewType">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
+                                            @can('Equipment Type Create')
+                                                <button type="button" class=" bg-transparent border-0 pe-0"
+                                                    data-bs-toggle="modal" data-bs-target="#EquipmentAddEquipmentsNewType">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                        class="icon">
+                                                        <path
+                                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                            stroke-width="1.5"></path>
+                                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                                    </svg>
+                                                </button>
+                                            @endcan
+
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
@@ -645,17 +683,20 @@
                                                 id="editequipmentTypeDropdown">
                                                 <option value="">Select Equipment Type</option>
                                             </select>
-                                            <button type="button" class=" bg-transparent border-0 pe-0"
-                                                data-bs-toggle="modal" data-bs-target="#addEquipmentsNewType">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
+                                            @can('Equipment Type Create')
+                                                <button type="button" class=" bg-transparent border-0 pe-0"
+                                                    data-bs-toggle="modal" data-bs-target="#EquipmentAddEquipmentsNewType">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                        class="icon">
+                                                        <path
+                                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                            stroke-width="1.5"></path>
+                                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                                    </svg>
+                                                </button>
+                                            @endcan
+
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-4">
@@ -1110,8 +1151,52 @@
     </div>
 @endcan
 
+@can('Equipment Type Create')
+    <div class="modal fade" id="EquipmentAddEquipmentsNewType" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="EquipmentTypeModelTitle">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add Equipment Type
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="EquipmentEquipmentType">
+                    @csrf
 
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Equipment Type</label>
+                                <div class="input-group">
+                                    <input required="" name="name" type="text" autocomplete="off"
+                                        class="input rounded" value="" id="Ename">
+                                    <span class="text-danger" id="nameError"></span>
+                                </div>
+                            </div>
+                        </div>
 
+                    </div>
+                    <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
+
+                    <div class="modal-footer pt-0">
+
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+@endcan
 
 
 
@@ -1217,12 +1302,38 @@
     </div>
 </div>
 
+<div class="modal fade" id="EquipmentviewDocument" tabindex="-1" role="dialog"
+    aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    <span id="EquipViewerTitle"></span>
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-2">
+                <div class="row">
+                    <div class="col-sm-12 d-flex my-5" id="EquipViewerModalBody">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 {{-- Equipment Js Code Here --}}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const equipmentTypeDropdown = document.querySelector(
-        '#AddEquipmentsForm select[name="equipment_type"]');
+            '#AddEquipmentsForm select[name="equipment_type"]');
         const equipmentIdInput = document.querySelector('#AddEquipmentsForm input[name="equipment"]');
 
         equipmentTypeDropdown.addEventListener('change', function() {
@@ -1483,59 +1594,142 @@
             table.search(this.value).draw();
         });
 
+        $('#EquipmentAddEquipmentsNewType').on('hidden.bs.modal', function() {
+            $('#EquipmentEquipmentType')[0].reset();
+        })
+
+        // Equipment Add Equipment Type Work Here
+        $("#EquipmentEquipmentType").on("submit", function(e) {
+            e.preventDefault();
+
+            const formData = $(this).serialize();
+            const url = "/equipment-types";
+            const method = "POST";
+
+            $("#EquipmentEquipmentType button[type='submit']").prop("disabled", true);
+
+            $.ajax({
+                url: url,
+                type: method,
+                data: formData,
+                success: function(response) {
+                    $('#flash-message-container').html(response.flasher);
+
+                    $('#EquipmentAddEquipmentsNewType').modal('hide');
+                    $("#EquipmentEquipmentType")[0].reset();
+                    $("#EquipmentEquipmentType button[type='submit']").prop("disabled",
+                        false);
+                    $('#equipmentTypeTable').DataTable().ajax.reload(null,
+                        false);
+                    refreshEquipmentTypeDropdown()
+                },
+                error: function(xhr) {
+                    $("#EquipmentEquipmentType button[type='submit']").prop("disabled",
+                        false);
+
+                    if (xhr.status === 422) {
+                        const errors = xhr.responseJSON.errors;
+
+
+                        if (errors && errors.name) {
+                            $('#flash-message-container').html(xhr.responseJSON
+                                .flasher); // Show flasher message
+                            $("#nameError").text(errors.name[0]);
+                        }
+                    } else {
+                        $('#flash-message-container').html(
+                            '<div class="alert alert-danger">Something went wrong!</div>'
+                        );
+                    }
+                }
+            });
+        });
+
     });
 
-    function ApplyEmployeeSelect2WithAirportCode(element, dropDownParent, placeholder) {
 
-        $(element).select2({
-            dropdownParent: $(dropDownParent),
-            placeholder: placeholder,
-            allowClear: true,
-            dropdownAutoWidth: true,
-            templateResult: formatOption, // Customize option appearance
-            templateSelection: formatSelection // Customize selected item
-        });
-
-        function formatOption(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const name = $(option.element).data('name');
-
-
-            return $(
-                `<div style="display: grid; grid-template-columns: 30px 5px 200px 5px 2fr; gap: 4px;">
-                    <span>${iata}</span>
-                    <span>|</span>
-                    <span>${name}</span>
-
-                </div>`
-            );
-        }
-        // Format the selected option
-        function formatSelection(option) {
-            if (!option.id) return option.text; // For placeholder
-            const iata = $(option.element).data('iata');
-            const name = $(option.element).data('name');
-
-
-            return `${iata} | ${name}`;
-        }
-    }
-
-
-    function applySelect2WithEllipsis(selector, parentSelector = null, charLimit = 15) {
-        $(selector).select2({
-            dropdownParent: parentSelector ? $(parentSelector) : null,
-            templateSelection: function(data) {
-                if (!data.id) return data.text;
-
-                let text = data.text;
-                return text.length > charLimit ? text.substring(0, charLimit) + "..." : text;
-            }
-        });
-    }
 
     $(document).ready(function() {
+
+
+
+
+        function applySelect2WithEllipsis(selector, parentSelector = null, charLimit = 15) {
+            $(selector).select2({
+                dropdownParent: parentSelector ? $(parentSelector) : null,
+                templateSelection: function(data) {
+                    if (!data.id) return data.text;
+
+                    let text = data.text;
+                    return text.length > charLimit ? text.substring(0, charLimit) + "..." : text;
+                }
+            });
+        }
+
+
+
+
+
+
+
+        $('#addNewEquipment').on('shown.bs.modal', function() {
+            ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="authorised_by"]',
+                "#addNewEquipment", "Select Staff");
+            ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="order_by"]',
+                "#addNewEquipment", "Select Staff");
+            ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="receive_by"]',
+                "#addNewEquipment", "Select Staff");
+            $('.AddAssetLifeSpan').select2({
+                dropdownParent: $('#addNewEquipment'),
+
+            });
+        });
+
+        $('#AddAllocateEquipmentStaff').on('show.bs.modal', function() {
+            $('.AddEquipAssignLocation').select2({
+                dropdownParent: $('#AddAllocateEquipmentStaff'),
+
+            });
+        })
+
+
+        // Edit Equipment Form Select 2
+
+        ApplyEmployeeSelect2WithAirportCode('.EditAuthSelect', "#EditEquipment", "Select Staff");
+        ApplyEmployeeSelect2WithAirportCode('.EditOrderSelect', "#EditEquipment", "Select Staff");
+        ApplyEmployeeSelect2WithAirportCode('.EditReceiveSelect', "#EditEquipment", "Select Staff");
+
+
+        $("#flexRadioDefault4").on("change", function() {
+            if ($(this).is(":checked")) {
+                $(".nextButton").removeClass("disabled").removeAttr("disabled");
+                $(".euipsbmbtn").addClass("disabled").attr("disabled", "true");
+
+            }
+        });
+
+        $("#flexRadioDefault3").on("change", function() {
+            if ($(this).is(":checked")) {
+                $(".nextButton").addClass("disabled").attr("disabled", "true");
+                $(".euipsbmbtn").removeClass("disabled").removeAttr("disabled");
+
+            }
+        });
+
+
+
+
+
+        $('.EditAssetLifeSpan').select2({
+            dropdownParent: $('#EditEquipment'),
+
+        });
+
+
+        $('.EditEquipAssignLocation').select2({
+            dropdownParent: $('#EditAllocateEquipmentStaff'),
+
+        });
 
         // $('#departmentid').select2({
         //     dropdownParent: $('#AddAllocateEquipmentStaff'),
@@ -2200,6 +2394,10 @@
         // Edit Equipment Data Fetch Here
 
         $('#EquipnmentTable').on('click', '.editequipment', function() {
+
+            sessionStorage.removeItem('EditEquipmentData');
+            sessionStorage.removeItem('EditAssignEquipmentData');
+
             const equipmentid = $(this).data('id');
 
             $.get(`/equipment/${equipmentid}/edit`, function(data) {
@@ -2244,6 +2442,16 @@
                         .asset_life_span)
                     .trigger(
                         'change');
+
+                if (data.equipment_status == 'In Stock') {
+                    $('.EditAllocateRadioBtn[value="0"]').prop('checked', true)
+                    $("#EditEquipmentNextBtn").addClass("disabled").attr("disabled", "true");
+                    $(".EditEquipSaveBtn").removeClass("disabled").removeAttr("disabled");
+                } else if (data.equipment_status == 'In Use') {
+                    $('.EditAllocateRadioBtn[value="1"]').prop('checked', true)
+                    $("#EditEquipmentNextBtn").removeClass("disabled").removeAttr("disabled");
+                    $(".EditEquipSaveBtn").addClass("disabled").attr("disabled", "true");
+                }
 
 
 
@@ -2367,9 +2575,10 @@
                             $('#EditEquipmentAssign input[name="assign_staff"]').prop(
                                 'checked', true)
                         }
+                        console.log("D:", response
+                            .employee_id)
 
-                        $('#EditEquipmentAssign .AddEquipAssignEmpId').val(response
-                                .employee_id)
+                        $('#EditAssemployeeid').val(JSON.parse(response.employee_id))
                             .trigger('change');
                         $('#EditEquipmentAssign input[name="assignment_date"]').val(
                             response
@@ -2406,8 +2615,9 @@
             if (savedData) {
                 try {
                     let equipData = JSON.parse(savedData);
+                    $('#EditEquipmentsForm #Equipment_ID').val(equipData.Equipment_ID);
                     $('#EditEquipmentsForm select[name="equipment_type"]').val(equipData
-                    .equipment_type);
+                        .equipment_type);
                     $('#EditEquipmentsForm input[name="equipment"]').val(equipData.equipment);
                     $('#EditEquipmentsForm input[name="Equipment_name"]').val(equipData.Equipment_name);
                     $('#EditEquipmentsForm input[name="Company_name"]').val(equipData.Company_name);
@@ -2457,75 +2667,131 @@
 
         });
 
+
+        // Edit Assignment Form Request Work Here
+
+        $("#EditEquipmentAssign").submit(function(event) {
+            event.preventDefault();
+            var form = $("#EditEquipmentAssign")[0];
+            var formData = new FormData(form)
+            let EquipmentData = JSON.parse(sessionStorage.getItem('EditEquipmentData'))
+            formData.append('EquipmentData', JSON.stringify(EquipmentData));
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'))
+
+            $('#EditEquipmentAssign button[type="submit"]').prop("disabled", true)
+            $.ajax({
+                url: '/update-equipment-assign',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(data) {
+                    $('#EditEquipmentAssign button[type="submit"]').prop("disabled", false)
+                    $('#flash-message-container').html(data.flasher);
+                    $("#EditAllocateEquipmentStaff").modal('hide');
+                    $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+                    $("#EditEquipmentAssign")[0].reset();
+
+                },
+                error: function(xhr) {
+                    let errorMessage = 'Failed to save the equipment.';
+
+                    if (xhr.responseJSON) {
+                        const serverMessage = xhr.responseJSON.message || '';
+                        const errors = xhr.responseJSON.errors;
+
+                        if (serverMessage) {
+                            errorMessage = serverMessage;
+                        }
+
+                        if (errors) {
+                            errorMessage += '\n' + Object.values(errors).map(err => err[0])
+                                .join('\n');
+                        }
+
+                        if (xhr.responseJSON.flasher) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    }
+                    $('#EditEquipmentAssign button[type="submit"]').prop("disabled", false)
+                },
+            });
+        });
+
+
+        // Edit Equipment Form Work Here
+
+        $("#EditEquipmentsForm").submit(function(event) {
+            event.preventDefault();
+
+            const form = $("#EditEquipmentsForm")[0];
+            const formData = new FormData(form);
+
+            const equipmentid = $('#EditEquipmentsForm #Equipment_ID').val();
+            const url = `/new-equipment/${equipmentid}`;
+            const method = 'POST';
+            formData.append('_method', 'PUT');
+
+
+            $("#EditEquipmentsForm button[type='submit']").prop("disabled", true);
+
+            $.ajax({
+                url: url,
+                type: method,
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    $('#flash-message-container').html(response.flasher);
+                    if (response.success) {
+                        $('#EditEquipment').modal('hide');
+
+
+                    } else {
+                        // $('#addNewEquipment').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                    }
+
+                    // $('#addNewComment').modal('hide');
+                    $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+
+                    $("#EditEquipmentsForm button[type='submit']").prop("disabled", false);
+                },
+
+                error: function(xhr) {
+                    if (xhr.status === 422) {
+                        const errors = xhr.responseJSON.errors;
+                        if (xhr.responseJSON.flasher) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                        if (errors.equipment) {
+                            $('#equipmentError').text(errors.equipment[0]);
+                        }
+                    } else {
+                        if (xhr.responseJSON.flasher) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    }
+                    $("#EditEquipmentsForm button[type='submit']").prop("disabled", false);
+                },
+
+            });
+        });
+
+
     });
 
-
-
-
-    $(document).ready(function() {
-
-        // Add Equipment Form Select 2
-
-        ApplyEmployeeSelect2WithAirportCode('.AddAuthSelect', "#addNewEquipment", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode('.AddOrderSelect', "#addNewEquipment", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode('.AuthReceiveSelect', "#addNewEquipment", "Select Staff");
-
-        // Edit Equipment Form Select 2
-
-        ApplyEmployeeSelect2WithAirportCode('.EditAuthSelect', "#EditEquipment", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode('.EditOrderSelect', "#EditEquipment", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode('.EditReceiveSelect', "#EditEquipment", "Select Staff");
-    });
-
-    $(document).ready(function() {
-
-        $("#flexRadioDefault4").on("change", function() {
-            if ($(this).is(":checked")) {
-                $(".nextButton").removeClass("disabled").removeAttr("disabled");
-                $(".euipsbmbtn").addClass("disabled").attr("disabled", "true");
-
-            }
-        });
-
-        $("#flexRadioDefault3").on("change", function() {
-            if ($(this).is(":checked")) {
-                $(".nextButton").addClass("disabled").attr("disabled", "true");
-                $(".euipsbmbtn").removeClass("disabled").removeAttr("disabled");
-
-            }
-        });
-
-
-
-        $('.AddAssetLifeSpan').select2({
-            dropdownParent: $('#addNewEquipment'),
-
-        });
-
-        $('.EditAssetLifeSpan').select2({
-            dropdownParent: $('#EditEquipment'),
-
-        });
-
-        $('.AddEquipAssignLocation').select2({
-            dropdownParent: $('#AddAllocateEquipmentStaff'),
-
-        });
-
-        $('.EditEquipAssignLocation').select2({
-            dropdownParent: $('#EditAllocateEquipmentStaff'),
-
-        });
-
-    });
 
     $('#EquipnmentTable').on('click', '.deleteEquipnment', function() {
-        const equipmentId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
+        const equipmentId = $(this).data('id');
         if (confirm("Are you sure you want to delete this?")) {
 
             $.ajax({
                 url: `/equipment/${equipmentId}`, // Your API endpoint for deleting assets
                 type: 'DELETE',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                },
                 success: function(response) {
                     // alert(response.message); // Show success message
                     $('#flash-message-container').html(response.flasher);
@@ -2586,6 +2852,7 @@
     $('#uploadEquipmentAccDocumentForm').on('submit', function(event) {
         event.preventDefault();
         const formData = new FormData($('#uploadEquipmentAccDocumentForm')[0]);
+        formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
 
         $.ajax({
             url: '/upload-equipment-acc-document',
@@ -2663,6 +2930,7 @@
 
     $('#EQuploadDocumentButton').on('click', function() {
         const formData = new FormData($('#uploadDocumentFormEQ')[0]);
+        formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
 
         $.ajax({
             url: '/upload-equipment-document',
@@ -2682,6 +2950,8 @@
                 alert('Error uploading the document.');
             },
         });
+
+
     });
 
 
@@ -2695,7 +2965,7 @@
 
     $('#saveDocumentEQ').on('click', function() {
         const formData = new FormData($('#editDocumentFormEQ')[0]);
-
+        formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
         $.ajax({
             url: '/equipment.edit-document',
             type: 'POST',
@@ -2715,18 +2985,124 @@
             },
         });
     });
-    $(document).ready(function() {
-        let isTableInitialized = false;
-        $('a[href="#Equipments"]').on('shown.bs.tab', function() {
-            if (!isTableInitialized) {
-                isTableInitialized = true;
-                if ($.fn.DataTable.isDataTable('#EquipnmentTable')) {
-                    $('#EquipnmentTable').DataTable().destroy();
+
+
+    // Equipment View Modal Work Here
+    $(document).on('click', '.EquipviewDocumentBtn', function() {
+        let FileName = $(this).data("url");
+        let Name = $(this).data("name");
+        $("#EquipmentviewDocument #EquipViewerTitle").text(Name);
+        let ext = FileName.split('.').pop().toLowerCase();
+        let html = "";
+        let fileUrl = FileName ? `{{ asset('attachments/${FileName}') }}` : null;
+
+        if (ext == "pdf") {
+            html = `<object class="pdfViewer" data="" type="application/pdf"
+                 style="width: 100%; height: 550px;">
+              </object>`;
+            $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
+            $('.pdfViewer').attr('data', fileUrl);
+
+        } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif" || ext == "webp") {
+            html =
+                `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
+            $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
+
+        } else if (ext == "txt") {
+            html =
+                `<div class="txt-preview-container" style="width: 100%; height: 550px; overflow: auto; white-space: pre-wrap; padding: 10px; background: #f8f9fa; border: 1px solid #ddd;"></div>`;
+            $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
+
+            $.ajax({
+                url: fileUrl,
+                dataType: "text",
+                success: function(data) {
+                    $(".txt-preview-container").text(data);
+                },
+                error: function() {
+                    $(".txt-preview-container").text(
+                        "Error: File could not be loaded.");
                 }
-                getEquipmentDetails();
-            }
-        });
+            });
+
+        } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
+            ext == "pptx") {
+            html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
+                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+            $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
+
+        } else if (ext == "csv") {
+            html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
+              <table class="table table-striped table-hover table-bordered" id="csvTable">
+                  <thead class="thead-dark"></thead>
+                  <tbody></tbody>
+              </table>
+              <div class="csv-info mt-2 text-muted small"></div>
+            </div>`;
+            $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
+
+            $.ajax({
+                url: fileUrl,
+                dataType: "text",
+                success: function(data) {
+                    let lines = data.split('\n').filter(line => line.trim() !== '');
+                    let tableHead = '';
+                    let tableBody = '';
+                    let rowCount = 0;
+                    let colCount = 0;
+
+                    if (lines.length > 0) {
+                        // Process headers
+                        let headers = lines[0].split(',');
+                        colCount = headers.length;
+                        tableHead += '<tr>';
+                        headers.forEach(header => {
+                            tableHead +=
+                                `<th style="position: sticky; top: 0; background: #7DD7FF; color: white; min-width: 120px;">${header.trim()}</th>`;
+                        });
+                        tableHead += '</tr>';
+
+                        // Process rows
+                        for (let i = 1; i < lines.length; i++) {
+                            let cells = lines[i].split(',');
+                            if (cells.length === colCount) { // Only add complete rows
+                                rowCount++;
+                                tableBody += '<tr>';
+                                cells.forEach(cell => {
+                                    tableBody +=
+                                        `<td style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;" title="${cell.trim()}">${cell.trim()}</td>`;
+                                });
+                                tableBody += '</tr>';
+                            }
+                        }
+                    }
+
+                    $("#csvTable thead").html(tableHead);
+                    $("#csvTable tbody").html(tableBody);
+                    $(".csv-info").html(
+                        `Showing ${rowCount} rows × ${colCount} columns`);
+
+                    // Apply additional styling after table is loaded
+                    $("#csvTable").css('width', '100%');
+                    $("#csvTable td, #csvTable th").css('padding', '8px 12px');
+                    $("#csvTable").addClass('table-sm'); // For more compact view
+                },
+                error: function() {
+                    $("#csvTable").html(
+                        '<tr><td colspan="10" class="text-center text-danger">Error loading CSV file</td></tr>'
+                    );
+                }
+            });
+        } else {
+            html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
+                  <h4>Preview not available for .${ext} files</h4>
+                </div>`;
+            $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
+        }
+
+        $("#EquipmentviewDocument").modal("show");
     });
+
 
     function getEquipmentDetails() {
         if ($.fn.DataTable.isDataTable('#EquipnmentTable')) {
@@ -2844,7 +3220,7 @@
                         if (row.employee && data && data !== 'N/A') {
                             return `
                                       <div class="btn-group btn-group-sm" role="group">
-                                          <button class="blueBtn w-70px viewDocument" data-url="${data}">View</button>
+                                          <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument" data-name="${row.equipment_name}" data-url="${data}">View</button>
                                           <button class="editBtn w-70px EditEQAccuploadDocumentBtn " data-id="${row.id}">Edit</button>
                                           <button class="deleteBtn w-70px DeleteEQAccuploadDocumentBtn" data-id="${row.id}">Delete</button>
                                       </div>`;
@@ -2877,7 +3253,7 @@
                         if (row.employee && data && data !== 'N/A') {
                             return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="blueBtn w-70px viewDocument rounded-start" data-url="${data}">View</button>
+                              <button class="blueBtn w-70px EquipviewDocumentBtn viewDocument rounded-start" data-name="${row.equipment_name}" data-url="${data}">View</button>
                               <button class="editBtn w-70px editDocumentEq" data-id="${row.id}">Edit</button>
                               <button class="deleteBtn w-70px deleteDocumentEQ rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
