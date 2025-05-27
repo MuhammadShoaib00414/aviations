@@ -189,9 +189,7 @@ class DashboardController extends Controller
                 $subQuery->selectRaw(1)
                     ->from('airline_otp_settings')
                     ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
-                    ->where(function ($inner) {
-                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))");
-                    })
+                    ->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
@@ -295,9 +293,7 @@ class DashboardController extends Controller
                 $subQuery->selectRaw(1)
                     ->from('airline_otp_settings')
                     ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
-                    ->where(function ($inner) {
-                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))");
-                    })
+                    ->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
@@ -307,8 +303,6 @@ class DashboardController extends Controller
                     });
             })
             ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
-
-
         // For each flight, OTP By Station
         foreach ($flightData as $flight) {
 
@@ -407,8 +401,7 @@ class DashboardController extends Controller
                     ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
                     ->where(function ($inner) {
                         $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
-                    ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
-;
+                            ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");;
                     })
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)

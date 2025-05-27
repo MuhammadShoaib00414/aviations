@@ -5,6 +5,7 @@ namespace App\Models\HRM;
 use App\Models\Position;
 use App\Models\HRM\Leave;
 use App\Models\Department;
+use App\Models\StaffAirport;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -86,13 +87,13 @@ class Employee extends Model
     // }
 
     public function subordinates()
-{
-    return $this->hasMany(Employee::class, 'designation_id')
-        ->whereHas('designation', function ($query) {
-            $query->where('parent_id', $this->designation_id);
-        })
-        ->where('airport_id', $this->airport_id); // Automatically filter by the same airport
-}
+    {
+        return $this->hasMany(Employee::class, 'designation_id')
+            ->whereHas('designation', function ($query) {
+                $query->where('parent_id', $this->designation_id);
+            })
+            ->where('airport_id', $this->airport_id); // Automatically filter by the same airport
+    }
     public function designationhierarchy()
     {
         return $this->belongsTo(Position::class, 'designation_id');
@@ -102,7 +103,10 @@ class Employee extends Model
         return $this->belongsTo(Department::class, 'department_id');
     }
 
-
+    public function staffAirports()
+    {
+        return $this->hasMany(StaffAirport::class, 'employee_id');
+    }
 
     public function reportingPosition()
     {
@@ -113,7 +117,7 @@ class Employee extends Model
     {
         return $this->hasMany(StaffAirlineSla::class, 'staff_id');
     }
-    
+
     public function documents()
     {
         return $this->hasMany('App\Models\EmployeeDocument', 'employee_id', 'employee_id')->get();
