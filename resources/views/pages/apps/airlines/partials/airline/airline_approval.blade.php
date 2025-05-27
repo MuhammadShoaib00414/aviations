@@ -69,7 +69,7 @@
                     <input type="hidden" id="attachlicense_id">
                     <input type="hidden" id="airline_id" value="{{ $id }}">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex">
                             <label class=" w-175px">Service</label>
                             <div class="input-group">
                                 <select class="input rounded" id="serviceList">
@@ -77,7 +77,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-175px">Licenses</label>
                             <div class="input-group">
                                 <select class="input rounded" id="licenseName" name="licenseName[]" multiple="multiple">
@@ -90,7 +90,7 @@
                 </form>
 
             </div>
-            <div class="modal-footer pt-0">
+            <div class="modal-footer py-4">
 
                 <button
                     type="button"class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
