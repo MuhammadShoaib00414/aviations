@@ -21,9 +21,9 @@
         <div class="my-3 d-flex justify-content-end align-items-center">
             <div class="w-115px symbol symbol-120px symbol-lg-130px flex-column">
                 @if ($imagePath)
-                    <img class="logo-img w-100 h-100 uploadBtn" src="{{ $imagePath }}">
+                    <img class="logo-img w-100 h-100 uploadBtns" src="{{ $imagePath }}">
                 @else
-                    <img class="logo-img w-100 h-100 uploadBtn" src="/path/to/default-image.png" alt="Default Image">
+                    <img class="logo-img w-100 h-100 uploadBtns" src="/path/to/default-image.png" alt="Default Image">
                 @endif
 
                 <input type="file" name="profile" id="secondFileInput" style="display: none;" />
@@ -45,11 +45,11 @@
                     <input type="hidden" name="airline_id" value="{{ $airline_id }}">
                     @if (isset($records) && count($records) > 0)
                         @foreach ($records as $record)
-                            <div class="row mt-2">
+                            <div class="row mt-4">
                                 <div class="col-9 p-0">
                                     <div class="input-group">
                                         <input type="text" name="fhr_fields[]" autocomplete="off"
-                                            class="input rounded" value="{{ $record->field_name }}">
+                                            class="input rounded h-25px" value="{{ $record->field_name }}">
                                     </div>
                                 </div>
                                 <div class="col-3 ps-0">
@@ -77,11 +77,11 @@
                         @endforeach
                     @else
                         @foreach ($fhr_fields as $record)
-                            <div class="row mt-2">
+                            <div class="row mt-4">
                                 <div class="col-9 p-0">
                                     <div class="input-group">
                                         <input type="text" name="fhr_fields[]" autocomplete="off"
-                                            class="input rounded" value="{{ $record }}">
+                                            class="input rounded h-25px" value="{{ $record }}">
                                     </div>
                                 </div>
                                 <div class="col-3 ps-0">

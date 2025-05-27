@@ -94,24 +94,24 @@
                                 <input type="text" class="rounded input" id="nameInput">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px" for="iataInput">IATA</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="iataInput" maxlength="3"
                                     pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px" for="icaoInput">ICAO</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="icaoInput" maxlength="4"
                                     pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-150px">Default Configuration</label>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-150px" for="fInput">F</label>
                             <div class="input-group">
                                 <input type="number" class="rounded input w-85px me-2" id="fInput">
@@ -130,7 +130,7 @@
                                 <input type="number" class="rounded input w-85px" id="yInput" value="120">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">FCM Requirements</label>
                             <div class="input-group d-flex">
                                 <input type="number" class="rounded w-150px input" id="fcmMinInput"
@@ -140,7 +140,7 @@
                             </div>
                         </div>
                         <input type="hidden" id="editAircraftTypeId">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">CCM Requirements</label>
                             <div class="input-group d-flex">
                                 <input type="number" class="rounded w-150px input" id="ccmMinInput"
