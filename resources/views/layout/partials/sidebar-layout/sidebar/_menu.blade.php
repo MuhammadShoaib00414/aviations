@@ -105,7 +105,7 @@
                 }
                 @endphp
             @php
-                $module = \App\Models\Module::where('name','Aircraft')->with(['childModules.permission'])->first();
+                $module = \App\Models\Module::where('name','Aircraft Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();
                 $hasPermission = $user->hasPermissionTo($module->name) ||
                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1832,15 +1832,14 @@ target="_blank">
 <span class="menu-title">HRM Setting</span>
 </a>
 </div> --}}
-@can('Flight Comms')
-    @can('Flight Tracker')
-        <div class="menu-item pt-1 pe-1 pt-5">
-            <div class="menu-content border-bottom border-light">
-                <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
-            </div>
+@canany(['Flight Comms', 'Flight Tracker', 'Flight Watch', 'Turnaround Watch', 'Staff Watch', 'My Duties'])
+    <div class="menu-item pt-1 pe-1 pt-5">
+        <div class="menu-content border-bottom border-light">
+            <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
         </div>
-    @endcan
-@endcan
+    </div>
+@endcanany    
+
 
 @php
     $module = \App\Models\Module::where('name','Flight Comms')->with(['childModules.permission'])->first();

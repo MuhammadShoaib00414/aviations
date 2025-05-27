@@ -370,17 +370,7 @@ class DashboardController extends Controller
             ->keyBy('id');
 
         $handlingAirportIds = $handlingAirports->keys()->toArray();
-        $airportData = $handlingAirports->mapWithKeys(fn($airport) => [
-            $airport->id => [
-                'airport_iata' => $airport->iata_code,
-                'on_time' => 0,
-                'within_15_mins' => 0,
-                'within_30_mins' => 0,
-                'within_60_min' => 0,
-                'above_60_mins' => 0,
-                'total_flights' => 0,
-            ]
-        ])->toArray();
+
 
         // Fetch active flights within the date range
         // $flightData = Flight::where('status', 'Active')
@@ -419,6 +409,8 @@ class DashboardController extends Controller
                     });
             })
             ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+
+
         //        //OTP By Airline - Arrival
         $arrivalAirlineData = [];
 
@@ -434,12 +426,21 @@ class DashboardController extends Controller
                     'within_30_min' => 0,
                     'within_60_min' => 0,
                     'above_60_min' => 0,
+                    'other' => 0,
                 ];
             }
 
             if (in_array($arrivalAirportId, $handlingAirportIds)) {
                 $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                 $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
+
+                if (!$actualTime || !$scheduledTime) {
+                    $arrivalAirlineData[$airlineId]['other']++;
+                    $arrivalAirlineData[$airlineId]['total_flights']++;
+                    continue;
+                }
+
+
                 $this->calculateAirlineTimeCategories(
                     $actualTime,
                     $scheduledTime,
@@ -470,12 +471,21 @@ class DashboardController extends Controller
                     'within_30_min' => 0,
                     'within_60_min' => 0,
                     'above_60_min' => 0,
+                    'other' => 0,
+
                 ];
             }
 
             if (in_array($departureAirportId, $handlingAirportIds)) {
                 $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                 $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
+
+                if (!$actualTime || !$scheduledTime) {
+                    $departureAirlineData[$airlineId]['other']++;
+                    $departureAirlineData[$airlineId]['total_flights']++;
+                    continue;
+                }
+
 
                 if ($actualTime && $scheduledTime) {
 
@@ -493,6 +503,7 @@ class DashboardController extends Controller
                 }
             }
         }
+
 
 
 
@@ -524,7 +535,8 @@ class DashboardController extends Controller
             ->sortByDesc('total_flights')
             ->toArray();
 
-        //        dd($arrivalAirlineData, $departureAirlineData);
+
+//                dd($arrivalAirlineData, $departureAirlineData);
 
 
 
@@ -592,8 +604,8 @@ class DashboardController extends Controller
 
         //        dd($differenceInMinutes);
 
-        //        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+//        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;
@@ -616,8 +628,8 @@ class DashboardController extends Controller
 
         //        dd($differenceInMinutes);
 
-        //        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+//        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;

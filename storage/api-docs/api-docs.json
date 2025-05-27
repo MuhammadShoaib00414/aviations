@@ -601,6 +601,143 @@
                 ]
             }
         },
+        "/api/v1/flight-comm/ssr-option-get": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Fetch SSR options from Airline Settings",
+                "description": "Fetch SSR options from Airline Settings",
+                "operationId": "getSSROptions",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "2380"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Flight Details Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Flight Details Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/ssr-send": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "SSR send in Chat",
+                "description": "SSR send in Chat",
+                "operationId": "submitSSR",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "flight_id",
+                                    "ssr_fields"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "integer",
+                                        "example": 58213
+                                    },
+                                    "ssr_fields": {
+                                        "description": "Key-value pairs of SSR codes and their values",
+                                        "type": "object",
+                                        "example": {
+                                            "AVIH": "gh",
+                                            "BBSL": "sh"
+                                        },
+                                        "additionalProperties": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "SSR Submitted Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Flight Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/flight-comm/arr-send": {
             "post": {
                 "tags": [
@@ -1389,39 +1526,37 @@
                                         "description": "Start date of the broadcast range",
                                         "type": "string",
                                         "format": "date",
-                                        "example": "2025-05-20"
+                                        "example": "24-May-2025"
                                     },
                                     "to": {
                                         "description": "End date of the broadcast range",
                                         "type": "string",
                                         "format": "date",
-                                        "example": "2025-05-23"
+                                        "example": "31-May-2025"
                                     },
                                     "airline": {
                                         "description": "Selected airline ID",
                                         "type": "integer",
                                         "example": 49
                                     },
-                                    "flight_no": {
-                                        "description": "Multiple selected flight IDs",
-                                        "type": "array",
-                                        "items": {
-                                            "type": "integer"
-                                        },
-                                        "example": [
-                                            22,
-                                            31
-                                        ]
-                                    },
                                     "airport": {
-                                        "description": "Multiple selected airport IDs",
                                         "type": "array",
                                         "items": {
                                             "type": "integer"
                                         },
                                         "example": [
                                             337,
-                                            343
+                                            339
+                                        ]
+                                    },
+                                    "flight_no": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            22,
+                                            23
                                         ]
                                     },
                                     "type": {

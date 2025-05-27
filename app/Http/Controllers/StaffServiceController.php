@@ -199,7 +199,12 @@ class StaffServiceController extends Controller
         $grouped = $staffAirports->groupBy('airline_id');
         if ($direction == 'airline') {
             foreach ($grouped as $airlineId => $airportGroup) {
-                $airline = $airportGroup->first()->airline;
+                $firstEntry = $airportGroup->first();
+                if (!$firstEntry || !$firstEntry->airline) {
+                    continue; // skip this group if no airline
+                }
+
+                $airline = $firstEntry->airline;
                 $validRows = [];
 
                 foreach ($airportGroup as $entry) {
@@ -220,20 +225,20 @@ class StaffServiceController extends Controller
                         // Check if this service is defined in the master SLA table
                         $isValidInSla = $allSlas->contains(function ($sla) use ($airline, $airport, $service) {
                             return $sla->airline_id == $airline->id &&
-                                   $sla->airport_id == $airport->id &&
-                                   $sla->service_id == $service->id;
+                                $sla->airport_id == $airport->id &&
+                                $sla->service_id == $service->id;
                         });
-                    
+
                         // Check if staff is assigned this valid SLA
                         $assigned = $isValidInSla && $staffSlas->contains(function ($sla) use ($airline, $airport, $service) {
                             return $sla->airline_id == $airline->id &&
-                                   $sla->airport_id == $airport->id &&
-                                   $sla->service_id == $service->id;
+                                $sla->airport_id == $airport->id &&
+                                $sla->service_id == $service->id;
                         });
-                    
+
                         $row['service_' . $service->id] = $assigned;
                         $row['editable_' . $service->id] = $isValidInSla;
-                    
+
                         // // 🔍 Debug logging
                         // \Log::debug('SLA Check', [
                         //     'airline_id' => $airline->id,
@@ -260,7 +265,12 @@ class StaffServiceController extends Controller
             }
         } else {
             foreach ($grouped as $airlineId => $airportGroup) {
-                $airline = $airportGroup->first()->airline;
+                $firstEntry = $airportGroup->first();
+                if (!$firstEntry || !$firstEntry->airline) {
+                    continue;
+                }
+
+                $airline = $firstEntry->airline;
                 $validRows = [];
 
                 foreach ($airportGroup as $entry) {
@@ -305,6 +315,15 @@ class StaffServiceController extends Controller
         if ($editMode == 'true') {
             $tableHtml = view('pages.apps.hr-module.staff-list.partials.table.staff_services_edit', compact('services', 'records'))->render();
         } else {
+            // Filter out services not used in any record
+            $services = $services->filter(function ($service) use ($records) {
+                foreach ($records as $row) {
+                    if (!empty($row['service_' . $service->id])) {
+                        return true; // keep this service
+                    }
+                }
+                return false; // remove unused service
+            })->values(); // reindex
             $tableHtml = view('pages.apps.hr-module.staff-list.partials.table.staff_service', compact('services', 'records'))->render();
         }
         return response()->json(['html' => $tableHtml]);

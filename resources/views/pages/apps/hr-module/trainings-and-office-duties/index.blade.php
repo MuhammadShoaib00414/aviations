@@ -21,6 +21,9 @@
             #queryTable_wrapper .dataTables_length {
                 padding-right: 1.25rem !important
             }
+            .text-success {
+    color: green !important;
+}
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -59,6 +62,11 @@
                         role="tab">Condition</a>
                 </li>
             @endcan
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#logTab" aria-selected="false" tabindex="-1"
+                        role="tab">LOG</a>
+                </li>
         </ul>
 
         <div class="tab-content">
@@ -281,6 +289,9 @@
 
                 </div>
             @endcan
+               <div class="tab-pane fade" id="logTab">
+                    @include('pages.apps.hr-module.trainings-and-office-duties.log')
+                </div>
         </div>
     </div>
 

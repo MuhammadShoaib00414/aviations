@@ -19,7 +19,6 @@ class AirlineOtpSetting extends Model
     ];
     
     protected $casts = [
-        'airport_id' => 'array',
         'otp_data' => 'boolean',
         'call_sign_operator' => 'boolean',
     ];
