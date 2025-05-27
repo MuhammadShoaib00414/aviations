@@ -3097,7 +3097,7 @@ class StaffController extends Controller
 
         return response()->json(['data' => $mappedData]);
     }
-    
+
     public function updateReadDate($id)
     {
         // Find the ReadAndSign record by ID
@@ -3176,7 +3176,7 @@ class StaffController extends Controller
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
         //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id',$userDetail->airport_id)->select(
+        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
             'id',
             'user_id',
             'name',
@@ -3480,17 +3480,27 @@ class StaffController extends Controller
 
         $data = [];
         foreach ($employeeAirlineAirport as $index => $group) {
+            $first = $group->first();
 
-            $airline = $group->first()->airline;
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . ($airline->name) . '</a>';
+            if (!$first || !$first->airline) {
+                continue; // or log and skip invalid entry
+            }
 
+            $airline = $first->airline;
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airline->name) . '</a>';
+
+            $airports = $group->map(function ($item) {
+                if ($item->airport) {
+                    return $item->airport->iata_code . ' | ' . $item->airport->icao_code;
+                }
+                return null;
+            })->filter()->unique()->toArray();
 
             $data[] = [
-                'id' => $group->first()->id,
+                'id' => $first->id,
                 'no' => $index + 1,
-                //                'airline_name' => $group->first()->airline->name,
                 'airline_name' => $airlineNameWithUrl,
-                'airports' => implode(', ', array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray())),
+                'airports' => implode(', ', $airports),
             ];
         }
 
