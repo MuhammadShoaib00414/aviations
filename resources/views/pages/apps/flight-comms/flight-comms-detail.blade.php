@@ -304,7 +304,7 @@
                     data-kt-scroll-offset="5px">
 
                     <div class="container">
-                        <div class="content container-fluid bootstrap snippets bootdey w-100 p-0 min-w-100">
+                        <div class="content container-fluid bootstrap snippets bootdey w-100 p-0 min-w-100 min-h-100">
                             <div class="row row-broken">
 
                                 <div class="col-sm-12 col-xs-12 chat" tabindex="5001">
@@ -411,7 +411,7 @@
                                     </li>
                                 @endcan
 
-                                @can('CHECK IN')
+                                @can('CHECK IN View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
                                             class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
@@ -461,7 +461,7 @@
                                     </li>
                                 @endcan
 
-                                @can('STAFF View')
+                                @can('Flight Comms STAFF View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
                                             class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"

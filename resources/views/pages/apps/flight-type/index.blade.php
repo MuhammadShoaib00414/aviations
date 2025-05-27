@@ -107,25 +107,25 @@
                                     <input type="text" class="rounded input" id="code" name="code">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="name">Name</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" name="name" id="name">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="description">Description</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="description" name="description">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="application">Application</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="application" name="application">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="content">Content</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="content" name="content">
@@ -134,7 +134,7 @@
 
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <div class="d-flex">
                             <button type="submit"
                                 class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save
@@ -167,7 +167,7 @@
                     <div class="modal-body" id="updateFlightTypeBody">
 
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <div class="d-flex">
                             <button type="submit"
                                 class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1 me-0">Save

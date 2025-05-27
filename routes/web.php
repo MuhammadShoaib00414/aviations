@@ -1462,6 +1462,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('flight-position', [FlightPositionController::class, 'index']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
+            Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-office-duties.innerLog');
 
 
 

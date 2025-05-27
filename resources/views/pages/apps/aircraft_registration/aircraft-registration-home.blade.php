@@ -13,17 +13,6 @@
             font-size: 0.875rem;
             margin-top: 0.25rem;
         }
-
-        .scroll-buttons {
-            /* display: none; */
-            /* Temporarily commented out */
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-        }
-
         .blueBtn {
             background-color: rgb(13, 100, 214);
             color: white;
@@ -32,11 +21,6 @@
             padding: 0.25rem 0.25rem 0.1rem 0.25rem;
             font-size: 0.75rem;
         }
-
-        /* .select2-results__option {
-            font-size: 12px
-        } */
-
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
@@ -782,7 +766,7 @@
                         <button type="button" onclick="Aircraftreg_save()"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
                             Save
-                            Change<i class="fa-save fa-solid"></i></button>
+                            Changes<i class="fa-save fa-solid"></i></button>
                     </div>
 
                 </div>
@@ -2405,7 +2389,7 @@
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
                                         .id +
-                                        '" class="greenBtn rounded-start">Show Flight</a>';
+                                        '" ><button class="greenBtn rounded-start">Show Flight</button></a>';
                                 }
 
                                 if (canEdit) {
