@@ -61,7 +61,7 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
 
-        @can('Aircraft Registration Create')
+        @can('Aircraft Registration View')
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
@@ -935,7 +935,7 @@
 
     {{-- Aircraft Registration --}}
     <div class="tab-content">
-        @can('Aircraft Registration')
+        @can('Aircraft Registration View')
             <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
 
                 @include('pages.apps.aircraft_registration.partials.aicraft_registration')

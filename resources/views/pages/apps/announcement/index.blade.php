@@ -783,6 +783,7 @@
                     dom: "lfrtip",
                     scrollX: true,
                     autoWidth: true,
+                    fixedHeader: true,
 
                     ajax: '{{ route('announcement.getAnnouncementData') }}',
                     buttons: [{

@@ -97,9 +97,10 @@
             span.airport-option-icao {
                 width: 35px;
             }
-              div.dataTables_wrapper div.dataTables_length {
-            padding-right: 1.25rem !important
-        }
+
+            div.dataTables_wrapper div.dataTables_length {
+                padding-right: 1.25rem !important
+            }
         </style>
     @endpush
     <div id="loader">
@@ -304,8 +305,9 @@
                         <span id="heading">Cancel</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -369,8 +371,9 @@
                         <span id="cm_heading">Cancel Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -433,8 +436,9 @@
                         <span id="remove_heading">Cancel</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -479,8 +483,9 @@
                         <span id="cm_heading">Remove Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -527,8 +532,9 @@
                         <span id="restore_heading">Restore</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -569,8 +575,9 @@
                         <span id="restore_heading">Restore Flights</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -609,8 +616,9 @@
                         <span id="edit_heading">Edit Flight</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -861,7 +869,12 @@
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                errorMessage // Message
+                            );
+                            // toastr.error("Error", errorMessage, '');
                         }
                     });
 
@@ -885,7 +898,12 @@
                         data: form_fields,
                         success: function(data) {
                             if (data.status == false) {
-                                toastr.error("Error", data.message, '');
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    data.message // Message
+                                );
+                                // toastr.error("Error", data.message, '');
                             } else {
                                 $('#flash-message-container').html(data.flasher);
 
@@ -904,7 +922,12 @@
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                errorMessage // Message
+                            );
+                            // toastr.error("Error", errorMessage, '');
                         }
                     });
                 });
@@ -929,7 +952,12 @@
                         $("#cm_flight_ids").val(checkedIds);
 
                     } else {
-                        toastr.error("Error", "Please checked the checkbox first", '');
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Validation Errors', // Title
+                            'Please checked the checkbox first' // Message
+                        );
+                        // toastr.error("Error", "Please checked the checkbox first", '');
                     }
                 });
 
@@ -991,7 +1019,11 @@
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                errorMessage // Message
+                            );
                         }
                     });
                 });
@@ -1011,7 +1043,12 @@
                         $("#rm_flight_ids").val(checkedIds);
 
                     } else {
-                        toastr.error("Error", "Please checked the checkbox first", '');
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'Please checked the checkbox first' // Message
+                        );
+                        // toastr.error("Error", "Please checked the checkbox first", '');
                     }
                 });
 
@@ -1034,7 +1071,12 @@
                         },
                         success: function(data) {
                             if (data.status == false) {
-                                toastr.error("Error", data.message, '');
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    data.message // Message
+                                );
+                                // toastr.error("Error", data.message, '');
                             } else {
                                 $('#revbtn').prop('disabled', false).text(
                                     'Confirm');
@@ -1058,7 +1100,12 @@
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                errorMessage // Message
+                            );
+                            // toastr.error("Error", errorMessage, '');
                             $('#revbtn').prop('disabled', false).text(
                                 'Confirm');
                         }
@@ -1082,7 +1129,12 @@
                             restoreMultipleFlights(checkedIds, action_from);
                         }
                     } else {
-                        alert("Please select at least one flight first.");
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            "Please select at least one flight first." // Message
+                        );
+                        // alert("Please select at least one flight first.");
                     }
                 });
 
@@ -1096,7 +1148,12 @@
                         },
                         success: function(data) {
                             if (data.status == false) {
-                                alert("Error: " + data.message);
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    data.message // Message
+                                );
+                                // alert("Error: " + data.message);
                             } else {
                                 // alert("Success: " + data.message);
                                 $('#flash-message-container').html(data.flasher);
@@ -1115,7 +1172,11 @@
                             }
                         },
                         error: function() {
-                            alert("Error: Failed to restore flights.");
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                "Failed to restore flights." // Message
+                            );
                         }
                     });
                 }
@@ -1212,11 +1273,21 @@
                                         loadAutoCreatedlights();
                                     }
                                 } else {
-                                    alert("Failed to restore flight: " + response.message);
+                                    renderFlasher(
+                                        'error', // Type (success/error/warning/info)
+                                        'Error', // Title
+                                        "Failed to restore flight: " + response
+                                        .message // Message
+                                    );
+                                    // alert("Failed to restore flight: " + response.message);
                                 }
                             },
                             error: function(xhr, status, error) {
-                                alert("Error: Failed to restore flight.");
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    "Failed to restore flight." // Message
+                                );
                             }
                         });
                     }
@@ -1333,7 +1404,12 @@
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                errorMessage // Message
+                            );
+                            // toastr.error("Error", errorMessage, '');
                         }
                     });
 

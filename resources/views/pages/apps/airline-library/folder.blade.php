@@ -61,10 +61,10 @@
                 <div aria-label="Breadcrumb" class="steps rounded">
                     <ul class="d-flex mb-0 list-style-none ps-0">
                         <li><a href="#">Admin</a></li>
-                        @can('List')
-                            <li><a href="{{ url('/airline-library-index/' . $airline->id) }}" aria-current="page">Airline
-                                    Library</a></li>
-                        @endcan
+
+                        <li><a href="{{ url('/airline-library-index/' . $airline->id) }}" aria-current="page">Airline
+                                Library</a></li>
+
                         <li><a href="#" class="w-200px"> Folder Structure</a></li>
                     </ul>
                 </div>
@@ -185,12 +185,18 @@
                                     </button>
                                     <div class="step2 buttons1 rounded-end mb-4">
                                         <div class="folder-icons d-flex align-items-center">
-                                            <i class="fas fa-edit icon text-dark mx-2"
-                                                onclick="editFolder({{ $subfolder->id }})"></i>
-                                            @if ($folder->type !== 'gsrm')
-                                                <i class="fas fa-trash icon text-dark"
-                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
-                                            @endif
+                                            @can('Airline Detail Library Folder Edit')
+                                                <i class="fas fa-edit icon text-dark mx-2"
+                                                    onclick="editFolder({{ $subfolder->id }})"></i>
+                                            @endcan
+
+                                            @can('Airline Detail Library Folder Delete')
+                                                @if ($folder->type !== 'gsrm')
+                                                    <i class="fas fa-trash icon text-dark"
+                                                        onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                                @endif
+                                            @endcan
+
                                         </div>
                                     </div>
                                 </div>
@@ -250,7 +256,6 @@
 
 
     <script>
-
         function toggleStep1() {
             const step1 = document.getElementById('step-1');
             const isOpen = step1.style.maxHeight;
