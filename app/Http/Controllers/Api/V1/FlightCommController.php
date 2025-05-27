@@ -1729,6 +1729,58 @@ class FlightCommController extends Controller
 
     // Send FHR in Chat
 
+    // Get Fhr feilds from FHR Setting
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/fetch-fhr-fields",
+     *     operationId="fetchFHRFields",
+     *     tags={"Flight Comm"},
+     *     summary="Fetch FHR option fields from FHR Settings in Airline",
+     *     description="Fetch FHR option fields from FHR Settings in Airline",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function fetchFHRFields(Request $request){
+        return $request->all();
+    }
+
+
+
     /**
      * @OA\Post(
      *     path="/api/v1/flight-comm/fhr-send",
