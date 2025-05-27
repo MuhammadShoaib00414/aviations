@@ -664,7 +664,7 @@
                         <button type="button" onclick="Aircraftreg_save()"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
                             Save
-                            Change<i class="fa-save fa-solid"></i></button>
+                            Changes<i class="fa-save fa-solid"></i></button>
                     </div>
 
                 </div>
@@ -1589,7 +1589,7 @@
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
                                         .id +
-                                        '"><button class="blueBtn rounded-start">Show Flight</button></a>';
+                                        '"><button class="greenBtn rounded-start">Show Flight</button></a>';
                                 }
 
                                 if (canEdit) {

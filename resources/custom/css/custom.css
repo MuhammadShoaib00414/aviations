@@ -142,7 +142,7 @@ label {
 .form-control {
     display: block;
     width: 100%;
-    padding: 6px 12px;
+    padding: 5px 12px;
     font-size: 13px;
     line-height: 1.42857143;
     color: #555;
@@ -451,13 +451,13 @@ table.dataTable thead tr > .dtfc-fixed-left {
     color: black !important;
 }
 .downloadBtn {
-    background-color:#cccc30;
+    background-color: #cccc30;
     color: rgb(0, 0, 0);
     border: none;
     height: 27px;
 }
 .uploadBtn {
-    background-color:#00a4d8;
+    background-color: #00a4d8;
     color: white;
     border: none;
     height: 27px;
@@ -490,7 +490,7 @@ table.dataTable thead tr > .dtfc-fixed-left {
     background-color: rgb(12, 175, 85);
     color: white !important;
     border: none;
-     height: 27px;
+    height: 27px;
 }
 .skyColor {
     background-color: aliceblue;
@@ -1298,7 +1298,7 @@ button.disabled {
     border-left-color: #3b557c;
 }
 .dataTables_length .form-select {
-    padding: 0.56rem 4.9rem 0.56rem 0.5rem !important;
+    padding: 0.39rem 4.9rem 0.39rem 0.5rem !important;
 }
 div.dataTables_wrapper div.dataTables_length {
     padding: 0.5rem 0 0 0 !important;
@@ -1318,6 +1318,7 @@ div.dataTables_wrapper div.dataTables_length {
     color: var(--bs-gray-700);
     transition: color 0.2s ease;
     border-radius: 8px !important;
+    min-height: 30px !important;
 }
 div.dataTables_wrapper div.dataTables_filter {
     padding: 0.5rem 0 0 0 !important;
@@ -1423,4 +1424,7 @@ a.active .filterBtn {
     .select2-selection__placeholder {
     color: black !important;
     font-size: 13px !important;
+}
+.text-success {
+    color: green !important;
 }

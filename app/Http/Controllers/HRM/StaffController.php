@@ -196,16 +196,28 @@ class StaffController extends Controller
                 ? "<div class='btn-group btn-group-sx p-0' role='group'>"
                 : "<i class='ti ti-lock'></i>";
 
-            if ($isActive && $canEdit) {
-                $actionButtons .= "
-                <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>
-                <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
-                    " . csrf_field() . method_field('DELETE') . "
-                    <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-                            data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-                            data-form-id='{$employee->id}' title='Delete'>Delete</button>
-                </form>
-            ";
+            if ($isActive) {
+                $actionButtons = '<div class="btn-group" role="group">';
+
+                // Edit Button with permission check
+                if (auth()->user()->can('All Current Staff Edit')) {
+                    $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'>
+            <button class='editBtn text-white rounded-start w-50px text-center'>Edit</button>
+        </a>";
+                }
+
+                // Delete Button with permission check
+                if (auth()->user()->can('All Current Staff Delete')) {
+                    $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline'>
+            " . csrf_field() . method_field('DELETE') . "
+            <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+                    data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                    data-form-id='{$employee->id}' title='Delete'>
+                Delete
+            </button>
+        </form>";
+                }
+
                 $actionButtons .= "</div>";
             }
 
@@ -224,9 +236,12 @@ class StaffController extends Controller
                 'position' => $employee->position?->name ?? '',
                 //                'staff_no' => '#EMP00' . $employee->id,
                 'staff_no' => $employee->staff_no ?? '',
-                'email' => "<span>{$employee->user?->email}<br>
-                        <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
-                    </span>",
+                'email' => "<span>{$employee->user?->email}<br>" .
+                    (auth()->user()->can('All Current Staff Edit') ?
+                        "<a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>" :
+                        ''
+                    ) .
+                    "</span>",
                 'company_doj' => $employee->company_doj ?? 'N/A',
                 'min_hours' => $employee->min_hours ?? 0,
                 'max_hours' => $employee->max_hours ?? 0,
@@ -586,7 +601,7 @@ class StaffController extends Controller
             $deleteRoutes[$employee->id] = route('hr.staff.destroy', $employee->id);
         }
 
-        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel) {
+        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel, $request) {
             $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
@@ -605,6 +620,37 @@ class StaffController extends Controller
                 : "<i class='ti ti-lock'></i>";
 
             if ($isActive && $canEdit) {
+        //         if ($request->filled('airport_id') || $request->airport_id == null) {
+        //             if (auth()->user()->can('Staff By Station Edit')) {
+        //                 $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+        //             }
+
+        //             if (auth()->user()->can('Staff By Station Delete')) {
+        //                 $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+        //     " . csrf_field() . method_field('DELETE') . "
+        //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+        //         data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+        //         data-form-id='{$employee->id}' title='Delete'>Delete</button>
+        // </form>";
+        //             }
+        //             $actionButtons .= "</div>";
+        //         } else if ($request->filled('department_id') || $request->department_id == null) {
+
+        //             if (auth()->user()->can('Staff By Department Edit')) {
+        //                 $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+        //             }
+
+        //             if (auth()->user()->can('Staff By Department Delete')) {
+        //                 $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+        //     " . csrf_field() . method_field('DELETE') . "
+        //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+        //         data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+        //         data-form-id='{$employee->id}' title='Delete'>Delete</button>
+        // </form>";
+        //             }
+        //             $actionButtons .= "</div>";
+        //         }
+
                 $actionButtons .= "
                 <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>
                 <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
@@ -992,9 +1038,12 @@ class StaffController extends Controller
 
             ->editColumn('email', function ($employee) {
                 $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
-                return "<span>{$employee->user?->email}<br>
-                        <a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
-                    </span>";
+                return "<span>{$employee->user?->email}<br> " .
+                    (auth()->user()->can('Deleted Staff Edit') ?
+                        "<a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>" :
+                        ''
+                    ) .
+                    "</span>";
             })
             ->editColumn('company_doj', function ($employee) {
                 return $employee->company_doj ?? '';
@@ -1101,9 +1150,12 @@ class StaffController extends Controller
 
             ->editColumn('email', function ($employee) {
                 $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
-                return "<span>{$employee->user?->email}<br>
-                        <a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
-                    </span>";
+                return "<span>{$employee->user?->email}<br>" .
+                    (auth()->user()->can('Terminated Staff Edit') ?
+                        "<a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>" :
+                        ''
+                    ) .
+                    "</span>";
             })
             ->editColumn('company_doj', function ($employee) {
                 return $employee->company_doj ?? '';
@@ -3077,6 +3129,17 @@ class StaffController extends Controller
         return response()->json(['data' => $mappedData]);
     }
 
+    public function updateReadDate($id)
+    {
+        // Find the ReadAndSign record by ID
+        $readAndSign = ReadAndSign::findOrFail($id);
+
+        // Update the "viewed_at" or any other date field
+        $readAndSign->viewed_at = now();  // Set the current time as the "viewed_at" date
+        $readAndSign->save();
+
+        return response()->json(['success' => true, 'message' => 'Date updated successfully']);
+    }
 
     public function profiles($id)
     {
@@ -3143,9 +3206,8 @@ class StaffController extends Controller
 
         $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
         $reportToPositionId = $userDetail->report_id;
-
         //   Fetch employees reporting to these positions
-        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->select(
+        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $userDetail->airport_id)->select(
             'id',
             'user_id',
             'name',
@@ -3449,17 +3511,27 @@ class StaffController extends Controller
 
         $data = [];
         foreach ($employeeAirlineAirport as $index => $group) {
+            $first = $group->first();
 
-            $airline = $group->first()->airline;
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . ($airline->name) . '</a>';
+            if (!$first || !$first->airline) {
+                continue; // or log and skip invalid entry
+            }
 
+            $airline = $first->airline;
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airline->name) . '</a>';
+
+            $airports = $group->map(function ($item) {
+                if ($item->airport) {
+                    return $item->airport->iata_code . ' | ' . $item->airport->icao_code;
+                }
+                return null;
+            })->filter()->unique()->toArray();
 
             $data[] = [
-                'id' => $group->first()->id,
+                'id' => $first->id,
                 'no' => $index + 1,
-                //                'airline_name' => $group->first()->airline->name,
                 'airline_name' => $airlineNameWithUrl,
-                'airports' => implode(', ', array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray())),
+                'airports' => implode(', ', $airports),
             ];
         }
 

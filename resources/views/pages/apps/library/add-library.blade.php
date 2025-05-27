@@ -193,7 +193,8 @@
                                     height="35px">
                                 Assign Document
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -203,8 +204,17 @@
 
                             <div class="col-12 d-flex mt-3">
                                 <label class="w-150px" for="departmentSelect">Department</label>
-                                <select class="input rounded" id="departmentSelect">
+                                <select class="input rounded h-25px" id="departmentSelect" name="departmentSelect[]"
+                                    data-close-on-select="false" data-placeholder="Select Departments" data-allow-clear="true"
+                                    multiple="multiple">
+                                    {{-- <select class="input rounded" id="departmentSelect"> --}}
                                     <option value="">Select Department</option>
+                                    <option value="select-all">Select All</option>
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}">
+                                            {{ $department->name }}
+                                        </option>
+                                    @endforeach
                                 </select>
                             </div>
 
@@ -301,6 +311,50 @@
                     const allOptions = $select.find('option:not([value="select-all"])');
                     const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
                     const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+                $('#departmentSelect').select2({
+                    dropdownAutoWidth: true,
+                    closeOnSelect: false
+                });
+                $('#departmentSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#departmentSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
 
                     if (allSelected) {
                         $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
@@ -468,22 +522,31 @@
                     selectAll: true
                 });
                 // Fetch all departments on modal load
-                $.ajax({
-                    url: "{{ url('/library-departments') }}",
-                    method: 'GET',
-                    success: function(departments) {
-                        let departmentDropdown = $('#departmentSelect');
-                        departmentDropdown.empty();
-                        departmentDropdown.append('<option value="">Select Department</option>');
-                        $.each(departments, function(key, department) {
-                            departmentDropdown.append('<option value="' + department.id + '">' +
-                                department.name + '</option>');
-                        });
-                        departmentDropdown.select2({
-                            placeholder: 'Select Department'
-                        });
-                    }
-                });
+                // $.ajax({
+                //     url: "{{ url('/library-departments') }}",
+                //     method: 'GET',
+                //     success: function(departments) {
+                //         let departmentDropdown = $('#departmentSelect');
+                //         departmentDropdown.empty();
+
+                //         // Default option
+                //         departmentDropdown.append('<option value="">Select Department</option>');
+
+                //         // "Select All" option
+                //         departmentDropdown.append('<option value="select-all">Select All</option>');
+
+                //         // Add departments
+                //         $.each(departments, function(key, department) {
+                //             departmentDropdown.append('<option value="' + department.id + '">' +
+                //                 department.name + '</option>');
+                //         });
+
+                //         // Initialize or reinitialize Select2
+                //         departmentDropdown.select2({
+                //             placeholder: 'Select Department'
+                //         });
+                //     }
+                // });
 
                 // Fetch positions when a department is selected
                 $('#departmentSelect').change(function() {

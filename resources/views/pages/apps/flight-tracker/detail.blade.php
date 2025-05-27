@@ -8,14 +8,14 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
             /*label {
-                                        display: inline-block;
-                                        max-width: 100%;
-                                        margin-bottom: 5px;
-                                        text-align: end;
-                                        margin-top: 0.15rem;
-                                        padding-right: 8px;
-                                        font-weight: 500;
-                                    }*/
+                                                                                                                    display: inline-block;
+                                                                                                                    max-width: 100%;
+                                                                                                                    margin-bottom: 5px;
+                                                                                                                    text-align: end;
+                                                                                                                    margin-top: 0.15rem;
+                                                                                                                    padding-right: 8px;
+                                                                                                                    font-weight: 500;
+                                                                                                                }*/
 
             .highlighted-row {
                 background-color: #ffff00 !important;
@@ -412,823 +412,883 @@
     </div>
 
     <div class="tab-content">
-        {{-- FLIGHTS --}}
-        <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row">
-                <div class="col-12 mt-1 mb-0">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div class="table-responsive">
-                <table class="table table-striped table-sm  dataTable tableStandard border-top" id="all_flights"
-                    role="grid">
-                    <thead class="text-center">
-                        <tr>
-                            <th class="text-center align-middle px-3 text-nowrap">Airline
-                            </th>
-                            <th class="text-center align-middle px-3 text-nowrap">Flt No
-                            </th>
-                            <th class="text-center align-middle px-3 text-nowrap">Notes
-                            </th>
-                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                (TYPE)
-                            </th>
-                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-
-                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-
-                    </tbody>
-                </table>
-            </div>
-
-        </div>
-        {{-- FLIGHTS --}}
-
-        {{-- FLIGHT MESSAGES --}}
-        <div class="tab-pane fade " id="tabmess" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row">
-                <div class="col-12 mt-1 mb-0">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+        @can('Single Airline Flights View')
+            {{-- FLIGHTS --}}
+            <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="row">
+                    <div class="col-12 mt-1 mb-0">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="table-responsive">
-                <table class="table table-striped table-sm  dataTable tableStandard border-top" id="flightMessages"
-                    role="grid">
-                    <thead class="text-center">
-                        <tr>
-                            <th class="text-center align-middle px-3 text-nowrap">Airline
-                            </th>
-                            <th class="text-center align-middle px-3 text-nowrap">Flt No
-                            </th>
-                            <th class="text-center align-middle px-3 text-nowrap">ADEP
-                            </th>
-                            <th class="text-center align-middle px-3 text-nowrap">DEP Time</th>
-                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                            <th class="text-center align-middle px-3 text-nowrap">ARR Time</th>
-                            <th class="text-center align-middle px-3 text-nowrap">Messages</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <div class="table-responsive">
+                    <table class="table table-striped table-sm  dataTable tableStandard border-top" id="all_flights"
+                        role="grid">
+                        <thead class="text-center">
+                            <tr>
+                                <th class="text-center align-middle px-3 text-nowrap">Airline
+                                </th>
+                                <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                </th>
+                                <th class="text-center align-middle px-3 text-nowrap">Notes
+                                </th>
+                                <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                    (TYPE)
+                                </th>
+                                <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
 
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        {{-- FLIGHT MESSAGES --}}
+                                <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
 
-        {{-- PRL BEGIN --}}
-        <div class="tab-pane fade" id="kt_tab_pane_1" role="tabpanel">
-            @forelse($flight_messages->where('message_type','PRL') as $message)
-                <div class="popupYellowBody mt-2 prl-body p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                        </tbody>
+                    </table>
                 </div>
-            @empty
-                <div class=" mt-2 prl-body p-3 mb-2">No PRL data available</div>
-            @endforelse
-        </div>
-        {{-- PRL END --}}
 
-        {{-- PNL BEGIN --}}
-        <div class="tab-pane fade" id="kt_tab_pane_2" role="tabpanel">
-            @forelse($flight_messages->where('message_type','PNL') as $message)
-                <div class="popupYellowBody mt-2  p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 p-3 mb-2" style="background: white">No PNL data available</div>
-            @endforelse
-        </div>
-        {{-- PNL END --}}
+            </div>
+            {{-- FLIGHTS --}}
+        @endcan
 
-        {{-- MVT BEGIN --}}
-        <div class="tab-pane fade" id="kt_tab_pane_3" role="tabpanel">
-            <div class="row mt-3">
-                <div class="col">
-                    <div class="upperHead">
-                        <div class="square1 mt-1"></div> &nbsp;- Departure
+
+        @can('Single Airline Flight Messages View')
+            {{-- FLIGHT MESSAGES --}}
+            <div class="tab-pane fade " id="tabmess" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="row">
+                    <div class="col-12 mt-1 mb-0">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div id="departure-msg">
-                        @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
-                            <div class="departureBody p-3 mb-2" style="position: relative;">
-                                {!! nl2br($mvt_message['message']) !!}
-                                @if ($mvt_message['merge_message'])
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-striped table-sm  dataTable tableStandard border-top" id="flightMessages"
+                        role="grid">
+                        <thead class="text-center">
+                            <tr>
+                                <th class="text-center align-middle px-3 text-nowrap">Airline
+                                </th>
+                                <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                </th>
+                                <th class="text-center align-middle px-3 text-nowrap">ADEP
+                                </th>
+                                <th class="text-center align-middle px-3 text-nowrap">DEP Time</th>
+                                <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                <th class="text-center align-middle px-3 text-nowrap">ARR Time</th>
+                                <th class="text-center align-middle px-3 text-nowrap">Messages</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {{-- FLIGHT MESSAGES --}}
+        @endcan
+
+
+        @can('Single Airline Flight PRL View')
+            {{-- PRL BEGIN --}}
+            <div class="tab-pane fade" id="kt_tab_pane_1" role="tabpanel">
+                @forelse($flight_messages->where('message_type','PRL') as $message)
+                    <div class="popupYellowBody mt-2 prl-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 prl-body p-3 mb-2">No PRL data available</div>
+                @endforelse
+            </div>
+            {{-- PRL END --}}
+        @endcan
+
+
+        @can('Single Airline Flight PNL')
+            {{-- PNL BEGIN --}}
+            <div class="tab-pane fade" id="kt_tab_pane_2" role="tabpanel">
+                @forelse($flight_messages->where('message_type','PNL') as $message)
+                    <div class="popupYellowBody mt-2  p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 p-3 mb-2" style="background: white">No PNL data available</div>
+                @endforelse
+            </div>
+            {{-- PNL END --}}
+        @endcan
+
+
+        @can('Single Airline Flight MVT View')
+            {{-- MVT BEGIN --}}
+            <div class="tab-pane fade" id="kt_tab_pane_3" role="tabpanel">
+                <div class="row mt-3">
+                    <div class="col">
+                        <div class="upperHead">
+                            <div class="square1 mt-1"></div> &nbsp;- Departure
+                        </div>
+                        <div id="departure-msg">
+                            @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
+                                <div class="departureBody p-3 mb-2" style="position: relative;">
+                                    {!! nl2br($mvt_message['message']) !!}
+                                    @if ($mvt_message['merge_message'])
+                                        <hr>
+                                        Source: {{ $mvt_message['merge_message']['source'] }}<br>
+                                        Received: {{ $mvt_message['merge_message']['received_datetime'] }}<br>
+                                        Updated:
+                                        {{ _format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                                    @endif
                                     <hr>
-                                    Source: {{ $mvt_message['merge_message']['source'] }}<br>
-                                    Received: {{ $mvt_message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $mvt_message['source'] }}<br>
-                                Received: {{ $mvt_message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($mvt_message['updated_at'], 'Y-m-d H:i:s') }}
+                                    Source: {{ $mvt_message['source'] }}<br>
+                                    Received: {{ $mvt_message['received_datetime'] }}<br>
+                                    Updated: {{ _format_date($mvt_message['updated_at'], 'Y-m-d H:i:s') }}
 
-                            </div>
-                        @empty
-                        @endforelse
+                                </div>
+                            @empty
+                            @endforelse
+                        </div>
                     </div>
-                </div>
-                <div class="col">
-                    <div class="upperHead">
-                        <div class="square2 mt-1"></div>&nbsp; - Arrival
-                    </div>
-                    <div id="arrival-msg">
-                        @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
-                            <div class="arrivalBody p-3 mb-2" style="position: relative;">
-                                {!! nl2br($mvt_message['message']) !!}
-                                @if ($mvt_message['merge_message'])
+                    <div class="col">
+                        <div class="upperHead">
+                            <div class="square2 mt-1"></div>&nbsp; - Arrival
+                        </div>
+                        <div id="arrival-msg">
+                            @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
+                                <div class="arrivalBody p-3 mb-2" style="position: relative;">
+                                    {!! nl2br($mvt_message['message']) !!}
+                                    @if ($mvt_message['merge_message'])
+                                        <hr>
+                                        Source: {{ $mvt_message['merge_message']['source'] }}<br>
+                                        Received: {{ $mvt_message['merge_message']['received_datetime'] }}<br>
+                                        Updated:
+                                        {{ _format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                                    @endif
                                     <hr>
-                                    Source: {{ $mvt_message['merge_message']['source'] }}<br>
-                                    Received: {{ $mvt_message['merge_message']['received_datetime'] }}<br>
-                                    Updated:
-                                    {{ _format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                                @endif
-                                <hr>
-                                Source: {{ $mvt_message['source'] }}<br>
-                                Received: {{ $mvt_message['received_datetime'] }}<br>
-                                Updated: {{ _format_date($mvt_message['updated_at'], 'Y-m-d H:i:s') }}
-                                <hr>
-                            </div>
-                        @empty
-                        @endforelse
-                    </div>
-                </div>
-            </div>
-        </div>
-        {{-- MVT END --}}
-
-        {{-- LDM BEGIN --}}
-        <div class="tab-pane fade " id="kt_tab_pane_4" role="tabpanel">
-            @forelse($flight_messages->where('message_type','LDM') as $message)
-                <div class="popupYellowBody mt-2 ldm-body p-3 mb-2">
-                    {!! nl2br(utf8_decode($message['message'])) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 ldm-body p-3 mb-2">No LDM data available</div>
-            @endforelse
-        </div>
-        {{-- LDM END --}}
-
-        {{-- LIR BEGIN --}}
-        <div class="tab-pane fade" id="kt_tab_pane_5" role="tabpanel">
-            @forelse($flight_messages->where('message_type','LIR') as $message)
-                <div class="popupYellowBody mt-2 lir-body p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
-            @endforelse
-        </div>
-        {{-- LIR END --}}
-
-        {{-- LDS --}}
-        <div class="tab-pane fade" id="kt_tab_pane_6" role="tabpanel">
-            @forelse($flight_messages->where('message_type','LDS') as $message)
-                <div class="popupYellowBody mt-2 lds-body p-3 mb-2">
-                    <pre class="bg-transparent fs-8">{!! $message['message'] !!}</pre>
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 lds-body p-3 mb-2">No LDS data available</div>
-            @endforelse
-        </div>
-        {{-- LDS --}}
-
-        {{-- NOTOC --}}
-        <div class="tab-pane fade" id="kt_tab_pane_7" role="tabpanel">
-            @forelse($flight_messages->where('message_type','NOTOC') as $message)
-                <div class="popupYellowBody mt-2 notoc-body p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 notoc-body p-3 mb-2">No NOTOC data available</div>
-            @endforelse
-        </div>
-        {{-- NOTOC --}}
-
-        {{-- PAL CAL --}}
-        <div class="tab-pane fade" id="kt_tab_pane_9" role="tabpanel">
-            @forelse($flight_messages->whereIn('message_type',['PAL','CAL']) as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 pal-body p-3 mb-2">No PAL/CAL data available</div>
-            @endforelse
-        </div>
-        {{-- PAL CAL --}}
-
-        {{-- CPM --}}
-        <div class="tab-pane fade" id="kt_tab_pane_8" role="tabpanel">
-            @forelse($flight_messages->where('message_type','CPM') as $message)
-                <div class="popupYellowBody mt-2 cpm-body p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 cpm-body p-3 mb-2">No CPM data available</div>
-            @endforelse
-        </div>
-        {{-- CPM --}}
-
-        {{-- PSM --}}
-        <div class="tab-pane fade" id="kt_tab_pane_10" role="tabpanel">
-            @forelse($flight_messages->where('message_type','PSM') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 psm-body p-3 mb-2">No PSM data available</div>
-            @endforelse
-        </div>
-        {{-- PSM --}}
-
-        {{-- PTM --}}
-        <div class="tab-pane fade" id="kt_tab_pane_11" role="tabpanel">
-            @forelse($flight_messages->where('message_type','PTM') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 ptm-body p-3 mb-2">No PTM data available</div>
-            @endforelse
-        </div>
-        {{-- PTM --}}
-
-        {{-- UCM --}}
-        <div class="tab-pane fade" id="kt_tab_pane_12" role="tabpanel">
-            @forelse($flight_messages->where('message_type','UCM') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 ucm-body p-3 mb-2">No UCM data available</div>
-            @endforelse
-        </div>
-        {{-- UCM --}}
-
-        {{-- TPM --}}
-        <div class="tab-pane fade" id="kt_tab_pane_13" role="tabpanel">
-            @forelse($flight_messages->where('message_type','TPM') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 tpm-body p-3 mb-2">No TPM data available</div>
-            @endforelse
-        </div>
-        {{-- TPM --}}
-
-        {{-- CREW --}}
-        <div class="tab-pane fade" id="kt_tab_pane_14" role="tabpanel">
-            @forelse($flight_messages->where('message_type','CREW') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 crew-body p-3 mb-2">No CREW data available</div>
-            @endforelse
-        </div>
-        {{-- CREW --}}
-
-        {{-- ACDM --}}
-        <div class="tab-pane fade" id="kt_tab_pane_17" role="tabpanel">
-            @forelse($flight_messages->where('message_type','ACDM') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 acdm-body p-3 mb-2">No ACDM data available</div>
-            @endforelse
-        </div>
-        {{-- ACDM --}}
-
-        {{-- OTHS --}}
-        <div class="tab-pane fade" id="kt_tab_pane_15" role="tabpanel">
-            @forelse($flight_messages->where('message_type','OTHS') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class=" mt-2 oths-body p-3 mb-2">No OTHS data available</div>
-            @endforelse
-        </div>
-        {{-- OTHS --}}
-
-        {{-- SOD --}}
-        <div class="tab-pane fade" id="kt_tab_pane_16" role="tabpanel">
-            @forelse($flight_messages->where('message_type','SOD') as $message)
-                <div class="arrivalBody p-3 mb-2">
-                    {!! nl2br($message['message']) !!}
-                    @if ($message['merge_message'])
-                        <hr>
-                        Source: {{ $message['merge_message']['source'] }}<br>
-                        Received: {{ $message['merge_message']['received_datetime'] }}<br>
-                        Updated:
-                        {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
-                    @endif
-                    <hr>
-                    Source: {{ $message['source'] }}<br>
-                    Received: {{ $message['received_datetime'] }}<br>
-                    Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
-                </div>
-            @empty
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
-                            <table class="table-responsive border-bottom w-100 tableStandard">
-                                <thead>
-                                    <tr>
-                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">SLA
-                                        </th>
-                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                            Staff
-                                        </th>
-                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                            Start Time
-                                        </th>
-                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                            Release Time
-                                        </th>
-                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                            Duration
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="bgLightYellow ">
-                                        <td><span
-                                                class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">CKIN</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Required :
-                                                1</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightGrey">
-                                        <td class="">1
-                                        </td>
-                                        <td>
-                                            DUS - Jane Moris
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightGrey">
-                                        <td rowspan="2">2
-                                        </td>
-                                        <td rowspan="2">
-                                            DUS - Ali Haq
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightGrey">
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightYellow ">
-                                        <td><span
-                                                class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">GATE</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Required :
-                                                0</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightYellow ">
-                                        <td><span
-                                                class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">ADMIN</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Required :
-                                                1</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightGrey">
-                                        <td>1
-                                        </td>
-                                        <td>
-                                            DUS - Jane Moris
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightGrey">
-                                        <td rowspan="2">2
-                                        </td>
-                                        <td rowspan="2">
-                                            DUS - Ali Haq
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-
-                                        </td>
-                                    </tr>
-                                    <tr class="bgLightGrey">
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-                                        </td>
-                                        <td>
-                                            <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
-                                                06:30</span>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                    Source: {{ $mvt_message['source'] }}<br>
+                                    Received: {{ $mvt_message['received_datetime'] }}<br>
+                                    Updated: {{ _format_date($mvt_message['updated_at'], 'Y-m-d H:i:s') }}
+                                    <hr>
+                                </div>
+                            @empty
+                            @endforelse
                         </div>
                     </div>
                 </div>
-            @endforelse
-        </div>
-        {{-- SOD --}}
+            </div>
+            {{-- MVT END --}}
+        @endcan
+
+
+        @can('Single Airline Flight LDM View')
+            {{-- LDM BEGIN --}}
+            <div class="tab-pane fade " id="kt_tab_pane_4" role="tabpanel">
+                @forelse($flight_messages->where('message_type','LDM') as $message)
+                    <div class="popupYellowBody mt-2 ldm-body p-3 mb-2">
+                        {!! nl2br(utf8_decode($message['message'])) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 ldm-body p-3 mb-2">No LDM data available</div>
+                @endforelse
+            </div>
+            {{-- LDM END --}}
+        @endcan
+
+
+        @can('Single Airline Flight LIR View')
+            {{-- LIR BEGIN --}}
+            <div class="tab-pane fade" id="kt_tab_pane_5" role="tabpanel">
+                @forelse($flight_messages->where('message_type','LIR') as $message)
+                    <div class="popupYellowBody mt-2 lir-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
+                @endforelse
+            </div>
+            {{-- LIR END --}}
+        @endcan
+
+
+        @can('Single Airline Flight LDS View')
+            {{-- LDS --}}
+            <div class="tab-pane fade" id="kt_tab_pane_6" role="tabpanel">
+                @forelse($flight_messages->where('message_type','LDS') as $message)
+                    <div class="popupYellowBody mt-2 lds-body p-3 mb-2">
+                        <pre class="bg-transparent fs-8">{!! $message['message'] !!}</pre>
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 lds-body p-3 mb-2">No LDS data available</div>
+                @endforelse
+            </div>
+            {{-- LDS --}}
+        @endcan
+
+        @can('Single Airline Flight NOCTOC View')
+            {{-- NOTOC --}}
+            <div class="tab-pane fade" id="kt_tab_pane_7" role="tabpanel">
+                @forelse($flight_messages->where('message_type','NOTOC') as $message)
+                    <div class="popupYellowBody mt-2 notoc-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 notoc-body p-3 mb-2">No NOTOC data available</div>
+                @endforelse
+            </div>
+            {{-- NOTOC --}}
+        @endcan
+
+
+
+        @can('Single Airline Flight PAL CAL View')
+            {{-- PAL CAL --}}
+            <div class="tab-pane fade" id="kt_tab_pane_9" role="tabpanel">
+                @forelse($flight_messages->whereIn('message_type',['PAL','CAL']) as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 pal-body p-3 mb-2">No PAL/CAL data available</div>
+                @endforelse
+            </div>
+            {{-- PAL CAL --}}
+        @endcan
+
+
+
+        @can('Single Airline Flight CPM View')
+            {{-- CPM --}}
+            <div class="tab-pane fade" id="kt_tab_pane_8" role="tabpanel">
+                @forelse($flight_messages->where('message_type','CPM') as $message)
+                    <div class="popupYellowBody mt-2 cpm-body p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 cpm-body p-3 mb-2">No CPM data available</div>
+                @endforelse
+            </div>
+            {{-- CPM --}}
+        @endcan
+
+
+        @can('Single Airline Flight PSM View')
+            {{-- PSM --}}
+            <div class="tab-pane fade" id="kt_tab_pane_10" role="tabpanel">
+                @forelse($flight_messages->where('message_type','PSM') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 psm-body p-3 mb-2">No PSM data available</div>
+                @endforelse
+            </div>
+            {{-- PSM --}}
+        @endcan
+
+
+        @can('Single Airline Flight PTM View')
+            {{-- PTM --}}
+            <div class="tab-pane fade" id="kt_tab_pane_11" role="tabpanel">
+                @forelse($flight_messages->where('message_type','PTM') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 ptm-body p-3 mb-2">No PTM data available</div>
+                @endforelse
+            </div>
+            {{-- PTM --}}
+        @endcan
+
+
+        @can('Single Airline Flight UCM View')
+            {{-- UCM --}}
+            <div class="tab-pane fade" id="kt_tab_pane_12" role="tabpanel">
+                @forelse($flight_messages->where('message_type','UCM') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 ucm-body p-3 mb-2">No UCM data available</div>
+                @endforelse
+            </div>
+            {{-- UCM --}}
+        @endcan
+
+
+        @can('Single Airline Flight TPM View')
+            {{-- TPM --}}
+            <div class="tab-pane fade" id="kt_tab_pane_13" role="tabpanel">
+                @forelse($flight_messages->where('message_type','TPM') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 tpm-body p-3 mb-2">No TPM data available</div>
+                @endforelse
+            </div>
+            {{-- TPM --}}
+        @endcan
+
+
+        @can('Single Airline Flight CREW View')
+            {{-- CREW --}}
+            <div class="tab-pane fade" id="kt_tab_pane_14" role="tabpanel">
+                @forelse($flight_messages->where('message_type','CREW') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 crew-body p-3 mb-2">No CREW data available</div>
+                @endforelse
+            </div>
+            {{-- CREW --}}
+        @endcan
+
+
+        @can('Single Airline Flight ACDM View')
+            {{-- ACDM --}}
+            <div class="tab-pane fade" id="kt_tab_pane_17" role="tabpanel">
+                @forelse($flight_messages->where('message_type','ACDM') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 acdm-body p-3 mb-2">No ACDM data available</div>
+                @endforelse
+            </div>
+            {{-- ACDM --}}
+        @endcan
+
+
+
+        @can('Single Airline Flight OTHS View')
+            {{-- OTHS --}}
+            <div class="tab-pane fade" id="kt_tab_pane_15" role="tabpanel">
+                @forelse($flight_messages->where('message_type','OTHS') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class=" mt-2 oths-body p-3 mb-2">No OTHS data available</div>
+                @endforelse
+            </div>
+            {{-- OTHS --}}
+        @endcan
+
+
+        @can('Single Airline Flight SOD View')
+            {{-- SOD --}}
+            <div class="tab-pane fade" id="kt_tab_pane_16" role="tabpanel">
+                @forelse($flight_messages->where('message_type','SOD') as $message)
+                    <div class="arrivalBody p-3 mb-2">
+                        {!! nl2br($message['message']) !!}
+                        @if ($message['merge_message'])
+                            <hr>
+                            Source: {{ $message['merge_message']['source'] }}<br>
+                            Received: {{ $message['merge_message']['received_datetime'] }}<br>
+                            Updated:
+                            {{ _format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s') }}
+                        @endif
+                        <hr>
+                        Source: {{ $message['source'] }}<br>
+                        Received: {{ $message['received_datetime'] }}<br>
+                        Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
+                    </div>
+                @empty
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
+                                <table class="table-responsive border-bottom w-100 tableStandard">
+                                    <thead>
+                                        <tr>
+                                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">SLA
+                                            </th>
+                                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                                Staff
+                                            </th>
+                                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                                Start Time
+                                            </th>
+                                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                                Release Time
+                                            </th>
+                                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                                Duration
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="bgLightYellow ">
+                                            <td><span
+                                                    class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">CKIN</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Required :
+                                                    1</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightGrey">
+                                            <td class="">1
+                                            </td>
+                                            <td>
+                                                DUS - Jane Moris
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightGrey">
+                                            <td rowspan="2">2
+                                            </td>
+                                            <td rowspan="2">
+                                                DUS - Ali Haq
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightGrey">
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightYellow ">
+                                            <td><span
+                                                    class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">GATE</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Required :
+                                                    0</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightYellow ">
+                                            <td><span
+                                                    class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">ADMIN</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Required :
+                                                    1</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightGrey">
+                                            <td>1
+                                            </td>
+                                            <td>
+                                                DUS - Jane Moris
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightGrey">
+                                            <td rowspan="2">2
+                                            </td>
+                                            <td rowspan="2">
+                                                DUS - Ali Haq
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                <span class="label fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+
+                                            </td>
+                                        </tr>
+                                        <tr class="bgLightGrey">
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                    06:30</span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                                    06:30</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                @endforelse
+            </div>
+            {{-- SOD --}}
+        @endcan
+
     </div>
 
     @push('scripts')
@@ -1491,41 +1551,41 @@
                                     enableHorizontalScrollOnDrag($scrollBody);
                                 },
                                 buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Flights",
-                        filename: 'Flights' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Flights"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Flights",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
+                                        extend: 'excelHtml5',
+                                        title: () => "Flights",
+                                        filename: 'Flights' + new Date().toISOString().slice(0, 10),
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    },
+                                    {
+                                        extend: 'csvHtml5',
+                                        text: 'CSV',
+                                        title: () => "Flights"
+                                    },
+                                    {
+                                        extend: 'pdfHtml5',
+                                        title: () => "Flights",
+                                        orientation: 'landscape',
+                                        pageSize: 'A2',
+                                        customize: (doc) => {
+                                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                            doc.content[1].layout = {
+                                                hLineWidth: () => 0.5,
+                                                vLineWidth: () => 0.1,
+                                                paddingLeft: () => 4,
+                                                paddingRight: () => 4
+                                            };
+                                        }
+                                    },
+                                    {
+                                        extend: 'copyHtml5', // Add Copy Button
+                                        text: 'Copy to Clipboard', // Customize button text
+                                        exportOptions: {
+                                            columns: ':visible' // Export only visible columns
+                                        }
+                                    }
+                                ],
                                 processing: true,
                                 searching: true,
                                 paging: true,
@@ -1620,41 +1680,42 @@
                                 [10, 25, 50, 100, 500, "All"]
                             ],
                             buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Flight-Messages",
-                        filename: 'Flight-Messages_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Flight-Messages"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Flight-Messages",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
+                                    extend: 'excelHtml5',
+                                    title: () => "Flight-Messages",
+                                    filename: 'Flight-Messages_' + new Date().toISOString().slice(0,
+                                        10),
+                                    exportOptions: {
+                                        columns: ':visible' // Export only visible columns
+                                    }
+                                },
+                                {
+                                    extend: 'csvHtml5',
+                                    text: 'CSV',
+                                    title: () => "Flight-Messages"
+                                },
+                                {
+                                    extend: 'pdfHtml5',
+                                    title: () => "Flight-Messages",
+                                    orientation: 'landscape',
+                                    pageSize: 'A2',
+                                    customize: (doc) => {
+                                        doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                        doc.content[1].layout = {
+                                            hLineWidth: () => 0.5,
+                                            vLineWidth: () => 0.1,
+                                            paddingLeft: () => 4,
+                                            paddingRight: () => 4
+                                        };
+                                    }
+                                },
+                                {
+                                    extend: 'copyHtml5', // Add Copy Button
+                                    text: 'Copy to Clipboard', // Customize button text
+                                    exportOptions: {
+                                        columns: ':visible' // Export only visible columns
+                                    }
+                                }
+                            ],
                             dom: 'lfrtip',
                             fixedHeader: true,
                             columns: [{
@@ -1782,25 +1843,25 @@
                             }
                         });
 
-            // Export to CSV
-            $('.exportCsv2').on('click', function() {
-                table.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
+                        // Export to CSV
+                        $('.exportCsv2').on('click', function() {
+                            table.button('.buttons-csv').trigger(); // Trigger CSV export
+                        });
 
-            // Export to Excel
-            $('.exportExcel2').on('click', function() {
-                table.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+                        // Export to Excel
+                        $('.exportExcel2').on('click', function() {
+                            table.button('.buttons-excel').trigger(); // Trigger Excel export
+                        });
 
-            // Export to PDF
-            $('.exportPdf2').on('click', function() {
-                table.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
+                        // Export to PDF
+                        $('.exportPdf2').on('click', function() {
+                            table.button('.buttons-pdf').trigger(); // Trigger PDF export
+                        });
 
-            // Trigger Copy to Clipboard
-            $('.copyToClipboard2').on('click', function() {
-                table.button('.buttons-copy').trigger();
-            });
+                        // Trigger Copy to Clipboard
+                        $('.copyToClipboard2').on('click', function() {
+                            table.button('.buttons-copy').trigger();
+                        });
                         $('#searchMessages').on('keyup', function() {
                             table.search($('#searchMessages').val()).draw();
                         });

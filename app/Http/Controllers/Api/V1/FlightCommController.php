@@ -3,11 +3,18 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
+use App\Models\Admin\AirlineSSRSetting;
+use App\Models\Admin\FlightNumber;
 use App\Models\Arr;
 use App\Models\User;
+use App\Services\FlightChatNotifier;
 use Auth;
 use App\Models\Chat;
 use App\Models\Admin\Airport;
+use App\Models\Occ;
+use App\Models\TRC;
 use App\Models\Admin\Messages;
 use App\Models\ChatRecipient;
 use App\Models\FavoriteFlight;
@@ -973,14 +980,17 @@ class FlightCommController extends Controller
 
          $chats = Chat::select('id','flight_id','sender_id','message','attachment','type','file_name','message_from','json_chat','created_at')
              ->where('flight_id', $flight_id)
-             ->with('user:id,name')->orderBy('created_at')
+             ->with('user:id,name,airport_id')->orderBy('created_at')
              ->get();
 
          $data = $chats->map(function ($chat) {
+
+
              return [
                  'flight_id'     => $chat->flight_id,
                  'sender_id'     => $chat->sender_id,
                  'sender_name'   => $chat->user->name ?? '',
+                 'station'       => $chat->user->airport->iata_code ?? '',
                  'message'       => $chat->message,
                  'attachment'    => $chat->attachment,
                  'file_name'     => $chat->file_name,
@@ -1110,6 +1120,325 @@ class FlightCommController extends Controller
 
      }
 
+     // End Attachment
+
+    // Send TRC In Chat
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/send-trc",
+     *     operationId="TrcSend",
+     *     tags={"Flight Comm"},
+     *     summary="Send TRC in Chat",
+     *     description="Send TRC in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *              @OA\Property(property="aircraft_type_id", type="integer", example= 35),
+     *              @OA\Property(property="aircraft_id", type="integer", example= 236),
+     *              @OA\Property(property="gate", type="string", example="b431"),
+     *              @OA\Property(property="stand", type="integer", example=12),
+     *              @OA\Property(property="baggage_belt", type="integer", example=122),
+     *              @OA\Property(property="name", type="string", example="John Doe"),
+     *              @OA\Property(property="mobile", type="string", example="03001234567"),
+     *              @OA\Property(property="remarks", type="string", example="All procedures followed."),
+     *              @OA\Property(property="before_arrival", type="string", format="time", example="08:15:00"),
+     *              @OA\Property(property="before_departure", type="string", format="time", example="09:30:00"),
+     *              @OA\Property(property="after_departure", type="string", format="time", example="10:45:00"),
+     *              @OA\Property(property="crew", type="integer", example=6),
+     *              @OA\Property(property="pantry", type="integer", example=2),
+     *              @OA\Property(property="captain", type="string", example="43"),
+     *              @OA\Property(property="dow", type="integer", example=12),
+     *              @OA\Property(property="doi_trc", type="integer", example=30),
+     *              @OA\Property(property="mtow", type="integer", example=60),
+     *              @OA\Property(property="rtow", type="integer", example=58),
+     *              @OA\Property(property="taxi", type="number", format="float", example=120),
+     *              @OA\Property(property="block", type="number", format="float", example=152),
+     *              @OA\Property(property="trip", type="number", format="float", example=120),
+     *              @OA\Property(property="eet", type="string", example="11"),
+     *              @OA\Property(property="tof_fuel", type="number", format="float", example=14),
+     *              @OA\Property(property="uplifted", type="number", format="float", example=16),
+     *              @OA\Property(property="altn", type="number", format="float", example=20)
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Trc Send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Trc Send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+     public function sendTrc(Request $request)
+     {
+         $validator = Validator::make($request->all(),[
+             'flight_id' => 'required|integer',
+         ]);
+
+         if($validator->fails()){
+             $errors = $validator->errors()->toArray();
+             foreach($errors as $error){
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+         $flight_id = $request->flight_id;
+
+         $flight = Flight::find($flight_id);
+
+         if ($flight) {
+             $flight->aircraft_id       = $request->aircraft_id;
+             $flight->baggage           = $request->baggage_belt;
+             $flight->aircraft_type_id  = $request->aircraft_type_id;
+             $flight->gate              = $request->gate;
+             $flight->pos               = $request->stand;
+             $flight->save();
+         }
+
+
+
+
+
+         $trc = TRC::firstOrNew(['flight_id' => $flight_id]);
+
+         $fields = [
+             'crew', 'mobile','doi_trc', 'captain', 'trip', 'uplifted', 'altn',
+             'tof_fuel','rtow', 'name', 'dow', 'block', 'mtow',
+             'after_departure', 'remarks', 'before_departure', 'eet',
+             'before_arrival', 'taxi', 'pantry'
+         ];
+
+         foreach ($fields as $field) {
+             if ($request->has($field)) {
+                 $trc->$field = $request->$field;
+             }
+         }
+
+         $trc->save();
+
+
+         $chat = [
+             'crew', 'mobile', 'aircraft_id', 'doi_trc', 'captain', 'trip', 'uplifted', 'altn',
+             'tof_fuel', 'baggage_belt', 'rtow', 'gate', 'name', 'dow', 'block', 'mtow',
+             'after_departure', 'remarks', 'before_departure', 'eet', 'stand', 'aircraft_type_id',
+             'before_arrival', 'taxi', 'pantry'
+         ];
+
+         $data = [
+             'flight_id'     => $flight_id,
+             'sender_id'     => Auth::user()->id,
+             'message_from'  => 'TRC',
+             'json_chat'     => json_encode($request->only($chat)),
+
+         ];
+
+
+         $chat = Chat::create($data);
+
+         if ($chat) {
+             $users = User::select('id')->get();
+             foreach ($users as $user) {
+                 if ($user->id != Auth::user()->id) {
+                     ChatRecipient::create([
+                         'chat_id'       => $chat->id,
+                         'recipient_id'  => $user->id,
+                     ]);
+                 }
+             }
+         }
+
+         return RESTAPIHelper::response($data, true, 'TRC sent successfully!');
+
+
+     }
+
+    // End TRC In Chat
+
+
+    // SRR Start
+
+    // Get SSR dropdown options Form Airline Setting
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/ssr-option-get",
+     *     operationId="getSSROptions",
+     *     tags={"Flight Comm"},
+     *     summary="Fetch SSR options from Airline Settings",
+     *     description="Fetch SSR options from Airline Settings",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function getSSROption(Request $request){
+
+
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $flight_id = $request->flight_id;
+
+        $flight = Flight::select('id','airline_id')
+            ->where('id', $flight_id)
+            ->first();
+
+        if (!$flight) {
+            return RESTAPIHelper::response([], false, 'Flight not found');
+        }
+
+
+        $ssrSetting = AirlineSSRSetting::where('airline_id', $flight->airline_id)->first();
+        $ssr = $ssrSetting ? json_decode($ssrSetting->ssr_value, true) : [];
+
+        return RESTAPIHelper::response($ssr, true, 'SSR options fetched successfully!');
+    }
+
+
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/ssr-send",
+     *     operationId="submitSSR",
+     *     tags={"Flight Comm"},
+     *     summary="SSR send in Chat",
+     *     description="SSR send in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"flight_id", "ssr_fields"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="integer",
+     *                     example=58213
+     *                 ),
+     *                 @OA\Property(
+     *                     property="ssr_fields",
+     *                     type="object",
+     *                     additionalProperties={
+     *                         "type": "string"
+     *                     },
+     *                     example={
+     *                         "AVIH": "gh",
+     *                         "BBSL": "sh"
+     *                     },
+     *                     description="Key-value pairs of SSR codes and their values"
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Submitted Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Flight Not Found"),
+     * )
+     */
+    public function sendSSR(Request $request , FlightChatNotifier $notifier){
+
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+
+        $ssr = ssr_save($request, $notifier);
+
+        if ($ssr) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'SSR',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'SSR sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send SSR data');
+    }
+
+
     // Send Arr
 
     /**
@@ -1165,7 +1494,563 @@ class FlightCommController extends Controller
      * )
      */
 
-    public function sendArr(Request $request){
+    public function sendArr(Request $request, FlightChatNotifier $notifier){
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+
+         $arr = arr_save($request, $notifier);
+
+        if ($arr) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'ARR',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'ARR sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send Arr data');
+
+    }
+
+     // End Send Arr
+
+
+    // DSR Start
+
+
+    // Get All Flight Numbers for DSR
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/all-flight-numbers",
+     *     operationId="AllFlightNumbers",
+     *     tags={"Flight Comm"},
+     *     summary="Get All Flight Numbers for DSR",
+     *     description="Get All Flight Numbers for DSR",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flight Number Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flight Number Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function allFlightNumbers(Request $request)
+    {
+        $flightno = FlightNumber::select('id','flight_info')->get();
+        $flight_numbers = $flightno->map(function ($flight) {
+            return [
+                'id' => $flight->id,
+                'flight_info' => $flight->flight_info,
+            ];
+        });
+
+        return RESTAPIHelper::response($flight_numbers, true, 'Flight Numbers get successfully!');
+
+    }
+
+    //End Get All Flight Numbers
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/dsr-send",
+     *     operationId="sendDsr",
+     *     tags={"Flight Comm"},
+     *     summary="Send DSR in Chat",
+     *     description="Send DSR in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *                 @OA\Property(
+     *                      property="flight_no",
+     *                      type="integer",
+     *                      description="Flight ID (from dropdown)",
+     *                      example=6
+     *                  ),
+     *                  @OA\Property(
+     *                      property="doi",
+     *                      type="string",
+     *                      format="date",
+     *                      description="Date of issue",
+     *                      example="2025-05-23"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="date",
+     *                      type="string",
+     *                      format="date",
+     *                      description="Transaction date",
+     *                      example="2025-05-23"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="pax_name",
+     *                      type="string",
+     *                      description="Passenger name",
+     *                      example="John Doe"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="currency",
+     *                      type="string",
+     *                      enum={"EURO", "USD", "GBP"},
+     *                      description="Currency type",
+     *                      example="USD"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="amount",
+     *                      type="number",
+     *                      format="float",
+     *                      description="Transaction amount",
+     *                      example="200.50"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="pnr",
+     *                      type="string",
+     *                      description="Passenger Name Record",
+     *                      example="AB12CD"
+     *                  ),
+     *
+     *                  @OA\Property(
+     *                      property="fop",
+     *                      type="string",
+     *                      enum={"Cash", "Credit Card", "Invoive"},
+     *                      description="Form of payment",
+     *                      example="Credit Card"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="service_type",
+     *                      type="string",
+     *                      enum={
+     *                          "TKT/EMD - NEW",
+     *                          "TKT/EMD - REISSUE",
+     *                          "DATE CHANGE",
+     *                          "XSBG",
+     *                          "EXST"
+     *                      },
+     *                      description="Type of service provided",
+     *                      example="TKT/EMD - REISSUE"
+     *                  )
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="DSR send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="DSR send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+
+
+
+    public function sendDSR(Request $request, FlightChatNotifier $notifier)
+    {
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $dsr = dsr_save($request, $notifier);
+
+        if ($dsr) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'DSR',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'DSR sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send DSR data');
+    }
+
+    // Send DSR In Chat
+
+
+
+
+    // Send FHR in Chat
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/fhr-send",
+     *     operationId="sendFhr",
+     *     tags={"Flight Comm"},
+     *     summary="Send FHR in Chat",
+     *     description="Send FHR in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *              @OA\Property(
+     *                      property="MISSED_ARTSG_5_EXPLANATION",
+     *                      type="string",
+     *                      description="Explanation for missed ARTG-5 compliance",
+     *                      example="Crew arrival delayed, GSE unserviceable."
+     *                  ),
+     *
+     *               @OA\Property(
+     *                      property="DELAY_EXPLANATION",
+     *                      type="string",
+     *                      description="Overall explanation for the delay",
+     *                      example="Security clearance delay from local authorities."
+     *                  ),
+     *                @OA\Property(
+     *                      property="CHECK-IN/TKTG ISSUES",
+     *                      type="string",
+     *                      description="Issues during check-in or ticketing",
+     *                      example="System down for 15 mins during peak check-in."
+     *                  ),
+     *                 @OA\Property(
+     *                      property="RAMP/CREWDISRUPTIVE PAX ETC",
+     *                      type="string",
+     *                      description="Ramp issues or disruptive passengers",
+     *                      example="Ramp congestion + one disruptive pax had to be offloaded."
+     *                  ),
+     *
+     *                  @OA\Property(
+     *                      property="SAFETY/SECURITY/SYSTEM",
+     *                      type="string",
+     *                      description="Safety, security, or system-related issues",
+     *                      example="SITA system crash triggered security protocol."
+     *                  ),
+     *                  @OA\Property(
+     *                      property="OTHER",
+     *                      type="string",
+     *                      description="Other miscellaneous issues",
+     *                      example="Late positioning of aircraft."
+     *                  ),
+     *
+     *                  @OA\Property(
+     *                      property="INVOL DENIED BOARDING",
+     *                      type="string",
+     *                      description="Involuntary denied boarding cases and reasons",
+     *                      example="Overbooking resulted in 2 IDBs due to misconnects."
+     *                  )
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flight Details Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flight Details Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function sendFhr(Request $request, FlightChatNotifier $notifier){
+            return $request;
+    }
+
+
+    // End Send FHR in Chat
+
+
+    // Get Aircraft Type
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-aircraft-type",
+     *     operationId="getAircraftType",
+     *     tags={"Flight Comm"},
+     *     summary="Get Aircraft Type",
+     *     description="Get Aircraft Type",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Aircraft Type Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Aircraft Type Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+     public function aircraftType(Request $request)
+     {
+         $validator = Validator::make($request->all(),[
+             'flight_id' => 'required|integer',
+         ]);
+
+         if($validator->fails()){
+             $errors = $validator->errors()->toArray();
+             foreach($errors as $error){
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+         $flight_id = $request->flight_id;
+
+         $flight = Flight::select('id','airline_id')->where('id',$flight_id)->first();
+
+         if (!$flight) {
+             return RESTAPIHelper::response('Flight not found.', false, 'not_found');
+         }
+
+         $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')
+             ->orderBy('name', 'asc')
+             ->where('airline_id', $flight->airline_id)
+             ->get();
+
+         $data = $aircraftTypes->map(function ($type) {
+             return [
+                 'id'          => $type->id,
+                 'name'        => $type->name,
+                 'iata_name'   => $type->iata_name,
+                 'icao'        => $type->icao,
+             ];
+         });
+
+         return RESTAPIHelper::response($data, true, 'Aircraft types fetched successfully');
+     }
+
+
+
+    // Get Aircraft Registration
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-aircraft-reg",
+     *     operationId="getAircraftRegistration",
+     *     tags={"Flight Comm"},
+     *     summary="Get Aircraft Registration",
+     *     description="Get Aircraft Registration",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Aircraft Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Aircraft Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+     public function aircraftRegistration(Request $request)
+     {
+         $validator = Validator::make($request->all(),[
+             'flight_id' => 'required|integer',
+         ]);
+
+         if($validator->fails()){
+             $errors = $validator->errors()->toArray();
+             foreach($errors as $error){
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+         $flight_id = $request->flight_id;
+
+         $flight = Flight::select('id','airline_id')->where('id',$flight_id)->first();
+
+         if (!$flight) {
+             return RESTAPIHelper::response('Flight not found.', false, 'not_found');
+         }
+
+         $aircrafts = Aircraft::select('id', 'name', 'mvt_name')
+             ->orderBy('name', 'asc')
+             ->where('airline_id', $flight->airline_id)
+             ->get();
+
+         $data = $aircrafts->map(function ($aircraft) {
+             return [
+                 'id'          => $aircraft->id,
+                 'name'        => $aircraft->name,
+                 'mvt_name'    =>  $aircraft->mvt_name,
+             ];
+         });
+
+         return RESTAPIHelper::response($data, true, 'Aircraft fetched successfully');
+
+
+     }
+
+
+
+   // Get Flight Numbers For TRC and Ckin
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-flight-no",
+     *     operationId="getFlightNumbers",
+     *     tags={"Flight Comm"},
+     *     summary="Get Flight Number",
+     *     description="Get Flight Number",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flight Number Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flight Number Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+    public function flightNumber(Request $request)
+    {
         $validator = Validator::make($request->all(),[
             'flight_id' => 'required|integer',
         ]);
@@ -1178,122 +2063,338 @@ class FlightCommController extends Controller
         }
 
         $flight_id = $request->flight_id;
-        $arr_exist = Arr::where('flight_id', $flight_id)->first();
 
-        $arrData = [];
+        $flight = Flight::select('id','airline_id','flight_info')->where('id',$flight_id)->first();
 
-        $lofo = isset($request->lofo) ? ' ' . $request->lofo : ' ';
-        $lofo_remarks = isset($request->lofo_remarks) ? ' ' . $request->lofo_remarks : ' ';
-        $start_time = isset($request->start_time) ? ' ' . $request->start_time : ' ';
-        $end_time = isset($request->end_time) ? ' ' . $request->end_time : ' ';
-        $mhb_ahl = isset($request->mhb_ahl) ? ' ' . $request->mhb_ahl : ' ';
-        $ohd = isset($request->ohd) ? ' ' . $request->ohd : ' ';
-        $dpr = isset($request->dpr) ? ' ' . $request->dpr : ' ';
+        if (!$flight) {
+            return RESTAPIHelper::response('Flight not found.', false, 'not_found');
+        }
 
-        if (!empty($lofo) || !empty($lofo_remarks) || !empty($start_time) || !empty($end_time)
-            || !empty($mhb_ahl) || !empty($ohd) || !empty($ohd)
-        ) {
-            $lofo = !empty($lofo) ? $lofo : $arr_exist->lofo;
-            $lofo_remarks = !empty($lofo_remarks) ? $lofo_remarks : $arr_exist->lofo_remarks;
-            $start_time = !empty($start_time) ? $start_time : $arr_exist->start_time;
-            $end_time = !empty($end_time) ? $end_time : $arr_exist->end_time;
-            $mhb_ahl = !empty($mhb_ahl) ? $mhb_ahl : $arr_exist->mhb_ahl;
-            $ohd = !empty($ohd) ? $ohd : $arr_exist->ohd;
-            $dpr = !empty($dpr) ? $dpr : $arr_exist->dpr;
 
-            $arrData = [
-                'lofo' => $lofo,
-                'lofo_remarks' => $lofo_remarks,
-                'start_time' => $start_time,
-                'end_time' => $end_time,
-                'mhb_ahl' => $mhb_ahl,
-                'ohd' => $ohd,
-                'dpr' => $dpr,
+        $flight_numbers = FlightNumber::where('airline_id', $flight->airline_id)->get();
+
+
+        $data = $flight_numbers->map(function ($flight_number) use ($flight) {
+            $departure_airport = $flight_number->departureAirport ? $flight_number->departureAirport->iata_code : '';
+            $arrival_airport =  $flight_number->arrivalAirport ? $flight_number->arrivalAirport->iata_code : '';
+
+            return [
+                'flight_id'          => $flight_number->id,
+                'flight_info' => $flight_number->flight_info . ' (' .$departure_airport .'-'. $arrival_airport . ')',
             ];
-        }
+        });
 
-
-
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'message_from' => 'ARR',
-            'chat' => json_encode($arrData),
-        ];
-
-        if ($arr_exist) {
-
-            if (!is_null($request->lofo)) {
-                $arr_exist->lofo = $request->lofo;
-            }
-            if (!is_null($request->lofo_remarks)) {
-                $arr_exist->lofo_remarks = $request->lofo_remarks;
-            }
-            if (!is_null($request->start_time)) {
-                $arr_exist->start_time = $request->start_time;
-            }
-            if (!is_null($request->end_time)) {
-                $arr_exist->end_time = $request->end_time;
-            }
-            if (!is_null($request->mhb_ahl)) {
-                $arr_exist->mhb_ahl = $request->mhb_ahl;
-            }
-            if (!is_null($request->ohd)) {
-                $arr_exist->ohd = $request->ohd;
-            }
-            if (!is_null($request->dpr)) {
-                $arr_exist->dpr = $request->dpr;
-            }
-
-            $arr_exist->save();
-        } else {
-            $arr = new Arr;
-            if (!is_null($request->lofo)) {
-                $arr->lofo = $request->lofo;
-            }
-            if (!is_null($request->lofo_remarks)) {
-                $arr->lofo_remarks = $request->lofo_remarks;
-            }
-            if (!is_null($request->start_time)) {
-                $arr->start_time = $request->start_time;
-            }
-            if (!is_null($request->end_time)) {
-                $arr->end_time = $request->end_time;
-            }
-            if (!is_null($request->mhb_ahl)) {
-                $arr->mhb_ahl = $request->mhb_ahl;
-            }
-            if (!is_null($request->ohd)) {
-                $arr->ohd = $request->ohd;
-            }
-            if (!is_null($request->dpr)) {
-                $arr->dpr = $request->dpr;
-            }
-            $arr->flight_id = $request->flight_id;
-
-            $arr->save();
-        }
-
-        $chat = Chat::create($data);
-        if (!empty($chat)) {
-            $users = User::select('id')->get();
-            foreach ($users as $key => $user) {
-                // $is_seen    =   0;
-                if (Auth::user()->id != $user->id) {
-                    ChatRecipient::create([
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user->id,
-                    ]);
-                }
-            }
-        }
-
-        return RESTAPIHelper::response($data, true, 'Arr send Successfully!');
-
-
-
+        return RESTAPIHelper::response($data, true, 'Flight numbers fetched successfully');
     }
 
+    //End Flight Numbers For TRC and Ckin
+
+
+    // Occ Start
+
+    // Get Airlines
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-airlines",
+     *     operationId="airline",
+     *     tags={"Flight Comm"},
+     *     summary="Get Airlines for Occ",
+     *     description="Get Airlines for Occ",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Airline Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Airline Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function airlines(Request $request)
+    {
+        $airlines = Airline::select('id','name','iata','icao')->get();
+
+
+        $data = $airlines->map(function ($airline) {
+            return [
+                'id' => $airline->id,
+                'iata'=> $airline->iata,
+                'icao' => $airline->icao,
+                'name' => $airline->name,
+            ];
+        });
+
+        return RESTAPIHelper::response($data, true, 'Airlines get successfully!');
+    }
+
+    // End Airline
+
+    // Get Flight number thorugh Airline
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-airline-flight-number",
+     *     operationId="getAirlineFlightNumber",
+     *     tags={"Flight Comm"},
+     *     summary="Get Flight Number through Airline ID in OCC",
+     *     description="Get Flight Number through Airline ID in OCC",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"airline_id"},
+     *                 @OA\Property(
+     *                     property="airline_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="49"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flight Numbers get successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flight Numbers get successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function getFlightNoThroughAirlin(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'airline_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $flightNumbers = FlightNumber::where('airline_id', $request->airline_id)->select('id', 'flight_info')->get();
+
+        $data = $flightNumbers->map(function ($flt_no) {
+            return [
+                'id' => $flt_no->id,
+                'flight_info' => $flt_no->flight_info,
+            ];
+        });
+
+        return RESTAPIHelper::response($data, true, 'Flight Numbers get successfully!');
+    }
+
+    //End Get Flight number thorugh Airline
+
+
+    // Get Aiports
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-airports",
+     *     operationId="airport",
+     *     tags={"Flight Comm"},
+     *     summary="Get Airports for Occ",
+     *     description="Get Airports for Occ",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Airports get successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Airports get successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+    public function airports(Request $request)
+    {
+        $airports = Airport::select('id','handling_airport','iata_code','icao_code')
+            ->where('handling_airport', 1)->get();
+
+
+
+        $data = $airports->map(function ($airports) {
+            return [
+                'id' => $airports->id,
+                'iata'=> $airports->iata_code,
+                'icao' => $airports->icao_code,
+            ];
+        });
+
+        return RESTAPIHelper::response($data, true, 'Airports get successfully!');
+    }
+
+   // End Airports
+
+    // Save Occ
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/occ-send",
+     *     operationId="sendOcc",
+     *     tags={"Flight Comm"},
+     *     summary="Send Occ Message",
+     *     description="Send Occ Message",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *                 @OA\Property(
+     *                      property="from",
+     *                      type="string",
+     *                      format="date",
+     *                      description="Start date of the broadcast range",
+     *                      example="24-May-2025"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="to",
+     *                      type="string",
+     *                      format="date",
+     *                      description="End date of the broadcast range",
+     *                      example="31-May-2025"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="airline",
+     *                      type="integer",
+     *                      description="Selected airline ID",
+     *                      example=49
+     *                  ),
+     *                  @OA\Property(
+     *                      property="airport",
+     *                      type="array",
+     *                      @OA\Items(type="integer"),
+     *                      example={337, 339}
+     *                  ),
+     *
+     *                  @OA\Property(
+     *                      property="flight_no",
+     *                      type="array",
+     *                      @OA\Items(type="integer"),
+     *                      example={22, 23}
+     *                  ),
+     *
+     *                  @OA\Property(
+     *                      property="type",
+     *                      type="string",
+     *                      enum={"departure", "arrival", "all"},
+     *                      description="Filter type: DEPARTURE, ARRIVAL, or ALL",
+     *                      example="all"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="broadcast_message",
+     *                      type="string",
+     *                      description="Message to be broadcasted",
+     *                      example="Due to weather conditions, all departures are delayed by 30 minutes."
+     *                  )
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flight Details Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flight Details Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+     public function sendOCC(Request $request, FlightChatNotifier $notifier)
+     {
+         $occ = occ_save($request, $notifier);
+
+         if ($occ) {
+
+             $data = [
+                 'sender_id'     => Auth::user()->id,
+                 'message_from'  => 'OCC',
+             ];
+             return RESTAPIHelper::response($data, true, 'OCC sent successfully!');
+
+         }
+
+         return RESTAPIHelper::response([], false, 'Failed to send OCC data');
+
+
+
+
+     }
 
 
 

@@ -78,14 +78,14 @@
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Enter ICAO Code</label>
                             <div class="input-group">
                                 <input required="" type="text" name="icao" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7 mb-3">
                             <label class="w-175px">Enter IATA Code</label>
                             <div class="input-group">
                                 <input required="" type="text" name="iata" autocomplete="off" class="input rounded"
@@ -94,7 +94,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="submit"
                             class="submitButton operatorBtn h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                             class="fa-save fa-solid"></i></button>
@@ -132,14 +132,14 @@
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Enter ICAO Code</label>
                             <div class="input-group">
                                 <input required="" type="text" id="operator_icao" name="icao" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7 mb-3">
                             <label class="w-175px">Enter IATA Code</label>
                             <div class="input-group">
                                 <input required="" type="text" id="operator_iata" name="iata" autocomplete="off" class="input rounded"
@@ -148,7 +148,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="button"
                             class="submitButton updateOperator  h-30px submitButton-green d-flex justify-content-between align-items-center">Update<i
                             class="fa-save fa-solid"></i></button>

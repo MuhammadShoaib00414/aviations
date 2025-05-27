@@ -21,7 +21,7 @@ class LeaveTypeController extends Controller
 {
     public function index()
     {
-        if (\Auth::user()->can('Leave Type')) {
+        if (\Auth::user()->can('Leave Type View')) {
 
             //            $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
             $leaveTypes = LeaveType::all();
@@ -35,7 +35,7 @@ class LeaveTypeController extends Controller
     public function create()
     {
 
-        if (\Auth::user()->can('Create Leave Type')) {
+        if (\Auth::user()->can('Leave Type Create')) {
             return view('leavetype.create');
         } else {
             return response()->json(['error' => __('Permission denied.')], 401);

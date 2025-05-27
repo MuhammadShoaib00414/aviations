@@ -56,31 +56,38 @@
     <hr>
     <div class="main">
         <ul class="nav nav-tabs nav-line-tabs fs-6 p-0" role="tablist">
-            <li class="nav-item-inner px-0" role="presentation">
-                <a data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
-                    href="#turnaroundTable" role="tab" aria-selected="true" id="turnarounTable-na">Turnaround
-                    Service</a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  "
-                    href="#turnaroundTable2" role="tab" aria-selected="false" tabindex="-1"
-                    id="turnarounTable2-na">Turnaround Details</a>
-            </li>
+            @can('Turnaround Service View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a data-bs-toggle="tab"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
+                        href="#turnaroundTable" role="tab" aria-selected="true" id="turnarounTable-na">Turnaround
+                        Service</a>
+                </li>
+            @endcan
+
+            @can('Turnaround Details View')
+                <li class="nav-item-inner" role="presentation">
+                    <a data-bs-toggle="tab"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  "
+                        href="#turnaroundTable2" role="tab" aria-selected="false" tabindex="-1"
+                        id="turnarounTable2-na">Turnaround Details</a>
+                </li>
+            @endcan
+
         </ul>
         <div class="tab-content" id="turnAroundTables">
-            <div id="turnaroundTable" role="tabpanel" class="tab-pane fade show active tableStandard">
-                <div class="container-fluid">
-                    <div class="row px-1">
-                        <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
-                            <div class="d-flex">
-                                <div class="input-group">
-                                    <select class="form-select fs-8 h-25px input rounded" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select Airport"
-                                        data-allow-clear="true" id="airline_id">
-                                        {{-- @foreach ($airlines as $airline)
+            @can('Turnaround Service View')
+                <div id="turnaroundTable" role="tabpanel" class="tab-pane fade show active tableStandard">
+                    <div class="container-fluid">
+                        <div class="row px-1">
+                            <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="form-select fs-8 h-25px input rounded" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select Airport"
+                                            data-allow-clear="true" id="airline_id">
+                                            {{-- @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}"
                                                 {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
                                                 <span class="w-30px"> {{ $airline->icao }}</span>
@@ -88,33 +95,33 @@
                                                 | {{ $airline->name }}
                                             </option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
-                                        data-bs-target="#addoperator">
-                                        <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
-                                            viewBox="0 0 24 24" class="icon">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
+                                        </select>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
+                                            data-bs-target="#addoperator">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
+                                                viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-2 w-lg-175px px-2 mt-3 ">
-                            <div class="table-heading-conf fw-semibold ps-2">
-                                Flight No.
-                            </div>
-                            <div class="d-flex">
-                                <div class="input-group">
-                                    <select class="input rounded h-25px fs-8" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select Flight No"
-                                        data-allow-clear="true" id="flight_number" name="flight_number">
-                                        {{-- @foreach ($flight_numbers as $flight)
+                            <div class="col-lg-2 w-lg-175px px-2 mt-3 ">
+                                <div class="table-heading-conf fw-semibold ps-2">
+                                    Flight No.
+                                </div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="input rounded h-25px fs-8" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select Flight No"
+                                            data-allow-clear="true" id="flight_number" name="flight_number">
+                                            {{-- @foreach ($flight_numbers as $flight)
                                             @php
                                                 $airport_detail = $flight->departureAirport?->iata_code ?? null;
                                                 $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
@@ -122,48 +129,48 @@
                                             @endphp
                                             <option @selected($flight_details['flight']['master_id'] == $flight->id) value="{{ $flight->id }}">{{ $flight_info . ' ' . $airport_detail }}</option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
+                                        </select>
+                                    </div>
 
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1" id="addFlightNo">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
-                                            style="width: 23px; height: 23px;">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1" id="addFlightNo">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                                style="width: 23px; height: 23px;">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Callsign</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    {{-- id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Date</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
-                                    {{-- value="{{ $flight_details['scheduled_departure_date_format']?date('d-M-Y', strtotime($flight_details['scheduled_departure_date_format'])):'' }}"
-                                  name="flight_datetime" id="flight_datetime" type="text" --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3 ">
-                            <div class="table-heading-conf fw-semibold ps-2">A/C Type</div>
-                            <div class="d-flex">
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Callsign</div>
                                 <div class="input-group">
-                                    <select class="input rounded h-25px fs-8" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select A/C Type"
-                                        data-allow-clear="true" id="aircraft_type_id">
-                                        {{-- @if (isset($flight_details['aircraft']['aircraftType']['id']))
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        {{-- id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Date</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
+                                        {{-- value="{{ $flight_details['scheduled_departure_date_format']?date('d-M-Y', strtotime($flight_details['scheduled_departure_date_format'])):'' }}"
+                                  name="flight_datetime" id="flight_datetime" type="text" --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3 ">
+                                <div class="table-heading-conf fw-semibold ps-2">A/C Type</div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="input rounded h-25px fs-8" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select A/C Type"
+                                            data-allow-clear="true" id="aircraft_type_id">
+                                            {{-- @if (isset($flight_details['aircraft']['aircraftType']['id']))
                                             <option value="{{ $flight_details['aircraft']['aircraftType']['id'] }}">{{ $flight_details['aircraft']['aircraftType']['icao'] }}</option>
                                         @elseif(isset($flight_details['flight']['aircraft_type_id']) && !empty($flight_details['flight']['aircraft_type_id']))
                                             <option value="{{ $flight_details['aircraftType']['id'] }}">{{ $flight_details['aircraftType']['icao'] }}</option>
@@ -173,30 +180,30 @@
                                         @foreach ($aircraftTypes as $aircraftType)
                                             <option value="{{ $aircraftType->id }}">{{ $aircraftType->icao }}</option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1" id="addAircraftType">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
-                                            style="width: 23px; height: 23px;">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
+                                        </select>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1" id="addAircraftType">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                                style="width: 23px; height: 23px;">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">A/C REGN</div>
-                            <div class="d-flex">
-                                <div class="input-group">
-                                    <select class="input rounded h-25px fs-8" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select A/C REGN"
-                                        data-allow-clear="true" id="aircraft_regn_id">
-                                        {{-- @if (isset($flight_details['aircraft_id']))
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">A/C REGN</div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="input rounded h-25px fs-8" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select A/C REGN"
+                                            data-allow-clear="true" id="aircraft_regn_id">
+                                            {{-- @if (isset($flight_details['aircraft_id']))
                                             <option selected value="{{ $flight_details['aircraft']['id'] }}">{{ $flight_details['aircraft']['name'] }}</option>
                                         @else
                                             <option selected disabled>Select Aircraft Regn</option>
@@ -204,279 +211,281 @@
                                         @foreach ($aircrafts as $aircraft)
                                             <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
-                                            style="width: 23px; height: 23px;" data-bs-toggle="modal"
-                                            data-bs-target="#addaircraftRegn">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Gate</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    {{-- value="{{ $flight_details['flight']['gate'] }}" id="gate"  --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Stand</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    {{-- value="{{ $flight_details['flight']['pos'] }}" id="pos" --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Baggage Belt</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    id=" " name=" " />
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mt-4 mb-0">
-                        <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                     class="input rounded py-2 w-250px ps-4" placeholder="Search "
-                                    fdprocessedid="950jj">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 ps-0 ">
-                            <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm w-95px"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                    fdprocessedid="naejdv">
-                                    <i class="ki-duotone ki-exit-up fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Export
-                                </button>
-                                <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                            clipboard</a>
+                                        </select>
                                     </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                            CSV</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                            PDF</a>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                                style="width: 23px; height: 23px;" data-bs-toggle="modal"
+                                                data-bs-target="#addaircraftRegn">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Gate</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        {{-- value="{{ $flight_details['flight']['gate'] }}" id="gate"  --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Stand</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        {{-- value="{{ $flight_details['flight']['pos'] }}" id="pos" --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Baggage Belt</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        id=" " name=" " />
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="table-responsive">
-                        <table
-                            class="table table-bordered border-dark text-center dataTable no-footer tableStandard"
-                            role="grid">
-                            <thead class="text-center">
-                                <tr>
-                                    <th class="text-nowrap px-5 align-middle" rowspan="3">AIRLINE</th>
-                                    <th class="text-nowrap px-5 align-middle" rowspan="3">FLT No.</th>
-                                    <th class="text-nowrap px-5 align-middle" rowspan="3">FLT date</th>
-                                    <th class="text-nowrap px-5 align-middle" rowspan="3">Airport</th>
-                                    <th class="text-nowrap px-5 align-middle" colspan="3"><img
-                                            src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="40px"></th>
-                                    <th class="text-nowrap px-5 align-middle" colspan="11"><img
-                                            src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
-                                </tr>
-                                <tr>
-                                    <th class="text-nowrap px-5 align-middle">AIBT | ATA</th>
-                                    <th class="text-nowrap px-5 align-middle">Open Pax Door</th>
-                                    <th class="text-nowrap px-5 align-middle">Last Deboarded Pax</th>
-                                    <th class="text-nowrap px-5 align-middle">1st Agent Gate</th>
-                                    <th class="text-nowrap px-5 align-middle">2nd Agent Gate</th>
-                                    <th class="text-nowrap px-5 align-middle">1st Pax Boarded</th>
-                                    <th class="text-nowrap px-5 align-middle">Pax no show indentification</th>
-                                    <th class="text-nowrap px-5 align-middle">Waiting List Clear</th>
-                                    <th class="text-nowrap px-5 align-middle">Last Pax Boarded</th>
-                                    <th class="text-nowrap px-5 align-middle">Last Baggage On Aircraft</th>
-                                    <th class="text-nowrap px-5 align-middle">Close Pax Door</th>
-                                    <th class="text-nowrap px-5 align-middle">AOBT | ATD</th>
-                                </tr>
-                                <tr>
-                                    <th class="flightTh"><img src="{{ asset('storage/turnIcon/arrPicc.png') }}"
-                                            height="27px"></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-door-open"></i></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-user-slash"></i></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-person"></i></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-person"></i></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-user-group"></i></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-user-check"></i></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-clock"></i></th>
-                                    <th class="flightTh"><svg fill="#646464" height="25px" width="25px"
-                                            version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128"
-                                            xml:space="preserve">
-                                            <path d="M44.7,46.3c-2.1-13.7,17.6-17.8,20.8-3.9l5.4,26.8l20.1,0c5.8,0,8.9,4.7,8.9,9v36.4c0,8.9-12.6,8.8-12.6-0.2V86.2H61.6
-                                   c-6,0-9.7-4.1-10.6-8.8L44.7,46.3z" />
-                                            <path
-                                                d="M54.1,30.3c6.5,0,11.8-5.2,11.9-11.8C66,12,60.7,6.7,54.1,6.7c-6.5,0-11.8,5.2-11.8,11.7C42.3,25,47.5,30.3,54.1,30.3" />
-                                            <path
-                                                d="M28.4,60.6c-1.4-7.6,8.6-9.4,10-1.8l4.4,23.9c1,5,4.6,9.2,9.8,10.8c1.6,0.5,3.3,0.5,4.8,0.6l14.5,0.1
-                                   c7.7,0,7.7,10.1-0.1,10.1l-15.2-0.1c-2.3,0-4.7-0.3-7-1c-9-2.7-15.3-10.1-16.9-18.7L28.4,60.6z" />
-                                        </svg></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-briefcase"></i></th>
-                                    <th class="flightTh"><i class="turnTableIcon fa-solid fa-door-closed"></i></th>
-                                    <th class="flightTh"><img src="{{ asset('storage/turnIcon/depPic.png') }}"
-                                            height="25px"></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>HAM</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-center">-</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-danger">0%</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-success">100%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>FRA</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-center">-</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td class="text-warning"> 57%</td>
-                                    <td class="text-danger">0%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>HAM</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-center">-</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td class="text-danger">0%</td>
-                                    <td class="text-success">100%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>SAW</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-center">-</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-warning"> 57%</td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-success">100%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>MUC</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-success">100%</td>
-                                    <td class="text-center">-</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td class="text-warning"> 57%</td>
-                                    <td class="text-success">100%</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="row mt-4 mb-0">
+                            <div class="col ms-0 searchCol">
+                                <div class="d-flex align-items-center position-relative my-1">
+                                    <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search "
+                                        fdprocessedid="950jj">
+                                </div>
+                            </div>
+                            <div class="col-sm-5 mt-1 ps-0 ">
+                                <div class="d-flex justify-content-end exportBtns">
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                        fdprocessedid="naejdv">
+                                        <i class="ki-duotone ki-exit-up fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Export
+                                    </button>
+                                    <div id="kt_datatable_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                clipboard</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                Excel</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                CSV</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                PDF</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-dark text-center dataTable no-footer tableStandard"
+                                role="grid">
+                                <thead class="text-center">
+                                    <tr>
+                                        <th class="text-nowrap px-5 align-middle" rowspan="3">AIRLINE</th>
+                                        <th class="text-nowrap px-5 align-middle" rowspan="3">FLT No.</th>
+                                        <th class="text-nowrap px-5 align-middle" rowspan="3">FLT date</th>
+                                        <th class="text-nowrap px-5 align-middle" rowspan="3">Airport</th>
+                                        <th class="text-nowrap px-5 align-middle" colspan="3"><img
+                                                src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="40px"></th>
+                                        <th class="text-nowrap px-5 align-middle" colspan="11"><img
+                                                src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-nowrap px-5 align-middle">AIBT | ATA</th>
+                                        <th class="text-nowrap px-5 align-middle">Open Pax Door</th>
+                                        <th class="text-nowrap px-5 align-middle">Last Deboarded Pax</th>
+                                        <th class="text-nowrap px-5 align-middle">1st Agent Gate</th>
+                                        <th class="text-nowrap px-5 align-middle">2nd Agent Gate</th>
+                                        <th class="text-nowrap px-5 align-middle">1st Pax Boarded</th>
+                                        <th class="text-nowrap px-5 align-middle">Pax no show indentification</th>
+                                        <th class="text-nowrap px-5 align-middle">Waiting List Clear</th>
+                                        <th class="text-nowrap px-5 align-middle">Last Pax Boarded</th>
+                                        <th class="text-nowrap px-5 align-middle">Last Baggage On Aircraft</th>
+                                        <th class="text-nowrap px-5 align-middle">Close Pax Door</th>
+                                        <th class="text-nowrap px-5 align-middle">AOBT | ATD</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="flightTh"><img src="{{ asset('storage/turnIcon/arrPicc.png') }}"
+                                                height="27px"></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-door-open"></i></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-user-slash"></i></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-person"></i></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-person"></i></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-user-group"></i></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-user-check"></i></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-clock"></i></th>
+                                        <th class="flightTh"><svg fill="#646464" height="25px" width="25px"
+                                                version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128"
+                                                xml:space="preserve">
+                                                <path d="M44.7,46.3c-2.1-13.7,17.6-17.8,20.8-3.9l5.4,26.8l20.1,0c5.8,0,8.9,4.7,8.9,9v36.4c0,8.9-12.6,8.8-12.6-0.2V86.2H61.6
+                                           c-6,0-9.7-4.1-10.6-8.8L44.7,46.3z" />
+                                                <path
+                                                    d="M54.1,30.3c6.5,0,11.8-5.2,11.9-11.8C66,12,60.7,6.7,54.1,6.7c-6.5,0-11.8,5.2-11.8,11.7C42.3,25,47.5,30.3,54.1,30.3" />
+                                                <path
+                                                    d="M28.4,60.6c-1.4-7.6,8.6-9.4,10-1.8l4.4,23.9c1,5,4.6,9.2,9.8,10.8c1.6,0.5,3.3,0.5,4.8,0.6l14.5,0.1
+                                           c7.7,0,7.7,10.1-0.1,10.1l-15.2-0.1c-2.3,0-4.7-0.3-7-1c-9-2.7-15.3-10.1-16.9-18.7L28.4,60.6z" />
+                                            </svg></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-briefcase"></i></th>
+                                        <th class="flightTh"><i class="turnTableIcon fa-solid fa-door-closed"></i></th>
+                                        <th class="flightTh"><img src="{{ asset('storage/turnIcon/depPic.png') }}"
+                                                height="25px"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>HAM</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-center">-</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger">0%</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-success">100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>FRA</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-center">-</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td class="text-warning"> 57%</td>
+                                        <td class="text-danger">0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>HAM</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-center">-</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td class="text-danger">0%</td>
+                                        <td class="text-success">100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>SAW</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-center">-</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-warning"> 57%</td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-success">100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>MUC</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-success">100%</td>
+                                        <td class="text-center">-</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td class="text-warning"> 57%</td>
+                                        <td class="text-success">100%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div id="turnaroundTable2" role="tabpanel" class="tab-pane fade tableStandard">
-                <div class="container-fluid">
-                    <div class="row px-1">
-                        <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
-                            <div class="d-flex">
-                                <div class="input-group">
-                                    <select class="form-select fs-8 h-25px input rounded" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select Airport"
-                                        data-allow-clear="true" id="airline_id">
-                                        {{-- @foreach ($airlines as $airline)
+            @endcan
+
+            @can('Turnaround Details View')
+                <div id="turnaroundTable2" role="tabpanel" class="tab-pane fade tableStandard">
+                    <div class="container-fluid">
+                        <div class="row px-1">
+                            <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="form-select fs-8 h-25px input rounded" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select Airport"
+                                            data-allow-clear="true" id="airline_id">
+                                            {{-- @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}"
                                                 {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
                                                 <span class="w-30px"> {{ $airline->icao }}</span>
@@ -484,33 +493,33 @@
                                                 | {{ $airline->name }}
                                             </option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
-                                        data-bs-target="#addoperator">
-                                        <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
-                                            viewBox="0 0 24 24" class="icon">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
+                                        </select>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
+                                            data-bs-target="#addoperator">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
+                                                viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-2 w-lg-175px px-2 mt-3 ">
-                            <div class="table-heading-conf fw-semibold ps-2">
-                                Flight No.
-                            </div>
-                            <div class="d-flex">
-                                <div class="input-group">
-                                    <select class="input rounded h-25px fs-8" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select Flight No"
-                                        data-allow-clear="true" id="flight_number" name="flight_number">
-                                        {{-- @foreach ($flight_numbers as $flight)
+                            <div class="col-lg-2 w-lg-175px px-2 mt-3 ">
+                                <div class="table-heading-conf fw-semibold ps-2">
+                                    Flight No.
+                                </div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="input rounded h-25px fs-8" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select Flight No"
+                                            data-allow-clear="true" id="flight_number" name="flight_number">
+                                            {{-- @foreach ($flight_numbers as $flight)
                                             @php
                                                 $airport_detail = $flight->departureAirport?->iata_code ?? null;
                                                 $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
@@ -518,48 +527,48 @@
                                             @endphp
                                             <option @selected($flight_details['flight']['master_id'] == $flight->id) value="{{ $flight->id }}">{{ $flight_info . ' ' . $airport_detail }}</option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
+                                        </select>
+                                    </div>
 
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1" id="addFlightNo">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
-                                            style="width: 23px; height: 23px;">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1" id="addFlightNo">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                                style="width: 23px; height: 23px;">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Callsign</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    {{-- id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Date</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
-                                    {{-- value="{{ $flight_details['scheduled_departure_date_format']?date('d-M-Y', strtotime($flight_details['scheduled_departure_date_format'])):'' }}"
-                                  name="flight_datetime" id="flight_datetime" type="text" --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3 ">
-                            <div class="table-heading-conf fw-semibold ps-2">A/C Type</div>
-                            <div class="d-flex">
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Callsign</div>
                                 <div class="input-group">
-                                    <select class="input rounded h-25px fs-8" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select A/C Type"
-                                        data-allow-clear="true" id="aircraft_type_id">
-                                        {{-- @if (isset($flight_details['aircraft']['aircraftType']['id']))
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        {{-- id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Date</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
+                                        {{-- value="{{ $flight_details['scheduled_departure_date_format']?date('d-M-Y', strtotime($flight_details['scheduled_departure_date_format'])):'' }}"
+                                  name="flight_datetime" id="flight_datetime" type="text" --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3 ">
+                                <div class="table-heading-conf fw-semibold ps-2">A/C Type</div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="input rounded h-25px fs-8" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select A/C Type"
+                                            data-allow-clear="true" id="aircraft_type_id">
+                                            {{-- @if (isset($flight_details['aircraft']['aircraftType']['id']))
                                             <option value="{{ $flight_details['aircraft']['aircraftType']['id'] }}">{{ $flight_details['aircraft']['aircraftType']['icao'] }}</option>
                                         @elseif(isset($flight_details['flight']['aircraft_type_id']) && !empty($flight_details['flight']['aircraft_type_id']))
                                             <option value="{{ $flight_details['aircraftType']['id'] }}">{{ $flight_details['aircraftType']['icao'] }}</option>
@@ -569,30 +578,30 @@
                                         @foreach ($aircraftTypes as $aircraftType)
                                             <option value="{{ $aircraftType->id }}">{{ $aircraftType->icao }}</option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1" id="addAircraftType">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
-                                            style="width: 23px; height: 23px;">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
+                                        </select>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1" id="addAircraftType">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                                style="width: 23px; height: 23px;">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">A/C REGN</div>
-                            <div class="d-flex">
-                                <div class="input-group">
-                                    <select class="input rounded h-25px fs-8" data-control="select2"
-                                        data-close-on-select="false" data-placeholder="Select A/C REGN"
-                                        data-allow-clear="true" id="aircraft_regn_id">
-                                        {{-- @if (isset($flight_details['aircraft_id']))
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">A/C REGN</div>
+                                <div class="d-flex">
+                                    <div class="input-group">
+                                        <select class="input rounded h-25px fs-8" data-control="select2"
+                                            data-close-on-select="false" data-placeholder="Select A/C REGN"
+                                            data-allow-clear="true" id="aircraft_regn_id">
+                                            {{-- @if (isset($flight_details['aircraft_id']))
                                             <option selected value="{{ $flight_details['aircraft']['id'] }}">{{ $flight_details['aircraft']['name'] }}</option>
                                         @else
                                             <option selected disabled>Select Aircraft Regn</option>
@@ -600,227 +609,229 @@
                                         @foreach ($aircrafts as $aircraft)
                                             <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
                                         @endforeach --}}
-                                    </select>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <a class="button bg-transparent border-0 ms-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
-                                            style="width: 23px; height: 23px;" data-bs-toggle="modal"
-                                            data-bs-target="#addaircraftRegn">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Gate</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    {{-- value="{{ $flight_details['flight']['gate'] }}" id="gate"  --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Stand</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    {{-- value="{{ $flight_details['flight']['pos'] }}" id="pos" --}} />
-                            </div>
-                        </div>
-                        <div class="col px-2 mt-3">
-                            <div class="table-heading-conf fw-semibold ps-2">Baggage Belt</div>
-                            <div class="input-group">
-                                <input autocomplete="off"
-                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                    id=" " name=" " />
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mt-4 mb-0">
-                        <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                     class="input rounded py-2 w-250px ps-4" placeholder="Search "
-                                    fdprocessedid="950jj">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 ps-0 ">
-                            <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm w-95px"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                    fdprocessedid="naejdv">
-                                    <i class="ki-duotone ki-exit-up fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Export
-                                </button>
-                                <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                            clipboard</a>
+                                        </select>
                                     </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                            CSV</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                            PDF</a>
+                                    <div class="d-flex align-items-center">
+                                        <a class="button bg-transparent border-0 ms-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                                style="width: 23px; height: 23px;" data-bs-toggle="modal"
+                                                data-bs-target="#addaircraftRegn">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Gate</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        {{-- value="{{ $flight_details['flight']['gate'] }}" id="gate"  --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Stand</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        {{-- value="{{ $flight_details['flight']['pos'] }}" id="pos" --}} />
+                                </div>
+                            </div>
+                            <div class="col px-2 mt-3">
+                                <div class="table-heading-conf fw-semibold ps-2">Baggage Belt</div>
+                                <div class="input-group">
+                                    <input autocomplete="off"
+                                        class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                        id=" " name=" " />
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="table-responsive">
-                        <table
-                            class="table table-bordered border-dark text-center dataTable no-footer turnAroundTable1"
-                            role="grid">
-                            <thead class="text-center">
-                                <tr>
-                                    <th class="flightTh align-middle" rowspan="2">AIRLINE</th>
-                                    <th class="flightTh align-middle" rowspan="2">FLT No.</th>
-                                    <th class="flightTh align-middle" rowspan="2">FLT date</th>
-                                    <th class="flightTh align-middle" rowspan="2">Airport</th>
-                                    <th class="flightTh align-middle" colspan="2"><img
-                                            src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
-                                    <th class="flightTh align-middle" colspan="5"><img
-                                            src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
-                                    <th class="flightTh align-middle" colspan="1"><img
-                                            src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
-                                    <th class="flightTh align-middle" colspan="1"><img
-                                            src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
-                                </tr>
-                                <tr>
-                                    <th class="flightTh align-middle">P1</th>
-                                    <th class="flightTh align-middle">P2</th>
-                                    <th class="flightTh align-middle">P4</th>
-                                    <th class="flightTh align-middle">P5</th>
-                                    <th class="flightTh align-middle">P6</th>
-                                    <th class="flightTh align-middle">P7</th>
-                                    <th class="flightTh align-middle">P8</th>
-                                    <th class="flightTh align-middle">P3</th>
-                                    <th class="flightTh align-middle">P9</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>HAM</td>
-                                    <td class="text-success"></td>
-                                    <td class="text-success"></td>
-                                    <td class="text-center"></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-danger"></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>FRA</td>
-                                    <td class="text-success"></td>
-                                    <td class="text-success"></td>
-                                    <td class="text-center"></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-danger"></td>
-                                    <td class="text-danger">0%</td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>HAM</td>
-                                    <td class="text-success"></td>
-                                    <td class="text-success"></td>
-                                    <td class="text-center"></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-danger"></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td class="text-danger">0%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>SAW</td>
-                                    <td class="text-success"></td>
-                                    <td class="text-success"></td>
-                                    <td class="text-center"></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-danger"></td>
-                                    <td class="text-warning">57%</td>
-                                    <td></td>
-                                    <td class="text-success">100%</td>
-                                </tr>
-                                <tr>
-                                    <td data-center="">
-                                        <a target="_blank" href="#" class="">
-                                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/fn.png') }}">
-                                        </a>
-                                    </td>
-                                    <td>AI 143</td>
-                                    <td>11 NOV, 2023</td>
-                                    <td>MUC</td>
-                                    <td class="text-success"></td>
-                                    <td class="text-success"></td>
-                                    <td class="text-center"></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-danger"></td>
-                                    <td class="text-success">100%</td>
-                                    <td></td>
-                                    <td class="text-warning">57%</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="row mt-4 mb-0">
+                            <div class="col ms-0 searchCol">
+                                <div class="d-flex align-items-center position-relative my-1">
+                                    <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search "
+                                        fdprocessedid="950jj">
+                                </div>
+                            </div>
+                            <div class="col-sm-5 mt-1 ps-0 ">
+                                <div class="d-flex justify-content-end exportBtns">
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                        fdprocessedid="naejdv">
+                                        <i class="ki-duotone ki-exit-up fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Export
+                                    </button>
+                                    <div id="kt_datatable_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                clipboard</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                Excel</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                CSV</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                PDF</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table
+                                class="table table-bordered border-dark text-center dataTable no-footer turnAroundTable1"
+                                role="grid">
+                                <thead class="text-center">
+                                    <tr>
+                                        <th class="flightTh align-middle" rowspan="2">AIRLINE</th>
+                                        <th class="flightTh align-middle" rowspan="2">FLT No.</th>
+                                        <th class="flightTh align-middle" rowspan="2">FLT date</th>
+                                        <th class="flightTh align-middle" rowspan="2">Airport</th>
+                                        <th class="flightTh align-middle" colspan="2"><img
+                                                src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
+                                        <th class="flightTh align-middle" colspan="5"><img
+                                                src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
+                                        <th class="flightTh align-middle" colspan="1"><img
+                                                src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="35px"></th>
+                                        <th class="flightTh align-middle" colspan="1"><img
+                                                src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
+                                    </tr>
+                                    <tr>
+                                        <th class="flightTh align-middle">P1</th>
+                                        <th class="flightTh align-middle">P2</th>
+                                        <th class="flightTh align-middle">P4</th>
+                                        <th class="flightTh align-middle">P5</th>
+                                        <th class="flightTh align-middle">P6</th>
+                                        <th class="flightTh align-middle">P7</th>
+                                        <th class="flightTh align-middle">P8</th>
+                                        <th class="flightTh align-middle">P3</th>
+                                        <th class="flightTh align-middle">P9</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>HAM</td>
+                                        <td class="text-success"></td>
+                                        <td class="text-success"></td>
+                                        <td class="text-center"></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger"></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>FRA</td>
+                                        <td class="text-success"></td>
+                                        <td class="text-success"></td>
+                                        <td class="text-center"></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger"></td>
+                                        <td class="text-danger">0%</td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>HAM</td>
+                                        <td class="text-success"></td>
+                                        <td class="text-success"></td>
+                                        <td class="text-center"></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger"></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td class="text-danger">0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>SAW</td>
+                                        <td class="text-success"></td>
+                                        <td class="text-success"></td>
+                                        <td class="text-center"></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger"></td>
+                                        <td class="text-warning">57%</td>
+                                        <td></td>
+                                        <td class="text-success">100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-center="">
+                                            <a target="_blank" href="#" class="">
+                                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/fn.png') }}">
+                                            </a>
+                                        </td>
+                                        <td>AI 143</td>
+                                        <td>11 NOV, 2023</td>
+                                        <td>MUC</td>
+                                        <td class="text-success"></td>
+                                        <td class="text-success"></td>
+                                        <td class="text-center"></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger"></td>
+                                        <td class="text-success">100%</td>
+                                        <td></td>
+                                        <td class="text-warning">57%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endcan
+
         </div>
     </div>
 </div>

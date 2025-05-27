@@ -61,8 +61,7 @@
                 </button>
                 @endcan
             </div>
-
-        @can('SLA Settings Create')
+        {{-- @can('SLA Settings Create')
             <div class="col-2">
                 <div class="d-flex justify-content-end">
                     <a href="{{ url('/sla_setting') }}"
@@ -71,23 +70,12 @@
                     </a>
                 </div>
             </div>
-        @endcan
+        @endcan --}}
     </div>
 @endif
 
 <ul class="nav nav-tabs nav-line-tabs ps-3" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
-        {{-- <span role="presentation" class="mr-3 nav-item-inner">
-            @can('Airline Detail All Airports')
-            <a role="tab" aria-selected="true" href="javascript:void(0)"
-                class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center active filter-anchor all-airports-tab"
-                data-airport-id="all_airports" data-airline-id="{{ $airlineId }}">
-                All Airports
-                <span class="underline"></span>
-
-            </a>
-            @endCan
-        </span> --}}
         @php
             $uniqueAirports = collect($slaData ?? [])->unique('airport_id');
 
@@ -188,7 +176,7 @@
             <form id="addServicesToAirportForm">
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex">
                             <div class="w-175px">
                                 Airport
                             </div>
@@ -207,7 +195,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4 my-1">
+                        <div class="col-sm-12 d-flex mt-7">
                             <div class="w-175px">
                                 Service
                             </div>
@@ -223,7 +211,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <div class="w-175px">
                                 Effective Date
                             </div>
@@ -233,7 +221,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4 my-1">
+                        <div class="col-sm-12 d-flex mt-7">
                             <div class="w-175px">
                                 Discontinue Date
                             </div>
@@ -244,7 +232,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button id="addServicesBtn" type="button"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
                         Save
@@ -492,7 +480,7 @@
                                         </button>
                                     </div>
                                     @endcan
-                                    
+
                                 </div>
                                 <div class="row">
                                     <div class="col-5 no-left-padding ">
@@ -637,7 +625,7 @@
                                         </button>
                                     </div>
                                     @endcan
-                                    
+
                                 </div>
                                 <!-- Turnaround Services Details -->
                                 <div class="row">
@@ -3656,7 +3644,7 @@
                                     actions +=
                                         '<a href="javascript:void(0);" class="editBtn-sla p-1 w-45px rounded-start" data-id="' +
                                         row.id + '">Edit</a>';
-                                    
+
                                 @endif
                                 @if (auth()->user()->can('Airline Detail SLA Delete'))
                                 var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}"
@@ -3680,6 +3668,14 @@
                             },
                             visible: false
                         },
+                        @else {
+                             data: null,
+                            name: 'Actions',
+                            render: function() {
+                                return '';
+                            },
+                            visible: false
+                        }
                     @endif
                 ],
 

@@ -105,7 +105,7 @@
                 }
                 @endphp
             @php
-                $module = \App\Models\Module::where('name','Aircraft')->with(['childModules.permission'])->first();
+                $module = \App\Models\Module::where('name','Aircraft Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();
                 $hasPermission = $user->hasPermissionTo($module->name) ||
                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -824,7 +824,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         @php
     }
     @endphp
-    
+
     @php
         $module = \App\Models\Module::where('name','Leave Report')->with(['childModules.permission'])->first();
         $user = auth()->user();
@@ -833,7 +833,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         if($hasPermission){
         @endphp
     <div class="menu-item pt-1">
-        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+        <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Leave-Log') ? 'active' : ''}}"
             href="{{ url('/Leave-Log') }}">
             <span class="menu-bullet ms-8">
                 <span class="bullet bullet-dot"></span>
@@ -1069,7 +1069,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             @endphp
 
         @php
-            $module = \App\Models\Module::where('name','HR Settings')->with(['childModules.permission'])->first();
+            $module = \App\Models\Module::where('name','Departments')->with(['childModules.permission'])->first();
             $user = auth()->user();
             $hasPermission = $user->hasPermissionTo($module->name) ||
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1832,15 +1832,14 @@ target="_blank">
 <span class="menu-title">HRM Setting</span>
 </a>
 </div> --}}
-@can('Flight Comms')
-    @can('Flight Tracker')
-        <div class="menu-item pt-1 pe-1 pt-5">
-            <div class="menu-content border-bottom border-light">
-                <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
-            </div>
+@canany(['Flight Comms', 'Flight Tracker', 'Flight Watch', 'Turnaround Watch', 'Staff Watch', 'My Duties'])
+    <div class="menu-item pt-1 pe-1 pt-5">
+        <div class="menu-content border-bottom border-light">
+            <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
         </div>
-    @endcan
-@endcan
+    </div>
+@endcanany
+
 
 @php
     $module = \App\Models\Module::where('name','Flight Comms')->with(['childModules.permission'])->first();

@@ -164,7 +164,7 @@
                         width: '15px',
                     },
                     {
-                        data: 'name',
+                        data: 'picture',
                         class: 'text-start text-nowrap',
                         searchable: true,
                         sortable: true
@@ -222,6 +222,13 @@
             // Trigger Copy to Clipboard
             $('.copyToClipboard4').on('click', function() {
                 AirlineHandlingAiport.button('.buttons-copy').trigger();
+            });
+                        AirlineHandlingAiport.on('draw.dt', function() {
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                    '[data-bs-toggle="tooltip"]'));
+                var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
             });
         };
         $('#airline_handling_airports').on('click', function() {

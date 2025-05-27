@@ -8,133 +8,94 @@
     @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/js/custom/staff-timeline/timeline.css') }}">
 
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.3.2/css/fixedHeader.dataTables.min.css">
     <style>
-    .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: auto !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.25rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
-    .showAddFlightFields{display:flex !important;}
-    div#mergeFlightPopupModal .fade:not(.show) {display: none!important;opacity: 0;}
-    ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after {display:none;}
-    ul#select2-p_outbound_flight_id-results .select2-results__option--selected {background: lightgreen;}
-    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after {display:none;}
-    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected {background: lightgreen;}
-    ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after {display:none;}
-    ul#select2-up_outbound_flight_id-results .select2-results__option--selected {background: lightgreen;}
-    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after {display:none;}
-    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {background: lightgreen;}
-    .cross-background::before {content: '';position: absolute;top: 0;left: 0;width: 100%;height: 100%;background-image: url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events: none;}
-    .mh-21px {max-height:21px!important;}
-    .lightBlueBtn {background:#075aaa!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
-    .redBtn {background:#eb2226!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
-    .greenBtn {background:rgb(12, 175, 85)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
-    .yellowBtn {background:rgb(240, 160, 11)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
-    .dataTables_wrapper .dataTables_scrollHeadInner {width: 100% !important;}
-    .dataTables_wrapper .dataTables_scrollHead {background-color: #fff;}
-    .dataTables_scrollBody thead {visibility: collapse;}
-    .tab-pane {transition: none !important;}
-    .fade {transition: none !important;}
-    .text-white{color: #ffff !important}
-    .dtfh-floatingparenthead {top: 0px !important;}
-    .tableStandard td, #tabgeneral td, .airlineDetailsTable td{padding: 3px 11px !important;}
-    #flightMessagesTab_1 tr{height: 35px !important;}
-    .row_fixed.fixed {position: fixed !important;top: 0 !important;left: 160px !important;z-index: 100 !important;}
-
-    .flight_number_box_right,.flight_number_box_left{width:30%!important;display: flex;place-items: center;}
-    .flight_number_box_left {
-        justify-content: flex-start; /* Align text to the left */
-    }
-    .flight_number_box_right {
-        justify-content: flex-end; /* Align text to the right */
-    }
-
-    .flight_number_box_center{width:40%!important}
-    .airline-option, .airport-option {font-size: 11px;}
-    .airline-option span, .airport-option span {display: inline-block;}
-    .airline-option span.airline-option-iata {width: 20px;}
-    .airline-option span.airline-option-icao {width: 27px;}
-    span.airport-option-iata {width: 26px;}
-    /* Change styles of the select when an option is selected */
-    #timeline_range {
-       color:#1b5088
-    }
-    #timeline_range option{
-       color: black
-    }
-
-    .custom-spinner {
-        width: 5px;
-        height: 5px;
-        background-color: white; /* Change color as needed */
-        border-radius: 50%; /* Makes it a circle */
-        display: inline-block;
-        margin-bottom: 1px;
-    }
-
-    .custom-spinner-dark {
-        width: 0;
-        height: 0;
-        border-left: 6px solid transparent;
-        border-right: 6px solid transparent;
-        border-bottom: 8px solid #075aaa;
-        display: inline-block;
-        margin-right: 2px;
-        position: relative;
-        margin-top: -1px;
-    }
-
-    .flight_number_box_center {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between; /* Space evenly between top and bottom */
-        height: 100%;
-    }
-    .flight_info_top {
-        color: #fff;
-        font-size: 9px;
-        font-weight: 700;
-    }
-    .flight_info_bottom {
-        font-size: 8px;
-        font-weight: 400;
-    }
-
-    #loader {
-        text-align: center;
-        background: rgb(0 0 0 / 31%);
-        position: fixed;
-        z-index: 100000;
-        height: 100vh;
-        width: 100%;
-        top: 0px;
-        backdrop-filter: blur(3px);
-        left: 0;
-        display: none;
-    }
-
-    .stLoader {
-        width: 85px;
-        padding: 17px;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: #3378b9;
-        --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
-        -webkit-mask: var(--_m);
-        mask: var(--_m);
-        -webkit-mask-composite: source-out;
-        mask-composite: subtract;
-        animation: l3 1s infinite linear;
-        margin: auto;
-        position: relative;
-        top: 50%;
-    }
-
-    @keyframes l3 {
-        to {
-            transform: rotate(1turn)
-        }
-    }
+    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-p_outbound_flight_id-results .select2-results__option--selected,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-up_outbound_flight_id-results .select2-results__option--selected{background:#90ee90}#all_flights1_filter,#arrival_all_filter,#departure_all_filter,#flightMessages_filter,#loader,.buttons-copy,.buttons-csv,.buttons-excel,.buttons-pdf,ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after{display:none}.ldm-body,.pnl-body{background-color:#fff9cf;min-height:100px;font-size:.8rem}#input_date{width:135px}.timeline-event.timeline-event-range.ui-widget.ui-state-default{min-width:auto!important}.timeline-event.timeline-event-range{border-radius:5px!important}.form-select{--bs-form-select-bg-img:none!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option{padding:.25rem .5rem!important}.select2-container--bootstrap5 .select2-selection__clear{right:.5rem!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after{right:.75rem!important}.user-label{font-size:.8rem!important;line-height:2px}.greenBtn,.lightBlueBtn,.redBtn,.yellowBtn{color:var(--bs-primary-inverse)!important;padding:2px 4px!important;border-radius:.2rem;font-size:.65rem!important}@media (min-width:992px){.w-lg-140px{width:138px}}.showAddFlightFields{display:flex!important}div#mergeFlightPopupModal .fade:not(.show){display:none!important;opacity:0}.cross-background::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events:none}.mh-21px{max-height:21px!important}.lightBlueBtn{background:#075aaa!important}.redBtn{background:#eb2226!important}.greenBtn{background:#0caf55!important}.yellowBtn{background:#f0a00b!important}.custom-spinner,.dataTables_wrapper .dataTables_scrollHead{background-color:#fff}.dataTables_wrapper .dataTables_scrollHeadInner{width:100%!important}.dataTables_scrollBody thead{visibility:collapse}.fade,.tab-pane{transition:none!important}.text-white{color:#ffff!important}.dtfh-floatingparenthead{top:0!important}#tabgeneral td,.airlineDetailsTable td,.tableStandard td{padding:3px 11px!important}#flightMessagesTab_1 tr{height:35px!important}.row_fixed.fixed{position:fixed!important;top:0!important;left:160px!important;z-index:100!important}.flight_number_box_left,.flight_number_box_right{width:30%!important;display:flex;place-items:center}.airline-option span,.airport-option span,.custom-spinner,.custom-spinner-dark{display:inline-block}.flight_number_box_left{justify-content:flex-start}.flight_number_box_right{justify-content:flex-end}.flight_number_box_center{width:40%!important}.airline-option,.airport-option{font-size:11px}.airline-option span.airline-option-iata{width:20px}.airline-option span.airline-option-icao{width:27px}span.airport-option-iata{width:26px}#timeline_range{color:#1b5088}#timeline_range option{color:#000}.custom-spinner{width:5px;height:5px;border-radius:50%;margin-bottom:1px}.custom-spinner-dark{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:8px solid #075aaa;margin-right:2px;position:relative;margin-top:-1px}.flight_number_box_center{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%}.flight_info_top{color:#fff;font-size:9px;font-weight:700}.flight_info_bottom{font-size:8px;font-weight:400}#loader{text-align:center;background:rgb(0 0 0 / 31%);position:fixed;z-index:100000;height:100vh;width:100%;top:0;backdrop-filter:blur(3px);left:0}.stLoader{width:85px;padding:17px;aspect-ratio:1;border-radius:50%;background:#3378b9;--_m:conic-gradient(#0000 10%, #000),linear-gradient(#000 0 0) content-box;-webkit-mask:var(--_m);mask:var(--_m);-webkit-mask-composite:source-out;mask-composite:subtract;animation:1s linear infinite l3;margin:auto;position:relative;top:50%}@keyframes l3{to{transform:rotate(1turn)}}
 
     </style>
+
+    <style>
+/* .modal-content.popupHtmlContent {height: 500px;} */
+    .w-26px { width: 26px;}
+    #kt_tab_pane_22 .y-row{text-align: left !important}
+    #kt_modal_scrollable_2 img.header-airline-logo {width: 7%;border: 1px solid #00000047;border-radius: 5px;}
+    #kt_modal_scrollable_2 fieldset {display: none;}
+    #kt_modal_scrollable_2 fieldset.show {display: block;}
+    #kt_modal_scrollable_2 select:focus,
+    #kt_modal_scrollable_2 input:focus {-moz-box-shadow: none !important;-webkit-box-shadow: none !important;box-shadow: none !important;border: 1px solid #2196F3 !important;outline-width: 0 !important;font-weight: 400;}
+    #kt_modal_scrollable_2 button:focus {-moz-box-shadow: none !important;-webkit-box-shadow: none !important;box-shadow: none !important;outline-width: 0;}
+    #kt_modal_scrollable_2 .tabs {margin: 0px 10px 6px 2px;cursor: pointer;background: #efefef6b;}
+    #kt_modal_scrollable_2 .tabs:hover,
+    #kt_modal_scrollable_2 .tabs.active {border-bottom: 1px solid #2196F3;}
+    #kt_modal_scrollable_2 a:hover {text-decoration: none;color: #1565C0;}
+    #kt_modal_scrollable_2 .box {margin-bottom: 10px;border-radius: 5px;padding: 10px;}
+    #kt_modal_scrollable_2 .modal-backdrop {background-color: #64B5F6;}
+    #kt_modal_scrollable_2 .line {background-color: #CFD8DC;height: 1px;width: 100%;}
+    @media screen and (max-width: 768px) {
+        #kt_modal_scrollable_2 .tabs h6 {font-size: 12px;}
+    }
+    #kt_modal_scrollable_2 .flight_color {display: inline-block;width: 20px;height: 20px;line-height: 20px;box-shadow: none !important;}
+    #kt_modal_scrollable_2 div.timeline-frame div.available,
+    #kt_modal_scrollable_2 .available {background: #3a3a3a;background: -webkit-linear-gradient(#3a3a3a, #949494);background: -o-linear-gradient(#3a3a3a, #949494);background: -moz-linear-gradient(#3a3a3a, #949494);background: linear-gradient(#3a3a3a, #949494);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.on_time,
+    #kt_modal_scrollable_2 .on_time {background: #003f00;background: -webkit-linear-gradient(#003f00, #007107);background: -o-linear-gradient(#003f00, #007107);background: -moz-linear-gradient(#003f00, #007107);background: linear-gradient(#003f00, #007107);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.delayed,
+    #kt_modal_scrollable_2 .delayed {background: #BC2423;background: -webkit-linear-gradient(#690007, #BC2423);background: -o-linear-gradient(#690007, #BC2423);background: -moz-linear-gradient(#690007, #BC2423);background: linear-gradient(#690007, #BC2423);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.diversion,
+    #kt_modal_scrollable_2 .diversion {background: #1fb4e0;background: -webkit-linear-gradient(#1fb4e0, #006a8a);background: -o-linear-gradient(#1fb4e0, #006a8a);background: -moz-linear-gradient(#1fb4e0, #006a8a);background: linear-gradient(#1fb4e0, #006a8a);border-color: #000 !important;border-width: 2px !important;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.created_by_email,
+    #kt_modal_scrollable_2 .created_by_email {background: #0014ff;background: -webkit-linear-gradient(#0014ff, #005fd4);background: -o-linear-gradient(#0014ff, #005fd4);background: -moz-linear-gradient(#0014ff, #005fd4);background: linear-gradient(#0014ff, #005fd4);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.edited_by_email,
+    #kt_modal_scrollable_2 .edited_by_email {background: #563901;background: -webkit-linear-gradient(#563901, #9e8200);background: -o-linear-gradient(#563901, #9e8200);background: -moz-linear-gradient(#563901, #9e8200);background: linear-gradient(#563901, #9e8200);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.edited,
+    #kt_modal_scrollable_2 .edited {background: #c852c8;background: -webkit-linear-gradient(#81007f, #c852c8);background: -o-linear-gradient(#81007f, #c852c8);background: -moz-linear-gradient(#81007f, #c852c8);background: linear-gradient(#81007f, #c852c8);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.manually_created,
+    #kt_modal_scrollable_2 .manually_created {background: #ff6500;background: -webkit-linear-gradient(#e25d00, #ff6500);background: -o-linear-gradient(#e25d00, #ff6500);background: -moz-linear-gradient(#e25d00, #ff6500);background: linear-gradient(#e25d00, #ff6500);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 div.timeline-frame div.et_delayed,
+    #kt_modal_scrollable_2 .et_delayed {background: #934a00;background: -webkit-linear-gradient(#934a00, #b75d00);background: -o-linear-gradient(#934a00, #b75d00);background: -moz-linear-gradient(#934a00, #b75d00);background: linear-gradient(#934a00, #b75d00);border-color: #000;border-width: 2px;box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);}
+    #kt_modal_scrollable_2 .modal {--bs-modal-width: 75%;}
+    #kt_modal_scrollable_2 th.inbound,
+    #kt_modal_scrollable_2 tr.inbound,
+    #kt_modal_scrollable_2 span.inbound {background-color: #4494d2 !important;color: #ffffff;}
+    #kt_modal_scrollable_2 .color-item {width: 10px;height: 10px;display: inline-block;}
+    #kt_modal_scrollable_2 th.outbound,
+    #kt_modal_scrollable_2 tr.outbound,
+    #kt_modal_scrollable_2 span.outbound {background-color: #d38b9b !important;color: #ffffff;}
+    #kt_modal_scrollable_2 th.outbound-inbound,
+    #kt_modal_scrollable_2 tr.outbound-inbound,
+    #kt_modal_scrollable_2 span.outbound-inbound {background-image: -webkit-linear-gradient(top, #D38B9B 0%, #4494D2 100%) !important;background-image: -o-linear-gradient(top, #D38B9B 0%, #4494D2 100%) !important;background-image: -webkit-gradient(linear, left top, left bottom, from(#D38B9B), to(#4494D2)) !important;background-image: linear-gradient(to bottom, #D38B9B 0%, #4494D2 100%) !important;background-repeat: repeat-x;color: #ffffff;}
+    #kt_modal_scrollable_2 tr.inf,
+    #kt_modal_scrollable_2 td.inf,
+    #kt_modal_scrollable_2 th.inf,
+    #kt_modal_scrollable_2 span.inf {background-color: #bb6800 !important;color: #fff !important;}
+    #kt_modal_scrollable_2 .has-message {background-color: #00ff2d;color: #000;}
+    #kt_modal_scrollable_2 table.pax-modal>tbody>tr>td {border-bottom: 1px solid #ffffff;padding-left: 5px;padding-right: 5px;margin: 0;vertical-align: baseline;background-color: #3380ff;color: #fff;height: 19px;}
+    #kt_modal_scrollable_2 table.pax-modal {margin: 0;padding: 0;border-right: 1px solid #ffffff;vertical-align: baseline;width: 100%;}
+    #kt_modal_scrollable_2 table.pax-modal>tbody>tr>td.data {background-color: #cdedff;color: #ff4b00 !important;}
+    #kt_modal_scrollable_2 .fade:not(.show) {opacity: 0;display: none;}
+    #kt_modal_scrollable_2 .table-striped>tbody>tr:nth-of-type(odd) {background-color: #f9f9f9;}
+    #kt_modal_scrollable_2 span.label.font-sm.label-primary {color: #fff;background-color: #004dcc !important;border-color: #004dcc !important;}
+    #kt_modal_scrollable_2 span.label.label-warning {color: #fff;background-color: #e27d00 !important;border-color: #e27d00 !important;}
+    #kt_modal_scrollable_2 span.label.label-success {color: #fff;background-color: #0c9a1b !important;border-color: #0c9a1b !important;}
+    #kt_modal_scrollable_2 .label {display: inline;padding: 0em 0.6em;font-size: 75%;font-weight: 700;line-height: 1;color: #fff;text-align: center;white-space: nowrap;vertical-align: baseline;border-radius: 0.25em;}
+    #kt_modal_scrollable_2 .table-bordered,
+    #kt_modal_scrollable_2 .table-bordered>tbody>tr>td,
+    #kt_modal_scrollable_2 .table-bordered>tbody>tr>th,
+    #kt_modal_scrollable_2 .table-bordered>tfoot>tr>td,
+    #kt_modal_scrollable_2 .table-bordered>tfoot>tr>th,
+    #kt_modal_scrollable_2 .table-bordered>thead>tr>td,
+    #kt_modal_scrollable_2 .table-bordered>thead>tr>th {border: 1px solid #ddd;}
+    #kt_modal_scrollable_2 .fc-border-separate thead tr,
+    #kt_modal_scrollable_2 .table thead tr {background-color: #eee;background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#f2f2f2), to(#fafafa));background-image: -webkit-linear-gradient(top, #f2f2f2 0, #fafafa 100%);background-image: -moz-linear-gradient(top, #f2f2f2 0, #fafafa 100%);background-image: -ms-linear-gradient(top, #f2f2f2 0, #fafafa 100%);background-image: -o-linear-gradient(top, #f2f2f2 0, #fafafa 100%);background-image: -linear-gradient(top, #f2f2f2 0, #fafafa 100%);font-size: 12px;}
+    #kt_modal_scrollable_2 table.table>tbody>tr.sla-header>td {background-color: #dbffdc;}
+    #kt_modal_scrollable_2 span.label.label-primary {color: #fff;background-color: #004dcc !important;border-color: #004dcc !important;}
+    #kt_modal_scrollable_2 .margin-left-10 {margin-left: 10px !important;}
+    #sodTable tr {
+        background-color: white !important
+    }
+    #sodTable td {
+        padding: 1px 11px !important;
+    }
+</style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
         <div class="col-md-12 col-lg-12 col-xl-12 col-xxl-12 mb-md-5 mb-xl-12 clearfix">
@@ -174,32 +135,6 @@
                         </div>
                     </div>
                 </form>
-                {{-- <div class="modal-body py-4">
-                    <div class="row">
-                        <input type="hidden" value="" id="remove_flight_id_main" name="remove_flight_id">
-                        <input type="hidden" value="" id="datetime_main" name="datetime_main">
-                        <div class="col-sm-12  mt-4">
-                            <h6 class="removeCancelHeadingMain"></h6>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-lg-225px">Reason For Removal (optional)</label>
-                            <div class="input-group ms-6">
-                                <textarea cols="50" rows="2" type="text"
-                                    class="input rounded border border-dark fs-8 border-opacity-50" value="" name="removal_reason"
-                                    id="removal_reason_main" placeholder="Reason for Removal"></textarea>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer py-1">
-                    <div class=" d-flex">
-                        <button type="submit" id="removeFlightBtnMain"
-                            class="submitButton lh-lg text-center">Remove</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                            data-bs-dismiss="modal" aria-label="Close">Back</button>
-                    </div>
-                </div> --}}
             </div>
         </div>
     </div>
@@ -399,31 +334,44 @@
     <!-- Paired Flight modal End -->
 
     @push('scripts')
-    <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-
+    
     <script>
+        var currentAjaxRequests = [];
+        function clearAjaxRequests() {
+            if ($.fn.DataTable.isDataTable('#all_flights1')) {
+                $('#all_flights1').DataTable().destroy();
+            }
+            if ($.fn.DataTable.isDataTable('#departure_all')) {
+                $('#departure_all').DataTable().destroy();
+            }
+            if ($.fn.DataTable.isDataTable('#arrival_all')) {
+                $('#arrival_all').DataTable().destroy();
+            }
+
+            currentAjaxRequests.forEach(req => req.abort());
+            currentAjaxRequests = []; // Reset the array
+        }
+
         function extractFlightID(inputString) {
             const regex = /flight-(\d+)/;
             const match = inputString.match(regex);
             return match ? match[1] : null;
         }
         $(document).ready(function(){
+            $(".modal .modal-content").draggable({
+                handle: ".modal-header"
+            });
 
-
-        $(".modal .modal-content").draggable({
-            handle: ".modal-header"
-        });
-
-        // Reset modal position when it is opened
-        $('.modal').on('show.bs.modal', function () {
-            $(this).find('.modal-content').css({
-                top: '',
-                left: ''
+            // Reset modal position when it is opened
+            $('.modal').on('show.bs.modal', function () {
+                $(this).find('.modal-content').css({
+                    top: '',
+                    left: ''
+                });
             });
         });
-    });
-        $(function() {
+
+        $(document).ready(function(){
 
             //Paired Flight Begin
             $(document).on('submit','#pairedFlightPopupForm',function(e){
@@ -1222,7 +1170,7 @@
                 }
             });
 
-            $('.context-menu-one').on('click', function(e){
+            $(document).on('click','.context-menu-one', function(e){
                 console.log('clicked', this);
             })
 

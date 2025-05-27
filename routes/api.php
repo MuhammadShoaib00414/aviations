@@ -46,8 +46,22 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('all-flights', [FlightCommController::class, 'allFlights']);
       Route::post('get-flight-details', [FlightCommController::class, 'flightDetails']);
       Route::post('get-chat', [FlightCommController::class, 'getChat']);
+      Route::post('send-trc', [FlightCommController::class, 'sendTrc']);
+      Route::post('ssr-option-get', [FlightCommController::class, 'getSSROption']);
+      Route::post('ssr-send', [FlightCommController::class, 'sendSSR']);
       Route::post('attachment-send', [FlightCommController::class, 'attachmentSend']);
       Route::post('arr-send', [FlightCommController::class, 'sendArr']);
+      Route::post('all-flight-numbers', [FlightCommController::class, 'allFlightNumbers']);
+      Route::post('dsr-send', [FlightCommController::class, 'sendDSR']);
+      Route::post('fhr-send', [FlightCommController::class, 'sendFhr']);
+      Route::post('get-aircraft-type', [FlightCommController::class, 'aircraftType']);
+      Route::post('get-aircraft-reg', [FlightCommController::class, 'aircraftRegistration']);
+      Route::post('get-flight-no', [FlightCommController::class, 'flightNumber']);
+      Route::post('get-airlines', [FlightCommController::class, 'airlines']);
+      Route::post('get-airline-flight-number', [FlightCommController::class, 'getFlightNoThroughAirlin']);
+      Route::post('get-airports', [FlightCommController::class, 'airports']);
+      Route::post('occ-send', [FlightCommController::class, 'sendOCC']);
+
    });
 });
 

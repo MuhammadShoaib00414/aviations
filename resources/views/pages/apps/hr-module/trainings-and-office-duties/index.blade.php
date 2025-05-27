@@ -22,8 +22,6 @@
                 padding-right: 1.25rem !important
             }
         </style>
-        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -37,254 +35,242 @@
         </div>
     </div>
 
-    @can('Trainigs And Office Dutie')
-        <div class="" id="TrainingsandOfficeDuties">
-            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+    <div class="" id="TrainingsandOfficeDuties">
+        <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
 
-                @can('Office Dutie List')
-                    <li class="nav-item-inner" role="presentation">
-                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
-                            data-bs-toggle="tab" href="#List" aria-selected="false" tabindex="-1" role="tab">List</a>
-                    </li>
-                @endcan
-                @can('Query')
-                    <li class="nav-item-inner" role="presentation">
-                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                            data-bs-toggle="tab" href="#Query" aria-selected="false" tabindex="-1" role="tab">Query</a>
-                    </li>
-                @endcan
-                @can('Condition')
-                    <li class="nav-item-inner" role="presentation">
-                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                            data-bs-toggle="tab" href="#Conditions" aria-selected="false" tabindex="-1"
-                            role="tab">Condition</a>
-                    </li>
-                @endcan
-            </ul>
+            @can('Office Dutie List View')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                        data-bs-toggle="tab" href="#List" aria-selected="false" tabindex="-1" role="tab">List</a>
+                </li>
+            @endcan
+            @can('Query')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#Query" aria-selected="false" tabindex="-1" role="tab">Query</a>
+                </li>
+            @endcan
+            @can('Condition')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#Conditions" aria-selected="false" tabindex="-1"
+                        role="tab">Condition</a>
+                </li>
+            @endcan
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#logTab" aria-selected="false" tabindex="-1" role="tab">Log</a>
+            </li>
+        </ul>
 
-            <div class="tab-content">
-                @can('Office Dutie List')
-                    <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
-                        <div class="row">
-                            @can('Office Dutie Create Create')
-                                <div class="col">
-                                    <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
-                                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                        Add New Duty
-                                    </button>
-                                </div>
+        <div class="tab-content">
+            @can('Office Dutie List View')
+                <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="row">
+                        <div class="col">
+                            @can('Office Dutie Create')
+                                <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
+                                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                    Add New Duty
+                                </button>
                             @endcan
-                            <div class="col mt-1 ">
-                                <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                        data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-up fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Export
-                                    </button>
-                                    <div id="kt_datatable_export_menu"
-                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                        data-kt-menu="true">
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
-                                                Clipboard</button>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
-                                        </div>
+                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-exit-up fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Export
+                                </button>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
+                                            Clipboard</button>
                                     </div>
-
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
+                                    </div>
                                 </div>
+
                             </div>
                         </div>
+                    </div>
 
-                        {{-- <button type="button" class="addOfficeDuties btn btn-sm btn-primary"
+                    {{-- <button type="button" class="addOfficeDuties btn btn-sm btn-primary"
                         style="float: right;">Create</button> --}}
-                        @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
-                        <div class="data-table table-responsive align-middle">
-                            <table class="table align-middle tableStandard" id="rosterTable">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="px-5 align-middle text-nowrap">No</th>
-                                        <th class="px-5 align-middle text-nowrap">Staff No</th>
-                                        <th class="px-5 align-middle text-nowrap">First Name</th>
-                                        <th class="px-5 align-middle text-nowrap">Last Name</th>
-                                        <th class="px-5 align-middle text-nowrap">Position</th>
-                                        <th class="px-5 align-middle text-nowrap">Cost Center</th>
-                                        <th class="px-5 align-middle text-nowrap">Company</th>
-                                        <th class="px-5 align-middle text-nowrap">Airport</th>
-                                        <th class="px-5 align-middle text-nowrap">Condition</th>
-                                        <th class="px-5 align-middle text-nowrap">Airline</th>
-                                        <th class="px-5 align-middle text-nowrap">Shift</th>
-                                        <th class="px-5 align-middle text-nowrap">From</th>
-                                        <th class="px-5 align-middle text-nowrap">To</th>
-                                        <th class="px-5 align-middle text-nowrap">Actual Time In</th>
-                                        <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
-                                        <th class="px-5 align-middle text-nowrap">RMKS</th>
-                                        <th class="px-5 align-middle text-nowrap">Created at</th>
-                                        <th class="px-5 align-middle text-nowrap">Created by</th>
-                                        <th class="px-5 align-middle text-nowrap">Updated at</th>
-                                        <th class="px-5 align-middle text-nowrap">Updated by</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                </tbody>
-                            </table>
-                        </div>
+                    @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
+                    <div class="data-table table-responsive align-middle">
+                        <table class="table align-middle tableStandard" id="rosterTable">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="px-5 align-middle text-nowrap">No</th>
+                                    <th class="px-5 align-middle text-nowrap">Staff No</th>
+                                    <th class="px-5 align-middle text-nowrap">First Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Last Name</th>
+                                    <th class="px-5 align-middle text-nowrap">Position</th>
+                                    <th class="px-5 align-middle text-nowrap">Cost Center</th>
+                                    <th class="px-5 align-middle text-nowrap">Company</th>
+                                    <th class="px-5 align-middle text-nowrap">Airport</th>
+                                    <th class="px-5 align-middle text-nowrap">Condition</th>
+                                    <th class="px-5 align-middle text-nowrap">Airline</th>
+                                    <th class="px-5 align-middle text-nowrap">Shift</th>
+                                    <th class="px-5 align-middle text-nowrap">From</th>
+                                    <th class="px-5 align-middle text-nowrap">To</th>
+                                    <th class="px-5 align-middle text-nowrap">Actual Time In</th>
+                                    <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
+                                    <th class="px-5 align-middle text-nowrap">RMKS</th>
+                                    <th class="px-5 align-middle text-nowrap">Created at</th>
+                                    <th class="px-5 align-middle text-nowrap">Created by</th>
+                                    <th class="px-5 align-middle text-nowrap">Updated at</th>
+                                    <th class="px-5 align-middle text-nowrap">Updated by</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
                     </div>
-                @endcan
-                @can('Query')
-                    <div class="tab-pane fade" id="Query">
-                        @include('pages.apps.hr-module.trainings-and-office-duties.query')
-                    </div>
-                @endcan
-                @can('Condition')
-                    <div class="tab-pane fade" id="Conditions">
-                        <div class="row">
-                            @can('Condition Create')
-                                <div class="add-button col-11 col-lg-3 mt-1 text-md-start">
-                                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
-                                        data-bs-target="#CreateCondition">
-                                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                        Add New Condition
-                                    </button>
-                                </div>
-                            @endcan
+                </div>
+            @endcan
+            @can('Query')
+                <div class="tab-pane fade" id="Query">
+                    @include('pages.apps.hr-module.trainings-and-office-duties.query')
+                </div>
+            @endcan
+            @can('Condition')
+                <div class="tab-pane fade" id="Conditions">
+                    <div class="row">
+                        @can('Condition Create')
+                            <div class="add-button col-11 col-lg-3 mt-1 text-md-start">
+                                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
+                                    data-bs-target="#CreateCondition">
+                                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                    Add New Condition
+                                </button>
+                            </div>
+                        @endcan
 
-                            <div class="col mt-1 ">
-                                <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                        data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-up fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Export
-                                    </button>
-                                    <div id="kt_datatable_export_menu"
-                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                        data-kt-menu="true">
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
-                                                Clipboard</button>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
-                                                Excel</button>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
-                                        </div>
-                                        <div class="menu-item px-3">
-                                            <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
-                                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-exit-up fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Export
+                                </button>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                            Clipboard</button>
                                     </div>
-
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
+                                            Excel</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                                    </div>
                                 </div>
+
                             </div>
                         </div>
-                        <div class="data-table table-responsive">
-                            <table class="table dataTable no-footer mt-2 tableStandard" id="conditionsTable">
-                                <thead class="h-40px">
-                                    <tr>
-                                        <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                                        <th class="text-start align-middle text-nowrap px-5">Name</th>
-                                        <th class="align-middle px-5">Abbr</th>
-                                        <th class="text-end align-middle text-nowrap px-12 w-75"
-                                            style="text-align: end !important">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {{-- @foreach ($conditions as $condition)
-                                    <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td style="text-align: start !important">{{ $condition->name }}
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                <button class="editBtn rounded-start editCondition"
-                                                    data-id="{{ $condition->id }}" data-name="{{ $condition->name }}"
-                                                    data-bs-toggle="modal" data-bs-target="#CreateCondition">
-                                                    Edit
-                                                </button>
-                                                <button class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                                    data-bs-target="#">Delete</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach --}}
-                                </tbody>
-                            </table>
-                        </div>
+                    </div>
+                    <div class="data-table table-responsive">
+                        <table class="table dataTable no-footer mt-2 tableStandard" id="conditionsTable">
+                            <thead class="h-40px">
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                    <th class="text-start align-middle text-nowrap px-5">Name</th>
+                                    <th class="align-middle px-5">Abbr</th>
+                                    <th class="text-end align-middle text-nowrap px-12 w-75"
+                                        style="text-align: end !important">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
 
-                        <!-- Modal for Adding/Editing a Condition -->
-                        <div class="modal fade" id="CreateCondition" tabindex="-1" role="dialog"
-                            aria-labelledby="conditionLabel" aria-hidden="true">
-                            <div class="modal-dialog" role="document">
-                                <div class="modal-content bg-light">
-                                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                                        <div class="d-flex align-items-center">
-                                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                                height="35px">
-                                            <h5 class="modal-title fs-6 text-white fw-bold conditionname">
-                                                Add New Condition
-                                            </h5>
-                                        </div>
-                                        <button type="button"
-                                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                                            data-bs-dismiss="modal" aria-label="Close">
-                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                        </button>
+                    <!-- Modal for Adding/Editing a Condition -->
+                    <div class="modal fade" id="CreateCondition" tabindex="-1" role="dialog"
+                        aria-labelledby="conditionLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white px-2 py-0">
+                                    <div class="d-flex align-items-center">
+                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                            height="35px">
+                                        <h5 class="modal-title fs-6 text-white fw-bold conditionname">
+                                            Add New Condition
+                                        </h5>
                                     </div>
-                                    <form method="POST" id="conditionForm">
-                                        @csrf
-                                        <!-- Hidden input for condition ID (for edit) -->
-                                        <input type="hidden" id="condition_id" name="condition_id">
+                                    <button type="button"
+                                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                        data-bs-dismiss="modal" aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                                <form method="POST" id="conditionForm">
+                                    @csrf
+                                    <!-- Hidden input for condition ID (for edit) -->
+                                    <input type="hidden" id="condition_id" name="condition_id">
 
 
-                                        <div class="modal-body py-2">
-                                            <div class="row">
-                                                <div class="col-sm-12 d-flex mt-5">
-                                                    <label class="w-175px">Name</label>
-                                                    <div class="input-group">
-                                                        <input required="" name="condition_name" id="condition_name"
-                                                            type="text" autocomplete="off" class="input rounded">
-                                                    </div>
+                                    <div class="modal-body py-2">
+                                        <div class="row">
+                                            <div class="col-sm-12 d-flex mt-5">
+                                                <label class="w-175px">Name</label>
+                                                <div class="input-group">
+                                                    <input required="" name="condition_name" id="condition_name"
+                                                        type="text" autocomplete="off" class="input rounded">
                                                 </div>
-                                                <div class="col-sm-12 d-flex mt-5">
-                                                    <label class="w-175px">Abbr</label>
-                                                    <div class="input-group">
-                                                        <input required="" name="condition_abbr" id="condition_abbr"
-                                                            type="text" autocomplete="off" class="input rounded">
-                                                    </div>
+                                            </div>
+                                            <div class="col-sm-12 d-flex mt-5">
+                                                <label class="w-175px">Abbr</label>
+                                                <div class="input-group">
+                                                    <input required="" name="condition_abbr" id="condition_abbr"
+                                                        type="text" autocomplete="off" class="input rounded">
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
 
-                                        <div class="modal-footer py-4">
-                                            <button type="button" id="submitCondition"
-                                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                                                <i class="fa-save fa-solid"></i></button>
-                                        </div>
-                                    </form>
-                                    <div id="response-message" class="alert d-none"></div>
-                                </div>
+                                    <div class="modal-footer py-4">
+                                        <button type="button" id="submitCondition"
+                                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                            <i class="fa-save fa-solid"></i></button>
+                                    </div>
+                                </form>
+                                <div id="response-message" class="alert d-none"></div>
                             </div>
                         </div>
-
                     </div>
-                @endcan
+
+                </div>
+            @endcan
+            <div class="tab-pane fade" id="logTab">
+                @include('pages.apps.hr-module.trainings-and-office-duties.log')
             </div>
         </div>
-    @endcan
+    </div>
+
 
 
     @push('scripts')
@@ -887,6 +873,7 @@
                     processing: true,
                     searching: true,
                     paging: true,
+                    fixedHeader: true,
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],

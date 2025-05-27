@@ -8,6 +8,7 @@ use App\Models\Admin\Airport;
 use App\Models\AirlineSetting;
 use App\Models\AirlineOtpSetting;
 use App\Models\Admin\AirlineSSRSetting;
+use App\Models\Admin\ClientAirportAirlineMapping;
 use Flasher\Laravel\Facade\Flasher; // Include the Flasher facade
 
 
@@ -51,26 +52,56 @@ class AirlineSettingController extends Controller
         // dd($request->all());
         $airlineSetting = AirlineSetting::where('airline_id', $id)->first();
         $airline = Airline::find($id);
-        $otpSetting = AirlineOtpSetting::where('airline_id', $id)->first();
-        // $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')
-        //     ->where('handling_airport', 1)
-        //     ->get();
-        
-$handling_airports = Airport::with('airportTerminals')
-    ->where('handling_airport', 1)
-    ->whereHas('airportTerminals') // Only get airports that have at least one terminal
-    ->select('id', 'iata_code')
-    ->orderBy('iata_code', 'ASC')
-    ->get();
-        // dd( $handling_airports);
+        $otpSetting = AirlineOtpSetting::where('airline_id', $id)->get();
+
+        $airlineId = $airline->id;
+        $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
+                $query->where('airline_id', $airlineId);
+            })
+            ->get();
+
+        // dd($otpSetting);
 
 
         $ssrOptions = [
-            'AVIH', 'BBSL', 'BDGP', 'BDGR', 'BIKE', 'BLDP', 'BLDR', 'BLND', 'BLSC',
-            'CBBG', 'DEAF', 'DEPA', 'DEPU', 'DIPB', 'DMAA', 'DPNA', 'ESAN', 'EXST',
-            'MAAS', 'MEDA', 'PREG', 'SMED', 'STCR', 'SVAN', 'UADT', 'UMNR',
-            'VIP', 'VVIP', 'WCBD', 'WCBW', 'WCHC', 'WCHR', 'WCHS', 'WCMP',
-            'WCOB', 'WEAP', 'XBAG', 'YPTA'
+            'AVIH',
+            'BBSL',
+            'BDGP',
+            'BDGR',
+            'BIKE',
+            'BLDP',
+            'BLDR',
+            'BLND',
+            'BLSC',
+            'CBBG',
+            'DEAF',
+            'DEPA',
+            'DEPU',
+            'DIPB',
+            'DMAA',
+            'DPNA',
+            'ESAN',
+            'EXST',
+            'MAAS',
+            'MEDA',
+            'PREG',
+            'SMED',
+            'STCR',
+            'SVAN',
+            'UADT',
+            'UMNR',
+            'VIP',
+            'VVIP',
+            'WCBD',
+            'WCBW',
+            'WCHC',
+            'WCHR',
+            'WCHS',
+            'WCMP',
+            'WCOB',
+            'WEAP',
+            'XBAG',
+            'YPTA'
         ];
 
         $ssrData = null;
@@ -82,10 +113,17 @@ $handling_airports = Airport::with('airportTerminals')
 
 
 
-        return view('pages.apps.airlines.partials.airline.airline_setting',
-            compact('airlineSetting', 'airline', 'otpSetting',
-                'handling_airports','ssrOptions','ssrData'));
-
+        return view(
+            'pages.apps.airlines.partials.airline.airline_setting',
+            compact(
+                'airlineSetting',
+                'airline',
+                'otpSetting',
+                'handling_airports',
+                'ssrOptions',
+                'ssrData'
+            )
+        );
     }
     public function fetchAirportFields(Request $request)
     {
@@ -144,8 +182,6 @@ $handling_airports = Airport::with('airportTerminals')
 
     public function saveAirportFields(Request $request)
     {
-
-
         $airlineId = $request->airline_id;
 
         $airline = \App\Models\Admin\Airline::find($airlineId);
@@ -154,18 +190,22 @@ $handling_airports = Airport::with('airportTerminals')
             return back()->with('error', 'Airline not found.');
         }
 
-        $selectedAirports = $request->input('selected_airports', []);
+        $selectedAirports = $request->input('selected_airports');
         // dd($request->all());
         if ($request->otp_data || $request->other_Operators) {
-            AirlineOtpSetting::updateOrCreate(
-                ['airline_id' => $request->airline_id],
-                [
-                    'otp_data' => $request->otp_data ? true : false,
-                    'airport_id' => $selectedAirports,
-                    'call_sign' => $airline->icao,
-                    'call_sign_operator' => $request->other_Operators ? true : false,
-                ]
-            );
+            foreach ($selectedAirports as $airportId) {
+                AirlineOtpSetting::updateOrCreate(
+                    [
+                        'airline_id' => $request->airline_id,
+                        'airport_id' => $airportId,
+                    ],
+                    [
+                        'otp_data' => $request->otp_data ? true : false,
+                        'call_sign' => $airline->icao,
+                        'call_sign_operator' => $request->other_Operators ? true : false,
+                    ]
+                );
+            }
         }
 
 
@@ -233,6 +273,10 @@ $handling_airports = Airport::with('airportTerminals')
             ->where('airport_id', $request->airport_id)
             ->first();
 
+      $otpSetting = AirlineOtpSetting::where('airport_id', $request->airport_id)
+      ->where('airport_id', $request->airport_id)
+      ->first();
+        //  dd($otpSetting);
         // Initialize an array to hold cabin data
         $cabinData = [];
 
@@ -252,7 +296,9 @@ $handling_airports = Airport::with('airportTerminals')
                 'delay_codes' => $airlineSetting->delay_codes,
                 'flight_auto_created_by' => $airlineSetting->flight_auto_created_by,
                 'airline_operations_type' => $airlineSetting->airline_operations_type,
-                'cabins' => $cabinData // Include cabin data in the response
+                'cabins' => $cabinData, // Include cabin data in the response
+                'otp_data' => $otpSetting->otp_data ?? 0,
+                'call_sign_operator' => $otpSetting->call_sign_operator ?? 0
             ]);
         } else {
             // If no airlineSetting is found, return empty fields
@@ -262,7 +308,9 @@ $handling_airports = Airport::with('airportTerminals')
                 'delay_codes' => '',
                 'flight_auto_created_by' => '',
                 'airline_operations_type' => '',
-                'cabins' => [] // Include an empty cabins array
+                'cabins' => [], // Include an empty cabins array
+                'otp_data' => $otpSetting->otp_data ?? 0,
+                'call_sign_operator' => $otpSetting->call_sign_operator ?? 0
             ]);
         }
     }

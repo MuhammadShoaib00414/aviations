@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\User;
+use App\Models\Position;
 use App\Models\HRM\Employee;
 use App\Models\Notification;
 use Illuminate\Http\Request;
@@ -19,7 +21,6 @@ use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\LibraryLocation;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -162,7 +163,7 @@ class LibraryController extends Controller
             ->whereNull('deleted_at')
             ->orderBy('name')
             ->get();
-        $positions = DB::table('positions')->select('id', 'name')->orderBy('name')->get();
+        $positions = Position::select('id', 'name')->orderBy('name')->get();
         $employees = Employee::select('id', 'name')->orderBy('name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
@@ -233,11 +234,14 @@ class LibraryController extends Controller
         $folders = LibraryClosure::whereNull('airline_id')
             ->whereDoesntHave('parent.airline')
             ->get();
-
+        $departments = Department::select('id', 'name')
+            ->whereNull('deleted_at')
+            ->orderBy('name')
+            ->get();
         // $users = User::select('id', 'name')->get();
         // return view('pages.apps.library.add-library', compact('folders', 'locations', 'users'));
         $employees = DB::table('hrm_employees')->select('user_id as id', 'name')->get();
-        return view('pages.apps.library.add-library', compact('folders', 'locations', 'employees'));
+        return view('pages.apps.library.add-library', compact('folders', 'locations', 'employees', 'departments'));
     }
 
     public function uploadDocument(Request $request)
@@ -686,7 +690,7 @@ class LibraryController extends Controller
     public function viewStaff($id, Request $request)
     {
         $library = Library::findOrFail($id);
-        $readAndSign = ReadAndSign::where('library_id', $id)->get();
+        $readAndSign = ReadAndSign::with(['user.employee.airport'])->where('library_id', $id)->get();
 
 
         if ($request->ajax()) {
@@ -701,13 +705,17 @@ class LibraryController extends Controller
                         'name' => $employee->name,
                     ];
                 })
+                // ->addColumn('station', function ($row) {
+                //     $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
+                //     $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
+                //     $locationNames = $locationNames->map(function ($airport) {
+                //         return $airport->iata_code;
+                //     })->toArray();
+                //     return implode(', ', $locationNames);
+                // })
                 ->addColumn('station', function ($row) {
-                    $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
-                    $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
-                    $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code;
-                    })->toArray();
-                    return implode(', ', $locationNames);
+                    $employee = $row->user->employee ?? null;
+                    return $employee && $employee->airport ? $employee->airport->icao_code . ' | ' . $employee->airport->iata_code  : '-';
                 })
                 ->addColumn('viewed_at', function ($row) {
                     if ($row->viewed_at) {
@@ -770,10 +778,11 @@ class LibraryController extends Controller
 
     public function getPositionsByDepartment(Request $request)
     {
-        $departmentId = $request->input('department_id');
-        $positions = DB::table('positions')
-            ->where('department_id', $departmentId)
-            ->select('id', 'name')->orderBy('name')
+        $departmentIds = (array) $request->input('department_id');
+
+        $positions = Position::whereIn('department_id', $departmentIds)
+            ->select('id', 'name')
+            ->orderBy('name')
             ->get();
 
         return response()->json($positions);
@@ -782,8 +791,7 @@ class LibraryController extends Controller
     public function getEmployeesByPositions(Request $request)
     {
         $positionIds = $request->input('position_ids');
-        $employees = DB::table('hrm_employees')
-            ->where('deleted_at', null)
+        $employees = Employee::where('deleted_at', null)
             ->whereIn('designation_id', $positionIds)
             ->select('id as id', 'name')
             ->get();
@@ -834,12 +842,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [
@@ -908,12 +916,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
 
@@ -984,7 +992,7 @@ class LibraryController extends Controller
             $library->save();
             $user = auth()->user();
             $device_token = $user->fcm_token;
-            $message = 'You have Signed the document ,' . $library->name. now();
+            $message = 'You have Signed the document ,' . $library->name . now();
             $response = $this->firebaseService->sendNotification('Library', $message, $device_token);
             Notification::create([
                 'user_id' => $user->id,
@@ -997,7 +1005,7 @@ class LibraryController extends Controller
             $assigned_user = User::where('name', $library->created_by_user)->first();
             if ($assigned_user) {
                 $device_tokenasigne = $assigned_user->fcm_token;
-                $messageassignee = $user->name . ' Signed the document ,' . $library->name. now();
+                $messageassignee = $user->name . ' Signed the document ,' . $library->name . now();
 
                 $response = $this->firebaseService->sendNotification('Library', $messageassignee, $device_tokenasigne);
                 Notification::create([
@@ -1220,12 +1228,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [
@@ -1306,12 +1314,12 @@ class LibraryController extends Controller
 
                 if ($readsign) {
                     if ($readsign->viewed_at) {
-                        $status = '<span class="badge badge-success">Viewed</span>';
+                        $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                     } else {
-                        $status = '<span class="badge badge-danger">Pending</span>';
+                        $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                     }
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
 
 
@@ -1381,12 +1389,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
 
@@ -1453,12 +1461,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [
@@ -1522,12 +1530,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [

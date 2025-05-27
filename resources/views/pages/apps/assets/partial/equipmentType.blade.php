@@ -1,5 +1,5 @@
 <div class="row">
-    @can('Equipment Type')
+    @can('Equipment Type Create')
         <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-9">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
             data-bs-target="#addEquipmentsNewType" id="addAssetType">
@@ -110,28 +110,7 @@
 </div>
 {{-- Equipment Type Js Code Here --}}
 <script>
-    function refreshEquipmentTypeDropdown() {
-
-
-        $.ajax({
-            url: '/equipment-types',
-            type: 'GET',
-            success: function(response) {
-                if (response.success) {
-
-                    let options = '<option value="">Select Equipment Type</option>';
-                    response.data.forEach(function(type) {
-                        options += `<option value="${type.id}">${type.name}</option>`;
-                    });
-                    $('#equipmentTypeDropdown').html(options);
-                }
-            },
-            error: function() {
-                alert('Failed to load equipment types.');
-            },
-        });
-    }
-    refreshEquipmentTypeDropdown()
+    
 
     $(document).ready(function() {
         $('#addEquipmentsNewType').on('hidden.bs.modal', function() {

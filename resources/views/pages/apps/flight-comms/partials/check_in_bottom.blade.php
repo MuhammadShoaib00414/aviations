@@ -1356,13 +1356,13 @@
                                 <td class="border-0 text-center">
                                     <?php
                                     $actual_pax_row1_total = 0;
-
+                                    
                                     $actual_pax_row1_total += $flight_details['flight']['pax_a_actual'] != '' && $flight_details['flight']['pax_a_actual'] != '-' ? $flight_details['flight']['pax_a_actual'] : 0;
-
+                                    
                                     $actual_pax_row1_total += $flight_details['flight']['pax_c_actual'] != '' && $flight_details['flight']['pax_c_actual'] != '-' ? $flight_details['flight']['pax_c_actual'] : 0;
-
+                                    
                                     $actual_pax_row1_total += $flight_details['flight']['pax_w_actual'] != '' && $flight_details['flight']['pax_w_actual'] != '-' ? $flight_details['flight']['pax_w_actual'] : 0;
-
+                                    
                                     if ($flight_details['airline']['flag_mvt_ldm'] == 1) {
                                         $actual_pax_row1_total += $flight_details['flight']['pax_mvt_total'] != '' && $flight_details['flight']['pax_mvt_total'] != '-' ? $flight_details['flight']['pax_mvt_total'] : 0;
                                     } else {
@@ -2425,12 +2425,10 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     @if ($total_value_inf > 0)
                                         + {{ $total_value_inf }} INF
                                     @else
-
                                     @endif
                                     @if ($total_value_jmp > 0)
                                         + {{ $total_value_jmp }} JMP
                                     @else
-
                                     @endif
                                 @endif
                             @endif
@@ -3836,11 +3834,14 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
         </div>
     </div>
     <input type="hidden" value="{{ $flight_details['flight_id'] }}" id="flight_id">
-    <div class="d-flex mt-4">
-        <button class="submitButton saveChangesBtn submitButton-green w-100px ms-1" onclick="check_in_save()">Save
-            Changes
-        </button>
-    </div>
+    @can('CHECK IN Edit')
+        <div class="d-flex mt-4">
+            <button class="submitButton saveChangesBtn submitButton-green w-100px ms-1" onclick="check_in_save()">Save
+                Changes
+            </button>
+        </div>
+    @endcan
+
 </div>
 <script>
     $(document).ready(function() {

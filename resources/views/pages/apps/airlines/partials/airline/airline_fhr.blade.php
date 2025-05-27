@@ -29,6 +29,9 @@
     #tableContainer .dataTables_length {
         padding-right: 1.25rem !important;
     }
+    #airlineFHRTable tbody tr{
+height: 30px !important;
+    }
 </style>
 <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
     <div class="card my-2">
@@ -160,8 +163,8 @@
             <div class="card-footer p-3">
                 <div class="row">
                     <div class="col-lg-6 col-sm-6 ps-lg-4">
-                        @can('Airline Detail FHR Settings View')
-                            <a href="{{ route('admin.fhr-settings', request('id')) }}"
+                        @can('Airline Detail FHR Seattings View')
+                            <a href="{{ route('admin.fhr-settings', request('id')) }}" target="_blank"
                                 class=" submitButton submitButton-info w-90px pt-3 me-0 ps-3">FHR Setting</a>
                         @endcan
 

@@ -191,7 +191,7 @@
                                 <label class="mb-0">Department</label>
                                 <select class="input rounded h-25px" id="filter-department">
                                     <option value="">All</option>
-                                    @foreach ($department as $item)
+                                    @foreach ($departments as $item)
                                         <option value="{{ $item->name }}">{{ $item->name }}</option>
                                     @endforeach
                                 </select>
@@ -319,12 +319,12 @@
 
     </div>
 
-    
-    
 
 
-    
-    <div id="documentModal" class="modal" tabindex="-1">
+
+
+
+    {{-- <div id="documentModal" class="modal" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -345,25 +345,68 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
 
     @push('scripts')
-        
-
-
-
-
-
-
-
-
-
-
-
         {{-- Other Js Code Here --}}
         <script>
-            
+            function ApplyEmployeeSelect2WithAirportCode(element, dropDownParent, placeholder) {
+
+                $(element).select2({
+                    dropdownParent: $(dropDownParent),
+                    placeholder: placeholder,
+                    allowClear: true,
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const name = $(option.element).data('name');
+
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 30px 5px 200px 5px 2fr; gap: 4px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+
+                </div>`
+                    );
+                }
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const name = $(option.element).data('name');
+
+
+                    return `${iata} | ${name}`;
+                }
+            }
+            $(document).ready(function() {
+                let isEquipTableInitialized = false;
+
+                $('a[href="#EquipmentsMain"]').on('shown.bs.tab', function() {
+                    if (!isEquipTableInitialized) {
+                        isEquipTableInitialized = true;
+                        if ($.fn.DataTable.isDataTable('#EquipnmentTable')) {
+                            $('#EquipnmentTable').DataTable().destroy();
+                        }
+                        getEquipmentDetails();
+                    }
+                });
+
+                
+
+                
+                
+
+
+            });
         </script>
     @endpush
 

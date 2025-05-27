@@ -17,7 +17,7 @@ use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\ScrapeAircraftDataJob;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Http;
 class syncFlightPosition extends Command
 {
     /**
@@ -39,8 +39,21 @@ class syncFlightPosition extends Command
 
     public function handle()
     {
+        // Dispatch flight position job
+        Log::info('Syncing flight position data');
         SyncFlightPositionDataJob::dispatch()->onQueue('update-flight-position');
-        $this->info('Flight Position sync job dispatched.');
+
+        // Dispatch aircraft data job
+        $response = Http::get('http://avsysdev.com/dispatch-aircraft-data-job');
+        if ($response->successful()) {
+            Log::info('Dispatch flight position job triggered successfully');
+        }
+
+        // Dispatch flight position job
+        $response = Http::get('https://avsysdev.com/dispatch-flight-position-job');
+        if ($response->successful()) {
+            Log::info('Dispatch flight position job triggered successfully');
+        }
     }
 }
 
