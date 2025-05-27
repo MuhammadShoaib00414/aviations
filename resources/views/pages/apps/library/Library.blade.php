@@ -79,7 +79,7 @@
             <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
                 id="tabDhs">
 
-                <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
+                <div class="add-button px-0 col-11 ms-0  text-md-start d-flex">
                     @can('Add Library Create')
                         <a href="{{ url('/add-library') }}" target="_blank">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
@@ -139,7 +139,7 @@
                 {{-- Second Child --}}
                 <div class="tab-content ">
                     <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                        <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subfoldersTabList">
                         </ul>
                     </div>
                 </div>
@@ -148,7 +148,7 @@
 
                 <div class="tab-content ">
                     <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                        <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subChildfoldersTabList">
                         </ul>
                     </div>
                 </div>
@@ -501,7 +501,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
@@ -552,7 +552,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
