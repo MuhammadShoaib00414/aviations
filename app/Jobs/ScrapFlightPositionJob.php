@@ -41,7 +41,6 @@ class ScrapFlightPositionJob implements ShouldQueue
     public function handle()
     {
         $curl = curl_init();
-
         curl_setopt_array($curl, [
             CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$this->name}",
             CURLOPT_RETURNTRANSFER => true,
@@ -52,10 +51,16 @@ class ScrapFlightPositionJob implements ShouldQueue
             CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => [
                 "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
-                "x-rapidapi-key: 7caae90581mshb323103b2bfa87dp176409jsncc9d6bd28316"
+                "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
             ],
         ]);
-
+        // free keys
+        // 7caae90581mshb323103b2bfa87dp176409jsncc9d6bd28316
+        // end key
+        // curl --request GET \
+        // --url 'https://flightradar24-com.p.rapidapi.com/v2/flights/get-playback?flightId=35cc7a02&timestamp=1719059208' \
+        // --header 'x-rapidapi-host: flightradar24-com.p.rapidapi.com' \
+        // --header 'x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488'
         $response = curl_exec($curl);
         $err = curl_error($curl);
         curl_close($curl);
