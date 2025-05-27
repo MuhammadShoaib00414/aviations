@@ -1,6 +1,5 @@
 @push('styles')
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-    {{-- <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}"> --}}
 @endpush
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
@@ -21,18 +20,6 @@
                 </div>
             </div>
 
-            {{-- @php
-                use App\Models\ClientConfiguration; // Add this line
-                $logo = ClientConfiguration::first();
-            @endphp
-
-            <div class="col-lg-2 col-sm-6">
-                <div class="d-flex justify-content-end">
-                    <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
-                    class="mh-70px mw-150px">
-                </div>
-
-            </div> --}}
         </div>
 
 
@@ -1197,7 +1184,7 @@
                         fixedHeader: true,
                         scrollX: true,
                         dom: 'Bfrtip',
-                        buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+                        buttons: ['copy', 'csv', 'excel', 'pdf'],
                         columns: flightColumns
                     });
 
@@ -1385,7 +1372,7 @@
                     scrollX: true,
                     bPaginate: false,
                     dom: 'Bfrtip',
-                    buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+                    buttons: ['copy', 'csv', 'excel', 'pdf'],
                     columns: columnsConfig
                 });
 
