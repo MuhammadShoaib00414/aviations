@@ -824,7 +824,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         @php
     }
     @endphp
-    
+
     @php
         $module = \App\Models\Module::where('name','Leave Report')->with(['childModules.permission'])->first();
         $user = auth()->user();
@@ -833,7 +833,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         if($hasPermission){
         @endphp
     <div class="menu-item pt-1">
-        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+        <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Leave-Log') ? 'active' : ''}}"
             href="{{ url('/Leave-Log') }}">
             <span class="menu-bullet ms-8">
                 <span class="bullet bullet-dot"></span>
@@ -1838,7 +1838,7 @@ target="_blank">
             <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
         </div>
     </div>
-@endcanany    
+@endcanany
 
 
 @php
