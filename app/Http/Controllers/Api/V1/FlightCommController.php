@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
+use App\Models\Admin\AirlineSSRSetting;
 use App\Models\Admin\FlightNumber;
 use App\Models\Arr;
 use App\Models\User;
@@ -1274,6 +1275,169 @@ class FlightCommController extends Controller
 
 
      }
+
+    // End TRC In Chat
+
+
+    // SRR Start
+
+    // Get SSR dropdown options Form Airline Setting
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/ssr-option-get",
+     *     operationId="getSSROptions",
+     *     tags={"Flight Comm"},
+     *     summary="Fetch SSR options from Airline Settings",
+     *     description="Fetch SSR options from Airline Settings",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function getSSROption(Request $request){
+
+
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $flight_id = $request->flight_id;
+
+        $flight = Flight::select('id','airline_id')
+            ->where('id', $flight_id)
+            ->first();
+
+        if (!$flight) {
+            return RESTAPIHelper::response([], false, 'Flight not found');
+        }
+
+
+        $ssrSetting = AirlineSSRSetting::where('airline_id', $flight->airline_id)->first();
+        $ssr = $ssrSetting ? json_decode($ssrSetting->ssr_value, true) : [];
+
+        return RESTAPIHelper::response($ssr, true, 'SSR options fetched successfully!');
+    }
+
+
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/ssr-send",
+     *     operationId="submitSSR",
+     *     tags={"Flight Comm"},
+     *     summary="SSR send in Chat",
+     *     description="SSR send in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"flight_id", "ssr_fields"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="integer",
+     *                     example=58213
+     *                 ),
+     *                 @OA\Property(
+     *                     property="ssr_fields",
+     *                     type="object",
+     *                     additionalProperties={
+     *                         "type": "string"
+     *                     },
+     *                     example={
+     *                         "AVIH": "gh",
+     *                         "BBSL": "sh"
+     *                     },
+     *                     description="Key-value pairs of SSR codes and their values"
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Submitted Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Flight Not Found"),
+     * )
+     */
+    public function sendSSR(Request $request , FlightChatNotifier $notifier){
+
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+
+        $ssr = ssr_save($request, $notifier);
+
+        if ($ssr) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'SSR',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'SSR sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send SSR data');
+    }
+
 
     // Send Arr
 
