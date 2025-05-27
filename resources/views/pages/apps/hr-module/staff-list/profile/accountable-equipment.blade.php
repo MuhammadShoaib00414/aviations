@@ -1,3 +1,4 @@
+
 <div class="table-responsive">
 
     <table class="table dataTable no-footer mt-4 tableStandard" id="accountableEquipmentTable">
@@ -56,26 +57,26 @@
                                        class="input rounded datetimepicker-input" value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Maintenance Schedule</label>
                             <div class="input-group">
                                 <input type="text" name="maintenance_schedule" autocomplete="off" class="input rounded"
                                        value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Condition</label>
                             <div class="input-group">
                                 <input type="text" name="condition" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Tracking Number</label>
                             <div class="input-group">
                                 <input  type="text" autocomplete="off" class="input rounded"  name="tracking_number">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Status</label>
                             <div class="input-group">
                                 <input  type="text" autocomplete="off" class="input rounded" name="status">
@@ -83,7 +84,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="button"
                             class="submitButton accountableBtn h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                             class="fa-save fa-solid"></i></button>

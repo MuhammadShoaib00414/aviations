@@ -92,7 +92,7 @@
         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0">
+                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 me-3">
                     All
                     <span class="underline"></span>
                 </a>
@@ -101,7 +101,7 @@
             @foreach ($folders as $folder)
                 @if ($folder->parent_id === null)
                     <li class="nav-item-inner" role="presentation">
-                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0"
+                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0"
                             role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
                             <span class="underline"></span>
@@ -113,14 +113,14 @@
         {{-- Second Child --}}
         <div class="tab-content ">
             <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subfoldersTabList">
                 </ul>
             </div>
         </div>
         {{-- Third Child --}}
         <div class="tab-content ">
             <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-                <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subChildfoldersTabList">
                 </ul>
             </div>
         </div>
@@ -412,7 +412,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
@@ -463,7 +463,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
