@@ -27,7 +27,7 @@ class FlightNumberController extends Controller
                     ->get();
                 return DataTables::of($data)
                     ->addColumn('sel', function ($row) {
-                        return '<input type="checkbox" class="select-fn-checkbox" value="' . $row->id . '">';
+                        return '<input type="checkbox" class="FlightNumberCheckBox select-fn-checkbox" value="' . $row->id . '">';
                     })
                     ->addColumn('airline_name', function ($row) {
                         $airline_name = "";

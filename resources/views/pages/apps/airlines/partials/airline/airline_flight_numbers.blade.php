@@ -6,24 +6,24 @@
     </style>
 @endpush
 
-    @can('Airline Detail Flight Numbers Create')
-        @if ($mode === 'edit')
-            <div class="row">
-                <div class="add-button px-1 col-11 col-lg-4 text-md-start">
-                    <button id="addFlightNumberButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Add New Flight No
-                    </button>
-                </div>
+@can('Airline Detail Flight Numbers Create')
+    @if ($mode === 'edit')
+        <div class="row">
+            <div class="add-button px-1 col-11 col-lg-4 text-md-start">
+                <button id="addFlightNumberButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Flight No
+                </button>
             </div>
-        @endif
-    @endCan
+        </div>
+    @endif
+@endCan
 
 @can('Airline Detail Flight Numbers Delete')
     @if ($mode === 'edit')
         <div class="row mt-2">
             <div class="col-sm-5 d-flex align-items-center ps-9">
-                <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                <input class="FlightNumberAllChecked border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
                     type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
                 <label class="fs-5 mt-n2" for="selectAllFNCheckbox">Select All</label>
                 <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
@@ -249,6 +249,13 @@
                 templateResult: formatOption,
                 templateSelection: formatSelection
             });
+
+            // $(".FlightNumberAllChecked").on("change", function() {
+            //     var isChecked = $(this).prop("checked");
+            //     console.log(isChecked)
+
+            //     $('.FlightNumberAllChecked').prop("checked", isChecked);
+            // })
             // First, create a shared format function that can be used by both Select2 instances
             function formatOption(option) {
                 if (!option.id) return option.text; // For placeholder
@@ -470,9 +477,10 @@
             });
 
             //Bulk Delete Begin
-            $('#selectAllFNCheckbox').on('change', function() {
+            $('.FlightNumberAllChecked').on('change', function() {
+                console.log("Select All Checkbox Changed");
                 var isChecked = $(this).prop('checked');
-                $('input[class^="select-fn-checkbox"]').prop('checked', isChecked);
+                $('.FlightNumberCheckBox').prop('checked', isChecked);
             });
 
             $(document).on('change', '.select-fn-checkbox', function() {

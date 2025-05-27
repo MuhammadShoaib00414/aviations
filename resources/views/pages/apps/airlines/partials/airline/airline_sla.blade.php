@@ -196,7 +196,7 @@
                                 <select class="input rounded h-25px" id="airportIds" name="airportIds"
                                     data-close-on-select="false" data-placeholder="Select Airport"
                                     data-allow-clear="true" multiple="multiple">
-                                    <option value="">Select All</option>
+                                    <option value="select-all">Select All</option>
                                     @foreach ($airlineAirports as $codes)
                                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
                                             data-iata="{{ $codes->iata_code }}">
@@ -215,7 +215,7 @@
                                 <select name="service_id" id="service_id" class="input rounded  w-100"
                                     data-close-on-select="false" data-placeholder="Select Service"
                                     data-allow-clear="true" multiple="multiple">
-                                    <option value=" ">Select All</option>
+                                    <option value="select-all">Select All</option>
                                     @foreach ($services as $service)
                                         <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}">
                                             {{ $service->abbr }}</option>
@@ -3376,7 +3376,7 @@
                         );
                     } else {
                         $select.next("span.select2").find("ul").html('');
-                        x
+                        
                     }
                 });
             }
@@ -3698,6 +3698,14 @@
 
 
         $(document).ready(function() {
+
+            // Airline Service Modal Hidden Work Here
+            $('#addServicesToAirportModal').on('hidden.bs.modal' , function(){
+                $('#addServicesToAirportForm')[0].reset();
+                $('#airportIds').val('').trigger('change');
+                $('#service_id').val('').trigger('change');
+
+            })
 
             function getCurrentUTCTime() {
                 const now = new Date();
