@@ -195,6 +195,7 @@
                     type: "GET",
                     data: function(d) {
                         d.department_id = departmentId;
+                        d.request_type = 'by_department';
                     }
                 },
                 columns: [

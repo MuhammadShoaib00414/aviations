@@ -182,8 +182,7 @@ class PaxReportController extends Controller
         $groupedData = $grouped->map(function ($groupedFlights,) {
             $first = $groupedFlights->first();
             $departureDate = \Carbon\Carbon::parse($first->flight_datetime)->format('Y-m-d');
-
-            $url = auth()->user()->can('PAX Report Detail') ? '/Pax-report-detail?date=' . $departureDate . '&aircraft_id=' . $first->aircraft_id : '#' ;
+            $url = auth()->user()->canany(['Arrivals View','Departures View']) ? '/Pax-report-detail?date=' . $departureDate . '&aircraft_id=' . $first->aircraft_id : '#' ;
             $link = '<a href="' . $url . '" class="text-dark">' . $departureDate . '</a>';
 
             return [
