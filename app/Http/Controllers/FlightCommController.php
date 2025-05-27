@@ -2443,6 +2443,8 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)
     {
+        dd($request->all());
+
         $group = "";
         if (isset($request->records) && count($request->records) > 0) {
 

@@ -1413,7 +1413,6 @@ class FlightCommController extends Controller
         $validator = Validator::make($request->all(),[
             'flight_id' => 'required|integer',
         ]);
-
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -1421,18 +1420,13 @@ class FlightCommController extends Controller
             }
         }
 
-
         $ssr = ssr_save($request, $notifier);
-
         if ($ssr) {
-
             $data = [
                 'sender_id'     => Auth::user()->id,
                 'message_from'  => 'SSR',
-
             ];
             return RESTAPIHelper::response($data, true, 'SSR sent successfully!');
-
         }
 
         return RESTAPIHelper::response([], false, 'Failed to send SSR data');
@@ -1745,64 +1739,29 @@ class FlightCommController extends Controller
      *     security={{ "bearerAuth": {} }},
      *     @OA\RequestBody(
      *         required=true,
-     *         @OA\MediaType(
-     *             mediaType="application/x-www-form-urlencoded",
-     *             @OA\Schema(
-     *                 required={"flight_id"},
-     *                 @OA\Property(
-     *                     property="flight_id",
-     *                     type="number",
-     *                     format="int",
-     *                     example="2380"
-     *                 ),
-     *              @OA\Property(
-     *                      property="MISSED_ARTSG_5_EXPLANATION",
-     *                      type="string",
-     *                      description="Explanation for missed ARTG-5 compliance",
-     *                      example="Crew arrival delayed, GSE unserviceable."
-     *                  ),
-     *
-     *               @OA\Property(
-     *                      property="DELAY_EXPLANATION",
-     *                      type="string",
-     *                      description="Overall explanation for the delay",
-     *                      example="Security clearance delay from local authorities."
-     *                  ),
-     *                @OA\Property(
-     *                      property="CHECK-IN/TKTG ISSUES",
-     *                      type="string",
-     *                      description="Issues during check-in or ticketing",
-     *                      example="System down for 15 mins during peak check-in."
-     *                  ),
-     *                 @OA\Property(
-     *                      property="RAMP/CREWDISRUPTIVE PAX ETC",
-     *                      type="string",
-     *                      description="Ramp issues or disruptive passengers",
-     *                      example="Ramp congestion + one disruptive pax had to be offloaded."
-     *                  ),
-     *
+     *          @OA\MediaType(
+     *              mediaType="application/json",
+     *              @OA\Schema(
+     *                  required={"flight_id", "records"},
      *                  @OA\Property(
-     *                      property="SAFETY/SECURITY/SYSTEM",
-     *                      type="string",
-     *                      description="Safety, security, or system-related issues",
-     *                      example="SITA system crash triggered security protocol."
+     *                      property="flight_id",
+     *                      type="number",
+     *                      format="int",
+     *                      example=2380
      *                  ),
      *                  @OA\Property(
-     *                      property="OTHER",
-     *                      type="string",
-     *                      description="Other miscellaneous issues",
-     *                      example="Late positioning of aircraft."
-     *                  ),
-     *
-     *                  @OA\Property(
-     *                      property="INVOL DENIED BOARDING",
-     *                      type="string",
-     *                      description="Involuntary denied boarding cases and reasons",
-     *                      example="Overbooking resulted in 2 IDBs due to misconnects."
+     *                      property="records",
+     *                      type="array",
+     *                      @OA\Items(
+     *                          type="object",
+     *                          @OA\Property(property="name", type="string", example="MISSED ARTG-5 EXPLANATION"),
+     *                          @OA\Property(property="value", type="string", example="dd")
+     *                      ),
+     *                      description="List of name-value explanation pairs"
      *                  )
-     *
-     *             )
-     *         )
+     *              )
+     *          )
+
      *     ),
      *     @OA\Response(
      *         response=200,
@@ -1825,7 +1784,9 @@ class FlightCommController extends Controller
      */
 
     public function sendFhr(Request $request, FlightChatNotifier $notifier){
-            return $request;
+
+
+            return $request->all();
     }
 
 

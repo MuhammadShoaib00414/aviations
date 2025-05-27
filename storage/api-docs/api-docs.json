@@ -631,7 +631,7 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Flight Details Get Successfully",
+                        "description": "SSR Options Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}
@@ -639,7 +639,7 @@
                         }
                     },
                     "201": {
-                        "description": "Flight Details Get Successfully",
+                        "description": "SSR Options Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}
@@ -1031,51 +1031,34 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/x-www-form-urlencoded": {
+                        "application/json": {
                             "schema": {
                                 "required": [
-                                    "flight_id"
+                                    "flight_id",
+                                    "records"
                                 ],
                                 "properties": {
                                     "flight_id": {
                                         "type": "number",
                                         "format": "int",
-                                        "example": "2380"
+                                        "example": 2380
                                     },
-                                    "MISSED_ARTSG_5_EXPLANATION": {
-                                        "description": "Explanation for missed ARTG-5 compliance",
-                                        "type": "string",
-                                        "example": "Crew arrival delayed, GSE unserviceable."
-                                    },
-                                    "DELAY_EXPLANATION": {
-                                        "description": "Overall explanation for the delay",
-                                        "type": "string",
-                                        "example": "Security clearance delay from local authorities."
-                                    },
-                                    "CHECK-IN/TKTG ISSUES": {
-                                        "description": "Issues during check-in or ticketing",
-                                        "type": "string",
-                                        "example": "System down for 15 mins during peak check-in."
-                                    },
-                                    "RAMP/CREWDISRUPTIVE PAX ETC": {
-                                        "description": "Ramp issues or disruptive passengers",
-                                        "type": "string",
-                                        "example": "Ramp congestion + one disruptive pax had to be offloaded."
-                                    },
-                                    "SAFETY/SECURITY/SYSTEM": {
-                                        "description": "Safety, security, or system-related issues",
-                                        "type": "string",
-                                        "example": "SITA system crash triggered security protocol."
-                                    },
-                                    "OTHER": {
-                                        "description": "Other miscellaneous issues",
-                                        "type": "string",
-                                        "example": "Late positioning of aircraft."
-                                    },
-                                    "INVOL DENIED BOARDING": {
-                                        "description": "Involuntary denied boarding cases and reasons",
-                                        "type": "string",
-                                        "example": "Overbooking resulted in 2 IDBs due to misconnects."
+                                    "records": {
+                                        "description": "List of name-value explanation pairs",
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string",
+                                                    "example": "MISSED ARTG-5 EXPLANATION"
+                                                },
+                                                "value": {
+                                                    "type": "string",
+                                                    "example": "dd"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
                                     }
                                 },
                                 "type": "object"
