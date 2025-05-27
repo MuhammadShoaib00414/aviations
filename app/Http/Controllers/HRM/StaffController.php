@@ -3511,17 +3511,27 @@ class StaffController extends Controller
 
         $data = [];
         foreach ($employeeAirlineAirport as $index => $group) {
+            $first = $group->first();
 
-            $airline = $group->first()->airline;
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . ($airline->name) . '</a>';
+            if (!$first || !$first->airline) {
+                continue; // or log and skip invalid entry
+            }
 
+            $airline = $first->airline;
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airline->name) . '</a>';
+
+            $airports = $group->map(function ($item) {
+                if ($item->airport) {
+                    return $item->airport->iata_code . ' | ' . $item->airport->icao_code;
+                }
+                return null;
+            })->filter()->unique()->toArray();
 
             $data[] = [
-                'id' => $group->first()->id,
+                'id' => $first->id,
                 'no' => $index + 1,
-                //                'airline_name' => $group->first()->airline->name,
                 'airline_name' => $airlineNameWithUrl,
-                'airports' => implode(', ', array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray())),
+                'airports' => implode(', ', $airports),
             ];
         }
 
