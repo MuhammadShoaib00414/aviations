@@ -61,10 +61,9 @@ class TrainingsAndOfficeController extends Controller
     public function getSlaDetails(Request $request)
     {
         $airlineId = $request->query('airline_id');
-        $airportId = $request->query('airport_id');
+        // $airportId = $request->query('airport_id');
         // Fetch the SLA mapping
         $sla = Sla::where('airline_id', $airlineId)
-            ->where('airport_id', $airportId)
             ->pluck('service_id');
 
         if (!$sla) {
@@ -72,7 +71,7 @@ class TrainingsAndOfficeController extends Controller
         }
 
         // Fetch the SLA service details
-        $service = Service::whereIn('id', $sla)->select('id', 'abbr')->get();
+        $service = Service::whereIn('id', $sla)->select('id', 'abbr')->orderBy('abbr')->get();
 
         if (!$service) {
             return response()->json(['error' => 'Service not found'], 404);
