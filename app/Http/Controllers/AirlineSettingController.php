@@ -273,7 +273,7 @@ class AirlineSettingController extends Controller
             ->where('airport_id', $request->airport_id)
             ->first();
 
-      $otpSetting = AirlineOtpSetting::where('airport_id', $request->airport_id)
+      $otpSetting = AirlineOtpSetting::where('airline_id', $request->airline_id)
       ->where('airport_id', $request->airport_id)
       ->first();
         //  dd($otpSetting);
