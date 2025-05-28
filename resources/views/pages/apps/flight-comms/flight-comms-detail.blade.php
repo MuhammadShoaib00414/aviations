@@ -1,4 +1,3 @@
-
 @php
     $time_label = '';
     $date_time = '';
@@ -125,9 +124,9 @@
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
-            <input type="hidden" id="flight_airport_id"  value="{{$flight_airport}}">
-            <input type="hidden" id="airportIataIcao"  value="{{$airportIataIcao}}">
-            <input type="hidden" id="flight_airline_id"  value="{{$flight_airline_id}}">
+            <input type="hidden" id="flight_airport_id" value="{{ $flight_airport }}">
+            <input type="hidden" id="airportIataIcao" value="{{ $airportIataIcao }}">
+            <input type="hidden" id="flight_airline_id" value="{{ $flight_airline_id }}">
 
 
             <div class="col-lg-9 ps-5">
@@ -160,7 +159,8 @@
         <div class="row w-100">
             <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
-                    <div class="badge h-20px {{ $time_label_color }}" style="font-size:12px!important">{{ $time_label }}
+                    <div class="badge h-20px {{ $time_label_color }}" style="font-size:12px!important">
+                        {{ $time_label }}
                     </div>
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
                     <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
@@ -192,62 +192,105 @@
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
             </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" id="upperTRC" href="#kt_tab_pane_1" aria-selected="false"
-                    role="tab" tabindex="-1">TRC</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" id="upperCKIN" href="#kt_tab_pane_2" aria-selected="false"
-                    role="tab" tabindex="-1">CKIN</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" id="upperARR" href="#kt_tab_pane_3" aria-selected="false"
-                    role="tab" tabindex="-1">ARR</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsPic" href="#kt_tab_pane_4"
-                    aria-selected="false" role="tab" tabindex="-1">PIC</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
-                    tabindex="-1">MVT</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_6" aria-selected="false" tabindex="-1"
-                    role="tab">LDM</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_7" aria-selected="false" tabindex="-1"
-                    role="tab">LIR</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_8" aria-selected="false" tabindex="-1"
-                    role="tab">LDS</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_9" aria-selected="false" tabindex="-1"
-                    role="tab">NOTOC</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_10" aria-selected="false"
-                    role="tab" tabindex="-1">CPM</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_11" aria-selected="false"
-                    tabindex="-1" role="tab">PAL/CAL</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_12" aria-selected="false"
-                    tabindex="-1" role="tab">PSM</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_13" aria-selected="false"
-                    tabindex="-1" role="tab">PTM</a>
-            </li>
-            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
-                <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsSOD" href="#kt_tab_pane_14"
-                    aria-selected="false" tabindex="-1" role="tab">SOD</a>
-            </li>
+            @can('TRC View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" id="upperTRC" href="#kt_tab_pane_1" aria-selected="false"
+                        role="tab" tabindex="-1">TRC</a>
+                </li>
+            @endcan
+
+            @can('CHECK IN View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" id="upperCKIN" href="#kt_tab_pane_2" aria-selected="false"
+                        role="tab" tabindex="-1">CKIN</a>
+                </li>
+            @endcan
+
+            @can('ARR View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" id="upperARR" href="#kt_tab_pane_3" aria-selected="false"
+                        role="tab" tabindex="-1">ARR</a>
+                </li>
+            @endcan
+
+            @can('PIC View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsPic" href="#kt_tab_pane_4"
+                        aria-selected="false" role="tab" tabindex="-1">PIC</a>
+                </li>
+            @endcan
+
+            @can('MVT View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
+                        tabindex="-1">MVT</a>
+                </li>
+            @endcan
+
+            @can('LDM View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_6" aria-selected="false" tabindex="-1"
+                        role="tab">LDM</a>
+                </li>
+            @endcan
+
+            @can('LIR View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_7" aria-selected="false" tabindex="-1"
+                        role="tab">LIR</a>
+                </li>
+            @endcan
+
+
+            @can('LDS View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_8" aria-selected="false" tabindex="-1"
+                        role="tab">LDS</a>
+                </li>
+            @endcan
+
+            @can('NOTOC View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_9" aria-selected="false" tabindex="-1"
+                        role="tab">NOTOC</a>
+                </li>
+            @endcan
+
+            @can('CPM View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_10" aria-selected="false"
+                        role="tab" tabindex="-1">CPM</a>
+                </li>
+            @endcan
+
+            @can('PAL/CAL View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_11" aria-selected="false"
+                        tabindex="-1" role="tab">PAL/CAL</a>
+                </li>
+            @endcan
+
+            @can('PSM View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_12" aria-selected="false"
+                        tabindex="-1" role="tab">PSM</a>
+                </li>
+            @endcan
+
+            @can('PTM View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_13" aria-selected="false"
+                        tabindex="-1" role="tab">PTM</a>
+                </li>
+            @endcan
+
+            @can('SOD View')
+                <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
+                    <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsSOD" href="#kt_tab_pane_14"
+                        aria-selected="false" tabindex="-1" role="tab">SOD</a>
+                </li>
+            @endcan
+
 
         </ul>
     </div>
@@ -337,8 +380,8 @@
                 <div class="d-flex justify-content-around align-items-center">
 
                     <div class="d-flex align-items-center">
-                        <button class="w-125px submitButton submitButton-info" onclick="toggleTabButton()" type="button"
-                            data-kt-element="send">Update Info</button>
+                        <button class="w-125px submitButton submitButton-info" onclick="toggleTabButton()"
+                            type="button" data-kt-element="send">Update Info</button>
                         <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
                             data-bs-toggle="modal" data-bs-target="#attchmentModal">
                             <i
@@ -360,53 +403,80 @@
                     <div class="col-lg-10 col-md-12 col-sm-6 px-0">
                         <div class="d-flex align-items-center mt-2">
                             <ul class="nav nav-tabs nav-line-tabs mt-0" role="tablist">
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
-                                        tabindex="-1">TRC</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        tabindex="-1">CHECK
-                                        IN</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        tabindex="-1">SSR</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        tabindex="-1">ARR</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
-                                        id="ptsTab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        tabindex="-1">PTS</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        tabindex="-1">DSR</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        id="fhrTab" tabindex="-1">FHR</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        tabindex="-1" id="staffTab">STAFF</a>
-                                </li>
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                                        tabindex="-1">OCC</a>
-                                </li>
+                                @can('TRC View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                                            tabindex="-1">TRC</a>
+                                    </li>
+                                @endcan
+
+                                @can('CHECK IN View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            tabindex="-1">CHECK
+                                            IN</a>
+                                    </li>
+                                @endcan
+
+                                @can('SSR View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            tabindex="-1">SSR</a>
+                                    </li>
+                                @endcan
+
+                                @can('ARR View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            tabindex="-1">ARR</a>
+                                    </li>
+                                @endcan
+
+                                @can('PTS View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
+                                            id="ptsTab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            tabindex="-1">PTS</a>
+                                    </li>
+                                @endcan
+
+                                @can('DSR View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            tabindex="-1">DSR</a>
+                                    </li>
+                                @endcan
+
+                                @can('Flight Comms FHR View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            id="fhrTab" tabindex="-1">FHR</a>
+                                    </li>
+                                @endcan
+
+                                @can('Flight Comms STAFF View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            tabindex="-1" id="staffTab">STAFF</a>
+                                    </li>
+                                @endcan
+
+                                @can('Flight Comms OCC View')
+                                    <li class="nav-item-inner" role="presentation">
+                                        <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            tabindex="-1">OCC</a>
+                                    </li>
+                                @endcan
+
                             </ul>
                         </div>
                     </div>
@@ -467,49 +537,75 @@
                     {{-- CODE FOR TOTAL ONBOARD --}}
 
 
-                    {{-- TRC Begin --}}
-                    @include('pages.apps.flight-comms.partials.trc_bottom')
-                    {{-- TRC End --}}
+                    @can('TRC View')
+                        {{-- TRC Begin --}}
+                        @include('pages.apps.flight-comms.partials.trc_bottom')
+                        {{-- TRC End --}}
+                    @endcan
 
-                    {{-- Check In Botton  start --}}
-                    @include('pages.apps.flight-comms.partials.check_in_bottom')
-                    {{-- Check In Botton  end  --}}
 
-                    {{-- SSR Begin --}}
-                    @include('pages.apps.flight-comms.partials.srs_bottom')
-                    {{-- SSR Begin --}}
+                    @can('CHECK IN View')
+                        {{-- Check In Botton  start --}}
+                        @include('pages.apps.flight-comms.partials.check_in_bottom')
+                        {{-- Check In Botton  end  --}}
+                    @endcan
 
-                    {{-- Arr Begin --}}
-                    @include('pages.apps.flight-comms.partials.arr_bottom')
-                    {{-- End Begin --}}
+                    @can('SSR View')
+                        {{-- SSR Begin --}}
+                        @include('pages.apps.flight-comms.partials.srs_bottom')
+                        {{-- SSR Begin --}}
+                    @endcan
 
-                    {{-- PTS Start --}}
-                    <div class="tab-pane fade bg-color-white editable_div" id="pts" role="tabpanel">
-                        <div id="ptsForm"></div>
-                    </div>
-                    {{--                    @include('pages.apps.flight-comms.partials.pts_bottom') --}}
-                    {{-- PTS End --}}
 
-                    {{-- DSR Begin --}}
-                    @include('pages.apps.flight-comms.partials.dsr_bottom')
-                    {{-- DSR Eend --}}
 
-                    {{-- FHR Begin --}}
-                    <div class="tab-pane fade bg-color-white editable_div" id="fhr" role="tabpanel">
-                        <div id="fhrForm"></div>
-                    </div>
-                    {{--
+
+                    @can('ARR View')
+                        {{-- Arr Begin --}}
+                        @include('pages.apps.flight-comms.partials.arr_bottom')
+                        {{-- End Begin --}}
+                    @endcan
+
+                    @can('PTS View')
+                        {{-- PTS Start --}}
+                        <div class="tab-pane fade bg-color-white editable_div" id="pts" role="tabpanel">
+                            <div id="ptsForm"></div>
+                        </div>
+                        {{--                    @include('pages.apps.flight-comms.partials.pts_bottom') --}}
+                        {{-- PTS End --}}
+                    @endcan
+
+                    @can('DSR View')
+                        {{-- DSR Begin --}}
+                        @include('pages.apps.flight-comms.partials.dsr_bottom')
+                        {{-- DSR Eend --}}
+                    @endcan
+
+
+
+
+                    @can('Flight Comms FHR View')
+                        {{-- FHR Begin --}}
+                        <div class="tab-pane fade bg-color-white editable_div" id="fhr" role="tabpanel">
+                            <div id="fhrForm"></div>
+                        </div>
+                        {{--
                     @include('pages.apps.flight-comms.partials.fhr_bottom')
                     --}}
-                    {{-- FHR End --}}
+                        {{-- FHR End --}}
+                    @endcan
 
-                    {{-- STAFF Begin --}}
-                    {{--                    @include('pages.apps.flight-comms.partials.staff_bottom') --}}
-                    {{-- STAFF End --}}
+                    @can('STAFF View')
+                        {{-- STAFF Begin --}}
+                        {{--                    @include('pages.apps.flight-comms.partials.staff_bottom') --}}
+                        {{-- STAFF End --}}
+                    @endcan
 
-                    {{-- OCC Begin --}}
-                    @include('pages.apps.flight-comms.partials.occ_bottom')
-                    {{-- OCC End --}}
+
+                    @can('Flight Comms OCC View')
+                        {{-- OCC Begin --}}
+                        @include('pages.apps.flight-comms.partials.occ_bottom')
+                        {{-- OCC End --}}
+                    @endcan
 
                 </div>
 
@@ -625,7 +721,7 @@
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
             <div class="min-h-100px fs-8 m-3 mb-2">
-            @forelse($flight_messages->where('message_type','LIR') as $message)
+                @forelse($flight_messages->where('message_type','LIR') as $message)
                     <div class="popupYellowBody ldm-body p-3 mb-2">
                         {!! nl2br($message['message']) !!}
                         @if ($message['merge_message'])
@@ -640,9 +736,9 @@
                         Received: {{ $message['received_datetime'] }}<br>
                         Updated: {{ _format_date($message['updated_at'], 'Y-m-d H:i:s') }}
                     </div>
-            @empty
-                <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
-            @endforelse
+                @empty
+                    <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
+                @endforelse
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_8">
@@ -781,8 +877,6 @@
                 [number_of_passengers] => 171 --}}
             </div>
         </div>
-
-
         <div class="upperLdm tab-pane" id="kt_tab_pane_14">
             <div id="sodForm"></div>
         </div>
@@ -799,8 +893,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Attachment
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -844,8 +939,9 @@
                         Catering
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1484,8 +1580,9 @@
                         Attachment
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1507,8 +1604,9 @@
                         Attachment
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1538,17 +1636,18 @@
                         <span id="heading">Assign/edit Staff</span>
                     </h5>
 
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
 
-                    <select  id="airport" style="display: none;">
-                        <option value="{{$flight_airport}}" selected ></option>
-                    </select>
+                <select id="airport" style="display: none;">
+                    <option value="{{ $flight_airport }}" selected></option>
+                </select>
 
-                    <input type="hidden" id="sendChat" value="1">
+                <input type="hidden" id="sendChat" value="1">
 
                 <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
 
@@ -2206,6 +2305,7 @@
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
+        var occ_web  = document.getElementById('occ_web').value;
         var from = document.getElementById('occ_from').value;
         var to = document.getElementById('occ_to').value;
         var airline_id = document.getElementById('occ_airline_id').value;
@@ -2234,6 +2334,7 @@
                 type: type_departure_arrival,
                 flight_no: selectedflightNo,
                 broadcast_message: broadcast_message,
+                web : occ_web
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -2761,7 +2862,7 @@
             var airport_name = $('#airportIataIcao').val();
 
             $.ajax({
-                url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                url: "{{ url('api/staff-watch/add-new-form-popup') }}",
                 method: 'GET',
                 data: {
                     'flight_id': flight_id,
@@ -2770,15 +2871,16 @@
                     'airline_id': airline_id,
                     'date': date
                 },
-                success: function (data) {
+                success: function(data) {
                     // Handle success
                     $('#loader').hide();
                     $("#addNewStaffFormBody").html(data);
                     $("#addNewStaffModalMain").modal('show');
-                    $('select[data-control="select2"]').each(function () {
+                    $('select[data-control="select2"]').each(function() {
                         $(this).select2({
                             dropdownParent: $('.addNewStaffModalMain'),
-                            closeOnSelect: $(this).data('close-on-select') === true,
+                            closeOnSelect: $(this).data(
+                                'close-on-select') === true,
                             placeholder: $(this).data('placeholder'),
                             allowClear: $(this).data('allow-clear') === true
                         });
@@ -2789,61 +2891,62 @@
                     });
                     initDateTimePicker();
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     $('#loader').hide();
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                        .responseJSON.message : "Failed to add Flight No ";
                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
 
-            {{--$.ajax({--}}
-            {{--    type: 'GET',--}}
-            {{--    url: "{{url('api/staff-watch/add-new-form-popup')}}",--}}
+            {{-- $.ajax({ --}}
+            {{--    type: 'GET', --}}
+            {{--    url: "{{url('api/staff-watch/add-new-form-popup')}}", --}}
 
-            {{--    data: {--}}
-            {{--        flight_id: flightId,--}}
-            {{--        date : date,--}}
-            {{--        airport_id : airport_id,--}}
-            {{--        airline_id : airline_id,--}}
-            {{--        airport_name : airport_name,--}}
+            {{--    data: { --}}
+            {{--        flight_id: flightId, --}}
+            {{--        date : date, --}}
+            {{--        airport_id : airport_id, --}}
+            {{--        airline_id : airline_id, --}}
+            {{--        airport_name : airport_name, --}}
 
-            {{--    },--}}
+            {{--    }, --}}
 
 
-            {{--    success: function(response) {--}}
-            {{--        $("#addNewStaffFormBody").html(response); // Populate the modal body--}}
-            {{--        $("#addNewStaffModalMain").modal('show'); // Show the modal--}}
-            {{--        $('select[data-control="select2"]').each(function () {--}}
-            {{--            $(this).select2({--}}
-            {{--                dropdownParent: $('.addNewStaffModalMain'),--}}
-            {{--                closeOnSelect: $(this).data('close-on-select') === true,--}}
-            {{--                placeholder: $(this).data('placeholder'),--}}
-            {{--                allowClear: $(this).data('allow-clear') === true--}}
-            {{--            });--}}
-            {{--        });--}}
-            {{--        $('.dmyDatepicker').datetimepicker({--}}
-            {{--            format: 'd-M-Y',--}}
-            {{--            timepicker: false--}}
-            {{--        });--}}
+            {{--    success: function(response) { --}}
+            {{--        $("#addNewStaffFormBody").html(response); // Populate the modal body --}}
+            {{--        $("#addNewStaffModalMain").modal('show'); // Show the modal --}}
+            {{--        $('select[data-control="select2"]').each(function () { --}}
+            {{--            $(this).select2({ --}}
+            {{--                dropdownParent: $('.addNewStaffModalMain'), --}}
+            {{--                closeOnSelect: $(this).data('close-on-select') === true, --}}
+            {{--                placeholder: $(this).data('placeholder'), --}}
+            {{--                allowClear: $(this).data('allow-clear') === true --}}
+            {{--            }); --}}
+            {{--        }); --}}
+            {{--        $('.dmyDatepicker').datetimepicker({ --}}
+            {{--            format: 'd-M-Y', --}}
+            {{--            timepicker: false --}}
+            {{--        }); --}}
 
-            {{--        initDateTimePicker();--}}
+            {{--        initDateTimePicker(); --}}
 
-            {{--        // $('.staff_employees').multiselect({--}}
-            {{--        //     columns: 1,--}}
-            {{--        //     texts: {--}}
-            {{--        //         placeholder: 'Select',--}}
-            {{--        //         search: 'Search'--}}
-            {{--        //     },--}}
-            {{--        //     width: '100%',--}}
-            {{--        //     search: true, // Enable search--}}
-            {{--        //     selectAll: true // Enable "Select All" option--}}
-            {{--        // });--}}
-            {{--    },--}}
-            {{--    error: function(xhr, status, error) {--}}
-            {{--        alert("Failed to fetch staff data. Please try again.");--}}
-            {{--    }--}}
+            {{--        // $('.staff_employees').multiselect({ --}}
+            {{--        //     columns: 1, --}}
+            {{--        //     texts: { --}}
+            {{--        //         placeholder: 'Select', --}}
+            {{--        //         search: 'Search' --}}
+            {{--        //     }, --}}
+            {{--        //     width: '100%', --}}
+            {{--        //     search: true, // Enable search --}}
+            {{--        //     selectAll: true // Enable "Select All" option --}}
+            {{--        // }); --}}
+            {{--    }, --}}
+            {{--    error: function(xhr, status, error) { --}}
+            {{--        alert("Failed to fetch staff data. Please try again."); --}}
+            {{--    } --}}
 
-            {{--});--}}
+            {{-- }); --}}
 
         });
 
@@ -2965,7 +3068,7 @@
     // End Zone Seating Total Calculation
 
 
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         // Function to copy time
         function copyTime(sourceClass, targetClass, _this) {
             var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
@@ -2984,7 +3087,7 @@
         }
 
         // Event delegation for cloning and newly added elements
-        document.addEventListener('click', function (e) {
+        document.addEventListener('click', function(e) {
             if (e.target.classList.contains('copy_sla_start_time')) {
                 // Copy SLA Start Time to PLN Start Time
                 copyTime('start_time_sla', 'start_time_pln', e.target);

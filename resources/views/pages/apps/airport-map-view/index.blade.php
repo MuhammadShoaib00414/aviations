@@ -1978,7 +1978,7 @@
             
             // Add aircraft markers to the map
             flightData.forEach(function(point, index) {
-                if (point.lat && point.long) {
+                if (point.lat && point.lon) {  // Changed from point.long to point.lon
                     // Alternate between different colored icons
                     var icon;
                     switch (index % 3) {
@@ -1986,25 +1986,27 @@
                         case 1: icon = blueIcon; break;
                         default: icon = cyanIcon;
                     }
-                    // Format timestamp (created_at)
-                    var timestamp = point.created_at ? moment(point.created_at).utc().format('YYYY-MM-DD HH:mm:ss [UTC]') : 'N/A';
+                    
                     // Create aircraft marker with rotation
-                    var marker = L.marker([point.lat, point.long], { 
+                    var marker = L.marker([point.lat, point.lon], {  // Changed from point.long to point.lon
                         icon: icon,
                         rotationAngle: Math.floor(Math.random() * 360) // Random rotation for demo
                     }).addTo(map);
-                    // Popup content
+
+                    // Format timestamp
+                    var timestamp = point.last_updated_date ? moment(point.last_updated_date).utc().format('YYYY-MM-DD HH:mm:ss [UTC]') : 'N/A';
+
+                    // Popup content with new field names
                     var popupContent = `
                         <div style="background: #fff; color: #111; padding: 10px; border-radius: 6px; min-width: 150px; font-size: 13px; border: 1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                          
-                            <div><b>Flight Info:</b> ${point.flight_info || 'N/A'}</div>
-                            <div><b>Reg:</b> ${point.registration || 'N/A'}</div>
-                            <div><b>Type code:</b> ${point.type || 'N/A'}</div>
-                            <div><b>Altitude:</b> ${point.altitude || 'N/A'} ft</div>
-                            <div><b>Speed:</b> ${point.speed || 'N/A'} kt</div>
-                            <div><b>Source:</b> ${point.source || 'ADS-B'}</div>
-                            <div><b>RSSI:</b> ${point.rssi || 'N/A'} dBFS</div>
-                            <div><b>Timestamp:</b> ${point.last_updated_date || 'N/A'}</div>
+                            <div><b>Flight:</b> ${point.flight || point.flight_info || 'N/A'}</div>
+                            <div><b>Callsign:</b> ${point.callsign || 'N/A'}</div>
+                            <div><b>Registration:</b> ${point.reg || 'N/A'}</div>
+                            <div><b>Aircraft Type:</b> ${point.ac_type || 'N/A'}</div>
+                            <div><b>Route:</b> ${point.route || `${point.schd_from || ''} → ${point.schd_to || ''}` || 'N/A'}</div>
+                            <div><b>Operator:</b> ${point.operator || 'N/A'}</div>
+                            <div><b>Position:</b> ${point.lat}°, ${point.lon}°</div>
+                            <div><b>Last Updated:</b> ${timestamp}</div>
                         </div>
                     `;
                     var popup = L.popup({

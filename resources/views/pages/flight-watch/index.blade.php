@@ -8,7 +8,6 @@
     @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/js/custom/staff-timeline/timeline.css') }}">
 
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.3.2/css/fixedHeader.dataTables.min.css">
     <style>
     ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-p_outbound_flight_id-results .select2-results__option--selected,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected,ul#select2-up_outbound_flight_id-results .select2-results__option--selected{background:#90ee90}#all_flights1_filter,#arrival_all_filter,#departure_all_filter,#flightMessages_filter,#loader,.buttons-copy,.buttons-csv,.buttons-excel,.buttons-pdf,ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after,ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after,ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after{display:none}.ldm-body,.pnl-body{background-color:#fff9cf;min-height:100px;font-size:.8rem}#input_date{width:135px}.timeline-event.timeline-event-range.ui-widget.ui-state-default{min-width:auto!important}.timeline-event.timeline-event-range{border-radius:5px!important}.form-select{--bs-form-select-bg-img:none!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option{padding:.25rem .5rem!important}.select2-container--bootstrap5 .select2-selection__clear{right:.5rem!important}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after{right:.75rem!important}.user-label{font-size:.8rem!important;line-height:2px}.greenBtn,.lightBlueBtn,.redBtn,.yellowBtn{color:var(--bs-primary-inverse)!important;padding:2px 4px!important;border-radius:.2rem;font-size:.65rem!important}@media (min-width:992px){.w-lg-140px{width:138px}}.showAddFlightFields{display:flex!important}div#mergeFlightPopupModal .fade:not(.show){display:none!important;opacity:0}.cross-background::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events:none}.mh-21px{max-height:21px!important}.lightBlueBtn{background:#075aaa!important}.redBtn{background:#eb2226!important}.greenBtn{background:#0caf55!important}.yellowBtn{background:#f0a00b!important}.custom-spinner,.dataTables_wrapper .dataTables_scrollHead{background-color:#fff}.dataTables_wrapper .dataTables_scrollHeadInner{width:100%!important}.dataTables_scrollBody thead{visibility:collapse}.fade,.tab-pane{transition:none!important}.text-white{color:#ffff!important}.dtfh-floatingparenthead{top:0!important}#tabgeneral td,.airlineDetailsTable td,.tableStandard td{padding:3px 11px!important}#flightMessagesTab_1 tr{height:35px!important}.row_fixed.fixed{position:fixed!important;top:0!important;left:160px!important;z-index:100!important}.flight_number_box_left,.flight_number_box_right{width:30%!important;display:flex;place-items:center}.airline-option span,.airport-option span,.custom-spinner,.custom-spinner-dark{display:inline-block}.flight_number_box_left{justify-content:flex-start}.flight_number_box_right{justify-content:flex-end}.flight_number_box_center{width:40%!important}.airline-option,.airport-option{font-size:11px}.airline-option span.airline-option-iata{width:20px}.airline-option span.airline-option-icao{width:27px}span.airport-option-iata{width:26px}#timeline_range{color:#1b5088}#timeline_range option{color:#000}.custom-spinner{width:5px;height:5px;border-radius:50%;margin-bottom:1px}.custom-spinner-dark{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:8px solid #075aaa;margin-right:2px;position:relative;margin-top:-1px}.flight_number_box_center{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%}.flight_info_top{color:#fff;font-size:9px;font-weight:700}.flight_info_bottom{font-size:8px;font-weight:400}#loader{text-align:center;background:rgb(0 0 0 / 31%);position:fixed;z-index:100000;height:100vh;width:100%;top:0;backdrop-filter:blur(3px);left:0}.stLoader{width:85px;padding:17px;aspect-ratio:1;border-radius:50%;background:#3378b9;--_m:conic-gradient(#0000 10%, #000),linear-gradient(#000 0 0) content-box;-webkit-mask:var(--_m);mask:var(--_m);-webkit-mask-composite:source-out;mask-composite:subtract;animation:1s linear infinite l3;margin:auto;position:relative;top:50%}@keyframes l3{to{transform:rotate(1turn)}}
 
@@ -335,9 +334,7 @@
     <!-- Paired Flight modal End -->
 
     @push('scripts')
-    <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-
+    
     <script>
         var currentAjaxRequests = [];
         function clearAjaxRequests() {
@@ -361,21 +358,20 @@
             return match ? match[1] : null;
         }
         $(document).ready(function(){
+            $(".modal .modal-content").draggable({
+                handle: ".modal-header"
+            });
 
-
-        $(".modal .modal-content").draggable({
-            handle: ".modal-header"
-        });
-
-        // Reset modal position when it is opened
-        $('.modal').on('show.bs.modal', function () {
-            $(this).find('.modal-content').css({
-                top: '',
-                left: ''
+            // Reset modal position when it is opened
+            $('.modal').on('show.bs.modal', function () {
+                $(this).find('.modal-content').css({
+                    top: '',
+                    left: ''
+                });
             });
         });
-    });
-        $(function() {
+
+        $(document).ready(function(){
 
             //Paired Flight Begin
             $(document).on('submit','#pairedFlightPopupForm',function(e){
@@ -1174,7 +1170,7 @@
                 }
             });
 
-            $('.context-menu-one').on('click', function(e){
+            $(document).on('click','.context-menu-one', function(e){
                 console.log('clicked', this);
             })
 

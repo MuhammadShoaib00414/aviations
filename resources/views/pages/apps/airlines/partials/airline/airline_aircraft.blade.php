@@ -215,13 +215,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                // initComplete: function() {
-                //     const $tableWrapper = $('#kt_table_handling_subfleet').closest(
-                //         '.dataTables_wrapper');
-                //     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                //         .first(); // Use first to avoid multiple matches
-                //     enableHorizontalScrollOnDrag($scrollBody);
-                // },
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_subfleet').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 ajax: "{{ route('admin.airport-subfleet.index', ['id' => $id]) }}",
                 columns: [{
                         data: 'DT_RowIndex',
