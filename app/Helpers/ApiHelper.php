@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
 use App\Models\Admin\FlightNumber;
 use App\Models\Arr;
 use App\Models\Chat;
@@ -8,12 +10,638 @@ use App\Models\Dsr;
 use App\Models\Fhr;
 use App\Models\Occ;
 use App\Models\Pts;
+use App\Models\TRC;
 use App\Models\User;
 use App\Models\ChatRecipient;
 use Carbon\Carbon;
 use App\Models\Admin\Flight;
 
 use Illuminate\Support\Facades\Auth;
+
+
+
+if(!function_exists('trc_save')){
+    function trc_save($request, $notifier){
+
+        $flight_id = $request->flight_id;
+
+        $trc_exist = TRC::where('flight_id', $flight_id)->first();
+
+        $flight = Flight::where('id', $flight_id)->first();
+        $flightSeq = \App\Models\Admin\FlightSequences::where('flight_id', $flight_id)->first();
+        $flight_update_array = [];
+        $flight_seq_update_array = [];
+
+        $group_1 = "";
+        $trc_data = [];
+
+        $aircraft_type_id = isset($request->aircraft_type_id) ? $request->aircraft_type_id : '';
+        $aircraft_id = isset($request->aircraft_id) ? $request->aircraft_id : '';
+        $gate_trc = isset($request->gate_trc) ? $request->gate_trc : '';
+        $stand = isset($request->stand) ? $request->stand : '';
+        $baggage_belt_trc = isset($request->baggage_belt_trc) ? $request->baggage_belt_trc : '';
+
+        if (!empty($aircraft_type_id) || !empty($aircraft_id) || !empty($gate_trc) || !empty($stand) || !empty($baggage_belt_trc)) {
+
+            $aircraft_type_id = !empty($request->aircraft_type_id) ? $request->aircraft_type_id : $flight->aircraft_type_id ?? null;
+            $aircraft_id = !empty($request->aircraft_id) ? $request->aircraft_id : $flight->aircraft_id ?? null;
+            $gate_trc = !empty($gate_trc) ? highlightChanges($flight->gate ?? '', $gate_trc) : $flight->gate ?? null;
+            $stand = !empty($stand) ? highlightChanges($flight->pos ?? '', $stand) : $flight->pos ?? null;
+            $baggage_belt_trc = !empty($baggage_belt_trc) ? highlightChanges($flight->baggage ?? '', $baggage_belt_trc) : $flight->baggage ?? null;
+
+            $group_1 .= '<table class="table chat-table">
+                <thead>
+                    <tr>
+                        <td>AIRCRAFT TYPE</td>
+                        <td>AIRCRAFT REGN</td>
+                        <td>GATE</td>
+                        <td>STAND</td>
+                        <td>BAGGAGE BELT</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>';
+            $aircraftType = AircraftType::select('icao')->where('id', $aircraft_type_id)->first();
+            if (!empty($aircraftType)) {
+                if (!empty($request->aircraft_type_id)) {
+                    $group_1 .= '<td><span style="color: blue;">' . $aircraftType->icao . '</span></td>';
+                } else {
+                    $group_1 .= '<td>' . $aircraftType->icao . '</td>';
+                }
+            } else {
+                $group_1 .= '<td></td>';
+            }
+
+            $aircraft = Aircraft::select('icao_code')->where('id', $aircraft_id)->first();
+            if (!empty($aircraft)) {
+                if (!empty($request->aircraft_id)) {
+                    $group_1 .= '<td><span style="color: blue;">' . $aircraft->icao_code . '</span></td>';
+                } else {
+                    $group_1 .= '<td>' . $aircraft->icao_code . '</td>';
+                }
+            } else {
+                $group_1 .= '<td></td>';
+            }
+
+            $group_1 .= '<td>' . $gate_trc . '</td>';
+            $group_1 .= '<td>' . $stand . '</td>';
+            $group_1 .= '<td>' . $baggage_belt_trc . '</td>';
+            $group_1 .= '</tr>
+                        </tbody></table>';
+
+            $group_1 = preg_replace('/\s+/', ' ', $group_1);
+            $group_1 = trim($group_1);
+
+            $trc_data = [
+                'aircraft_type_id' => $aircraft_type_id,
+                'aircraft_id' => $aircraft_id,
+                'gate_trc' => $gate_trc,
+                'stand' => $stand,
+                'baggage_belt_trc' => $baggage_belt_trc,
+            ];
+        }
+
+
+        $group_2 = "";
+        $trc_data1 = [];
+        $name = isset($request->name) ? $request->name : '';
+        $mobile = isset($request->mobile) ? $request->mobile : '';
+        $remarks = isset($request->remarks) ? $request->remarks : '';
+        if (!empty($name) || !empty($mobile) || !empty($remarks)) {
+            $name = !empty($name) ? highlightChanges($trc_exist->name ?? '', $name) : $trc_exist->name ?? null;
+            $mobile = !empty($mobile) ? highlightChanges($trc_exist->mobile ?? '', $mobile) : $trc_exist->mobile ?? null;
+            $remarks = !empty($remarks) ? highlightChanges($trc_exist->remarks ?? '', $remarks) : $trc_exist->remarks ?? null;
+
+            $group_2 .= '<table class="table chat-table"><tbody>';
+
+            $group_2 .= '<tr>';
+            $group_2 .= '<td>Name</td>';
+            $group_2 .= '<td>' . $name . '</td>';
+            $group_2 .= '<td>Mobile</td>';
+            $group_2 .= '<td>' . $mobile . '</td>';
+            $group_2 .= '</tr>';
+
+            $group_2 .= '<tr>';
+            $group_2 .= '<td>Remarks</td>';
+            $group_2 .= '<td colspan="3">' . $remarks . '</td>';
+            $group_2 .= '</tr>';
+
+            $group_2 .= '</tbody></table>';
+
+            $group_2 = preg_replace('/\s+/', ' ', $group_2);
+            $group_2 = trim($group_2);
+
+            $trc_data1 = [
+                'name' => $name,
+                'mobile' => $mobile,
+                'remarks' => $remarks,
+            ];
+        }
+
+        // A/C Data
+        $group_3 = "";
+        $trc_data2 = [];
+        $crew = $request->crew ? $request->crew : "";
+        $pantry = $request->pantry ? $request->pantry : "";
+        $captain = $request->captain ? $request->captain : "";
+        $dow = $request->dow ? $request->dow : "";
+        $doi_trc = $request->doi_trc ? $request->doi_trc : "";
+        $mtow = $request->mtow ? $request->mtow : "";
+        $rtow = $request->rtow ? $request->rtow : "";
+
+
+
+
+
+        if (
+            !empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) ||
+            !empty($mtow) || !empty($rtow) || !empty($captain)
+        ) {
+
+            $crew = !empty($crew) ? highlightChanges($trc_exist->crew ?? '', $crew) : $trc_exist->crew ?? '';
+            $pantry = !empty($pantry) ? highlightChanges($trc_exist->pantry ?? '', $pantry) : $trc_exist->pantry ?? '';
+            $dow = !empty($dow) ? highlightChanges($trc_exist->dow ?? '', $dow) : $trc_exist->dow ?? '';
+            $doi_trc = !empty($doi_trc) ? highlightChanges($trc_exist->doi_trc ?? '', $doi_trc) : $trc_exist->doi_trc ?? '';
+            $mtow = !empty($mtow) ? highlightChanges($trc_exist->mtow ?? '', $mtow) : $trc_exist->mtow ?? '';
+            $rtow = !empty($rtow) ? highlightChanges($trc_exist->rtow ?? '', $rtow) : $trc_exist->rtow ?? '';
+            $captain = !empty($captain) ? highlightChanges($trc_exist->captain ?? '', $captain) : $trc_exist->captain ?? '';
+
+            $group_3 .= '<table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th colspan="8">A/C Data</th>
+                    </tr>
+                </thead>
+                ';
+
+            $group_3 .= '<tr>';
+            $group_3 .= '<td>CREW</td>';
+            $group_3 .= '<td>' . $crew . '</td>';
+            $group_3 .= '<td>PANTRY</td>';
+            $group_3 .= '<td>' . $pantry . '</td>';
+            $group_3 .= '<td>CAPTAIN</td>';
+            $group_3 .= '<td colspan="5">' . $captain . '</td>';
+            $group_3 .= '</tr>';
+
+            $group_3 .= '<tr>';
+            $group_3 .= '<td>DOW</td>';
+            $group_3 .= '<td>' . $dow . '</td>';
+            $group_3 .= '<td>DOI</td>';
+            $group_3 .= '<td>' . $doi_trc . '</td>';
+            $group_3 .= '<td>MTOW</td>';
+            $group_3 .= '<td>' . $mtow . '</td>';
+            $group_3 .= '<td>RTOW</td>';
+            $group_3 .= '<td>' . $rtow . '</td>';
+            $group_3 .= '</tr>';
+
+            $group_3 .= '</table>';
+
+            $group_3 = preg_replace('/\s+/', ' ', $group_3);
+            $group_3 = trim($group_3);
+
+            $trc_data2 = [
+                'crew' => $crew,
+                'pantry' => $pantry,
+                'captain' => $captain,
+                'dow' => $dow,
+                'doi_trc' => $doi_trc,
+                'mtow' => $mtow,
+                'rtow' => $rtow,
+            ];
+        }
+
+
+        // Fuel Data
+
+        $group_5 = "";
+        $trc_data4 = [];
+        $eet = $request->eet ? $request->eet : "";
+        $altn = $request->altn ? $request->altn : "";
+        $block = $request->block ? $request->block : "";
+        $taxi = $request->taxi ? $request->taxi : "";
+        $tof_fuel = $request->tof_fuel ? $request->tof_fuel : "";
+        $trip = $request->trip ? $request->trip : "";
+        $uplifted = $request->uplifted ? $request->uplifted : "";
+
+        if (
+            !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel)
+            || !empty($trip) || !empty($uplifted) || !empty($altn)
+        ) {
+
+            $eet = !empty($eet) ? highlightChanges($trc_exist->eet ?? '', $eet) : $trc_exist->eet ?? '';
+            $altn = !empty($altn) ? highlightChanges($trc_exist->altn ?? '', $altn) : $trc_exist->altn ?? '';
+            $block = !empty($block) ? highlightChanges($trc_exist->block ?? '', $block) : $trc_exist->block ?? '';
+            $taxi = !empty($taxi) ? highlightChanges($trc_exist->taxi ?? '', $taxi) : $trc_exist->taxi ?? '';
+            $tof_fuel = !empty($tof_fuel) ? highlightChanges($trc_exist->take_off ?? '', $tof_fuel) : $trc_exist->take_off ?? '';
+            $trip = !empty($trip) ? highlightChanges($trc_exist->trip ?? '', $trip) : $trc_exist->trip ?? '';
+            $uplifted = !empty($uplifted) ? highlightChanges($trc_exist->uplifted ?? '', $uplifted) : $trc_exist->uplifted ?? '';
+
+            $group_5 .= '<table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th colspan="8">Fuel Data</th>
+                    </tr>
+                </thead>
+                ';
+
+            $group_5 .= '<tr>';
+            $group_5 .= '<td>TAXI</td>';
+            $group_5 .= '<td>' . $taxi . '</td>';
+            $group_5 .= '<td>BLOCK FUEL</td>';
+            $group_5 .= '<td>' . $block . '</td>';
+            $group_5 .= '<td>TRIP</td>';
+            $group_5 .= '<td>' . $trip . '</td>';
+            $group_5 .= '<td>E.E.T.</td>';
+            $group_5 .= '<td>' . $eet . '</td>';
+            $group_5 .= '</tr>';
+
+
+            $group_5 .= '<tr>';
+            $group_5 .= '<td>TOF</td>';
+            $group_5 .= '<td>' . $tof_fuel . '</td>';
+            $group_5 .= '<td>UPLIFTED</td>';
+            $group_5 .= '<td>' . $uplifted . '</td>';
+            $group_5 .= '<td>ALTN</td>';
+            $group_5 .= '<td>' . $altn . '</td>';
+            $group_5 .= '</tr>';
+
+            $group_5 .= '</table>';
+
+            $group_5 = preg_replace('/\s+/', ' ', $group_5);
+            $group_5 = trim($group_5);
+
+            $trc_data4 = [
+                'eet' => $eet,
+                'altn' => $altn,
+                'block' => $block,
+                'taxi' => $taxi,
+                'take_off' => $tof_fuel,
+                'trip' => $trip,
+                'uplifted' => $uplifted,
+            ];
+        }
+
+
+
+        $group_4 = "";
+        $trc_data5 = [];
+
+        $before_arrival = !empty($request->before_arrival) ? $request->before_arrival : '';
+        $before_departure = !empty($request->before_departure) ? $request->before_departure : '';
+        $after_departure = !empty($request->after_departure) ? $request->after_departure : '';
+
+
+        if (!empty($before_arrival)) {
+            $before_arrival = !empty($before_arrival) ? highlightChanges($trc_exist->before_arrival ?? '', $before_arrival) : ($trc_exist->before_arrival ?? null);
+
+            $group_4 .= '<table class="table chat-table">
+                 <thead>
+                    <tr>
+                        <th colspan="8">F.O.D.</th>
+                    </tr>
+                </thead>
+                <tbody>';
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Arrival</td>';
+            $group_4 .= '<th>' . $before_arrival . '</th>';
+            $group_4 .= '</tr>';
+
+            $trc_data5 = [
+                'before_arrival' => $before_arrival,
+            ];
+        }
+
+        if (!empty($before_departure)) {
+            $before_departure = !empty($before_departure) ? highlightChanges($trc_exist->before_departure ?? '', $before_departure) : ($trc_exist->before_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>Before Departure</td>';
+            $group_4 .= '<th>' . $before_departure . '</th>';
+            $group_4 .= '</tr>';
+            $trc_data5['before_departure'] = $before_departure;
+        }
+
+        if (!empty($after_departure)) {
+            $after_departure = !empty($after_departure) ? highlightChanges($trc_exist->after_departure ?? '', $after_departure) : ($trc_exist->after_departure ?? null);
+
+            $group_4 .= '<tr>';
+            $group_4 .= '<td>After Departure</td>';
+            $group_4 .= '<th>' . $after_departure . '</th>';
+            $group_4 .= '</tr>';
+
+            $trc_data5['after_departure'] =$after_departure;
+        }
+
+        $group_4 .= '</tbody></table>';
+
+        $group_4 = preg_replace('/\s+/', ' ', $group_4);
+        $group_4 = trim($group_4);
+
+
+        if (!is_null($request->aircraft_type_id)) {
+            $flight_update_array['aircraft_type_id'] = $request->aircraft_type_id;
+            $flight_seq_update_array['aircraft_type_id'] = $request->aircraft_type_id;
+        }
+
+        if (!is_null($request->aircraft_id)) {
+            $flight_update_array['aircraft_id'] = $request->aircraft_id;
+            $flight_seq_update_array['aircraft_id'] = $request->aircraft_id;
+        }
+
+        if (!is_null($request->baggage_belt_trc)) {
+            $flight_update_array['baggage'] = $request->baggage_belt_trc;
+        }
+
+        if (!is_null($request->gate_trc)) {
+            $flight_update_array['gate'] = $request->gate_trc;
+        }
+
+        if (!is_null($request->stand)) {
+            $flight_update_array['pos'] = $request->stand;
+        }
+
+        if (count($flight_update_array) > 0) {
+            $flight->update($flight_update_array);
+        }
+
+        if (count($flight_seq_update_array) > 0) {
+            $flightSeq->update($flight_seq_update_array);
+        }
+
+
+        if ($trc_exist) {
+            if (!is_null($request->before_arrival)) {
+                $trc_exist->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc_exist->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc_exist->after_departure = $request->after_departure;
+            }
+
+            if (!is_null($request->name)) {
+                $trc_exist->name = $request->name;
+            }
+
+            if (!is_null($request->mobile)) {
+                $trc_exist->mobile = $request->mobile;
+            }
+
+            if (!is_null($request->remarks)) {
+                $trc_exist->remarks = $request->remarks;
+            }
+
+            if (!is_null($request->gate_trc)) {
+                $trc_exist->gate_trc = $request->gate_trc;
+            }
+
+            if (!is_null($request->baggage_belt)) {
+                $trc_exist->baggage_belt = $request->baggage_belt;
+            }
+            if (!is_null($request->pos_trc)) {
+                $trc_exist->pos_trc = $request->pos_trc;
+            }
+            if (!is_null($request->crew)) {
+                $trc_exist->crew = $request->crew;
+            }
+            if (!is_null($request->pantry)) {
+                $trc_exist->pantry = $request->pantry;
+            }
+            if (!is_null($request->uplifted)) {
+                $trc_exist->uplifted = $request->uplifted;
+            }
+            if (!is_null($request->captain)) {
+                $trc_exist->captain = $request->captain;
+            }
+            if (!is_null($request->dow)) {
+                $trc_exist->dow = $request->dow;
+            }
+            if (!is_null($request->doi_trc)) {
+                $trc_exist->doi_trc = $request->doi_trc;
+            }
+            if (!is_null($request->mtow)) {
+                $trc_exist->mtow = $request->mtow;
+            }
+
+            if (!is_null($request->rtow)) {
+                $trc_exist->rtow = $request->rtow;
+            }
+            if (!is_null($request->taxi)) {
+                $trc_exist->taxi = $request->taxi;
+            }
+            if (!is_null($request->tof_fuel)) {
+                $trc_exist->take_off = $request->tof_fuel;
+            }
+
+            if (!is_null($request->block)) {
+                $trc_exist->block = $request->block;
+            }
+            if (!is_null($request->altn)) {
+                $trc_exist->altn = $request->altn;
+            }
+            if (!is_null($request->take_off)) {
+                $trc_exist->take_off = $request->take_off;
+            }
+            if (!is_null($request->trip)) {
+                $trc_exist->trip = $request->trip;
+            }
+            if (!is_null($request->eet)) {
+                $trc_exist->eet = $request->eet;
+            }
+            if (!is_null($request->dest)) {
+                $trc_exist->dest = $request->dest;
+            }
+            if (!is_null($request->pos_2)) {
+                $trc_exist->pos_2 = $request->pos_2;
+            }
+            if (!is_null($request->lr)) {
+                $trc_exist->lr = $request->lr;
+            }
+
+            if (!is_null($request->content)) {
+                $trc_exist->content = $request->content;
+            }
+            if (!is_null($request->uld_id)) {
+                $trc_exist->uld_id = $request->uld_id;
+            }
+            if (!is_null($request->owner)) {
+                $trc_exist->owner = $request->owner;
+            }
+            if (!is_null($request->pcs)) {
+                $trc_exist->pcs = $request->pcs;
+            }
+            if (!is_null($request->wt)) {
+                $trc_exist->wt = $request->wt;
+            }
+            if (!is_null($request->vr)) {
+                $trc_exist->vr = $request->vr;
+            }
+            if (!is_null($request->noctoc)) {
+                $trc_exist->noctoc = $request->noctoc;
+            }
+            if (!is_null($request->details)) {
+                $trc_exist->details = $request->details;
+            }
+
+            $trc_exist->save();
+        } else {
+            $trc = new TRC();
+            if (!is_null($request->before_arrival)) {
+                $trc->before_arrival = $request->before_arrival;
+            }
+            if (!is_null($request->before_departure)) {
+                $trc->before_departure = $request->before_departure;
+            }
+            if (!is_null($request->after_departure)) {
+                $trc->after_departure = $request->after_departure;
+            }
+            if (!is_null($request->name)) {
+                $trc->name = $request->name;
+            }
+            if (!is_null($request->mobile)) {
+                $trc->mobile = $request->mobile;
+            }
+            if (!is_null($request->remarks)) {
+                $trc->remarks = $request->remarks;
+            }
+            if (!is_null($request->gate_trc)) {
+                $trc->gate_trc = $request->gate_trc;
+            }
+
+            if (!is_null($request->baggage_belt)) {
+                $trc->baggage_belt = $request->baggage_belt;
+            }
+            if (!is_null($request->pos_trc)) {
+                $trc->pos_trc = $request->pos_trc;
+            }
+            if (!is_null($request->crew)) {
+                $trc->crew = $request->crew;
+            }
+            if (!is_null($request->pantry)) {
+                $trc->pantry = $request->pantry;
+            }
+            if (!is_null($request->uplifted)) {
+                $trc->uplifted = $request->uplifted;
+            }
+            if (!is_null($request->captain)) {
+                $trc->captain = $request->captain;
+            }
+            if (!is_null($request->dow)) {
+                $trc->dow = $request->dow;
+            }
+            if (!is_null($request->doi_trc)) {
+                $trc->doi_trc = $request->doi_trc;
+            }
+            if (!is_null($request->mtow)) {
+                $trc->mtow = $request->mtow;
+            }
+
+            if (!is_null($request->rtow)) {
+                $trc->rtow = $request->rtow;
+            }
+            if (!is_null($request->taxi)) {
+                $trc->taxi = $request->taxi;
+            }
+            if (!is_null($request->tof_fuel)) {
+                $trc->take_off = $request->tof_fuel;
+            }
+            if (!is_null($request->block)) {
+                $trc->block = $request->block;
+            }
+            if (!is_null($request->altn)) {
+                $trc->altn = $request->altn;
+            }
+            if (!is_null($request->take_off)) {
+                $trc->take_off = $request->take_off;
+            }
+            if (!is_null($request->trip)) {
+                $trc->trip = $request->trip;
+            }
+            if (!is_null($request->eet)) {
+                $trc->eet = $request->eet;
+            }
+            if (!is_null($request->altn)) {
+                $trc->altn = $request->altn;
+            }
+            if (!is_null($request->dest)) {
+                $trc->dest = $request->dest;
+            }
+            if (!is_null($request->pos_2)) {
+                $trc->pos_2 = $request->pos_2;
+            }
+            if (!is_null($request->lr)) {
+                $trc->lr = $request->lr;
+            }
+
+            if (!is_null($request->content)) {
+                $trc->content = $request->content;
+            }
+            if (!is_null($request->uld_id)) {
+                $trc->uld_id = $request->uld_id;
+            }
+            if (!is_null($request->owner)) {
+                $trc->owner = $request->owner;
+            }
+            if (!is_null($request->pcs)) {
+                $trc->pcs = $request->pcs;
+            }
+            if (!is_null($request->wt)) {
+                $trc->wt = $request->wt;
+            }
+            if (!is_null($request->vr)) {
+                $trc->vr = $request->vr;
+            }
+            if (!is_null($request->noctoc)) {
+                $trc->noctoc = $request->noctoc;
+            }
+            if (!is_null($request->details)) {
+                $trc->details = $request->details;
+            }
+
+            $trc->flight_id = $request->flight_id;
+
+            $trc->save();
+        }
+
+        $dataTrc =[];
+
+        if (!empty($group_1) || !empty($group_2) || !empty($group_3) || !empty($group_5) || !empty($group_4)) {
+            $data = [
+                'flight_id' => $request->flight_id,
+                'sender_id' => Auth::user()->id,
+                'other' => "<div class='rounded'>$group_1$group_2$group_3$group_5$group_4</div>",
+                'message_from' => 'TRC',
+                'json_chat' => json_encode([
+                    'group1' => $trc_data,
+                    'group2' => $trc_data1,
+                    'group3' => $trc_data2,
+                    'group4' => $trc_data4,
+                    'group5' => $trc_data5
+                ]),
+            ];
+
+            $chat = Chat::create($data);
+            if (!empty($chat)) {
+                $users = User::select('id')->get();
+                foreach ($users as $key => $user) {
+                    // $is_seen    =   0;
+                    if (Auth::user()->id != $user->id) {
+                        ChatRecipient::create([
+                            'chat_id' => $chat->id,
+                            'recipient_id' => $user->id,
+                        ]);
+                    }
+                }
+            }
+            $notifier->notify($chat);
+
+        }
+
+        return true;
+    }
+}
 
 
 if(!function_exists('ssr_save')){
