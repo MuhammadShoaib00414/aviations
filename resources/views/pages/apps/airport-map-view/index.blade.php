@@ -1994,7 +1994,7 @@
                     }).addTo(map);
 
                     // Format timestamp
-                    var timestamp = point.last_updated_date ? moment(point.last_updated_date).utc().format('YYYY-MM-DD HH:mm:ss [UTC]') : 'N/A';
+                    var timestamp = point.last_updated_date;
 
                     // Popup content with new field names
                     var popupContent = `

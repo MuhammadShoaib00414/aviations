@@ -16,6 +16,7 @@ use Laravel\Dusk\Chrome\ChromeProcess;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\ScrapeAircraftDataJob;
+use App\Models\Admin\Airport;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -49,6 +50,8 @@ class ScrapeFlightPosition extends Command
         // AND `aircraft_id` != '';
 
         set_time_limit(0);
+         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+         dd($h_airports);
         // $this->emptyScreenshotFolder();
 
         $aircraftArg = $this->argument('flight');
@@ -67,6 +70,10 @@ class ScrapeFlightPosition extends Command
             ->where('aircraft_id', '!=', 0)
             ->select('id as flight_id', 'aircraft_id', 'flight_info')
             // ->limit(1)
+            ->where(function ($query) use ($h_airports) {
+                        $query->whereIn('departure_airport_id', $h_airports)
+                            ->orWhereIn('arrival_airport_id', $h_airports);
+                    })
             ->get()->toArray();
 
         //  dd(count($flights));
