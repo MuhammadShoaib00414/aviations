@@ -95,6 +95,12 @@
     #sodTable td {
         padding: 1px 11px !important;
     }
+    #departure_all_wrapper .dt-buttons.btn-group.flex-wrap,
+    #arrival_all_wrapper .dt-buttons.btn-group.flex-wrap,
+    #all_flights1_wrapper .dt-buttons.btn-group.flex-wrap,
+    #flightMessages_wrapper .dt-buttons.btn-group.flex-wrap {
+        display: none;
+    }
 </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -1170,9 +1176,9 @@
                 }
             });
 
-            $(document).on('click','.context-menu-one', function(e){
+            {{-- $(document).on('click','.context-menu-one', function(e){
                 console.log('clicked', this);
-            })
+            }) --}}
 
 
             //Remove Flight Begin
