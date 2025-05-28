@@ -1195,7 +1195,7 @@ class FlightCommController extends Controller
      * )
      */
 
-     public function sendTrc(Request $request)
+     public function sendTrc(Request $request, FlightChatNotifier $notifier)
      {
          $validator = Validator::make($request->all(),[
              'flight_id' => 'required|integer',
@@ -1208,77 +1208,76 @@ class FlightCommController extends Controller
              }
          }
 
-         $flight_id = $request->flight_id;
-
-         $flight = Flight::find($flight_id);
-
-         if ($flight) {
-             $flight->aircraft_id       = $request->aircraft_id;
-             $flight->baggage           = $request->baggage_belt;
-             $flight->aircraft_type_id  = $request->aircraft_type_id;
-             $flight->gate              = $request->gate;
-             $flight->pos               = $request->stand;
-             $flight->save();
+         $trc = trc_save($request, $notifier);
+         if ($trc) {
+             $data = [
+                 'sender_id'     => Auth::user()->id,
+                 'message_from'  => 'TRC',
+             ];
+             return RESTAPIHelper::response($data, true, 'TRC sent successfully!');
          }
 
+         return RESTAPIHelper::response([], false, 'Failed to send TRC data');
 
-
-
-
-         $trc = TRC::firstOrNew(['flight_id' => $flight_id]);
-
-         $fields = [
-             'crew', 'mobile','doi_trc', 'captain', 'trip', 'uplifted', 'altn',
-             'tof_fuel','rtow', 'name', 'dow', 'block', 'mtow',
-             'after_departure', 'remarks', 'before_departure', 'eet',
-             'before_arrival', 'taxi', 'pantry'
-         ];
-
-         foreach ($fields as $field) {
-             if ($request->has($field)) {
-                 $trc->$field = $request->$field;
-             }
-         }
-
-         $trc->save();
-
-
-         $chat = [
-             'crew', 'mobile', 'aircraft_id', 'doi_trc', 'captain', 'trip', 'uplifted', 'altn',
-             'tof_fuel', 'baggage_belt', 'rtow', 'gate', 'name', 'dow', 'block', 'mtow',
-             'after_departure', 'remarks', 'before_departure', 'eet', 'stand', 'aircraft_type_id',
-             'before_arrival', 'taxi', 'pantry'
-         ];
-
-         $data = [
-             'flight_id'     => $flight_id,
-             'sender_id'     => Auth::user()->id,
-             'message_from'  => 'TRC',
-             'json_chat'     => json_encode($request->only($chat)),
-
-         ];
-
-
-         $chat = Chat::create($data);
-
-         if ($chat) {
-             $users = User::select('id')->get();
-             foreach ($users as $user) {
-                 if ($user->id != Auth::user()->id) {
-                     ChatRecipient::create([
-                         'chat_id'       => $chat->id,
-                         'recipient_id'  => $user->id,
-                     ]);
-                 }
-             }
-         }
-
-         return RESTAPIHelper::response($data, true, 'TRC sent successfully!');
 
 
      }
 
     // End TRC In Chat
+
+
+    // Send Ckin In Chat
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/send-ckin",
+     *     operationId="CkinSend",
+     *     tags={"Flight Comm"},
+     *     summary="Send Check-In in Chat",
+     *     description="Send Check-In in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *              @OA\Property(property="aircraft_type_id", type="integer", example= 35),
+     *              @OA\Property(property="aircraft_id", type="integer", example= 236),
+     *              @OA\Property(property="gate", type="string", example="b431"),
+     *              @OA\Property(property="stand", type="integer", example=12),
+     *              @OA\Property(property="baggage_belt", type="integer", example=122),
+
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Trc Send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Trc Send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
 
 
     // SRR Start
