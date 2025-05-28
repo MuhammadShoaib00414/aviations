@@ -1206,8 +1206,8 @@
                     <img src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="30px" class="pe-3">
                     <div class="text-center mt-2">
                         <a href="javascript:void(0)"
-                            class="airport-link text-black {{ !request()->has('airport_id') || request()->airport_id == 2738 ? 'fw-bold text-primary' : '' }}"
-                            data-airport-id="2738">ALL</a>
+                            class="airport-link text-black {{ !request()->has('airport_id') ? 'fw-bold text-primary' : '' }}"
+                            data-airport-id="all">ALL</a>
                         @if(count($airports) > 0) | @endif
                         @foreach($airports as $airport)
                             <a href="javascript:void(0)"
@@ -1552,19 +1552,6 @@
             $(document).ready(function () {
                 anyChange();
 
-                // Set default airport ID to 2738 (FRA) if no airport_id in URL
-                let urlAirportId = getQueryParam('airport_id');
-                if (!urlAirportId) {
-                    let currentUrl = window.location.href;
-                    let url = new URL(currentUrl);
-                    url.searchParams.set('airport_id', '2738');
-                    window.history.replaceState(null, null, url);
-
-                    // Mark FRA as active
-                    $('.airport-link').removeClass('fw-bold text-primary');
-                    $('.airport-link[data-airport-id="2738"]').addClass('fw-bold text-primary');
-                }
-
                 $('#btn_prev_date').off('click').on('click', function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
@@ -1668,16 +1655,23 @@
                     }
                 });
 
-                // Airport link click handler - moved inside document.ready
+                // Modify the airport link click handler
                 $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
 
                     let airportId = $(this).data('airport-id');
-
+                    
                     // Update URL with the selected airport ID
                     let currentUrl = window.location.href;
                     let url = new URL(currentUrl);
-                    url.searchParams.set('airport_id', airportId);
+                    
+                    if (airportId === 'all') {
+                        // Remove airport_id parameter when ALL is clicked
+                        url.searchParams.delete('airport_id');
+                        airportId = '2738'; // Set for data loading only
+                    } else {
+                        url.searchParams.set('airport_id', airportId);
+                    }
                     window.history.replaceState(null, null, url);
 
                     // Mark the clicked airport as active
@@ -1725,23 +1719,27 @@
             function anyChange(flight_id = null) {
                 let currentUrl = window.location.href;
                 let url = new URL(currentUrl);
-                var date = $("#input_date").val();
-                let formattedDate = moment.utc(date, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
+                
+                // Remove date parameter from URL if exists
+                url.searchParams.delete('date');
+                window.history.replaceState(null, null, url);
 
+                // Always use current date
                 var now = new Date();
-                var nowUTC = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now
-                    .getUTCDate()).slice(-2);
-                let formattedDateForNow = moment.utc(date, "DD-MMM-YYYY").format("YYYY-MM-DD");
+                var currentDate = moment(now).format("DD-MMM-YYYY");
+                $('.dateFilter').val(currentDate);
+                
+                let formattedDate = moment.utc(currentDate, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
+                $(".headerDate").text(formattedDate);
+
+                var nowUTC = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
+                let formattedDateForNow = moment.utc(currentDate, "DD-MMM-YYYY").format("YYYY-MM-DD");
+                
                 if (formattedDateForNow != nowUTC) {
                     $(".timeNow").hide();
                 } else {
                     $(".timeNow").show();
                 }
-
-                $(".headerDate").text(formattedDate)
-                url.searchParams.set('date', date);
-
-                window.history.replaceState(null, null, url);
 
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
@@ -1758,12 +1756,12 @@
                 var date = $("#input_date").val();
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
-                console.log('airport_id',airport_id);
+
                 // If no airport_id is set, default to FRA (2738)
                 if (!airport_id) {
                     airport_id = '2738';
                 }
-
+                
                 $.ajax({
                     url: "{{ route('flight.comms.flightCommsDataNewflightposition') }}",
                     method: 'GET',
@@ -1959,8 +1957,8 @@
             // Create aircraft icon function
             function createAircraftIcon(color) {
                 return L.divIcon({
-                    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="${color}">
-                          <path d="M12,2C12,2 9,6 9,8.5C9,10 9,11.5 9,11.5L3,15V17L9,16L9,21L7,22V24L12,23L17,24V22L15,21L15,16L21,17V15L15,11.5C15,11.5 15,10 15,8.5C15,6 12,2 12,2Z" />
+                    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="${color}">
+                          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
                         </svg>`,
                     className: 'aircraft-icon',
                     iconSize: [24, 24],
@@ -1969,9 +1967,9 @@
             }
             
             // Aircraft icon colors
-            var purpleIcon = createAircraftIcon('#a64dff');
-            var blueIcon = createAircraftIcon('#4d79ff');
-            var cyanIcon = createAircraftIcon('#43d1f0');
+            var purpleIcon = createAircraftIcon('#FEBE10');
+            var blueIcon = createAircraftIcon('#FEBE10');
+            var cyanIcon = createAircraftIcon('#FEBE10');
             
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
