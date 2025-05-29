@@ -54,7 +54,7 @@ class FlightWatchController extends Controller
 
     public function getFlightMessagesByDate(Request $request)
     {
-        $h_airports = Cache::remember('handling_airports', 3600, function() {
+        $h_airports = Cache::remember('h_airports', 3600, function() {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         });
 
@@ -162,7 +162,7 @@ class FlightWatchController extends Controller
 
     public function getTimelineData(Request $request)
     {
-        $h_airports = Cache::remember('handling_airports', 3600, function() {
+        $h_airports = Cache::remember('h_airports', 3600, function() {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         });
 
@@ -587,16 +587,8 @@ class FlightWatchController extends Controller
                         </div>
                      </div>";
         } else {
-            return "<div id='flight-{$data['flight_id']}' class='row fw-flight-item context-menu-one' onclick='openModal({$data['flight_id']}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $data['tooltip_html'] . "'>
-                        <div class='col-sm-12 flightStandard'>
-                            <span class='flight_number_box_left {$data['departure_class']}'>{$data['departureAirport']}{$data['depBlueBlink']}</span>
-                            <span class='flight_number_box_center'>
-                                <div class='flight_info_top'>{$data['flight_info']}</div>
-                                <div class='flight_info_bottom'>{$data['aircraft_regisration']}{$data['aircraft_type_icao']}</div>
-                            </span>
-                            <span class='flight_number_box_right {$data['arrival_class']}'>{$data['arrBlueBlink']}{$data['arrivalAirport']}</span>
-                        </div>
-                     </div>";
+            return "<div id='flight-{$data['flight_id']}' class='row fw-flight-item' role='button' tabindex='0'
+        onclick='openModal({$data['flight_id']})' data-bs-toggle='tooltip' data-bs-html='true' title=\"" . e($data['tooltip_html']) . "\"><span class='flight_number_box_left {$data['departure_class']}'>{$data['departureAirport']}{$data['depBlueBlink']}</span><span class='flight_number_box_center'><div class='flight_info_top'>{$data['flight_info']}</div><div class='flight_info_bottom'>{$data['aircraft_regisration']}{$data['aircraft_type_icao']}</div></span><span class='flight_number_box_right {$data['arrival_class']}'>{$data['arrBlueBlink']}{$data['arrivalAirport']}</span></div>";
         }
     }
 
@@ -614,7 +606,7 @@ class FlightWatchController extends Controller
 
     public function getFlights(Request $request)
     {
-        $h_airports = Cache::remember('handling_airports', 3600, function() {
+        $h_airports = Cache::remember('h_airports', 3600, function() {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         });
         // $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();

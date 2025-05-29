@@ -189,10 +189,9 @@ class AirlineSettingController extends Controller
         if (!$airline) {
             return back()->with('error', 'Airline not found.');
         }
-
         $selectedAirports = $request->input('selected_airports');
         // dd($request->all());
-        if ($request->otp_data || $request->other_Operators) {
+        if ($selectedAirports) {
             foreach ($selectedAirports as $airportId) {
                 AirlineOtpSetting::updateOrCreate(
                     [
@@ -273,7 +272,7 @@ class AirlineSettingController extends Controller
             ->where('airport_id', $request->airport_id)
             ->first();
 
-      $otpSetting = AirlineOtpSetting::where('airport_id', $request->airport_id)
+      $otpSetting = AirlineOtpSetting::where('airline_id', $request->airline_id)
       ->where('airport_id', $request->airport_id)
       ->first();
         //  dd($otpSetting);

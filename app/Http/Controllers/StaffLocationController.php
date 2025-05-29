@@ -77,7 +77,7 @@ class StaffLocationController extends Controller
                 ->addColumn('actions', function ($row) {
                     if ($row->status == "Active") {
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" class="removeBtn rounded"
+                                    <button type="button" class="StaffLocationRemoveBtn removeBtn rounded"
                                         data-url="' . route('admin.airport.update_stafflocation', ['staff_locations' => 'Inactive', 'airport' => $row->id]) . '">
                                         Remove
                                     </button>

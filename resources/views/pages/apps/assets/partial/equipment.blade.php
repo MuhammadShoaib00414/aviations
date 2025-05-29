@@ -1330,937 +1330,938 @@
 
 
 {{-- Equipment Js Code Here --}}
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const equipmentTypeDropdown = document.querySelector(
-            '#AddEquipmentsForm select[name="equipment_type"]');
-        const equipmentIdInput = document.querySelector('#AddEquipmentsForm input[name="equipment"]');
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const equipmentTypeDropdown = document.querySelector(
+                '#AddEquipmentsForm select[name="equipment_type"]');
+            const equipmentIdInput = document.querySelector('#AddEquipmentsForm input[name="equipment"]');
 
-        equipmentTypeDropdown.addEventListener('change', function() {
-            const equipmentType = equipmentTypeDropdown.value;
+            equipmentTypeDropdown.addEventListener('change', function() {
+                const equipmentType = equipmentTypeDropdown.value;
 
-            if (equipmentType) {
-                // Make an AJAX request to fetch the next equipment ID
-                fetch(`/get-next-equipment-id/${equipmentType}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.nextEquipmentId) {
-                            // Update the input field with the next equipment ID
-                            equipmentIdInput.value = data.nextEquipmentId;
-                        }
-                    })
-                    .catch(error => console.error('Error fetching equipment ID:', error));
-            } else {
-                equipmentIdInput.value = ''; // Clear input if no equipment type is selected
-            }
-        });
-    });
-
-    document.addEventListener('DOMContentLoaded', function() {
-        const equipmentTypeDropdown = document.querySelector(
-            '#EditEquipmentsForm select[name="equipment_type"]');
-        const equipmentIdInput = document.querySelector('#EditEquipmentsForm input[name="equipment"]');
-
-        equipmentTypeDropdown.addEventListener('change', function() {
-            const equipmentType = equipmentTypeDropdown.value;
-
-            if (equipmentType) {
-                // Make an AJAX request to fetch the next equipment ID
-                fetch(`/get-next-equipment-id/${equipmentType}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.nextEquipmentId) {
-                            // Update the input field with the next equipment ID
-                            equipmentIdInput.value = data.nextEquipmentId;
-                        }
-                    })
-                    .catch(error => console.error('Error fetching equipment ID:', error));
-            } else {
-                equipmentIdInput.value = ''; // Clear input if no equipment type is selected
-            }
-        });
-    });
-
-    $(document).ready(function() {
-
-        function refreshEquipmentTypeDropdown() {
-
-
-            $.ajax({
-                url: '/equipment-types',
-                type: 'GET',
-                success: function(response) {
-                    if (response.success) {
-
-                        let options = '<option value="">Select Equipment Type</option>';
-                        response.data.forEach(function(type) {
-                            options += `<option value="${type.id}">${type.name}</option>`;
-                        });
-                        $('#equipmentTypeDropdown').html(options);
-                        $('#editequipmentTypeDropdown').html(options)
-
-                    }
-                },
-                error: function() {
-                    alert('Failed to load equipment types.');
-                },
+                if (equipmentType) {
+                    // Make an AJAX request to fetch the next equipment ID
+                    fetch(`/get-next-equipment-id/${equipmentType}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.nextEquipmentId) {
+                                // Update the input field with the next equipment ID
+                                equipmentIdInput.value = data.nextEquipmentId;
+                            }
+                        })
+                        .catch(error => console.error('Error fetching equipment ID:', error));
+                } else {
+                    equipmentIdInput.value = ''; // Clear input if no equipment type is selected
+                }
             });
-        }
-        refreshEquipmentTypeDropdown()
-        // Initialize DataTable and assign it to the `table` variable
-        let table = $('#InventoryTable').DataTable({
-            processing: true,
-            searching: true,
-            paging: true,
-            pageLength: 500,
-            lengthMenu: [
-                [10, 25, 50, 100, 500, -1],
-                [10, 25, 50, 100, 500, "All"]
-            ],
-            initComplete: function() {
-                const $tableWrapper = $('#InventoryTable').closest(
-                    '.dataTables_wrapper');
-                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
-                enableHorizontalScrollOnDrag($scrollBody);
-            },
-            dom: 'lfrtip',
-            buttons: [{
-                    extend: 'excelHtml5',
-                    title: () => "Asset-Inventory",
-                    filename: 'Asset-Inventory_' + new Date().toISOString().slice(0, 10),
-                    exportOptions: {
-                        columns: ':visible' // Export only visible columns
-                    }
-                },
-                {
-                    extend: 'csvHtml5',
-                    text: 'CSV',
-                    title: () => "Asset-Inventory"
-                },
-                {
-                    extend: 'pdfHtml5',
-                    title: () => "Asset-Inventory",
-                    orientation: 'landscape',
-                    pageSize: 'A2',
-                    customize: (doc) => {
-                        doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                        doc.content[1].layout = {
-                            hLineWidth: () => 0.5,
-                            vLineWidth: () => 0.1,
-                            paddingLeft: () => 4,
-                            paddingRight: () => 4
-                        };
-                    }
-                },
-                {
-                    extend: 'copyHtml5', // Add Copy Button
-                    text: 'Copy to Clipboard', // Customize button text
-                    exportOptions: {
-                        columns: ':visible' // Export only visible columns
-                    }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const equipmentTypeDropdown = document.querySelector(
+                '#EditEquipmentsForm select[name="equipment_type"]');
+            const equipmentIdInput = document.querySelector('#EditEquipmentsForm input[name="equipment"]');
+
+            equipmentTypeDropdown.addEventListener('change', function() {
+                const equipmentType = equipmentTypeDropdown.value;
+
+                if (equipmentType) {
+                    // Make an AJAX request to fetch the next equipment ID
+                    fetch(`/get-next-equipment-id/${equipmentType}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.nextEquipmentId) {
+                                // Update the input field with the next equipment ID
+                                equipmentIdInput.value = data.nextEquipmentId;
+                            }
+                        })
+                        .catch(error => console.error('Error fetching equipment ID:', error));
+                } else {
+                    equipmentIdInput.value = ''; // Clear input if no equipment type is selected
                 }
-            ],
-            fixedHeader: true,
-            scrollX: true, // Enable horizontal scrolling
-            ajax: {
-                url: '{{ route('asset.inventory.data') }}',
-                data: function(d) {
-                    d.asset_type = $('#filter-asset-type').val();
-                    d.department = $('#filter-department').val();
-                    d.asset_location = $('#filter-asset-location').val();
-                    d.asset_status = $('#filter-asset-status').val();
-                    d.date_from = $('#filter-from').val();
-                    d.date_to = $('#filter-to').val();
-                }
-            },
-            columns: [{
-                    data: 'no',
-                    name: 'no'
-                },
-                {
-                    data: 'asset_id',
-                    name: 'asset_id'
-                },
-                {
-                    data: 'asset_type',
-                    name: 'asset_type'
-                },
-                {
-                    data: 'asset_name',
-                    name: 'asset_name'
-                },
-                {
-                    data: 'brand',
-                    name: 'brand'
-                },
-                {
-                    data: 'model',
-                    name: 'model'
-                },
-                {
-                    data: 'serial_number',
-                    name: 'serial_number'
-                },
-                {
-                    data: 'details',
-                    name: 'details'
-                },
-                {
-                    data: 'purchase_date',
-                    name: 'purchase_date'
-                },
-                {
-                    data: 'warranty_expiry_date',
-                    name: 'warranty_expiry_date'
-                },
-                {
-                    data: 'purchase_cost',
-                    name: 'purchase_cost'
-                },
-                {
-                    data: 'condition',
-                    name: 'condition'
-                },
-                {
-                    data: 'current_location',
-                    name: 'current_location'
-                },
-                {
-                    data: 'authorised_by',
-                    name: 'authorised_by'
-                },
-                {
-                    data: 'order_by',
-                    name: 'order_by'
-                },
-                {
-                    data: 'receive_by',
-                    name: 'receive_by'
-                },
-                {
-                    data: 'position',
-                    name: 'position'
-                },
-                {
-                    data: 'accountability',
-                    name: 'accountability'
-                },
-                {
-                    data: 'asset_status',
-                    name: 'asset_status'
-                },
-                {
-                    data: 'assigned_by',
-                    name: 'assigned_by'
-                },
-                {
-                    data: 'employee_assigned_to',
-                    name: 'employee_assigned_to'
-                },
-                {
-                    data: 'assignment_date',
-                    name: 'assignment_date'
-                },
-                {
-                    data: 'usage_purpose',
-                    name: 'usage_purpose'
-                },
-                {
-                    data: 'asset_location',
-                    name: 'asset_location'
-                },
-                // { data: 'action', name: 'action', orderable: false, searchable: false },
-            ]
+            });
         });
 
-        // Apply filters
-        $('#apply-filters').on('click', function() {
-            table.ajax.reload();
-        });
+        $(document).ready(function() {
 
-        // Reset filters
-        $('#reset-filters').on('click', function() {
-            $('#filter-asset-type').val('');
-            $('#filter-department').val('');
-            $('#filter-asset-location').val('');
-            $('#filter-asset-status').val('');
-            $('#filter-from').val('');
-            $('#filter-to').val('');
-            table.ajax.reload();
-        });
-
-        $('#search-input').on('keyup', function() {
-            table.search(this.value).draw();
-        });
-
-        $('#EquipmentAddEquipmentsNewType').on('hidden.bs.modal', function() {
-            $('#EquipmentEquipmentType')[0].reset();
-        })
-
-        // Equipment Add Equipment Type Work Here
-        $("#EquipmentEquipmentType").on("submit", function(e) {
-            e.preventDefault();
-
-            const formData = $(this).serialize();
-            const url = "/equipment-types";
-            const method = "POST";
-
-            $("#EquipmentEquipmentType button[type='submit']").prop("disabled", true);
-
-            $.ajax({
-                url: url,
-                type: method,
-                data: formData,
-                success: function(response) {
-                    $('#flash-message-container').html(response.flasher);
-
-                    $('#EquipmentAddEquipmentsNewType').modal('hide');
-                    $("#EquipmentEquipmentType")[0].reset();
-                    $("#EquipmentEquipmentType button[type='submit']").prop("disabled",
-                        false);
-                    $('#equipmentTypeTable').DataTable().ajax.reload(null,
-                        false);
-                    refreshEquipmentTypeDropdown()
-                },
-                error: function(xhr) {
-                    $("#EquipmentEquipmentType button[type='submit']").prop("disabled",
-                        false);
-
-                    if (xhr.status === 422) {
-                        const errors = xhr.responseJSON.errors;
+            function refreshEquipmentTypeDropdown() {
 
 
-                        if (errors && errors.name) {
-                            $('#flash-message-container').html(xhr.responseJSON
-                                .flasher); // Show flasher message
-                            $("#nameError").text(errors.name[0]);
+                $.ajax({
+                    url: '/equipment-types',
+                    type: 'GET',
+                    success: function(response) {
+                        if (response.success) {
+
+                            let options = '<option value="">Select Equipment Type</option>';
+                            response.data.forEach(function(type) {
+                                options += `<option value="${type.id}">${type.name}</option>`;
+                            });
+                            $('#equipmentTypeDropdown').html(options);
+                            $('#editequipmentTypeDropdown').html(options)
+
                         }
+                    },
+                    error: function() {
+                        alert('Failed to load equipment types.');
+                    },
+                });
+            }
+            refreshEquipmentTypeDropdown()
+            // Initialize DataTable and assign it to the `table` variable
+            let table = $('#InventoryTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                initComplete: function() {
+                    const $tableWrapper = $('#InventoryTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                dom: 'lfrtip',
+                buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Asset-Inventory",
+                        filename: 'Asset-Inventory_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Asset-Inventory"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Asset-Inventory",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
+                fixedHeader: true,
+                scrollX: true, // Enable horizontal scrolling
+                ajax: {
+                    url: '{{ route('asset.inventory.data') }}',
+                    data: function(d) {
+                        d.asset_type = $('#filter-asset-type').val();
+                        d.department = $('#filter-department').val();
+                        d.asset_location = $('#filter-asset-location').val();
+                        d.asset_status = $('#filter-asset-status').val();
+                        d.date_from = $('#filter-from').val();
+                        d.date_to = $('#filter-to').val();
+                    }
+                },
+                columns: [{
+                        data: 'no',
+                        name: 'no'
+                    },
+                    {
+                        data: 'asset_id',
+                        name: 'asset_id'
+                    },
+                    {
+                        data: 'asset_type',
+                        name: 'asset_type'
+                    },
+                    {
+                        data: 'asset_name',
+                        name: 'asset_name'
+                    },
+                    {
+                        data: 'brand',
+                        name: 'brand'
+                    },
+                    {
+                        data: 'model',
+                        name: 'model'
+                    },
+                    {
+                        data: 'serial_number',
+                        name: 'serial_number'
+                    },
+                    {
+                        data: 'details',
+                        name: 'details'
+                    },
+                    {
+                        data: 'purchase_date',
+                        name: 'purchase_date'
+                    },
+                    {
+                        data: 'warranty_expiry_date',
+                        name: 'warranty_expiry_date'
+                    },
+                    {
+                        data: 'purchase_cost',
+                        name: 'purchase_cost'
+                    },
+                    {
+                        data: 'condition',
+                        name: 'condition'
+                    },
+                    {
+                        data: 'current_location',
+                        name: 'current_location'
+                    },
+                    {
+                        data: 'authorised_by',
+                        name: 'authorised_by'
+                    },
+                    {
+                        data: 'order_by',
+                        name: 'order_by'
+                    },
+                    {
+                        data: 'receive_by',
+                        name: 'receive_by'
+                    },
+                    {
+                        data: 'position',
+                        name: 'position'
+                    },
+                    {
+                        data: 'accountability',
+                        name: 'accountability'
+                    },
+                    {
+                        data: 'asset_status',
+                        name: 'asset_status'
+                    },
+                    {
+                        data: 'assigned_by',
+                        name: 'assigned_by'
+                    },
+                    {
+                        data: 'employee_assigned_to',
+                        name: 'employee_assigned_to'
+                    },
+                    {
+                        data: 'assignment_date',
+                        name: 'assignment_date'
+                    },
+                    {
+                        data: 'usage_purpose',
+                        name: 'usage_purpose'
+                    },
+                    {
+                        data: 'asset_location',
+                        name: 'asset_location'
+                    },
+                    // { data: 'action', name: 'action', orderable: false, searchable: false },
+                ]
+            });
+
+            // Apply filters
+            $('#apply-filters').on('click', function() {
+                table.ajax.reload();
+            });
+
+            // Reset filters
+            $('#reset-filters').on('click', function() {
+                $('#filter-asset-type').val('');
+                $('#filter-department').val('');
+                $('#filter-asset-location').val('');
+                $('#filter-asset-status').val('');
+                $('#filter-from').val('');
+                $('#filter-to').val('');
+                table.ajax.reload();
+            });
+
+            $('#search-input').on('keyup', function() {
+                table.search(this.value).draw();
+            });
+
+            $('#EquipmentAddEquipmentsNewType').on('hidden.bs.modal', function() {
+                $('#EquipmentEquipmentType')[0].reset();
+            })
+
+            // Equipment Add Equipment Type Work Here
+            $("#EquipmentEquipmentType").on("submit", function(e) {
+                e.preventDefault();
+
+                const formData = $(this).serialize();
+                const url = "/equipment-types";
+                const method = "POST";
+
+                $("#EquipmentEquipmentType button[type='submit']").prop("disabled", true);
+
+                $.ajax({
+                    url: url,
+                    type: method,
+                    data: formData,
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+
+                        $('#EquipmentAddEquipmentsNewType').modal('hide');
+                        $("#EquipmentEquipmentType")[0].reset();
+                        $("#EquipmentEquipmentType button[type='submit']").prop("disabled",
+                            false);
+                        $('#equipmentTypeTable').DataTable().ajax.reload(null,
+                            false);
+                        refreshEquipmentTypeDropdown()
+                    },
+                    error: function(xhr) {
+                        $("#EquipmentEquipmentType button[type='submit']").prop("disabled",
+                            false);
+
+                        if (xhr.status === 422) {
+                            const errors = xhr.responseJSON.errors;
+
+
+                            if (errors && errors.name) {
+                                $('#flash-message-container').html(xhr.responseJSON
+                                    .flasher); // Show flasher message
+                                $("#nameError").text(errors.name[0]);
+                            }
+                        } else {
+                            $('#flash-message-container').html(
+                                '<div class="alert alert-danger">Something went wrong!</div>'
+                            );
+                        }
+                    }
+                });
+            });
+
+        });
+
+
+
+        $(document).ready(function() {
+
+
+
+
+            function applySelect2WithEllipsis(selector, parentSelector = null, charLimit = 15) {
+                $(selector).select2({
+                    dropdownParent: parentSelector ? $(parentSelector) : null,
+                    templateSelection: function(data) {
+                        if (!data.id) return data.text;
+
+                        let text = data.text;
+                        return text.length > charLimit ? text.substring(0, charLimit) + "..." : text;
+                    }
+                });
+            }
+
+
+
+
+
+
+
+            $('#addNewEquipment').on('shown.bs.modal', function() {
+                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="authorised_by"]',
+                    "#addNewEquipment", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="order_by"]',
+                    "#addNewEquipment", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="receive_by"]',
+                    "#addNewEquipment", "Select Staff");
+                $('.AddAssetLifeSpan').select2({
+                    dropdownParent: $('#addNewEquipment'),
+
+                });
+            });
+
+            $('#AddAllocateEquipmentStaff').on('show.bs.modal', function() {
+                $('.AddEquipAssignLocation').select2({
+                    dropdownParent: $('#AddAllocateEquipmentStaff'),
+
+                });
+            })
+
+
+            // Edit Equipment Form Select 2
+
+            ApplyEmployeeSelect2WithAirportCode('.EditAuthSelect', "#EditEquipment", "Select Staff");
+            ApplyEmployeeSelect2WithAirportCode('.EditOrderSelect', "#EditEquipment", "Select Staff");
+            ApplyEmployeeSelect2WithAirportCode('.EditReceiveSelect', "#EditEquipment", "Select Staff");
+
+
+            $("#flexRadioDefault4").on("change", function() {
+                if ($(this).is(":checked")) {
+                    $(".nextButton").removeClass("disabled").removeAttr("disabled");
+                    $(".euipsbmbtn").addClass("disabled").attr("disabled", "true");
+
+                }
+            });
+
+            $("#flexRadioDefault3").on("change", function() {
+                if ($(this).is(":checked")) {
+                    $(".nextButton").addClass("disabled").attr("disabled", "true");
+                    $(".euipsbmbtn").removeClass("disabled").removeAttr("disabled");
+
+                }
+            });
+
+
+
+
+
+            $('.EditAssetLifeSpan').select2({
+                dropdownParent: $('#EditEquipment'),
+
+            });
+
+
+            $('.EditEquipAssignLocation').select2({
+                dropdownParent: $('#EditAllocateEquipmentStaff'),
+
+            });
+
+            // $('#departmentid').select2({
+            //     dropdownParent: $('#AddAllocateEquipmentStaff'),
+            //     placeholder: "Select Department",
+            //     allowClear: true,
+            // });
+
+            // $('#positionid').select2({
+            //     dropdownParent: $('#AddAllocateEquipmentStaff'),
+            //     placeholder: "Select Position",
+            //     allowClear: true,
+            // });
+
+            // $('#employeeid').select2({
+            //     dropdownParent: $('#AddAllocateEquipmentStaff'),
+            //     placeholder: "Select Employee",
+            //     allowClear: true,
+            // });
+
+            ApplyEmployeeSelect2WithAirportCode('#acc_staff', '#AddAllocateEquipmentStaff', "Select Employee");
+            ApplyEmployeeSelect2WithAirportCode('#edit_acc_staff', '#EditAllocateEquipmentStaff',
+                "Select Employee");
+
+
+            $('#acc_position').select2({
+                dropdownParent: $('#allocateEquipmentStaff'),
+                placeholder: "Select Position",
+                allowClear: true,
+            });
+
+            $('#acc_department').select2({
+                dropdownParent: $('#allocateEquipmentStaff'),
+                placeholder: "Select Deparment",
+                allowClear: true,
+            });
+
+
+            $("#acc_staff").on("change", function() {
+                const selectedOption = $(this).find('option:selected');
+                const departmentId = selectedOption.data('department');
+                const PositionId = selectedOption.data('position');
+
+
+                $('#acc_position')
+                    .val(PositionId)
+                    .trigger('change');
+
+                $('#acc_department')
+                    .val(departmentId)
+                    .trigger('change')
+            });
+
+
+            $('#edit_acc_position').select2({
+                dropdownParent: $('#allocateEquipmentStaff'),
+                placeholder: "Select Position",
+                allowClear: true,
+            });
+
+            $('#edit_acc_department').select2({
+                dropdownParent: $('#allocateEquipmentStaff'),
+                placeholder: "Select Deparment",
+                allowClear: true,
+            });
+
+
+            $("#edit_acc_staff").on("change", function() {
+                const selectedOption = $(this).find('option:selected');
+                const departmentId = selectedOption.data('department');
+                const PositionId = selectedOption.data('position');
+
+
+                $('#edit_acc_position')
+                    .val(PositionId)
+                    .trigger('change');
+
+                $('#edit_acc_department')
+                    .val(departmentId)
+                    .trigger('change')
+            });
+
+
+
+            // const allPositions = $('#positionid option').clone();
+            // const allEmployees = $('#employeeid option').clone();
+
+
+            const allAssPositions = $('#Asspositionid option').clone();
+            const allAssDepartments = $('#Assdepartmentid option').clone();
+            const allAssEmployees = $('#Assemployeeid option').clone();
+
+            function InitializeMultiSelect(element, parent) {
+                $(`${element}`).select2({
+                    dropdownParent: $(parent),
+                    closeOnSelect: false,
+                })
+
+                $(`${element}`).on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                            'selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $(`${element}`).on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                        .length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text(
+                            "Select All");
                     } else {
-                        $('#flash-message-container').html(
-                            '<div class="alert alert-danger">Something went wrong!</div>'
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
                         );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+            }
+
+
+            InitializeMultiSelect('#Asspositionid', '#AddAllocateEquipmentStaff')
+            InitializeMultiSelect('#Assdepartmentid', '#AddAllocateEquipmentStaff')
+
+
+
+
+
+
+            $('#Assemployeeid').on('change', function() {
+
+                const selectedOption = $(this).find('option:selected');
+
+                const departmentId = selectedOption.data('department');
+                const positionId = selectedOption.data('position');
+
+                if ($(this).prop('multiple')) {
+
+                    const selectedDepartments = [];
+                    const selectedPositions = [];
+
+                    $(this).find('option:selected').each(function() {
+                        selectedDepartments.push($(this).data('department'));
+                        selectedPositions.push($(this).data('position'));
+                    });
+
+
+                    $('#Assdepartmentid').val(selectedDepartments).trigger('change');
+
+
+                    $('#Asspositionid').val(selectedPositions).trigger('change');
+                } else {
+
+                    $('#Assdepartmentid').val(departmentId).trigger('change');
+
+
+                    $('#Asspositionid').val(positionId).trigger('change');
+                }
+
+
+            });
+
+
+
+            const allEditAssPositions = $('#EditAsspositionid option').clone();
+            const allEditAssDepartments = $('#EditAssdepartmentid option').clone();
+            const allEditAssEmployees = $('#EditAssemployeeid option').clone();
+
+            function InitializeMultiSelect(element, parent) {
+                $(`${element}`).select2({
+                    dropdownParent: $(parent),
+                    closeOnSelect: false,
+                })
+
+                $(`${element}`).on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                            'selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $(`${element}`).on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                        .length;
+                    const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text(
+                            "Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text(
+                            "Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+            }
+
+
+            InitializeMultiSelect('#EditAsspositionid', '#EditAllocateEquipmentStaff')
+            InitializeMultiSelect('#EditAssdepartmentid', '#EditAllocateEquipmentStaff')
+
+
+
+
+
+
+            $('#EditAssemployeeid').on('change', function() {
+
+                const selectedOption = $(this).find('option:selected');
+
+                const departmentId = selectedOption.data('department');
+                const positionId = selectedOption.data('position');
+
+                if ($(this).prop('multiple')) {
+
+                    const selectedDepartments = [];
+                    const selectedPositions = [];
+
+                    $(this).find('option:selected').each(function() {
+                        selectedDepartments.push($(this).data('department'));
+                        selectedPositions.push($(this).data('position'));
+                    });
+
+
+                    $('#EditAssdepartmentid').val(selectedDepartments).trigger('change');
+
+
+                    $('#EditAsspositionid').val(selectedPositions).trigger('change');
+                } else {
+
+                    $('#EditAssdepartmentid').val(departmentId).trigger('change');
+
+
+                    $('#EditAsspositionid').val(positionId).trigger('change');
+                }
+
+
+            });
+
+
+
+            // Equipment Next Button Here
+
+            $(document).on('click', '#AddEquipmentNextBtn', function() {
+
+                let formData = {};
+                let isValid = true;
+                let requiredFields = ['equipment_type', 'Equipment_name', 'equipment', 'Company_name'];
+                let errorMessages = {
+                    'equipment_type': 'Equipment type is required',
+                    'Equipment_name': 'Equipment name is required',
+                    'equipment': 'Equipment ID is required',
+                    'Company_name': 'Company name is required',
+
+                };
+
+                requiredFields.forEach(function(field) {
+                    let input = $(`#AddEquipmentsForm [name="${field}"]`);
+                    let value = input.val().trim();
+
+                    if (!value) {
+                        isValid = false;
+                        flasher.error(`${errorMessages[field]}`);
+                        return
+
+                    } else {
+                        formData[field] = value;
+                    }
+                });
+                if (!isValid) {
+                    return;
+                }
+
+                $('#AddEquipmentsForm :input').not(
+                    '[name="equipment_type"], [name="Equipment_name"], [name="equipment"],[name="Company_name"]'
+                ).each(
+                    function() {
+                        let name = $(this).attr('name');
+                        if (name) {
+                            formData[name] = $(this).val();
+                        }
+                    });
+
+
+                sessionStorage.setItem('AddEquipmentData', JSON.stringify(formData));
+
+
+
+                let savedData = sessionStorage.getItem('ADDAssignEquipmentData');
+
+                if (savedData) {
+                    try {
+                        let AssignedData = JSON.parse(savedData);
+                        if (AssignedData.accountability == 'yes') {
+                            $('#AddEquipmentAssign input[name="accountability"]').prop('checked', true)
+                        }
+
+                        $('#AddEquipmentAssign select[name="asset_location"]').val(AssignedData
+                            .asset_location).trigger('change');
+                        $('#AddEquipmentAssign select[name="acc_department"]').val(AssignedData
+                            .acc_department).trigger('change');
+                        $('#AddEquipmentAssign select[name="acc_position"]').val(AssignedData.position_id)
+                            .trigger('change');
+                        $('#AddEquipmentAssign select[name="acc_staff"]').val(AssignedData.acc_staff)
+                            .trigger('change');
+
+                        if (AssignedData.assign_staff == 'yes') {
+                            $('#AddEquipmentAssign input[name="assign_staff"]').prop('checked', true)
+                        }
+
+                        $('#AddEquipmentAssign .AddEquipAssignEmpId').val(AssignedData["employee_id[]"])
+                            .trigger('change');
+                        $('#AddEquipmentAssign input[name="assignment_date"]').val(AssignedData
+                            .assignment_date);
+                    } catch (error) {
+                        console.error("Invalid JSON in sessionStorage:", error);
                     }
                 }
-            });
-        });
 
-    });
-
-
-
-    $(document).ready(function() {
-
-
-
-
-        function applySelect2WithEllipsis(selector, parentSelector = null, charLimit = 15) {
-            $(selector).select2({
-                dropdownParent: parentSelector ? $(parentSelector) : null,
-                templateSelection: function(data) {
-                    if (!data.id) return data.text;
-
-                    let text = data.text;
-                    return text.length > charLimit ? text.substring(0, charLimit) + "..." : text;
-                }
-            });
-        }
-
-
-
-
-
-
-
-        $('#addNewEquipment').on('shown.bs.modal', function() {
-            ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="authorised_by"]',
-                "#addNewEquipment", "Select Staff");
-            ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="order_by"]',
-                "#addNewEquipment", "Select Staff");
-            ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="receive_by"]',
-                "#addNewEquipment", "Select Staff");
-            $('.AddAssetLifeSpan').select2({
-                dropdownParent: $('#addNewEquipment'),
+                $("#addNewEquipment").modal('hide');
+                $('#AddAllocateEquipmentStaff').modal('show');
 
             });
-        });
 
-        $('#AddAllocateEquipmentStaff').on('show.bs.modal', function() {
-            $('.AddEquipAssignLocation').select2({
-                dropdownParent: $('#AddAllocateEquipmentStaff'),
+            // Add Assigned Back Button Here
 
-            });
-        })
+            $(document).on('click', '#AddEquipAssignBackBtn', function() {
 
-
-        // Edit Equipment Form Select 2
-
-        ApplyEmployeeSelect2WithAirportCode('.EditAuthSelect', "#EditEquipment", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode('.EditOrderSelect', "#EditEquipment", "Select Staff");
-        ApplyEmployeeSelect2WithAirportCode('.EditReceiveSelect', "#EditEquipment", "Select Staff");
-
-
-        $("#flexRadioDefault4").on("change", function() {
-            if ($(this).is(":checked")) {
-                $(".nextButton").removeClass("disabled").removeAttr("disabled");
-                $(".euipsbmbtn").addClass("disabled").attr("disabled", "true");
-
-            }
-        });
-
-        $("#flexRadioDefault3").on("change", function() {
-            if ($(this).is(":checked")) {
-                $(".nextButton").addClass("disabled").attr("disabled", "true");
-                $(".euipsbmbtn").removeClass("disabled").removeAttr("disabled");
-
-            }
-        });
-
-
-
-
-
-        $('.EditAssetLifeSpan').select2({
-            dropdownParent: $('#EditEquipment'),
-
-        });
-
-
-        $('.EditEquipAssignLocation').select2({
-            dropdownParent: $('#EditAllocateEquipmentStaff'),
-
-        });
-
-        // $('#departmentid').select2({
-        //     dropdownParent: $('#AddAllocateEquipmentStaff'),
-        //     placeholder: "Select Department",
-        //     allowClear: true,
-        // });
-
-        // $('#positionid').select2({
-        //     dropdownParent: $('#AddAllocateEquipmentStaff'),
-        //     placeholder: "Select Position",
-        //     allowClear: true,
-        // });
-
-        // $('#employeeid').select2({
-        //     dropdownParent: $('#AddAllocateEquipmentStaff'),
-        //     placeholder: "Select Employee",
-        //     allowClear: true,
-        // });
-
-        ApplyEmployeeSelect2WithAirportCode('#acc_staff', '#AddAllocateEquipmentStaff', "Select Employee");
-        ApplyEmployeeSelect2WithAirportCode('#edit_acc_staff', '#EditAllocateEquipmentStaff',
-            "Select Employee");
-
-
-        $('#acc_position').select2({
-            dropdownParent: $('#allocateEquipmentStaff'),
-            placeholder: "Select Position",
-            allowClear: true,
-        });
-
-        $('#acc_department').select2({
-            dropdownParent: $('#allocateEquipmentStaff'),
-            placeholder: "Select Deparment",
-            allowClear: true,
-        });
-
-
-        $("#acc_staff").on("change", function() {
-            const selectedOption = $(this).find('option:selected');
-            const departmentId = selectedOption.data('department');
-            const PositionId = selectedOption.data('position');
-
-
-            $('#acc_position')
-                .val(PositionId)
-                .trigger('change');
-
-            $('#acc_department')
-                .val(departmentId)
-                .trigger('change')
-        });
-
-
-        $('#edit_acc_position').select2({
-            dropdownParent: $('#allocateEquipmentStaff'),
-            placeholder: "Select Position",
-            allowClear: true,
-        });
-
-        $('#edit_acc_department').select2({
-            dropdownParent: $('#allocateEquipmentStaff'),
-            placeholder: "Select Deparment",
-            allowClear: true,
-        });
-
-
-        $("#edit_acc_staff").on("change", function() {
-            const selectedOption = $(this).find('option:selected');
-            const departmentId = selectedOption.data('department');
-            const PositionId = selectedOption.data('position');
-
-
-            $('#edit_acc_position')
-                .val(PositionId)
-                .trigger('change');
-
-            $('#edit_acc_department')
-                .val(departmentId)
-                .trigger('change')
-        });
-
-
-
-        // const allPositions = $('#positionid option').clone();
-        // const allEmployees = $('#employeeid option').clone();
-
-
-        const allAssPositions = $('#Asspositionid option').clone();
-        const allAssDepartments = $('#Assdepartmentid option').clone();
-        const allAssEmployees = $('#Assemployeeid option').clone();
-
-        function InitializeMultiSelect(element, parent) {
-            $(`${element}`).select2({
-                dropdownParent: $(parent),
-                closeOnSelect: false,
-            })
-
-            $(`${element}`).on('select2:select', function(e) {
-                const selectedValue = e.params.data.id;
-                const $select = $(this);
-                if (selectedValue === "select-all") {
-
-                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
-                        'selected',
-                        true);
-                    $select.trigger('change');
-                    $select.select2("close");
-                }
-            });
-
-            $(`${element}`).on('change', function() {
-                const $select = $(this);
-                const allOptions = $select.find('option:not([value="select-all"])');
-                const selectedOptions = $select.find('option:not([value="select-all"]):selected')
-                    .length;
-                const allSelected = selectedOptions === allOptions.length;
-
-                if (allSelected) {
-                    $select.find('option[value="select-all"]').prop('selected', true).text(
-                        "Select All");
-                } else {
-                    $select.find('option[value="select-all"]').prop('selected', false).text(
-                        "Select All");
-                }
-
-                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
-
-                if (anyOptionUnselected) {
-                    $select.find('option[value="select-all"]').prop('selected', false).text(
-                        "Select All");
-                }
-
-                if (selectedOptions > 0) {
-                    $select.next('span.select2').find('ul').html(
-                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                    );
-                } else {
-                    $select.next('span.select2').find('ul').html('');
-                }
-            });
-        }
-
-
-        InitializeMultiSelect('#Asspositionid', '#AddAllocateEquipmentStaff')
-        InitializeMultiSelect('#Assdepartmentid', '#AddAllocateEquipmentStaff')
-
-
-
-
-
-
-        $('#Assemployeeid').on('change', function() {
-
-            const selectedOption = $(this).find('option:selected');
-
-            const departmentId = selectedOption.data('department');
-            const positionId = selectedOption.data('position');
-
-            if ($(this).prop('multiple')) {
-
-                const selectedDepartments = [];
-                const selectedPositions = [];
-
-                $(this).find('option:selected').each(function() {
-                    selectedDepartments.push($(this).data('department'));
-                    selectedPositions.push($(this).data('position'));
-                });
-
-
-                $('#Assdepartmentid').val(selectedDepartments).trigger('change');
-
-
-                $('#Asspositionid').val(selectedPositions).trigger('change');
-            } else {
-
-                $('#Assdepartmentid').val(departmentId).trigger('change');
-
-
-                $('#Asspositionid').val(positionId).trigger('change');
-            }
-
-
-        });
-
-
-
-        const allEditAssPositions = $('#EditAsspositionid option').clone();
-        const allEditAssDepartments = $('#EditAssdepartmentid option').clone();
-        const allEditAssEmployees = $('#EditAssemployeeid option').clone();
-
-        function InitializeMultiSelect(element, parent) {
-            $(`${element}`).select2({
-                dropdownParent: $(parent),
-                closeOnSelect: false,
-            })
-
-            $(`${element}`).on('select2:select', function(e) {
-                const selectedValue = e.params.data.id;
-                const $select = $(this);
-                if (selectedValue === "select-all") {
-
-                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
-                        'selected',
-                        true);
-                    $select.trigger('change');
-                    $select.select2("close");
-                }
-            });
-
-            $(`${element}`).on('change', function() {
-                const $select = $(this);
-                const allOptions = $select.find('option:not([value="select-all"])');
-                const selectedOptions = $select.find('option:not([value="select-all"]):selected')
-                    .length;
-                const allSelected = selectedOptions === allOptions.length;
-
-                if (allSelected) {
-                    $select.find('option[value="select-all"]').prop('selected', true).text(
-                        "Select All");
-                } else {
-                    $select.find('option[value="select-all"]').prop('selected', false).text(
-                        "Select All");
-                }
-
-                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
-
-                if (anyOptionUnselected) {
-                    $select.find('option[value="select-all"]').prop('selected', false).text(
-                        "Select All");
-                }
-
-                if (selectedOptions > 0) {
-                    $select.next('span.select2').find('ul').html(
-                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                    );
-                } else {
-                    $select.next('span.select2').find('ul').html('');
-                }
-            });
-        }
-
-
-        InitializeMultiSelect('#EditAsspositionid', '#EditAllocateEquipmentStaff')
-        InitializeMultiSelect('#EditAssdepartmentid', '#EditAllocateEquipmentStaff')
-
-
-
-
-
-
-        $('#EditAssemployeeid').on('change', function() {
-
-            const selectedOption = $(this).find('option:selected');
-
-            const departmentId = selectedOption.data('department');
-            const positionId = selectedOption.data('position');
-
-            if ($(this).prop('multiple')) {
-
-                const selectedDepartments = [];
-                const selectedPositions = [];
-
-                $(this).find('option:selected').each(function() {
-                    selectedDepartments.push($(this).data('department'));
-                    selectedPositions.push($(this).data('position'));
-                });
-
-
-                $('#EditAssdepartmentid').val(selectedDepartments).trigger('change');
-
-
-                $('#EditAsspositionid').val(selectedPositions).trigger('change');
-            } else {
-
-                $('#EditAssdepartmentid').val(departmentId).trigger('change');
-
-
-                $('#EditAsspositionid').val(positionId).trigger('change');
-            }
-
-
-        });
-
-
-
-        // Equipment Next Button Here
-
-        $(document).on('click', '#AddEquipmentNextBtn', function() {
-
-            let formData = {};
-            let isValid = true;
-            let requiredFields = ['equipment_type', 'Equipment_name', 'equipment', 'Company_name'];
-            let errorMessages = {
-                'equipment_type': 'Equipment type is required',
-                'Equipment_name': 'Equipment name is required',
-                'equipment': 'Equipment ID is required',
-                'Company_name': 'Company name is required',
-
-            };
-
-            requiredFields.forEach(function(field) {
-                let input = $(`#AddEquipmentsForm [name="${field}"]`);
-                let value = input.val().trim();
-
-                if (!value) {
-                    isValid = false;
-                    flasher.error(`${errorMessages[field]}`);
-                    return
-
-                } else {
-                    formData[field] = value;
-                }
-            });
-            if (!isValid) {
-                return;
-            }
-
-            $('#AddEquipmentsForm :input').not(
-                '[name="equipment_type"], [name="Equipment_name"], [name="equipment"],[name="Company_name"]'
-            ).each(
-                function() {
+                let formData = {};
+                $('#AddEquipmentAssign :input').each(function() {
                     let name = $(this).attr('name');
                     if (name) {
                         formData[name] = $(this).val();
                     }
                 });
 
+                sessionStorage.setItem('ADDAssignEquipmentData', JSON.stringify(formData));
+                // let assetData = JSON.parse(sessionStorage.getItem('assignAssetData'));
+                let savedData = sessionStorage.getItem('AddEquipmentData');
 
-            sessionStorage.setItem('AddEquipmentData', JSON.stringify(formData));
+                if (savedData) {
+                    try {
+                        let equipData = JSON.parse(savedData);
+                        $('#AddEquipmentsForm select[name="equipment_type"]').val(equipData.equipment_type);
+                        $('#AddEquipmentsForm input[name="equipment"]').val(equipData.equipment);
+                        $('#AddEquipmentsForm input[name="Equipment_name"]').val(equipData.Equipment_name);
+                        $('#AddEquipmentsForm input[name="Company_name"]').val(equipData.Company_name);
+                        $('#AddEquipmentsForm input[name="Model"]').val(equipData.Model);
+                        $('#AddEquipmentsForm input[name="Serial_number"]').val(equipData.Serial_number);
+                        $('#AddEquipmentsForm input[name="Registration_number"]').val(equipData
+                            .Registration_number);
+                        $('#AddEquipmentsForm input[name="QR_code"]').val(equipData.QR_code);
+                        $('#AddEquipmentsForm input[name="Purchase_date"]').val(equipData.Purchase_date);
+                        $('#AddEquipmentsForm input[name="Warranty_date"]').val(equipData.Warranty_date);
+                        $('#AddEquipmentsForm select[name="authorised_by"]').val(equipData.authorised_by)
+                            .trigger(
+                                'change');
+                        $('#AddEquipmentsForm select[name="order_by"]').val(equipData.order_by).trigger(
+                            'change');
+                        $('#AddEquipmentsForm select[name="receive_by"]').val(equipData.receive_by).trigger(
+                            'change');
+                        $('#AddEquipmentsForm input[name="year_of_manufacture"]').val(equipData
+                            .year_of_manufacture);
+                        $('#AddEquipmentsForm textarea[name="details"]').val(equipData.details);
+                        $('#AddEquipmentsForm input[name="fuel_type"]').val(equipData.fuel_type);
+                        $('#AddEquipmentsForm input[name="operational_use"]').val(equipData
+                            .operational_use);
+                        $('#AddEquipmentsForm input[name="purchase_cost"]').val(equipData.purchase_cost);
+                        $('#AddEquipmentsForm input[name="current_value"]').val(equipData.current_value);
+                        $('#AddEquipmentsForm select[name="asset_life_span"]').val(equipData
+                                .asset_life_span)
+                            .trigger(
+                                'change');
+                        if (equipData.allocate_now2 == "1") {
+                            $('#AddEquipmentsForm #flexRadioDefault4').prop('checked', true);
+                            $('#AddEquipmentsForm #nextEquipBtn').prop('disabled', false);
+                            // $('#addNewEquipment #euipsbmbtn').prop('disabled', true);
+                        }
+                        // $('#asset_id').val(assetData.asset_id);
+                        $('#AddEquipmentsForm #flexRadioDefault4').prop('checked', equipData
+                            .allocate_now2 == "1");
 
-
-
-            let savedData = sessionStorage.getItem('ADDAssignEquipmentData');
-
-            if (savedData) {
-                try {
-                    let AssignedData = JSON.parse(savedData);
-                    if (AssignedData.accountability == 'yes') {
-                        $('#AddEquipmentAssign input[name="accountability"]').prop('checked', true)
+                    } catch (error) {
+                        console.error("Invalid JSON in sessionStorage:", error);
                     }
-
-                    $('#AddEquipmentAssign select[name="asset_location"]').val(AssignedData
-                        .asset_location).trigger('change');
-                    $('#AddEquipmentAssign select[name="acc_department"]').val(AssignedData
-                        .acc_department).trigger('change');
-                    $('#AddEquipmentAssign select[name="acc_position"]').val(AssignedData.position_id)
-                        .trigger('change');
-                    $('#AddEquipmentAssign select[name="acc_staff"]').val(AssignedData.acc_staff)
-                        .trigger('change');
-
-                    if (AssignedData.assign_staff == 'yes') {
-                        $('#AddEquipmentAssign input[name="assign_staff"]').prop('checked', true)
-                    }
-
-                    $('#AddEquipmentAssign .AddEquipAssignEmpId').val(AssignedData["employee_id[]"])
-                        .trigger('change');
-                    $('#AddEquipmentAssign input[name="assignment_date"]').val(AssignedData
-                        .assignment_date);
-                } catch (error) {
-                    console.error("Invalid JSON in sessionStorage:", error);
                 }
-            }
 
-            $("#addNewEquipment").modal('hide');
-            $('#AddAllocateEquipmentStaff').modal('show');
+                $('#AddAllocateEquipmentStaff').modal('hide');
+                $("#addNewEquipment").modal('show');
 
-        });
-
-        // Add Assigned Back Button Here
-
-        $(document).on('click', '#AddEquipAssignBackBtn', function() {
-
-            let formData = {};
-            $('#AddEquipmentAssign :input').each(function() {
-                let name = $(this).attr('name');
-                if (name) {
-                    formData[name] = $(this).val();
-                }
             });
 
-            sessionStorage.setItem('ADDAssignEquipmentData', JSON.stringify(formData));
-            // let assetData = JSON.parse(sessionStorage.getItem('assignAssetData'));
-            let savedData = sessionStorage.getItem('AddEquipmentData');
-
-            if (savedData) {
-                try {
-                    let equipData = JSON.parse(savedData);
-                    $('#AddEquipmentsForm select[name="equipment_type"]').val(equipData.equipment_type);
-                    $('#AddEquipmentsForm input[name="equipment"]').val(equipData.equipment);
-                    $('#AddEquipmentsForm input[name="Equipment_name"]').val(equipData.Equipment_name);
-                    $('#AddEquipmentsForm input[name="Company_name"]').val(equipData.Company_name);
-                    $('#AddEquipmentsForm input[name="Model"]').val(equipData.Model);
-                    $('#AddEquipmentsForm input[name="Serial_number"]').val(equipData.Serial_number);
-                    $('#AddEquipmentsForm input[name="Registration_number"]').val(equipData
-                        .Registration_number);
-                    $('#AddEquipmentsForm input[name="QR_code"]').val(equipData.QR_code);
-                    $('#AddEquipmentsForm input[name="Purchase_date"]').val(equipData.Purchase_date);
-                    $('#AddEquipmentsForm input[name="Warranty_date"]').val(equipData.Warranty_date);
-                    $('#AddEquipmentsForm select[name="authorised_by"]').val(equipData.authorised_by)
-                        .trigger(
-                            'change');
-                    $('#AddEquipmentsForm select[name="order_by"]').val(equipData.order_by).trigger(
-                        'change');
-                    $('#AddEquipmentsForm select[name="receive_by"]').val(equipData.receive_by).trigger(
-                        'change');
-                    $('#AddEquipmentsForm input[name="year_of_manufacture"]').val(equipData
-                        .year_of_manufacture);
-                    $('#AddEquipmentsForm textarea[name="details"]').val(equipData.details);
-                    $('#AddEquipmentsForm input[name="fuel_type"]').val(equipData.fuel_type);
-                    $('#AddEquipmentsForm input[name="operational_use"]').val(equipData
-                        .operational_use);
-                    $('#AddEquipmentsForm input[name="purchase_cost"]').val(equipData.purchase_cost);
-                    $('#AddEquipmentsForm input[name="current_value"]').val(equipData.current_value);
-                    $('#AddEquipmentsForm select[name="asset_life_span"]').val(equipData
-                            .asset_life_span)
-                        .trigger(
-                            'change');
-                    if (equipData.allocate_now2 == "1") {
-                        $('#AddEquipmentsForm #flexRadioDefault4').prop('checked', true);
-                        $('#AddEquipmentsForm #nextEquipBtn').prop('disabled', false);
-                        // $('#addNewEquipment #euipsbmbtn').prop('disabled', true);
-                    }
-                    // $('#asset_id').val(assetData.asset_id);
-                    $('#AddEquipmentsForm #flexRadioDefault4').prop('checked', equipData
-                        .allocate_now2 == "1");
-
-                } catch (error) {
-                    console.error("Invalid JSON in sessionStorage:", error);
-                }
-            }
-
-            $('#AddAllocateEquipmentStaff').modal('hide');
-            $("#addNewEquipment").modal('show');
-
-        });
 
 
+            // Add Equipment And Assigned Modal Here
 
-        // Add Equipment And Assigned Modal Here
+            $("#AddAllocateEquipmentStaff").on('hidden.bs.modal', function() {
+                $("#AddEquipmentAssign")[0].reset();
+                $("#AddEquipmentAssign select[name='asset_location']").val('').trigger('change');
+                $("#AddEquipmentAssign select[name='acc_department']").val('').trigger('change');
+                $("#AddEquipmentAssign select[name='acc_position']").val('')
+                    .trigger('change');
+                $("#AddEquipmentAssign select[name='acc_staff']").val('')
+                    .trigger('change');
+                $('#AddEquipmentAssign .AddEquipAssignEmpId').val('')
+                    .trigger('change');
+            })
 
-        $("#AddAllocateEquipmentStaff").on('hidden.bs.modal', function() {
-            $("#AddEquipmentAssign")[0].reset();
-            $("#AddEquipmentAssign select[name='asset_location']").val('').trigger('change');
-            $("#AddEquipmentAssign select[name='acc_department']").val('').trigger('change');
-            $("#AddEquipmentAssign select[name='acc_position']").val('')
-                .trigger('change');
-            $("#AddEquipmentAssign select[name='acc_staff']").val('')
-                .trigger('change');
-            $('#AddEquipmentAssign .AddEquipAssignEmpId').val('')
-                .trigger('change');
-        })
-
-        $('#addNewEquipment').on('hidden.bs.modal', function() {
-            $('#AddEquipmentsForm')[0].reset();
-            $('.AddAuthSelect').val('').trigger(
-                'change');
-            $('.AddOrderSelect').val('').trigger('change');
-            $('.AuthReceiveSelect').val('').trigger('change');
-            $('.AddAssetLifeSpan').val('').trigger('change');
-        });
-
-        // Add Equipment Button Here
-
-        $('#addmewequip').on('click', function() {
-            sessionStorage.removeItem('AddEquipmentData');
-            sessionStorage.removeItem('ADDAssignEquipmentData');
-        });
-
-
-        // Add Assigned Form Request Work Here
-
-
-        $("#AddEquipmentAssign").submit(function(event) {
-            event.preventDefault();
-            var form = $("#AddEquipmentAssign")[0];
-            var formData = new FormData(form)
-            let EquipmentData = JSON.parse(sessionStorage.getItem('AddEquipmentData'))
-            formData.append('EquipmentData', JSON.stringify(EquipmentData));
-            formData.append('_token', $('meta[name="csrf-token"]').attr('content'))
-
-            $('#AddEquipAssignBtnSubmit').prop("disabled", true)
-            $.ajax({
-                url: '/equipment-assign',
-                type: 'POST',
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function(data) {
-                    $('#AddEquipAssignBtnSubmit').prop("disabled", false)
-                    $('#flash-message-container').html(data.flasher);
-                    $("#AddAllocateEquipmentStaff").modal('hide');
-                    $('#EquipnmentTable').DataTable().ajax.reload(null, false);
-                    $("#AddEquipmentAssign")[0].reset();
-
-                },
-                error: function(xhr) {
-                    let errorMessage = 'Failed to save the equipment.';
-
-                    if (xhr.responseJSON) {
-                        const serverMessage = xhr.responseJSON.message || '';
-                        const errors = xhr.responseJSON.errors;
-
-                        if (serverMessage) {
-                            errorMessage = serverMessage;
-                        }
-
-                        if (errors) {
-                            errorMessage += '\n' + Object.values(errors).map(err => err[0])
-                                .join('\n');
-                        }
-
-                        if (xhr.responseJSON.flasher) {
-                            $('#flash-message-container').html(xhr.responseJSON.flasher);
-                        }
-                    }
-                    $('#AddEquipAssignBtnSubmit').prop("disabled", false)
-                },
+            $('#addNewEquipment').on('hidden.bs.modal', function() {
+                $('#AddEquipmentsForm')[0].reset();
+                $('.AddAuthSelect').val('').trigger(
+                    'change');
+                $('.AddOrderSelect').val('').trigger('change');
+                $('.AuthReceiveSelect').val('').trigger('change');
+                $('.AddAssetLifeSpan').val('').trigger('change');
             });
-        });
+
+            // Add Equipment Button Here
+
+            $('#addmewequip').on('click', function() {
+                sessionStorage.removeItem('AddEquipmentData');
+                sessionStorage.removeItem('ADDAssignEquipmentData');
+            });
 
 
-        // Add Equpment Form Work Here
+            // Add Assigned Form Request Work Here
 
-        $("#AddEquipmentsForm").submit(function(event) {
-            event.preventDefault();
 
-            const form = $("#AddEquipmentsForm")[0];
-            const formData = new FormData(form);
+            $("#AddEquipmentAssign").submit(function(event) {
+                event.preventDefault();
+                var form = $("#AddEquipmentAssign")[0];
+                var formData = new FormData(form)
+                let EquipmentData = JSON.parse(sessionStorage.getItem('AddEquipmentData'))
+                formData.append('EquipmentData', JSON.stringify(EquipmentData));
+                formData.append('_token', $('meta[name="csrf-token"]').attr('content'))
 
-            // const equipmentid = $('#Equipment_ID').val();
-            // /new-equipment/${equipmentid}`
+                $('#AddEquipAssignBtnSubmit').prop("disabled", true)
+                $.ajax({
+                    url: '/equipment-assign',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(data) {
+                        $('#AddEquipAssignBtnSubmit').prop("disabled", false)
+                        $('#flash-message-container').html(data.flasher);
+                        $("#AddAllocateEquipmentStaff").modal('hide');
+                        $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+                        $("#AddEquipmentAssign")[0].reset();
+
+                    },
+                    error: function(xhr) {
+                        let errorMessage = 'Failed to save the equipment.';
+
+                        if (xhr.responseJSON) {
+                            const serverMessage = xhr.responseJSON.message || '';
+                            const errors = xhr.responseJSON.errors;
+
+                            if (serverMessage) {
+                                errorMessage = serverMessage;
+                            }
+
+                            if (errors) {
+                                errorMessage += '\n' + Object.values(errors).map(err => err[0])
+                                    .join('\n');
+                            }
+
+                            if (xhr.responseJSON.flasher) {
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
+                            }
+                        }
+                        $('#AddEquipAssignBtnSubmit').prop("disabled", false)
+                    },
+                });
+            });
+
+
+            // Add Equpment Form Work Here
+
+            $("#AddEquipmentsForm").submit(function(event) {
+                event.preventDefault();
+
+                const form = $("#AddEquipmentsForm")[0];
+                const formData = new FormData(form);
+
+                // const equipmentid = $('#Equipment_ID').val();
+                // /new-equipment/${equipmentid}`
             const url = '/new-equipment';
             const method = 'POST';
 
@@ -2482,7 +2483,11 @@
 
                 if (!value) {
                     isValid = false;
-                    flasher.error(`${errorMessages[field]}`);
+                    renderFlasher(
+                        'warning', // Type (success/error/warning/info)
+                        'Validation Errors', // Title
+                        errorMessages[field] // Message
+                    );
                     return
 
                 } else {
@@ -2998,8 +3003,8 @@
 
         if (ext == "pdf") {
             html = `<object class="pdfViewer" data="" type="application/pdf"
-                 style="width: 100%; height: 550px;">
-              </object>`;
+                     style="width: 100%; height: 550px;">
+                  </object>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
             $('.pdfViewer').attr('data', fileUrl);
 
@@ -3028,17 +3033,17 @@
         } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
             ext == "pptx") {
             html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
-                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+                    style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
 
         } else if (ext == "csv") {
             html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
-              <table class="table table-striped table-hover table-bordered" id="csvTable">
-                  <thead class="thead-dark"></thead>
-                  <tbody></tbody>
-              </table>
-              <div class="csv-info mt-2 text-muted small"></div>
-            </div>`;
+                  <table class="table table-striped table-hover table-bordered" id="csvTable">
+                      <thead class="thead-dark"></thead>
+                      <tbody></tbody>
+                  </table>
+                  <div class="csv-info mt-2 text-muted small"></div>
+                </div>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
 
             $.ajax({
@@ -3095,8 +3100,8 @@
             });
         } else {
             html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
-                  <h4>Preview not available for .${ext} files</h4>
-                </div>`;
+                      <h4>Preview not available for .${ext} files</h4>
+                    </div>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
         }
 
@@ -3219,15 +3224,15 @@
                     render: function(data, type, row) {
                         if (row.employee && data && data !== 'N/A') {
                             return `
-                                      <div class="btn-group btn-group-sm" role="group">
-                                          <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument" data-name="${row.equipment_name}" data-url="${data}">View</button>
-                                          <button class="editBtn w-70px EditEQAccuploadDocumentBtn " data-id="${row.id}">Edit</button>
-                                          <button class="deleteBtn w-70px DeleteEQAccuploadDocumentBtn" data-id="${row.id}">Delete</button>
-                                      </div>`;
+                                          <div class="btn-group btn-group-sm" role="group">
+                                              <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument" data-name="${row.equipment_name}" data-url="${data}">View</button>
+                                              <button class="editBtn w-70px EditEQAccuploadDocumentBtn " data-id="${row.id}">Edit</button>
+                                              <button class="deleteBtn w-70px DeleteEQAccuploadDocumentBtn" data-id="${row.id}">Delete</button>
+                                          </div>`;
                         } else if (row.employee) {
                             return `<button class="uploadBtn rounded EQAccuploadDocumentBtn" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>Upload</button>`;
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+    </svg>Upload</button>`;
                         } else {
                             return ''; // Return empty string if employee data is null
                         }
@@ -3252,15 +3257,15 @@
                     render: function(data, type, row) {
                         if (row.employee && data && data !== 'N/A') {
                             return `
-                          <div class="btn-group btn-group-sm" role="group">
-                              <button class="blueBtn w-70px EquipviewDocumentBtn viewDocument rounded-start" data-name="${row.equipment_name}" data-url="${data}">View</button>
-                              <button class="editBtn w-70px editDocumentEq" data-id="${row.id}">Edit</button>
-                              <button class="deleteBtn w-70px deleteDocumentEQ rounded-end" data-id="${row.id}">Delete</button>
-                          </div>`;
+                              <div class="btn-group btn-group-sm" role="group">
+                                  <button class="blueBtn w-70px EquipviewDocumentBtn viewDocument rounded-start" data-name="${row.equipment_name}" data-url="${data}">View</button>
+                                  <button class="editBtn w-70px editDocumentEq" data-id="${row.id}">Edit</button>
+                                  <button class="deleteBtn w-70px deleteDocumentEQ rounded-end" data-id="${row.id}">Delete</button>
+                              </div>`;
                         } else if (row.employee) {
                             return `<button class="uploadBtn rounded EQuploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>Upload</button>`;
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+    </svg>Upload</button>`;
                         } else {
                             return '';
                         }
@@ -3314,28 +3319,28 @@
                         // Check if the asset is assigned
                         if (row.employee) {
                             return `
-                <div class="btn-group btn-group-sm" role="group">
-                    @can('Equipment List Edit')
-                        
-                    <button class="editBtn editequipment rounded-start w-65px" data-id="${row.id}">Edit</button>
-                    @endcan
-                    @can('Equipment List Delete')
-                        
-                    <button class="deleteBtn deleteEquipnment rounded-end w-65px" data-id="${row.id}">Delete</button>
-                    @endcan
-                </div>`;
+                    <div class="btn-group btn-group-sm" role="group">
+                        @can('Equipment List Edit')
+                            
+                        <button class="editBtn editequipment rounded-start w-65px" data-id="${row.id}">Edit</button>
+                        @endcan
+                        @can('Equipment List Delete')
+                            
+                        <button class="deleteBtn deleteEquipnment rounded-end w-65px" data-id="${row.id}">Delete</button>
+                        @endcan
+                    </div>`;
                         } else {
                             return `
-                <div class="btn-group btn-group-sm" role="group">
-                    @can('Equipment List Edit')
-                        
-                    <button class="editBtn editequipment rounded-start w-65px" data-id="${row.id}">Edit</button>
-                    @endcan
-                    @can('Equipment List Delete')
-                        
-                    <button class="deleteBtn deleteEquipnment rounded-end w-65px" data-id="${row.id}">Delete</button>
-                    @endcan
-                </div>`;
+                    <div class="btn-group btn-group-sm" role="group">
+                        @can('Equipment List Edit')
+                            
+                        <button class="editBtn editequipment rounded-start w-65px" data-id="${row.id}">Edit</button>
+                        @endcan
+                        @can('Equipment List Delete')
+                            
+                        <button class="deleteBtn deleteEquipnment rounded-end w-65px" data-id="${row.id}">Delete</button>
+                        @endcan
+                    </div>`;
                         }
                     },
                     defaultContent: ''
@@ -3566,39 +3571,40 @@
 
         //     $.get(`/equipment/${equipmentid}/edit`, function(data) {
         //         console.log(data); // Ensure `data.id` exists
-        //         $('#Equipment_ID').val(data.id);
-        //         $('select[name="equipment_type"]').val(data.equipment_type);
-        //         $('input[name="equipment"]').val(data.equipment_id);
-        //         $('input[name="Equipment_name"]').val(data.equipment_name);
-        //         $('input[name="Company_name"]').val(data.company_name);
-        //         $('input[name="Model"]').val(data.model);
-        //         $('input[name="Serial_number"]').val(data.serial_number);
-        //         $('input[name="Registration_number"]').val(data.registration_number);
-        //         $('input[name="QR_code"]').val(data.qr_code);
-        //         $('input[name="Purchase_date"]').val(data.purchase_date);
-        //         $('input[name="Warranty_date"]').val(data.warranty_date);
-        //         $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
-        //         $('select[name="order_by"]').val(data.order_by).trigger('change');
-        //         $('select[name="receive_by"]').val(data.receive_by).trigger('change');
-        //         $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
-        //         $('textarea[name="details"]').val(data.details);
-        //         $('input[name="fuel_type"]').val(data.fuel_type);
-        //         $('input[name="operational_use"]').val(data.operational_use);
-        //         $('input[name="purchase_cost"]').val(data.purchase_cost);
-        //         $('input[name="current_value"]').val(data.current_value);
-        //         $('input[name="asset_life_span"]').val(data.asset_life_span);
-        //     });
-        //     $('#addNewEquipment').modal('show');
+            //         $('#Equipment_ID').val(data.id);
+            //         $('select[name="equipment_type"]').val(data.equipment_type);
+            //         $('input[name="equipment"]').val(data.equipment_id);
+            //         $('input[name="Equipment_name"]').val(data.equipment_name);
+            //         $('input[name="Company_name"]').val(data.company_name);
+            //         $('input[name="Model"]').val(data.model);
+            //         $('input[name="Serial_number"]').val(data.serial_number);
+            //         $('input[name="Registration_number"]').val(data.registration_number);
+            //         $('input[name="QR_code"]').val(data.qr_code);
+            //         $('input[name="Purchase_date"]').val(data.purchase_date);
+            //         $('input[name="Warranty_date"]').val(data.warranty_date);
+            //         $('select[name="authorised_by"]').val(data.authorised_by).trigger('change');
+            //         $('select[name="order_by"]').val(data.order_by).trigger('change');
+            //         $('select[name="receive_by"]').val(data.receive_by).trigger('change');
+            //         $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
+            //         $('textarea[name="details"]').val(data.details);
+            //         $('input[name="fuel_type"]').val(data.fuel_type);
+            //         $('input[name="operational_use"]').val(data.operational_use);
+            //         $('input[name="purchase_cost"]').val(data.purchase_cost);
+            //         $('input[name="current_value"]').val(data.current_value);
+            //         $('input[name="asset_life_span"]').val(data.asset_life_span);
+            //     });
+            //     $('#addNewEquipment').modal('show');
 
-        // }
+            // }
 
-        // Attach to click event
-        // $(document).on('click', '#BackBtn', function() {
-        //     let storedEuiptId = sessionStorage.getItem('tempEquipId');
-        //     console.log('back', storedEuiptId);
-        //     loadEquiptData(storedEuiptId);
-        // });
+            // Attach to click event
+            // $(document).on('click', '#BackBtn', function() {
+            //     let storedEuiptId = sessionStorage.getItem('tempEquipId');
+            //     console.log('back', storedEuiptId);
+            //     loadEquiptData(storedEuiptId);
+            // });
 
 
-    });
-</script>
+        });
+    </script>
+@endpush
