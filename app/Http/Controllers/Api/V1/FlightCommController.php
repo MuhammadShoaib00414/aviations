@@ -14,10 +14,7 @@ use App\Services\FlightChatNotifier;
 use Auth;
 use App\Models\Chat;
 use App\Models\Admin\Airport;
-use App\Models\Occ;
-use App\Models\TRC;
-use App\Models\Admin\Messages;
-use App\Models\ChatRecipient;
+
 use App\Models\FavoriteFlight;
 use App\Models\HRM\Employee;
 use App\Models\HRM\RosterService;
@@ -30,6 +27,10 @@ use App\Models\Admin\AirlineFhrField;
 use Illuminate\Http\Request;
 use App\Helpers\RESTAPIHelper;
 use Illuminate\Support\Facades\DB;
+use App\Models\CKIN;
+use App\Models\ZoneSeating;
+use App\Models\Catering;
+use App\Models\ChatRecipient;
 use Validator;
 
 
@@ -1327,9 +1328,101 @@ class FlightCommController extends Controller
      *              @OA\Property(property="gate", type="string", example="b431"),
      *              @OA\Property(property="stand", type="integer", example=12),
      *              @OA\Property(property="baggage_belt", type="integer", example=122),
+     *              @OA\Property(
+     *                       property="ckin_staff",
+     *                       type="array",
+     *                       @OA\Items(type="integer"),
+     *                       example={26, 396}
+     *               ),
+     *              @OA\Property(
+     *                        property="gate_staff",
+     *                        type="array",
+     *                        @OA\Items(type="integer"),
+     *                        example={389, 396}
+     *                ),
+     *                @OA\Property(
+     *                         property="gate_spvr",
+     *                         type="array",
+     *                         @OA\Items(type="integer"),
+     *                         example={389, 396}
+     *                 ),
+     *               @OA\Property(
+     *                          property="spvr",
+     *                          type="array",
+     *                          @OA\Items(type="integer"),
+     *                          example={389, 396}
+     *                  ),
      *
-
-     *
+     *              @OA\Property(property="spvr_remarks", type="string", example="b431"),
+     *              @OA\Property(property="flight_special", type="string", example="Wheelchair assistance required"),
+     *              @OA\Property(property="flight_booking_status", type="string", example="Fully Booked - No Show x2"),
+     *              @OA\Property(property="flight_schedule_info",type="string", example="Revised ETA: 20:45 due to weather"),
+     *              @OA\Property(property="flight_docs_check", type="string", example="Checked by Ops Supervisor" ),
+     *              @OA\Property(property="flight_ramp",type="string", example="Ramp Team alerted for wheelchair"),
+     *              @OA\Property(property="flight_other", type="string", example="Passenger brought excess baggage" ),
+     *              @OA\Property(property="cfg_capacity_f", type="integer", nullable=true, example=8, description="First class capacity"),
+     *              @OA\Property(property="cfg_capacity_j", type="integer", nullable=true, example=12, description="Business class capacity"),
+     *              @OA\Property(property="cfg_capacity_c", type="integer", nullable=true, example=10, description="Corporate/Compact Business capacity (fallback if J is null)"),
+     *              @OA\Property(property="cfg_capacity_s", type="integer", nullable=true, example=20, description="Premium Economy or Special Economy class"),
+     *              @OA\Property(property="cfg_capacity_w", type="integer", nullable=true, example=18, description="Fallback for S — sometimes W is used for Premium"),
+     *              @OA\Property(property="cfg_capacity_y", type="integer", nullable=true, example=120, description="Economy class"),
+     *              @OA\Property(property="cfg_capacity_m", type="integer", nullable=true, example=100, description="Alternate economy class field used for non-flag MVT airlines"),
+     *              @OA\Property(property="baggage_gate_pcs", type="integer", example=12, description="Number of baggage pieces loaded at the gate"),
+     *              @OA\Property(property="baggage_gate_wt", type="number", format="float", example=180.5, description="Total weight of baggage at the gate in KG"),
+     *              @OA\Property(property="baggage_ckin_pcs", type="integer", example=110, description="Number of baggage pieces checked in"),
+     *              @OA\Property(property="baggage_ckin_wt", type="number", format="float", example=1500.75, description="Total weight of checked-in baggage in KG"),
+     *              @OA\Property(property="pax_a_booked", type="integer", nullable=true, example=6, description="Booked passengers in First class (A / F)"),
+     *              @OA\Property(property="pax_c_booked", type="integer", nullable=true, example=12, description="Booked passengers in Business or Compact Business class (C / J)"),
+     *              @OA\Property(property="pax_w_booked", type="integer", nullable=true, example=18, description="Booked passengers in Premium Economy (S or W depending on configuration)"),
+     *              @OA\Property(property="pax_y_booked", type="integer", nullable=true, example=120, description="Booked passengers in Economy class (M or Y depending on airline setup)"),
+     *              @OA\Property(property="pax_inf_booked", type="integer", nullable=true, example=3, description="Booked infants not occupying a seat"),
+     *              @OA\Property(property="pax_a_actual", type="integer", example=8, description="Actual PAX in F class"),
+     *              @OA\Property(property="pax_c_actual", type="integer", example=12, description="Actual PAX in C/J class"),
+     *              @OA\Property(property="pax_w_actual", type="integer", example=16, description="Actual PAX in W/S class"),
+     *              @OA\Property(property="pax_y_actual", type="integer", example=142, description="Actual PAX in Y/M class"),
+     *              @OA\Property(property="pax_inf_actual", type="integer", example=3, description="Infant passengers"),
+     *              @OA\Property(property="pax_jmp_actual", type="integer", example=2, description="Jump seat passengers"),
+     *              @OA\Property(property="ckin_desk_no", type="string", example="A3, A4", description="Check-in desk numbers"),
+     *              @OA\Property(property="ckin_desk_used", type="integer", example=2, description="Number of desks used"),
+     *              @OA\Property(property="ckin_secured", type="boolean", example=true, description="All material secured at check-in"),
+     *              @OA\Property(property="secured_gate", type="boolean", example=true, description="All material secured at gate"),
+     *              @OA\Property(property="ckin_opened", type="string", format="date-time", example="09:30", description="Check-in opened (UTC)"),
+     *              @OA\Property(property="ckin_closed", type="string", format="date-time", example="09:30", description="Check-in closed (UTC)"),
+     *              @OA\Property(property="bdg_gate_opened", type="string", format="date-time", example="09:30", description="Gate opened (UTC)"),
+     *              @OA\Property(property="bdg_gate_started", type="string", format="date-time", example="09:30", description="Boarding started (UTC)"),
+     *              @OA\Property(property="bdg_gate_completed", type="string", format="date-time", example="09:30", description="Boarding completed (UTC)"),
+     *              @OA\Property(property="bdg_gate_closed", type="string", format="date-time", example="09:30", description="Gate closed (UTC)"),
+     *              @OA\Property(property="departure_arrival_iata", type="string", description="Departure and arrival airport IATA codes concatenated, e.g. 'LHR-JFK'", example="LHR-JFK"),
+     *              @OA\Property(property="pax_adults_actual", type="integer", description="Number of adult passengers", example=120),
+     *              @OA\Property(property="pax_m_actual", type="integer", description="Number of male passengers", example=60),
+     *              @OA\Property(property="pax_f_actual", type="integer", description="Number of female passengers", example=60),
+     *              @OA\Property(property="pax_ch_actual", type="integer", description="Number of child passengers", example=10),
+     *              @OA\Property(property="pax_total", type="integer", description="Total passengers (adults+m+f+ch)", example=250, readOnly=true),
+     *              @OA\Property(property="oa", type="integer", description="Number of passengers seated in zone OA", example=10),
+     *              @OA\Property(property="ob", type="integer", description="Number of passengers seated in zone OB", example=15),
+     *              @OA\Property(property="oc", type="integer", description="Number of passengers seated in zone OC", example=12),
+     *              @OA\Property(property="od", type="integer", description="Number of passengers seated in zone OD", example=8),
+     *              @OA\Property(property="oe", type="integer", description="Number of passengers seated in zone OE", example=5),
+     *              @OA\Property(property="cargo_pcs", type="integer", description="Cargo pieces", example=35),
+     *              @OA\Property(property="cargo", type="number", format="float", description="Cargo weight (kg)", example=1220),
+     *              @OA\Property(property="baggage_pcs", type="integer", description="Baggage pieces", example=120),
+     *              @OA\Property(property="baggage", type="number", format="float", description="Baggage weight (kg)", example=1420),
+     *              @OA\Property(property="mail_pcs", type="integer", description="Mail pieces", example=25),
+     *              @OA\Property(property="mail", type="number", format="float", description="Mail weight (kg)", example=300),
+     *              @OA\Property(property="eic_pcs", type="integer", description="EIC (Electronic Item Cargo) pieces", example=5),
+     *              @OA\Property(property="eic", type="number", format="float", description="EIC weight (kg)", example=155),
+     *              @OA\Property(property="transit_pcs", type="integer", description="Transit cargo pieces", example=10),
+     *              @OA\Property(property="transit", type="number", format="float", description="Transit cargo weight (kg)", example=200.0),
+     *              @OA\Property(property="std_meal_f", type="integer", nullable=true, example=4),
+     *              @OA\Property(property="std_meal_c", type="integer", nullable=true, example=6),
+     *              @OA\Property(property="std_meal_w", type="integer", nullable=true, example=10),
+     *              @OA\Property(property="std_meal_y", type="integer", nullable=true, example=80),
+     *              @OA\Property(property="std_meal_inf", type="integer", nullable=true, example=2),
+     *              @OA\Property(property="spcl_meal_f", type="integer", example=2, description="Special meals in First class"),
+     *              @OA\Property(property="spcl_meal_c", type="integer", example=3, description="Special meals in Business/Club class"),
+     *              @OA\Property(property="spcl_meal_w", type="integer", example=5, description="Special meals in Premium Economy/W class"),
+     *              @OA\Property(property="spcl_meal_y", type="integer", example=10, description="Special meals in Economy class"),
+     *              @OA\Property(property="spcl_meal_inf", type="integer", example=1, description="Special meals for infants")
      *             )
      *         )
      *     ),
@@ -1366,16 +1459,16 @@ class FlightCommController extends Controller
             }
         }
 
-        $ckin = ckin_save($request, $notifier);
-        if ($ckin) {
+         ckin_save($request, $notifier);
+
             $data = [
                 'sender_id'     => Auth::user()->id,
-                'message_from'  => 'Ckin',
+                'message_from'  => 'CHECK-IN',
             ];
-            return RESTAPIHelper::response($data, true, 'Ckin sent successfully!');
-        }
+        return RESTAPIHelper::response($data, true, 'CHECK-IN sent successfully!');
 
-        return RESTAPIHelper::response([], false, 'Failed to send Ckin data');
+
+
     }
 
 

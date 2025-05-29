@@ -1,6 +1,7 @@
 <div class="tab-pane fade bg-color-white editable_div " id="chkin" role="tabpanel">
     <div class="row mt-1 px-2">
         <div class="col-lg-2 col-sm-6 px-2 ">
+             <input type="hidden" id="ckin_web"  value="web">
             <div class="table-heading-conf fw-semibold ps-2">
                 Flight No.
             </div>
@@ -1356,13 +1357,13 @@
                                 <td class="border-0 text-center">
                                     <?php
                                     $actual_pax_row1_total = 0;
-                                    
+
                                     $actual_pax_row1_total += $flight_details['flight']['pax_a_actual'] != '' && $flight_details['flight']['pax_a_actual'] != '-' ? $flight_details['flight']['pax_a_actual'] : 0;
-                                    
+
                                     $actual_pax_row1_total += $flight_details['flight']['pax_c_actual'] != '' && $flight_details['flight']['pax_c_actual'] != '-' ? $flight_details['flight']['pax_c_actual'] : 0;
-                                    
+
                                     $actual_pax_row1_total += $flight_details['flight']['pax_w_actual'] != '' && $flight_details['flight']['pax_w_actual'] != '-' ? $flight_details['flight']['pax_w_actual'] : 0;
-                                    
+
                                     if ($flight_details['airline']['flag_mvt_ldm'] == 1) {
                                         $actual_pax_row1_total += $flight_details['flight']['pax_mvt_total'] != '' && $flight_details['flight']['pax_mvt_total'] != '-' ? $flight_details['flight']['pax_mvt_total'] : 0;
                                     } else {

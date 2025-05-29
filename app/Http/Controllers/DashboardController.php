@@ -210,7 +210,7 @@ class DashboardController extends Controller
             $departureAirportId = $flight->departure_airport_id;
             $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
             $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
-            
+
             if ($actualTime && $scheduledTime) {
                 $this->calculateTimeCategories(
                     $actualTime,
